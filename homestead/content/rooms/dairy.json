@@ -1,0 +1,774 @@
+{
+  "id": "dairy",
+  "name": "Dairy Room",
+  "first": "A cool stone room on the north side of the barn. A spring-fed stone cooler where cold water runs through a trough all year. A wooden butter churn. A cheese press with a screw and a weighted lever. Crocks along the wall. It smells of whey and wet stone.",
+  "desc": [
+    {
+      "text": "The cooler, the churn, the cheese press and the crocks."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e0dcc8",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#9a8a70",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#6a5a48",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#6a5a48",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        1180,
+        120,
+        240,
+        180
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1192,
+        132,
+        216,
+        156
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "line": [
+        1300.0,
+        132,
+        1300.0,
+        288
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1192,
+        210.0,
+        1408,
+        210.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "rect": [
+        80,
+        460,
+        420,
+        300
+      ],
+      "fill": "#8a9aa0"
+    },
+    {
+      "rect": [
+        100,
+        480,
+        380,
+        120
+      ],
+      "fill": "#6a8aa0"
+    },
+    {
+      "rect": [
+        80,
+        430,
+        420,
+        40
+      ],
+      "fill": "#6a7a80"
+    },
+    {
+      "rect": [
+        620,
+        420,
+        120,
+        340
+      ],
+      "fill": "#8a6a48",
+      "r": 30
+    },
+    {
+      "rect": [
+        665,
+        340,
+        30,
+        90
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        860,
+        520,
+        280,
+        240
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        900,
+        420,
+        200,
+        100
+      ],
+      "fill": "#9a7a5a"
+    },
+    {
+      "rect": [
+        990,
+        330,
+        20,
+        100
+      ],
+      "fill": "#5a3a22"
+    },
+    {
+      "path": "M1260.0 620 Q1250.0 690.0 1270.0 720.0 L1330.0 720.0 Q1350.0 690.0 1340.0 620 Z",
+      "fill": "#b8a888"
+    },
+    {
+      "ellipse": [
+        1300,
+        620,
+        42.0,
+        10.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1256.0,
+        650.0,
+        88.0,
+        8.0
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M1398.0 640 Q1390.0 696.0 1406.0 720.0 L1454.0 720.0 Q1470.0 696.0 1462.0 640 Z",
+      "fill": "#b8a888"
+    },
+    {
+      "ellipse": [
+        1430,
+        640,
+        33.6,
+        8.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1394.8,
+        664.0,
+        70.4,
+        6.4
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        560,
+        160,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        560,
+        270,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "if": {
+        "flag": "gotSeparator"
+      },
+      "group": [
+        {
+          "rect": [
+            1180,
+            380,
+            120,
+            70
+          ],
+          "fill": "#b8b8b0"
+        },
+        {
+          "circle": [
+            1240,
+            360,
+            40
+          ],
+          "fill": "#c8c8c0"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cooler",
+      "name": "Stone Cooler",
+      "rect": [
+        70,
+        420,
+        440,
+        340
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "notElapsed": [
+                    "chillStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your milk sits in the cold running water. Goat cream rises slowly, in a thin layer, because the fat globules are small. It needs 48 to 72 hours."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "elapsed": [
+                    "chillStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has risen. Ready to skim."
+          },
+          {
+            "text": "A stone trough with spring water running through it, cold as January. Milk goes in here the moment it's strained."
+          }
+        ],
+        "use": [
+          {
+            "with": "milk",
+            "if": {
+              "flag": "dirtyMilk"
+            },
+            "text": "You set the pail in the cold water... and lean down to sniff. The milk smells of the barn. Bits of hay, a sourness. Bad hygiene at milking has spoiled it. Into the compost pail it goes.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "skill": "milking"
+              }
+            ]
+          },
+          {
+            "with": "milk",
+            "if": {
+              "elapsed": [
+                "milkedAt",
+                1
+              ]
+            },
+            "text": "You set it in the cold water... too late. It's been sitting warm too long, and it's turned. Milk has to be cooled right after milking.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "skill": "milking"
+              }
+            ]
+          },
+          {
+            "with": "milk",
+            "if": {
+              "flag": "milkChilling"
+            },
+            "text": "You've already got milk chilling. Skim that first."
+          },
+          {
+            "with": "milk",
+            "text": "You pour the strained milk into a deep crock and set it in the cold running water. It's chilled within the hour.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "set": "milkChilling"
+              },
+              {
+                "mark": "chillStart"
+              },
+              {
+                "skill": "milking"
+              }
+            ]
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "notFlag": "milkChilling"
+            },
+            "text": "Back into the cold it goes.",
+            "do": [
+              {
+                "take": "cold_milk"
+              },
+              {
+                "set": "milkChilling"
+              },
+              {
+                "mark": "chillStart"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "elapsed": [
+                    "chillStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The milk is chilled and the cream has risen. What do you want?",
+                  "options": [
+                    {
+                      "text": "Skim off the cream, and keep the skimmed milk too.",
+                      "then": [
+                        {
+                          "text": "You skim the thin layer of cream with a flat ladle into its own crock. Patience was the whole trick.",
+                          "do": [
+                            {
+                              "unset": "milkChilling"
+                            },
+                            {
+                              "give": "cream"
+                            },
+                            {
+                              "give": "cold_milk"
+                            },
+                            {
+                              "skill": "cream"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Take the whole milk as it is, for cheese or yogurt.",
+                      "then": [
+                        {
+                          "text": "You lift out the cold milk.",
+                          "do": [
+                            {
+                              "unset": "milkChilling"
+                            },
+                            {
+                              "give": "cold_milk"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "notFlag": "gotSeparator"
+                }
+              ]
+            },
+            "text": "You could take it, but the cream hasn't had time to rise. 48 to 72 hours, chilled. Unless you find a cream separator."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "flag": "gotSeparator"
+                }
+              ]
+            },
+            "text": "You run the cold milk through the hand-cranked separator. Cream spins out one spout, skimmed milk the other. No waiting.",
+            "do": [
+              {
+                "unset": "milkChilling"
+              },
+              {
+                "give": "cream"
+              },
+              {
+                "give": "cold_milk"
+              },
+              {
+                "skill": "cream"
+              }
+            ]
+          },
+          {
+            "text": "There's nothing chilling."
+          }
+        ]
+      }
+    },
+    {
+      "id": "churn",
+      "name": "Butter Churn",
+      "rect": [
+        600,
+        330,
+        160,
+        430
+      ],
+      "actions": {
+        "look": "A tall wooden dasher churn. Up, down, up, down, until the cream breaks.",
+        "use": [
+          {
+            "with": "cream",
+            "text": "You pour in the cream and work the dasher. Up, down, a long time, with {friend} trading off. Then the sound changes: a slosh, a thump. The butter has broken from the buttermilk. You wash it in cold water and press it.",
+            "do": [
+              {
+                "take": "cream"
+              },
+              {
+                "give": "butter"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "butter"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "yogurt",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Cultured butter: you'll churn the yogurt with water. What temperature water?",
+                  "options": [
+                    {
+                      "text": "Cold, around 60°F.",
+                      "then": [
+                        {
+                          "text": "You add cold water, around 60°F, and churn. The cultured butter gathers in tangy golden clumps. You wash and press it.",
+                          "do": [
+                            {
+                              "take": "yogurt"
+                            },
+                            {
+                              "give": "butter"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "butter"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Warm, to speed it up.",
+                      "then": [
+                        {
+                          "text": "The butterfat goes soft and greasy and won't gather. You've made warm, sad yogurt soup. Next time: cold water, around 60°F.",
+                          "do": [
+                            {
+                              "take": "yogurt"
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Ice-cold, straight from the spring.",
+                      "then": [
+                        {
+                          "text": "Too cold. It churns and churns and never quite comes together. Around 60°F is the sweet spot.",
+                          "do": [
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "with": "cold_milk",
+            "text": "Cream goes in a churn. Milk needs to give up its cream first, in the cooler."
+          }
+        ]
+      }
+    },
+    {
+      "id": "press",
+      "name": "Cheese Press",
+      "rect": [
+        850,
+        320,
+        300,
+        440
+      ],
+      "actions": {
+        "look": "A cheese press: a mold, a follower board, a long lever with a stone weight. Rennet turns milk to curd; the press turns curd to cheese.",
+        "make": [
+          {
+            "if": {
+              "not": {
+                "has": [
+                  "cold_milk",
+                  "rennet"
+                ]
+              }
+            },
+            "text": "You need chilled milk and rennet."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Milk and rennet. How do you make the cheese?",
+                  "options": [
+                    {
+                      "text": "Warm the milk gently, stir in the rennet, let it set firm. Cut the curd, drain the whey, salt, pack it into the mold, and press it with the weighted lever.",
+                      "then": [
+                        {
+                          "text": "You and {friend} warm the milk, stir in the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt it, mold it, and press. By morning: a pale wheel. It will age in the cellar into a wild cheese for winter.",
+                          "do": [
+                            {
+                              "take": "cold_milk"
+                            },
+                            {
+                              "give": "cheese"
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": [
+                                "cheese",
+                                "rennet"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Boil the milk hard first, then add rennet.",
+                      "then": [
+                        {
+                          "text": "Boiled, the milk won't set properly. You get a soft, crumbly mess that won't hold a shape. Gentle warmth, not a boil.",
+                          "do": [
+                            {
+                              "take": "cold_milk"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "Use Make on the press when you have chilled milk and rennet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crocks",
+      "name": "Crocks",
+      "rect": [
+        1230,
+        560,
+        280,
+        200
+      ],
+      "actions": {
+        "look": "Stoneware crocks, washed and waiting. One for eggs, one for kraut, one for butter.",
+        "take": [
+          {
+            "if": {
+              "has": "crock"
+            },
+            "text": "You have a crock already."
+          },
+          {
+            "text": "You heft a stoneware crock. It's heavy.",
+            "do": [
+              {
+                "give": "crock"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "barn",
+      "label": "Back to the barn"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Goat cream takes its time. Small fat globules. 48 to 72 hours in the cold, then skim.\""
+    },
+    {
+      "if": {
+        "notFlag": "gotSeparator"
+      },
+      "text": "\"If you ever find a cream separator, it saves days. I'd check the hay loft.\""
+    },
+    {
+      "text": "\"Butter from cream, or culture the milk into yogurt and churn it with water around 60 degrees.\""
+    },
+    {
+      "text": "\"Cheese needs rennet. Old way is the fourth stomach of a young ruminant.\""
+    }
+  ]
+}

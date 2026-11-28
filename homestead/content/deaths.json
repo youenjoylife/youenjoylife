@@ -17,16 +17,6 @@
       },
       {
         "rect": [
-          0,
-          260,
-          800,
-          160
-        ],
-        "fill": "#b8c4c8",
-        "r": 0
-      },
-      {
-        "rect": [
           150,
           240,
           500,
@@ -58,246 +48,6 @@
         "path": "M580 250 q-10 -40 -30 -60 M580 250 q10 -40 30 -50",
         "stroke": "#8a9aa8",
         "width": 6
-      },
-      {
-        "circle": [
-          100,
-          40,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          161,
-          77,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          222,
-          114,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          283,
-          151,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          344,
-          188,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          405,
-          45,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          466,
-          82,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          527,
-          119,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          588,
-          156,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          649,
-          193,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          710,
-          50,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          771,
-          87,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          132,
-          124,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          193,
-          161,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          254,
-          198,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          315,
-          55,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          376,
-          92,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          437,
-          129,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          498,
-          166,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          559,
-          203,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          620,
-          60,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          681,
-          97,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          742,
-          134,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          103,
-          171,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          164,
-          208,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          225,
-          65,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          286,
-          102,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          347,
-          139,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          408,
-          176,
-          3
-        ],
-        "fill": "#ffffff"
-      },
-      {
-        "circle": [
-          469,
-          213,
-          3
-        ],
-        "fill": "#ffffff"
       }
     ]
   },
@@ -334,31 +84,14 @@
           40
         ],
         "fill": "#5a4228"
-      },
-      {
-        "ellipse": [
-          340,
-          255,
-          50,
-          22
-        ],
-        "fill": "#7a6040"
-      },
-      {
-        "ellipse": [
-          460,
-          258,
-          60,
-          20
-        ],
-        "fill": "#4a3420"
       }
     ]
   },
   "wet_wood": {
     "title": "All Smoke",
     "joke": "You have made a lot of smoke and very little heat.",
-    "lesson": "Wet wood won't burn clean in a cookstove. Burn dry wood.",
+    "lesson": "Green, wet wood spends its heat boiling off its own water, and it fills the stovepipe with smoke and creosote. Burn dry, seasoned wood in the cookstove.",
+    "skill": "firewood",
     "art": [
       {
         "rect": [
@@ -379,13 +112,23 @@
         ],
         "fill": "#6a6a68",
         "opacity": 0.8
+      },
+      {
+        "rect": [
+          330,
+          250,
+          140,
+          120
+        ],
+        "fill": "#2a2a2e"
       }
     ]
   },
   "goats_in_garden": {
     "title": "Open Gate",
     "joke": "The goats are in the garden. The garden is in the goats.",
-    "lesson": "Close every gate behind you, every time.",
+    "lesson": "Close every gate behind you, every time. Goats find an open gate faster than you find your boots.",
+    "skill": "goats",
     "art": [
       {
         "rect": [
@@ -399,28 +142,38 @@
       },
       {
         "rect": [
+          100,
           200,
-          220,
-          120,
-          60
+          600,
+          40
+        ],
+        "fill": "#4a3424"
+      },
+      {
+        "ellipse": [
+          260,
+          240,
+          70,
+          36
         ],
         "fill": "#efe6d8"
       },
       {
-        "rect": [
-          480,
-          230,
-          120,
-          60
+        "ellipse": [
+          520,
+          250,
+          70,
+          36
         ],
-        "fill": "#efe6d8"
+        "fill": "#d8c8b0"
       }
     ]
   },
   "wrong_mushroom": {
     "title": "So Sure",
     "joke": "You were so sure. The forest was, too.",
-    "lesson": "Never eat a wild mushroom you can't positively identify. Learn with a local guide.",
+    "lesson": "Never eat a wild mushroom you can't positively identify. The book says to learn with a local guide.",
+    "skill": "mushroom_rule",
     "art": [
       {
         "rect": [
@@ -449,6 +202,117 @@
           40
         ],
         "fill": "#e8e0c8"
+      }
+    ]
+  },
+  "living_roof": {
+    "title": "Green Roof, Briefly",
+    "joke": "The roof was beautifully green. Then it was in the kitchen.",
+    "lesson": "A living roof adds 25-40 lbs per square foot when saturated. Build the structure for that load, and make the waterproofing (an EPDM membrane) your most careful layer.",
+    "skill": "living_roof",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#9aa6a8",
+        "r": 0
+      },
+      {
+        "poly": "200,300 400,180 600,300",
+        "fill": "#5a8a3a"
+      },
+      {
+        "rect": [
+          220,
+          300,
+          360,
+          90
+        ],
+        "fill": "#8a6a48"
+      },
+      {
+        "line": [
+          300,
+          260,
+          380,
+          380
+        ],
+        "stroke": "#3a2a1a",
+        "width": 8
+      }
+    ]
+  },
+  "downrange": {
+    "title": "Fetching Arrows",
+    "joke": "You went to collect your arrows. So did one of {friend}'s.",
+    "lesson": "Never walk downrange until every bow is down and everyone has agreed it's clear. Know what's behind your target, every time.",
+    "skill": "archery",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#c9a86a",
+        "r": 0
+      },
+      {
+        "circle": [
+          600,
+          200,
+          80
+        ],
+        "fill": "#efe6d0"
+      },
+      {
+        "circle": [
+          600,
+          200,
+          50
+        ],
+        "fill": "#c83a2a"
+      },
+      {
+        "circle": [
+          600,
+          200,
+          20
+        ],
+        "fill": "#efe6d0"
+      }
+    ]
+  },
+  "lye_eyes": {
+    "title": "A Splash",
+    "joke": "The lye water was clear, calm, and very much not water.",
+    "lesson": "Lye from wood ash is caustic. Pour slowly, away from your face, and keep clean water close by to rinse skin.",
+    "skill": "nixtamal",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#c8c0a8",
+        "r": 0
+      },
+      {
+        "rect": [
+          300,
+          200,
+          200,
+          160
+        ],
+        "fill": "#e8e0b8",
+        "opacity": 0.8
       }
     ]
   }

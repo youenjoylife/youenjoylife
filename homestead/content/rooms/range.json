@@ -1,0 +1,456 @@
+{
+  "id": "range",
+  "name": "Trapping and Archery Range",
+  "first": "A long mown lane ending in straw bales with a painted target, a steep earthen backstop behind them. A rack for bows. A board of the old keeper's rules, carved: KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE.",
+  "desc": [
+    {
+      "text": "The bow rack, the lane, the target bales, and the rules board."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e8dec6",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d4dedc",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,360 140,260 260,320 420,210 560,300 700,230 860,310 1010,200 1180,290 1330,220 1536,300 1536,480 0,480",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,440 200,340 380,400 620,330 860,410 1100,350 1320,420 1536,360 1536,560 0,560",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "rect": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "fill": "#c0a468",
+      "r": 0
+    },
+    {
+      "path": "M0 550 Q400 510 800 560 T1536 540 L1536 610 L0 610 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        1100,
+        480,
+        200,
+        200
+      ],
+      "fill": "#d8b860"
+    },
+    {
+      "circle": [
+        1200,
+        560,
+        70
+      ],
+      "fill": "#efe6d0"
+    },
+    {
+      "circle": [
+        1200,
+        560,
+        46
+      ],
+      "fill": "#c83a2a"
+    },
+    {
+      "circle": [
+        1200,
+        560,
+        20
+      ],
+      "fill": "#efe6d0"
+    },
+    {
+      "rect": [
+        1080,
+        680,
+        240,
+        30
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        120,
+        420,
+        160,
+        340
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "line": [
+        160,
+        440,
+        170,
+        740
+      ],
+      "stroke": "#8a5a30",
+      "width": 12
+    },
+    {
+      "line": [
+        600,
+        800,
+        1100,
+        640
+      ],
+      "stroke": "#8a7a4a",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "path": "M0 640 l-8 -26 M0 640 l2 -32 M0 640 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 737 l-8 -26 M211 737 l2 -32 M211 737 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 834 l-8 -26 M422 834 l2 -32 M422 834 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 931 l-8 -26 M633 931 l2 -32 M633 931 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 668 l-8 -26 M844 668 l2 -32 M844 668 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 765 l-8 -26 M1055 765 l2 -32 M1055 765 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 862 l-8 -26 M1266 862 l2 -32 M1266 862 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 959 l-8 -26 M1477 959 l2 -32 M1477 959 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 696 l-8 -26 M152 696 l2 -32 M152 696 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 793 l-8 -26 M363 793 l2 -32 M363 793 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 890 l-8 -26 M574 890 l2 -32 M574 890 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 987 l-8 -26 M785 987 l2 -32 M785 987 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 724 l-8 -26 M996 724 l2 -32 M996 724 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 821 l-8 -26 M1207 821 l2 -32 M1207 821 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 918 l-8 -26 M1418 918 l2 -32 M1418 918 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 655 l-8 -26 M93 655 l2 -32 M93 655 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 752 l-8 -26 M304 752 l2 -32 M304 752 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 849 l-8 -26 M515 849 l2 -32 M515 849 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 946 l-8 -26 M726 946 l2 -32 M726 946 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 683 l-8 -26 M937 683 l2 -32 M937 683 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1148 780 l-8 -26 M1148 780 l2 -32 M1148 780 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1359 877 l-8 -26 M1359 877 l2 -32 M1359 877 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M34 974 l-8 -26 M34 974 l2 -32 M34 974 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M245 711 l-8 -26 M245 711 l2 -32 M245 711 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M456 808 l-8 -26 M456 808 l2 -32 M456 808 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M667 905 l-8 -26 M667 905 l2 -32 M667 905 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "rack",
+      "name": "Bow Rack",
+      "rect": [
+        110,
+        400,
+        190,
+        380
+      ],
+      "actions": {
+        "look": "A recurve bow, a quiver of arrows, an arm guard.",
+        "take": [
+          {
+            "if": {
+              "has": "bow"
+            },
+            "text": "You have the bow."
+          },
+          {
+            "text": "You take down the bow and quiver.",
+            "do": [
+              {
+                "give": "bow"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "target",
+      "name": "Target Bales",
+      "rect": [
+        1080,
+        460,
+        260,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "archeryReady"
+            },
+            "text": "Your arrows land in a tight group, a hand's width. Practice has made it boring. Good."
+          },
+          {
+            "text": "Straw bales, a painted target, the earthen backstop behind. A safe place for a miss."
+          }
+        ],
+        "use": [
+          {
+            "with": "bow",
+            "if": {
+              "flag": "archeryReady"
+            },
+            "text": "Your groups are tight. You're ready, and you keep practicing anyway."
+          },
+          {
+            "with": "bow",
+            "if": {
+              "count": [
+                "practice",
+                ">=",
+                2
+              ]
+            },
+            "text": "Your third session. The arrows land in a group you could cover with a hand. It's become boring. Good. You're ready for a clean shot.",
+            "do": [
+              {
+                "inc": "practice"
+              },
+              {
+                "set": "archeryReady"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "archery"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "bow",
+            "text": "You shoot until your fingers ache. The group is tightening, but some arrows still wander. More practice.",
+            "do": [
+              {
+                "inc": "practice"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrows",
+      "name": "Arrows in the Bales",
+      "rect": [
+        1100,
+        480,
+        200,
+        120
+      ],
+      "actions": {
+        "look": "Your arrows bristle from the bales.",
+        "take": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "{Friend} is still at the line with an arrow on the string. How do you get yours?",
+                "options": [
+                  {
+                    "text": "Call \"Bows down?\", wait until {friend} has lowered and unstrung, and agree it's clear, then walk down together.",
+                    "then": [
+                      {
+                        "text": "\"Bows down,\" says {friend}, setting the bow on the rack. You walk down together and pull your arrows.",
+                        "do": [
+                          {
+                            "skill": "archery"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Just jog down quick. They know you're going.",
+                    "then": [
+                      {
+                        "do": [
+                          {
+                            "die": "downrange"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "if": {
+        "all": [
+          {
+            "count": [
+              "practice",
+              ">=",
+              1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "rules",
+      "name": "Rules Board",
+      "rect": [
+        400,
+        360,
+        300,
+        140
+      ],
+      "actions": {
+        "look": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. And at the bottom, newer: \"Trapping: check the law where you are, check traps daily, kill clean.\""
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Back to the land"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Nobody goes downrange till every bow is down. I mean it.\""
+    },
+    {
+      "text": "\"Practice until it's boring. A clean shot is the whole point.\""
+    },
+    {
+      "text": "\"Early fall, at dawn on the deer trail, if we're ready.\""
+    }
+  ]
+}

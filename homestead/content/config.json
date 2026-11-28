@@ -1,10 +1,10 @@
 {
   "title": "Homestead Gate",
   "subtitle": "A season on a foothill homestead, after the lights go out",
-  "credit": "Every skill in this game comes from \"Doing It With Your Best Friend\" by Yoshua Greenfield, You Enjoy Life Homestead, Boulder County foothills.",
-  "saveKey": "homestead_gate_v1",
+  "credit": "Every skill in this game is drawn from \"Doing It With Your Best Friend\" by Yoshua Greenfield, You Enjoy Life Homestead, Boulder County foothills. Notebook pages marked with a dot are general practice awaiting the book's own words.",
+  "saveKey": "homestead_gate_v2",
   "start": "gate",
-  "demo": true,
+  "demo": false,
   "phases": [
     "Late Spring",
     "Early Summer",
@@ -23,34 +23,34 @@
   ],
   "phaseText": [
     "",
-    "The last frost has passed. Late May is behind you, and tender plants can go out.",
-    "Long days. The ditch runs low in the afternoons and the hills go gold.",
-    "The nights are cooling. Gardens up here start thinking about the end.",
-    "Early October is close. The soil is cooling. It's garlic weather, and time to bring things in.",
+    "Late May is behind you. The last frost has passed, and tender plants can go out.",
+    "Long, hot days. Afternoon thunderheads build over the peaks. Hail weather.",
+    "The nights are cooling. Everything that's going to ripen is racing to do it.",
+    "Early October is near. The soil is cooling. It's garlic weather, and time to bring everything in.",
     "The first hard frost. Whatever isn't in by now belongs to winter."
   ],
   "ticksPerPhase": 14,
   "daysPerTick": 2,
-  "travelTime": 0.5,
+  "travelTime": 0.25,
   "inventorySlots": 12,
   "meters": {
     "food": {
       "label": "Food Stores",
       "max": 10,
-      "start": 1,
-      "tip": "What's put by for winter."
+      "start": 0,
+      "tip": "What's put by in the cellar for winter."
     },
     "water": {
       "label": "Water",
       "max": 10,
-      "start": 3,
-      "tip": "Water stored and flowing."
+      "start": 1,
+      "tip": "Water secured for winter: a sound cistern, a clean spring, full crocks."
     },
     "warmth": {
       "label": "Warmth",
       "max": 10,
       "start": 0,
-      "tip": "Firewood, a laid fire, a tight house."
+      "tip": "Dry wood stacked, walls finished, a winter fire laid."
     },
     "spirit": {
       "label": "Spirit",
@@ -69,11 +69,44 @@
       "winterFireLaid"
     ],
     "flagLabels": {
-      "winterFireLaid": "A winter fire laid"
+      "winterFireLaid": "A winter fire laid in the cookstove"
     },
     "friend": true
   },
   "bonusEndings": [
+    {
+      "title": "Forager",
+      "skills": [
+        "forage_greens",
+        "forage_berries",
+        "mushroom_rule",
+        "cattail"
+      ]
+    },
+    {
+      "title": "Cheesemaker",
+      "skills": [
+        "milking",
+        "cream",
+        "butter",
+        "rennet",
+        "cheese"
+      ]
+    },
+    {
+      "title": "Builder",
+      "skills": [
+        "jar_test",
+        "cob",
+        "living_roof"
+      ]
+    },
+    {
+      "title": "Keeper of the Calendar",
+      "skills": [
+        "calendar"
+      ]
+    },
     {
       "title": "Keeper of the Pile",
       "skills": [
@@ -83,40 +116,1563 @@
         "compost_smell",
         "compost_finished"
       ]
-    },
-    {
-      "title": "Gardener of the Short Season",
-      "skills": [
-        "seed_sequence",
-        "garlic",
-        "potato_curing",
-        "squash_onions"
-      ]
     }
   ],
   "endings": {
     "win": {
       "title": "The First Snow",
+      "art": [
+        {
+          "rect": [
+            0,
+            0,
+            1536,
+            1024
+          ],
+          "fill": "#dfe3e8",
+          "r": 0
+        },
+        {
+          "rect": [
+            0,
+            0,
+            1536,
+            420
+          ],
+          "fill": "#c8d2dc",
+          "opacity": 0.8,
+          "r": 0
+        },
+        {
+          "poly": "0,370 140,270 260,330 420,220 560,310 700,240 860,320 1010,210 1180,300 1330,230 1536,310 1536,490 0,490",
+          "fill": "#9aa6a8",
+          "opacity": 0.75
+        },
+        {
+          "poly": "0,450 200,350 380,410 620,340 860,420 1100,360 1320,430 1536,370 1536,570 0,570",
+          "fill": "#8f9a6e",
+          "opacity": 0.85
+        },
+        {
+          "rect": [
+            0,
+            560,
+            1536,
+            464
+          ],
+          "fill": "#eef2f5",
+          "r": 0
+        },
+        {
+          "path": "M520 820 Q520 600 700 580 Q880 600 880 820 Z",
+          "fill": "#b0785a"
+        },
+        {
+          "path": "M600 820 Q600 690 700 680 Q800 690 800 820 Z",
+          "fill": "#3a2a1c"
+        },
+        {
+          "ellipse": [
+            700,
+            760,
+            60,
+            30
+          ],
+          "fill": "#e89a3a",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            700,
+            740,
+            30,
+            26
+          ],
+          "fill": "#f4c45a",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            440,
+            760,
+            40
+          ],
+          "fill": "#6a4a3a"
+        },
+        {
+          "rect": [
+            410,
+            790,
+            60,
+            110
+          ],
+          "fill": "#5a6a4a",
+          "r": 20
+        },
+        {
+          "circle": [
+            960,
+            760,
+            40
+          ],
+          "fill": "#8a5a3a"
+        },
+        {
+          "rect": [
+            930,
+            790,
+            60,
+            110
+          ],
+          "fill": "#7a4a3a",
+          "r": 20
+        },
+        {
+          "circle": [
+            0,
+            0,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            131,
+            71,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            262,
+            142,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            393,
+            213,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            524,
+            284,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            355,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            786,
+            426,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            917,
+            497,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1048,
+            568,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            639,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1310,
+            710,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1441,
+            21,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            36,
+            92,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            167,
+            163,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            298,
+            234,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            429,
+            305,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            560,
+            376,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            691,
+            447,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            822,
+            518,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            953,
+            589,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1084,
+            660,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1215,
+            731,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1346,
+            42,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1477,
+            113,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            72,
+            184,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            203,
+            255,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            334,
+            326,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            465,
+            397,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            596,
+            468,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            727,
+            539,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            858,
+            610,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            989,
+            681,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1120,
+            752,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1251,
+            63,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1382,
+            134,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1513,
+            205,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            108,
+            276,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            239,
+            347,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            418,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            501,
+            489,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            632,
+            560,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            631,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            894,
+            702,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1025,
+            13,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1156,
+            84,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            155,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1418,
+            226,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            13,
+            297,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            144,
+            368,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            439,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            406,
+            510,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            537,
+            581,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            668,
+            652,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            799,
+            723,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            34,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1061,
+            105,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1192,
+            176,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1323,
+            247,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1454,
+            318,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            49,
+            389,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            180,
+            460,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            311,
+            531,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            442,
+            602,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            573,
+            673,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            704,
+            744,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            835,
+            55,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            966,
+            126,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1097,
+            197,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1228,
+            268,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1359,
+            339,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        }
+      ],
       "text": [
-        "The first snow falls slow and fat. You and {friend} sit by the cob oven, bread cooling between you, the cellar full behind you.",
-        "Winter came, the way it always does. This year it found you ready."
+        "The first snow comes in the evening, slow and fat, the kind that hushes everything.",
+        "You and {friend} sit on the bench by the cob oven, bread cooling between you. Behind you the cellar is full: cured potatoes in their bins, crocks of eggs and kraut, cheese on the shelf, wood stacked dry under the eaves, a fire laid and waiting in the cookstove.",
+        "The land kept its own calendar all year. This time, you kept it too."
       ]
     },
     "lose": {
       "title": "Frost, Too Soon",
+      "art": [
+        {
+          "rect": [
+            0,
+            0,
+            1536,
+            1024
+          ],
+          "fill": "#dfe3e8",
+          "r": 0
+        },
+        {
+          "rect": [
+            0,
+            0,
+            1536,
+            420
+          ],
+          "fill": "#c8d2dc",
+          "opacity": 0.8,
+          "r": 0
+        },
+        {
+          "poly": "0,370 140,270 260,330 420,220 560,310 700,240 860,320 1010,210 1180,300 1330,230 1536,310 1536,490 0,490",
+          "fill": "#9aa6a8",
+          "opacity": 0.75
+        },
+        {
+          "poly": "0,450 200,350 380,410 620,340 860,420 1100,360 1320,430 1536,370 1536,570 0,570",
+          "fill": "#8f9a6e",
+          "opacity": 0.85
+        },
+        {
+          "rect": [
+            0,
+            560,
+            1536,
+            464
+          ],
+          "fill": "#eef2f5",
+          "r": 0
+        },
+        {
+          "path": "M520 820 Q520 600 700 580 Q880 600 880 820 Z",
+          "fill": "#b0785a"
+        },
+        {
+          "path": "M600 820 Q600 690 700 680 Q800 690 800 820 Z",
+          "fill": "#3a2a1c"
+        },
+        {
+          "ellipse": [
+            700,
+            760,
+            60,
+            30
+          ],
+          "fill": "#e89a3a",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            700,
+            740,
+            30,
+            26
+          ],
+          "fill": "#f4c45a",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            440,
+            760,
+            40
+          ],
+          "fill": "#6a4a3a"
+        },
+        {
+          "rect": [
+            410,
+            790,
+            60,
+            110
+          ],
+          "fill": "#5a6a4a",
+          "r": 20
+        },
+        {
+          "circle": [
+            960,
+            760,
+            40
+          ],
+          "fill": "#8a5a3a"
+        },
+        {
+          "rect": [
+            930,
+            790,
+            60,
+            110
+          ],
+          "fill": "#7a4a3a",
+          "r": 20
+        },
+        {
+          "circle": [
+            0,
+            0,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            131,
+            71,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            262,
+            142,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            393,
+            213,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            524,
+            284,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            355,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            786,
+            426,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            917,
+            497,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1048,
+            568,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            639,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1310,
+            710,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1441,
+            21,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            36,
+            92,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            167,
+            163,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            298,
+            234,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            429,
+            305,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            560,
+            376,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            691,
+            447,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            822,
+            518,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            953,
+            589,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1084,
+            660,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1215,
+            731,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1346,
+            42,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1477,
+            113,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            72,
+            184,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            203,
+            255,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            334,
+            326,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            465,
+            397,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            596,
+            468,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            727,
+            539,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            858,
+            610,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            989,
+            681,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1120,
+            752,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1251,
+            63,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1382,
+            134,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1513,
+            205,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            108,
+            276,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            239,
+            347,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            418,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            501,
+            489,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            632,
+            560,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            631,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            894,
+            702,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1025,
+            13,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1156,
+            84,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            155,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1418,
+            226,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            13,
+            297,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            144,
+            368,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            439,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            406,
+            510,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            537,
+            581,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            668,
+            652,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            799,
+            723,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            34,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1061,
+            105,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1192,
+            176,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1323,
+            247,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1454,
+            318,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            49,
+            389,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            180,
+            460,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            311,
+            531,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            442,
+            602,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            573,
+            673,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            704,
+            744,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            835,
+            55,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            966,
+            126,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1097,
+            197,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1228,
+            268,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1359,
+            339,
+            5
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.9
+        }
+      ],
       "text": [
-        "The frost comes in the night, silver on everything. The cellar shelves are thin.",
+        "The frost comes in the night, silver on everything. The cellar shelves are thin, and the woodpile is short.",
         "The land isn't angry. It just keeps its own calendar. Next year you'll start earlier, and you'll start together."
       ]
     },
     "demo": {
       "title": "First Frost",
       "text": [
-        "Frost silvers the beds. This is as far as this early build goes: the Gate, the Compost Yard and the Garden.",
-        "The full game adds the land, the animals, the dairy, the cellar and the fire, everything you need to meet winter properly. Here is how your stores stand."
+        "This is as far as this build goes."
       ]
     }
   },
+  "events": [
+    {
+      "id": "hail",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "hailCover"
+          }
+        ]
+      },
+      "text": "<span class=\"down\">A green-black sky, a rising wind, then hail: white marbles bouncing off the beds for ten long minutes. Your tomatoes are shredded. Most will come back, but you've lost weeks of fruit.</span> Hail cloth would have saved them.",
+      "do": [
+        {
+          "set": "hailHit"
+        }
+      ]
+    },
+    {
+      "id": "hailSaved",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "flag": "hailCover"
+          }
+        ]
+      },
+      "text": "Hail hammers the valley one afternoon, white marbles bouncing off the hail cloth. Under it, your tomatoes barely notice.",
+      "do": [
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "chinook",
+      "if": {
+        "phase": "Early Fall"
+      },
+      "text": "A chinook roars down off the peaks overnight, warm and wild, rattling every loose board on the place. By morning it's gone. Anything not tied down is in the next county.",
+      "do": []
+    }
+  ],
   "verbs": [
     {
       "id": "look",
@@ -220,11 +1776,42 @@
       ]
     }
   ],
-  "friendUse": {},
+  "friendUse": {
+    "tomatoes": [
+      {
+        "text": "You split a tomato with {friend}, juice running down both your wrists.",
+        "do": [
+          {
+            "take": "tomatoes"
+          },
+          {
+            "meter": {
+              "spirit": 1
+            }
+          }
+        ]
+      }
+    ],
+    "bread": [
+      {
+        "text": "You tear the loaf in half and hand {friend} the bigger piece. Neither of you talks for a while.",
+        "do": [
+          {
+            "take": "bread"
+          },
+          {
+            "meter": {
+              "spirit": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
   "intro": [
     "You wake at the edge of a small foothill homestead. Grass, dew, a dirt road. Somewhere below, the town has gone quiet: no engines, no hum, no lights.",
     "Nobody is coming. That's all right. The land has everything you need, if you learn to read it.",
-    "The season is the clock. It's late spring now, and every skill you learn pushes winter back a little further."
+    "The season is the clock. It's late spring now. Before the first frost you'll need food put by, water secured, wood and walls for warmth, a winter fire laid, and someone beside you. Every skill you learn pushes winter back a little further."
   ],
   "introArt": [
     {
@@ -362,11 +1949,12 @@
   ],
   "help": [
     "<b>Pick a verb, then a thing.</b> Look, Take, Use, Open, Close, Speak, Eat, Make. Tap a verb, then tap something in the scene or in your pack.",
-    "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on.",
-    "<b>Make</b> on a place (a compost bay, a potting bench) to work there, or on an item to craft with what you carry.",
-    "<b>Your pack holds 12 slots.</b> Heavy things, like a full bucket, take two.",
-    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with winter stores put by.",
-    "<b>Speak to your best friend</b> often. Some jobs only work with two people.",
-    "The game saves whenever you enter a new place, and you can save anytime from the Menu. If you die, you go back to your last save."
+    "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on. Use an item on your friend to share it.",
+    "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
+    "<b>Your pack holds 12 slots.</b> Heavy things take two. To set something down, choose Take and tap the item in your pack. It waits in a pile in that room until you come back for it.",
+    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with winter stores put by: Food Stores, Water and Warmth, a winter fire laid, and your best friend.",
+    "<b>Speak to your best friend</b> in every room. They know things, they hand you things, and some jobs only work with two people.",
+    "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
+    "The game saves whenever you enter a new place, and anytime from the Menu. If you die, you go back to your last save."
   ]
 }

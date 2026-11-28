@@ -1255,6 +1255,31 @@
         ],
         "use": [
           {
+            "with": "hailcloth",
+            "if": {
+              "flag": "tomatoesPlanted"
+            },
+            "text": "You bend the hoops over the tomato bed and stretch the hail cloth across, pinning the edges with rocks. Light and rain get through. Stones won't.",
+            "do": [
+              {
+                "take": "hailcloth"
+              },
+              {
+                "set": "hailCover"
+              },
+              {
+                "skill": "hail"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "hailcloth",
+            "text": "Plant the tomatoes first, then cover them."
+          },
+          {
             "with": "compost_bucket",
             "if": {
               "flag": "bedsAmended"
@@ -1438,10 +1463,42 @@
                 },
                 {
                   "notFlag": "tomatoesPicked"
+                },
+                {
+                  "flag": "hailHit"
                 }
               ]
             },
-            "text": "Basket after basket. The compost paid you back.",
+            "text": "You pick what the hail left. A thin harvest.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                }
+              ]
+            },
+            "text": "Basket after basket. You eat your fill, and simmer the rest down into sauce for the cellar shelves. The compost paid you back.",
             "do": [
               {
                 "set": "tomatoesPicked"
@@ -1752,15 +1809,13 @@
             "text": "Not yet. They'll keep ripening on the vine."
           },
           {
-            "text": "You and {friend} haul in the winter squash, one heavy armload after another, before the hard freeze can touch them.",
+            "text": "You and {friend} cut the winter squash from the vines, leaving a short stem on each, before the hard freeze can touch them. They're heavy. They'll keep on a cellar shelf.",
             "do": [
               {
                 "set": "squashIn"
               },
               {
-                "meter": {
-                  "food": 2
-                }
+                "give": "squash"
               },
               {
                 "clock": 0.5
@@ -1903,24 +1958,16 @@
                     "cureStart",
                     5
                   ]
-                },
-                {
-                  "notFlag": "potatoesStored"
                 }
               ]
             },
-            "text": "You carry the cured potatoes to the coolest corner you can find. They'll keep.",
+            "text": "Ten to fourteen days in the warm dark, and the skins have set. You gather the cured potatoes. They belong in a cool cellar bin now.",
             "do": [
-              {
-                "set": "potatoesStored"
-              },
               {
                 "unset": "curing"
               },
               {
-                "meter": {
-                  "food": 3
-                }
+                "give": "cured_potatoes"
               },
               {
                 "skill": "potato_curing"
@@ -1938,24 +1985,16 @@
                     "onionStart",
                     4
                   ]
-                },
-                {
-                  "notFlag": "onionsStored"
                 }
               ]
             },
-            "text": "You braid the cured onions and hang them to store.",
+            "text": "The necks are dry and papery. You braid the cured onions. They'll hang in the cellar.",
             "do": [
-              {
-                "set": "onionsStored"
-              },
               {
                 "unset": "onionsDrying"
               },
               {
-                "meter": {
-                  "food": 1
-                }
+                "give": "cured_onions"
               },
               {
                 "skill": "squash_onions"
@@ -2079,9 +2118,200 @@
           }
         ]
       }
+    },
+    {
+      "id": "hailroll",
+      "name": "Roll of Hail Cloth",
+      "rect": [
+        1340,
+        440,
+        120,
+        60
+      ],
+      "actions": {
+        "look": "A roll of tough mesh and a bundle of wire hoops, hanging on the shed wall. The old keeper's note pinned to it: HAIL COUNTRY.",
+        "take": {
+          "text": "You take the hail cloth and hoops.",
+          "do": [
+            {
+              "set": "gotHail"
+            },
+            {
+              "give": "hailcloth"
+            }
+          ]
+        }
+      },
+      "if": {
+        "notFlag": "gotHail"
+      }
+    },
+    {
+      "id": "cabbage",
+      "name": "Cabbage Row",
+      "rect": [
+        690,
+        860,
+        330,
+        110
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "gotCabbage"
+            },
+            "text": "Picked."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Cabbages, still loosening their outer leaves."
+          },
+          {
+            "text": "Dense, squeaky heads of cabbage. Kraut waiting to happen."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "gotCabbage"
+            },
+            "text": "Already picked."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Not yet. Let them firm up."
+          },
+          {
+            "text": "You cut two dense heads.",
+            "do": [
+              {
+                "set": "gotCabbage"
+              },
+              {
+                "give": "cabbage"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "if": {
+            "notFlag": "gotCabbage"
+          },
+          "group": [
+            {
+              "circle": [
+                720,
+                930,
+                26
+              ],
+              "fill": "#9ac27a"
+            },
+            {
+              "circle": [
+                780,
+                930,
+                26
+              ],
+              "fill": "#9ac27a"
+            },
+            {
+              "circle": [
+                840,
+                930,
+                26
+              ],
+              "fill": "#9ac27a"
+            },
+            {
+              "circle": [
+                900,
+                930,
+                26
+              ],
+              "fill": "#9ac27a"
+            },
+            {
+              "circle": [
+                960,
+                930,
+                26
+              ],
+              "fill": "#9ac27a"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "herbbed",
+      "name": "Herb Bed",
+      "rect": [
+        40,
+        470,
+        230,
+        80
+      ],
+      "actions": {
+        "look": "Calendula, mint and yarrow along the cold frame's sunny side.",
+        "take": [
+          {
+            "if": {
+              "has": "herbs"
+            },
+            "text": "You've got a bundle already."
+          },
+          {
+            "text": "You cut a bundle of calendula, mint and yarrow.",
+            "do": [
+              {
+                "give": "herbs"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            90,
+            520,
+            40,
+            22
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "circle": [
+            150,
+            512,
+            12
+          ],
+          "fill": "#e8a030"
+        },
+        {
+          "ellipse": [
+            210,
+            520,
+            40,
+            20
+          ],
+          "fill": "#7aa85a"
+        }
+      ]
     }
   ],
   "exits": [
+    {
+      "to": "land",
+      "label": "Back to the land"
+    },
     {
       "to": "compost",
       "label": "Up to the compost yard"
@@ -2090,6 +2320,9 @@
   "friend": [
     {
       "text": "\"Seed starting, bumping up, hardening off, transplanting. In that order. And nothing tender goes out before late May. Not up here.\""
+    },
+    {
+      "text": "\"Hail cloth on the tomatoes before High Summer. Afternoon storms up here come out of nowhere.\""
     },
     {
       "text": "\"Soil here is alkaline. Compost is how we argue with it.\""

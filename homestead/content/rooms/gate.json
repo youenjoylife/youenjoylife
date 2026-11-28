@@ -730,8 +730,8 @@
   ],
   "exits": [
     {
-      "to": "compost",
-      "label": "Up the path",
+      "to": "land",
+      "label": "Through the gate",
       "if": {
         "flag": "gateOpen"
       },

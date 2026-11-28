@@ -135,6 +135,7 @@ function apply(k, v) {
     case 'go': enter(v); break;
     case 'choice': G.ui.choice = v; break;
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
+    case 'pickup': pickUp(v); break;
     case 'end': G.ui.overlay = { kind: 'end' }; break;
     default: console.warn('Unknown effect', k);
   }
@@ -188,7 +189,36 @@ function runAll(rules) {
 
 /* ---------------- rooms ---------------- */
 function room(id = G.S.room) { return G.C.rooms[id]; }
-function hotspots(r = room()) { return (r.hotspots || []).filter((h) => test(h.if)); }
+const PILE_ID = '_pile';
+function pileItems(id = G.S.room) { return ((G.S.dropped || {})[id] || []); }
+function hotspots(r = room()) {
+  const list = (r.hotspots || []).filter((h) => test(h.if));
+  if (r.id === G.S.room && pileItems(r.id).length) {
+    list.push({ id: PILE_ID, name: 'Things you set down', rect: [1250, 880, 270, 130],
+      art: [{ ellipse: [1385, 960, 120, 34], fill: '#8a6a48', opacity: 0.85 }, { ellipse: [1340, 935, 46, 30], fill: '#a8885a' }, { ellipse: [1420, 930, 40, 32], fill: '#7a5a3a' }] });
+  }
+  return list;
+}
+function setDown(id) {
+  drop(id);
+  const d = (G.S.dropped = G.S.dropped || {});
+  (d[G.S.room] = d[G.S.room] || []).push(id);
+  say(`You set the ${item(id).name.toLowerCase()} down here. It'll be waiting in the pile.`);
+}
+function pickUp(id) {
+  const list = pileItems();
+  const i = list.indexOf(id);
+  if (i < 0) return;
+  const before = G.S.inv.length;
+  give(id);
+  if (G.S.inv.length > before || has(id)) list.splice(i, 1);
+}
+function pileAction(verb) {
+  const items = pileItems();
+  if (verb === 'take' || verb === 'open') {
+    G.ui.choice = { prompt: 'Pick up what?', options: items.map((id) => ({ text: item(id).name, echo: false, then: [{ do: [{ pickup: id }] }] })).concat([{ text: 'Leave it all here.', echo: false, then: [{ text: 'You leave the pile where it is.' }] }]) };
+  } else say(`Your things, set down here: ${items.map((id) => item(id).name.toLowerCase()).join(', ')}.`);
+}
 function exits(r = room()) { return (r.exits || []).filter((e) => test(e.show)); }
 function enter(id) {
   const r = room(id);
@@ -211,7 +241,19 @@ function dflt(verb, name) {
 
 /* ---------------- actions ---------------- */
 function begin() { G.out = []; }
+function checkEvents() {
+  for (const ev of cfg().events || []) {
+    G.S.fired = G.S.fired || {};
+    if (G.S.fired[ev.id]) continue;
+    if (ev.room && ev.room !== G.S.room) continue;
+    if (!test(ev.if)) continue;
+    G.S.fired[ev.id] = true;
+    if (ev.text) say(ev.text);
+    run(ev.do);
+  }
+}
 function finish() {
+  if (G.S && !G.ui.overlay) checkEvents();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
   render();
@@ -221,6 +263,10 @@ function actHotspot(id) {
   const h = hotspots().find((x) => x.id === id);
   if (!h) return;
   begin();
+  if (id === PILE_ID) {
+    if (G.ui.verb === 'use' && G.ui.sel) { const it = G.ui.sel; G.ui.sel = null; setDown(it); } else pileAction(G.ui.verb);
+    return finish();
+  }
   const verb = G.ui.verb;
   const sel = G.ui.sel;
   G.ui.sel = null;
@@ -256,7 +302,7 @@ function actItem(id) {
   } else if (verb === 'make') {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
-    say(`The ${it.name.toLowerCase()} is already with you.`);
+    setDown(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));
   finish();
 }
@@ -313,6 +359,8 @@ function actExit(to) {
   const e = exits().find((x) => x.to === to);
   if (!e) return finish();
   if (!test(e.if)) { say(e.blocked || 'You can\'t go that way yet.'); return finish(); }
+  runAll(room().onLeave);
+  if (G.ui.overlay && G.ui.overlay.kind === 'death') return finish();
   if (e.text) say(e.text);
   run(e.do);
   enter(to);

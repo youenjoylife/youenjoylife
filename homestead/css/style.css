@@ -162,3 +162,5 @@ img.paint { object-fit: cover; }
   .nb { grid-template-columns: minmax(0, 1fr); }
   .nb nav { max-height: 28vh; }
 }
+.src.general { color: var(--rust); }
+.nb-l small { color: var(--rust); }

@@ -90,6 +90,19 @@ Several keys in one object must **all** be true.
 
 `{friend}` and `{Friend}` in any text become your friend's name.
 
+## Rooms can react when you leave, and the world has events
+
+- `"onLeave": [rules]` on a room runs every matching rule as you walk out. That's how leaving the goat gate open kills you, or how a forgotten headgate floods the lane.
+- `"events"` in `config.json` fire once when their `if` is true (optionally only in a given `room`), such as the hail storm in High Summer or the chinook in Early Fall.
+
+## Fact sources
+
+Add `"source": "general"` to a skill in `skills.json` when it isn't from the book yet. The Notebook marks it with a dot and a note, so you can see which pages still need the book's words.
+
+## Setting things down
+
+Players set an item down with Take on it in their pack. It goes into a "Things you set down" pile in that room. This is built in; no content needed.
+
 ## Time
 
 `config.json` sets `ticksPerPhase` (14) and `daysPerTick` (2). Five phases of 28 days gives about 140 days from Late Spring to First Frost, inside the 130-145 growing days for zone 5b. Walking between rooms costs `travelTime` (half a tick, about a day). So "turn every 5-7 days" is about every 2.5-3.5 ticks.

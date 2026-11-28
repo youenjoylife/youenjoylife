@@ -2,30 +2,49 @@
 
 A Shadowgate-style point-and-click adventure set on a foothill homestead after the lights go out. Every skill comes from *Doing It With Your Best Friend* by Yoshua Greenfield (You Enjoy Life Homestead, Boulder County foothills, zone 5b, about 5,300 ft).
 
-**This build is the vertical slice:** the Gate and Dirt Road, the Compost Yard, and the Garden.
-
 ## Play
 
 - From this folder: `python3 -m http.server`, then open http://localhost:8000.
 - Or `python3 build.py` and open `homestead-gate.html` directly.
 
-## What's in the slice
+## The world (17 rooms)
 
-- Eight verbs (Look, Take, Use, Open, Close, Speak, Eat, Make) and item-on-object use.
-- A 12-slot inventory where heavy things (a full bucket, the pitchfork) take two slots.
-- The Season Clock: Late Spring to First Frost, moved by travel, waiting, building and working.
-- Four meters: Food Stores, Water, Warmth, Spirit.
-- A best friend you name, who hands you things and makes two-person jobs possible.
-- Autosave on entering a room, manual save from the Menu, and death screens that send you back to your last save.
-- A Notebook that records each skill in the book's method.
-- **Gate**: the note, the bucket, the key.
-- **Compost**: the 2-3:1 carbon-to-nitrogen layers, the 3x3x3-ft size rule, 130-160°F heat checked with a thermometer, turning every 5-7 days with your friend, fixing ammonia (straw and turn) and rotten-egg (turn now) smells, the finished-compost test, and raw manure as a soft fail.
-- **Garden**: start, bump up, harden off, transplant after late May (planting earlier is death by frost); garlic in mid-October below 60°F, 2-3 in deep, 6 in apart; potato curing (washing them is death by mush); squash and onions in before the hard freeze.
+The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
+
+| Room | What you learn by doing |
+|---|---|
+| Gate and Dirt Road | The note, the bucket, the key, and your best friend arrives |
+| The Land | Reading slope, water and sun; ditch turns; cleaning the cistern; seasoned vs. green wood |
+| Compost Yard | 2-3:1 browns to greens, 3x3x3 ft, 130-160°F, turning every 5-7 days, ammonia vs. rotten-egg fixes, the finished-compost test |
+| Garden | Start, bump up, harden off, transplant after late May; hail cloth; garlic below 60°F at 2-3 in deep and 6 in apart; potato curing; squash and onions before the hard freeze; cabbage; herbs |
+| Orchard and Berry Rows | Picking keepers, serviceberries, drying fruit in dry air |
+| Foraging Hills | Wild greens, tinder, cattail fluff, the spring box, the clay bank, the mushroom rule, the deer trail |
+| Goat Barn and Milking Stand | Milking morning and evening with the stanchion (two people), hygiene, eggs, the pasture gate, the buckling |
+| Dairy Room | Cooling milk, cream rising in 48-72 h, the cream separator, butter, cultured butter at 60°F, rennet and the cheese press |
+| Root Cellar and Pantry | Bins, shelves, hooks and crocks; water-glassing eggs at about 1 oz lime per quart (unwashed only); kraut; drinking-water crocks |
+| Butchery Shed | Hanging by the hind legs on a gambrel, clear of the ground (two people); rennet from the fourth stomach; dry curing that takes weeks; rendering tallow |
+| Kitchen and Cob Oven | Lighting the cookstove from carried embers, the sourdough starter, the hand test (6 in, 3-4 s), nixtamal with wood-ash lye, laying the winter fire, the fiddle |
+| Herb and Medicine Cabinet | Drying herbs, jars, salve |
+| Craft Room | Hide rug, tallow candles, onion-skin dye, ash-and-tallow soap, knitting |
+| Cob and Timber Build Site | The jar test, treading cob together, a living roof built for 25-40 lb/sq ft with an EPDM membrane |
+| Fire Circle | The fire plough and a dry tinder bundle (wet tinder fails), the ember pot |
+| Trapping and Archery Range | Range safety, practicing until it's boring, the ethical shot |
+| Calendar Room | The final puzzle: pin the whole year on the wall |
+
+**Winning:** reach First Frost with Food Stores 7, Water 5 and Warmth 5, a winter fire laid in the cookstove, and your friend. Bonus titles: Forager, Cheesemaker, Builder, Keeper of the Calendar, Keeper of the Pile.
+
+**Deaths (each with a joke and a lesson):** planting tomatoes before late May, storing uncured potatoes, green wood in the cookstove, leaving the goat gate open, the wrong mushroom, a living roof on light rafters, walking downrange, and lye water to the face.
+
+**Systems:** eight verbs, a 12-slot pack (heavy things take two slots, and Take on a pack item sets it down in the room), the Season Clock, four meters, a named best friend for two-person jobs, timed processes (compost, curing, chilling, drying, aging, dry curing), seasonal events (hail, chinook), autosave on entering a room, save anytime, and a Notebook of skills.
+
+## Where the facts come from
+
+Notebook pages are marked by source. Pages from the brief use the book's numbers exactly. Pages marked with a dot are **general practice**: the land, ditch turns, orchard, foraging, herbs, crafts, hail cloth, archery and the kraut method. They're placeholders for the book's own words. Paste a Part and it gets converted.
 
 ## Layout
 
 - `content/`: all writing and puzzles as JSON (see `content/README.md`)
-- `js/engine.js`: rules, conditions, effects, clock, save
+- `js/engine.js`: rules, conditions, effects, clock, events, save
 - `js/ui.js`: watercolor rendering, panels, input
 - `css/style.css`: the look
 - `build.py`: single-file bundle

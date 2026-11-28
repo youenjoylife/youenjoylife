@@ -16,6 +16,32 @@
       "The soil is alkaline. Expect hail and chinook winds."
     ]
   },
+  "read_land": {
+    "part": "The Land",
+    "title": "Read slope, water and sun",
+    "text": [
+      "Walk the land before you change it. Water runs downhill and gathers where the slope flattens. A south-facing slope warms first in spring and dries fastest. The north side holds snow and shade.",
+      "Put things where the land already wants them: gardens in the sun near water, the cellar into the cool hillside, the compost uphill of the garden so gravity helps haul."
+    ],
+    "source": "general"
+  },
+  "ditch": {
+    "part": "The Land",
+    "title": "Flood irrigation and your turn",
+    "text": [
+      "Many foothill places get irrigation water by ditch, in turns. When it's your turn, open the headgate and let the water spread across the field; when your turn ends, close it, so the next place downstream gets theirs.",
+      "Flood irrigation soaks deep. It favors fewer, heavier waterings over many light ones."
+    ],
+    "source": "general"
+  },
+  "water_store": {
+    "part": "The Land",
+    "title": "Secure water for winter",
+    "text": [
+      "Plan several sources: a clean, covered cistern; a spring kept clear; full crocks in the cellar. Keep them covered, keep animals out, and treat drinking water you're unsure of, for example by boiling it."
+    ],
+    "source": "general"
+  },
   "compost_ratio": {
     "part": "Compost",
     "title": "Browns to greens: 2-3 to 1",
@@ -51,15 +77,14 @@
     "part": "Compost",
     "title": "How to know it's finished",
     "text": [
-      "Finished compost is dark, crumbly and earthy, with no recognizable original material.",
-      "If you can still see what it used to be, it's not ready."
+      "Finished compost is dark, crumbly and earthy, with no recognizable original material."
     ]
   },
   "raw_manure": {
     "part": "Compost",
     "title": "Manure goes through the pile first",
     "text": [
-      "Don't spread raw manure on the beds. Put it through a hot pile, which kills weed seeds and pathogens, and spread the finished compost instead."
+      "Don't spread raw manure on the beds. Put it through a hot pile and spread the finished compost instead."
     ]
   },
   "seed_sequence": {
@@ -69,6 +94,14 @@
       "Seed starting, bumping up, hardening off and transplanting happen in that order.",
       "Planting out too early, before late May, loses the crop to frost."
     ]
+  },
+  "hail": {
+    "part": "The Garden",
+    "title": "Hail country",
+    "text": [
+      "The foothills get summer hail. Hail cloth stretched over hoops lets light and rain through and stops the stones."
+    ],
+    "source": "general"
   },
   "garlic": {
     "part": "The Garden",
@@ -93,6 +126,259 @@
     "text": [
       "Bring winter squash and onions in before a hard freeze.",
       "Onions need drying and curing before storage."
+    ]
+  },
+  "orchard": {
+    "part": "Fruit",
+    "title": "Keeping apples",
+    "text": [
+      "Pick keepers by hand, gently, and store only sound, unbruised fruit. One bruised apple spoils its neighbors.",
+      "Apples like the cold and a little humidity. Keep them apart from potatoes, which they can make sprout."
+    ],
+    "source": "general"
+  },
+  "drying": {
+    "part": "Fruit",
+    "title": "Drying fruit in dry country",
+    "text": [
+      "The foothills' dry air and sun make drying easy. Spread berries in a single layer on screens, out of direct dust, turn them, and bring them in at night."
+    ],
+    "source": "general"
+  },
+  "forage_greens": {
+    "part": "Foraging",
+    "title": "Wild greens",
+    "text": [
+      "Young spring greens are tender; older ones go bitter. Only pick what you can positively identify, away from roads and sprayed ground, and leave plenty for the plants to come back."
+    ],
+    "source": "general"
+  },
+  "forage_berries": {
+    "part": "Foraging",
+    "title": "Serviceberries",
+    "text": [
+      "Serviceberries ripen purple-blue in early summer along foothill draws. They're sweet, seedy and good fresh or dried."
+    ],
+    "source": "general"
+  },
+  "mushroom_rule": {
+    "part": "Foraging",
+    "title": "Never a mushroom you can't name",
+    "text": [
+      "Never eat a wild mushroom you cannot positively identify. Learn with a local guide."
+    ]
+  },
+  "cattail": {
+    "part": "Foraging",
+    "title": "Cattail fluff",
+    "text": [
+      "Last year's cattail heads burst into fluff that catches a spark or a coal easily. Gather it dry and keep it dry."
+    ],
+    "source": "general"
+  },
+  "goats": {
+    "part": "The Animals",
+    "title": "Gates and goats",
+    "text": [
+      "Close every gate behind you. Goats test fences daily and find an open gate immediately."
+    ],
+    "source": "general"
+  },
+  "milking": {
+    "part": "Dairy",
+    "title": "Milking: twice a day, clean and cold",
+    "text": [
+      "Milk the goats morning and evening, using the stanchion.",
+      "Bad hygiene or skipping the cool-down spoils the milk."
+    ]
+  },
+  "cream": {
+    "part": "Dairy",
+    "title": "Goat cream rises slowly",
+    "text": [
+      "Goat cream rises slowly, in a thin layer, because the fat globules are small.",
+      "Skim after 48-72 hours chilled, or use a cream separator if you can find one."
+    ]
+  },
+  "butter": {
+    "part": "Dairy",
+    "title": "Butter from cream, or from cultured yogurt",
+    "text": [
+      "Butter is churned from the cream.",
+      "Or culture the milk into yogurt and churn it with cold water around 60°F."
+    ]
+  },
+  "rennet": {
+    "part": "Dairy",
+    "title": "Rennet",
+    "text": [
+      "Rennet is traditionally made from the fourth stomach of a young ruminant. Making your own is how cheese begins."
+    ]
+  },
+  "cheese": {
+    "part": "Fermentation and Preservation",
+    "title": "Wild cheese for winter",
+    "text": [
+      "Fermented vegetables, cultured butter and wild cheese are the long-lasting winter stores."
+    ]
+  },
+  "eggs": {
+    "part": "Fermentation and Preservation",
+    "title": "Water-glassing eggs",
+    "text": [
+      "Preserve eggs by water-glassing in a crock: about 1 oz of pickling lime per quart of water.",
+      "Unwashed eggs only."
+    ]
+  },
+  "kraut": {
+    "part": "Fermentation and Preservation",
+    "title": "Fermented vegetables",
+    "text": [
+      "Fermented vegetables are one of the long-lasting winter stores.",
+      "Shredded cabbage packed with salt in a crock makes its own brine. Keep the vegetables under the brine. (Ratios here are general practice until checked against the book.)"
+    ]
+  },
+  "gambrel": {
+    "part": "Meat and Harvest",
+    "title": "Hanging a carcass",
+    "text": [
+      "Hang a carcass by the hind legs with a gambrel, on a strong overhead support, clear of the ground. It takes two people."
+    ]
+  },
+  "dry_cure": {
+    "part": "Meat and Harvest",
+    "title": "Dry curing takes weeks",
+    "text": [
+      "Dry curing is no-nitrite and wild-culture.",
+      "Charcuterie takes weeks, so it only pays off if you start early."
+    ]
+  },
+  "fire_plough": {
+    "part": "Fire",
+    "title": "The fire plough and the tinder bundle",
+    "text": [
+      "Primitive fire starting has several methods; the fire plough is one.",
+      "Wet tinder fails. A dry tinder bundle works."
+    ]
+  },
+  "firewood": {
+    "part": "Fire",
+    "title": "Dry wood only",
+    "text": [
+      "Wet wood in the cookstove makes a lot of smoke and very little heat. Season it: split, stacked off the ground, covered on top, open to the wind."
+    ]
+  },
+  "winter_fire": {
+    "part": "Fire",
+    "title": "Lay the winter fire",
+    "text": [
+      "A fire laid ahead, with tinder, kindling and dry wood in place, is a fire you can light in the dark with cold hands."
+    ],
+    "source": "general"
+  },
+  "sourdough": {
+    "part": "The Kitchen",
+    "title": "Sourdough and the cob oven",
+    "text": [
+      "Feed the starter, and it feeds you.",
+      "The cob oven is ready when you can hold your hand 6 inches from the oven floor for 3-4 seconds. Too hot burns the loaf; too cool gives no crust."
+    ]
+  },
+  "nixtamal": {
+    "part": "The Kitchen",
+    "title": "Nixtamalization with wood-ash lye",
+    "text": [
+      "Nixtamalize corn with wood-ash lye water.",
+      "Pour off the clear water and leave the settled ash behind."
+    ]
+  },
+  "herbs": {
+    "part": "Health, Medicine and the Body",
+    "title": "Drying herbs",
+    "text": [
+      "Hang herbs in small bunches somewhere dark, dry and airy, out of the sun, until they crumble. Store them in closed jars.",
+      "Use herbs for comfort and simple care, and see a professional for anything serious."
+    ],
+    "source": "general"
+  },
+  "tallow": {
+    "part": "Crafts",
+    "title": "Tallow candles",
+    "text": [
+      "Render fat slowly into tallow, then dip a wick again and again, letting each layer cool, until the candle is thick enough."
+    ],
+    "source": "general"
+  },
+  "hide": {
+    "part": "Hides and Animal Materials",
+    "title": "Scraping a hide",
+    "text": [
+      "Flesh the hide clean of fat and membrane, stretch it, and let it dry. A dried hide becomes a rug or a seat cover. Softening it takes more work."
+    ],
+    "source": "general"
+  },
+  "soap": {
+    "part": "Crafts",
+    "title": "Soap from ash and tallow",
+    "text": [
+      "Lye from wood ash plus rendered fat makes soap. Lye is caustic, so protect your skin and eyes. Let soap cure before using it."
+    ],
+    "source": "general"
+  },
+  "dye": {
+    "part": "Crafts",
+    "title": "Onion-skin dye",
+    "text": [
+      "Dry onion skins simmered in water make a warm gold-to-rust dye for wool."
+    ],
+    "source": "general"
+  },
+  "jar_test": {
+    "part": "Building and Natural Materials",
+    "title": "The jar test",
+    "text": [
+      "Test your soil before building with it. Shake soil and water in a jar and let it settle into layers to see how much clay, silt and sand you have."
+    ]
+  },
+  "cob": {
+    "part": "Building and Natural Materials",
+    "title": "Cob",
+    "text": [
+      "Cob needs the right mix of clay, sand and straw, and a friend to tread it.",
+      "Natural building also includes adobe, straw bale, cordwood, rammed earth, timber frame, natural plaster and the living roof."
+    ]
+  },
+  "living_roof": {
+    "part": "Building and Natural Materials",
+    "title": "The living roof",
+    "text": [
+      "A living roof adds 25-40 lbs per square foot when saturated, so the roof structure must be built for the load.",
+      "Waterproofing (an EPDM membrane) is the most critical layer."
+    ]
+  },
+  "archery": {
+    "part": "Trapping, Archery and Hunting",
+    "title": "Range safety and practice",
+    "text": [
+      "Never go downrange until everyone's bows are down. Know what's behind your target.",
+      "Practice until your arrows group tightly before you ever aim at an animal. A clean, ethical shot is the whole point."
+    ],
+    "source": "general"
+  },
+  "hunt": {
+    "part": "Trapping, Archery and Hunting",
+    "title": "The ethical shot",
+    "text": [
+      "Wait for a close, calm, broadside shot, or don't shoot. Thank the animal. Waste nothing."
+    ],
+    "source": "general"
+  },
+  "calendar": {
+    "part": "Planning and Seasons",
+    "title": "Keeper of the Calendar",
+    "text": [
+      "The year is one long sequence. Seed starting before late May, transplanting after it; dry cures started early; garlic in mid-October; squash and onions in before the hard freeze; potatoes cured before the cellar.",
+      "Read the whole year at once and winter stops being a surprise."
     ]
   }
 }

@@ -1,0 +1,552 @@
+{
+  "id": "fire",
+  "name": "The Fire Circle",
+  "first": "A ring of blackened stones in a clearing, log benches on two sides. Under a flat rock, wrapped in oilcloth: a soft cottonwood board with a groove worn down its length, and a hard stick. A fire plough. No matches anywhere. The old keeper's note: \"The book teaches four ways to make fire. Start with the plough.\"",
+  "desc": [
+    {
+      "text": "The fire ring, the benches, the fire plough under its rock, and a clay pot for carrying embers."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e6dcc4",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d2dcd6",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,370 140,270 260,330 420,220 560,310 700,240 860,320 1010,210 1180,300 1330,230 1536,310 1536,490 0,490",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,450 200,350 380,410 620,340 860,420 1100,360 1320,430 1536,370 1536,570 0,570",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "rect": [
+        0,
+        540,
+        1536,
+        484
+      ],
+      "fill": "#b09a62",
+      "r": 0
+    },
+    {
+      "path": "M0 570 Q400 530 800 580 T1536 560 L1536 630 L0 630 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        142.0,
+        450.0,
+        16.0,
+        60.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "150,300 80.0,470.0 220.0,470.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "150,260.0 100.0,390.0 200.0,390.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1392.8,
+        455.0,
+        14.4,
+        54.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1400,320 1337.0,473.0 1463.0,473.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1400,284.0 1355.0,401.0 1445.0,401.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "ellipse": [
+        768,
+        720,
+        220,
+        80
+      ],
+      "fill": "#6a6a68"
+    },
+    {
+      "ellipse": [
+        768,
+        715,
+        170,
+        56
+      ],
+      "fill": "#3a3230"
+    },
+    {
+      "rect": [
+        380,
+        760,
+        200,
+        50
+      ],
+      "fill": "#7a5034",
+      "r": 20
+    },
+    {
+      "rect": [
+        960,
+        760,
+        200,
+        50
+      ],
+      "fill": "#7a5034",
+      "r": 20
+    },
+    {
+      "rect": [
+        1100,
+        600,
+        120,
+        80
+      ],
+      "fill": "#b4683a",
+      "r": 30
+    },
+    {
+      "rect": [
+        300,
+        600,
+        200,
+        40
+      ],
+      "fill": "#c8a070"
+    },
+    {
+      "line": [
+        320,
+        590,
+        480,
+        580
+      ],
+      "stroke": "#8a6040",
+      "width": 10
+    },
+    {
+      "path": "M0 700 l-8 -26 M0 700 l2 -32 M0 700 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 797 l-8 -26 M211 797 l2 -32 M211 797 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 894 l-8 -26 M422 894 l2 -32 M422 894 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 991 l-8 -26 M633 991 l2 -32 M633 991 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 788 l-8 -26 M844 788 l2 -32 M844 788 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 885 l-8 -26 M1055 885 l2 -32 M1055 885 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 982 l-8 -26 M1266 982 l2 -32 M1266 982 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 779 l-8 -26 M1477 779 l2 -32 M1477 779 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 876 l-8 -26 M152 876 l2 -32 M152 876 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 973 l-8 -26 M363 973 l2 -32 M363 973 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 770 l-8 -26 M574 770 l2 -32 M574 770 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 867 l-8 -26 M785 867 l2 -32 M785 867 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 964 l-8 -26 M996 964 l2 -32 M996 964 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 761 l-8 -26 M1207 761 l2 -32 M1207 761 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 858 l-8 -26 M1418 858 l2 -32 M1418 858 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 955 l-8 -26 M93 955 l2 -32 M93 955 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 752 l-8 -26 M304 752 l2 -32 M304 752 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 849 l-8 -26 M515 849 l2 -32 M515 849 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 946 l-8 -26 M726 946 l2 -32 M726 946 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 743 l-8 -26 M937 743 l2 -32 M937 743 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "if": {
+        "flag": "fireMade"
+      },
+      "group": [
+        {
+          "ellipse": [
+            768,
+            700,
+            70,
+            40
+          ],
+          "fill": "#e8823a",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            768,
+            680,
+            36,
+            34
+          ],
+          "fill": "#f4c45a"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "plough",
+      "name": "Fire Plough",
+      "rect": [
+        290,
+        570,
+        220,
+        80
+      ],
+      "actions": {
+        "look": "A soft, dry cottonwood board with a long groove, and a harder stick to rub up and down it. Push hard and fast, and the friction piles hot dust at the end of the groove until it smolders into a coal.",
+        "take": [
+          {
+            "if": {
+              "has": "fire_plough"
+            },
+            "text": "You have it."
+          },
+          {
+            "text": "You unwrap the fire plough.",
+            "do": [
+              {
+                "give": "fire_plough"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring",
+      "name": "Fire Ring",
+      "rect": [
+        560,
+        640,
+        420,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "fireMade"
+            },
+            "text": "A small, bright fire crackles in the ring."
+          },
+          {
+            "text": "A ring of stones, cold ash in the middle."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "fireMade"
+            },
+            "text": "The fire's going."
+          },
+          {
+            "if": {
+              "notHas": "fire_plough"
+            },
+            "text": "You need the fire plough."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "wet_grass"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You plough and plough until your arms burn. A coal glows, and you drop it into the damp grass nest... and it hisses out. Wet tinder fails. You need a dry tinder bundle.",
+            "do": [
+              {
+                "clock": 0.25
+              },
+              {
+                "skill": "fire_plough"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notHas": "tinder_bundle"
+            },
+            "text": "You'll need a tinder bundle to catch the coal: dry grass with cattail fluff at its heart."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Board braced under your knee, stick in both hands. How do you work it?",
+                  "options": [
+                    {
+                      "text": "Long, hard, steady strokes, faster and faster, until the dust at the end of the groove smokes on its own. Tip the coal into the tinder bundle and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Stroke, stroke, stroke. Smoke curls up. A coal glows at the end of the groove. You tip it into the heart of the bundle and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two arms.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Short, quick little scrubs to save energy.",
+                      "then": [
+                        {
+                          "text": "Warm dust, no coal. Fire wants long, hard, committed strokes.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Hand it to {friend} and supervise.",
+                      "then": [
+                        {
+                          "text": "{Friend} hands it right back. \"Your turn. I'll hold the board.\" Try again, together."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "pot",
+      "name": "Ember Pot",
+      "rect": [
+        1080,
+        580,
+        160,
+        120
+      ],
+      "actions": {
+        "look": "A small clay pot with a wire bail, for carrying live coals bedded in ash. Fire you can take with you.",
+        "take": [
+          {
+            "if": {
+              "has": "ember_pot"
+            },
+            "text": "You already carry embers."
+          },
+          {
+            "if": {
+              "notFlag": "fireMade"
+            },
+            "text": "The pot is empty. Make a fire first."
+          },
+          {
+            "text": "You shovel live coals into the pot, bed them in ash, and hang it from its bail. Fire you can carry to the cookstove or the cob oven.",
+            "do": [
+              {
+                "give": "ember_pot"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ashes",
+      "name": "Old Ashes",
+      "rect": [
+        620,
+        680,
+        300,
+        60
+      ],
+      "actions": {
+        "look": "Clean white ash from hardwood fires.",
+        "take": [
+          {
+            "if": {
+              "has": "ash"
+            },
+            "text": "You have ash."
+          },
+          {
+            "text": "You scoop out a bucket of clean ash.",
+            "do": [
+              {
+                "give": "ash"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "benches",
+      "name": "Log Benches",
+      "rect": [
+        370,
+        740,
+        800,
+        90
+      ],
+      "actions": {
+        "look": "Log benches worn smooth.",
+        "use": {
+          "if": {
+            "flag": "fireMade"
+          },
+          "text": "You and {friend} sit by the fire as the stars come out over the Flatirons. Nobody says much. Nobody needs to.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            },
+            {
+              "clock": 0.5
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Back to the land"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Wet tinder fails. Dry tinder bundle, every time. Keep it inside your shirt.\""
+    },
+    {
+      "text": "\"Long, hard strokes. Commit to it. I'll hold the board.\""
+    },
+    {
+      "text": "\"Once we've got fire, we carry it. The ember pot goes to the stove and the oven.\""
+    }
+  ]
+}

@@ -1,0 +1,653 @@
+{
+  "id": "build",
+  "name": "Cob and Timber Build Site",
+  "first": "Behind the house, a half-finished cob room, its earth walls only shoulder high, waiting to be raised to the roof line. Beside it, a little timber-framed shed with bare rafters, sketched in pencil on a board as \"LIVING ROOF?\" A tarp for mixing. A sand pile. An empty glass jar on a post.",
+  "desc": [
+    {
+      "text": "The half-built cob wall, the timber shed awaiting its roof, the mixing tarp, the sand pile and the test jar."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e8e0cc",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d6e0dc",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,360 140,260 260,320 420,210 560,300 700,230 860,310 1010,200 1180,290 1330,220 1536,300 1536,480 0,480",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,440 200,340 380,400 620,330 860,410 1100,350 1320,420 1536,360 1536,560 0,560",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "rect": [
+        0,
+        540,
+        1536,
+        484
+      ],
+      "fill": "#b89a62",
+      "r": 0
+    },
+    {
+      "path": "M0 570 Q400 530 800 580 T1536 560 L1536 630 L0 630 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        180,
+        380,
+        520,
+        300
+      ],
+      "fill": "#b0785a"
+    },
+    {
+      "rect": [
+        180,
+        380,
+        520,
+        120
+      ],
+      "fill": "#c89070"
+    },
+    {
+      "rect": [
+        300,
+        470,
+        120,
+        210
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "rect": [
+        900,
+        420,
+        380,
+        260
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "poly": "880,424 1090,330 1300,424",
+      "fill": "#6a5a48"
+    },
+    {
+      "ellipse": [
+        600,
+        860,
+        260,
+        70
+      ],
+      "fill": "#6a7a8a",
+      "opacity": 0.6
+    },
+    {
+      "ellipse": [
+        1320,
+        860,
+        140,
+        60
+      ],
+      "fill": "#d8c08a"
+    },
+    {
+      "rect": [
+        80,
+        760,
+        100,
+        130
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.7,
+      "r": 12
+    },
+    {
+      "path": "M0 700 l-8 -26 M0 700 l2 -32 M0 700 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 797 l-8 -26 M211 797 l2 -32 M211 797 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 894 l-8 -26 M422 894 l2 -32 M422 894 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 991 l-8 -26 M633 991 l2 -32 M633 991 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 788 l-8 -26 M844 788 l2 -32 M844 788 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 885 l-8 -26 M1055 885 l2 -32 M1055 885 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 982 l-8 -26 M1266 982 l2 -32 M1266 982 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 779 l-8 -26 M1477 779 l2 -32 M1477 779 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 876 l-8 -26 M152 876 l2 -32 M152 876 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 973 l-8 -26 M363 973 l2 -32 M363 973 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 770 l-8 -26 M574 770 l2 -32 M574 770 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 867 l-8 -26 M785 867 l2 -32 M785 867 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 964 l-8 -26 M996 964 l2 -32 M996 964 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 761 l-8 -26 M1207 761 l2 -32 M1207 761 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 858 l-8 -26 M1418 858 l2 -32 M1418 858 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 955 l-8 -26 M93 955 l2 -32 M93 955 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 752 l-8 -26 M304 752 l2 -32 M304 752 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 849 l-8 -26 M515 849 l2 -32 M515 849 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 946 l-8 -26 M726 946 l2 -32 M726 946 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 743 l-8 -26 M937 743 l2 -32 M937 743 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "if": {
+        "flag": "cobDone"
+      },
+      "rect": [
+        180,
+        280,
+        520,
+        110
+      ],
+      "fill": "#b0785a"
+    },
+    {
+      "if": {
+        "flag": "roofDone"
+      },
+      "poly": "880,424 1090,320 1300,424",
+      "fill": "#6a9a4a"
+    },
+    {
+      "if": {
+        "flag": "jarTested"
+      },
+      "group": [
+        {
+          "rect": [
+            90,
+            850,
+            80,
+            30
+          ],
+          "fill": "#d8c08a"
+        },
+        {
+          "rect": [
+            90,
+            820,
+            80,
+            30
+          ],
+          "fill": "#a89a7a"
+        },
+        {
+          "rect": [
+            90,
+            790,
+            80,
+            30
+          ],
+          "fill": "#a8603a"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "jar",
+      "name": "Test Jar",
+      "rect": [
+        70,
+        740,
+        130,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "jarTested"
+            },
+            "text": "Settled layers in the jar: sand at the bottom, then silt, then a good band of clay on top. Enough clay to bind; plenty of sand for strength."
+          },
+          {
+            "text": "A tall glass jar on a post. The old keeper's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
+          }
+        ],
+        "use": [
+          {
+            "with": "clay_soil",
+            "if": {
+              "notFlag": "jarTested"
+            },
+            "text": "You fill the jar a third full of subsoil, top it up from the water trough, shake it hard, and leave it on the post. By evening it has settled into layers: sand at the bottom, silt, then a good band of clay. This earth can be built with. Plenty of subsoil left in the bucket for mixing.",
+            "do": [
+              {
+                "set": "jarTested"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "jar_test"
+              }
+            ]
+          },
+          {
+            "with": "clay_soil",
+            "text": "It's tested. The layers tell you what you need to know."
+          }
+        ]
+      }
+    },
+    {
+      "id": "trough",
+      "name": "Water Trough",
+      "rect": [
+        880,
+        700,
+        260,
+        90
+      ],
+      "actions": {
+        "look": "A galvanized stock trough, kept full from the ditch, for mixing cob and plaster.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You fill the bucket from the trough.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            890,
+            710,
+            240,
+            70
+          ],
+          "fill": "#8a9098",
+          "r": 20
+        },
+        {
+          "rect": [
+            900,
+            716,
+            220,
+            20
+          ],
+          "fill": "#7a9ab0"
+        }
+      ]
+    },
+    {
+      "id": "tarp",
+      "name": "Mixing Tarp",
+      "rect": [
+        340,
+        790,
+        520,
+        140
+      ],
+      "actions": {
+        "look": "A big tarp for mixing cob with your feet.",
+        "make": [
+          {
+            "if": {
+              "flag": "cobDone"
+            },
+            "text": "The wall's done."
+          },
+          {
+            "if": {
+              "notFlag": "jarTested"
+            },
+            "text": "Test your soil before you build with it. Use the jar."
+          },
+          {
+            "if": {
+              "not": {
+                "has": [
+                  "clay_soil",
+                  "straw"
+                ]
+              }
+            },
+            "text": "Cob needs a bucket of clay subsoil and a flake of straw. Sand is on the pile, water in the trough."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Treading cob takes two: one on each side of the tarp, rolling it over between you."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Clay subsoil, sand, straw, water. How do you mix it?",
+                  "options": [
+                    {
+                      "text": "Clay and sand on the tarp with water, tread it barefoot together, roll it with the tarp, tread again, then work in straw until it holds together like stiff bread dough.",
+                      "then": [
+                        {
+                          "text": "You and {friend} stomp and laugh and roll the tarp, stomp and roll, mud to the knees. You fold in straw until the cob holds a shape. Then you build it onto the wall in thick, kneaded handfuls, course by course, up to the roof line. The room is closed in.",
+                          "do": [
+                            {
+                              "swap": [
+                                "clay_soil",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "take": "straw"
+                            },
+                            {
+                              "set": "cobDone"
+                            },
+                            {
+                              "meter": {
+                                "warmth": 2,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "clock": 2
+                            },
+                            {
+                              "skill": "cob"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Just clay and water, no sand or straw. Clay is the glue, after all.",
+                      "then": [
+                        {
+                          "text": "It cracks as it dries, great spidering cracks. Clay alone shrinks too much. Cob needs the right mix of clay, sand and straw.",
+                          "do": [
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Mix it with a shovel, one person, to save time.",
+                      "then": [
+                        {
+                          "text": "An hour of shoveling and the mix is still lumpy and dry in pockets. Cob wants feet, and a friend to tread it with.",
+                          "do": [
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "sand",
+      "name": "Sand Pile",
+      "rect": [
+        1200,
+        800,
+        260,
+        120
+      ],
+      "actions": {
+        "look": "A pile of coarse sand for cob and plaster.",
+        "take": "You'll bring it straight to the tarp when you mix."
+      }
+    },
+    {
+      "id": "wall",
+      "name": "Cob Wall",
+      "rect": [
+        170,
+        260,
+        540,
+        430
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "cobDone"
+            },
+            "text": "The cob room's walls rise to the roof line now, thick and rounded, cool in summer and holding warmth in winter."
+          },
+          {
+            "text": "Earth walls, shoulder high, curved at the corners. Unfinished. A room that would hold warmth all winter, if it were closed in."
+          }
+        ]
+      }
+    },
+    {
+      "id": "shed",
+      "name": "Timber Shed",
+      "rect": [
+        870,
+        320,
+        440,
+        360
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "roofDone"
+            },
+            "text": "A living roof of sedum and native grasses on stout rafters, over a sealed membrane. It insulates in winter and cools in summer."
+          },
+          {
+            "text": "A small timber-framed shed with bare rafters. The plan on the board: LIVING ROOF?"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "roofDone"
+            },
+            "text": "It's done and green."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Roofing is a two-person job."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "A living roof. How do you build it?",
+                  "options": [
+                    {
+                      "text": "Beef up the structure first: heavier rafters and decking built for 25-40 lbs per square foot when saturated. Then the most careful layer, an EPDM membrane, then drainage, soil and plants.",
+                      "then": [
+                        {
+                          "text": "You and {friend} sister heavier rafters onto the old ones, deck it solid, and lay the EPDM membrane slowly, seams sealed, edges turned up. Then drainage, soil and sod. A roof that grows, and holds warmth in.",
+                          "do": [
+                            {
+                              "set": "roofDone"
+                            },
+                            {
+                              "meter": {
+                                "warmth": 1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "clock": 2
+                            },
+                            {
+                              "skill": "living_roof"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The rafters look fine. Lay plastic sheeting and pile on the soil.",
+                      "then": [
+                        {
+                          "text": "It looks wonderful for a week.",
+                          "do": [
+                            {
+                              "die": "living_roof"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Skip the membrane. Soil straight onto the boards; the plants will drink the water.",
+                      "then": [
+                        {
+                          "text": "By the first long rain, water is dripping through and the decking is going soft. The membrane is the most critical layer. You strip it all back off.",
+                          "do": [
+                            {
+                              "clock": 1.5
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Back to the land"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Test the soil before we build with it. Jar, water, shake, wait.\""
+    },
+    {
+      "text": "\"Cob's the right mix of clay, sand and straw, and two people treading. Take off your boots.\""
+    },
+    {
+      "text": "\"A wet living roof is heavy: 25 to 40 pounds a square foot. And the membrane is everything.\""
+    }
+  ]
+}

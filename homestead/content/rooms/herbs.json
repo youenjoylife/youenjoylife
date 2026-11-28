@@ -1,0 +1,780 @@
+{
+  "id": "herbs",
+  "name": "Herb and Medicine Cabinet",
+  "first": "A narrow room off the kitchen, all shelves and drying lines. Jars with faded labels in the old keeper's hand: calendula, mint, yarrow. Bundles hang head-down from a cord, papery and fragrant. A stub of a note on the cabinet door: \"For comfort and small hurts. For anything big, get help.\"",
+  "desc": [
+    {
+      "text": "The drying line, the jars, and the cabinet."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#c8b898",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#7a6048",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        1100,
+        140,
+        220,
+        200
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1112,
+        152,
+        196,
+        176
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "line": [
+        1210.0,
+        152,
+        1210.0,
+        328
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1112,
+        240.0,
+        1308,
+        240.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "rect": [
+        100,
+        160,
+        600,
+        560
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        120,
+        200,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        120,
+        320,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        120,
+        440,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        120,
+        560,
+        560,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        140,
+        140,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        144,
+        156,
+        32,
+        38
+      ],
+      "fill": "#8a9a4a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        142,
+        132,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        320,
+        140,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        324,
+        156,
+        32,
+        38
+      ],
+      "fill": "#c8a030",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        322,
+        132,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        500,
+        140,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        504,
+        156,
+        32,
+        38
+      ],
+      "fill": "#6a8a6a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        502,
+        132,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        140,
+        260,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        144,
+        276,
+        32,
+        38
+      ],
+      "fill": "#8a9a4a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        142,
+        252,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        320,
+        260,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        324,
+        276,
+        32,
+        38
+      ],
+      "fill": "#c8a030",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        322,
+        252,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        500,
+        260,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        504,
+        276,
+        32,
+        38
+      ],
+      "fill": "#6a8a6a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        502,
+        252,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        140,
+        380,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        144,
+        396,
+        32,
+        38
+      ],
+      "fill": "#8a9a4a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        142,
+        372,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        320,
+        380,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        324,
+        396,
+        32,
+        38
+      ],
+      "fill": "#c8a030",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        322,
+        372,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        500,
+        380,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        504,
+        396,
+        32,
+        38
+      ],
+      "fill": "#6a8a6a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        502,
+        372,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        800,
+        120,
+        1040,
+        120
+      ],
+      "stroke": "#6a4a30",
+      "width": 10
+    },
+    {
+      "line": [
+        820,
+        120,
+        820,
+        180
+      ],
+      "stroke": "#8a7a5a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        820,
+        210,
+        20,
+        36
+      ],
+      "fill": "#7a9a4a"
+    },
+    {
+      "line": [
+        868,
+        120,
+        868,
+        180
+      ],
+      "stroke": "#8a7a5a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        868,
+        210,
+        20,
+        36
+      ],
+      "fill": "#7a9a4a"
+    },
+    {
+      "line": [
+        916,
+        120,
+        916,
+        180
+      ],
+      "stroke": "#8a7a5a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        916,
+        210,
+        20,
+        36
+      ],
+      "fill": "#7a9a4a"
+    },
+    {
+      "line": [
+        964,
+        120,
+        964,
+        180
+      ],
+      "stroke": "#8a7a5a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        964,
+        210,
+        20,
+        36
+      ],
+      "fill": "#7a9a4a"
+    },
+    {
+      "line": [
+        1012,
+        120,
+        1012,
+        180
+      ],
+      "stroke": "#8a7a5a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1012,
+        210,
+        20,
+        36
+      ],
+      "fill": "#7a9a4a"
+    },
+    {
+      "if": {
+        "flag": "herbsDrying"
+      },
+      "group": [
+        {
+          "ellipse": [
+            1060,
+            220,
+            22,
+            40
+          ],
+          "fill": "#8ab05a"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "line",
+      "name": "Drying Line",
+      "rect": [
+        790,
+        100,
+        300,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "herbsDrying"
+                },
+                {
+                  "notElapsed": [
+                    "herbsAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Your bundle hangs head-down in the dim, airy room. Not crisp yet."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "herbsDrying"
+                },
+                {
+                  "elapsed": [
+                    "herbsAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Your herbs are dry, crumbling at a touch."
+          },
+          {
+            "text": "A cord strung across the room, out of the sun, where herbs dry slowly in the shade and moving air."
+          }
+        ],
+        "use": [
+          {
+            "with": "herbs",
+            "text": "You tie the herbs in small bunches and hang them head-down. Dark, dry, airy. Never in the sun, which bleaches them.",
+            "do": [
+              {
+                "take": "herbs"
+              },
+              {
+                "set": "herbsDrying"
+              },
+              {
+                "mark": "herbsAt"
+              },
+              {
+                "skill": "herbs"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "herbsDrying"
+                },
+                {
+                  "elapsed": [
+                    "herbsAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You take down the dried herbs.",
+            "do": [
+              {
+                "unset": "herbsDrying"
+              },
+              {
+                "give": "dried_herbs"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "herbsDrying"
+            },
+            "text": "Not dry yet."
+          },
+          {
+            "text": "Nothing of yours on the line."
+          }
+        ]
+      }
+    },
+    {
+      "id": "jars",
+      "name": "Jars",
+      "rect": [
+        100,
+        140,
+        600,
+        580
+      ],
+      "actions": {
+        "look": "Rows of jars: calendula petals, mint, yarrow, rose hips, chamomile. Labels in the old keeper's hand.",
+        "use": [
+          {
+            "with": "dried_herbs",
+            "if": {
+              "notFlag": "herbsJarred"
+            },
+            "text": "You jar the dried herbs, label them, and shelve them. Tea for the winter evenings, and calendula for chapped milking hands.",
+            "do": [
+              {
+                "take": "dried_herbs"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "herbs"
+              }
+            ]
+          },
+          {
+            "with": "dried_herbs",
+            "text": "You add them to the shelf.",
+            "do": [
+              {
+                "take": "dried_herbs"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "salve",
+      "name": "Salve Tin",
+      "rect": [
+        1100,
+        520,
+        220,
+        200
+      ],
+      "actions": {
+        "look": "An empty tin and a double boiler. A salve of calendula in tallow soothes cracked hands after a winter of milking and wood-splitting.",
+        "make": [
+          {
+            "if": {
+              "not": {
+                "has": [
+                  "dried_herbs",
+                  "tallow"
+                ]
+              }
+            },
+            "text": "You need dried herbs and tallow."
+          },
+          {
+            "text": "You warm the tallow gently with dried calendula, strain it, and pour it into the tin to set. {Friend} rubs some into their knuckles and sighs.",
+            "do": [
+              {
+                "take": "dried_herbs"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              },
+              {
+                "skill": "herbs"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            1210,
+            640,
+            80,
+            30
+          ],
+          "fill": "#b8b8b0"
+        }
+      ]
+    },
+    {
+      "id": "book",
+      "name": "The Keeper's Notes",
+      "rect": [
+        1100,
+        140,
+        220,
+        200
+      ],
+      "actions": {
+        "look": "A note pinned by the window: \"The rest of this cabinet belongs to the Health, Medicine and the Body part of the book.\" A blank page waits for it."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Back to the kitchen"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Dry them in the shade with moving air. Sun takes the good out.\""
+    },
+    {
+      "text": "\"Comfort and small hurts. For anything big, we get help.\""
+    }
+  ]
+}

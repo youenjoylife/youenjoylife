@@ -99,7 +99,7 @@ function render() {
   renderOverlay();
 }
 function hintFor(v) {
-  return { look: 'Look at something', take: 'Take what?', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work' }[v] || '';
+  return { look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work' }[v] || '';
 }
 
 function seasonClock() {
@@ -168,6 +168,7 @@ function renderOverlay() {
   } else if (o.kind === 'end') {
     const e = evaluateEnd();
     const end = e.won ? c.endings.win : (c.demo ? c.endings.demo : c.endings.lose);
+    if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
       <h3>Winter stores</h3><ul class="checks">${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
@@ -177,8 +178,8 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}</button></li>` : '<li class="locked">Not learned yet</li>').join('')}</ul>`).join('')}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.text.map((p) => `<p>${p}</p>`).join('')}<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}</button></li>` : '<li class="locked">Not learned yet</li>').join('')}</ul>`).join('')}</nav>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.text.map((p) => `<p>${p}</p>`).join('')}${open.source === 'general' ? `<p class="src general">General homesteading practice, not yet checked against the book. Paste the book's ${esc(open.part)} section to replace it.</p>` : `<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'log') {
     ov.innerHTML = `<div class="sheet"><h2>What's happened</h2><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;

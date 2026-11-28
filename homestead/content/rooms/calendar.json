@@ -1,0 +1,753 @@
+{
+  "id": "calendar",
+  "name": "The Calendar Room",
+  "first": "A small room with one enormous wall: a chart of the whole year, painted in six bands from Late Spring to First Frost. A stack of blank cards and a pot of pins on the sill. The old keeper's last note: \"When you can put the whole year on this wall, you won't need my notes anymore.\"",
+  "desc": [
+    {
+      "text": "The great wall chart of the year."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e4d4b0",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#8a6a48",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        160,
+        120,
+        1216,
+        560
+      ],
+      "fill": "#f4ecd8"
+    },
+    {
+      "rect": [
+        180,
+        140,
+        190,
+        520
+      ],
+      "fill": "#9fbf7f",
+      "opacity": 0.45
+    },
+    {
+      "rect": [
+        380,
+        140,
+        190,
+        520
+      ],
+      "fill": "#c4cf6f",
+      "opacity": 0.45
+    },
+    {
+      "rect": [
+        580,
+        140,
+        190,
+        520
+      ],
+      "fill": "#e0b85a",
+      "opacity": 0.45
+    },
+    {
+      "rect": [
+        780,
+        140,
+        190,
+        520
+      ],
+      "fill": "#d49a4c",
+      "opacity": 0.45
+    },
+    {
+      "rect": [
+        980,
+        140,
+        190,
+        520
+      ],
+      "fill": "#c0713c",
+      "opacity": 0.45
+    },
+    {
+      "rect": [
+        1180,
+        140,
+        190,
+        520
+      ],
+      "fill": "#b9cbe0",
+      "opacity": 0.45
+    },
+    {
+      "line": [
+        180,
+        140,
+        180,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        380,
+        140,
+        380,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        580,
+        140,
+        580,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        780,
+        140,
+        780,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        980,
+        140,
+        980,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        1180,
+        140,
+        1180,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "line": [
+        1380,
+        140,
+        1380,
+        660
+      ],
+      "stroke": "#8a6a48",
+      "width": 3
+    },
+    {
+      "if": {
+        "flag": "calendarDone"
+      },
+      "group": [
+        {
+          "rect": [
+            200,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            400,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            600,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            800,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            1000,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            1200,
+            200,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            200,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            400,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            600,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            800,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            1000,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        },
+        {
+          "rect": [
+            1200,
+            290,
+            150,
+            60
+          ],
+          "fill": "#fbf6ea"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "chart",
+      "name": "The Year Chart",
+      "rect": [
+        160,
+        120,
+        1216,
+        560
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "calendarDone"
+            },
+            "text": "Your year, pinned up card by card. You can read the whole thing at a glance now."
+          },
+          {
+            "text": "Six painted bands: Late Spring, Early Summer, High Summer, Late Summer, Early Fall, First Frost. Empty. Waiting for you to fill it with the year's work, in order."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "calendarDone"
+            },
+            "text": "It's complete. You're the Keeper of the Calendar now."
+          },
+          {
+            "if": {
+              "not": {
+                "skill": [
+                  "compost_turn",
+                  "seed_sequence"
+                ]
+              }
+            },
+            "text": "Read the year well before you pin it up. (The chart is best tried once you've learned some of the year's skills.)"
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Card 1 of 8: \"Starting tomato seeds indoors\". Where does it go?",
+                  "options": [
+                    {
+                      "text": "Late Spring, or earlier",
+                      "then": [
+                        {
+                          "text": "",
+                          "do": [
+                            {
+                              "choice": {
+                                "prompt": "Card 2 of 8: \"Transplanting tomatoes out\". Where does it go?",
+                                "options": [
+                                  {
+                                    "text": "Mid-April",
+                                    "then": [
+                                      {
+                                        "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                        "do": [
+                                          {
+                                            "clock": 0.25
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "After late May: Early Summer",
+                                    "then": [
+                                      {
+                                        "text": "",
+                                        "do": [
+                                          {
+                                            "choice": {
+                                              "prompt": "Card 3 of 8: \"Starting a dry cure\". Where does it go?",
+                                              "options": [
+                                                {
+                                                  "text": "Early, so it has weeks: Early or High Summer",
+                                                  "then": [
+                                                    {
+                                                      "text": "",
+                                                      "do": [
+                                                        {
+                                                          "choice": {
+                                                            "prompt": "Card 4 of 8: \"Turning the hot compost pile\". Where does it go?",
+                                                            "options": [
+                                                              {
+                                                                "text": "Once a season",
+                                                                "then": [
+                                                                  {
+                                                                    "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                    "do": [
+                                                                      {
+                                                                        "clock": 0.25
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "text": "Every 5-7 days while it's hot",
+                                                                "then": [
+                                                                  {
+                                                                    "text": "",
+                                                                    "do": [
+                                                                      {
+                                                                        "choice": {
+                                                                          "prompt": "Card 5 of 8: \"Curing potatoes\". Where does it go?",
+                                                                          "options": [
+                                                                            {
+                                                                              "text": "Right after digging, 10-14 days, before the cellar",
+                                                                              "then": [
+                                                                                {
+                                                                                  "text": "",
+                                                                                  "do": [
+                                                                                    {
+                                                                                      "choice": {
+                                                                                        "prompt": "Card 6 of 8: \"Planting garlic\". Where does it go?",
+                                                                                        "options": [
+                                                                                          {
+                                                                                            "text": "June, in warm soil",
+                                                                                            "then": [
+                                                                                              {
+                                                                                                "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                "do": [
+                                                                                                  {
+                                                                                                    "clock": 0.25
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                            "text": "Mid-October, soil below 60°F",
+                                                                                            "then": [
+                                                                                              {
+                                                                                                "text": "",
+                                                                                                "do": [
+                                                                                                  {
+                                                                                                    "choice": {
+                                                                                                      "prompt": "Card 7 of 8: \"Bringing in squash and onions\". Where does it go?",
+                                                                                                      "options": [
+                                                                                                        {
+                                                                                                          "text": "Before the hard freeze",
+                                                                                                          "then": [
+                                                                                                            {
+                                                                                                              "text": "",
+                                                                                                              "do": [
+                                                                                                                {
+                                                                                                                  "choice": {
+                                                                                                                    "prompt": "Card 8 of 8: \"Laying the winter fire\". Where does it go?",
+                                                                                                                    "options": [
+                                                                                                                      {
+                                                                                                                        "text": "Before the cold comes, from Late Summer on",
+                                                                                                                        "then": [
+                                                                                                                          {
+                                                                                                                            "text": "The last card goes up. You step back. The whole year is on the wall, every season leaning on the one before it. {Friend} lets out a long breath. \"So that's how it fits.\"",
+                                                                                                                            "do": [
+                                                                                                                              {
+                                                                                                                                "set": "calendarDone"
+                                                                                                                              },
+                                                                                                                              {
+                                                                                                                                "skill": "calendar"
+                                                                                                                              },
+                                                                                                                              {
+                                                                                                                                "meter": {
+                                                                                                                                  "spirit": 2
+                                                                                                                                }
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "text": "On the coldest night, in the dark",
+                                                                                                                        "then": [
+                                                                                                                          {
+                                                                                                                            "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                                            "do": [
+                                                                                                                              {
+                                                                                                                                "clock": 0.25
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      },
+                                                                                                                      {
+                                                                                                                        "text": "Never; it's bad luck",
+                                                                                                                        "then": [
+                                                                                                                          {
+                                                                                                                            "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                                            "do": [
+                                                                                                                              {
+                                                                                                                                "clock": 0.25
+                                                                                                                              }
+                                                                                                                            ]
+                                                                                                                          }
+                                                                                                                        ]
+                                                                                                                      }
+                                                                                                                    ]
+                                                                                                                  }
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                          "text": "After the first snow",
+                                                                                                          "then": [
+                                                                                                            {
+                                                                                                              "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                              "do": [
+                                                                                                                {
+                                                                                                                  "clock": 0.25
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        },
+                                                                                                        {
+                                                                                                          "text": "Whenever",
+                                                                                                          "then": [
+                                                                                                            {
+                                                                                                              "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                              "do": [
+                                                                                                                {
+                                                                                                                  "clock": 0.25
+                                                                                                                }
+                                                                                                              ]
+                                                                                                            }
+                                                                                                          ]
+                                                                                                        }
+                                                                                                      ]
+                                                                                                    }
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            ]
+                                                                                          },
+                                                                                          {
+                                                                                            "text": "In the cellar",
+                                                                                            "then": [
+                                                                                              {
+                                                                                                "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                "do": [
+                                                                                                  {
+                                                                                                    "clock": 0.25
+                                                                                                  }
+                                                                                                ]
+                                                                                              }
+                                                                                            ]
+                                                                                          }
+                                                                                        ]
+                                                                                      }
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "text": "Not needed, just wash and store",
+                                                                              "then": [
+                                                                                {
+                                                                                  "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                  "do": [
+                                                                                    {
+                                                                                      "clock": 0.25
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            },
+                                                                            {
+                                                                              "text": "Next spring",
+                                                                              "then": [
+                                                                                {
+                                                                                  "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                  "do": [
+                                                                                    {
+                                                                                      "clock": 0.25
+                                                                                    }
+                                                                                  ]
+                                                                                }
+                                                                              ]
+                                                                            }
+                                                                          ]
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              },
+                                                              {
+                                                                "text": "Every day",
+                                                                "then": [
+                                                                  {
+                                                                    "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                    "do": [
+                                                                      {
+                                                                        "clock": 0.25
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "text": "The week before First Frost",
+                                                  "then": [
+                                                    {
+                                                      "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                      "do": [
+                                                        {
+                                                          "clock": 0.25
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                },
+                                                {
+                                                  "text": "Any time, it's quick",
+                                                  "then": [
+                                                    {
+                                                      "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                      "do": [
+                                                        {
+                                                          "clock": 0.25
+                                                        }
+                                                      ]
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                            }
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "text": "Late Summer",
+                                    "then": [
+                                      {
+                                        "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                        "do": [
+                                          {
+                                            "clock": 0.25
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "High Summer",
+                      "then": [
+                        {
+                          "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Early Fall",
+                      "then": [
+                        {
+                          "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "use": {
+          "text": "Use Make on the chart to start pinning up the year."
+        }
+      }
+    },
+    {
+      "id": "cards",
+      "name": "Cards and Pins",
+      "rect": [
+        600,
+        760,
+        340,
+        100
+      ],
+      "actions": {
+        "look": "Blank cards and a pot of pins.",
+        "take": "They stay with the chart. Use Make on the chart."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Back to the kitchen"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Every job has its season. Get one wrong and the next one fails.\""
+    },
+    {
+      "text": "\"Start early with the slow things: seeds, cures, compost. Late with the cold things: garlic, the winter fire.\""
+    }
+  ]
+}

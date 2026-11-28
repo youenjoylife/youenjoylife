@@ -1,0 +1,1091 @@
+{
+  "id": "kitchen",
+  "name": "The Kitchen",
+  "first": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A trapdoor leads down to the root cellar, and a narrow door to the calendar room.",
+  "desc": [
+    {
+      "text": "Cookstove, starter, table, fiddle, the cob oven out back, the cellar trapdoor and the calendar room."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#d8b888",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#7a5a3a",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        620,
+        120,
+        260,
+        200
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        632,
+        132,
+        236,
+        176
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "line": [
+        750.0,
+        132,
+        750.0,
+        308
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        632,
+        220.0,
+        868,
+        220.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "rect": [
+        120,
+        420,
+        300,
+        340
+      ],
+      "fill": "#2a2a2e"
+    },
+    {
+      "rect": [
+        140,
+        440,
+        260,
+        120
+      ],
+      "fill": "#3a3a40"
+    },
+    {
+      "rect": [
+        240,
+        120,
+        50,
+        300
+      ],
+      "fill": "#3a3a3e"
+    },
+    {
+      "rect": [
+        150,
+        600,
+        110,
+        120
+      ],
+      "fill": "#1a1a1c"
+    },
+    {
+      "rect": [
+        560,
+        560,
+        460,
+        30
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        580,
+        590,
+        24,
+        170
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        976,
+        590,
+        24,
+        170
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1080,
+        160,
+        380,
+        14
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1080,
+        290,
+        380,
+        14
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1360,
+        420,
+        140,
+        340
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "rect": [
+        1374,
+        436,
+        112,
+        310
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "path": "M900 360 q20 -60 50 -80 l10 10 q-30 20 -50 80 Z",
+      "fill": "#8a4a2a"
+    },
+    {
+      "rect": [
+        880,
+        360,
+        60,
+        100
+      ],
+      "fill": "#8a4a2a",
+      "r": 20
+    },
+    {
+      "path": "M1128.0 230 Q1122.5 268.5 1133.5 285.0 L1166.5 285.0 Q1177.5 268.5 1172.0 230 Z",
+      "fill": "#e8dcc0"
+    },
+    {
+      "ellipse": [
+        1150,
+        230,
+        23.1,
+        5.5
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1125.8,
+        246.5,
+        48.400000000000006,
+        4.4
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M1280.0 240 Q1275.0 275.0 1285.0 290.0 L1315.0 290.0 Q1325.0 275.0 1320.0 240 Z",
+      "fill": "#d8c8a0"
+    },
+    {
+      "ellipse": [
+        1300,
+        240,
+        21.0,
+        5.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1278.0,
+        255.0,
+        44.0,
+        4.0
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "if": {
+        "flag": "stoveLit"
+      },
+      "group": [
+        {
+          "rect": [
+            170,
+            620,
+            70,
+            80
+          ],
+          "fill": "#e8823a",
+          "opacity": 0.9
+        },
+        {
+          "rect": [
+            190,
+            640,
+            40,
+            50
+          ],
+          "fill": "#f4c45a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "winterFireLaid"
+      },
+      "group": [
+        {
+          "rect": [
+            160,
+            690,
+            100,
+            16
+          ],
+          "fill": "#a8784a"
+        },
+        {
+          "rect": [
+            170,
+            676,
+            80,
+            14
+          ],
+          "fill": "#c8a060"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "stove",
+      "name": "Wood Cookstove",
+      "rect": [
+        110,
+        100,
+        330,
+        670
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "Lit and ticking, the firebox glowing. You can cook on it now."
+          },
+          {
+            "text": "A black cast-iron cookstove, cold. A firebox, an oven, a warming shelf, an ash drawer."
+          }
+        ],
+        "use": [
+          {
+            "with": "wet_wood",
+            "text": "You load the green rounds into the firebox and coax them with your embers.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "die": "wet_wood"
+              }
+            ]
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "notHas": "dry_wood"
+            },
+            "text": "The firebox needs dry wood to catch from those embers."
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "You tip the embers into the firebox, feed them dry kindling and split wood, and open the damper. Within minutes the stove ticks and roars. You can cook.",
+            "do": [
+              {
+                "take": "ember_pot"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "stoveLit"
+              },
+              {
+                "give": "ash"
+              }
+            ]
+          },
+          {
+            "with": "ember_pot",
+            "text": "It's already lit."
+          },
+          {
+            "with": "*",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Needs fire first: carry embers from the fire circle."
+          },
+          {
+            "with": "corn",
+            "if": {
+              "has": "lye_water"
+            },
+            "text": "You simmer the corn in the lye water, stirring, until the hulls loosen and slip. Then you rinse it well. Nixtamal.",
+            "do": [
+              {
+                "take": [
+                  "corn",
+                  "lye_water"
+                ]
+              },
+              {
+                "give": "nixtamal"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "nixtamal"
+              }
+            ]
+          },
+          {
+            "with": "corn",
+            "text": "Corn for nixtamal needs lye water first. Make it in the lye crock from wood ash and water."
+          },
+          {
+            "with": "dried_herbs",
+            "text": "You steep the dried herbs in a pot on the stove.",
+            "do": [
+              {
+                "take": "dried_herbs"
+              },
+              {
+                "give": "tea"
+              }
+            ]
+          },
+          {
+            "with": "cold_milk",
+            "text": "You set the jar of cold milk on the warming shelf with a spoon of the last batch's yogurt stirred in. By morning it's thick and tangy.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "yogurt"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "eggs",
+            "text": "{Friend} cracks a few eggs into the skillet. Breakfast at the long table, with the door open to the morning.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Lay the winter fire once the nights turn, from Late Summer on."
+          },
+          {
+            "if": {
+              "flag": "winterFireLaid"
+            },
+            "text": "It's laid: tinder bundle, kindling, dry wood, ready for a match, or an ember, on the first cold night."
+          },
+          {
+            "if": {
+              "not": {
+                "has": [
+                  "tinder_bundle",
+                  "kindling",
+                  "dry_wood"
+                ]
+              }
+            },
+            "text": "To lay the winter fire you need a tinder bundle, kindling and dry wood."
+          },
+          {
+            "text": "You clear the ash and lay the winter fire: tinder bundle at the bottom, kindling crossed over it, dry split wood above, the damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": [
+                  "tinder_bundle",
+                  "kindling",
+                  "dry_wood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ashdrawer",
+      "name": "Ash Drawer",
+      "rect": [
+        150,
+        690,
+        150,
+        70
+      ],
+      "actions": {
+        "look": "The stove's ash drawer: clean white hardwood ash.",
+        "take": [
+          {
+            "if": {
+              "has": "ash"
+            },
+            "text": "You have ash."
+          },
+          {
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "It's cold and empty. Light the stove first, or bring ash from the fire circle."
+          },
+          {
+            "text": "You scoop out a bucket of clean wood ash.",
+            "do": [
+              {
+                "give": "ash"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "starter",
+      "name": "Sourdough Starter",
+      "rect": [
+        1100,
+        160,
+        140,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "starterFed"
+            },
+            "text": "Bubbly and domed, smelling of yogurt and green apples. Fed and active."
+          },
+          {
+            "text": "The old keeper's sourdough starter, in a crock with a cloth over it. Flat and hungry. Feed it, and it feeds you."
+          }
+        ],
+        "use": [
+          {
+            "with": "flour",
+            "text": "You stir in fresh flour and water. By afternoon it's bubbling and doubled.",
+            "do": [
+              {
+                "set": "starterFed"
+              },
+              {
+                "mark": "fedAt"
+              },
+              {
+                "skill": "sourdough"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notHas": "starter"
+            },
+            "text": "You take the starter crock.",
+            "do": [
+              {
+                "give": "starter"
+              }
+            ]
+          },
+          {
+            "text": "You have it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "flourbin",
+      "name": "Flour Bin",
+      "rect": [
+        1080,
+        300,
+        380,
+        110
+      ],
+      "actions": {
+        "look": "A tin-lined bin of flour, about a winter's worth if you're careful.",
+        "take": [
+          {
+            "if": {
+              "has": "flour"
+            },
+            "text": "You have flour."
+          },
+          {
+            "text": "You scoop out a sack of flour.",
+            "do": [
+              {
+                "give": "flour"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "name": "Long Table",
+      "rect": [
+        560,
+        540,
+        460,
+        220
+      ],
+      "actions": {
+        "look": "A long table scarred by years of bread, cheese and conversation.",
+        "make": [
+          {
+            "if": {
+              "not": {
+                "has": "flour"
+              }
+            },
+            "text": "To mix dough you need the starter and flour."
+          },
+          {
+            "if": {
+              "not": {
+                "all": [
+                  {
+                    "flag": "starterFed"
+                  },
+                  {
+                    "elapsed": [
+                      "fedAt",
+                      0.5
+                    ]
+                  }
+                ]
+              }
+            },
+            "text": "The starter's flat. Feed it first and give it time to bubble up."
+          },
+          {
+            "text": "You and {friend} mix the bubbly starter with flour, water and salt, fold it every half hour, shape it and leave it to rise slow. Tomorrow: the cob oven.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "masa",
+            "text": "You and {friend} pat out tortillas from the fresh masa and cook them on the stovetop. Warm, soft, smelling of corn. Some for now, the rest dried for the pantry.",
+            "do": [
+              {
+                "take": "masa"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "grinder",
+      "name": "Hand Mill",
+      "rect": [
+        860,
+        340,
+        120,
+        140
+      ],
+      "actions": {
+        "look": "A cast-iron hand mill clamped to the table edge.",
+        "use": [
+          {
+            "with": "nixtamal",
+            "text": "You crank the nixtamal through the mill into soft, fragrant masa.",
+            "do": [
+              {
+                "swap": [
+                  "nixtamal",
+                  "masa"
+                ]
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lyecrock",
+      "name": "Lye Crock",
+      "rect": [
+        980,
+        640,
+        120,
+        120
+      ],
+      "actions": {
+        "look": "A crock for making lye water from wood ash.",
+        "use": [
+          {
+            "with": "ash",
+            "if": {
+              "notHas": "water_bucket"
+            },
+            "text": "You need water too."
+          },
+          {
+            "with": "ash",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "You stir the ash into water and let it settle overnight. Now what?",
+                  "options": [
+                    {
+                      "text": "Gently pour off the clear water and leave the settled ash behind.",
+                      "then": [
+                        {
+                          "text": "You tilt the crock slowly, away from your face, and pour off the clear lye water. The ash stays behind. Careful: it's caustic.",
+                          "do": [
+                            {
+                              "take": "ash"
+                            },
+                            {
+                              "swap": [
+                                "water_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "give": "lye_water"
+                            },
+                            {
+                              "skill": "nixtamal"
+                            },
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Stir it all back up and pour the whole lot in with the corn.",
+                      "then": [
+                        {
+                          "text": "Gritty, gray corn that tastes like a fireplace. Pour off the clear water and leave the ash behind.",
+                          "do": [
+                            {
+                              "take": "ash"
+                            },
+                            {
+                              "swap": [
+                                "water_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Lift the crock up close to your face to see if it's clear.",
+                      "then": [
+                        {
+                          "do": [
+                            {
+                              "die": "lye_eyes"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "path": "M1012.0 650 Q1005.0 699.0 1019.0 720.0 L1061.0 720.0 Q1075.0 699.0 1068.0 650 Z",
+          "fill": "#a89878"
+        },
+        {
+          "ellipse": [
+            1040,
+            650,
+            29.4,
+            7.0
+          ],
+          "fill": "#8a7a5a"
+        },
+        {
+          "rect": [
+            1009.2,
+            671.0,
+            61.599999999999994,
+            5.6
+          ],
+          "fill": "#6a5a7a",
+          "opacity": 0.6
+        }
+      ]
+    },
+    {
+      "id": "fiddlepeg",
+      "name": "Fiddle on the Peg",
+      "rect": [
+        850,
+        260,
+        120,
+        220
+      ],
+      "actions": {
+        "look": "The old keeper's fiddle, hanging on a peg by the window. One string slightly out, as is tradition.",
+        "use": [
+          {
+            "if": {
+              "notElapsed": [
+                "fiddleAt",
+                5
+              ]
+            },
+            "text": "You've played already. Your fingers are sore and happy."
+          },
+          {
+            "text": "You take down the fiddle and saw out the three tunes you half-know. {Friend} keeps time on the table with a spoon. The goats complain from the barn. It's the best night in weeks.",
+            "do": [
+              {
+                "mark": "fiddleAt"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ],
+        "take": "It lives on that peg. Play it here."
+      }
+    },
+    {
+      "id": "oven",
+      "name": "Cob Oven (out back)",
+      "rect": [
+        1350,
+        400,
+        160,
+        370
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "ovenHot"
+            },
+            "text": "The cob oven is fired and hot. Time to test it."
+          },
+          {
+            "text": "Out the back door: a domed cob oven, built from the land itself. Fire it with dry wood until the dome is hot through."
+          }
+        ],
+        "use": [
+          {
+            "with": "ember_pot",
+            "if": {
+              "notHas": "dry_wood"
+            },
+            "text": "Firing the oven takes embers and a lot of dry wood."
+          },
+          {
+            "with": "ember_pot",
+            "text": "You build a fire in the oven's mouth and feed it dry wood for hours until the dome glows. Then you rake out the coals and swab the floor.",
+            "do": [
+              {
+                "take": [
+                  "ember_pot",
+                  "dry_wood"
+                ]
+              },
+              {
+                "set": "ovenHot"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "dough",
+            "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "Fire the oven first: embers from the fire circle, and plenty of dry wood."
+          },
+          {
+            "with": "dough",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Before the loaf goes in, you test the heat: your hand held 6 inches from the oven floor. How long can you hold it?",
+                  "options": [
+                    {
+                      "text": "About a second. It's fierce.",
+                      "then": [
+                        {
+                          "text": "Too hot. The crust blackens before the middle sets. You eat the inside with {friend}, laughing, crusts to the hens.",
+                          "do": [
+                            {
+                              "take": "dough"
+                            },
+                            {
+                              "unset": "ovenHot"
+                            },
+                            {
+                              "skill": "sourdough"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Three or four seconds.",
+                      "then": [
+                        {
+                          "text": "Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
+                          "do": [
+                            {
+                              "take": "dough"
+                            },
+                            {
+                              "give": "bread"
+                            },
+                            {
+                              "unset": "ovenHot"
+                            },
+                            {
+                              "skill": "sourdough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Ten seconds, comfortably.",
+                      "then": [
+                        {
+                          "text": "Too cool. The loaf bakes pale and dense, with no crust to speak of. Still bread. Barely.",
+                          "do": [
+                            {
+                              "take": "dough"
+                            },
+                            {
+                              "unset": "ovenHot"
+                            },
+                            {
+                              "skill": "sourdough"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Out to the land"
+    },
+    {
+      "to": "cellar",
+      "label": "Down to the root cellar"
+    },
+    {
+      "to": "herbs",
+      "label": "The herb and medicine cabinet"
+    },
+    {
+      "to": "craft",
+      "label": "The craft room"
+    },
+    {
+      "to": "calendar",
+      "label": "The calendar room"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Feed the starter, and it feeds you. Give it a few hours to wake up after feeding.\""
+    },
+    {
+      "text": "\"Oven's ready when you can hold your hand six inches off the floor for three or four seconds. Count it out loud. I always do.\""
+    },
+    {
+      "text": "\"Only dry wood goes in that cookstove. Green wood is all smoke.\""
+    },
+    {
+      "text": "\"Nixtamal: ash and water, let it settle, pour off just the clear. Leave the ash behind.\""
+    },
+    {
+      "if": {
+        "elapsed": [
+          "fiddleAt",
+          5
+        ]
+      },
+      "text": "\"Play something?\" {Friend} nods at the fiddle."
+    }
+  ]
+}

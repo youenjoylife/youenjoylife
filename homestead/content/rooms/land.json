@@ -1,0 +1,1257 @@
+{
+  "id": "land",
+  "name": "The Land",
+  "first": "Inside the gate, the homestead opens out across the slope. A pond at the low end, fringed with cattails. A ditch threading down from a wooden headgate. Goat pasture, gone gold in places. A small cob house with a sod roof, a red barn, a scatter of sheds. Above it all, the hillside, the pines, and the tilted red slabs of the Flatirons.",
+  "desc": [
+    {
+      "text": "The land: pond, ditch and headgate, the pasture, the cistern, the woodpile, and paths to everything."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#ece3cc",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d6e2e0",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,340 140,240 260,300 420,190 560,280 700,210 860,290 1010,180 1180,270 1330,200 1536,280 1536,460 0,460",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,420 200,320 380,380 620,310 860,390 1100,330 1320,400 1536,340 1536,540 0,540",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "poly": "1180,400 1220,210 1275,400",
+      "fill": "#b0674a",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1250,400 1290,228 1345,400",
+      "fill": "#9c5a40",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1320,400 1360,246 1415,400",
+      "fill": "#b97a58",
+      "opacity": 0.9
+    },
+    {
+      "rect": [
+        0,
+        470,
+        1536,
+        554
+      ],
+      "fill": "#b8a060",
+      "r": 0
+    },
+    {
+      "path": "M0 500 Q400 460 800 510 T1536 490 L1536 560 L0 560 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M0 640 Q300 600 600 640 T1200 620 T1536 650 L1536 700 L0 700 Z",
+      "fill": "#9aa860",
+      "opacity": 0.7
+    },
+    {
+      "ellipse": [
+        300,
+        820,
+        230,
+        80
+      ],
+      "fill": "#6a8aa0"
+    },
+    {
+      "ellipse": [
+        300,
+        805,
+        190,
+        50
+      ],
+      "fill": "#8aa8b8",
+      "opacity": 0.7
+    },
+    {
+      "path": "M560 470 Q620 600 700 700 T900 1024",
+      "stroke": "#7a9ab0",
+      "width": 16
+    },
+    {
+      "rect": [
+        575,
+        520,
+        60,
+        34
+      ],
+      "fill": "#6a5038"
+    },
+    {
+      "rect": [
+        760,
+        380,
+        180,
+        110
+      ],
+      "fill": "#c8925a"
+    },
+    {
+      "path": "M745 385 Q850 300 955 385 Z",
+      "fill": "#6a8a4a"
+    },
+    {
+      "rect": [
+        835,
+        430,
+        30,
+        60
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "rect": [
+        990,
+        380,
+        160,
+        120
+      ],
+      "fill": "#8a3a28"
+    },
+    {
+      "poly": "980,384 1070,330 1160,384",
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        1180,
+        420,
+        60,
+        40
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "rect": [
+        1260,
+        440,
+        40,
+        34
+      ],
+      "fill": "#7a6040"
+    },
+    {
+      "ellipse": [
+        1190,
+        610,
+        200,
+        40
+      ],
+      "fill": "#a8a060",
+      "opacity": 0.7
+    },
+    {
+      "ellipse": [
+        500,
+        520,
+        60,
+        18
+      ],
+      "fill": "#8a8a80"
+    },
+    {
+      "rect": [
+        470,
+        470,
+        60,
+        50
+      ],
+      "fill": "#9a9a90",
+      "r": 14
+    },
+    {
+      "ellipse": [
+        1150,
+        640,
+        49.50000000000001,
+        25.3
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "ellipse": [
+        1199.5,
+        618.0,
+        16.5,
+        14.3
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M1197.3 605.9 q-10 -30 -30 -40 M1205.0 605.9 q0 -30 -14 -44",
+      "stroke": "#8a7a6a",
+      "width": 6
+    },
+    {
+      "rect": [
+        1117.0,
+        656.5,
+        6.6000000000000005,
+        38.5
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        1177.5,
+        656.5,
+        6.6000000000000005,
+        38.5
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        1133.5,
+        656.5,
+        6.6000000000000005,
+        36.300000000000004
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        1163.2,
+        656.5,
+        6.6000000000000005,
+        36.300000000000004
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "circle": [
+        1206.1,
+        615.8,
+        2.2
+      ],
+      "fill": "#2a1a10"
+    },
+    {
+      "ellipse": [
+        1194.0,
+        623.5,
+        9.9,
+        4.4
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "ellipse": [
+        1300,
+        660,
+        45.0,
+        23.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "ellipse": [
+        1345.0,
+        640.0,
+        15.0,
+        13.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "path": "M1343.0 629.0 q-10 -30 -30 -40 M1350.0 629.0 q0 -30 -14 -44",
+      "stroke": "#8a7a6a",
+      "width": 6
+    },
+    {
+      "rect": [
+        1270.0,
+        675.0,
+        6.0,
+        35.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1325.0,
+        675.0,
+        6.0,
+        35.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1285.0,
+        675.0,
+        6.0,
+        33.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1312.0,
+        675.0,
+        6.0,
+        33.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "circle": [
+        1351.0,
+        638.0,
+        2.0
+      ],
+      "fill": "#2a1a10"
+    },
+    {
+      "ellipse": [
+        1340.0,
+        645.0,
+        9.0,
+        4.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        72.0,
+        410.0,
+        16.0,
+        60.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "80,260 10.0,430.0 150.0,430.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "80,220.0 30.0,350.0 130.0,350.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1452.8,
+        415.0,
+        14.4,
+        54.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1460,280 1397.0,433.0 1523.0,433.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1460,244.0 1415.0,361.0 1505.0,361.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "path": "M0 680 l-8 -26 M0 680 l2 -32 M0 680 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 777 l-8 -26 M211 777 l2 -32 M211 777 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 874 l-8 -26 M422 874 l2 -32 M422 874 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 971 l-8 -26 M633 971 l2 -32 M633 971 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 748 l-8 -26 M844 748 l2 -32 M844 748 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 845 l-8 -26 M1055 845 l2 -32 M1055 845 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 942 l-8 -26 M1266 942 l2 -32 M1266 942 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 719 l-8 -26 M1477 719 l2 -32 M1477 719 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 816 l-8 -26 M152 816 l2 -32 M152 816 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 913 l-8 -26 M363 913 l2 -32 M363 913 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 690 l-8 -26 M574 690 l2 -32 M574 690 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 787 l-8 -26 M785 787 l2 -32 M785 787 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 884 l-8 -26 M996 884 l2 -32 M996 884 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 981 l-8 -26 M1207 981 l2 -32 M1207 981 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 758 l-8 -26 M1418 758 l2 -32 M1418 758 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 855 l-8 -26 M93 855 l2 -32 M93 855 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 952 l-8 -26 M304 952 l2 -32 M304 952 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 729 l-8 -26 M515 729 l2 -32 M515 729 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 826 l-8 -26 M726 826 l2 -32 M726 826 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 923 l-8 -26 M937 923 l2 -32 M937 923 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1148 700 l-8 -26 M1148 700 l2 -32 M1148 700 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1359 797 l-8 -26 M1359 797 l2 -32 M1359 797 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M34 894 l-8 -26 M34 894 l2 -32 M34 894 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M245 991 l-8 -26 M245 991 l2 -32 M245 991 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M456 768 l-8 -26 M456 768 l2 -32 M456 768 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M667 865 l-8 -26 M667 865 l2 -32 M667 865 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M878 962 l-8 -26 M878 962 l2 -32 M878 962 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1089 739 l-8 -26 M1089 739 l2 -32 M1089 739 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1300 836 l-8 -26 M1300 836 l2 -32 M1300 836 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1511 933 l-8 -26 M1511 933 l2 -32 M1511 933 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "rect": [
+        80,
+        560,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        114,
+        554,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        148,
+        560,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        182,
+        554,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        216,
+        560,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        250,
+        554,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        284,
+        560,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        318,
+        554,
+        30,
+        30
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        70,
+        520,
+        290,
+        14
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "if": {
+        "flag": "woodStacked"
+      },
+      "group": [
+        {
+          "rect": [
+            80,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            114,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            148,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            182,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            216,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            250,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            284,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        },
+        {
+          "rect": [
+            318,
+            494,
+            30,
+            30
+          ],
+          "fill": "#b8885a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "headgateOpen"
+      },
+      "path": "M640 560 Q800 640 1000 640 T1400 700",
+      "stroke": "#8ab0c8",
+      "width": 30,
+      "opacity": 0.6
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "hillside",
+      "name": "Hillside",
+      "rect": [
+        0,
+        200,
+        1536,
+        260
+      ],
+      "actions": {
+        "look": {
+          "text": "You stand still and read it. The pond sits where the slope flattens and the water gathers. The garden faces south, catching the early sun. The house is tucked into the slope, so the hill holds it. The compost yard sits above the garden so gravity helps the wheelbarrow. Somebody thought about this. Now you're learning to.",
+          "do": [
+            {
+              "skill": [
+                "read_land",
+                "site"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "pond",
+      "name": "Pond",
+      "rect": [
+        70,
+        730,
+        460,
+        180
+      ],
+      "actions": {
+        "look": "A stock pond, cattails around the edge, a heron's footprints in the mud. Water for the goats and the garden. Not for drinking, unless it's been treated first.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You fill the bucket from the pond. Garden water, goat water.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "Not with that."
+          }
+        ],
+        "speak": "The frogs answer, then think better of it.",
+        "eat": "There's a whole ecosystem in there that would object."
+      }
+    },
+    {
+      "id": "headgate",
+      "name": "Headgate and Ditch",
+      "rect": [
+        550,
+        490,
+        120,
+        90
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "headgateOpen"
+            },
+            "text": "Open. The ditch water fans out across the pasture, soaking in deep."
+          },
+          {
+            "text": "A wooden headgate where the ditch comes onto the place. The old keeper's note, nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
+            "do": [
+              {
+                "skill": "ditch"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "headgateOpen"
+            },
+            "text": "It's already open."
+          },
+          {
+            "if": {
+              "any": [
+                {
+                  "before": "Early Summer"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "The ditch is nearly dry. It isn't your turn for water."
+          },
+          {
+            "text": "It's your turn. You crank the headgate up, and water slides out of the ditch and spreads across the pasture in a bright sheet. Deep soaking, the old way.",
+            "do": [
+              {
+                "set": "headgateOpen"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "ditch"
+              }
+            ]
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "headgateOpen"
+                },
+                {
+                  "notFlag": "irrigated"
+                }
+              ]
+            },
+            "text": "You crank the headgate shut. The next place downstream gets its turn. The pasture drinks deep and the pond is topped up for the goats.",
+            "do": [
+              {
+                "unset": "headgateOpen"
+              },
+              {
+                "set": "irrigated"
+              },
+              {
+                "meter": {
+                  "water": 1
+                }
+              },
+              {
+                "skill": "ditch"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "headgateOpen"
+            },
+            "text": "You crank it shut.",
+            "do": [
+              {
+                "unset": "headgateOpen"
+              }
+            ]
+          },
+          {
+            "text": "It's already closed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cistern",
+      "name": "Cistern",
+      "rect": [
+        460,
+        460,
+        90,
+        80
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "cisternClean"
+            },
+            "text": "Clean, covered and tight. A good store of water for winter."
+          },
+          {
+            "text": "A concrete cistern fed by a pipe from up the hill. The lid's cracked, and leaves and a drowned mouse have found their way in. As it is, nobody should drink from it."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "cisternClean"
+            },
+            "text": "Clean and covered."
+          },
+          {
+            "text": "You heave the lid aside. Leaf muck on the bottom. A smell."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "cisternClean"
+            },
+            "text": "It's in good shape."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Bailing and scrubbing a cistern is a two-person job: one down the ladder, one hauling up."
+          },
+          {
+            "text": "You and {friend} bail it out, scrub the walls, and patch the lid with a fresh board and a tight seal. Then you let it refill clean from the hill pipe.",
+            "do": [
+              {
+                "set": "cisternClean"
+              },
+              {
+                "meter": {
+                  "water": 2
+                }
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "water_store"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "seasoned",
+      "name": "Seasoned Woodpile",
+      "rect": [
+        60,
+        480,
+        310,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "text": "Split, stacked off the ground on rails, covered on top, open to the wind. Last year's wood, seasoned dry.",
+            "do": [
+              {
+                "skill": "firewood"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "has": "dry_wood"
+            },
+            "text": "Your arms are already full of wood."
+          },
+          {
+            "text": "You pick up an armload. The pieces knock together with a clean, hollow ring. Dry.",
+            "do": [
+              {
+                "give": "dry_wood"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "woodStacked"
+            },
+            "text": "The winter wood is split and stacked: two rows, off the ground, covered on top."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Splitting and stacking a winter's wood goes twice as fast with two."
+          },
+          {
+            "text": "You and {friend} spend long days on it: bucking the fallen pine, splitting, stacking on rails off the ground, bark side up on top, open to the wind so it can season. Two full rows.",
+            "do": [
+              {
+                "set": "woodStacked"
+              },
+              {
+                "meter": {
+                  "warmth": 2
+                }
+              },
+              {
+                "clock": 2.5
+              },
+              {
+                "skill": "firewood"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "kindlingbox",
+      "name": "Kindling Box",
+      "rect": [
+        370,
+        480,
+        90,
+        70
+      ],
+      "actions": {
+        "look": "A box of split kindling by the woodpile, pencil- to thumb-thick, dry as paper.",
+        "take": [
+          {
+            "if": {
+              "has": "kindling"
+            },
+            "text": "You have kindling."
+          },
+          {
+            "text": "You grab a bundle of dry kindling.",
+            "do": [
+              {
+                "give": "kindling"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            372,
+            490,
+            86,
+            56
+          ],
+          "fill": "#7a5a3a"
+        },
+        {
+          "rect": [
+            380,
+            480,
+            70,
+            14
+          ],
+          "fill": "#c8a060"
+        }
+      ]
+    },
+    {
+      "id": "fresh",
+      "name": "Fresh-Cut Rounds",
+      "rect": [
+        370,
+        560,
+        140,
+        70
+      ],
+      "actions": {
+        "look": "Rounds of a pine that came down in the spring wind. Heavy, wet, sap still weeping. Not ready to burn this year.",
+        "take": [
+          {
+            "if": {
+              "has": "wet_wood"
+            },
+            "text": "You've got some."
+          },
+          {
+            "text": "You heft a few heavy, damp rounds. They thud when knocked together.",
+            "do": [
+              {
+                "give": "wet_wood"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            400,
+            600,
+            16,
+            14
+          ],
+          "fill": "#c8a070"
+        },
+        {
+          "ellipse": [
+            436,
+            600,
+            16,
+            14
+          ],
+          "fill": "#c8a070"
+        },
+        {
+          "ellipse": [
+            472,
+            600,
+            16,
+            14
+          ],
+          "fill": "#c8a070"
+        }
+      ]
+    },
+    {
+      "id": "pasture",
+      "name": "Goat Pasture",
+      "rect": [
+        1000,
+        560,
+        500,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "goatsOut"
+            },
+            "text": "The goats are out on pasture, browsing the edges more than the grass. Goats are browsers."
+          },
+          {
+            "text": "The pasture, gold in patches. The goats are in the barn."
+          }
+        ],
+        "speak": "You call to the goats. Juniper looks up, chewing, and decides you're not interesting enough."
+      }
+    },
+    {
+      "id": "ditchbank",
+      "name": "Ditch Bank",
+      "rect": [
+        640,
+        600,
+        220,
+        90
+      ],
+      "actions": {
+        "look": "Green grass along the ditch bank, always a little damp.",
+        "take": [
+          {
+            "if": {
+              "has": "wet_grass"
+            },
+            "text": "You have some."
+          },
+          {
+            "text": "You pull a handful of the ditch-bank grass. It's damp and cool.",
+            "do": [
+              {
+                "give": "wet_grass"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "house",
+      "name": "Cob House",
+      "rect": [
+        740,
+        330,
+        220,
+        170
+      ],
+      "actions": {
+        "look": "A small cob house, earth walls the color of the hillside, a living roof gone shaggy. The kitchen's in there, the cellar under it."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "The house"
+    },
+    {
+      "to": "barn",
+      "label": "The barn"
+    },
+    {
+      "to": "garden",
+      "label": "The garden"
+    },
+    {
+      "to": "compost",
+      "label": "The compost yard"
+    },
+    {
+      "to": "orchard",
+      "label": "Orchard and berry rows"
+    },
+    {
+      "to": "hills",
+      "label": "The foraging hills"
+    },
+    {
+      "to": "build",
+      "label": "The build site"
+    },
+    {
+      "to": "fire",
+      "label": "The fire circle"
+    },
+    {
+      "to": "range",
+      "label": "The archery range"
+    },
+    {
+      "to": "gate",
+      "label": "The gate"
+    }
+  ],
+  "onLeave": [
+    {
+      "if": {
+        "flag": "headgateOpen"
+      },
+      "text": "<span class=\"down\">You walk away with the headgate still open. By evening the lane is a creek, and the neighbor downstream gets no water on their turn.</span> Close it when your turn is done.",
+      "do": [
+        {
+          "unset": "headgateOpen"
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "skill": "ditch"
+        }
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Look at how it's laid out. The pond's where the water wants to be. The garden's where the sun is. Someone listened to this place.\""
+    },
+    {
+      "text": "\"Ditch water comes in turns. When it's ours, we use it. When it's done, we close the gate. The neighbors downstream are counting on that.\""
+    },
+    {
+      "text": "\"Wood for winter: dry wood from the seasoned pile. Those fresh rounds won't be ready until next year.\""
+    },
+    {
+      "if": {
+        "notFlag": "cisternClean"
+      },
+      "text": "\"Let's get that cistern clean before we need it. Two of us, one afternoon.\""
+    }
+  ]
+}

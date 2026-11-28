@@ -1,0 +1,862 @@
+{
+  "id": "hills",
+  "name": "The Foraging Hills",
+  "first": "Up the slope behind the homestead, the land goes wild: grass and yucca, scattered pines, a creek tumbling down a draw from a spring in the rocks. Cattails at the creek bend. A red clay bank. Deer trails crossing everything.",
+  "desc": [
+    {
+      "text": "Wild greens, dry grass, the creek and its spring box, cattails, the clay bank, and the deer trails."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e4e2d0",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d0dcd8",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,300 140,200 260,260 420,150 560,240 700,170 860,250 1010,140 1180,230 1330,160 1536,240 1536,420 0,420",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,380 200,280 380,340 620,270 860,350 1100,290 1320,360 1536,300 1536,500 0,500",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "poly": "0,520 400,380 800,460 1200,360 1536,440 1536,1024 0,1024",
+      "fill": "#a8985a"
+    },
+    {
+      "rect": [
+        191.2,
+        465.0,
+        17.6,
+        66.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "200,300 123.0,487.0 277.0,487.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "200,256.0 145.0,399.0 255.0,399.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1310.4,
+        440.0,
+        19.2,
+        72.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1320,260 1236.0,464.0 1404.0,464.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1320,212.0 1260.0,368.0 1380.0,368.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1442.8,
+        465.0,
+        14.4,
+        54.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1450,330 1387.0,483.0 1513.0,483.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1450,294.0 1405.0,411.0 1495.0,411.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "path": "M900 1024 Q960 860 1060 760 T1300 560",
+      "stroke": "#7a9ab0",
+      "width": 40
+    },
+    {
+      "rect": [
+        1180,
+        620,
+        110,
+        70
+      ],
+      "fill": "#8a8a80",
+      "r": 12
+    },
+    {
+      "ellipse": [
+        760,
+        880,
+        140,
+        40
+      ],
+      "fill": "#5a7a4a"
+    },
+    {
+      "line": [
+        700,
+        880,
+        704,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "line": [
+        726,
+        880,
+        730,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "line": [
+        752,
+        880,
+        756,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "line": [
+        778,
+        880,
+        782,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "line": [
+        804,
+        880,
+        808,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "line": [
+        830,
+        880,
+        834,
+        790
+      ],
+      "stroke": "#6a7a3a",
+      "width": 5
+    },
+    {
+      "ellipse": [
+        704,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "ellipse": [
+        730,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "ellipse": [
+        756,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "ellipse": [
+        782,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "ellipse": [
+        808,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "ellipse": [
+        834,
+        790,
+        6,
+        18
+      ],
+      "fill": "#8a6a3a"
+    },
+    {
+      "rect": [
+        80,
+        700,
+        280,
+        160
+      ],
+      "fill": "#a86a40",
+      "r": 20
+    },
+    {
+      "ellipse": [
+        500,
+        640,
+        120,
+        50
+      ],
+      "fill": "#d8c068"
+    },
+    {
+      "path": "M0 560 l-8 -26 M0 560 l2 -32 M0 560 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M211 657 l-8 -26 M211 657 l2 -32 M211 657 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M422 754 l-8 -26 M422 754 l2 -32 M422 754 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M633 851 l-8 -26 M633 851 l2 -32 M633 851 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M844 948 l-8 -26 M844 948 l2 -32 M844 948 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 605 l-8 -26 M1055 605 l2 -32 M1055 605 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 702 l-8 -26 M1266 702 l2 -32 M1266 702 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 799 l-8 -26 M1477 799 l2 -32 M1477 799 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M152 896 l-8 -26 M152 896 l2 -32 M152 896 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M363 993 l-8 -26 M363 993 l2 -32 M363 993 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M574 650 l-8 -26 M574 650 l2 -32 M574 650 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M785 747 l-8 -26 M785 747 l2 -32 M785 747 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M996 844 l-8 -26 M996 844 l2 -32 M996 844 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 941 l-8 -26 M1207 941 l2 -32 M1207 941 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 598 l-8 -26 M1418 598 l2 -32 M1418 598 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M93 695 l-8 -26 M93 695 l2 -32 M93 695 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M304 792 l-8 -26 M304 792 l2 -32 M304 792 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M515 889 l-8 -26 M515 889 l2 -32 M515 889 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M726 986 l-8 -26 M726 986 l2 -32 M726 986 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M937 643 l-8 -26 M937 643 l2 -32 M937 643 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1148 740 l-8 -26 M1148 740 l2 -32 M1148 740 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1359 837 l-8 -26 M1359 837 l2 -32 M1359 837 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M34 934 l-8 -26 M34 934 l2 -32 M34 934 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M245 591 l-8 -26 M245 591 l2 -32 M245 591 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M456 688 l-8 -26 M456 688 l2 -32 M456 688 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M667 785 l-8 -26 M667 785 l2 -32 M667 785 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M878 882 l-8 -26 M878 882 l2 -32 M878 882 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1089 979 l-8 -26 M1089 979 l2 -32 M1089 979 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1300 636 l-8 -26 M1300 636 l2 -32 M1300 636 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1511 733 l-8 -26 M1511 733 l2 -32 M1511 733 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M186 830 l-8 -26 M186 830 l2 -32 M186 830 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M397 927 l-8 -26 M397 927 l2 -32 M397 927 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M608 584 l-8 -26 M608 584 l2 -32 M608 584 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M819 681 l-8 -26 M819 681 l2 -32 M819 681 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1030 778 l-8 -26 M1030 778 l2 -32 M1030 778 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1241 875 l-8 -26 M1241 875 l2 -32 M1241 875 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M1452 972 l-8 -26 M1452 972 l2 -32 M1452 972 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M127 629 l-8 -26 M127 629 l2 -32 M127 629 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M338 726 l-8 -26 M338 726 l2 -32 M338 726 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    },
+    {
+      "path": "M549 823 l-8 -26 M549 823 l2 -32 M549 823 l12 -24",
+      "stroke": "#9a8a40",
+      "width": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "greens",
+      "name": "Wild Greens",
+      "rect": [
+        380,
+        560,
+        300,
+        140
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phase": "High Summer"
+            },
+            "text": "The spring greens have bolted, tough and bitter now."
+          },
+          {
+            "text": "Young wild greens in the moist ground by the draw. You know these ones: the old keeper's notebook has pressed specimens of each.",
+            "do": [
+              {
+                "skill": "forage_greens"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "phase": "High Summer"
+            },
+            "text": "Too old and bitter now. Next spring."
+          },
+          {
+            "if": {
+              "has": "greens"
+            },
+            "text": "You have a handful."
+          },
+          {
+            "text": "You pick the tender tops, a few from each plant, leaving plenty.",
+            "do": [
+              {
+                "give": "greens"
+              },
+              {
+                "skill": "forage_greens"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "grass",
+      "name": "Dry Grass",
+      "rect": [
+        420,
+        600,
+        200,
+        80
+      ],
+      "actions": {
+        "look": "Last year's grass, bleached and bone-dry, with shreddy bark from a dead juniper. Tinder.",
+        "take": [
+          {
+            "if": {
+              "has": "dry_grass"
+            },
+            "text": "You have dry grass."
+          },
+          {
+            "text": "You gather a fat handful of bone-dry grass and shredded juniper bark, and tuck it inside your shirt to keep it dry.",
+            "do": [
+              {
+                "give": "dry_grass"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cattails",
+      "name": "Cattails",
+      "rect": [
+        680,
+        760,
+        200,
+        140
+      ],
+      "actions": {
+        "look": "Cattails at the creek bend. Last year's brown heads are bursting into fluff.",
+        "take": [
+          {
+            "if": {
+              "has": "cattail"
+            },
+            "text": "You have fluff."
+          },
+          {
+            "text": "You pull apart a couple of old heads. The fluff billows out like smoke, and you stuff it in a dry pocket.",
+            "do": [
+              {
+                "give": "cattail"
+              },
+              {
+                "skill": "cattail"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "spring",
+      "name": "Spring Box",
+      "rect": [
+        1160,
+        580,
+        160,
+        130
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "springClean"
+            },
+            "text": "Clear water wells up through the clean gravel into the covered box. Cold, sweet and protected."
+          },
+          {
+            "text": "A concrete spring box at the head of the draw, where the spring comes out of the rocks. The cover has slipped. Leaves, silt and deer tracks are all over it."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "springClean"
+            },
+            "text": "It's in good shape."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Clearing and resetting the spring box is a job for two."
+          },
+          {
+            "text": "You and {friend} dig out the silt, rinse the gravel, reset the heavy cover tight, and lay brush around it to keep the deer's hooves off. By evening the water runs clear.",
+            "do": [
+              {
+                "set": "springClean"
+              },
+              {
+                "meter": {
+                  "water": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "water_store"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "springClean"
+            },
+            "text": "You fill the bucket with cold, clear spring water. Drinking water.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "spring_water"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "text": "Not until the spring box is cleaned and covered."
+          }
+        ]
+      }
+    },
+    {
+      "id": "clay",
+      "name": "Clay Bank",
+      "rect": [
+        70,
+        680,
+        300,
+        200
+      ],
+      "actions": {
+        "look": "A cut bank of red-brown subsoil, sticky when wet. Building earth.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You dig a heavy bucket of subsoil.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "clay_soil"
+                ]
+              }
+            ]
+          }
+        ],
+        "take": "You'll need a bucket for this."
+      }
+    },
+    {
+      "id": "mushroom",
+      "name": "Pale Mushrooms",
+      "rect": [
+        880,
+        900,
+        140,
+        90
+      ],
+      "actions": {
+        "look": "A cluster of pale, pretty mushrooms in the damp by the creek, after last night's storm. They look like the picture in your head of a good mushroom. You don't actually know what they are.",
+        "take": [
+          {
+            "if": {
+              "has": "mushroom"
+            },
+            "text": "You've got one."
+          },
+          {
+            "text": "You pick one carefully.",
+            "do": [
+              {
+                "give": "mushroom"
+              }
+            ]
+          }
+        ],
+        "eat": {
+          "do": [
+            {
+              "die": "wrong_mushroom"
+            }
+          ]
+        }
+      },
+      "if": {
+        "phase": "High Summer"
+      },
+      "art": [
+        {
+          "ellipse": [
+            950,
+            940,
+            30,
+            14
+          ],
+          "fill": "#efe6d0"
+        },
+        {
+          "rect": [
+            944,
+            940,
+            12,
+            24
+          ],
+          "fill": "#e8e0c8"
+        }
+      ]
+    },
+    {
+      "id": "deer",
+      "name": "Deer Trail",
+      "rect": [
+        1350,
+        380,
+        186,
+        300
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "deerDown"
+                }
+              ]
+            },
+            "text": "A mule deer buck at the edge of the trees at dawn, big ears turned your way. Broadside. Calm. Close."
+          },
+          {
+            "text": "Tracks, droppings, rubbed saplings. Deer use this trail every evening and morning."
+          }
+        ],
+        "use": [
+          {
+            "with": "bow",
+            "if": {
+              "notFlag": "archeryReady"
+            },
+            "text": "You haven't practiced enough to make a clean shot. Practice until your arrows group tightly first."
+          },
+          {
+            "with": "bow",
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "Hunting season's for early fall, when the deer are fat and the cold will keep the meat."
+          },
+          {
+            "with": "bow",
+            "if": {
+              "friend": false
+            },
+            "text": "You need {friend} with you: to watch, and to help carry."
+          },
+          {
+            "with": "bow",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The buck is broadside, calm, close. Your arrow is nocked.",
+                  "options": [
+                    {
+                      "text": "Wait for the clean, close, broadside shot, then draw and release smoothly.",
+                      "then": [
+                        {
+                          "text": "You breathe out, and release. A clean shot. The buck runs a short way and lies down in the grass. You and {friend} stand there a long moment in thanks before you go to him.",
+                          "do": [
+                            {
+                              "set": [
+                                "deerDown",
+                                "carcassDeer"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "hunt"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "He's walking away. Shoot now before he's gone.",
+                      "then": [
+                        {
+                          "text": "You lower the bow. A shot at a walking-away deer risks wounding it. That's the one thing you won't do. He'll be back tomorrow at dawn.",
+                          "do": [
+                            {
+                              "skill": "hunt"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Back down to the land"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"The book's rule about mushrooms: never eat one you can't positively identify. Learn with a local guide. We don't have one, so we don't eat them.\""
+    },
+    {
+      "text": "\"Cattail fluff and dry grass make a tinder bundle that'll take a coal.\""
+    },
+    {
+      "if": {
+        "notFlag": "springClean"
+      },
+      "text": "\"That spring box could be our drinking water all winter if we clean it up.\""
+    },
+    {
+      "text": "\"Only pick what you know, and leave plenty.\""
+    }
+  ]
+}

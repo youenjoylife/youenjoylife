@@ -1,0 +1,1066 @@
+{
+  "id": "barn",
+  "name": "Goat Barn and Milking Stand",
+  "first": "The barn smells of hay, goat and the sweet dust of old wood. Two does look up from the manger: Juniper, white and dignified, and Bramble, tan and suspicious. A wooden milking stand with a stanchion to hold a goat's head while she eats. The hens' coop in one corner. A corn crib. A ladder to the hay loft. And the big gate out to the pasture.",
+  "desc": [
+    {
+      "text": "Juniper and Bramble, the milking stand, the coop, the corn crib, the loft ladder, and the gate to the pasture."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#b88a5a",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#7a5a38",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3a22",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3a22",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        300
+      ],
+      "fill": "#8a5a3a",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        280,
+        1536,
+        26
+      ],
+      "fill": "#5a3a22",
+      "r": 0
+    },
+    {
+      "rect": [
+        40,
+        120,
+        300,
+        160
+      ],
+      "fill": "#d8b860"
+    },
+    {
+      "rect": [
+        60,
+        90,
+        260,
+        40
+      ],
+      "fill": "#e0c070"
+    },
+    {
+      "rect": [
+        980,
+        380,
+        520,
+        380
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "rect": [
+        1000,
+        400,
+        480,
+        340
+      ],
+      "fill": "#cfd8c0"
+    },
+    {
+      "rect": [
+        480,
+        520,
+        200,
+        26
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        480,
+        560,
+        26,
+        200
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        654,
+        560,
+        26,
+        200
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        560,
+        400,
+        16,
+        160
+      ],
+      "fill": "#5a3a22"
+    },
+    {
+      "rect": [
+        600,
+        400,
+        16,
+        160
+      ],
+      "fill": "#5a3a22"
+    },
+    {
+      "rect": [
+        760,
+        420,
+        180,
+        150
+      ],
+      "fill": "#c8a060"
+    },
+    {
+      "poly": "750,424 850,370 950,424",
+      "fill": "#7a3a2a"
+    },
+    {
+      "rect": [
+        820,
+        480,
+        50,
+        60
+      ],
+      "fill": "#3a2a1a"
+    },
+    {
+      "rect": [
+        60,
+        560,
+        160,
+        200
+      ],
+      "fill": "#7a5030"
+    },
+    {
+      "ellipse": [
+        140,
+        560,
+        80,
+        20
+      ],
+      "fill": "#d8a83a"
+    },
+    {
+      "ellipse": [
+        300,
+        640,
+        81.0,
+        41.4
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "ellipse": [
+        381.0,
+        604.0,
+        27.0,
+        23.400000000000002
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M377.4 584.2 q-10 -30 -30 -40 M390.0 584.2 q0 -30 -14 -44",
+      "stroke": "#8a7a6a",
+      "width": 6
+    },
+    {
+      "rect": [
+        246.0,
+        667.0,
+        10.8,
+        63.0
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        345.0,
+        667.0,
+        10.8,
+        63.0
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        273.0,
+        667.0,
+        10.8,
+        59.4
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        321.6,
+        667.0,
+        10.8,
+        59.4
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "circle": [
+        391.8,
+        600.4,
+        3.6
+      ],
+      "fill": "#2a1a10"
+    },
+    {
+      "ellipse": [
+        372.0,
+        613.0,
+        16.2,
+        7.2
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "ellipse": [
+        1150,
+        640,
+        72.0,
+        36.800000000000004
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "ellipse": [
+        1222.0,
+        608.0,
+        24.0,
+        20.8
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "path": "M1218.8 590.4 q-10 -30 -30 -40 M1230.0 590.4 q0 -30 -14 -44",
+      "stroke": "#8a7a6a",
+      "width": 6
+    },
+    {
+      "rect": [
+        1102.0,
+        664.0,
+        9.600000000000001,
+        56.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1190.0,
+        664.0,
+        9.600000000000001,
+        56.0
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1126.0,
+        664.0,
+        9.600000000000001,
+        52.800000000000004
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "rect": [
+        1169.2,
+        664.0,
+        9.600000000000001,
+        52.800000000000004
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "circle": [
+        1231.6,
+        604.8,
+        3.2
+      ],
+      "fill": "#2a1a10"
+    },
+    {
+      "ellipse": [
+        1214.0,
+        616.0,
+        14.4,
+        6.4
+      ],
+      "fill": "#c8a880"
+    },
+    {
+      "ellipse": [
+        800,
+        640,
+        34,
+        26
+      ],
+      "fill": "#a85a2a"
+    },
+    {
+      "circle": [
+        830,
+        618,
+        14
+      ],
+      "fill": "#a85a2a"
+    },
+    {
+      "path": "M828 604 l4 -10 l4 10",
+      "fill": "#c83a2a"
+    },
+    {
+      "poly": "842,618 854,622 842,626",
+      "fill": "#d8a030"
+    },
+    {
+      "ellipse": [
+        900,
+        660,
+        34,
+        26
+      ],
+      "fill": "#e8e0d0"
+    },
+    {
+      "circle": [
+        930,
+        638,
+        14
+      ],
+      "fill": "#e8e0d0"
+    },
+    {
+      "path": "M928 624 l4 -10 l4 10",
+      "fill": "#c83a2a"
+    },
+    {
+      "poly": "942,638 954,642 942,646",
+      "fill": "#d8a030"
+    },
+    {
+      "if": {
+        "flag": "barnGateOpen"
+      },
+      "rect": [
+        1000,
+        400,
+        480,
+        340
+      ],
+      "fill": "#e8e0c0"
+    },
+    {
+      "if": {
+        "notFlag": "barnGateOpen"
+      },
+      "group": [
+        {
+          "rect": [
+            1000,
+            420,
+            480,
+            20
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            1000,
+            490,
+            480,
+            20
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            1000,
+            560,
+            480,
+            20
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            1000,
+            630,
+            480,
+            20
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            1000,
+            700,
+            480,
+            20
+          ],
+          "fill": "#6a4a30"
+        }
+      ]
+    },
+    {
+      "if": {
+        "notFlag": "bucklingTaken"
+      },
+      "group": [
+        {
+          "ellipse": [
+            1300,
+            700,
+            40.5,
+            20.7
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "ellipse": [
+            1340.5,
+            682.0,
+            13.5,
+            11.700000000000001
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "path": "M1338.7 672.1 q-10 -30 -30 -40 M1345.0 672.1 q0 -30 -14 -44",
+          "stroke": "#8a7a6a",
+          "width": 6
+        },
+        {
+          "rect": [
+            1273.0,
+            713.5,
+            5.4,
+            31.5
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "rect": [
+            1322.5,
+            713.5,
+            5.4,
+            31.5
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "rect": [
+            1286.5,
+            713.5,
+            5.4,
+            29.7
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "rect": [
+            1310.8,
+            713.5,
+            5.4,
+            29.7
+          ],
+          "fill": "#d8c0a0"
+        },
+        {
+          "circle": [
+            1345.9,
+            680.2,
+            1.8
+          ],
+          "fill": "#2a1a10"
+        },
+        {
+          "ellipse": [
+            1336.0,
+            686.5,
+            8.1,
+            3.6
+          ],
+          "fill": "#d8c0a0"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "goats",
+      "name": "Juniper and Bramble",
+      "rect": [
+        180,
+        520,
+        340,
+        260
+      ],
+      "actions": {
+        "look": "Two does in milk: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late.",
+        "speak": [
+          {
+            "if": {
+              "notFlag": "goatHello"
+            },
+            "text": "Juniper leans into your scratching. Bramble nibbles your sleeve. You'll take it as affection.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "They talk back. Goats always talk back."
+          }
+        ],
+        "take": "You'd need two slots and a lot of patience. Goats go where goats decide."
+      }
+    },
+    {
+      "id": "stanchion",
+      "name": "Milking Stand",
+      "rect": [
+        470,
+        390,
+        230,
+        380
+      ],
+      "actions": {
+        "look": "A raised wooden stand with a stanchion: a slotted headpiece that closes gently around a goat's neck while she eats from a little feed tray. Milking goes best with one person holding the stanchion and the goat, the other milking.",
+        "make": [
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Milking goes best with two: one to hold the stanchion, one to milk."
+          },
+          {
+            "if": {
+              "notHas": "pail"
+            },
+            "text": "You need the milk pail. It hangs on its hook by the stand."
+          },
+          {
+            "if": {
+              "notElapsed": [
+                "milkedAt",
+                0.5
+              ]
+            },
+            "text": "The does were just milked. Morning and evening, not every hour."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion. How do you milk?",
+                  "options": [
+                    {
+                      "text": "Brush her flank, wash and dry the udder, strip the first squirts away, then milk into a scrubbed pail. Strain it through cloth, and get it cold fast.",
+                      "then": [
+                        {
+                          "text": "Clean hands, clean udder, clean pail. The milk rings into the bucket, then froths. Bramble next. You strain it through cloth. Now it needs to cool down quickly.",
+                          "do": [
+                            {
+                              "swap": [
+                                "pail",
+                                "milk"
+                              ]
+                            },
+                            {
+                              "mark": "milkedAt"
+                            },
+                            {
+                              "unset": "dirtyMilk"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "milking"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "No time to fuss. Just milk her as she is.",
+                      "then": [
+                        {
+                          "text": "You skip the washing and milk straight in, bits of hay and goat hair drifting into the pail. It's milk. Mostly.",
+                          "do": [
+                            {
+                              "swap": [
+                                "pail",
+                                "milk"
+                              ]
+                            },
+                            {
+                              "mark": "milkedAt"
+                            },
+                            {
+                              "set": "dirtyMilk"
+                            },
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Not right now.",
+                      "then": [
+                        {
+                          "text": "Juniper complains. Loudly."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "pail",
+            "text": "Use Make on the milking stand to milk."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pailhook",
+      "name": "Milk Pail",
+      "rect": [
+        700,
+        300,
+        80,
+        90
+      ],
+      "actions": {
+        "look": "A scrubbed stainless milk pail on a hook by the stand.",
+        "take": [
+          {
+            "if": {
+              "has": "pail"
+            },
+            "text": "You have it."
+          },
+          {
+            "text": "You take the milk pail.",
+            "do": [
+              {
+                "give": "pail"
+              }
+            ]
+          }
+        ]
+      },
+      "if": {
+        "notHas": "pail"
+      },
+      "art": [
+        {
+          "rect": [
+            710,
+            310,
+            60,
+            70
+          ],
+          "fill": "#c8ccd0",
+          "r": 10
+        }
+      ]
+    },
+    {
+      "id": "coop",
+      "name": "Hen Coop",
+      "rect": [
+        740,
+        360,
+        220,
+        220
+      ],
+      "actions": {
+        "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. Eggs in the straw.",
+        "open": "You open the little door. The hens file out like a committee leaving a long meeting.",
+        "take": [
+          {
+            "if": {
+              "has": "eggs"
+            },
+            "text": "You've got a basket of eggs already."
+          },
+          {
+            "if": {
+              "notElapsed": [
+                "eggsAt",
+                4
+              ]
+            },
+            "text": "The hens are between clutches. Give them a week."
+          },
+          {
+            "text": "You gather a basket of eggs, dusty and still faintly warm. Unwashed.",
+            "do": [
+              {
+                "give": "eggs"
+              },
+              {
+                "mark": "eggsAt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "crib",
+      "name": "Corn Crib",
+      "rect": [
+        50,
+        530,
+        190,
+        240
+      ],
+      "actions": {
+        "look": "A slatted crib of dried flint corn from last year, hard as river stones. Nixtamal corn.",
+        "take": [
+          {
+            "if": {
+              "has": "corn"
+            },
+            "text": "You've got corn."
+          },
+          {
+            "text": "You twist off a few dry ears.",
+            "do": [
+              {
+                "give": "corn"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "loft",
+      "name": "Hay Loft",
+      "rect": [
+        30,
+        60,
+        330,
+        220
+      ],
+      "actions": {
+        "look": "The hay loft, stacked with the goats' winter hay. Behind the bales, the corner of a wooden chest.",
+        "open": [
+          {
+            "if": {
+              "flag": "gotSeparator"
+            },
+            "text": "The chest is empty now."
+          },
+          {
+            "text": "You climb up and pry open the chest. Inside, wrapped in an old blanket: a hand-cranked cream separator. The book says to use one if you find one. You found one. You carry it to the dairy.",
+            "do": [
+              {
+                "set": "gotSeparator"
+              },
+              {
+                "skill": "cream"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "text": "You'd break your back carrying hay you don't need yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bedding",
+      "name": "Barn Bedding",
+      "rect": [
+        500,
+        780,
+        500,
+        160
+      ],
+      "actions": {
+        "look": "Soiled straw bedding and manure. Compost gold, after it's been through a hot pile.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You fork a bucketful of manure and bedding.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "manure_bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "You'll want a bucket."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gate",
+      "name": "Gate to Pasture",
+      "rect": [
+        990,
+        380,
+        500,
+        380
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "barnGateOpen"
+            },
+            "text": "Open. The goats have wandered out to the pasture."
+          },
+          {
+            "text": "The big gate out to the pasture. Beyond it, past a sagging fence, is the garden."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "barnGateOpen"
+            },
+            "text": "It's already open."
+          },
+          {
+            "text": "You swing the gate open. Juniper and Bramble trot out to browse the pasture.",
+            "do": [
+              {
+                "set": [
+                  "barnGateOpen",
+                  "goatsOut"
+                ]
+              }
+            ]
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "flag": "barnGateOpen"
+            },
+            "text": "You latch the gate. The goats are out on pasture, and the gate is shut behind them.",
+            "do": [
+              {
+                "unset": "barnGateOpen"
+              },
+              {
+                "skill": "goats"
+              }
+            ]
+          },
+          {
+            "text": "It's already closed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "buckling",
+      "name": "Young Buckling",
+      "rect": [
+        1200,
+        640,
+        200,
+        130
+      ],
+      "actions": {
+        "look": "The young buckling, born to Bramble this spring, raised for the table. On a homestead, nothing is pretend.",
+        "take": [
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "This is a two-person job, done with care."
+          },
+          {
+            "if": {
+              "before": "High Summer"
+            },
+            "text": "Not yet. Let him grow through the summer."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Is it time?",
+                  "options": [
+                    {
+                      "text": "Yes. Quietly, gratefully, the two of you.",
+                      "then": [
+                        {
+                          "text": "You do it the way it should be done: calm, quick, grateful, with {friend} beside you. You carry him to the butchery shed. You'll use all of him, including the fourth stomach, for rennet.",
+                          "do": [
+                            {
+                              "set": [
+                                "bucklingTaken",
+                                "carcassBuckling"
+                              ]
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Not today.",
+                      "then": [
+                        {
+                          "text": "He goes back to butting the fence post."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "if": {
+        "notFlag": "bucklingTaken"
+      }
+    }
+  ],
+  "onLeave": [
+    {
+      "if": {
+        "flag": "barnGateOpen"
+      },
+      "do": [
+        {
+          "die": "goats_in_garden"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Back to the land"
+    },
+    {
+      "to": "dairy",
+      "label": "The dairy room"
+    },
+    {
+      "to": "butchery",
+      "label": "The butchery shed"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"I'll hold the stanchion, you milk. Morning and evening, every day. They're counting on us.\""
+    },
+    {
+      "text": "\"Clean udder, clean pail, cold milk, fast. That's the whole secret.\""
+    },
+    {
+      "text": "\"Whatever we do, we close that pasture gate behind us. Every time.\""
+    },
+    {
+      "text": "\"Eggs for winter go in the crock unwashed. That bloom on the shell is what seals it.\""
+    }
+  ]
+}

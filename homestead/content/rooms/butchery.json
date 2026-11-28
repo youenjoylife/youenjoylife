@@ -1,0 +1,680 @@
+{
+  "id": "butchery",
+  "name": "The Butchery Shed",
+  "first": "A cool, screened shed behind the barn. A heavy beam overhead with a steel gambrel hanging from a pulley. A hanging rail. A scrubbed table. At the back, a curing chamber: a slatted cabinet where air moves and the temperature stays low. A barrel of salt. This is where the year's meat begins, and where you're most careful.",
+  "desc": [
+    {
+      "text": "The gambrel and beam, the hanging rail, the table, the curing chamber and the salt barrel."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#b8a890",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#6a5a48",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#4a3020",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#4a3020",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        0,
+        140,
+        1536,
+        30
+      ],
+      "fill": "#4a3020",
+      "r": 0
+    },
+    {
+      "rect": [
+        300,
+        170,
+        900,
+        16
+      ],
+      "fill": "#7a7a80"
+    },
+    {
+      "rect": [
+        60,
+        420,
+        360,
+        340
+      ],
+      "fill": "#5a4030"
+    },
+    {
+      "rect": [
+        80,
+        440,
+        320,
+        300
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "rect": [
+        1150,
+        300,
+        330,
+        460
+      ],
+      "fill": "#6a5a48"
+    },
+    {
+      "rect": [
+        1170,
+        320,
+        290,
+        420
+      ],
+      "fill": "#8a7a68"
+    },
+    {
+      "rect": [
+        520,
+        600,
+        460,
+        30
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        540,
+        630,
+        24,
+        130
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        936,
+        630,
+        24,
+        130
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        100,
+        300,
+        120,
+        100
+      ],
+      "fill": "#9a8a78"
+    },
+    {
+      "path": "M788.0 690 Q780.0 746.0 796.0 770.0 L844.0 770.0 Q860.0 746.0 852.0 690 Z",
+      "fill": "#a89878"
+    },
+    {
+      "ellipse": [
+        820,
+        690,
+        33.6,
+        8.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        784.8,
+        714.0,
+        70.4,
+        6.4
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "flag": "carcassBuckling"
+          },
+          {
+            "flag": "carcassDeer"
+          }
+        ]
+      },
+      "group": [
+        {
+          "ellipse": [
+            740,
+            560,
+            140,
+            50
+          ],
+          "fill": "#8a5a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "hung"
+      },
+      "group": [
+        {
+          "line": [
+            700,
+            186,
+            700,
+            260
+          ],
+          "stroke": "#6a6a70",
+          "width": 6
+        },
+        {
+          "line": [
+            800,
+            186,
+            800,
+            260
+          ],
+          "stroke": "#6a6a70",
+          "width": 6
+        },
+        {
+          "ellipse": [
+            750,
+            400,
+            90,
+            150
+          ],
+          "fill": "#9a4a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "curingStarted"
+      },
+      "group": [
+        {
+          "rect": [
+            1290,
+            360,
+            50,
+            140
+          ],
+          "fill": "#9a4a3a",
+          "r": 18
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "carcass",
+      "name": "Carcass",
+      "rect": [
+        600,
+        500,
+        300,
+        120
+      ],
+      "actions": {
+        "look": "The animal you took, waiting to be hung. Treat it with care and work quickly while it's cool.",
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "friend": false
+            },
+            "text": "You need {friend}. Hoisting a carcass takes two people."
+          }
+        ],
+        "take": {
+          "text": "Too heavy to manhandle alone, and it shouldn't touch the floor. Use the gambrel."
+        }
+      },
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "carcassBuckling"
+              },
+              {
+                "flag": "carcassDeer"
+              }
+            ]
+          },
+          {
+            "notFlag": "hung"
+          }
+        ]
+      }
+    },
+    {
+      "id": "gambrel",
+      "name": "Gambrel and Beam",
+      "rect": [
+        300,
+        150,
+        900,
+        200
+      ],
+      "actions": {
+        "look": "A steel gambrel, a spreader bar with hooks at each end, on a pulley from the heavy overhead beam. Built to hold weight.",
+        "make": [
+          {
+            "if": {
+              "not": {
+                "any": [
+                  {
+                    "flag": "carcassBuckling"
+                  },
+                  {
+                    "flag": "carcassDeer"
+                  }
+                ]
+              }
+            },
+            "text": "There's nothing to hang."
+          },
+          {
+            "if": {
+              "flag": "hung"
+            },
+            "text": "It's already hanging."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Hanging a carcass takes two people."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How do you hang it?",
+                  "options": [
+                    {
+                      "text": "By the hind legs, on the gambrel, hoisted from the strong overhead beam, clear of the ground.",
+                      "then": [
+                        {
+                          "text": "You and {friend} set the gambrel through the hind legs and haul on the pulley together. It rises clear of the floor and hangs straight. Cool air moves around it.",
+                          "do": [
+                            {
+                              "set": "hung"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "gambrel"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Lay it on the floor and work there.",
+                      "then": [
+                        {
+                          "text": "On the floor, it picks up grit and can't cool properly. Hang it by the hind legs, clear of the ground."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Hang it by the neck from the low rail.",
+                      "then": [
+                        {
+                          "text": "The low rail sags and the carcass touches the floor. Wrong end, wrong support. Hind legs, gambrel, strong overhead beam, clear of the ground."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "name": "Work Table",
+      "rect": [
+        510,
+        580,
+        480,
+        190
+      ],
+      "actions": {
+        "look": "A scrubbed table, sharp knives in a block, clean cloths, butcher paper.",
+        "make": [
+          {
+            "if": {
+              "notFlag": "hung"
+            },
+            "text": "Process it where it hangs, clean and cool."
+          },
+          {
+            "if": {
+              "flag": "carcassBuckling"
+            },
+            "text": "You work slowly together. The meat is wrapped for the cellar. Everything is used: the fourth stomach, the abomasum, is cleaned, salted and dried for rennet. Nothing wasted.",
+            "do": [
+              {
+                "unset": [
+                  "hung",
+                  "carcassBuckling"
+                ]
+              },
+              {
+                "give": "meat"
+              },
+              {
+                "give": "rennet"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "rennet"
+              }
+            ]
+          },
+          {
+            "text": "You and {friend} skin and quarter the deer. The meat is wrapped for the cellar, one haunch set aside whole for dry curing, the hide salted for later, and the fat saved for tallow.",
+            "do": [
+              {
+                "unset": [
+                  "hung",
+                  "carcassDeer"
+                ]
+              },
+              {
+                "give": "meat"
+              },
+              {
+                "give": "haunch"
+              },
+              {
+                "set": [
+                  "hideReady",
+                  "fatReady"
+                ]
+              },
+              {
+                "clock": 1.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chamber",
+      "name": "Curing Chamber",
+      "rect": [
+        1140,
+        290,
+        350,
+        480
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "curingStarted"
+                },
+                {
+                  "elapsed": [
+                    "cureMeatAt",
+                    14
+                  ]
+                }
+              ]
+            },
+            "text": "The haunch is hard and deeply colored, fragrant with salt and time. Cured."
+          },
+          {
+            "if": {
+              "flag": "curingStarted"
+            },
+            "text": "The haunch hangs in the moving air, slowly drying and curing."
+          },
+          {
+            "text": "A slatted cabinet where cool air moves. Dry curing here is no-nitrite, wild-culture, slow. Charcuterie takes weeks.",
+            "do": [
+              {
+                "skill": "dry_cure"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "haunch",
+            "if": {
+              "notHas": "salt"
+            },
+            "text": "You need salt from the barrel."
+          },
+          {
+            "with": "haunch",
+            "text": "You rub the haunch all over with salt, pack it, and later hang it in the chamber to cure: no nitrite, just salt, air, time and the wild cultures of this place. It'll take weeks.",
+            "do": [
+              {
+                "take": "haunch"
+              },
+              {
+                "set": "curingStarted"
+              },
+              {
+                "mark": "cureMeatAt"
+              },
+              {
+                "skill": "dry_cure"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "curingStarted"
+                },
+                {
+                  "elapsed": [
+                    "cureMeatAt",
+                    14
+                  ]
+                }
+              ]
+            },
+            "text": "You take down the cured haunch.",
+            "do": [
+              {
+                "unset": "curingStarted"
+              },
+              {
+                "give": "charcuterie"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "curingStarted"
+            },
+            "text": "Not yet. Weeks, not days."
+          },
+          {
+            "text": "Nothing curing."
+          }
+        ]
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Salt Barrel",
+      "rect": [
+        820,
+        640,
+        120,
+        120
+      ],
+      "actions": {
+        "look": "A barrel of coarse salt.",
+        "take": [
+          {
+            "if": {
+              "has": "salt"
+            },
+            "text": "You have salt."
+          },
+          {
+            "text": "You scoop a sack of salt.",
+            "do": [
+              {
+                "give": "salt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fat",
+      "name": "Fat for Rendering",
+      "rect": [
+        80,
+        290,
+        160,
+        120
+      ],
+      "actions": {
+        "look": "A pot for rendering fat slowly into tallow.",
+        "make": [
+          {
+            "if": {
+              "flag": "fatReady"
+            },
+            "text": "You render the fat low and slow until it's clear, strain it, and let it set white and hard. Tallow, for candles and soap and salve.",
+            "do": [
+              {
+                "give": "tallow"
+              },
+              {
+                "unset": "fatReady"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "tallow"
+              }
+            ]
+          },
+          {
+            "text": "There's no fat to render."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidepile",
+      "name": "Salted Hide",
+      "rect": [
+        60,
+        420,
+        360,
+        340
+      ],
+      "actions": {
+        "look": "The deer hide, salted and folded, waiting for the craft room.",
+        "take": {
+          "text": "You heft the salted hide.",
+          "do": [
+            {
+              "give": "hide"
+            },
+            {
+              "unset": "hideReady"
+            }
+          ]
+        }
+      },
+      "if": {
+        "flag": "hideReady"
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "barn",
+      "label": "Back to the barn"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Hind legs, gambrel, strong beam, clear of the ground. And it's a two-person lift, no heroics.\""
+    },
+    {
+      "text": "\"Dry curing takes weeks. If we want charcuterie by winter, we start early.\""
+    },
+    {
+      "text": "\"We use everything. That's the deal we made with the animal.\""
+    }
+  ]
+}

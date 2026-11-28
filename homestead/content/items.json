@@ -7,9 +7,15 @@
         "shape": "paper",
         "color": "#efe3c4",
         "color2": "#8a6a4a"
-      },
-      "actions": {
-        "eat": "You've eaten worse in a hard spring, but this note might still have something to tell you."
+      }
+    },
+    "pail": {
+      "name": "Milk Pail",
+      "look": "A scrubbed stainless milk pail. It's for milk and nothing else.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#c8ccd0",
+        "color2": "#8a9098"
       }
     },
     "bucket": {
@@ -23,7 +29,7 @@
     },
     "key": {
       "name": "Iron Key",
-      "look": "An old iron key, dry as a bone from its years under the bucket.",
+      "look": "An old iron key, dry as a bone.",
       "glyph": {
         "shape": "key",
         "color": "#6a5a48"
@@ -31,7 +37,7 @@
     },
     "leaves": {
       "name": "Dry Leaves",
-      "look": "An armful of last fall's cottonwood leaves, brown and crisp. Carbon: a \"brown.\"",
+      "look": "An armful of last fall's cottonwood leaves. Carbon: a \"brown.\"",
       "glyph": {
         "shape": "leaves",
         "color": "#a8743a",
@@ -43,7 +49,7 @@
     },
     "straw": {
       "name": "Flake of Straw",
-      "look": "A flake of dry straw off the bale. Carbon: a \"brown.\" Also the cure for an ammonia-smelling pile.",
+      "look": "A flake of dry straw. Carbon, a \"brown.\" Also bedding, cob fiber, and the cure for an ammonia-smelling pile.",
       "glyph": {
         "shape": "straw",
         "color": "#d8b860"
@@ -51,41 +57,41 @@
     },
     "scraps": {
       "name": "Kitchen Scraps",
-      "look": "Peels, cores, coffee grounds and wilted greens. Nitrogen: a \"green.\"",
+      "look": "Peels, cores, coffee grounds, wilted greens. Nitrogen: a \"green.\"",
       "glyph": {
         "shape": "scraps",
         "color": "#c86a3a",
         "color2": "#7a5a3a"
       },
       "actions": {
-        "eat": "You eye an apple core. {Friend} eyes you. You put it back. The pile needs it more."
+        "eat": "You eye an apple core. {Friend} eyes you. You put it back."
       }
     },
     "manure_bucket": {
       "name": "Bucket of Fresh Manure",
-      "size": 2,
-      "look": "Fresh goat manure, still warm. Nitrogen, and plenty of it. Not for the garden beds until it has been through a hot pile.",
+      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile.",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#5a4026"
       },
+      "size": 2,
       "actions": {
-        "eat": "No. Absolutely not. The goats would be embarrassed for you."
+        "eat": "No. The goats would be embarrassed for you."
       }
     },
     "pitchfork": {
       "name": "Pitchfork",
-      "size": 2,
-      "look": "A long-handled pitchfork, the tines polished by years of turning piles.",
+      "look": "A long-handled pitchfork, tines worn bright.",
       "glyph": {
         "shape": "fork",
         "color": "#7a6048"
-      }
+      },
+      "size": 2
     },
     "thermometer": {
       "name": "Compost Thermometer",
-      "look": "A long steel probe with a dial on top. It tells you what a pile is really doing inside.",
+      "look": "A long steel probe with a dial. Tells you what a pile, or soil, is really doing.",
       "glyph": {
         "shape": "thermo",
         "color": "#9aa0a8",
@@ -94,30 +100,30 @@
     },
     "compost_bucket": {
       "name": "Bucket of Compost",
-      "size": 2,
-      "look": "Finished compost: dark, crumbly, earthy, nothing in it you could name. Garden gold.",
+      "look": "Finished compost: dark, crumbly, earthy. Garden gold.",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#3a2a1a"
       },
+      "size": 2,
       "actions": {
-        "eat": "It smells like the forest floor. That's a compliment to the compost, not an invitation."
+        "eat": "It smells like the forest floor. That's a compliment, not an invitation."
       }
     },
     "water_bucket": {
       "name": "Bucket of Water",
-      "size": 2,
-      "look": "A full bucket from the rain barrel. Heavy. Every drop counts out here.",
+      "look": "A full bucket. Heavy. Every drop counts out here.",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#5a8aa8"
-      }
+      },
+      "size": 2
     },
     "seedlings": {
       "name": "Tomato Seedlings",
-      "look": "A flat of tomato seedlings, crowded and a little leggy, roots pressing at the cells. They need more room before anything else.",
+      "look": "A flat of crowded, leggy tomato seedlings. They need more room first.",
       "glyph": {
         "shape": "seedling",
         "color": "#6a9a4a",
@@ -129,7 +135,7 @@
     },
     "pots": {
       "name": "Stack of Pots",
-      "look": "A nested stack of bigger pots, ready for seedlings that have outgrown their cells.",
+      "look": "Bigger pots, for seedlings that have outgrown their cells.",
       "glyph": {
         "shape": "pots",
         "color": "#b4683a"
@@ -137,60 +143,113 @@
     },
     "bumped": {
       "name": "Potted-Up Tomatoes",
-      "size": 2,
-      "look": "Your tomatoes, bumped up into bigger pots with compost. They're greening up, but they've only ever known shelter.",
+      "look": "Bumped up into bigger pots with compost. They've only ever known shelter.",
       "glyph": {
         "shape": "seedling",
         "color": "#5a9a3a",
         "color2": "#b4683a"
-      }
+      },
+      "size": 2
     },
     "hardened": {
       "name": "Hardened Tomatoes",
-      "size": 2,
-      "look": "Sturdy, dark-leaved tomatoes that have met the wind and sun a little at a time. Ready for the beds, once the frost is behind you.",
+      "look": "Sturdy, dark-leaved, used to wind and sun. Ready for the beds once frost is behind you.",
       "glyph": {
         "shape": "seedling",
         "color": "#3f7a2a",
         "color2": "#b4683a"
+      },
+      "size": 2
+    },
+    "hailcloth": {
+      "name": "Hail Cloth",
+      "look": "A roll of tough mesh and some hoops. In hail country, a roof for your garden.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#d8d8d0"
       }
     },
     "garlic": {
       "name": "Seed Garlic",
-      "look": "A braid of the old keeper's seed garlic: fat bulbs saved from last year's best. For planting, not for supper.",
+      "look": "A braid of seed garlic: fat bulbs from last year's best. For planting.",
       "glyph": {
         "shape": "bulb",
         "color": "#efe6d8",
         "color2": "#a89a7a"
       },
       "actions": {
-        "eat": "You could. But every clove you eat now is a bulb you won't have next summer."
+        "eat": "Every clove you eat now is a bulb you won't have next summer."
       }
     },
     "potatoes": {
       "name": "Fresh-Dug Potatoes",
-      "size": 2,
-      "look": "A heap of potatoes still wearing the garden. Fresh skins are thin and bruise easily. They need curing before they can keep.",
+      "look": "Thin-skinned and easily bruised. They need curing before they can keep.",
       "glyph": {
         "shape": "potato",
         "color": "#c8a070",
         "color2": "#a8804a"
       },
+      "size": 2,
       "actions": {
-        "eat": "Raw? {Friend} winces. \"At least let me find the cookstove first.\""
+        "eat": "Raw? {Friend} winces. \"At least let me light the cookstove first.\""
       }
+    },
+    "cured_potatoes": {
+      "name": "Cured Potatoes",
+      "look": "Skins toughened and set. Ready for a cool, dark cellar bin.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#b89060",
+        "color2": "#8a6a3a"
+      },
+      "size": 2
     },
     "onions": {
       "name": "Onions",
-      "look": "Onions pulled from the bed, tops still green. They need drying and curing before storage.",
+      "look": "Pulled, tops still green. They need drying and curing before storage.",
       "glyph": {
         "shape": "onion",
         "color": "#c89a5a"
       }
     },
+    "cured_onions": {
+      "name": "Cured Onions",
+      "look": "Necks dry and papery, braided and ready to hang in the cellar.",
+      "glyph": {
+        "shape": "onion",
+        "color": "#b8803a"
+      }
+    },
+    "squash": {
+      "name": "Winter Squash",
+      "look": "Hard-skinned and heavy. Brought in before the hard freeze.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#d08a3a"
+      },
+      "size": 2
+    },
+    "cabbage": {
+      "name": "Cabbages",
+      "look": "Two dense heads of cabbage, squeaky and cold. Kraut waiting to happen.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#9ac27a"
+      },
+      "size": 2
+    },
+    "salt": {
+      "name": "Salt",
+      "look": "A cloth sack of salt. The oldest preservative there is.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#efefef",
+        "color2": "#c8c8c8"
+      }
+    },
     "tomatoes": {
       "name": "Ripe Tomatoes",
-      "look": "Warm from the vine, heavy, splitting a little at the shoulder. The taste of high summer.",
+      "look": "Warm from the vine, splitting a little at the shoulder.",
       "glyph": {
         "shape": "tomato",
         "color": "#c8402a"
@@ -198,7 +257,7 @@
       "actions": {
         "eat": [
           {
-            "text": "You eat one standing in the garden, juice down your wrist. {Friend} does the same. Neither of you says anything for a while.",
+            "text": "You eat one standing in the garden, juice down your wrist.",
             "do": [
               {
                 "take": "tomatoes"
@@ -212,32 +271,643 @@
           }
         ]
       }
+    },
+    "eggs": {
+      "name": "Basket of Eggs",
+      "look": "Brown and blue eggs from the coop, still dusty. Unwashed, their natural coating is intact.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#e8d8b8",
+        "color2": "#b8a080"
+      },
+      "actions": {
+        "eat": "Raw? {Friend} cracks one into the pan instead. Much better."
+      }
+    },
+    "washed_eggs": {
+      "name": "Washed Eggs",
+      "look": "Scrubbed shiny. Pretty, but you've washed off the coating that seals the shell.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#f4f0e8",
+        "color2": "#d8d0c0"
+      }
+    },
+    "lime": {
+      "name": "Pickling Lime",
+      "look": "A tin of pickling lime (calcium hydroxide). For water-glassing eggs. Keep it off your skin and out of your eyes.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f0f0ea",
+        "color2": "#b8b8a8"
+      }
+    },
+    "crock": {
+      "name": "Stoneware Crock",
+      "look": "A heavy stoneware crock with a lid.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#b8a888"
+      },
+      "size": 2
+    },
+    "milk": {
+      "name": "Pail of Milk",
+      "look": "Warm goat's milk, frothy, strained through cloth. It needs to cool down fast.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#c8c8c0",
+        "fill": "#f8f6f0"
+      },
+      "size": 2,
+      "actions": {
+        "eat": "You take a warm sip straight from the pail. Sweet and grassy."
+      }
+    },
+    "cold_milk": {
+      "name": "Jar of Chilled Milk",
+      "look": "Milk chilled in the dairy cooler.",
+      "glyph": {
+        "shape": "water",
+        "color": "#f4f0e4"
+      }
+    },
+    "cream": {
+      "name": "Crock of Cream",
+      "look": "The thin layer of goat cream, skimmed after it rose in the cold.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#f4ecd0"
+      }
+    },
+    "yogurt": {
+      "name": "Cultured Yogurt",
+      "look": "Milk cultured thick and tangy in the warm kitchen.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#f0e8d8"
+      }
+    },
+    "butter": {
+      "name": "Butter",
+      "look": "Pale goat butter, washed and pressed.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f4e8a8",
+        "color2": "#d8c870"
+      },
+      "actions": {
+        "eat": "You eat a pat of butter off the knife. {Friend} pretends not to notice, then does the same."
+      }
+    },
+    "rennet": {
+      "name": "Rennet",
+      "look": "Rennet, prepared from the fourth stomach of the young buckling. A small thing that turns milk to cheese.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#d8c8a8"
+      }
+    },
+    "curd": {
+      "name": "Fresh Curd",
+      "look": "Milk set firm with rennet, cut and drained. Ready for the press.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#f4f0e0"
+      }
+    },
+    "starter": {
+      "name": "Sourdough Starter",
+      "look": "A crock of wild sourdough starter, the old keeper's, bubbly when fed. Feed it, and it feeds you.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#e8dcc0"
+      }
+    },
+    "flour": {
+      "name": "Flour",
+      "look": "A sack of flour from the pantry bin.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f0ead8",
+        "color2": "#c8b890"
+      }
+    },
+    "dough": {
+      "name": "Sourdough",
+      "look": "Shaped dough, risen slow, ready for a hot oven.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#e8d0a0"
+      }
+    },
+    "bread": {
+      "name": "Sourdough Loaf",
+      "look": "Crackling crust, chewy crumb, still warm.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#b8783a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You and {friend} tear into the loaf on the spot.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "corn": {
+      "name": "Flint Corn",
+      "look": "Dried ears of flint corn from the crib, hard as pebbles.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#d8a83a"
+      }
+    },
+    "ash": {
+      "name": "Wood Ash",
+      "look": "A bucketful of clean white ash from a hardwood fire.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#c8c4bc"
+      }
+    },
+    "lye_water": {
+      "name": "Lye Water",
+      "look": "The clear liquid poured off settled wood ash. Caustic. Handle with care.",
+      "glyph": {
+        "shape": "water",
+        "color": "#e8e0b8"
+      }
+    },
+    "nixtamal": {
+      "name": "Nixtamal",
+      "look": "Corn simmered in lye water, hulls slipping off, swollen and fragrant.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#f0d88a"
+      }
+    },
+    "masa": {
+      "name": "Masa",
+      "look": "Ground nixtamal: soft dough for tortillas and tamales.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#f0d890"
+      }
+    },
+    "meat": {
+      "name": "Venison",
+      "look": "Wrapped venison, cool and dark.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#8a2a2a",
+        "color2": "#5a1a1a"
+      },
+      "size": 2
+    },
+    "haunch": {
+      "name": "Venison Haunch",
+      "look": "A whole hind leg, for dry curing.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#8a3a2a",
+        "color2": "#5a1a1a"
+      },
+      "size": 2
+    },
+    "tallow": {
+      "name": "Tallow",
+      "look": "Rendered fat, white and hard when cool. Candles, soap, salve.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f4f0e0",
+        "color2": "#d8d0b8"
+      }
+    },
+    "hide": {
+      "name": "Deer Hide",
+      "look": "A raw deer hide, heavy, salted to keep.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#9a6a3a",
+        "color2": "#7a4a2a"
+      },
+      "size": 2
+    },
+    "rug": {
+      "name": "Hide Rug",
+      "look": "A scraped, dried hide. A warm thing underfoot on a cold floor.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#b8885a",
+        "color2": "#8a5a2a"
+      },
+      "size": 2
+    },
+    "candles": {
+      "name": "Tallow Candles",
+      "look": "A bundle of hand-dipped candles. Light for the long nights.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#f4ecd0",
+        "color2": "#c8a040"
+      }
+    },
+    "soap": {
+      "name": "Soap",
+      "look": "Bars of homemade soap, cured and mild.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#efe6d0",
+        "color2": "#c8b890"
+      }
+    },
+    "bow": {
+      "name": "Bow",
+      "look": "A recurve bow from the range rack. Strung, quiet, honest.",
+      "glyph": {
+        "shape": "fork",
+        "color": "#7a5030"
+      },
+      "size": 2
+    },
+    "dry_wood": {
+      "name": "Armload of Dry Wood",
+      "look": "Seasoned split wood: light, cracked at the ends, rings when knocked together.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#a8784a"
+      },
+      "size": 2
+    },
+    "wet_wood": {
+      "name": "Armload of Green Wood",
+      "look": "Fresh-cut, heavy and damp. It thuds when knocked together.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#6a8a4a"
+      },
+      "size": 2
+    },
+    "kindling": {
+      "name": "Kindling",
+      "look": "Thin dry sticks, pencil to thumb thick.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#c8a060"
+      }
+    },
+    "dry_grass": {
+      "name": "Dry Grass",
+      "look": "A handful of bone-dry grass and shredded bark.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#e0c878"
+      }
+    },
+    "wet_grass": {
+      "name": "Damp Grass",
+      "look": "Grass pulled from the ditch bank, damp to the touch.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#8ab060"
+      }
+    },
+    "cattail": {
+      "name": "Cattail Fluff",
+      "look": "Fluff from last year's cattail heads, light as smoke.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#d8c8a8",
+        "color2": "#b8a888"
+      }
+    },
+    "tinder_bundle": {
+      "name": "Tinder Bundle",
+      "look": "A nest of dry grass and bark with cattail fluff at its heart. Ready for a coal.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#d8b870",
+        "color2": "#c8a050"
+      }
+    },
+    "fire_plough": {
+      "name": "Fire Plough",
+      "look": "A soft, dry board with a groove, and a hard stick to plough it.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#b8885a"
+      }
+    },
+    "ember_pot": {
+      "name": "Ember Pot",
+      "look": "A clay pot of live coals bedded in ash. Fire you can carry.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#b4552c"
+      }
+    },
+    "clay_soil": {
+      "name": "Bucket of Subsoil",
+      "look": "Heavy subsoil from the build site, sticky when wet.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#a8603a"
+      },
+      "size": 2
+    },
+    "jar": {
+      "name": "Glass Jar",
+      "look": "A tall quart jar with a lid.",
+      "glyph": {
+        "shape": "water",
+        "color": "#dfe8e4"
+      }
+    },
+    "herbs": {
+      "name": "Fresh Herbs",
+      "look": "Calendula, mint and yarrow from the herb bed.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#8ab05a",
+        "color2": "#e8a030"
+      }
+    },
+    "dried_herbs": {
+      "name": "Dried Herbs",
+      "look": "Crumbly and fragrant, ready for jars.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#7a8a4a",
+        "color2": "#b88a30"
+      }
+    },
+    "tea": {
+      "name": "Pot of Herb Tea",
+      "look": "Mint and calendula, steeped hot.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#8a9a4a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You and {friend} drink the tea on the porch step while the light goes amber.",
+            "do": [
+              {
+                "take": "tea"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "apples": {
+      "name": "Apples",
+      "look": "A bushel of late apples, sound and unbruised. Keepers.",
+      "glyph": {
+        "shape": "tomato",
+        "color": "#a8402a"
+      },
+      "size": 2,
+      "actions": {
+        "eat": [
+          {
+            "text": "You eat one off the top. Tart, crisp, perfect.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "berries": {
+      "name": "Serviceberries",
+      "look": "Purple-blue serviceberries from the orchard edge, sweet and seedy.",
+      "glyph": {
+        "shape": "onion",
+        "color": "#5a3a6a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "A handful of berries, warm from the sun.",
+            "do": [
+              {
+                "take": "berries"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "dried_berries": {
+      "name": "Dried Berries",
+      "look": "Leathery, sweet, and they'll keep all winter.",
+      "glyph": {
+        "shape": "onion",
+        "color": "#4a2a4a"
+      }
+    },
+    "greens": {
+      "name": "Wild Greens",
+      "look": "Young wild greens from the hillside.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#6aa04a",
+        "color2": "#4a8a3a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You eat the greens, bitter and bright. Spring in your mouth.",
+            "do": [
+              {
+                "take": "greens"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mushroom": {
+      "name": "Pale Mushroom",
+      "look": "A pale, pretty mushroom from the creek bank. You don't know what it is.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#efe6d0",
+        "color2": "#c8b890"
+      },
+      "actions": {
+        "eat": [
+          {
+            "do": [
+              {
+                "die": "wrong_mushroom"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "cheese": {
+      "name": "Wheel of Cheese",
+      "look": "A pale pressed wheel, ready to age in the cellar into a wild cheese.",
+      "glyph": {
+        "shape": "squash",
+        "color": "#efe0a0",
+        "color2": "#d8c070"
+      },
+      "size": 2
+    },
+    "charcuterie": {
+      "name": "Cured Haunch",
+      "look": "Dry-cured venison: hard, dark, fragrant. Weeks of salt and patience.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#8a3a2a",
+        "color2": "#5a1a1a"
+      },
+      "size": 2,
+      "actions": {
+        "eat": [
+          {
+            "text": "You shave off a paper-thin slice each. {Friend} closes their eyes.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "spring_water": {
+      "name": "Bucket of Spring Water",
+      "look": "Cold, clear water from the cleaned spring box. Drinking water.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#8ac8e8"
+      },
+      "size": 2
+    },
+    "fiddle": {
+      "name": "Fiddle",
+      "look": "The old keeper's fiddle. One string slightly out, as is tradition.",
+      "glyph": {
+        "shape": "fork",
+        "color": "#8a4a2a"
+      }
     }
   },
-  "recipes": [
+  "recipes": [],
+  "combos": [
     {
-      "name": "Potted-up tomatoes",
-      "needs": [
-        "seedlings",
-        "pots",
-        "compost_bucket"
+      "items": [
+        "dry_grass",
+        "cattail"
       ],
-      "text": "You tip each seedling out of its cramped cell, set it deeper in a bigger pot with a handful of finished compost, and firm it in. Bumping up: more room for roots, a sturdier stem.",
+      "text": "You fold the dry grass and shredded bark into a loose nest and tuck the cattail fluff in the heart of it. A tinder bundle.",
       "do": [
         {
           "take": [
-            "seedlings",
-            "pots"
+            "dry_grass",
+            "cattail"
           ]
         },
         {
-          "give": "bumped"
-        },
-        {
-          "clock": 1
+          "give": "tinder_bundle"
         }
       ]
+    },
+    {
+      "items": [
+        "wet_grass",
+        "cattail"
+      ],
+      "text": "You start shaping a nest from the damp grass. It mats and clings. Wet tinder won't take a coal. You'll want bone-dry grass."
+    },
+    {
+      "items": [
+        "eggs",
+        "water_bucket"
+      ],
+      "text": "",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Wash the eggs before storing them?",
+            "options": [
+              {
+                "text": "Yes. Scrub them clean.",
+                "then": [
+                  {
+                    "text": "You scrub every egg until it shines.",
+                    "do": [
+                      {
+                        "swap": [
+                          "eggs",
+                          "washed_eggs"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "No. Leave them unwashed.",
+                "then": [
+                  {
+                    "text": "You set the bucket aside. Unwashed is how they keep."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "items": [
+        "herbs",
+        "water_bucket"
+      ],
+      "text": "You'll want the herbs dried, or a hot kettle. Try the drying rack, or the cookstove."
     }
-  ],
-  "combos": []
+  ]
 }

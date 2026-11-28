@@ -1,0 +1,1215 @@
+{
+  "id": "cellar",
+  "name": "Root Cellar and Pantry",
+  "first": "Down six stone steps into the hillside. The air drops ten degrees and smells of earth and apples. Bins along one wall. Shelves for squash and jars. Hooks in the beams. Crocks on the floor. Most of it is empty. That's what the summer is for.",
+  "desc": [
+    {
+      "text": "Bins, shelves, hooks and crocks. Every full space is a winter day you won't go hungry."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#6a5a48",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#4a3a2c",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#3a2a1c",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#3a2a1c",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "path": "M0 0 Q768 -120 1536 0 L1536 120 Q768 20 0 120 Z",
+      "fill": "#5a4a38"
+    },
+    {
+      "rect": [
+        60,
+        540,
+        300,
+        220
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        80,
+        560,
+        260,
+        60
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "rect": [
+        400,
+        200,
+        360,
+        14
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        400,
+        330,
+        360,
+        14
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        400,
+        460,
+        360,
+        14
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        820,
+        160,
+        12,
+        300
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        820,
+        160,
+        300,
+        12
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1200,
+        200,
+        300,
+        14
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        1200,
+        340,
+        300,
+        14
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "path": "M520.0 620 Q510.0 690.0 530.0 720.0 L590.0 720.0 Q610.0 690.0 600.0 620 Z",
+      "fill": "#b8a888"
+    },
+    {
+      "ellipse": [
+        560,
+        620,
+        42.0,
+        10.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        516.0,
+        650.0,
+        88.0,
+        8.0
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M700.0 640 Q690.0 710.0 710.0 740.0 L770.0 740.0 Q790.0 710.0 780.0 640 Z",
+      "fill": "#b8a888"
+    },
+    {
+      "ellipse": [
+        740,
+        640,
+        42.0,
+        10.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        696.0,
+        670.0,
+        88.0,
+        8.0
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M1256.0 640 Q1245.0 717.0 1267.0 750.0 L1333.0 750.0 Q1355.0 717.0 1344.0 640 Z",
+      "fill": "#9aa8b0"
+    },
+    {
+      "ellipse": [
+        1300,
+        640,
+        46.2,
+        11.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1251.6,
+        673.0,
+        96.80000000000001,
+        8.8
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M1404.0 660 Q1395.0 723.0 1413.0 750.0 L1467.0 750.0 Q1485.0 723.0 1476.0 660 Z",
+      "fill": "#9aa8b0"
+    },
+    {
+      "ellipse": [
+        1440,
+        660,
+        37.800000000000004,
+        9.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1400.4,
+        687.0,
+        79.2,
+        7.2
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "if": {
+        "flag": "st_potatoes"
+      },
+      "group": [
+        {
+          "ellipse": [
+            130,
+            580,
+            26,
+            18
+          ],
+          "fill": "#b89060"
+        },
+        {
+          "ellipse": [
+            180,
+            580,
+            26,
+            18
+          ],
+          "fill": "#b89060"
+        },
+        {
+          "ellipse": [
+            230,
+            580,
+            26,
+            18
+          ],
+          "fill": "#b89060"
+        },
+        {
+          "ellipse": [
+            280,
+            580,
+            26,
+            18
+          ],
+          "fill": "#b89060"
+        },
+        {
+          "ellipse": [
+            330,
+            580,
+            26,
+            18
+          ],
+          "fill": "#b89060"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_onions"
+      },
+      "group": [
+        {
+          "ellipse": [
+            860,
+            230,
+            20,
+            22
+          ],
+          "fill": "#c8903a"
+        },
+        {
+          "ellipse": [
+            910,
+            230,
+            20,
+            22
+          ],
+          "fill": "#c8903a"
+        },
+        {
+          "ellipse": [
+            960,
+            230,
+            20,
+            22
+          ],
+          "fill": "#c8903a"
+        },
+        {
+          "ellipse": [
+            1010,
+            230,
+            20,
+            22
+          ],
+          "fill": "#c8903a"
+        },
+        {
+          "ellipse": [
+            1060,
+            230,
+            20,
+            22
+          ],
+          "fill": "#c8903a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_squash"
+      },
+      "group": [
+        {
+          "ellipse": [
+            460,
+            180,
+            40,
+            26
+          ],
+          "fill": "#d08a3a"
+        },
+        {
+          "ellipse": [
+            550,
+            180,
+            40,
+            26
+          ],
+          "fill": "#d08a3a"
+        },
+        {
+          "ellipse": [
+            640,
+            180,
+            40,
+            26
+          ],
+          "fill": "#d08a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_cheese"
+      },
+      "group": [
+        {
+          "ellipse": [
+            470,
+            310,
+            60,
+            22
+          ],
+          "fill": "#e8d8a0"
+        },
+        {
+          "ellipse": [
+            600,
+            312,
+            50,
+            20
+          ],
+          "fill": "#e0cc90"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_apples"
+      },
+      "group": [
+        {
+          "circle": [
+            1240,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        },
+        {
+          "circle": [
+            1280,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        },
+        {
+          "circle": [
+            1320,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        },
+        {
+          "circle": [
+            1360,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        },
+        {
+          "circle": [
+            1400,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        },
+        {
+          "circle": [
+            1440,
+            186,
+            16
+          ],
+          "fill": "#a8402a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_berries"
+      },
+      "group": [
+        {
+          "rect": [
+            1250,
+            280,
+            40,
+            58
+          ],
+          "fill": "#4a2a4a",
+          "opacity": 0.9,
+          "r": 8
+        },
+        {
+          "rect": [
+            1310,
+            280,
+            40,
+            58
+          ],
+          "fill": "#4a2a4a",
+          "opacity": 0.9,
+          "r": 8
+        },
+        {
+          "rect": [
+            1370,
+            280,
+            40,
+            58
+          ],
+          "fill": "#4a2a4a",
+          "opacity": 0.9,
+          "r": 8
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_meat"
+      },
+      "group": [
+        {
+          "rect": [
+            880,
+            180,
+            50,
+            120
+          ],
+          "fill": "#7a2a2a",
+          "r": 18
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_charc"
+      },
+      "group": [
+        {
+          "rect": [
+            960,
+            180,
+            40,
+            110
+          ],
+          "fill": "#9a4a3a",
+          "r": 14
+        },
+        {
+          "rect": [
+            1020,
+            180,
+            40,
+            100
+          ],
+          "fill": "#8a3a2a",
+          "r": 14
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_butter"
+      },
+      "group": [
+        {
+          "rect": [
+            640,
+            440,
+            60,
+            20
+          ],
+          "fill": "#f4e8a8"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "st_sauce"
+      },
+      "group": [
+        {
+          "rect": [
+            420,
+            400,
+            36,
+            54
+          ],
+          "fill": "#c8402a",
+          "opacity": 0.9,
+          "r": 6
+        },
+        {
+          "rect": [
+            470,
+            400,
+            36,
+            54
+          ],
+          "fill": "#c8402a",
+          "opacity": 0.9,
+          "r": 6
+        },
+        {
+          "rect": [
+            520,
+            400,
+            36,
+            54
+          ],
+          "fill": "#c8402a",
+          "opacity": 0.9,
+          "r": 6
+        },
+        {
+          "rect": [
+            570,
+            400,
+            36,
+            54
+          ],
+          "fill": "#c8402a",
+          "opacity": 0.9,
+          "r": 6
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "bins",
+      "name": "Potato Bins",
+      "rect": [
+        50,
+        520,
+        320,
+        250
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "st_potatoes"
+            },
+            "text": "Cured potatoes, dark and dormant in their bins."
+          },
+          {
+            "text": "Slatted wooden bins, dark and cool. For potatoes, cured first."
+          }
+        ],
+        "use": [
+          {
+            "with": "cured_potatoes",
+            "text": "You lay the cured potatoes into the bins, in the dark and cool. They'll keep the winter.",
+            "do": [
+              {
+                "take": "cured_potatoes"
+              },
+              {
+                "set": "st_potatoes"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          },
+          {
+            "with": "potatoes",
+            "text": "You pour the fresh-dug potatoes straight into the bins.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "die": "potato_mush"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "shelves",
+      "name": "Shelves",
+      "rect": [
+        390,
+        170,
+        380,
+        310
+      ],
+      "actions": {
+        "look": "Plank shelves for winter squash, jars, cheese and butter.",
+        "use": [
+          {
+            "with": "squash",
+            "text": "You set the winter squash along the top shelf, not touching. They'll keep for months.",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "set": "st_squash"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          },
+          {
+            "with": "cheese",
+            "text": "You set the cheese wheel on its board to age. In the cool and the damp it'll grow a rind and a deep flavor: wild cheese for winter.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": "st_cheese"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          },
+          {
+            "with": "butter",
+            "text": "You pack the butter into a small crock, salt the top, and shelve it. Cultured butter keeps longer than you'd think.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": "st_butter"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "tomatoes",
+            "text": "You line up jars of the tomato sauce you put by.",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "set": "st_sauce"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "hooks",
+      "name": "Beam Hooks",
+      "rect": [
+        810,
+        150,
+        330,
+        320
+      ],
+      "actions": {
+        "look": "Iron hooks in the beams: for onion braids, cured meat, herbs.",
+        "use": [
+          {
+            "with": "cured_onions",
+            "text": "You hang the onion braids from the hooks. Cured and dry, they'll keep.",
+            "do": [
+              {
+                "take": "cured_onions"
+              },
+              {
+                "set": "st_onions"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "onions",
+            "text": "They're still green-necked and damp. Onions need drying and curing before storage, or they'll rot."
+          },
+          {
+            "with": "meat",
+            "text": "You hang the wrapped venison in the coldest corner.",
+            "do": [
+              {
+                "take": "meat"
+              },
+              {
+                "set": "st_meat"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          },
+          {
+            "with": "charcuterie",
+            "text": "You hang the cured haunch from a beam hook. Weeks of salt and patience, hard and fragrant.",
+            "do": [
+              {
+                "take": "charcuterie"
+              },
+              {
+                "set": "st_charc"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "eggcrock",
+      "name": "Egg Crock",
+      "rect": [
+        480,
+        560,
+        160,
+        180
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "st_eggs"
+            },
+            "text": "Eggs resting under the cloudy lime water. They'll keep for many months."
+          },
+          {
+            "text": "An empty crock for water-glassing eggs."
+          }
+        ],
+        "use": [
+          {
+            "with": "washed_eggs",
+            "text": "You start to settle the washed eggs into the crock... and stop. Washing took off the bloom that seals the shell. Unwashed eggs only. These are for eating now.",
+            "do": [
+              {
+                "swap": [
+                  "washed_eggs",
+                  "eggs"
+                ]
+              },
+              {
+                "set": "eggsEatNow"
+              },
+              {
+                "skill": "eggs"
+              }
+            ]
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "notHas": "lime"
+            },
+            "text": "You need pickling lime."
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "notFlag": "st_eggs"
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Water-glassing: how much pickling lime?",
+                  "options": [
+                    {
+                      "text": "About 1 oz of pickling lime per quart of water.",
+                      "then": [
+                        {
+                          "text": "You stir the lime into the water at about 1 oz per quart, settle the unwashed eggs in, pointy end down, and cover the crock. They'll keep for months.",
+                          "do": [
+                            {
+                              "take": "eggs"
+                            },
+                            {
+                              "set": "st_eggs"
+                            },
+                            {
+                              "meter": {
+                                "food": 1
+                              }
+                            },
+                            {
+                              "skill": "eggs"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "A whole tin into a little water: stronger is safer.",
+                      "then": [
+                        {
+                          "text": "A sludgy paste. That's not water glass, that's plaster. About 1 oz per quart of water."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "with": "eggs",
+            "text": "The crock's full. Eat these fresh."
+          }
+        ]
+      }
+    },
+    {
+      "id": "krautcrock",
+      "name": "Kraut Crock",
+      "rect": [
+        660,
+        580,
+        160,
+        170
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "st_kraut"
+            },
+            "text": "Bubbling quietly under its weight. Sour, alive, good all winter."
+          },
+          {
+            "text": "A crock waiting for cabbage."
+          }
+        ],
+        "use": [
+          {
+            "with": "cabbage",
+            "if": {
+              "notHas": "salt"
+            },
+            "text": "You need salt."
+          },
+          {
+            "with": "cabbage",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How do you make the kraut?",
+                  "options": [
+                    {
+                      "text": "Shred the cabbage, salt it, pound and pack it down until its own brine rises over the top, then weight it under the brine.",
+                      "then": [
+                        {
+                          "text": "You shred, salt, and pound until the cabbage weeps its own brine. Packed and weighted under the liquid, it'll ferment into kraut: one of the long-lasting winter stores.",
+                          "do": [
+                            {
+                              "take": "cabbage"
+                            },
+                            {
+                              "set": "st_kraut"
+                            },
+                            {
+                              "meter": {
+                                "food": 1
+                              }
+                            },
+                            {
+                              "skill": "kraut"
+                            },
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Pack it loose and dry, with the lid tight.",
+                      "then": [
+                        {
+                          "text": "Above the brine, it molds. Vegetables have to stay under the brine."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "limeshelf",
+      "name": "Pantry Shelf",
+      "rect": [
+        1190,
+        170,
+        330,
+        200
+      ],
+      "actions": {
+        "look": "Pantry goods: a tin of pickling lime, a sack of salt, flour, and space for apples and dried fruit.",
+        "take": [
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Take what from the pantry shelf?",
+                  "options": [
+                    {
+                      "text": "Pickling lime",
+                      "then": [
+                        {
+                          "text": "You take the tin of pickling lime.",
+                          "do": [
+                            {
+                              "give": "lime"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Salt",
+                      "then": [
+                        {
+                          "text": "You take a sack of salt.",
+                          "do": [
+                            {
+                              "give": "salt"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Flour",
+                      "then": [
+                        {
+                          "text": "You scoop a sack of flour.",
+                          "do": [
+                            {
+                              "give": "flour"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing for now.",
+                      "then": [
+                        {
+                          "text": "You leave the shelf be."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "apples",
+            "text": "You set the apples on the shelf, one layer deep, not touching, away from the potato bins. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ]
+          },
+          {
+            "with": "dried_berries",
+            "text": "You jar the dried berries and shelve them. Summer, saved.",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "set": "st_berries"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "watercrocks",
+      "name": "Water Crocks",
+      "rect": [
+        1220,
+        570,
+        300,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "st_water2"
+            },
+            "text": "Full and covered. Clean water, kept cool."
+          },
+          {
+            "text": "Two big crocks for drinking water, covered against dust."
+          }
+        ],
+        "use": [
+          {
+            "with": "water_bucket",
+            "text": "Garden water from the pond or the barrel isn't drinking water. Fill these from a clean spring."
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "flag": "st_water1"
+            },
+            "text": "You fill the second crock and cover it.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "st_water2"
+              },
+              {
+                "meter": {
+                  "water": 1
+                }
+              },
+              {
+                "skill": "water_store"
+              }
+            ]
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "st_water2"
+            },
+            "text": "You fill the first crock with clean spring water and cover it.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "st_water1"
+              },
+              {
+                "meter": {
+                  "water": 1
+                }
+              },
+              {
+                "skill": "water_store"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Up to the kitchen"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Cool, dark, a little damp. A cellar wants to stay that way.\""
+    },
+    {
+      "text": "\"Apples away from the potatoes. They gas each other.\""
+    },
+    {
+      "text": "\"Eggs in lime water, about an ounce a quart. Unwashed only.\""
+    },
+    {
+      "text": "\"Every full bin is a winter day we don't have to worry about.\""
+    }
+  ]
+}

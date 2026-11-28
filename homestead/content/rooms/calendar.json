@@ -749,5 +749,10 @@
     {
       "text": "\"Start early with the slow things: seeds, cures, compost. Late with the cold things: garlic, the winter fire.\""
     }
-  ]
+  ],
+  "ambient": [
+    "room",
+    "wood"
+  ],
+  "music": false
 }

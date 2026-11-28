@@ -57,8 +57,11 @@ function render() {
     hs += `<rect class="hs" data-id="${h.id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" tabindex="0" role="button" aria-label="${esc(h.name)}"><title>${esc(h.name)}</title></rect>`;
   });
   hs += '</svg>';
-  $('#scene').innerHTML = svg + hs;
+  $('#zoom').innerHTML = svg + hs;
+  if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); }
+  if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound))); }
   $('#room-name').textContent = r.name;
+  const sb = $('#b-sound'); if (sb) { sb.textContent = SND.music ? 'Music on' : 'Music off'; sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
 
   // exits
@@ -98,6 +101,62 @@ function render() {
   game.classList.toggle('asking', !!ch);
   renderOverlay();
 }
+function defaultAmbience(r) { return (r.art && r.art[0] && r.art[0].rect && r.art[0].rect[3] === 1024 && r.id !== 'cellar') ? ['wind', 'birds'] : ['room']; }
+
+/* ---------- pinch / wheel / button zoom on the scene ---------- */
+const ZOOM = { z: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false };
+function zoomApply() {
+  const el = $('#zoom'); if (!el) return;
+  const box = $('#scene').getBoundingClientRect();
+  ZOOM.z = Math.max(1, Math.min(4, ZOOM.z));
+  ZOOM.x = Math.min(0, Math.max(box.width - box.width * ZOOM.z, ZOOM.x));
+  ZOOM.y = Math.min(0, Math.max(box.height - box.height * ZOOM.z, ZOOM.y));
+  el.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.z})`;
+  $('#scene').classList.toggle('zoomed', ZOOM.z > 1.01);
+  const lvl = $('#zoom-level'); if (lvl) lvl.textContent = ZOOM.z > 1.01 ? `${ZOOM.z.toFixed(1)}×` : '';
+}
+function zoomAt(factor, cx, cy) {
+  const box = $('#scene').getBoundingClientRect();
+  const px = cx - box.left, py = cy - box.top;
+  const nz = Math.max(1, Math.min(4, ZOOM.z * factor));
+  const k = nz / ZOOM.z;
+  ZOOM.x = px - (px - ZOOM.x) * k; ZOOM.y = py - (py - ZOOM.y) * k; ZOOM.z = nz;
+  zoomApply();
+}
+function zoomReset() { ZOOM.z = 1; ZOOM.x = 0; ZOOM.y = 0; zoomApply(); }
+function wireZoom() {
+  const sc = $('#scene');
+  sc.addEventListener('pointerdown', (e) => {
+    ZOOM.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ZOOM.pts.size === 1) { ZOOM.moved = 0; ZOOM.suppress = false; }
+    if (ZOOM.pts.size === 2) { const [a, b] = [...ZOOM.pts.values()]; ZOOM.start = { d: Math.hypot(a.x - b.x, a.y - b.y), z: ZOOM.z }; }
+  });
+  sc.addEventListener('pointermove', (e) => {
+    if (!ZOOM.pts.has(e.pointerId)) return;
+    const prev = ZOOM.pts.get(e.pointerId);
+    const cur = { x: e.clientX, y: e.clientY };
+    ZOOM.pts.set(e.pointerId, cur);
+    if (ZOOM.pts.size === 2 && ZOOM.start) {
+      const [a, b] = [...ZOOM.pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      const target = ZOOM.start.z * d / Math.max(1, ZOOM.start.d);
+      zoomAt(target / ZOOM.z, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      ZOOM.moved += 10; ZOOM.suppress = true;
+    } else if (ZOOM.pts.size === 1 && ZOOM.z > 1.01) {
+      const dx = cur.x - prev.x, dy = cur.y - prev.y;
+      ZOOM.moved += Math.abs(dx) + Math.abs(dy);
+      if (ZOOM.moved > 8) { ZOOM.suppress = true; ZOOM.x += dx; ZOOM.y += dy; zoomApply(); }
+    }
+  });
+  const up = (e) => { ZOOM.pts.delete(e.pointerId); if (ZOOM.pts.size < 2) ZOOM.start = null; };
+  sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up); sc.addEventListener('pointerleave', up);
+  sc.addEventListener('click', (e) => { if (ZOOM.suppress) { e.stopPropagation(); e.preventDefault(); ZOOM.suppress = false; } }, true);
+  sc.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey || ZOOM.z > 1.01)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+  let lastTap = 0;
+  sc.addEventListener('dblclick', (e) => { if (e.target.closest('.zoom-ctl')) return; e.preventDefault(); if (ZOOM.z > 1.01) zoomReset(); else zoomAt(2.2, e.clientX, e.clientY); });
+  window.addEventListener('resize', zoomApply);
+}
+
 function hintFor(v) {
   return { look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work' }[v] || '';
 }
@@ -188,6 +247,8 @@ function renderOverlay() {
       <button class="big" data-close>Back to the land</button>
       <button class="big" id="b-save">Save here</button>
       <button class="big" id="b-load">Load last save</button>
+      <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
+      <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
@@ -219,10 +280,17 @@ function startNew() {
   render();
 }
 function wire() {
+  wireZoom();
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, .hs');
     if (!t) return;
     const id = t.id;
+    if (['b-start', 'b-new', 'b-continue', 'b-begin', 'b-retry', 'b-load'].includes(id)) sndStart();
+    if (id === 'b-music' || id === 'b-sound') { sndStart(); SND.music = !SND.music; sndSavePrefs(); if (SND.musicBus) SND.musicBus.gain.value = SND.music ? 0.5 : 0; render(); return; }
+    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 : 0; return renderOverlay(); }
+    if (id === 'z-in') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1.4, b.left + b.width / 2, b.top + b.height / 2); }
+    if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
+    if (id === 'z-reset') return zoomReset();
     if (id === 'b-start' || id === 'b-new') return startNew();
     if (id === 'b-continue' || id === 'b-load' || id === 'b-retry') {
       const s = loadSave();

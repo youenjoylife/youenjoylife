@@ -315,5 +315,83 @@
         "opacity": 0.8
       }
     ]
+  },
+  "old_milk": {
+    "title": "Best Before",
+    "joke": "The milk had been waiting since the lights went out. So, apparently, had you.",
+    "lesson": "Food that sat warm for weeks is not food. When in doubt, throw it out.",
+    "skill": "food_safety",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#e8e4d8",
+        "r": 0
+      },
+      {
+        "rect": [
+          340,
+          120,
+          120,
+          220
+        ],
+        "fill": "#f4f4f0"
+      },
+      {
+        "poly": "340,120 400,70 460,120",
+        "fill": "#d8d8d0"
+      },
+      {
+        "rect": [
+          355,
+          200,
+          90,
+          40
+        ],
+        "fill": "#6a9ac8"
+      }
+    ]
+  },
+  "bulging_jar": {
+    "title": "The Jar That Bulged",
+    "joke": "The lid was trying to tell you something. It was shouting, really.",
+    "lesson": "Never taste food from a jar with a bulging lid, a broken seal or an off smell. Dispose of it carefully without tasting.",
+    "skill": "food_safety",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#4a3a2c",
+        "r": 0
+      },
+      {
+        "rect": [
+          340,
+          150,
+          120,
+          180
+        ],
+        "fill": "#c8402a",
+        "opacity": 0.8,
+        "r": 14
+      },
+      {
+        "ellipse": [
+          400,
+          146,
+          66,
+          24
+        ],
+        "fill": "#9a8a6a"
+      }
+    ]
   }
 }

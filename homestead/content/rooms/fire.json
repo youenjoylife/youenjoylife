@@ -548,5 +548,15 @@
     {
       "text": "\"Once we've got fire, we carry it. The ember pot goes to the stove and the oven.\""
     }
+  ],
+  "ambient": [
+    "wind",
+    "crickets",
+    {
+      "sound": "fire",
+      "if": {
+        "flag": "fireMade"
+      }
+    }
   ]
 }

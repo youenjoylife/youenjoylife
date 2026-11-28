@@ -95,6 +95,12 @@ Several keys in one object must **all** be true.
 - `"onLeave": [rules]` on a room runs every matching rule as you walk out. That's how leaving the goat gate open kills you, or how a forgotten headgate floods the lane.
 - `"events"` in `config.json` fire once when their `if` is true (optionally only in a given `room`), such as the hail storm in High Summer or the chinook in Early Fall.
 
+## Sound
+
+Each room can list `"ambient"` sounds: `wind`, `birds`, `creek`, `fire`, `goats`, `hens`, `crickets`, `drip`, `wood` (creaks), `room` (a quiet indoor hum). An entry can be conditional: `{"sound": "fire", "if": {"flag": "stoveLit"}}`. Set `"music": false` on a room that should stay quiet for reading. An effect `{"sound": "fiddle"}` plays the fiddle tune.
+
+Text can show live meter values with `{food}`, `{water}`, `{warmth}` and `{spirit}`.
+
 ## Fact sources
 
 Add `"source": "general"` to a skill in `skills.json` when it isn't from the book yet. The Notebook marks it with a dot and a note, so you can see which pages still need the book's words.

@@ -1,0 +1,1155 @@
+{
+  "id": "pantry",
+  "name": "The Pantry",
+  "first": "A narrow room behind the calico curtain, shelves floor to ceiling, cool and dim. Jars with the old keeper's labels. Sacks slumped on the floor: oats, beans. A honey crock. A vinegar jug. Strings of red chiles hanging to dry. A slate on the door with a column of chalk numbers. And somewhere, very faintly, the sound of a mouse having the time of its life.",
+  "desc": [
+    {
+      "text": "Shelves of jars, sacks on the floor, the honey crock, the vinegar jug, the chile strings, the slate."
+    }
+  ],
+  "ambient": [
+    "room",
+    "wood"
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#d8c8a8",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "fill": "#7a6048",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "line": [
+        0,
+        900,
+        1536,
+        900
+      ],
+      "stroke": "#6a4a30",
+      "width": 3,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        60,
+        160,
+        700,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        60,
+        300,
+        700,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        60,
+        440,
+        700,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        60,
+        580,
+        700,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        840,
+        160,
+        640,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        840,
+        300,
+        640,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        840,
+        440,
+        640,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        840,
+        580,
+        640,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        60,
+        600,
+        220,
+        160
+      ],
+      "fill": "#c8b890"
+    },
+    {
+      "rect": [
+        300,
+        620,
+        180,
+        140
+      ],
+      "fill": "#d8c8a0"
+    },
+    {
+      "rect": [
+        90,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        94,
+        116,
+        32,
+        38
+      ],
+      "fill": "#c8402a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        92,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        170,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        174,
+        116,
+        32,
+        38
+      ],
+      "fill": "#e0a830",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        172,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        250,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        254,
+        116,
+        32,
+        38
+      ],
+      "fill": "#6a8a3a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        252,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        330,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        334,
+        116,
+        32,
+        38
+      ],
+      "fill": "#d8b870",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        332,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        410,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        414,
+        116,
+        32,
+        38
+      ],
+      "fill": "#c8402a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        412,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        490,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        494,
+        116,
+        32,
+        38
+      ],
+      "fill": "#e0a830",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        492,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        570,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        574,
+        116,
+        32,
+        38
+      ],
+      "fill": "#6a8a3a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        572,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        650,
+        100,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        654,
+        116,
+        32,
+        38
+      ],
+      "fill": "#d8b870",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        652,
+        92,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        870,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        874,
+        256,
+        32,
+        38
+      ],
+      "fill": "#c84a2a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        872,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        955,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        959,
+        256,
+        32,
+        38
+      ],
+      "fill": "#4a2a4a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        957,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        1040,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        1044,
+        256,
+        32,
+        38
+      ],
+      "fill": "#d8c870",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        1042,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        1125,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        1129,
+        256,
+        32,
+        38
+      ],
+      "fill": "#8a6a3a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        1127,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        1210,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        1214,
+        256,
+        32,
+        38
+      ],
+      "fill": "#c84a2a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        1212,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        1295,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        1299,
+        256,
+        32,
+        38
+      ],
+      "fill": "#4a2a4a",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        1297,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "rect": [
+        1380,
+        240,
+        40,
+        58
+      ],
+      "fill": "#dfe8e4",
+      "opacity": 0.8,
+      "r": 8
+    },
+    {
+      "rect": [
+        1384,
+        256,
+        32,
+        38
+      ],
+      "fill": "#d8c870",
+      "opacity": 0.85,
+      "r": 6
+    },
+    {
+      "rect": [
+        1382,
+        232,
+        36,
+        10
+      ],
+      "fill": "#9a8a6a"
+    },
+    {
+      "path": "M1210.0 640 Q1200.0 710.0 1220.0 740.0 L1280.0 740.0 Q1300.0 710.0 1290.0 640 Z",
+      "fill": "#a89878"
+    },
+    {
+      "ellipse": [
+        1250,
+        640,
+        42.0,
+        10.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1206.0,
+        670.0,
+        88.0,
+        8.0
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "path": "M1368.0 650 Q1360.0 706.0 1376.0 730.0 L1424.0 730.0 Q1440.0 706.0 1432.0 650 Z",
+      "fill": "#e8c060"
+    },
+    {
+      "ellipse": [
+        1400,
+        650,
+        33.6,
+        8.0
+      ],
+      "fill": "#8a7a5a"
+    },
+    {
+      "rect": [
+        1364.8,
+        674.0,
+        70.4,
+        6.4
+      ],
+      "fill": "#6a5a7a",
+      "opacity": 0.6
+    },
+    {
+      "line": [
+        880,
+        380,
+        880,
+        520
+      ],
+      "stroke": "#8a2a1a",
+      "width": 4
+    },
+    {
+      "line": [
+        950,
+        380,
+        950,
+        520
+      ],
+      "stroke": "#8a2a1a",
+      "width": 4
+    },
+    {
+      "line": [
+        1020,
+        380,
+        1020,
+        520
+      ],
+      "stroke": "#8a2a1a",
+      "width": 4
+    },
+    {
+      "line": [
+        1090,
+        380,
+        1090,
+        520
+      ],
+      "stroke": "#8a2a1a",
+      "width": 4
+    },
+    {
+      "line": [
+        1160,
+        380,
+        1160,
+        520
+      ],
+      "stroke": "#8a2a1a",
+      "width": 4
+    },
+    {
+      "ellipse": [
+        880,
+        450,
+        14,
+        60
+      ],
+      "fill": "#b8301a"
+    },
+    {
+      "ellipse": [
+        950,
+        450,
+        14,
+        60
+      ],
+      "fill": "#b8301a"
+    },
+    {
+      "ellipse": [
+        1020,
+        450,
+        14,
+        60
+      ],
+      "fill": "#b8301a"
+    },
+    {
+      "ellipse": [
+        1090,
+        450,
+        14,
+        60
+      ],
+      "fill": "#b8301a"
+    },
+    {
+      "ellipse": [
+        1160,
+        450,
+        14,
+        60
+      ],
+      "fill": "#b8301a"
+    },
+    {
+      "if": {
+        "flag": "oatsTinned"
+      },
+      "group": [
+        {
+          "rect": [
+            70,
+            640,
+            60,
+            110
+          ],
+          "fill": "#9aa0a8",
+          "r": 8
+        },
+        {
+          "rect": [
+            140,
+            640,
+            60,
+            110
+          ],
+          "fill": "#9aa0a8",
+          "r": 8
+        },
+        {
+          "rect": [
+            210,
+            640,
+            60,
+            110
+          ],
+          "fill": "#9aa0a8",
+          "r": 8
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "oats",
+      "name": "Oat Sacks",
+      "rect": [
+        50,
+        590,
+        240,
+        180
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "oatsTinned"
+            },
+            "text": "The oats are in tight-lidded tins now. Moth has been informed that she is off duty, and is unbothered."
+          },
+          {
+            "text": "Two sacks of rolled oats. One has a neat little hole chewed in the corner, and a trail of oats leading behind the shelf. Mice."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "oatsTinned"
+            },
+            "text": "Already tinned and safe."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Mice are in the oats. What do you do?",
+                  "options": [
+                    {
+                      "text": "Sift out anything they've touched, decant the good oats into the empty tins on the shelf with tight lids, and sweep the corners.",
+                      "then": [
+                        {
+                          "text": "You and {friend} sift, decant and sweep. Three tight tins of clean oats. The mouse, deprived of its buffet, relocates to the barn, where it is Moth's problem.",
+                          "do": [
+                            {
+                              "set": "oatsTinned"
+                            },
+                            {
+                              "meter": {
+                                "food": 1
+                              }
+                            },
+                            {
+                              "skill": "pantry"
+                            },
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Just tie the hole shut with string.",
+                      "then": [
+                        {
+                          "text": "The next morning there's a new hole, right next to the string. The mouse appreciated the gesture. Sacks don't stop mice. Tins do."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it. A mouse can't eat much.",
+                      "then": [
+                        {
+                          "text": "A mouse can't. A family of mice can, and does. Plus what they spoil. Decant the oats into tins."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "beansack",
+      "name": "Bean Sack",
+      "rect": [
+        290,
+        610,
+        200,
+        160
+      ],
+      "actions": {
+        "look": "A sack of dry pinto beans. A few pebbles from the threshing floor, guaranteed.",
+        "take": [
+          {
+            "if": {
+              "has": "beans"
+            },
+            "text": "You have beans."
+          },
+          {
+            "text": "You scoop out a sack of beans.",
+            "do": [
+              {
+                "give": "beans"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "honeycrock",
+      "name": "Honey Crock",
+      "rect": [
+        1360,
+        590,
+        140,
+        170
+      ],
+      "actions": {
+        "look": "A crock of a neighbor's honey, crystallized pale and thick. Honey keeps practically forever. Warm the crock gently in a pan of water to make it pour again.",
+        "take": [
+          {
+            "if": {
+              "has": "honey"
+            },
+            "text": "You have a jar."
+          },
+          {
+            "text": "You spoon some into a jar.",
+            "do": [
+              {
+                "give": "honey"
+              }
+            ]
+          }
+        ],
+        "eat": {
+          "text": "A spoonful, straight from the crock, while nobody's looking. Except {friend}. Who wants one too.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vinegarjug",
+      "name": "Vinegar Jug",
+      "rect": [
+        1180,
+        590,
+        160,
+        170
+      ],
+      "actions": {
+        "look": "A stoneware jug of cider vinegar. For cleaning, for pickling, for clearing out a refrigerator that has been dead all summer.",
+        "take": [
+          {
+            "if": {
+              "has": "vinegar"
+            },
+            "text": "You have vinegar."
+          },
+          {
+            "text": "You pour off a jug of vinegar.",
+            "do": [
+              {
+                "give": "vinegar"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "chiles",
+      "name": "Chile Strings",
+      "rect": [
+        850,
+        370,
+        330,
+        170
+      ],
+      "actions": {
+        "look": "Strings of red chiles, a ristra, hung to dry in the dry air. Fire for winter soups.",
+        "eat": {
+          "text": "You bite the tip off one. For a moment, nothing. Then everything. {Friend} hands you a crust of bread without a word.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        },
+        "take": "They're drying. Leave them for the winter pot."
+      }
+    },
+    {
+      "id": "jars",
+      "name": "Canning Shelf",
+      "rect": [
+        840,
+        150,
+        650,
+        210
+      ],
+      "actions": {
+        "look": "Last year's jars: tomatoes, peaches, pickles. And a box of new canning lids, each in its paper. On the box, in the old keeper's hand: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK. That's underlined three times.",
+        "take": "These are last year's. Save them for when the fresh food runs out."
+      }
+    },
+    {
+      "id": "spices",
+      "name": "Labeled Jars",
+      "rect": [
+        50,
+        80,
+        710,
+        120
+      ],
+      "actions": {
+        "look": "Salt, baking soda, cinnamon, dried mint, rose hips, cumin, a jar labeled only \"DO NOT\". You do not.",
+        "open": {
+          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of buttons. You feel you have learned something about the old keeper.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        },
+        "take": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "Take what?",
+                "options": [
+                  {
+                    "text": "Salt",
+                    "then": [
+                      {
+                        "text": "You take a sack of salt.",
+                        "do": [
+                          {
+                            "give": "salt"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Flour",
+                    "then": [
+                      {
+                        "text": "You take a sack of flour.",
+                        "do": [
+                          {
+                            "give": "flour"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Nothing.",
+                    "then": [
+                      {
+                        "text": "You leave the shelf be."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tally",
+      "name": "Chalk Slate",
+      "rect": [
+        520,
+        600,
+        160,
+        140
+      ],
+      "actions": {
+        "look": "The old keeper's tally slate, chalked over in your hand now: FOOD STORES {food}. WATER {water}. WARMTH {warmth}. And at the bottom, in someone else's handwriting, maybe {friend}'s: SPIRIT {spirit}, with a little heart."
+      },
+      "art": [
+        {
+          "rect": [
+            530,
+            610,
+            140,
+            120
+          ],
+          "fill": "#3a3a3a",
+          "r": 6
+        },
+        {
+          "line": [
+            550,
+            640,
+            640,
+            640
+          ],
+          "stroke": "#e8e8e0",
+          "width": 3
+        },
+        {
+          "line": [
+            550,
+            670,
+            630,
+            670
+          ],
+          "stroke": "#e8e8e0",
+          "width": 3
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Back to the kitchen"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Tins, not sacks. Mice can't chew tins.\""
+    },
+    {
+      "text": "\"Lids are single-use. Whoever wrote that box really meant it.\""
+    },
+    {
+      "text": "\"Beans need soaking. Saves half the firewood.\""
+    },
+    {
+      "text": "\"Do you think 'DO NOT' is buttons in every pantry? Or just this one?\""
+    }
+  ]
+}

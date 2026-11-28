@@ -1,0 +1,586 @@
+{
+  "id": "icebox",
+  "name": "The Old Refrigerator",
+  "first": "You pull the door and the seal lets go with a sigh. The smell arrives first, a summer's worth of it. Inside: a carton of milk from before, a crisper drawer you don't want to think about, condiments in the door like old soldiers, and a freezer compartment that hasn't been cold since spring. Somebody drew GRANPA + GOATS in crayon and stuck it to the door with a magnet shaped like a tomato.",
+  "desc": [
+    {
+      "if": {
+        "flag": "iceCold"
+      },
+      "text": "The refrigerator, scrubbed and lined with straw, holding cold spring water."
+    },
+    {
+      "text": "The dead refrigerator, door open."
+    }
+  ],
+  "ambient": [
+    "room"
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#d8d8d0",
+      "r": 0
+    },
+    {
+      "rect": [
+        160,
+        40,
+        1216,
+        960
+      ],
+      "fill": "#f4f4ee",
+      "r": 30
+    },
+    {
+      "rect": [
+        200,
+        80,
+        1136,
+        260
+      ],
+      "fill": "#e4ece8",
+      "r": 14
+    },
+    {
+      "rect": [
+        200,
+        380,
+        860,
+        580
+      ],
+      "fill": "#eef2ee",
+      "r": 14
+    },
+    {
+      "rect": [
+        220,
+        560,
+        820,
+        12
+      ],
+      "fill": "#c8ccc8"
+    },
+    {
+      "rect": [
+        220,
+        760,
+        820,
+        180
+      ],
+      "fill": "#dfe8e0",
+      "r": 10
+    },
+    {
+      "rect": [
+        1100,
+        380,
+        236,
+        580
+      ],
+      "fill": "#e8ece8",
+      "r": 14
+    },
+    {
+      "rect": [
+        1120,
+        420,
+        196,
+        10
+      ],
+      "fill": "#c8ccc8"
+    },
+    {
+      "rect": [
+        1120,
+        550,
+        196,
+        10
+      ],
+      "fill": "#c8ccc8"
+    },
+    {
+      "rect": [
+        1120,
+        680,
+        196,
+        10
+      ],
+      "fill": "#c8ccc8"
+    },
+    {
+      "rect": [
+        1120,
+        810,
+        196,
+        10
+      ],
+      "fill": "#c8ccc8"
+    },
+    {
+      "if": {
+        "notFlag": "iceClean"
+      },
+      "group": [
+        {
+          "ellipse": [
+            400,
+            900,
+            120,
+            30
+          ],
+          "fill": "#8a9a5a",
+          "opacity": 0.6
+        },
+        {
+          "ellipse": [
+            700,
+            520,
+            60,
+            20
+          ],
+          "fill": "#9a8a5a",
+          "opacity": 0.5
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "iceCold"
+      },
+      "group": [
+        {
+          "rect": [
+            300,
+            420,
+            90,
+            130
+          ],
+          "fill": "#a8c8e0",
+          "opacity": 0.7,
+          "r": 12
+        },
+        {
+          "rect": [
+            440,
+            420,
+            90,
+            130
+          ],
+          "fill": "#a8c8e0",
+          "opacity": 0.7,
+          "r": 12
+        },
+        {
+          "rect": [
+            580,
+            420,
+            90,
+            130
+          ],
+          "fill": "#a8c8e0",
+          "opacity": 0.7,
+          "r": 12
+        },
+        {
+          "rect": [
+            720,
+            420,
+            90,
+            130
+          ],
+          "fill": "#a8c8e0",
+          "opacity": 0.7,
+          "r": 12
+        }
+      ]
+    },
+    {
+      "if": {
+        "notFlag": "milkGone"
+      },
+      "group": [
+        {
+          "rect": [
+            1140,
+            300,
+            70,
+            110
+          ],
+          "fill": "#f4f4f0"
+        },
+        {
+          "poly": "1140,300 1175,270 1210,300",
+          "fill": "#d8d8d0"
+        },
+        {
+          "rect": [
+            1146,
+            330,
+            58,
+            30
+          ],
+          "fill": "#6a9ac8"
+        }
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "milkcarton",
+      "name": "Milk Carton",
+      "rect": [
+        1120,
+        260,
+        120,
+        160
+      ],
+      "actions": {
+        "look": "A carton of milk from before the lights went out. It is no longer a liquid in any meaningful sense. The carton is bulging slightly.",
+        "eat": {
+          "do": [
+            {
+              "die": "old_milk"
+            }
+          ]
+        },
+        "take": {
+          "text": "You carry it out at arm's length and bury it in the compost pile, deep. When in doubt, throw it out.",
+          "do": [
+            {
+              "set": "milkGone"
+            },
+            {
+              "skill": "food_safety"
+            },
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        },
+        "open": "You decide, wisely, that some doors should stay closed."
+      },
+      "if": {
+        "notFlag": "milkGone"
+      }
+    },
+    {
+      "id": "crisper",
+      "name": "Crisper Drawer",
+      "rect": [
+        210,
+        750,
+        840,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "iceClean"
+            },
+            "text": "Scrubbed clean and dry."
+          },
+          {
+            "text": "Something that was once lettuce has become a philosophy."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "iceClean"
+            },
+            "text": "Clean and empty."
+          },
+          {
+            "text": "You slide it open. A green-brown liquid. A smell with a personality. You slide it shut.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "doorshelf",
+      "name": "Door Shelves",
+      "rect": [
+        1100,
+        400,
+        236,
+        560
+      ],
+      "actions": {
+        "look": "Ketchup, mustard, a jar of pickles, half a lemon fossilized into something archaeological.",
+        "take": [
+          {
+            "if": {
+              "has": "ketchup"
+            },
+            "text": "You've got the ketchup."
+          },
+          {
+            "text": "You take the ketchup. Condiments are eternal.",
+            "do": [
+              {
+                "give": "ketchup"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "freezer",
+      "name": "Freezer",
+      "rect": [
+        200,
+        80,
+        1136,
+        260
+      ],
+      "actions": {
+        "look": "The freezer compartment. An ice cube tray, dry. A box of popsicles turned to a sticky rainbow puddle.",
+        "open": "You open the freezer. It's room temperature in there, which is somehow the saddest thing in the house.",
+        "eat": "The popsicle puddle is tempting in a way you're not proud of."
+      }
+    },
+    {
+      "id": "interior",
+      "name": "Inside the Refrigerator",
+      "rect": [
+        200,
+        380,
+        860,
+        360
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "iceCold"
+            },
+            "text": "Clean, lined with straw, jugs of cold spring water in a row. Not a refrigerator anymore: a cold box. It keeps butter and milk cool for a day or two."
+          },
+          {
+            "if": {
+              "flag": "iceClean"
+            },
+            "text": "Scrubbed and airing out. It's a well-insulated box with nothing cold in it."
+          },
+          {
+            "text": "Shelves sticky with spills. Smells like August."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "iceCold"
+            },
+            "text": "It's done."
+          },
+          {
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Clean it first."
+          },
+          {
+            "if": {
+              "notHas": "spring_water"
+            },
+            "text": "To make it a cold box, bring cold spring water."
+          },
+          {
+            "text": "You line the bottom with straw and set in jugs of cold spring water. Tomorrow you'll swap them for fresh. An insulated box with cold put into it stays cool, as long as you open it as little as you can.",
+            "do": [
+              {
+                "set": "iceCold"
+              },
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "coldbox"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "You need it clean first."
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "iceCold"
+            },
+            "text": "You line the bottom with straw and set in jugs of cold spring water. Tomorrow you'll swap them for fresh. An insulated box with cold put into it stays cool, as long as you open it as little as you can.",
+            "do": [
+              {
+                "set": "iceCold"
+              },
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "coldbox"
+              }
+            ]
+          },
+          {
+            "with": "vinegar",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "You empty everything out, scrub every shelf with vinegar and water, wipe it dry, and prop the door open to air out. By evening it smells like nothing at all, which is the best thing a refrigerator can smell like.",
+            "do": [
+              {
+                "set": "iceClean"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cord",
+      "name": "Power Cord",
+      "rect": [
+        100,
+        900,
+        120,
+        80
+      ],
+      "actions": {
+        "look": "The plug, lying on the floor.",
+        "use": "You plug it into the wall. Nothing. You knew that. You still had to try.",
+        "take": "You coil the cord neatly. Respect for the dead."
+      },
+      "art": [
+        {
+          "path": "M140 960 q40 -40 80 0 t40 -10",
+          "stroke": "#3a3a3a",
+          "width": 6
+        }
+      ]
+    },
+    {
+      "id": "doordrawing",
+      "name": "Crayon Drawing",
+      "rect": [
+        1180,
+        60,
+        150,
+        170
+      ],
+      "actions": {
+        "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" So that's where the goat got her name."
+      },
+      "art": [
+        {
+          "rect": [
+            1190,
+            70,
+            130,
+            150
+          ],
+          "fill": "#fbf6e8"
+        },
+        {
+          "circle": [
+            1250,
+            100,
+            14
+          ],
+          "fill": "#e8a030"
+        },
+        {
+          "rect": [
+            1210,
+            140,
+            20,
+            50
+          ],
+          "fill": "#3a6aa8"
+        },
+        {
+          "ellipse": [
+            1280,
+            180,
+            26,
+            14
+          ],
+          "fill": "#efe6d8"
+        }
+      ]
+    }
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Close it and step back"
+    }
+  ],
+  "onLeave": [
+    {
+      "if": {
+        "flag": "iceCold"
+      },
+      "text": "You close the door firmly. Habit: a cold box stays cold if you keep it shut."
+    }
+  ],
+  "friend": [
+    {
+      "if": {
+        "notFlag": "milkGone"
+      },
+      "text": "\"Oh no. Oh no no no. Who's opening the milk? Not me.\""
+    },
+    {
+      "text": "\"Vinegar and elbow grease. Then it's just a really well-insulated box.\""
+    },
+    {
+      "text": "\"Cold spring water jugs, swapped every day. Poor-person's refrigerator. Works, though.\""
+    }
+  ]
+}

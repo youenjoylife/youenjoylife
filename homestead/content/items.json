@@ -833,6 +833,101 @@
         "shape": "fork",
         "color": "#8a4a2a"
       }
+    },
+    "vinegar": {
+      "name": "Jug of Vinegar",
+      "look": "Cider vinegar from the old keeper's barrel. For cleaning, pickling and salad dressing, in descending order of excitement.",
+      "glyph": {
+        "shape": "water",
+        "color": "#c8a050"
+      }
+    },
+    "honey": {
+      "name": "Jar of Honey",
+      "look": "Crystallized honey from a neighbor's hives, gone thick and pale. Still perfect.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#e0a830"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "A spoonful of honey, slow as summer. {Friend} wants the spoon next.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "take": "honey"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "beans": {
+      "name": "Sack of Dry Beans",
+      "look": "Pinto beans, with the occasional pebble from the threshing floor.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#b88a6a",
+        "color2": "#8a5a3a"
+      },
+      "actions": {
+        "eat": "Dry? You'd crack a tooth. Soak them first."
+      }
+    },
+    "skillet": {
+      "name": "Cast-Iron Skillet",
+      "look": "A black cast-iron skillet, glassy-smooth from decades of seasoning.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#2a2a2e"
+      },
+      "size": 2
+    },
+    "letter": {
+      "name": "The Keeper's Letter",
+      "look": "A letter in the same neat, unhurried hand as the note on the gate.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#efe3c4",
+        "color2": "#8a6a4a"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W.\""
+          }
+        ]
+      }
+    },
+    "ketchup": {
+      "name": "Old Ketchup",
+      "look": "A bottle of ketchup from before the lights went out. Ketchup is eternal.",
+      "glyph": {
+        "shape": "water",
+        "color": "#c8302a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You squeeze a dot onto your finger. It tastes exactly like ketchup, and exactly like the old world. {Friend} looks at you strangely. You feel strange.",
+            "do": [
+              {
+                "take": "ketchup"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
     }
   },
   "recipes": [],
@@ -908,6 +1003,13 @@
         "water_bucket"
       ],
       "text": "You'll want the herbs dried, or a hot kettle. Try the drying rack, or the cookstove."
+    },
+    {
+      "items": [
+        "honey",
+        "dried_herbs"
+      ],
+      "text": "You stir a spoon of honey into the dried herbs, ready for the kettle. Small luxuries matter in a hard year."
     }
   ]
 }

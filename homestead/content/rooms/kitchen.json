@@ -1,7 +1,7 @@
 {
   "id": "kitchen",
   "name": "The Kitchen",
-  "first": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A trapdoor leads down to the root cellar, and a narrow door to the calendar room.",
+  "first": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a narrow door to the calendar room. A gray cat asleep on the woodbox, who clearly considers all of this hers.",
   "desc": [
     {
       "text": "Cookstove, starter, table, fiddle, the cob oven out back, the cellar trapdoor and the calendar room."
@@ -444,6 +444,104 @@
             "do": [
               {
                 "take": "eggs"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "has": "skillet"
+            },
+            "text": "{Friend} cracks eggs into the cast-iron skillet. They slide around like they're on ice. Breakfast at the long table, the door open to the morning.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "skill": "cast_iron"
+              }
+            ]
+          },
+          {
+            "with": "beans",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove is cold. Light it first."
+          },
+          {
+            "with": "beans",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Dry beans. How do you cook them?",
+                  "options": [
+                    {
+                      "text": "Pick out the pebbles, rinse, soak overnight, then simmer low and slow.",
+                      "then": [
+                        {
+                          "text": "You pick out three pebbles and a very small twig, rinse, soak overnight, and let them simmer half a day on the back of the stove. Creamy, smoky, filling. A pot of beans goes a long way.",
+                          "do": [
+                            {
+                              "take": "beans"
+                            },
+                            {
+                              "meter": {
+                                "food": 1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "beans"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Straight into boiling water, dry, for an hour.",
+                      "then": [
+                        {
+                          "text": "An hour later: beans like gravel. Two more hours: beans like gravel that's tired. Soak them first. It saves fuel.",
+                          "do": [
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "with": "skillet",
+            "if": {
+              "has": "tallow"
+            },
+            "text": "You rub a thin coat of tallow into the skillet and let it bake on the back of the stove until it smokes and goes glossy. Seasoning that'll outlast you.",
+            "do": [
+              {
+                "take": "tallow"
+              },
+              {
+                "skill": "cast_iron"
               },
               {
                 "meter": {
@@ -900,6 +998,9 @@
               },
               {
                 "clock": 0.25
+              },
+              {
+                "sound": "fiddle"
               }
             ]
           }
@@ -1041,12 +1142,970 @@
           }
         ]
       }
+    },
+    {
+      "id": "sink",
+      "name": "Sink and Pitcher Pump",
+      "rect": [
+        590,
+        320,
+        250,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "pumpPrimed"
+            },
+            "text": "The cast-iron pitcher pump drips steadily into the stone sink. Water from the cistern."
+          },
+          {
+            "text": "A stone sink under the window, and a red cast-iron pitcher pump drawing from the cistern. The handle swings dry and loose."
+          }
+        ],
+        "use": [
+          {
+            "with": "water_bucket",
+            "text": "You pour a cup of water down the top of the pump and work the handle. Gurgle, cough, and then a cold, steady gush. Primed.",
+            "do": [
+              {
+                "set": "pumpPrimed"
+              },
+              {
+                "skill": "pump"
+              }
+            ],
+            "if": {
+              "notFlag": "pumpPrimed"
+            }
+          },
+          {
+            "with": "spring_water",
+            "text": "You pour a little down the top and pump. It catches.",
+            "do": [
+              {
+                "set": "pumpPrimed"
+              },
+              {
+                "skill": "pump"
+              }
+            ],
+            "if": {
+              "notFlag": "pumpPrimed"
+            }
+          },
+          {
+            "with": "water_bucket",
+            "text": "It's primed already. Save that water."
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "pumpPrimed"
+                },
+                {
+                  "flag": "cisternClean"
+                }
+              ]
+            },
+            "text": "You fill the bucket from the pump. Cistern water.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "pumpPrimed"
+            },
+            "text": "The pump coughs up a cloudy, leafy trickle. The cistern needs cleaning before this is worth drinking."
+          },
+          {
+            "with": "*",
+            "text": "The handle swings, but nothing comes. It needs priming: a little water poured down the top."
+          },
+          {
+            "if": {
+              "notFlag": "pumpPrimed"
+            },
+            "text": "Pump, pump, pump. Nothing but air. It needs priming first: a little water poured down the top."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "pumpPrimed"
+                },
+                {
+                  "flag": "cisternClean"
+                }
+              ]
+            },
+            "text": "Cold water gushes into the sink. You wash your face, then your hands, then {friend}'s hands, which turn out to need it.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            600,
+            360,
+            230,
+            60
+          ],
+          "fill": "#8a8a84",
+          "r": 10
+        },
+        {
+          "rect": [
+            800,
+            300,
+            24,
+            70
+          ],
+          "fill": "#a8302a"
+        },
+        {
+          "line": [
+            812,
+            300,
+            860,
+            270
+          ],
+          "stroke": "#a8302a",
+          "width": 8
+        }
+      ]
+    },
+    {
+      "id": "kettle",
+      "name": "Kettle",
+      "rect": [
+        300,
+        360,
+        100,
+        70
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "The kettle rumbles on the hot stovetop."
+          },
+          {
+            "text": "A dented copper kettle on the cold stovetop."
+          }
+        ],
+        "use": [
+          {
+            "with": "dried_herbs",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove is cold."
+          },
+          {
+            "with": "dried_herbs",
+            "text": "You brew a pot of herb tea in the kettle.",
+            "do": [
+              {
+                "take": "dried_herbs"
+              },
+              {
+                "give": "tea"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Light the stove first."
+          },
+          {
+            "text": "The kettle sings. You make two mugs of hot water with a little honey if there is any, and sit with {friend} for five minutes that feel like an hour.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            350,
+            410,
+            44,
+            26
+          ],
+          "fill": "#b8783a"
+        },
+        {
+          "path": "M330 392 q20 -30 40 0",
+          "stroke": "#8a5a2a",
+          "width": 5
+        }
+      ]
+    },
+    {
+      "id": "skillet",
+      "name": "Cast-Iron Skillet",
+      "rect": [
+        740,
+        60,
+        120,
+        110
+      ],
+      "actions": {
+        "look": "A black cast-iron skillet hanging from a hook in the beam, glassy-smooth from decades of use.",
+        "take": [
+          {
+            "if": {
+              "has": "skillet"
+            },
+            "text": "You have it."
+          },
+          {
+            "text": "You lift down the skillet. Heavy, honest.",
+            "do": [
+              {
+                "give": "skillet"
+              }
+            ]
+          }
+        ]
+      },
+      "if": {
+        "notHas": "skillet"
+      },
+      "art": [
+        {
+          "circle": [
+            800,
+            120,
+            40
+          ],
+          "fill": "#2a2a2e"
+        },
+        {
+          "rect": [
+            790,
+            60,
+            20,
+            30
+          ],
+          "fill": "#2a2a2e"
+        }
+      ]
+    },
+    {
+      "id": "cat",
+      "name": "Gray Cat",
+      "rect": [
+        430,
+        600,
+        130,
+        70
+      ],
+      "actions": {
+        "look": "A gray cat asleep on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth.",
+        "speak": [
+          {
+            "if": {
+              "notFlag": "mothHello"
+            },
+            "text": "\"Morning, Moth.\" One eye opens. Closes. You have been acknowledged.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "mothHello"
+              }
+            ]
+          },
+          {
+            "text": "Moth does not take questions at this time."
+          }
+        ],
+        "take": "You pick up Moth. Moth becomes liquid and pours back onto the woodbox.",
+        "eat": "No. Absolutely not. Moth heard that.",
+        "use": [
+          {
+            "with": "cheese",
+            "text": "Moth sniffs the cheese, looks at you with something like respect, and goes back to sleep."
+          },
+          {
+            "with": "*",
+            "text": "Moth considers the offering, finds it beneath her, and resumes sleeping."
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            495,
+            630,
+            50,
+            22
+          ],
+          "fill": "#8a8a90"
+        },
+        {
+          "circle": [
+            536,
+            620,
+            16
+          ],
+          "fill": "#8a8a90"
+        },
+        {
+          "poly": "528,606 532,592 538,604",
+          "fill": "#8a8a90"
+        },
+        {
+          "poly": "540,604 546,592 548,606",
+          "fill": "#8a8a90"
+        }
+      ]
+    },
+    {
+      "id": "woodbox",
+      "name": "Woodbox",
+      "rect": [
+        430,
+        650,
+        130,
+        110
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "woodStacked"
+            },
+            "text": "The woodbox is stocked with dry split wood and kindling from the stacked pile."
+          },
+          {
+            "text": "A wooden box beside the stove for wood and kindling. Nearly empty. The woodpile outside is where the real supply is."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "has": "dry_wood"
+            },
+            "text": "Your arms are full of wood already."
+          },
+          {
+            "if": {
+              "flag": "woodStacked"
+            },
+            "text": "You take an armload from the woodbox.",
+            "do": [
+              {
+                "give": "dry_wood"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notHas": "kindling"
+            },
+            "text": "Just a few sticks of kindling left.",
+            "do": [
+              {
+                "give": "kindling"
+              }
+            ]
+          },
+          {
+            "text": "Bring wood from the woodpile."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            440,
+            660,
+            110,
+            90
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            450,
+            650,
+            90,
+            14
+          ],
+          "fill": "#a8784a"
+        }
+      ]
+    },
+    {
+      "id": "recipebox",
+      "name": "Recipe Box",
+      "rect": [
+        590,
+        500,
+        90,
+        60
+      ],
+      "actions": {
+        "look": "A tin recipe box, dented, full of index cards in the old keeper's hand.",
+        "open": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "You thumb through the cards. Which one?",
+                "options": [
+                  {
+                    "text": "OVEN: hand six inches off the floor. …",
+                    "then": [
+                      {
+                        "text": "\"OVEN: hand six inches off the floor. Count three, four. If you can't make three, wait. If you can make ten, feed it.\""
+                      }
+                    ]
+                  },
+                  {
+                    "text": "NIXTAMAL: ash + water, settle overnig…",
+                    "then": [
+                      {
+                        "text": "\"NIXTAMAL: ash + water, settle overnight, pour off ONLY the clear. Simmer corn till the skins slip. Rinse, rinse, rinse.\""
+                      }
+                    ]
+                  },
+                  {
+                    "text": "BUTTER: cream from the cooler after t…",
+                    "then": [
+                      {
+                        "text": "\"BUTTER: cream from the cooler after two or three days. Or yogurt + water about 60°F. Churn till it thumps.\""
+                      }
+                    ]
+                  },
+                  {
+                    "text": "BEANS: pick out the pebbles (there ar…",
+                    "then": [
+                      {
+                        "text": "\"BEANS: pick out the pebbles (there are always pebbles). Soak overnight. Low and slow.\""
+                      }
+                    ]
+                  },
+                  {
+                    "text": "FOR WHOEVER COMES NEXT: Cook together…",
+                    "then": [
+                      {
+                        "text": "\"FOR WHOEVER COMES NEXT: Cook together. It's the best part.\""
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Close the box.",
+                    "then": [
+                      {
+                        "text": "You close the box. The cards smell like cinnamon and smoke."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "art": [
+        {
+          "rect": [
+            600,
+            515,
+            70,
+            42
+          ],
+          "fill": "#a8302a",
+          "r": 4
+        }
+      ]
+    },
+    {
+      "id": "knives",
+      "name": "Knife Block and Whetstone",
+      "rect": [
+        700,
+        495,
+        90,
+        65
+      ],
+      "actions": {
+        "look": "Three good knives and a whetstone. The old keeper's motto is scratched into the block: A SHARP KNIFE IS A SAFE KNIFE.",
+        "make": [
+          {
+            "if": {
+              "flag": "knivesSharp"
+            },
+            "text": "You've sharpened them. They'd split a hair."
+          },
+          {
+            "text": "You wet the whetstone and draw each blade across it at a low, steady angle until the edge catches your thumbnail. A sharp knife slips less, and slips are what cut you.",
+            "do": [
+              {
+                "set": "knivesSharp"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            710,
+            510,
+            50,
+            46
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            716,
+            490,
+            6,
+            24
+          ],
+          "fill": "#2a2a2a"
+        },
+        {
+          "rect": [
+            730,
+            486,
+            6,
+            28
+          ],
+          "fill": "#2a2a2a"
+        },
+        {
+          "rect": [
+            744,
+            492,
+            6,
+            22
+          ],
+          "fill": "#2a2a2a"
+        }
+      ]
+    },
+    {
+      "id": "breadbox",
+      "name": "Bread Box",
+      "rect": [
+        880,
+        495,
+        120,
+        65
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "breadKept"
+            },
+            "text": "A loaf of your own sourdough, wrapped in a cloth, keeping in the bread box."
+          },
+          {
+            "text": "An enameled bread box, empty except for crumbs."
+          }
+        ],
+        "use": [
+          {
+            "with": "bread",
+            "text": "You wrap the loaf in a cloth and tuck it in the bread box. It'll keep for days in the dry air.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "set": "breadKept"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "breadKept"
+            },
+            "text": "You cut a slice for each of you. It's still good.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "unset": "breadKept"
+              }
+            ]
+          },
+          {
+            "text": "Crumbs."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            890,
+            505,
+            100,
+            50
+          ],
+          "fill": "#e8e0d0",
+          "r": 10
+        },
+        {
+          "rect": [
+            890,
+            525,
+            100,
+            4
+          ],
+          "fill": "#8a9a8a"
+        }
+      ]
+    },
+    {
+      "id": "broom",
+      "name": "Broom",
+      "rect": [
+        1290,
+        440,
+        50,
+        320
+      ],
+      "actions": {
+        "look": "A straw broom leaning by the back door.",
+        "use": [
+          {
+            "if": {
+              "notElapsed": [
+                "sweptAt",
+                4
+              ]
+            },
+            "text": "You've swept recently. It's fine. Moth disagrees, but Moth disagrees with everything."
+          },
+          {
+            "text": "You sweep the earthen floor and knock the cobwebs out of the corners. Mice like crumbs and clutter. This kitchen gives them neither.",
+            "do": [
+              {
+                "mark": "sweptAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ],
+        "take": "It lives by the door."
+      },
+      "art": [
+        {
+          "line": [
+            1315,
+            450,
+            1310,
+            700
+          ],
+          "stroke": "#8a6040",
+          "width": 8
+        },
+        {
+          "poly": "1290,700 1330,700 1345,760 1275,760",
+          "fill": "#d8b860"
+        }
+      ]
+    },
+    {
+      "id": "matches",
+      "name": "Matchbox Tin",
+      "rect": [
+        1390,
+        240,
+        60,
+        50
+      ],
+      "actions": {
+        "look": "A tin matchbox. Empty. A note inside: \"Last match, April 3rd. Learn the plough.\"",
+        "open": "Empty. Not even a spent match. The old keeper wasn't kidding.",
+        "eat": "There aren't even any matches in it to make this a bad idea."
+      },
+      "art": [
+        {
+          "rect": [
+            1395,
+            254,
+            50,
+            30
+          ],
+          "fill": "#c8a040",
+          "r": 4
+        }
+      ]
+    },
+    {
+      "id": "sill",
+      "name": "Window Sill",
+      "rect": [
+        620,
+        280,
+        180,
+        40
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phase": "First Frost"
+            },
+            "text": "Through the window: frost on the garden, the hills gone bronze."
+          },
+          {
+            "if": {
+              "phase": "Late Summer"
+            },
+            "text": "Through the window: the hills going gold, the cottonwoods along the ditch."
+          },
+          {
+            "if": {
+              "phase": "High Summer"
+            },
+            "text": "Through the window: the garden in full sun, thunderheads stacking over the peaks."
+          },
+          {
+            "text": "A pot of basil on the sill, and through the glass, the whole valley, green and new."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notFlag": "basil"
+            },
+            "text": "You pinch a few basil leaves. They make the kitchen smell like summer.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Let the basil grow back."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            640,
+            296,
+            40,
+            24
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "circle": [
+            660,
+            286,
+            16
+          ],
+          "fill": "#5a9a3a"
+        }
+      ]
+    },
+    {
+      "id": "fridge",
+      "name": "Old Refrigerator",
+      "rect": [
+        1110,
+        420,
+        170,
+        340
+      ],
+      "actions": {
+        "look": "The refrigerator, white and silent in the corner, dead since the lights went out. Kid drawings on the door. You haven't opened it. You've been avoiding it.",
+        "open": {
+          "text": "You take a breath and pull the handle.",
+          "do": [
+            {
+              "go": "icebox"
+            }
+          ]
+        },
+        "speak": "\"Hum,\" you say to it, encouragingly. It does not hum."
+      },
+      "art": [
+        {
+          "rect": [
+            1120,
+            420,
+            150,
+            340
+          ],
+          "fill": "#e8e8e4",
+          "r": 14
+        },
+        {
+          "rect": [
+            1120,
+            540,
+            150,
+            6
+          ],
+          "fill": "#c8c8c0"
+        },
+        {
+          "rect": [
+            1250,
+            450,
+            8,
+            60
+          ],
+          "fill": "#a8a8a0"
+        },
+        {
+          "rect": [
+            1250,
+            570,
+            8,
+            90
+          ],
+          "fill": "#a8a8a0"
+        },
+        {
+          "rect": [
+            1140,
+            570,
+            60,
+            50
+          ],
+          "fill": "#f4ecd8"
+        },
+        {
+          "circle": [
+            1160,
+            590,
+            8
+          ],
+          "fill": "#e8a030"
+        }
+      ]
+    },
+    {
+      "id": "pantrydoor",
+      "name": "Pantry Curtain",
+      "rect": [
+        0,
+        180,
+        110,
+        580
+      ],
+      "actions": {
+        "look": "A faded calico curtain over the pantry doorway.",
+        "open": {
+          "text": "You sweep the curtain aside.",
+          "do": [
+            {
+              "go": "pantry"
+            }
+          ]
+        }
+      },
+      "art": [
+        {
+          "rect": [
+            0,
+            180,
+            100,
+            580
+          ],
+          "fill": "#b86a4a"
+        },
+        {
+          "line": [
+            30,
+            180,
+            30,
+            760
+          ],
+          "stroke": "#9a5a3a",
+          "width": 4
+        },
+        {
+          "line": [
+            70,
+            180,
+            70,
+            760
+          ],
+          "stroke": "#9a5a3a",
+          "width": 4
+        }
+      ]
     }
   ],
   "exits": [
     {
       "to": "land",
       "label": "Out to the land"
+    },
+    {
+      "to": "pantry",
+      "label": "The pantry"
+    },
+    {
+      "to": "icebox",
+      "label": "The old refrigerator"
     },
     {
       "to": "cellar",
@@ -1086,6 +2145,16 @@
         ]
       },
       "text": "\"Play something?\" {Friend} nods at the fiddle."
+    }
+  ],
+  "ambient": [
+    "room",
+    "wood",
+    {
+      "sound": "fire",
+      "if": {
+        "flag": "stoveLit"
+      }
     }
   ]
 }

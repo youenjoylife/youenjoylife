@@ -1021,6 +1021,44 @@
       "if": {
         "notFlag": "bucklingTaken"
       }
+    },
+    {
+      "id": "bell",
+      "name": "Barn Bell",
+      "rect": [
+        400,
+        60,
+        90,
+        120
+      ],
+      "actions": {
+        "look": "A small brass bell on a bracket by the door.",
+        "use": {
+          "text": "You ring the bell. Juniper and Bramble look up from wherever they are and come trotting, convinced it means grain. It always means grain, as far as they're concerned.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        },
+        "speak": "You whisper to the bell. It is unmoved, as bells are."
+      },
+      "art": [
+        {
+          "path": "M425 90 q20 -30 40 0 l6 50 h-52 z",
+          "fill": "#c8a040"
+        },
+        {
+          "circle": [
+            445,
+            148,
+            8
+          ],
+          "fill": "#8a6a20"
+        }
+      ]
     }
   ],
   "onLeave": [
@@ -1062,5 +1100,10 @@
     {
       "text": "\"Eggs for winter go in the crock unwashed. That bloom on the shell is what seals it.\""
     }
+  ],
+  "ambient": [
+    "goats",
+    "hens",
+    "wood"
   ]
 }

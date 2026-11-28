@@ -16,13 +16,16 @@
     <div class="brand">Homestead Gate</div>
     <div id="clock" aria-label="Season clock"></div>
     <nav class="tools">
+      <button class="tool" id="b-sound" aria-pressed="true">Music on</button>
       <button class="tool" id="b-notebook">Notebook</button>
       <button class="tool" id="b-log">Journal</button>
       <button class="tool" id="b-menu">Menu</button>
     </nav>
   </header>
   <section id="stage">
-    <div id="scene"></div>
+    <div id="scene"><div id="zoom"></div>
+      <div class="zoom-ctl" aria-label="Zoom"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-reset" aria-label="Reset zoom">⤢</button><span id="zoom-level"></span></div>
+    </div>
     <div class="stage-bar"><span id="room-name"></span><span id="hover"></span></div>
     <nav id="exits" aria-label="Paths"></nav>
   </section>
@@ -39,6 +42,7 @@
 </main>
 <!--/BODY-->
 <script src="js/engine.js"></script>
+<script src="js/audio.js"></script>
 <script src="js/ui.js"></script>
 </body>
 </html>

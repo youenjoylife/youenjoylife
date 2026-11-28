@@ -726,6 +726,71 @@
           }
         ]
       }
+    },
+    {
+      "id": "mailbox",
+      "name": "Mailbox",
+      "rect": [
+        300,
+        540,
+        140,
+        120
+      ],
+      "actions": {
+        "look": "A dented mailbox on a cedar post, the flag up. Someone left something for whoever came next.",
+        "open": [
+          {
+            "if": {
+              "flag": "gotLetter"
+            },
+            "text": "Empty now. You put the flag down."
+          },
+          {
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT.",
+            "do": [
+              {
+                "set": "gotLetter"
+              },
+              {
+                "give": "letter"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            360,
+            560,
+            14,
+            120
+          ],
+          "fill": "#6a4a30"
+        },
+        {
+          "rect": [
+            310,
+            540,
+            110,
+            50
+          ],
+          "fill": "#6a7a8a",
+          "r": 18
+        },
+        {
+          "if": {
+            "notFlag": "gotLetter"
+          },
+          "rect": [
+            416,
+            520,
+            8,
+            40
+          ],
+          "fill": "#c83a2a"
+        }
+      ]
     }
   ],
   "exits": [
@@ -748,5 +813,9 @@
     {
       "text": "\"Close the gate behind us when there are animals around. Always. Trust me on this one.\""
     }
+  ],
+  "ambient": [
+    "wind",
+    "birds"
   ]
 }

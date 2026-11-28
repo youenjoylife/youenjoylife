@@ -52,6 +52,7 @@ function give(id) {
   }
   G.S.inv.push(id);
   say(`<span class="got">+ ${item(id).name}</span>`);
+  if (typeof sfx === 'function') sfx('get');
   return true;
 }
 function drop(id) {
@@ -66,7 +67,8 @@ function fill(t) {
   return String(t)
     .replace(/\{friend\}/g, G.S.friend || 'your friend')
     .replace(/\{Friend\}/g, G.S.friend || 'Your friend')
-    .replace(/\{phase\}/g, phaseName());
+    .replace(/\{phase\}/g, phaseName())
+    .replace(/\{(food|water|warmth|spirit)\}/g, (m, k) => G.S.meters[k]);
 }
 function say(t) { if (t) G.out.push(fill(t)); }
 
@@ -131,7 +133,8 @@ function apply(k, v) {
     case 'clock': advance(v); break;
     case 'meter': Object.entries(v).forEach(([m, d]) => meter(m, d)); break;
     case 'skill': arr(v).forEach(learn); break;
-    case 'die': G.ui.overlay = { kind: 'death', id: v }; break;
+    case 'die': G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break;
+    case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;
     case 'choice': G.ui.choice = v; break;
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
@@ -153,6 +156,7 @@ function learn(id) {
   const sk = G.C.skills[id];
   if (!sk) return console.warn('Unknown skill', id);
   G.S.skills.push(id);
+  if (typeof sfx === 'function') sfx('skill');
   say(`<span class="skill" data-skill="${id}">Learned: ${sk.title}</span>`);
 }
 function advance(n) {
@@ -164,6 +168,7 @@ function advance(n) {
     for (let p = before + 1; p <= after; p++) {
       const t = (cfg().phaseText || [])[p];
       say(`<span class="phase">The season turns: ${phases()[p]}.</span>${t ? ' ' + t : ''}`);
+      if (typeof sfx === 'function') sfx('phase');
     }
   }
   if (S.tick >= frostTick() && !S.ended) { S.ended = true; G.ui.overlay = { kind: 'end' }; }

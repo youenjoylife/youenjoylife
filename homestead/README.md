@@ -7,7 +7,7 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 - From this folder: `python3 -m http.server`, then open http://localhost:8000.
 - Or `python3 build.py` and open `homestead-gate.html` directly.
 
-## The world (17 rooms)
+## The world (19 rooms)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
 
@@ -23,7 +23,9 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 | Dairy Room | Cooling milk, cream rising in 48-72 h, the cream separator, butter, cultured butter at 60°F, rennet and the cheese press |
 | Root Cellar and Pantry | Bins, shelves, hooks and crocks; water-glassing eggs at about 1 oz lime per quart (unwashed only); kraut; drinking-water crocks |
 | Butchery Shed | Hanging by the hind legs on a gambrel, clear of the ground (two people); rennet from the fourth stomach; dry curing that takes weeks; rendering tallow |
-| Kitchen and Cob Oven | Lighting the cookstove from carried embers, the sourdough starter, the hand test (6 in, 3-4 s), nixtamal with wood-ash lye, laying the winter fire, the fiddle |
+| Pantry | Mice in the oats (tins, not sacks), beans, honey, vinegar, chile strings, single-use canning lids, the chalk tally of your stores |
+| The Old Refrigerator | The dead fridge: when in doubt, throw it out; cleaning it out; turning it into a cold box with spring water |
+| Kitchen and Cob Oven | Lighting the cookstove from carried embers, the sourdough starter, the hand test (6 in, 3-4 s), nixtamal with wood-ash lye, laying the winter fire, the fiddle, priming the pitcher pump, the kettle, cast iron, the recipe box, Moth the cat |
 | Herb and Medicine Cabinet | Drying herbs, jars, salve |
 | Craft Room | Hide rug, tallow candles, onion-skin dye, ash-and-tallow soap, knitting |
 | Cob and Timber Build Site | The jar test, treading cob together, a living roof built for 25-40 lb/sq ft with an EPDM membrane |
@@ -34,6 +36,10 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 **Winning:** reach First Frost with Food Stores 7, Water 5 and Warmth 5, a winter fire laid in the cookstove, and your friend. Bonus titles: Forager, Cheesemaker, Builder, Keeper of the Calendar, Keeper of the Pile.
 
 **Deaths (each with a joke and a lesson):** planting tomatoes before late May, storing uncured potatoes, green wood in the cookstove, leaving the goat gate open, the wrong mushroom, a living roof on light rafters, walking downrange, and lye water to the face.
+
+**Sound:** music and ambience are synthesized live in `js/audio.js`: a plucked-string folk accompaniment whose chords shift with the season, and room sounds set by each room's `ambient` list. The music fades whenever a choice or reading screen is open, and the kitchen fiddle plays a tune.
+
+**Zoom:** pinch on touch screens, Ctrl+scroll or trackpad pinch on desktop, the + / − / reset buttons, or double-tap. Hotspots stay tappable while zoomed.
 
 **Systems:** eight verbs, a 12-slot pack (heavy things take two slots, and Take on a pack item sets it down in the room), the Season Clock, four meters, a named best friend for two-person jobs, timed processes (compost, curing, chilling, drying, aging, dry curing), seasonal events (hail, chinook), autosave on entering a room, save anytime, and a Notebook of skills.
 

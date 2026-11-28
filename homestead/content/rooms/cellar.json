@@ -621,6 +621,19 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "st_potatoes"
+                },
+                {
+                  "phase": "First Frost"
+                }
+              ]
+            },
+            "text": "Cured potatoes, dormant in the dark. A few have tiny white sprouts. You rub them off and close the lid. Dark keeps them sleeping."
+          },
+          {
+            "if": {
               "flag": "st_potatoes"
             },
             "text": "Cured potatoes, dark and dormant in their bins."
@@ -1190,6 +1203,157 @@
           }
         ]
       }
+    },
+    {
+      "id": "oldjars",
+      "name": "Last Year's Jars",
+      "rect": [
+        400,
+        360,
+        360,
+        90
+      ],
+      "actions": {
+        "look": "A row of last year's home-canned jars. Most have flat, tight lids. One jar of green beans has a lid domed up like a little hill.",
+        "take": [
+          {
+            "if": {
+              "flag": "badJarGone"
+            },
+            "text": "You've dealt with it."
+          },
+          {
+            "text": "You lift out the jar with the bulging lid, carefully, without opening it, and take it outside to dispose of it where nothing can get into it. Never taste to check.",
+            "do": [
+              {
+                "set": "badJarGone"
+              },
+              {
+                "skill": "food_safety"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "eat": [
+          {
+            "if": {
+              "flag": "badJarGone"
+            },
+            "text": "You've already gotten rid of it. The rest are sound."
+          },
+          {
+            "do": [
+              {
+                "die": "bulging_jar"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "badJarGone"
+            },
+            "text": "You open a sound jar of peaches with a flat, tight lid. You and {friend} eat them with your fingers on the cellar steps.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "You reach for the bulging one first... and stop. A domed lid is a warning. Leave it shut.",
+            "do": [
+              {
+                "skill": "food_safety"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lantern",
+      "name": "Lantern Hook",
+      "rect": [
+        1360,
+        60,
+        120,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "lanternLit"
+            },
+            "text": "A candle burns in the tin lantern, throwing warm light over the shelves."
+          },
+          {
+            "text": "An empty tin lantern on a hook. It's dim down here."
+          }
+        ],
+        "use": [
+          {
+            "with": "candles",
+            "text": "You set a tallow candle in the lantern. The cellar glows.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1390,
+            80,
+            50,
+            70
+          ],
+          "fill": "#6a5a48",
+          "r": 8
+        },
+        {
+          "if": {
+            "flag": "lanternLit"
+          },
+          "circle": [
+            1415,
+            115,
+            20
+          ],
+          "fill": "#f4c45a",
+          "opacity": 0.8
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "name": "Cellar Air",
+      "rect": [
+        700,
+        0,
+        300,
+        120
+      ],
+      "actions": {
+        "look": "You stand still and feel it: cool, still and a little damp, the hillside holding the temperature steady while the world outside swings hot and cold. Cool, dark and damp is exactly what potatoes, apples and roots want."
+      }
     }
   ],
   "exits": [
@@ -1211,5 +1375,9 @@
     {
       "text": "\"Every full bin is a winter day we don't have to worry about.\""
     }
+  ],
+  "ambient": [
+    "drip",
+    "room"
   ]
 }

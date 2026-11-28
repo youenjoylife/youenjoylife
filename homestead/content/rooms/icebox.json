@@ -514,7 +514,26 @@
         170
       ],
       "actions": {
-        "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" So that's where the goat got her name."
+        "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" So that's where the goat got her name. Something is taped to the back of it.",
+        "take": [
+          {
+            "if": {
+              "flag": "juniperPage"
+            },
+            "text": "You've looked behind it already."
+          },
+          {
+            "text": "You slide the drawing out from under the tomato magnet. Taped to the back: a folded page.",
+            "do": [
+              {
+                "set": "juniperPage"
+              },
+              {
+                "skill": "page_juniper"
+              }
+            ]
+          }
+        ]
       },
       "art": [
         {

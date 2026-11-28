@@ -200,3 +200,4 @@ img.paint { object-fit: cover; }
 .quest ul li.ok { color: var(--sage); }
 @media (prefers-reduced-motion: reduce) { #game.micro #paintimg { animation: none; } .shrink-flash { display: none; } }
 #friend.away { opacity: .55; }
+.nb-l small.pg { color: var(--ochre); }

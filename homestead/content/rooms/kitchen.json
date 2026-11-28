@@ -2253,7 +2253,7 @@
       "id": "matches",
       "name": "Matchbox Tin",
       "rect": [
-        1390,
+        1250,
         240,
         60,
         50
@@ -2266,7 +2266,7 @@
       "art": [
         {
           "rect": [
-            1395,
+            1255,
             254,
             50,
             30
@@ -2480,6 +2480,112 @@
           "width": 4
         }
       ]
+    },
+    {
+      "id": "carveddoor",
+      "name": "Carved Door",
+      "rect": [
+        1360,
+        120,
+        150,
+        180
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "calendarOpen"
+            },
+            "text": "The carved door stands open on the calendar room."
+          },
+          {
+            "text": "A narrow door with no keyhole. Three hollows carved at eye height: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF. Each hollow is about the size of something you could hold in two fingers."
+          }
+        ],
+        "use": [
+          {
+            "with": "stone",
+            "text": "It fits the wavy hollow perfectly, vein and all. Something inside the door clicks.",
+            "do": [
+              {
+                "take": "stone"
+              },
+              {
+                "set": "tokStone"
+              }
+            ]
+          },
+          {
+            "with": "oldseed",
+            "text": "The bean fits the seed hollow like it was carved for it. Which it was. Click.",
+            "do": [
+              {
+                "take": "oldseed"
+              },
+              {
+                "set": "tokSeed"
+              }
+            ]
+          },
+          {
+            "with": "feather",
+            "text": "The feather lies along the wing carving, quill to tip. Click.",
+            "do": [
+              {
+                "take": "feather"
+              },
+              {
+                "set": "tokFeather"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "That doesn't fit any of the hollows."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "calendarOpen"
+            },
+            "text": "It's open."
+          },
+          {
+            "text": "No keyhole, no handle. Just the three hollows and the words."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1370,
+            130,
+            130,
+            160
+          ],
+          "fill": "#7a5034",
+          "r": 8
+        },
+        {
+          "path": "M1390 170 q10 -10 20 0 t20 0",
+          "stroke": "#3a2414",
+          "width": 4
+        },
+        {
+          "ellipse": [
+            1450,
+            170,
+            9,
+            13
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "path": "M1405 230 q30 -30 70 -10 q-30 0 -70 10",
+          "fill": "#3a2414"
+        }
+      ]
     }
   ],
   "exits": [
@@ -2497,7 +2603,11 @@
     },
     {
       "to": "cellar",
-      "label": "Down to the root cellar"
+      "label": "Down to the root cellar",
+      "if": {
+        "flag": "cellarKey"
+      },
+      "blocked": "The cellar trapdoor is padlocked. A tag hangs from the lock, in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST."
     },
     {
       "to": "herbs",
@@ -2509,10 +2619,20 @@
     },
     {
       "to": "calendar",
-      "label": "The calendar room"
+      "label": "The calendar room",
+      "if": {
+        "flag": "calendarOpen"
+      },
+      "blocked": "The narrow door won't open. There's no keyhole. Carved into the wood at eye height: three small hollows, a wavy line, a seed, a wing. And under them: BRING WHAT THE LAND IS MADE OF."
     }
   ],
   "friend": [
+    {
+      "if": {
+        "notFlag": "calendarOpen"
+      },
+      "text": "\"That narrow door with the carvings. Water, seed, wing. Bring what the land is made of. I bet the keeper hid those all over.\""
+    },
     {
       "text": "\"Feed the starter, and it feeds you. Give it a few hours to wake up after feeding.\""
     },
@@ -2544,5 +2664,6 @@
         "flag": "stoveLit"
       }
     }
-  ]
+  ],
+  "onLeave": []
 }

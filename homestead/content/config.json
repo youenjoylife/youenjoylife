@@ -1,9 +1,9 @@
 {
   "title": "Homestead Gate",
-  "subtitle": "A season on a foothill homestead, after the lights go out",
+  "subtitle": "The lights went out. The town went quiet. The stones lead up the hill.",
   "credit": "Every skill in this game is drawn from \"Doing It With Your Best Friend\" by Yoshua Greenfield, You Enjoy Life Homestead, Boulder County foothills. Notebook pages marked with a dot are general practice awaiting the book's own words.",
   "saveKey": "homestead_gate_v2",
-  "start": "gate",
+  "start": "apartment",
   "demo": false,
   "phases": [
     "Late Spring",
@@ -115,6 +115,21 @@
         "compost_turn",
         "compost_smell",
         "compost_finished"
+      ]
+    },
+    {
+      "title": "Keeper of the Mystery",
+      "skills": [
+        "page_cairn",
+        "page_gate",
+        "page_compost",
+        "page_loft",
+        "page_seed",
+        "page_spring",
+        "page_buttons",
+        "page_juniper",
+        "page_fire",
+        "page_last"
       ]
     }
   ],
@@ -2089,6 +2104,22 @@
         }
       ],
       "room": "land"
+    },
+    {
+      "id": "calendarOpens",
+      "if": {
+        "flag": [
+          "tokStone",
+          "tokSeed",
+          "tokFeather"
+        ]
+      },
+      "text": "<span class=\"phase\">The three hollows are full.</span> Somewhere inside the narrow door, a wooden bolt slides back with a long, satisfied sound. The door swings open an inch, on its own, and cool air smells of paper and pine.",
+      "do": [
+        {
+          "set": "calendarOpen"
+        }
+      ]
     }
   ],
   "verbs": [
@@ -2227,9 +2258,10 @@
     ]
   },
   "intro": [
-    "You wake at the edge of a small foothill homestead. Grass, dew, a dirt road. Somewhere below, the town has gone quiet: no engines, no hum, no lights.",
-    "Nobody is coming. That's all right. The land has everything you need, if you learn to read it.",
-    "The season is the clock. It's late spring now. Before the first frost you'll need food put by, water secured, wood and walls for warmth, a winter fire laid, and someone beside you. Every skill you learn pushes winter back a little further."
+    "You wake to silence. No hum, no traffic, no voices. The power is out, and it is not coming back on.",
+    "The town is empty. Not ruined: empty, as if everyone stepped out for a moment and kept walking. You don't know where they went, or why nobody woke you.",
+    "Above the town the foothills shine in the sun. Somewhere up there, a stranger once sold you eggs and left a trail of little stacked stones for whoever might follow.",
+    "It's late spring. The season is your clock now. Find out what happened, find the place at the end of the stones, and learn what it has to teach you before the first frost."
   ],
   "introArt": [
     {
@@ -2325,6 +2357,7 @@
     }
   ],
   "help": [
+    "<b>You begin in town</b>, the morning after the lights went out. Explore, find out where everyone went, and follow the cairns up into the foothills.",
     "<b>Pick a verb, then a thing.</b> Look, Take, Use, Open, Close, Speak, Eat, Make. Tap a verb, then tap something in the scene or in your pack.",
     "<b>Zoom in</b> by pinching on a phone or tablet, or with the + and − buttons. Drag to look around while zoomed in. Double-tap or double-click to jump in or back out.",
     "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on. Use an item on your friend to share it.",
@@ -2336,10 +2369,60 @@
     "<b>Speak to your best friend</b> in every room. They know things, they hand you things, and some jobs only work with two people.",
     "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
     "The game saves whenever you enter a new place, and anytime from the Menu. If you die, you go back to your last save.",
-    "<b>Sound:</b> soft plucked strings while you explore, and the sounds of each place. The music steps back when you're reading a choice. Toggle music and sounds from the Menu."
+    "<b>Sound:</b> soft plucked strings while you explore, and the sounds of each place. The music steps back when you're reading a choice. Toggle music and sounds from the Menu.",
+    "<b>The keeper left pages of his journal</b> hidden around the homestead. Found pages are collected in your Notebook under The Keeper's Journal. Some locks open only when you understand the place."
   ],
   "friendAwayText": "{Friend} is in town, gone to find their sister. The place feels twice as big without them.",
   "quests": [
+    {
+      "title": "Prologue. The Silent Town",
+      "text": "Where did everyone go?",
+      "done": {
+        "any": [
+          {
+            "flag": "unlocked"
+          },
+          {
+            "seen": "gate"
+          }
+        ]
+      },
+      "doneText": "Everyone went down to the valley shelter while you slept. You went up instead.",
+      "steps": [
+        {
+          "t": "Find out what happened",
+          "done": {
+            "any": [
+              {
+                "flag": "heardRadio"
+              },
+              {
+                "flag": "readBoard"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Find a reason to go up into the foothills",
+          "done": {
+            "any": [
+              {
+                "flag": "gotFlyer"
+              },
+              {
+                "flag": "readBoard"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Follow the cairns",
+          "done": {
+            "seen": "gate"
+          }
+        }
+      ]
+    },
     {
       "title": "I. The Gate",
       "text": "Find a way in.",
@@ -2371,6 +2454,66 @@
           "t": "Read the old keeper's letter in the mailbox",
           "done": {
             "flag": "gotLetter"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Keeper's Mystery",
+      "text": "Who built this place, and why did he leave it like this?",
+      "show": {
+        "any": [
+          {
+            "seen": "land"
+          },
+          {
+            "flag": "foundCairnPage"
+          }
+        ]
+      },
+      "done": {
+        "flag": "mysterySolved"
+      },
+      "doneText": "Wendell Ames and Elias, forty years, one homestead, and a deed signed over to whoever came next and stayed. That's you.",
+      "steps": [
+        {
+          "t": "Journal pages found: count them in your Notebook",
+          "done": {
+            "skill": [
+              "page_cairn",
+              "page_gate",
+              "page_compost",
+              "page_loft",
+              "page_seed",
+              "page_spring",
+              "page_buttons",
+              "page_juniper",
+              "page_fire"
+            ]
+          }
+        },
+        {
+          "t": "Open the padlocked cellar",
+          "done": {
+            "flag": "cellarKey"
+          }
+        },
+        {
+          "t": "Fill the three hollows: water, seed, wing",
+          "done": {
+            "flag": "calendarOpen"
+          }
+        },
+        {
+          "t": "Put the whole year on the wall",
+          "done": {
+            "flag": "calendarDone"
+          }
+        },
+        {
+          "t": "Read the last page",
+          "done": {
+            "flag": "mysterySolved"
           }
         }
       ]
@@ -5028,8 +5171,8 @@
         }
       ],
       "text": [
-        "The first snow, and the old keeper sits closest to the cob oven, wrapped in a hide rug, telling {friend} the story of every tree on the place.",
-        "\"I wrote all those notes for whoever came next,\" he says. \"I didn't think I'd get to see them read.\" He taps the calendar wall with his cane. \"It's yours now. Write your own notes. Someone else will come.\""
+        "The first snow, and Wendell sits closest to the cob oven, wrapped in a hide rug, telling {friend} the story of every tree on the place, and of Elias, who planted half of them.",
+        "\"I wrote all those pages for whoever came next,\" he says. \"I didn't think I'd get to watch them be read.\" He taps the calendar wall with his cane. \"It's yours now. Write your own notes. Someone else will come up the road.\""
       ]
     },
     {
@@ -8087,6 +8230,18 @@
     }
   ],
   "epilogue": [
+    {
+      "if": {
+        "flag": "mysterySolved"
+      },
+      "text": "<b>The deed</b> hangs framed in the kitchen beside the photograph of Wendell and Elias. Under it, in your hand now, a new note for whoever comes next."
+    },
+    {
+      "if": {
+        "notFlag": "mysterySolved"
+      },
+      "text": "<b>The calendar room</b> still holds a secret you never found. Maybe next year."
+    },
     {
       "if": {
         "flag": "riverasStay"

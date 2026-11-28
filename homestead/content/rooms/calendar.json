@@ -1,7 +1,7 @@
 {
   "id": "calendar",
   "name": "The Calendar Room",
-  "first": "A small room with one enormous wall: a chart of the whole year, painted in six bands from Late Spring to First Frost. A stack of blank cards and a pot of pins on the sill. The old keeper's last note: \"When you can put the whole year on this wall, you won't need my notes anymore.\"",
+  "first": "A small room with one enormous wall: a chart of the whole year, painted in six bands from Late Spring to First Frost. Blank cards and a pot of pins on the sill. It smells of paper and pine. This, you understand, is the room the whole place was built around. The old keeper's last note, pinned in the corner: \"When you can put the whole year on this wall, you won't need my notes anymore.\"",
   "desc": [
     {
       "text": "The great wall chart of the year."
@@ -773,6 +773,100 @@
         "look": "Blank cards and a pot of pins.",
         "take": "They stay with the chart. Use Make on the chart."
       }
+    },
+    {
+      "id": "compartment",
+      "name": "Hidden Compartment",
+      "rect": [
+        700,
+        690,
+        140,
+        60
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "mysterySolved"
+            },
+            "text": "The little drawer stands open. Empty but for the smell of cedar."
+          },
+          {
+            "text": "Where the chart's last card went up, a thin panel below it has slid open: a shallow cedar drawer."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "mysterySolved"
+            },
+            "text": "Empty now."
+          },
+          {
+            "text": "Inside the cedar drawer: a photograph of two men in their thirties, grinning in front of a half-built cob wall, one holding a brass loupe up to the camera. A property deed, signed over in shaky ink to WHOEVER COMES NEXT, AND STAYS. And the last page.",
+            "do": [
+              {
+                "set": "mysterySolved"
+              },
+              {
+                "skill": "page_last"
+              },
+              {
+                "meter": {
+                  "spirit": 3
+                }
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "mysterySolved"
+            },
+            "text": "Empty now."
+          },
+          {
+            "text": "Inside the cedar drawer: a photograph of two men in their thirties, grinning in front of a half-built cob wall, one holding a brass loupe up to the camera. A property deed, signed over in shaky ink to WHOEVER COMES NEXT, AND STAYS. And the last page.",
+            "do": [
+              {
+                "set": "mysterySolved"
+              },
+              {
+                "skill": "page_last"
+              },
+              {
+                "meter": {
+                  "spirit": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "if": {
+        "flag": "calendarDone"
+      },
+      "art": [
+        {
+          "rect": [
+            710,
+            700,
+            120,
+            40
+          ],
+          "fill": "#8a5a34",
+          "r": 4
+        },
+        {
+          "circle": [
+            770,
+            720,
+            5
+          ],
+          "fill": "#c8a040"
+        }
+      ]
     }
   ],
   "exits": [

@@ -1310,13 +1310,19 @@
             "text": "The chest is empty now."
           },
           {
-            "text": "You climb up and pry open the chest. Inside, wrapped in an old blanket: a hand-cranked cream separator. The book says to use one if you find one. You found one. You carry it to the dairy.",
+            "text": "You climb up and pry open the chest. Inside, wrapped in an old blanket: a hand-cranked cream separator. Under it, a long barred hawk feather laid on a folded page. The book says to use a separator if you find one. You found one. You carry it down to the dairy.",
             "do": [
               {
                 "set": "gotSeparator"
               },
               {
-                "skill": "cream"
+                "give": "feather"
+              },
+              {
+                "skill": [
+                  "cream",
+                  "page_loft"
+                ]
               }
             ]
           }

@@ -1,0 +1,635 @@
+{
+  "id": "street",
+  "name": "Main Street",
+  "mood": "mystery",
+  "ambient": [
+    "wind"
+  ],
+  "first": "Main Street is empty. Not abandoned: empty. A car sits in the middle of the road with its driver's door hanging open, keys still in it. Bread is still on the racks in the bakery window. The traffic light is dark. Notices flutter on the board outside the Grange hall. Above the rooftops the foothills shine in the sun, close enough to touch.",
+  "desc": [
+    {
+      "text": "Main Street, empty in the sun. The bakery, the hardware store, the Grange hall, the post office, the abandoned car, the notice board."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 600
+    },
+    {
+      "brush": "range",
+      "y": 270,
+      "amp": 140,
+      "color": "#9aa6b8",
+      "snow": true,
+      "seed": 3,
+      "depth": 320,
+      "n": 30
+    },
+    {
+      "brush": "range",
+      "y": 340,
+      "amp": 90,
+      "color": "#8a9878",
+      "seed": 9,
+      "strata": 14,
+      "depth": 300,
+      "n": 22
+    },
+    {
+      "brush": "forest",
+      "y": 410,
+      "x0": -20,
+      "x1": 1556,
+      "n": 140,
+      "s": 0.32
+    },
+    {
+      "brush": "range",
+      "y": 450,
+      "amp": 40,
+      "color": "#8f9a62",
+      "seed": 21,
+      "depth": 260,
+      "n": 16
+    },
+    {
+      "rect": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "fill": "#8a8680",
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "n": 400,
+      "colors": [
+        "#6a6660",
+        "#a8a4a0"
+      ],
+      "size": 2
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        10
+      ],
+      "fill": "#e8e0a8",
+      "opacity": 0.6,
+      "noEdge": true
+    },
+    {
+      "brush": "plaster",
+      "area": [
+        30,
+        260,
+        280,
+        270
+      ],
+      "color": "#b8a088"
+    },
+    {
+      "rect": [
+        20,
+        240,
+        300,
+        28
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        50,
+        330,
+        120,
+        150
+      ],
+      "fill": "#3a4048"
+    },
+    {
+      "rect": [
+        50,
+        330,
+        120,
+        150
+      ],
+      "fill": "#c8d0d8",
+      "opacity": 0.25,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        200,
+        360,
+        80,
+        170
+      ],
+      "fill": "#4a3a30"
+    },
+    {
+      "path": "M30 300 l280 0 l-20 30 l-240 0 Z",
+      "fill": "#a84a3a",
+      "opacity": 0.85
+    },
+    {
+      "brush": "plaster",
+      "area": [
+        330,
+        260,
+        280,
+        270
+      ],
+      "color": "#9a8aa0"
+    },
+    {
+      "rect": [
+        320,
+        240,
+        300,
+        28
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        350,
+        330,
+        120,
+        150
+      ],
+      "fill": "#3a4048"
+    },
+    {
+      "rect": [
+        350,
+        330,
+        120,
+        150
+      ],
+      "fill": "#c8d0d8",
+      "opacity": 0.25,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        500,
+        360,
+        80,
+        170
+      ],
+      "fill": "#4a3a30"
+    },
+    {
+      "path": "M330 300 l280 0 l-20 30 l-240 0 Z",
+      "fill": "#a84a3a",
+      "opacity": 0.85
+    },
+    {
+      "brush": "plaster",
+      "area": [
+        630,
+        260,
+        280,
+        270
+      ],
+      "color": "#a89878"
+    },
+    {
+      "rect": [
+        620,
+        240,
+        300,
+        28
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        650,
+        330,
+        120,
+        150
+      ],
+      "fill": "#3a4048"
+    },
+    {
+      "rect": [
+        650,
+        330,
+        120,
+        150
+      ],
+      "fill": "#c8d0d8",
+      "opacity": 0.25,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        800,
+        360,
+        80,
+        170
+      ],
+      "fill": "#4a3a30"
+    },
+    {
+      "path": "M630 300 l280 0 l-20 30 l-240 0 Z",
+      "fill": "#a84a3a",
+      "opacity": 0.85
+    },
+    {
+      "brush": "plaster",
+      "area": [
+        1180,
+        260,
+        280,
+        270
+      ],
+      "color": "#8a9a90"
+    },
+    {
+      "rect": [
+        1170,
+        240,
+        300,
+        28
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        1200,
+        330,
+        120,
+        150
+      ],
+      "fill": "#3a4048"
+    },
+    {
+      "rect": [
+        1200,
+        330,
+        120,
+        150
+      ],
+      "fill": "#c8d0d8",
+      "opacity": 0.25,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1350,
+        360,
+        80,
+        170
+      ],
+      "fill": "#4a3a30"
+    },
+    {
+      "path": "M1180 300 l280 0 l-20 30 l-240 0 Z",
+      "fill": "#a84a3a",
+      "opacity": 0.85
+    },
+    {
+      "rect": [
+        50,
+        440,
+        100,
+        30
+      ],
+      "fill": "#c8a060",
+      "r": 12
+    },
+    {
+      "rect": [
+        70,
+        410,
+        60,
+        30
+      ],
+      "fill": "#d8b070",
+      "r": 12
+    },
+    {
+      "rect": [
+        900,
+        600,
+        300,
+        110
+      ],
+      "fill": "#5a7aa8",
+      "r": 30
+    },
+    {
+      "rect": [
+        960,
+        560,
+        180,
+        60
+      ],
+      "fill": "#5a7aa8",
+      "r": 18
+    },
+    {
+      "rect": [
+        975,
+        570,
+        70,
+        40
+      ],
+      "fill": "#b8d0e0"
+    },
+    {
+      "rect": [
+        1055,
+        570,
+        70,
+        40
+      ],
+      "fill": "#b8d0e0"
+    },
+    {
+      "poly": "1200,600 1260,560 1262,660 1200,700",
+      "fill": "#4a6a98"
+    },
+    {
+      "circle": [
+        960,
+        715,
+        30
+      ],
+      "fill": "#2a2a2a"
+    },
+    {
+      "circle": [
+        1140,
+        715,
+        30
+      ],
+      "fill": "#2a2a2a"
+    },
+    {
+      "rect": [
+        1470,
+        380,
+        12,
+        360
+      ],
+      "fill": "#4a4a4a"
+    },
+    {
+      "rect": [
+        1440,
+        360,
+        70,
+        26
+      ],
+      "fill": "#3a3a3a"
+    },
+    {
+      "circle": [
+        1458,
+        373,
+        7
+      ],
+      "fill": "#5a3a3a"
+    },
+    {
+      "circle": [
+        1490,
+        373,
+        7
+      ],
+      "fill": "#3a3a2a"
+    },
+    {
+      "rect": [
+        640,
+        560,
+        200,
+        140
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "rect": [
+        650,
+        570,
+        180,
+        120
+      ],
+      "fill": "#c8a878"
+    },
+    {
+      "rect": [
+        660,
+        580,
+        60,
+        46
+      ],
+      "fill": "#f4ecd0"
+    },
+    {
+      "rect": [
+        730,
+        586,
+        80,
+        30
+      ],
+      "fill": "#e8c8a0"
+    },
+    {
+      "rect": [
+        690,
+        640,
+        70,
+        40
+      ],
+      "fill": "#f4f0e8"
+    },
+    {
+      "rect": [
+        690,
+        700,
+        12,
+        60
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        780,
+        700,
+        12,
+        60
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "brush": "birds",
+      "x": 200,
+      "y": 100,
+      "w": 500,
+      "h": 80,
+      "n": 5
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "board",
+      "name": "Notice Board",
+      "rect": [
+        640,
+        560,
+        200,
+        200
+      ],
+      "actions": {
+        "look": {
+          "text": "Notices, layered over each other. On top, fresh, in marker: \"POWER OUT ALL REGION. BUSES TO VALLEY SHELTER FROM GRANGE, NOON. BRING WATER, MEDS, BLANKETS.\" Under it, older: \"LOST CAT (GRAY, ANSWERS TO MOTH).\" Under that, faded: \"FARM EGGS SATURDAYS, JUNIPER RISE, UP GATE ROAD.\" Someone has drawn a small stack of stones beside that one.",
+          "do": [
+            {
+              "set": "readBoard"
+            }
+          ]
+        },
+        "take": "You leave the notices. Someone might come back for them."
+      }
+    },
+    {
+      "id": "car",
+      "name": "Abandoned Car",
+      "rect": [
+        880,
+        540,
+        400,
+        210
+      ],
+      "actions": {
+        "look": "A blue sedan stopped dead in the road, driver's door open, keys in the ignition. The dashboard is dark. A child's car seat in the back, empty. Whoever was driving got out and walked.",
+        "use": "You turn the key. Not a click. Whatever took the lights took this too.",
+        "open": "You look inside. A paper map of the county is folded on the passenger seat. Gate Road is circled in pen, going up into the foothills."
+      }
+    },
+    {
+      "id": "bakery",
+      "name": "Bakery",
+      "rect": [
+        30,
+        240,
+        300,
+        290
+      ],
+      "actions": {
+        "look": "Loaves still on the racks behind the glass. The door is unlocked. A sign: TAKE WHAT YOU NEED. — R.",
+        "open": {
+          "if": {
+            "notFlag": "bakeryBread"
+          },
+          "text": "Inside it smells of yesterday's bread. You take one loaf and leave a note: THANK YOU. You'll pay them back. Somehow.",
+          "do": [
+            {
+              "set": "bakeryBread"
+            },
+            {
+              "meter": {
+                "spirit": 1
+              }
+            }
+          ]
+        },
+        "eat": "You tear off the heel of the loaf. Bread tastes like the old world, briefly."
+      }
+    },
+    {
+      "id": "grange",
+      "name": "Grange Hall",
+      "rect": [
+        630,
+        240,
+        300,
+        290
+      ],
+      "actions": {
+        "look": "The Grange hall's doors are chained, with a sign: GONE TO THE VALLEY SHELTER. BACK WHEN THE LIGHTS ARE. The windows are dark. Folding chairs inside, set out for a meeting nobody held.",
+        "open": "Chained. Everyone's gone down the valley."
+      }
+    },
+    {
+      "id": "hardware",
+      "name": "Hardware Store",
+      "rect": [
+        330,
+        240,
+        300,
+        290
+      ],
+      "actions": {
+        "look": "The hardware store's window: rope, buckets, seed packets, a hand-cranked radio display. The door is locked, and a sign reads CLOSED UNTIL. Until what, it doesn't say."
+      }
+    },
+    {
+      "id": "post",
+      "name": "Post Office",
+      "rect": [
+        1180,
+        240,
+        300,
+        290
+      ],
+      "actions": {
+        "look": "The post office, dark. A mail cart in the doorway, half-sorted. On top, a letter addressed in a neat, unhurried hand to someone in the city: JUNIPER AMES. It's stamped but never mailed.",
+        "take": "It isn't yours. You leave it. But you remember the name."
+      }
+    },
+    {
+      "id": "light",
+      "name": "Traffic Light",
+      "rect": [
+        1430,
+        350,
+        90,
+        400
+      ],
+      "actions": {
+        "look": "Dark. All of them are dark. Every light in the valley, as far as you can see."
+      }
+    },
+    {
+      "id": "hills",
+      "name": "Foothills",
+      "rect": [
+        0,
+        120,
+        1536,
+        160
+      ],
+      "actions": {
+        "look": "The foothills rise right behind the town, gold and green, with the tilted red slabs of the Flatirons to the south. Up there somewhere is Gate Road. Up there, maybe, is somebody who knew this was coming."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "apartment",
+      "label": "Back up to your apartment"
+    },
+    {
+      "to": "trailhead",
+      "label": "Edge of town, toward the foothills"
+    }
+  ],
+  "friend": []
+}

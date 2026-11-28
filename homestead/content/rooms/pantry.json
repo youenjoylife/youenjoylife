@@ -2139,12 +2139,15 @@
       "actions": {
         "look": "Salt, cinnamon, dried mint, rose hips, cumin, wild oregano from the hills, and a jar labeled only \"DO NOT\". You do not. Nothing in here came from a factory.",
         "open": {
-          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of buttons. You feel you have learned something about the old keeper.",
+          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of buttons. Under the buttons, folded small, a page.",
           "do": [
             {
               "meter": {
                 "spirit": 1
               }
+            },
+            {
+              "skill": "page_buttons"
             }
           ]
         },

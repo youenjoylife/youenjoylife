@@ -474,10 +474,10 @@
             "if": {
               "flag": "springClean"
             },
-            "text": "Clear water wells up through the clean gravel into the covered box. Cold, sweet and protected."
+            "text": "Clear water wells up through the clean gravel into the covered box. Cold, sweet and protected. One stone at the edge has a wavy white vein."
           },
           {
-            "text": "A concrete spring box at the head of the draw, where the spring comes out of the rocks. The cover has slipped. Leaves, silt and deer tracks are all over it."
+            "text": "A concrete spring box at the head of the draw, where the spring comes out of the rocks. The cover has slipped. Leaves, silt and deer tracks are all over it. One stone at its edge has a wavy white vein through it, like running water."
           }
         ],
         "make": [
@@ -532,6 +532,28 @@
           {
             "with": "bucket",
             "text": "Not until the spring box is cleaned and covered."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "gotStone"
+            },
+            "text": "You've taken a stone already."
+          },
+          {
+            "text": "Among the spring-box stones, one is smoother than the rest, gray with a wavy white vein like running water. Under it, sealed in a jar, a folded page.",
+            "do": [
+              {
+                "set": "gotStone"
+              },
+              {
+                "give": "stone"
+              },
+              {
+                "skill": "page_spring"
+              }
+            ]
           }
         ]
       }

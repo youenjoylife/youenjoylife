@@ -7,12 +7,17 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 - From this folder: `python3 -m http.server`, then open http://localhost:8000.
 - Or `python3 build.py` and open `homestead-gate.html` directly.
 
-## The world (19 rooms, plus 5 microscopic ones)
+## The story
+
+You wake in town the morning after the lights went out. Everyone has gone down to the valley shelter while you slept. A flyer on your fridge and a trail of stone cairns lead up into the foothills to a locked gate, and past it, a homestead someone prepared for whoever might come next. Ten hidden pages of the old keeper's journal tell the story of Wendell Ames, a retired lineman, and Elias, the soil scientist he built the place with over forty years. The root cellar is padlocked until you've fed the land. The calendar room's carved door opens only for water, seed and wing. The year chart hides the last page.
+
+## The world (22 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
 
 | Room | What you learn by doing |
 |---|---|
+| Your Apartment, Main Street, The Edge of Town | The silent morning, the radio's looping message, the notice board, the cairns and the first journal page |
 | Gate and Dirt Road | The note, the bucket, the key, and your best friend arrives |
 | The Land | Reading slope, water and sun; ditch turns; cleaning the cistern; seasoned vs. green wood |
 | Compost Yard | 2-3:1 browns to greens, 3x3x3 ft, 130-160°F, turning every 5-7 days, ammonia vs. rotten-egg fixes, the finished-compost test |

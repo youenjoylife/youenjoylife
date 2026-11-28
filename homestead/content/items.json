@@ -7,6 +7,19 @@
         "shape": "paper",
         "color": "#efe3c4",
         "color2": "#8a6a4a"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "In a neat, unhurried hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+            "do": [
+              {
+                "skill": "page_gate"
+              }
+            ]
+          }
+        ],
+        "eat": "Not supper."
       }
     },
     "pail": {
@@ -875,7 +888,7 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. Look closer: everything here is alive, and there's a loupe in the herb drawer that will show you. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W.\""
+            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. Look closer: everything here is alive, and there's a loupe in the herb drawer that will show you. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W. P.S. There are pages of my journal scattered about the place. I couldn't decide whether to burn them or leave them. So I hid them, which is the coward's way of doing both.\""
           }
         ]
       }
@@ -935,6 +948,42 @@
       "glyph": {
         "shape": "pots",
         "color": "#c8b070"
+      }
+    },
+    "stone": {
+      "name": "River Stone",
+      "look": "A smooth gray stone from the spring, with a wavy white vein through it like running water.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#9a9a98",
+        "color2": "#e8e8e4"
+      }
+    },
+    "oldseed": {
+      "name": "The Oldest Seed",
+      "look": "A single fat bean from the oldest jar on the shelf, speckled red and cream. 1952, the label said.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#c86a5a",
+        "color2": "#f4ecd8"
+      }
+    },
+    "feather": {
+      "name": "Hawk Feather",
+      "look": "A long barred feather, brown and cream, from a red-tailed hawk.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#9a6a3a",
+        "color2": "#e8dcc0"
+      }
+    },
+    "flyer": {
+      "name": "Egg Flyer",
+      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — W. A little stack of stones is drawn in the corner.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f4ecd0",
+        "color2": "#8a6a3a"
       }
     }
   },

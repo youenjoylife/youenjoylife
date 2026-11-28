@@ -1,7 +1,7 @@
 {
   "id": "gate",
   "name": "The Gate and Dirt Road",
-  "first": "You're standing on a dirt road at the edge of a small foothill homestead. A five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket upside down on the other. Beyond the gate, a path climbs toward a barn roof and a cluster of sheds.",
+  "first": "The cairns end at a gate. Past it, the road climbs to a cluster of roofs: a barn, a sod-roofed house, sheds, all of it still and sun-struck and waiting. A five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket upside down on the other. And a feeling, very strong, that someone meant for you to find this place.",
   "desc": [
     {
       "if": {
@@ -1066,6 +1066,10 @@
         "flag": "gateOpen"
       },
       "blocked": "The gate is shut. It's locked, too, unless you've already dealt with that."
+    },
+    {
+      "to": "trailhead",
+      "label": "Back down Gate Road"
     }
   ],
   "friend": [
@@ -1082,5 +1086,6 @@
   "ambient": [
     "wind",
     "birds"
-  ]
+  ],
+  "mood": "mystery"
 }

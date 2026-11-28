@@ -1,0 +1,541 @@
+{
+  "id": "trailhead",
+  "name": "The Edge of Town",
+  "mood": "mystery",
+  "ambient": [
+    "wind",
+    "birds"
+  ],
+  "first": "The pavement ends and Gate Road begins: a dirt track climbing into the gold grass of the foothills. Beside it, every hundred steps or so, someone has stacked a little cairn of flat stones, each one balanced with care. They lead up, and up, out of sight. A weathered sign on a post says JUNIPER RISE, with an arrow.",
+  "desc": [
+    {
+      "text": "The end of the pavement. Gate Road climbs into the foothills, marked by little stacks of stones."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 600
+    },
+    {
+      "brush": "range",
+      "y": 290,
+      "amp": 140,
+      "color": "#9aa6b8",
+      "snow": true,
+      "seed": 3,
+      "depth": 320,
+      "n": 30
+    },
+    {
+      "brush": "range",
+      "y": 360,
+      "amp": 90,
+      "color": "#8a9878",
+      "seed": 9,
+      "strata": 14,
+      "depth": 300,
+      "n": 22
+    },
+    {
+      "brush": "forest",
+      "y": 430,
+      "x0": -20,
+      "x1": 1556,
+      "n": 140,
+      "s": 0.32
+    },
+    {
+      "brush": "range",
+      "y": 470,
+      "amp": 40,
+      "color": "#8f9a62",
+      "seed": 21,
+      "depth": 260,
+      "n": 16
+    },
+    {
+      "brush": "flatirons",
+      "x": 1120,
+      "y": 260,
+      "s": 1
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#a8a868",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#b4a862",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#c4a860",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#c49e58",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#b88e52",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#c8c4b8",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "path": "M0 590 Q400 550 800 600 T1536 580 L1536 650 L0 650 Z",
+      "fill": "#9a8450",
+      "opacity": 0.35,
+      "noEdge": true
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "n": 500,
+      "colors": [
+        "#7a6440",
+        "#9a8458",
+        "#6a7a40"
+      ],
+      "size": 2.2
+    },
+    {
+      "brush": "grass",
+      "area": [
+        0,
+        550,
+        1536,
+        474
+      ],
+      "n": 1300
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        0,
+        600,
+        1536,
+        404
+      ],
+      "n": 45
+    },
+    {
+      "brush": "path",
+      "d": "M560 1024 Q680 860 720 740 Q760 640 820 560 L880 560 Q840 660 820 760 Q800 880 900 1024 Z",
+      "area": [
+        600,
+        600,
+        280,
+        420
+      ],
+      "n": 200
+    },
+    {
+      "brush": "pine",
+      "x": 180,
+      "y": 330,
+      "s": 1.2
+    },
+    {
+      "brush": "pine",
+      "x": 1380,
+      "y": 360,
+      "s": 1.0
+    },
+    {
+      "brush": "tree",
+      "x": 1180,
+      "y": 520,
+      "s": 0.8,
+      "kind": "cottonwood"
+    },
+    {
+      "rect": [
+        980,
+        560,
+        14,
+        200
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        920,
+        560,
+        150,
+        50
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        920,
+        560,
+        150,
+        50
+      ],
+      "dir": "h",
+      "w": 25,
+      "color": "#8a6a48"
+    },
+    {
+      "brush": "rocks",
+      "area": [
+        80,
+        860,
+        300,
+        120
+      ],
+      "n": 4,
+      "size": 26
+    },
+    {
+      "brush": "yucca",
+      "x": 1300,
+      "y": 900,
+      "s": 1.1
+    },
+    {
+      "brush": "bush",
+      "x": 420,
+      "y": 700,
+      "r": 60,
+      "kind": "rabbitbrush"
+    },
+    {
+      "brush": "birds",
+      "x": 600,
+      "y": 80,
+      "w": 400,
+      "h": 80,
+      "n": 4
+    },
+    {
+      "ellipse": [
+        520,
+        820,
+        30.0,
+        12.0
+      ],
+      "fill": "#8a8680"
+    },
+    {
+      "ellipse": [
+        522,
+        802.0,
+        24.0,
+        10.0
+      ],
+      "fill": "#9a9690"
+    },
+    {
+      "ellipse": [
+        519,
+        787.0,
+        18.0,
+        8.0
+      ],
+      "fill": "#a8a49e"
+    },
+    {
+      "ellipse": [
+        521,
+        775.0,
+        11.0,
+        6.0
+      ],
+      "fill": "#b8b4ae"
+    },
+    {
+      "ellipse": [
+        640,
+        680,
+        24.0,
+        9.600000000000001
+      ],
+      "fill": "#8a8680"
+    },
+    {
+      "ellipse": [
+        642,
+        665.6,
+        19.200000000000003,
+        8.0
+      ],
+      "fill": "#9a9690"
+    },
+    {
+      "ellipse": [
+        639,
+        653.6,
+        14.4,
+        6.4
+      ],
+      "fill": "#a8a49e"
+    },
+    {
+      "ellipse": [
+        641,
+        644.0,
+        8.8,
+        4.800000000000001
+      ],
+      "fill": "#b8b4ae"
+    },
+    {
+      "ellipse": [
+        760,
+        600,
+        18.0,
+        7.199999999999999
+      ],
+      "fill": "#8a8680"
+    },
+    {
+      "ellipse": [
+        762,
+        589.2,
+        14.399999999999999,
+        6.0
+      ],
+      "fill": "#9a9690"
+    },
+    {
+      "ellipse": [
+        759,
+        580.2,
+        10.799999999999999,
+        4.8
+      ],
+      "fill": "#a8a49e"
+    },
+    {
+      "ellipse": [
+        761,
+        573.0,
+        6.6,
+        3.5999999999999996
+      ],
+      "fill": "#b8b4ae"
+    },
+    {
+      "ellipse": [
+        850,
+        540,
+        13.5,
+        5.4
+      ],
+      "fill": "#8a8680"
+    },
+    {
+      "ellipse": [
+        852,
+        531.9,
+        10.8,
+        4.5
+      ],
+      "fill": "#9a9690"
+    },
+    {
+      "ellipse": [
+        849,
+        525.15,
+        8.1,
+        3.6
+      ],
+      "fill": "#a8a49e"
+    },
+    {
+      "ellipse": [
+        851,
+        519.75,
+        4.95,
+        2.7
+      ],
+      "fill": "#b8b4ae"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cairn",
+      "name": "Cairn",
+      "rect": [
+        470,
+        740,
+        110,
+        100
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "foundCairnPage"
+            },
+            "text": "The cairn, restacked. You put the stones back exactly as you found them."
+          },
+          {
+            "text": "A little tower of flat stones, carefully balanced. The bottom stone isn't quite flat. Something is wedged beneath it: a corner of oilcloth."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "foundCairnPage"
+            },
+            "text": "You've already looked under it."
+          },
+          {
+            "text": "You lift the stones away, one by one. Under the bottom one, wrapped in oilcloth, a folded page in a neat, unhurried hand.",
+            "do": [
+              {
+                "set": "foundCairnPage"
+              },
+              {
+                "skill": "page_cairn"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "foundCairnPage"
+            },
+            "text": "Already opened."
+          },
+          {
+            "text": "You lift the stones away, one by one. Under the bottom one, wrapped in oilcloth, a folded page in a neat, unhurried hand.",
+            "do": [
+              {
+                "set": "foundCairnPage"
+              },
+              {
+                "skill": "page_cairn"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cairns",
+      "name": "More Cairns",
+      "rect": [
+        600,
+        520,
+        300,
+        220
+      ],
+      "actions": {
+        "look": "More cairns, up and up, each smaller with distance. Someone spent a long time making these. A year, maybe. A path that only someone paying attention would follow."
+      }
+    },
+    {
+      "id": "sign",
+      "name": "Sign",
+      "rect": [
+        900,
+        540,
+        180,
+        220
+      ],
+      "actions": {
+        "look": "A weathered sign: JUNIPER RISE →. Under it, smaller, carved into the wood: FEED THE LAND FIRST."
+      }
+    },
+    {
+      "id": "town",
+      "name": "The Town Behind You",
+      "rect": [
+        0,
+        600,
+        400,
+        280
+      ],
+      "actions": {
+        "look": "Behind you the town sits silent in the sun. No smoke. No sound. Whatever comes next, it isn't down there."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "street",
+      "label": "Back to Main Street"
+    },
+    {
+      "to": "gate",
+      "label": "Follow the cairns up Gate Road",
+      "time": 1,
+      "text": "You follow the cairns for an hour, up through grass and yucca and the smell of sage, the town shrinking behind you, until the road levels out at a gate."
+    }
+  ],
+  "friend": []
+}

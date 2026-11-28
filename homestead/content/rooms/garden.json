@@ -1215,8 +1215,35 @@
         120
       ],
       "actions": {
-        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in the old keeper's handwriting, and braids of seed garlic hanging from a nail.",
+        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in the old keeper's handwriting, braids of seed garlic. One jar sits behind the others, its label browned with age.",
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotPots"
+                },
+                {
+                  "flag": "gotGarlic"
+                },
+                {
+                  "notFlag": "gotOldSeed"
+                }
+              ]
+            },
+            "text": "Behind the jars, the oldest one, its paper label browned: ELIAS'S GRANDMOTHER'S BEANS, 1952. You take a single fat speckled bean, and find a folded page tucked behind the jar.",
+            "do": [
+              {
+                "set": "gotOldSeed"
+              },
+              {
+                "give": "oldseed"
+              },
+              {
+                "skill": "page_seed"
+              }
+            ]
+          },
           {
             "if": {
               "notFlag": "gotPots"

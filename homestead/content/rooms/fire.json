@@ -414,10 +414,13 @@
             "text": "You have it."
           },
           {
-            "text": "You unwrap the fire plough.",
+            "text": "You unwrap the fire plough. Under it, pressed flat beneath the rock, a folded page.",
             "do": [
               {
                 "give": "fire_plough"
+              },
+              {
+                "skill": "page_fire"
               }
             ]
           }

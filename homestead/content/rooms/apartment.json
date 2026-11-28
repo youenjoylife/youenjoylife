@@ -1,0 +1,732 @@
+{
+  "id": "apartment",
+  "name": "Your Apartment",
+  "mood": "mystery",
+  "ambient": [
+    "room"
+  ],
+  "first": "You wake to a silence so complete you can hear your own pulse. No hum from the fridge. No traffic. The clock on the microwave is dark. Gray light leans through the window across an unmade bed. Somewhere, very far off, a dog barks once and stops, as if it thought better of it.",
+  "desc": [
+    {
+      "text": "Your apartment, still and gray. Nothing hums."
+    }
+  ],
+  "art": [
+    {
+      "brush": "plaster",
+      "area": [
+        0,
+        0,
+        1536,
+        760
+      ],
+      "color": "#a8a4a8"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "dir": "h",
+      "w": 44,
+      "color": "#6a5a50"
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#4a4448",
+      "r": 0
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#4a4448"
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#4a4448",
+      "opacity": 0.9,
+      "r": 0
+    },
+    {
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#4a4448"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#4a4448"
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        560,
+        100,
+        400,
+        300
+      ],
+      "fill": "#3a3a48"
+    },
+    {
+      "rect": [
+        575,
+        115,
+        370,
+        270
+      ],
+      "fill": "#c8d0dc"
+    },
+    {
+      "rect": [
+        575,
+        115,
+        370,
+        270
+      ],
+      "fill": "#e8dcc8",
+      "opacity": 0.35,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        600,
+        260,
+        50,
+        125
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        660,
+        220,
+        50,
+        165
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        720,
+        180,
+        50,
+        205
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        780,
+        260,
+        50,
+        125
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        840,
+        220,
+        50,
+        165
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        900,
+        180,
+        50,
+        205
+      ],
+      "fill": "#6a6a78",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        610,
+        290,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        610,
+        316,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        610,
+        342,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        670,
+        250,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        670,
+        276,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        670,
+        302,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        730,
+        210,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        730,
+        236,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        730,
+        262,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        790,
+        290,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        790,
+        316,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        790,
+        342,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        850,
+        250,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        850,
+        276,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        850,
+        302,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        910,
+        210,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        910,
+        236,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        910,
+        262,
+        10,
+        12
+      ],
+      "fill": "#3a3a48",
+      "noEdge": true
+    },
+    {
+      "line": [
+        760,
+        115,
+        760,
+        385
+      ],
+      "stroke": "#3a3a48",
+      "width": 8
+    },
+    {
+      "line": [
+        575,
+        250,
+        945,
+        250
+      ],
+      "stroke": "#3a3a48",
+      "width": 8
+    },
+    {
+      "brush": "rays",
+      "x": 580,
+      "y": 390,
+      "w": 360,
+      "len": 520,
+      "dx": 0.2,
+      "o": 0.22
+    },
+    {
+      "brush": "motes",
+      "x": 560,
+      "y": 390,
+      "w": 500,
+      "h": 400,
+      "n": 40
+    },
+    {
+      "rect": [
+        80,
+        540,
+        420,
+        160
+      ],
+      "fill": "#6a7a9a"
+    },
+    {
+      "rect": [
+        80,
+        500,
+        120,
+        60
+      ],
+      "fill": "#e8e4e0",
+      "r": 18
+    },
+    {
+      "rect": [
+        190,
+        540,
+        310,
+        40
+      ],
+      "fill": "#8a94b0"
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        300,
+        710,
+        240,
+        20
+      ]
+    },
+    {
+      "rect": [
+        1060,
+        500,
+        200,
+        260
+      ],
+      "fill": "#e4e4e0",
+      "r": 10
+    },
+    {
+      "rect": [
+        1070,
+        600,
+        180,
+        6
+      ],
+      "fill": "#c8c8c4"
+    },
+    {
+      "rect": [
+        1236,
+        530,
+        8,
+        50
+      ],
+      "fill": "#a8a8a4"
+    },
+    {
+      "rect": [
+        1100,
+        530,
+        70,
+        90
+      ],
+      "fill": "#f4ecd0"
+    },
+    {
+      "line": [
+        1110,
+        550,
+        1160,
+        550
+      ],
+      "stroke": "#8a6a3a",
+      "width": 3
+    },
+    {
+      "line": [
+        1110,
+        566,
+        1150,
+        566
+      ],
+      "stroke": "#8a6a3a",
+      "width": 3
+    },
+    {
+      "rect": [
+        560,
+        580,
+        300,
+        20
+      ],
+      "fill": "#7a5a40"
+    },
+    {
+      "rect": [
+        580,
+        600,
+        16,
+        160
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        826,
+        600,
+        16,
+        160
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        600,
+        540,
+        70,
+        40
+      ],
+      "fill": "#2a2a2e",
+      "r": 6
+    },
+    {
+      "rect": [
+        608,
+        548,
+        54,
+        24
+      ],
+      "fill": "#1a1a20"
+    },
+    {
+      "rect": [
+        720,
+        530,
+        30,
+        50
+      ],
+      "fill": "#2a2a2e",
+      "r": 6
+    },
+    {
+      "rect": [
+        1320,
+        300,
+        140,
+        460
+      ],
+      "fill": "#5a4a40"
+    },
+    {
+      "circle": [
+        1440,
+        540,
+        7
+      ],
+      "fill": "#c8a040"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "window",
+      "name": "Window",
+      "rect": [
+        560,
+        100,
+        400,
+        300
+      ],
+      "actions": {
+        "look": "Main Street below. No cars moving. No people. A traffic light hangs dark over the intersection. On the far hills, the morning sun is turning the foothills gold, exactly as if nothing happened.",
+        "open": "You push up the sash. Cool air, birdsong, and under it nothing at all. No engines anywhere. The whole town is holding its breath."
+      }
+    },
+    {
+      "id": "bed",
+      "name": "Bed",
+      "rect": [
+        80,
+        500,
+        420,
+        220
+      ],
+      "actions": {
+        "look": "Your bed. You slept, apparently, through whatever happened.",
+        "use": "You lie back down for a moment. The silence presses on you. You get up."
+      }
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "rect": [
+        590,
+        530,
+        90,
+        55
+      ],
+      "actions": {
+        "look": "Black screen. You hold the button down. Nothing. Not even the empty-battery icon.",
+        "use": "You press every button. Nothing. Whatever happened took the phone with it."
+      }
+    },
+    {
+      "id": "radio",
+      "name": "Radio",
+      "rect": [
+        710,
+        520,
+        50,
+        60
+      ],
+      "actions": {
+        "look": "A battery radio. You turn the dial. Static, all the way up and all the way down. Then, faintly, one station, a looping recorded voice: \"...shelter in the valley... buses from the Grange at noon...\" and then nothing.",
+        "use": {
+          "text": "Static. Then the looping voice, fading: \"...valley shelter... buses at noon... bring water...\" It's well past noon. You check the window again. Long past.",
+          "do": [
+            {
+              "set": "heardRadio"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fridge",
+      "name": "Refrigerator",
+      "rect": [
+        1060,
+        500,
+        200,
+        260
+      ],
+      "actions": {
+        "look": "Silent. A flyer under a magnet on the door.",
+        "open": "Lukewarm inside. The milk smells fine, for now. You close it quickly, for no reason you could name.",
+        "take": [
+          {
+            "if": {
+              "has": "flyer"
+            },
+            "text": "You've got the flyer."
+          },
+          {
+            "text": "You slide the flyer out from under its magnet: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — W. You bought eggs there once, years ago. You remember an old man with a cane and very kind eyes.",
+            "do": [
+              {
+                "give": "flyer"
+              },
+              {
+                "set": "gotFlyer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "switch",
+      "name": "Light Switch",
+      "rect": [
+        470,
+        360,
+        40,
+        60
+      ],
+      "actions": {
+        "look": "A light switch.",
+        "use": "Click. Click. Click. Nothing. Of course nothing."
+      },
+      "art": [
+        {
+          "rect": [
+            478,
+            370,
+            24,
+            40
+          ],
+          "fill": "#e8e4e0",
+          "r": 4
+        }
+      ]
+    },
+    {
+      "id": "door",
+      "name": "Front Door",
+      "rect": [
+        1320,
+        300,
+        140,
+        460
+      ],
+      "actions": {
+        "look": "Your front door. Beyond it: the stairwell, the street, the quiet.",
+        "open": {
+          "text": "You open the door. The stairwell is dark and still. Down you go.",
+          "do": [
+            {
+              "go": "street"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "street",
+      "label": "Down to the street"
+    }
+  ],
+  "friend": []
+}

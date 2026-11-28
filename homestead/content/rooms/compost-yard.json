@@ -1427,7 +1427,7 @@
       ],
       "actions": {
         "look": {
-          "text": "A low, dark heap. You take a handful: crumbly, cool, smelling like the forest floor after rain. Nothing in it you could name. This is finished compost.",
+          "text": "A low, dark heap. You take a handful: crumbly, cool, smelling like the forest floor after rain. Nothing in it you could name. This is finished compost. Near the base, something pale shows through the dark: a corner of oilcloth, buried deep.",
           "do": [
             {
               "skill": "compost_finished"
@@ -1437,7 +1437,34 @@
         "use": [
           {
             "with": "bucket",
-            "text": "You fill the bucket with finished compost. It's heavy, and worth every pound.",
+            "if": {
+              "notFlag": "cellarKey"
+            },
+            "text": "You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page in the neat hand.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "compost_bucket"
+                ]
+              },
+              {
+                "skill": [
+                  "compost_finished",
+                  "page_compost"
+                ]
+              },
+              {
+                "set": "cellarKey"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "text": "You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page.",
             "do": [
               {
                 "swap": [
@@ -1447,9 +1474,6 @@
               },
               {
                 "skill": "compost_finished"
-              },
-              {
-                "clock": 0.5
               }
             ]
           },
@@ -1773,6 +1797,12 @@
     }
   ],
   "friend": [
+    {
+      "if": {
+        "notFlag": "cellarKey"
+      },
+      "text": "\"Something's buried in that finished pile. I saw the corner of a cloth. Feed the land first, the tag said.\""
+    },
     {
       "if": {
         "notFlag": "gotThermo"

@@ -133,7 +133,8 @@ function sndTick() {
   while (SND.nextBeat < ctx.currentTime + 0.5) {
     if (want || SND.musicBus.gain.value > 0.02) {
       const phase = G && G.S ? Math.min(PROGS.length - 1, phaseIndex()) : 0;
-      const prog = PROGS[phase];
+      const rm = G && G.C && G.S ? G.C.rooms[G.S.room] : null;
+      const prog = rm && rm.mood === 'mystery' ? PROGS[5] : PROGS[phase];
       const chord = prog[SND.bar % prog.length];
       const p = PATTERN[SND.beat % PATTERN.length];
       const note = chord[p];

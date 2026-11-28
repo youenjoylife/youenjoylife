@@ -25,7 +25,7 @@ function skyColors() {
   if (h < 5.9 || h >= 20.3) return ['#0a0b20', '#1a1240'];
   if (h < 6.6) return ['#3b2a6a', '#ff8a5c'];
   if (h >= 19.3) return ['#2a1d5a', '#ff7a4a'];
-  if (S.act === 2) return ['#f2c46b', '#fff0b0'];
+  if (S.act === 2) return flag('smokeClear') ? ['#4a9ae8', '#c8e4f8'] : ['#c88a5a', '#ecc89a'];
   if (S.act === 4) return ['#5ec4ff', '#bfeaff'];
   return ['#3aa0ff', '#a8dcff'];
 }
@@ -53,7 +53,7 @@ function sky(x, y, w, h, id = 'sk') {
   s += R(x, y, w, h, `url(#${id})`);
   if (isNight()) s += stars(x, y, w, h * 0.7, Math.floor(w / 8));
   s += aurora(x, y, w, h * 0.8);
-  if (S.act === 2 && !isNight()) s += CI(x + w * 0.8, y + h * 0.25, Math.min(10, h / 4), '#fff7c0') ;
+  if (S.act === 2 && !isNight() && !flag('smokeClear')) s += CI(x + w * 0.8, y + h * 0.25, Math.min(10, h / 4), '#ff6a3a', 'opacity=".85"');
   return s;
 }
 function snowfall(x = 0, y = 0, w = 320, h = 200, n = 40) {
@@ -66,8 +66,8 @@ function snowfall(x = 0, y = 0, w = 320, h = 200, n = 40) {
   return s + '</g>';
 }
 function heat() {
-  if (S.act !== 2 || isNight()) return '';
-  return R(0, 0, 320, 200, '#ff9a2a', 'opacity="0.10" class="heatwave"');
+  if (S.act !== 2 || flag('smokeClear')) return '';
+  return R(0, 0, 320, 200, '#c86a2a', 'opacity="0.10" class="heatwave"');
 }
 
 /* --- first-person room shell (Shadowgate-style perspective box) --- */
@@ -274,3 +274,69 @@ function icon(shape, c = '#ccc', c2 = '#666') {
   }[shape] || R(3, 3, 10, 10, c);
   return `<svg viewBox="0 0 16 16" width="100%" height="100%" shape-rendering="crispEdges">${g}</svg>`;
 }
+
+/* ===================== HOMESTEAD ART KIT ===================== */
+const SEASON = () => ['summer', 'summer', 'fall', 'winter', 'spring'][S.act] || 'summer';
+const GRASS = () => ({ summer: ['#c8a85a', '#b8984a'], fall: ['#b88a4a', '#a8783a'], winter: [C.snow, '#dfe8f5'], spring: ['#6aa84a', '#5a983a'] })[SEASON()];
+function mountains(y = 70, far = true) {
+  // the Front Range, with the tilted red-rock Flatirons slabs
+  let s = '';
+  if (far) s += PL(`0,${y} 30,${y - 30} 60,${y - 18} 100,${y - 44} 140,${y - 22} 180,${y - 40} 230,${y - 16} 270,${y - 38} 320,${y - 20} 320,${y + 20} 0,${y + 20}`, SEASON() === 'winter' ? '#9aa8c0' : '#6a7898', 'opacity=".9"');
+  if (far && SEASON() !== 'summer') s += PL(`92,${y - 36} 100,${y - 44} 108,${y - 36}`, C.snow) + PL(`172,${y - 33} 180,${y - 40} 188,${y - 33}`, C.snow) + PL(`262,${y - 31} 270,${y - 38} 278,${y - 31}`, C.snow);
+  for (let i = 0; i < 5; i++) {
+    const x = 20 + i * 22;
+    s += PL(`${x},${y + 20} ${x + 14},${y - 18 + i * 3} ${x + 24},${y + 20}`, ['#a85a3a', '#984a32', '#b8684a', '#a05238', '#8a4430'][i]);
+    if (SEASON() === 'winter') s += PL(`${x + 10},${y - 8 + i * 3} ${x + 14},${y - 18 + i * 3} ${x + 17},${y - 6 + i * 3}`, C.snow);
+  }
+  return s;
+}
+function plains(y, lit) {
+  let s = R(0, y, 320, 14, '#5a5a6a', 'opacity=".6"');
+  if (lit) for (let i = 0; i < 40; i++) s += R((i * 53) % 320, y + 3 + (i * 7) % 9, 1, 1, '#ffe08a');
+  return s;
+}
+function grassland(y = 130) {
+  const [a, b] = GRASS();
+  let s = R(0, y, 320, 200 - y, a) + R(0, y, 320, 2, b);
+  if (SEASON() !== 'winter') for (let i = 0; i < 40; i++) s += R((i * 37) % 320, y + 6 + (i * 13) % (196 - y), 1, 3, b);
+  return s;
+}
+Object.assign(prop, {
+  cabin(x, y, lit) {
+    let s = R(x, y, 110, 56, '#7a5034');
+    for (let i = 0; i < 7; i++) s += R(x, y + 4 + i * 8, 110, 2, '#5a3a24');
+    s += PL(`${x - 10},${y} ${x + 55},${y - 34} ${x + 120},${y}`, SEASON() === 'winter' ? C.snow : '#4a4a52') + R(x + 80, y - 40, 10, 26, '#8a8580');
+    s += R(x + 46, y + 22, 18, 34, '#4a2a18') + R(x + 10, y + 16, 22, 16, lit ? C.yellow : '#2a3048') + R(x + 78, y + 16, 22, 16, lit ? C.yellow : '#2a3048');
+    s += R(x - 10, y + 54, 130, 4, '#6a4a30');
+    return s;
+  },
+  barn(x, y) {
+    let s = R(x, y, 74, 54, '#8a3a2a') + PL(`${x - 6},${y} ${x + 37},${y - 26} ${x + 80},${y}`, SEASON() === 'winter' ? C.snow : '#5a5a5a');
+    s += R(x + 22, y + 18, 30, 36, '#6a2a1a') + LN(x + 22, y + 18, x + 52, y + 54, '#e8d8c8', 2) + LN(x + 52, y + 18, x + 22, y + 54, '#e8d8c8', 2) + R(x + 30, y + 4, 14, 10, '#2a1a10');
+    return s;
+  },
+  coop(x, y) {
+    return R(x, y, 40, 26, '#c8a060') + PL(`${x - 4},${y} ${x + 20},${y - 14} ${x + 44},${y}`, '#7a3a2a') + R(x + 4, y + 26, 3, 10, C.bark) + R(x + 33, y + 26, 3, 10, C.bark) + R(x + 16, y + 10, 8, 12, '#3a2a1a') + LN(x + 20, y + 36, x + 30, y + 22, '#8a6a40', 2);
+  },
+  hen(x, y, c = '#c86a2a') { return EL(x + 5, y + 4, 5, 4, c) + CI(x + 10, y, 2.5, c) + R(x + 9, y - 3, 2, 2, C.red) + R(x + 12, y, 2, 1, C.orange) + R(x + 3, y + 7, 1, 3, C.orange) + R(x + 7, y + 7, 1, 3, C.orange); },
+  goat(x, y, c = '#e8e0d0') {
+    return R(x, y, 24, 12, c) + R(x + 20, y - 8, 9, 9, c) + R(x + 26, y - 4, 4, 4, c) + R(x + 18, y - 9, 3, 5, '#6a5a4a') + R(x + 22, y - 12, 2, 4, '#8a7a6a') + R(x + 26, y - 6, 1, 1, C.ink) + R(x + 2, y + 12, 3, 9, c) + R(x + 18, y + 12, 3, 9, c) + R(x - 2, y + 1, 3, 3, c);
+  },
+  wellhouse(x, y) { return R(x, y, 34, 30, '#8a7a6a') + PL(`${x - 4},${y} ${x + 17},${y - 14} ${x + 38},${y}`, '#5a4a3a') + R(x + 11, y + 10, 12, 20, '#4a3a2a'); },
+  woodpile(x, y, w = 50) { let s = R(x, y + 18, w, 4, C.bark); for (let r = 0; r < 3; r++) for (let c2 = 0; c2 < w / 10; c2++) s += CI(x + 5 + c2 * 10, y + 4 + r * 6, 3.5, '#8f5a32') + CI(x + 5 + c2 * 10, y + 4 + r * 6, 1.5, '#c8905a'); return s; },
+  bed(x, y, w, plants = 'veg') {
+    let s = R(x, y, w, 12, '#7a5030') + R(x + 2, y + 2, w - 4, 4, '#3a2a1a');
+    if (plants) for (let i = 4; i < w - 4; i += 8) s += plants === 'veg' ? R(x + i, y - 8, 2, 10, '#3a8a3a') + CI(x + i + 1, y - 9, 3, SEASON() === 'fall' ? '#c8501a' : '#4aa83a') : R(x + i, y - 3, 2, 4, '#6ac84a');
+    return s;
+  },
+  greenhouse(x, y, done) { return PL(`${x},${y + 30} ${x},${y + 8} ${x + 30},${y - 8} ${x + 60},${y + 8} ${x + 60},${y + 30}`, done ? '#cfe8f0' : 'none', `stroke="#d8d8d8" stroke-width="1.5" ${done ? 'opacity=".75"' : ''}`) + LN(x + 30, y - 8, x + 30, y + 30, '#d8d8d8', 1); },
+  panels(x, y, n = 3, done) { let s = ''; for (let i = 0; i < n; i++) s += PL(`${x + i * 22},${y + 14} ${x + 6 + i * 22},${y} ${x + 26 + i * 22},${y} ${x + 20 + i * 22},${y + 14}`, '#1a3a7a', 'stroke="#8ab" stroke-width=".5"') + (done ? R(x + 10 + i * 22, y + 14, 2, 8, '#888') : ''); return s; },
+  juniper(x, y) { return EL(x, y, 12, 9, '#3a5a3a') + EL(x - 5, y - 4, 7, 6, '#4a6a4a') + CI(x + 4, y - 2, 1.5, '#7a8ac8') + CI(x - 3, y + 2, 1.5, '#7a8ac8'); },
+  yucca(x, y) { let s = ''; for (let i = -3; i <= 3; i++) s += LN(x, y, x + i * 4, y - 14 + Math.abs(i) * 2, '#6a8a5a', 1.5); return s; },
+  cactus(x, y) { return EL(x, y, 6, 4, '#5a8a4a') + EL(x + 6, y - 5, 5, 4, '#6a9a5a') + CI(x + 9, y - 9, 1.5, '#c83a6a'); },
+  bear(x, y) { return EL(x + 18, y + 10, 18, 11, '#2a1a12') + CI(x + 36, y + 4, 8, '#2a1a12') + CI(x + 34, y - 3, 3, '#2a1a12') + R(x + 40, y + 4, 5, 4, '#6a4a3a') + R(x + 38, y + 1, 2, 2, '#fff') + R(x + 4, y + 18, 6, 8, '#2a1a12') + R(x + 26, y + 18, 6, 8, '#2a1a12'); },
+  snake(x, y) { return `<path d="M${x} ${y} q6 -6 12 0 t12 0 t12 0" stroke="#a8905a" stroke-width="4" fill="none"/>` + R(x + 34, y - 3, 6, 5, '#a8905a') + R(x - 4, y - 1, 4, 3, '#e8d8a8'); },
+  truck(x, y) { return R(x, y + 10, 70, 18, '#3a6a8a') + R(x + 40, y - 4, 26, 16, '#3a6a8a') + R(x + 44, y, 18, 9, '#a8d8ff') + CI(x + 14, y + 30, 7, '#111') + CI(x + 56, y + 30, 7, '#111') + CI(x + 14, y + 30, 3, '#888') + CI(x + 56, y + 30, 3, '#888'); },
+  woodstove(x, y, fire) { let s = R(x, y, 40, 34, '#2a2a2e') + R(x + 4, y + 6, 32, 20, '#111') + R(x + 16, y - 50, 8, 50, '#3a3a3e') + R(x + 2, y + 34, 4, 6, '#222') + R(x + 34, y + 34, 4, 6, '#222'); if (fire) s += `<g class="flame">${PL(`${x + 8},${y + 26} ${x + 14},${y + 12} ${x + 20},${y + 20} ${x + 26},${y + 10} ${x + 32},${y + 26}`, C.orange)}${PL(`${x + 14},${y + 26} ${x + 20},${y + 16} ${x + 26},${y + 26}`, C.yellow)}</g>`; return s; },
+  appletree(x, y, fruit) { let s = R(x - 4, y, 8, 30, C.bark) + CI(x, y - 10, 22, SEASON() === 'winter' ? 'none' : (SEASON() === 'fall' ? '#7a8a3a' : '#4a8a3a')); if (fruit) for (let i = 0; i < 8; i++) s += CI(x - 14 + (i * 9) % 28, y - 20 + (i * 7) % 20, 2.5, C.red); return s; },
+});

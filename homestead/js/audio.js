@@ -19,19 +19,44 @@ try {
 
 function sndSavePrefs() { try { localStorage.setItem('homestead_audio', JSON.stringify({ music: SND.music, amb: SND.amb })); } catch (e) { /* ignore */ } }
 
+// iPhones: treat this as media playback so the ring/silent switch doesn't mute it,
+// and play a tiny silent clip inside the first tap to unlock audio.
+function unlockIOS() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* not supported */ }
+  try {
+    if (!SND.silent) {
+      const a = SND.silent = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=');
+      a.setAttribute('playsinline', ''); a.loop = true; a.volume = 0.01;
+    }
+    const pr = SND.silent.play(); if (pr && pr.catch) pr.catch(() => {});
+  } catch (e) { /* ignore */ }
+}
+function sndResume() {
+  if (!SND.ctx) return;
+  if (SND.ctx.state !== 'running') { try { SND.ctx.resume(); } catch (e) { /* ignore */ } unlockIOS(); }
+}
+['pointerdown', 'touchend', 'keydown'].forEach((ev) => window.addEventListener(ev, () => { if (SND.started) sndResume(); }, { passive: true, capture: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && SND.started) sndResume(); });
+
 function sndStart() {
-  if (SND.started) { if (SND.ctx.state === 'suspended') SND.ctx.resume(); return; }
+  unlockIOS();
+  if (SND.started) { sndResume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
     const ctx = SND.ctx = new AC();
-    SND.master = ctx.createGain(); SND.master.gain.value = 0.9; SND.master.connect(ctx.destination);
+    if (ctx.state !== 'running') ctx.resume();
+    // master: gentle compression plus makeup gain so it's audible on phone speakers
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -26; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.25;
+    const makeup = ctx.createGain(); makeup.gain.value = 2.4;
+    SND.master = ctx.createGain(); SND.master.gain.value = 1; SND.master.connect(comp); comp.connect(makeup); makeup.connect(ctx.destination); SND.out = makeup;
     // a little room: feedback delay as a cheap reverb
     const verbIn = ctx.createGain(); verbIn.gain.value = 0.25;
     const d1 = ctx.createDelay(); d1.delayTime.value = 0.13; const d2 = ctx.createDelay(); d2.delayTime.value = 0.21;
     const fb = ctx.createGain(); fb.gain.value = 0.35; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
     verbIn.connect(d1); d1.connect(d2); d2.connect(lp); lp.connect(fb); fb.connect(d1); lp.connect(SND.master);
-    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.5 : 0; SND.musicBus.connect(SND.master); SND.musicBus.connect(verbIn);
+    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.9 : 0; SND.musicBus.connect(SND.master); SND.musicBus.connect(verbIn);
     SND.ambBus = ctx.createGain(); SND.ambBus.gain.value = SND.amb ? 0.7 : 0; SND.ambBus.connect(SND.master);
     SND.sfxBus = ctx.createGain(); SND.sfxBus.gain.value = 0.6; SND.sfxBus.connect(SND.master); SND.sfxBus.connect(verbIn);
     SND.noise = makeNoise(ctx, 3);
@@ -101,7 +126,7 @@ function sndTick() {
   const ctx = SND.ctx;
   if (!ctx) return;
   const want = musicWanted();
-  const target = want ? 0.5 : 0;
+  const target = want ? 0.9 : 0;
   SND.musicBus.gain.setTargetAtTime(target, ctx.currentTime, want ? 1.2 : 0.35);
   const tempo = 62; // slow, unhurried
   const step = 60 / tempo / 2;

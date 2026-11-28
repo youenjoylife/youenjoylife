@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterglow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--BODY-->
+<main id="game" class="is-title">
+  <section id="title"></section>
+  <header id="top">
+    <div class="brand">AFTERGLOW</div>
+    <div class="info"><b id="act-name"></b><span id="clock"></span></div>
+    <div class="tools">
+      <button class="tool" id="btn-goals">GOALS</button>
+      <button class="tool" id="btn-guide">GUIDE</button>
+      <button class="tool" id="btn-log">JOURNAL</button>
+      <button class="tool" id="btn-menu">MENU</button>
+    </div>
+  </header>
+  <section id="stage" class="bevel">
+    <div id="scene"></div>
+    <div class="stage-bar"><span id="scene-label"></span><span id="hover-label"></span></div>
+    <nav id="exits" aria-label="Exits"></nav>
+  </section>
+  <aside id="side" class="bevel">
+    <div class="side-h">VERBS · keys 1–7</div>
+    <div id="verbs"></div>
+    <div id="use-hint"></div>
+    <div class="side-h">PACK</div>
+    <div id="inv"></div>
+  </aside>
+  <section id="msgbox" class="bevel" aria-live="polite"><div id="msg"></div></section>
+  <section id="stats" class="bevel"></section>
+  <div id="overlay" hidden></div>
+</main>
+<!--/BODY-->
+<script src="js/engine.js"></script>
+<script src="js/art.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/items.js"></script>
+<script src="js/act1.js"></script>
+<script src="js/act2.js"></script>
+<script src="js/act3.js"></script>
+<script src="js/act4.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

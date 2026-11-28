@@ -257,6 +257,7 @@ function setFull(on) {
   const de = document.documentElement;
   if (on) {
     const req = de.requestFullscreen || de.webkitRequestFullscreen;
+    window.scrollTo(0, 0);
     if (req && !document.fullscreenElement) {
       try { const pr = req.call(de); HUD.realFs = true; if (pr && pr.catch) pr.catch(() => { HUD.realFs = false; }); } catch (err) { HUD.realFs = false; }
     }

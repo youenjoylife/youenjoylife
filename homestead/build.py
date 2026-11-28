@@ -28,5 +28,10 @@ if '--fragment' in sys.argv:
     out.write_text(f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n</style>\n{body}\n{data}\n{scripts}')
 else:
     out = root / 'homestead-gate.html'
-    out.write_text(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title}</title><link rel="stylesheet" href="{fonts}"><style>\n{css}\n</style></head><body>{body}\n{data}\n{scripts}</body></html>')
+    import base64
+    icon = base64.b64encode((root / 'icon-180.png').read_bytes()).decode()
+    app = ('<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
+           '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Homestead">'
+           f'<meta name="theme-color" content="#1d160f"><link rel="apple-touch-icon" href="data:image/png;base64,{icon}">')
+    out.write_text(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title}</title>{app}<link rel="stylesheet" href="{fonts}"><style>\n{css}\n</style></head><body>{body}\n{data}\n{scripts}</body></html>')
 print(out, out.stat().st_size, 'bytes')

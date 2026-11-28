@@ -64,7 +64,9 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 **Sound:** music and ambience are synthesized live in `js/audio.js`: a plucked-string folk accompaniment whose chords shift with the season, and room sounds set by each room's `ambient` list. The music fades whenever a choice or reading screen is open, and the kitchen fiddle plays a tune.
 
-**Zoom:** pinch on touch screens, Ctrl+scroll or trackpad pinch on desktop, the + / − / reset buttons, or double-tap. Hotspots stay tappable while zoomed.
+**Full screen and the action wheel:** the Full screen button fills the screen with the farm and floats the controls over it as a translucent heads-up display (season and meters on top, verbs, story text and Go to chips over the picture, the pack as a slide-out drawer). Drag to look around, pinch or Ctrl+scroll to zoom. Double-tap or double-click anything for an action wheel: on an object it offers every verb you have plus Use item…; on bare ground it changes your verb, opens the pack, travels, hides the panels, or leaves full screen. A single tap still does your current verb. Escape closes the wheel, then leaves full screen. The wheel works in the normal layout too.
+
+**Zoom:** pinch on touch screens, Ctrl+scroll or trackpad pinch on desktop, or the + / − / reset buttons. Hotspots stay tappable while zoomed.
 
 **Systems:** eight verbs, a 12-slot pack (heavy things take two slots, and Take on a pack item sets it down in the room), the Season Clock, four meters, a named best friend for two-person jobs, timed processes (compost, curing, chilling, drying, aging, dry curing), seasonal events (hail, chinook), autosave on entering a room, save anytime, and a Notebook of skills.
 

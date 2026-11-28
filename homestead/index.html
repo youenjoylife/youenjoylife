@@ -15,7 +15,10 @@
   <header id="top">
     <div class="brand">Homestead Gate <span id="being" class="being-label"></span></div>
     <div id="clock" aria-label="Season clock"></div>
+    <div id="hudmeters" aria-label="Meters"></div>
     <nav class="tools">
+      <button class="tool" id="b-full" aria-pressed="false" title="Full screen farm, double-tap for actions">Full screen</button>
+      <button class="tool" id="b-pack">Pack</button>
       <button class="tool" id="b-sound" aria-pressed="true">Music on</button>
       <button class="tool" id="b-quest">Quest</button>
       <button class="tool" id="b-notebook">Notebook</button>
@@ -44,6 +47,8 @@
     <div id="inv"></div>
     <div id="meters"></div>
   </aside>
+  <div id="ring" hidden></div>
+  <div id="toast" hidden></div>
   <div id="overlay" hidden></div>
 </main>
 <!--/BODY-->

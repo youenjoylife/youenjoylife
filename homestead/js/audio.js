@@ -264,6 +264,7 @@ function sfx(kind) {
   else if (kind === 'skill') { [67, 71, 74, 79].forEach((m, i) => pluck(mtof(m), t + i * 0.09, 0.14, 0.8, SND.sfxBus)); }
   else if (kind === 'death') { [57, 53, 50, 45].forEach((m, i) => pluck(mtof(m), t + i * 0.28, 0.22, 0.3, SND.sfxBus)); }
   else if (kind === 'shrink') { [88, 84, 79, 76, 72, 67, 64, 60].forEach((m, i) => pluck(mtof(m), t + i * 0.07, 0.12, 0.9, SND.sfxBus)); }
+  else if (kind === 'tick') { pluck(mtof(81), t, 0.05, 0.9, SND.sfxBus); }
   else if (kind === 'phase') { [55, 62, 67, 71, 74].forEach((m, i) => pluck(mtof(m), t + i * 0.16, 0.16, 0.6, SND.sfxBus)); }
 }
 // A short fiddle tune for the kitchen fiddle (a bowed tone: sawtooth with vibrato through a body filter).

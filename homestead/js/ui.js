@@ -68,6 +68,8 @@ function render() {
   // meters + season clock
   $('#meters').innerHTML = Object.entries(c.meters).map(([k, m]) => `<div class="meter" title="${esc(m.tip || '')}"><i class="m-${k}">${meterIcon(k)}</i><span>${k === 'spirit' && (S.act || 1) >= 3 ? 'Presence' : m.label}</span><b>${S.meters[k]}</b><div class="pips">${Array.from({ length: m.max }, (_, i) => `<em class="${i < S.meters[k] ? 'on m-' + k : ''}"></em>`).join('')}</div></div>`).join('');
   $('#clock').innerHTML = seasonClock();
+  const hm = $('#hudmeters'); if (hm) hm.innerHTML = hudMeters();
+  hudClasses();
 
   // text window
   let html = G.out.map((t) => `<p>${t}</p>`).join('');
@@ -83,31 +85,46 @@ function render() {
 function defaultAmbience(r) { return (r.art && r.art[0] && r.art[0].rect && r.art[0].rect[3] === 1024 && r.id !== 'cellar') ? ['wind', 'birds'] : ['room']; }
 
 /* ---------- pinch / wheel / button zoom on the scene ---------- */
-const ZOOM = { z: 1, lz: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false, settle: null };
-// While pinching we scale with a cheap transform; once you stop, the picture is laid out at the
-// zoomed size so the browser repaints it crisp instead of stretching a small bitmap.
+const ZOOM = { z: 1, lz: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false, settle: null, pan: false };
+const HUD = { full: false, pack: false, hide: false, realFs: false };
+// The picture is sized in pixels to cover the scene box (in the normal layout the box is
+// already 3:2, so cover = fit). While pinching we scale with a cheap transform; once you
+// stop, it's laid out again at the zoomed size so the browser repaints it crisp.
+function zoomBase() {
+  const box = $('#scene').getBoundingClientRect();
+  const cover = Math.max(box.width / 1536, box.height / 1024) || 1;
+  const contain = Math.min(box.width / 1536, box.height / 1024) || cover;
+  return { box, w: 1536 * cover, h: 1024 * cover, zmin: HUD.full ? Math.min(1, contain / cover) : 1 };
+}
 function zoomApply() {
   const el = $('#zoom'); if (!el) return;
-  const box = $('#scene').getBoundingClientRect();
-  ZOOM.z = Math.max(1, Math.min(4, ZOOM.z));
-  ZOOM.x = Math.min(0, Math.max(box.width - box.width * ZOOM.z, ZOOM.x));
-  ZOOM.y = Math.min(0, Math.max(box.height - box.height * ZOOM.z, ZOOM.y));
-  el.style.width = `${ZOOM.lz * 100}%`; el.style.height = `${ZOOM.lz * 100}%`;
+  const b = zoomBase();
+  ZOOM.z = Math.max(b.zmin, Math.min(4, ZOOM.z));
+  ZOOM.lz = Math.max(b.zmin, Math.min(4, ZOOM.lz));
+  const cw = b.w * ZOOM.z, ch = b.h * ZOOM.z;
+  ZOOM.x = cw <= b.box.width ? (b.box.width - cw) / 2 : Math.min(0, Math.max(b.box.width - cw, ZOOM.x));
+  ZOOM.y = ch <= b.box.height ? (b.box.height - ch) / 2 : Math.min(0, Math.max(b.box.height - ch, ZOOM.y));
+  ZOOM.pan = cw > b.box.width + 1 || ch > b.box.height + 1;
+  el.style.width = `${b.w * ZOOM.lz}px`; el.style.height = `${b.h * ZOOM.lz}px`;
   el.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.z / ZOOM.lz})`;
-  $('#scene').classList.toggle('zoomed', ZOOM.z > 1.01);
-  const lvl = $('#zoom-level'); if (lvl) lvl.textContent = ZOOM.z > 1.01 ? `${ZOOM.z.toFixed(1)}×` : '';
+  $('#scene').classList.toggle('zoomed', ZOOM.pan);
+  const lvl = $('#zoom-level'); if (lvl) lvl.textContent = Math.abs(ZOOM.z - 1) > 0.01 ? `${ZOOM.z.toFixed(1)}×` : '';
   clearTimeout(ZOOM.settle);
   if (Math.abs(ZOOM.lz - ZOOM.z) > 0.01) ZOOM.settle = setTimeout(() => { ZOOM.lz = ZOOM.z; zoomApply(); }, 160);
 }
 function zoomAt(factor, cx, cy) {
-  const box = $('#scene').getBoundingClientRect();
-  const px = cx - box.left, py = cy - box.top;
-  const nz = Math.max(1, Math.min(4, ZOOM.z * factor));
+  const b = zoomBase();
+  const px = cx - b.box.left, py = cy - b.box.top;
+  const nz = Math.max(b.zmin, Math.min(4, ZOOM.z * factor));
   const k = nz / ZOOM.z;
   ZOOM.x = px - (px - ZOOM.x) * k; ZOOM.y = py - (py - ZOOM.y) * k; ZOOM.z = nz;
   zoomApply();
 }
-function zoomReset() { ZOOM.z = 1; ZOOM.lz = 1; ZOOM.x = 0; ZOOM.y = 0; zoomApply(); }
+function zoomReset() {
+  const b = zoomBase();
+  ZOOM.z = 1; ZOOM.lz = 1; ZOOM.x = (b.box.width - b.w) / 2; ZOOM.y = (b.box.height - b.h) / 2;
+  zoomApply();
+}
 function wireZoom() {
   const sc = $('#scene');
   sc.addEventListener('pointerdown', (e) => {
@@ -126,7 +143,7 @@ function wireZoom() {
       const target = ZOOM.start.z * d / Math.max(1, ZOOM.start.d);
       zoomAt(target / ZOOM.z, (a.x + b.x) / 2, (a.y + b.y) / 2);
       ZOOM.moved += 10; ZOOM.suppress = true;
-    } else if (ZOOM.pts.size === 1 && ZOOM.z > 1.01) {
+    } else if (ZOOM.pts.size === 1 && ZOOM.pan) {
       const dx = cur.x - prev.x, dy = cur.y - prev.y;
       ZOOM.moved += Math.abs(dx) + Math.abs(dy);
       if (ZOOM.moved > 8) { ZOOM.suppress = true; ZOOM.x += dx; ZOOM.y += dy; zoomApply(); }
@@ -135,10 +152,131 @@ function wireZoom() {
   const up = (e) => { ZOOM.pts.delete(e.pointerId); if (ZOOM.pts.size < 2) ZOOM.start = null; };
   sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up); sc.addEventListener('pointerleave', up);
   sc.addEventListener('click', (e) => { if (ZOOM.suppress) { e.stopPropagation(); e.preventDefault(); ZOOM.suppress = false; } }, true);
-  sc.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey || ZOOM.z > 1.01)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
-  let lastTap = 0;
-  sc.addEventListener('dblclick', (e) => { if (e.target.closest('.zoom-ctl')) return; e.preventDefault(); if (ZOOM.z > 1.01) zoomReset(); else zoomAt(2.2, e.clientX, e.clientY); });
-  window.addEventListener('resize', zoomApply);
+  // taps on bare ground (hotspot taps are routed here from the main click handler)
+  sc.addEventListener('click', (e) => { if (e.target.closest('.zoom-ctl, .hs, button')) return; sceneTap(e, null); });
+  sc.addEventListener('dblclick', (e) => e.preventDefault());
+  sc.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey || ZOOM.pan || HUD.full)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
+  window.addEventListener('resize', () => { zoomApply(); closeRing(); });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && HUD.realFs) { HUD.realFs = false; if (HUD.full) setFull(false); } });
+  document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement && HUD.realFs) { HUD.realFs = false; if (HUD.full) setFull(false); } });
+}
+
+/* ---------- single tap acts, double tap opens the action wheel ---------- */
+const TAP = { t: 0, x: 0, y: 0, id: null, timer: null };
+const DOUBLE_MS = 300;
+function sceneTap(e, hsId) {
+  if (!G.S || !G.S.started || G.ui.overlay || G.ui.choice) return;
+  const now = performance.now();
+  const dbl = now - TAP.t < DOUBLE_MS && Math.hypot(e.clientX - TAP.x, e.clientY - TAP.y) < 40;
+  clearTimeout(TAP.timer);
+  if (dbl) { const id = hsId || TAP.id; TAP.t = 0; TAP.id = null; return openRing(e.clientX, e.clientY, id); }
+  const wasOpen = ringOpen();
+  closeRing();
+  TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
+  if (hsId && !wasOpen) TAP.timer = setTimeout(() => { TAP.t = 0; actHotspot(hsId); }, DOUBLE_MS - 40);
+}
+function ringOpen() { const r = $('#ring'); return r && !r.hidden; }
+function closeRing() { const r = $('#ring'); if (r && !r.hidden) { r.hidden = true; r.innerHTML = ''; } }
+function openRing(cx, cy, hsId, sub) {
+  const ring = $('#ring'); if (!ring) return;
+  const S = G.S; const c = cfg();
+  const h = hsId ? hotspots().find((x) => x.id === hsId) : null;
+  const verbs = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act);
+  let petals = []; let title; let list = '';
+  if (sub === 'items') {
+    title = h ? `Use on ${h.name}` : 'Your pack';
+    list = S.inv.length ? S.inv.map((id) => `<button class="ring-row" data-ring="item" data-ring-item="${id}" data-ring-hs="${hsId || ''}">${glyph(item(id))}<span>${esc(item(id).name)}</span></button>`).join('') : '<p class="dim">Your pack is empty.</p>';
+  } else if (sub === 'go') {
+    title = 'Go to';
+    list = exits(room()).map((x) => `<button class="ring-row${test(x.if) ? '' : ' locked'}" data-ring="go" data-ring-to="${x.to}"><span>${esc(x.label)}</span></button>`).join('');
+  } else if (h) {
+    title = h.name;
+    petals = verbs.filter((v) => v.id !== 'use').map((v) => `<button class="petal" data-ring="verb" data-ring-verb="${v.id}" data-ring-hs="${hsId}">${v.label}</button>`);
+    petals.push(`<button class="petal alt" data-ring="sub" data-ring-sub="items" data-ring-hs="${hsId}">Use item…</button>`);
+  } else {
+    title = room().name;
+    petals = verbs.map((v) => `<button class="petal${G.ui.verb === v.id ? ' on' : ''}" data-ring="setverb" data-ring-verb="${v.id}">${v.label}</button>`);
+    petals.push('<button class="petal alt" data-ring="sub" data-ring-sub="go">Go to…</button>');
+    petals.push('<button class="petal alt" data-ring="pack">Pack</button>');
+    if (HUD.full) petals.push(`<button class="petal alt" data-ring="hide">${HUD.hide ? 'Show panels' : 'Hide panels'}</button>`);
+    petals.push(`<button class="petal alt" data-ring="full">${HUD.full ? 'Leave full screen' : 'Full screen'}</button>`);
+  }
+  const vw = window.innerWidth, vh = window.innerHeight;
+  if (list) {
+    ring.className = 'ring-list';
+    ring.innerHTML = `<div class="ring-card"><b>${esc(title)}</b><div class="ring-rows">${list}</div><button class="ring-row back" data-ring="close">Cancel</button></div>`;
+    ring.hidden = false;
+    const card = ring.firstChild; const w = card.offsetWidth, hh = card.offsetHeight;
+    card.style.left = `${Math.max(8, Math.min(vw - w - 8, cx - w / 2))}px`;
+    card.style.top = `${Math.max(8, Math.min(vh - hh - 8, cy - hh / 2))}px`;
+    return;
+  }
+  const n = petals.length;
+  const R = Math.max(78, Math.min(vw, vh) < 500 ? n * 11 : n * 12);
+  const x = Math.max(R + 44, Math.min(vw - R - 44, cx)), y = Math.max(R + 24, Math.min(vh - R - 24, cy));
+  ring.className = 'ring-wheel';
+  ring.innerHTML = `<div class="ring-hub" style="left:${x}px;top:${y}px"><button class="hub" data-ring="close" aria-label="Close">${esc(title)}</button>${petals.map((p, i) => {
+    const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+    return p.replace('class="petal', `style="--dx:${(Math.cos(a) * R).toFixed(1)}px;--dy:${(Math.sin(a) * R).toFixed(1)}px;--i:${i}" class="petal`);
+  }).join('')}</div>`;
+  ring.hidden = false;
+  if (typeof sfx === 'function') sfx('tick');
+}
+function ringAct(t) {
+  const k = t.dataset.ring; const hs = t.dataset.ringHs;
+  const r = t.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const hub = $('#ring .ring-hub'); const hx = hub ? parseFloat(hub.style.left) : cx, hy = hub ? parseFloat(hub.style.top) : cy;
+  if (k === 'close') return closeRing();
+  if (k === 'sub') return openRing(hx, hy, hs || null, t.dataset.ringSub);
+  closeRing();
+  if (k === 'verb') { G.ui.verb = t.dataset.ringVerb; G.ui.sel = null; return actHotspot(hs); }
+  if (k === 'setverb') { G.ui.verb = t.dataset.ringVerb; G.ui.sel = null; return render(); }
+  if (k === 'item') {
+    if (hs) { G.ui.verb = 'use'; G.ui.sel = t.dataset.ringItem; return actHotspot(hs); }
+    return actItem(t.dataset.ringItem);
+  }
+  if (k === 'go') return actExit(t.dataset.ringTo);
+  if (k === 'pack') { HUD.pack = !HUD.pack || !HUD.full; if (!HUD.full) { $('#side').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return hudClasses(); }
+  if (k === 'hide') { HUD.hide = !HUD.hide; return hudClasses(); }
+  if (k === 'full') return setFull(!HUD.full);
+}
+
+/* ---------- full screen with a heads-up display ---------- */
+function hudClasses() {
+  const g = $('#game');
+  g.classList.toggle('immersive', HUD.full);
+  g.classList.toggle('pack-open', HUD.full && HUD.pack);
+  g.classList.toggle('hud-hidden', HUD.full && HUD.hide);
+  document.documentElement.classList.toggle('immersive-on', HUD.full);
+  const b = $('#b-full'); if (b) { b.textContent = HUD.full ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-pressed', HUD.full); }
+  const p = $('#b-pack'); if (p) p.setAttribute('aria-pressed', HUD.pack);
+}
+function setFull(on) {
+  HUD.full = on; HUD.pack = false; HUD.hide = false;
+  closeRing();
+  const de = document.documentElement;
+  if (on) {
+    const req = de.requestFullscreen || de.webkitRequestFullscreen;
+    if (req && !document.fullscreenElement) {
+      try { const pr = req.call(de); HUD.realFs = true; if (pr && pr.catch) pr.catch(() => { HUD.realFs = false; }); } catch (err) { HUD.realFs = false; }
+    }
+  } else if (HUD.realFs) {
+    HUD.realFs = false;
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if (ex && (document.fullscreenElement || document.webkitFullscreenElement)) try { const pr = ex.call(document); if (pr && pr.catch) pr.catch(() => {}); } catch (err) { /* already out */ }
+  }
+  hudClasses();
+  requestAnimationFrame(() => { zoomReset(); setTimeout(zoomReset, 250); });
+  if (on) toast(window.innerWidth < window.innerHeight ? 'Drag to look around. Double-tap for actions. Turn your phone sideways for the wide view.' : 'Drag to look around, pinch to zoom. Double-tap anything for actions.');
+}
+function toast(msg) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.hidden = false; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go');
+  clearTimeout(toast.tm); toast.tm = setTimeout(() => { t.hidden = true; }, 4200);
+}
+function hudMeters() {
+  const S = G.S; const c = cfg();
+  return Object.entries(c.meters).map(([k, m]) => `<span class="hm" title="${esc(k === 'spirit' && (S.act || 1) >= 3 ? 'Presence' : m.label)}"><i class="m-${k}">${meterIcon(k)}</i><b>${S.meters[k]}</b></span>`).join('');
 }
 
 function hintFor(v) {
@@ -273,6 +411,7 @@ function startNew() {
 }
 function wire() {
   wireZoom();
+  $('#ring').addEventListener('click', (e) => { if (e.target.id === 'ring') closeRing(); });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, .hs');
     if (!t) return;
@@ -284,6 +423,8 @@ function wire() {
     if (id === 'z-in') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
+    if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
     if (id === 'b-continue' || id === 'b-load' || id === 'b-retry') {
       const s = loadSave();
@@ -304,12 +445,13 @@ function wire() {
     if (t.hasAttribute('data-close')) { G.ui.overlay = null; return G.S && G.S.started ? render() : renderOverlay(); }
     if (!G.S || !G.S.started || G.ui.overlay) return;
     if (t.dataset.choice !== undefined) return choose(+t.dataset.choice);
+    if (t.dataset.ring) return ringAct(t);
     if (G.ui.choice) return;
     if (t.dataset.verb) { G.ui.verb = t.dataset.verb; G.ui.sel = null; return render(); }
     if (t.dataset.item) return actItem(t.dataset.item);
     if (t.dataset.to) return actExit(t.dataset.to);
     if (id === 'friend') return actFriend();
-    if (t.classList.contains('hs')) return actHotspot(t.dataset.id);
+    if (t.classList.contains('hs')) return sceneTap(e, t.dataset.id);
   });
   document.addEventListener('submit', (e) => {
     if (e.target.id === 'f-name') { e.preventDefault(); setFriendName($('#friend-name').value); }
@@ -322,6 +464,8 @@ function wire() {
     $('#hover').textContent = h ? (G.ui.sel ? `Use ${item(G.ui.sel).name} on ${h.name}` : `${v.label} ${h.name}`) : '';
   });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ringOpen()) { closeRing(); return; }
+    if (e.key === 'Escape' && HUD.full && !G.ui.overlay) { setFull(false); return; }
     if (e.key === 'Escape' && G.ui.overlay && !['death', 'end', 'name', 'intro'].includes(G.ui.overlay.kind)) { G.ui.overlay = null; render(); }
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('hs')) { e.preventDefault(); actHotspot(e.target.dataset.id); }
   });

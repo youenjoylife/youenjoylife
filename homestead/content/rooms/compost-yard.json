@@ -1,0 +1,1736 @@
+{
+  "id": "compost",
+  "name": "Compost Yard",
+  "first": "The compost yard sits just above the garden, where gravity can do some of the hauling. Three wooden bays in a row: one for building a pile, one for the hot pile, one for aging. Off to the side, a low dark heap. A cottonwood has dropped a drift of last fall's leaves against the fence. Straw bales. A scrap pail. A wheelbarrow of fresh goat manure.",
+  "desc": [
+    {
+      "text": "Three bays (building, hot, aging), the finished pile, leaves, straw, scraps, manure, and a bench in the sun."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#ece0c6",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#dbe3d8",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,340 140,240 260,300 420,190 560,280 700,210 860,290 1010,180 1180,270 1330,200 1536,280 1536,460 0,460",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,420 200,320 380,380 620,310 860,390 1100,330 1320,400 1536,340 1536,540 0,540",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "rect": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "fill": "#c4a46a",
+      "r": 0
+    },
+    {
+      "path": "M0 550 Q400 510 800 560 T1536 540 L1536 610 L0 610 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        106,
+        360,
+        28,
+        220
+      ],
+      "fill": "#6a5038",
+      "r": 6
+    },
+    {
+      "ellipse": [
+        120,
+        330,
+        130,
+        110
+      ],
+      "fill": "#7a9452"
+    },
+    {
+      "ellipse": [
+        50,
+        370,
+        80,
+        70
+      ],
+      "fill": "#8aa25e"
+    },
+    {
+      "ellipse": [
+        190,
+        360,
+        80,
+        70
+      ],
+      "fill": "#6e8a4a"
+    },
+    {
+      "rect": [
+        0,
+        410,
+        1536,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        10
+      ],
+      "fill": "#6a4a30",
+      "opacity": 0.7
+    },
+    {
+      "rect": [
+        240,
+        440,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        240,
+        486,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        240,
+        532,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        240,
+        578,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        240,
+        624,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        240,
+        670,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        230,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        480,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        560,
+        440,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        560,
+        486,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        560,
+        532,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        560,
+        578,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        560,
+        624,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        560,
+        670,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        550,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        800,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        880,
+        440,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        880,
+        486,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        880,
+        532,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        880,
+        578,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        880,
+        624,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        880,
+        670,
+        250,
+        22
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        870,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1120,
+        420,
+        20,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "ellipse": [
+        130,
+        640,
+        120,
+        30
+      ],
+      "fill": "#a8743a",
+      "opacity": 0.8
+    },
+    {
+      "ellipse": [
+        90,
+        620,
+        60,
+        20
+      ],
+      "fill": "#8a5a2a"
+    },
+    {
+      "ellipse": [
+        1300,
+        700,
+        170,
+        90
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "ellipse": [
+        1270,
+        660,
+        90,
+        40
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        1310,
+        800,
+        200,
+        90
+      ],
+      "fill": "#d8b860"
+    },
+    {
+      "rect": [
+        1340,
+        760,
+        170,
+        50
+      ],
+      "fill": "#e0c070"
+    },
+    {
+      "line": [
+        1330,
+        820,
+        1500,
+        820
+      ],
+      "stroke": "#b89840",
+      "width": 4
+    },
+    {
+      "rect": [
+        960,
+        860,
+        260,
+        26
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        980,
+        886,
+        16,
+        50
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1184,
+        886,
+        16,
+        50
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "ellipse": [
+        1005,
+        660,
+        110,
+        50
+      ],
+      "fill": "#6a5038"
+    },
+    {
+      "ellipse": [
+        980,
+        640,
+        50,
+        18
+      ],
+      "fill": "#d8d0b0"
+    },
+    {
+      "ellipse": [
+        1040,
+        650,
+        30,
+        12
+      ],
+      "fill": "#c8a040"
+    },
+    {
+      "path": "M0 760 l-8 -26 M0 760 l2 -32 M0 760 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 857 l-8 -26 M211 857 l2 -32 M211 857 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 954 l-8 -26 M422 954 l2 -32 M422 954 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 811 l-8 -26 M633 811 l2 -32 M633 811 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 908 l-8 -26 M844 908 l2 -32 M844 908 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 765 l-8 -26 M1055 765 l2 -32 M1055 765 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 862 l-8 -26 M1266 862 l2 -32 M1266 862 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 959 l-8 -26 M1477 959 l2 -32 M1477 959 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 816 l-8 -26 M152 816 l2 -32 M152 816 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 913 l-8 -26 M363 913 l2 -32 M363 913 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 770 l-8 -26 M574 770 l2 -32 M574 770 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 867 l-8 -26 M785 867 l2 -32 M785 867 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 964 l-8 -26 M996 964 l2 -32 M996 964 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 821 l-8 -26 M1207 821 l2 -32 M1207 821 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 918 l-8 -26 M1418 918 l2 -32 M1418 918 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 775 l-8 -26 M93 775 l2 -32 M93 775 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 872 l-8 -26 M304 872 l2 -32 M304 872 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 969 l-8 -26 M515 969 l2 -32 M515 969 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 826 l-8 -26 M726 826 l2 -32 M726 826 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 923 l-8 -26 M937 923 l2 -32 M937 923 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "if": {
+        "count": [
+          "layers",
+          ">=",
+          1
+        ]
+      },
+      "ellipse": [
+        365,
+        710,
+        110,
+        30
+      ],
+      "fill": "#6a4a28"
+    },
+    {
+      "if": {
+        "count": [
+          "layers",
+          ">=",
+          2
+        ]
+      },
+      "ellipse": [
+        365,
+        670,
+        100,
+        40
+      ],
+      "fill": "#7a5a30"
+    },
+    {
+      "if": {
+        "count": [
+          "layers",
+          ">=",
+          3
+        ]
+      },
+      "ellipse": [
+        365,
+        620,
+        90,
+        50
+      ],
+      "fill": "#5a4026"
+    },
+    {
+      "if": {
+        "flag": "hotPile"
+      },
+      "ellipse": [
+        685,
+        650,
+        115,
+        80
+      ],
+      "fill": "#4a3420"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "hotPile"
+          },
+          {
+            "notFlag": "hotDone"
+          }
+        ]
+      },
+      "path": "M650 560 q-20 -40 10 -70 M700 550 q20 -40 -10 -80 M740 570 q-20 -30 10 -60",
+      "stroke": "#f4ecdb",
+      "width": 8,
+      "opacity": 0.7
+    },
+    {
+      "if": {
+        "flag": "aging"
+      },
+      "ellipse": [
+        1005,
+        610,
+        80,
+        30
+      ],
+      "fill": "#3a2a1c"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "buildbay",
+      "name": "Building Bay",
+      "rect": [
+        230,
+        420,
+        280,
+        330
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "Your pile stands about 3 by 3 by 3 feet. Big enough to heat. It's ready for the hot bay."
+          },
+          {
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                1
+              ]
+            },
+            "text": "Your pile has started, but it's small, well under 3 by 3 by 3 feet. A small pile can't hold its heat."
+          },
+          {
+            "text": "The building bay, empty. A pile starts here, layer by layer: browns and greens."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "It's big enough. Any bigger and you'll be building a mountain. Move it to the hot bay."
+          },
+          {
+            "if": {
+              "not": {
+                "all": [
+                  {
+                    "hasAny": [
+                      "leaves",
+                      "straw"
+                    ]
+                  },
+                  {
+                    "hasAny": [
+                      "scraps",
+                      "manure_bucket"
+                    ]
+                  }
+                ]
+              }
+            },
+            "text": "A layer needs both kinds of material: carbon (browns, like dry leaves and straw) and nitrogen (greens, like kitchen scraps and fresh manure). Gather some of each."
+          },
+          {
+            "text": "You have browns and greens. How do you build this layer?",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How much of each?",
+                  "options": [
+                    {
+                      "text": "Two to three parts carbon to one part nitrogen: a thick layer of leaves and straw, a thinner one of scraps and manure.",
+                      "then": [
+                        {
+                          "if": {
+                            "count": [
+                              "layers",
+                              ">=",
+                              2
+                            ]
+                          },
+                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "do": [
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "compost_ratio"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "do": [
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Half and half. Equal parts browns and greens.",
+                      "then": [
+                        {
+                          "if": {
+                            "count": [
+                              "layers",
+                              ">=",
+                              2
+                            ]
+                          },
+                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "do": [
+                            {
+                              "set": "tooGreen"
+                            },
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "compost_ratio"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "do": [
+                            {
+                              "set": "tooGreen"
+                            },
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Mostly scraps and manure. The greens are what make the heat, right?",
+                      "then": [
+                        {
+                          "if": {
+                            "count": [
+                              "layers",
+                              ">=",
+                              2
+                            ]
+                          },
+                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "do": [
+                            {
+                              "set": "tooGreen"
+                            },
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "compost_ratio"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "do": [
+                            {
+                              "set": "tooGreen"
+                            },
+                            {
+                              "inc": "layers"
+                            },
+                            {
+                              "take": [
+                                "leaves",
+                                "straw",
+                                "scraps"
+                              ]
+                            },
+                            {
+                              "swapIf": [
+                                "manure_bucket",
+                                "bucket"
+                              ]
+                            },
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "pitchfork",
+            "if": {
+              "flag": "hotPile"
+            },
+            "text": "The hot bay is already full. One hot pile at a time."
+          },
+          {
+            "with": "pitchfork",
+            "if": {
+              "count": [
+                "layers",
+                "<",
+                1
+              ]
+            },
+            "text": "There's nothing here to move."
+          },
+          {
+            "with": "pitchfork",
+            "if": {
+              "count": [
+                "layers",
+                "<",
+                3
+              ]
+            },
+            "text": "{Friend} puts a hand on the fork. \"Too small. Under 3 by 3 by 3 feet, a pile can't hold its heat. Build it up first.\""
+          },
+          {
+            "with": "pitchfork",
+            "if": {
+              "friend": false
+            },
+            "text": "Moving a whole pile is a two-person job."
+          },
+          {
+            "with": "pitchfork",
+            "text": "You and {friend} fork the whole pile into the hot bay, fluffing it as you go. It settles with a sigh. In a day or two it'll be steaming.",
+            "do": [
+              {
+                "set": "hotPile"
+              },
+              {
+                "reset": "layers"
+              },
+              {
+                "mark": [
+                  "hotStart",
+                  "lastTurn"
+                ]
+              },
+              {
+                "reset": "turns"
+              },
+              {
+                "clock": 1
+              }
+            ]
+          },
+          {
+            "with": "leaves",
+            "text": "Use Make on the bay to build a layer. You'll want greens with your browns."
+          },
+          {
+            "with": "scraps",
+            "text": "Use Make on the bay to build a layer. You'll want browns with your greens."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hotbay",
+      "name": "Hot Bay",
+      "rect": [
+        550,
+        420,
+        280,
+        330
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "hotPile"
+            },
+            "text": "The hot bay, empty, waiting for a pile big enough to cook."
+          },
+          {
+            "if": {
+              "flag": "hotDone"
+            },
+            "text": "Cooling and settling, darker and finer every day. Almost ready for the aging bay."
+          },
+          {
+            "if": {
+              "flag": "tooGreen"
+            },
+            "text": "An eye-watering smell of ammonia rolls off the pile. Too much nitrogen. It needs dry straw between the layers and a good turn."
+          },
+          {
+            "if": {
+              "elapsed": [
+                "lastTurn",
+                4
+              ]
+            },
+            "text": "Even from here: rotten eggs. The pile has gone anaerobic, starved of air. Turn it immediately.",
+            "do": [
+              {
+                "set": "anaerobic"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notElapsed": [
+                "hotStart",
+                1
+              ]
+            },
+            "text": "Freshly built. Give it a day or two to heat up."
+          },
+          {
+            "text": "Steam curls off the top in the cool air. You can feel the warmth from a step away. The pile is working."
+          }
+        ],
+        "use": [
+          {
+            "with": "thermometer",
+            "if": {
+              "notFlag": "hotPile"
+            },
+            "text": "There's nothing in the bay to measure."
+          },
+          {
+            "with": "thermometer",
+            "if": {
+              "notElapsed": [
+                "hotStart",
+                1
+              ]
+            },
+            "text": "You push the probe in. The needle barely moves. It hasn't had time to heat yet."
+          },
+          {
+            "with": "thermometer",
+            "if": {
+              "flag": "hotDone"
+            },
+            "text": "The needle settles lower than before. The hot phase is winding down."
+          },
+          {
+            "with": "thermometer",
+            "text": "You push the probe deep into the middle. The needle swings up and settles at 148°F. Between 130 and 160°F, hot enough to kill weed seeds and pathogens.",
+            "do": [
+              {
+                "skill": "compost_heat"
+              },
+              {
+                "set": "tempChecked"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "hotPile"
+            },
+            "text": "There's nothing in the hot bay to turn.",
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "You try to turn the hot pile alone. It's heavy, steaming and stubborn. This is a two-person job.",
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hotDone"
+                },
+                {
+                  "elapsed": [
+                    "hotDoneAt",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "The pile has done its hot work: cooler now, settled, darker. You and {friend} fork it over into the aging bay to finish slowly.",
+            "do": [
+              {
+                "unset": [
+                  "hotPile",
+                  "hotDone"
+                ]
+              },
+              {
+                "set": "aging"
+              },
+              {
+                "mark": "agingStart"
+              },
+              {
+                "clock": 1
+              }
+            ],
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "flag": "hotDone"
+            },
+            "text": "It's still cooling down after its last turn. Give it a little longer before it goes to the aging bay.",
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tooGreen"
+                },
+                {
+                  "has": "straw"
+                }
+              ]
+            },
+            "text": "You and {friend} turn the pile, tucking dry straw between the layers as you go. The sharp ammonia smell fades to something earthy. Too much nitrogen, balanced with carbon.",
+            "do": [
+              {
+                "unset": "tooGreen"
+              },
+              {
+                "take": "straw"
+              },
+              {
+                "inc": "turns"
+              },
+              {
+                "mark": "lastTurn"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": [
+                  "compost_smell",
+                  "compost_turn"
+                ]
+              }
+            ],
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "flag": "tooGreen"
+            },
+            "text": "You turn it, eyes watering. The ammonia smell is still there. Turning alone won't fix it. It needs dry straw tucked between the layers.",
+            "do": [
+              {
+                "mark": "lastTurn"
+              },
+              {
+                "clock": 1
+              }
+            ],
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "any": [
+                {
+                  "flag": "anaerobic"
+                },
+                {
+                  "elapsed": [
+                    "lastTurn",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "The first forkful releases a smell like rotten eggs. The pile sat too long without air and went anaerobic. You and {friend} turn it immediately, fluffing every forkful. Within a day the smell is gone and the heat comes back.",
+            "do": [
+              {
+                "unset": "anaerobic"
+              },
+              {
+                "inc": "turns"
+              },
+              {
+                "mark": "lastTurn"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": [
+                  "compost_smell",
+                  "compost_turn"
+                ]
+              }
+            ],
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "notElapsed": [
+                "lastTurn",
+                2.5
+              ]
+            },
+            "text": "{Friend} leans on the fork. \"We just turned it. Give it a few more days to heat back up. Every 5 to 7 days while it's hot.\"",
+            "with": "pitchfork"
+          },
+          {
+            "if": {
+              "count": [
+                "turns",
+                ">=",
+                2
+              ]
+            },
+            "text": "You turn it a third time, outside to the middle, middle to the outside. The pile steams one last time and slumps, darker and finer. It's past its hottest. Soon it can go to the aging bay.",
+            "do": [
+              {
+                "inc": "turns"
+              },
+              {
+                "set": "hotDone"
+              },
+              {
+                "mark": "hotDoneAt"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_turn"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "with": "pitchfork"
+          },
+          {
+            "text": "You and {friend} turn the pile, outside to the middle and middle to the outside, steam rising around you. The heat comes back within a day.",
+            "do": [
+              {
+                "inc": "turns"
+              },
+              {
+                "mark": "lastTurn"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_turn"
+              }
+            ],
+            "with": "pitchfork"
+          }
+        ],
+        "make": "Use the pitchfork on the hot pile to turn it."
+      }
+    },
+    {
+      "id": "agebay",
+      "name": "Aging Bay",
+      "rect": [
+        870,
+        420,
+        280,
+        330
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "aging"
+                },
+                {
+                  "elapsed": [
+                    "agingStart",
+                    10
+                  ]
+                }
+              ]
+            },
+            "text": "Your own pile has gone dark, crumbly and earthy. Nothing in it you could name. You made this, the two of you.",
+            "do": [
+              {
+                "set": "ownCompost"
+              },
+              {
+                "skill": "compost_finished"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "aging"
+            },
+            "text": "The old keeper's batch, with yours beside it, aging slowly. Yours still shows bits of straw and eggshell. Not finished."
+          },
+          {
+            "text": "The old keeper's batch, half broken down. Still warm. You can still see eggshells, corn husks and the ghost of a cabbage. It's on its way, but not finished."
+          }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You lift a forkful. Eggshells. A corn husk. This isn't finished. The test for finished compost is dark, crumbly, earthy, with no recognizable original material. Look elsewhere."
+          }
+        ],
+        "take": "It isn't finished. You can still see what it used to be."
+      }
+    },
+    {
+      "id": "finished",
+      "name": "Finished Pile",
+      "rect": [
+        1130,
+        600,
+        340,
+        200
+      ],
+      "actions": {
+        "look": {
+          "text": "A low, dark heap. You take a handful: crumbly, cool, smelling like the forest floor after rain. Nothing in it you could name. This is finished compost.",
+          "do": [
+            {
+              "skill": "compost_finished"
+            }
+          ]
+        },
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You fill the bucket with finished compost. It's heavy, and worth every pound.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "compost_bucket"
+                ]
+              },
+              {
+                "skill": "compost_finished"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "compost_bucket",
+            "text": "Your bucket's already full."
+          }
+        ],
+        "take": "With your bare hands? You'd want the bucket for this.",
+        "eat": "It smells good enough to eat. It is not good enough to eat."
+      }
+    },
+    {
+      "id": "leaves",
+      "name": "Drift of Leaves",
+      "rect": [
+        0,
+        560,
+        280,
+        120
+      ],
+      "actions": {
+        "look": "Last fall's cottonwood leaves, brown and dry, drifted against the fence. Carbon. The browns.",
+        "take": [
+          {
+            "if": {
+              "has": "leaves"
+            },
+            "text": "You've already got an armful."
+          },
+          {
+            "text": "You gather a big crackling armful.",
+            "do": [
+              {
+                "give": "leaves"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "straw",
+      "name": "Straw Bales",
+      "rect": [
+        1300,
+        750,
+        236,
+        150
+      ],
+      "actions": {
+        "look": "Bales of dry straw. Carbon, the browns, and the fix for a pile that smells of ammonia.",
+        "take": [
+          {
+            "if": {
+              "has": "straw"
+            },
+            "text": "You've got a flake already."
+          },
+          {
+            "text": "You pull a flake of straw off the open bale.",
+            "do": [
+              {
+                "give": "straw"
+              }
+            ]
+          }
+        ],
+        "speak": "You tell the straw it has a very important job ahead of it. The straw rustles in the wind, possibly in agreement."
+      }
+    },
+    {
+      "id": "pail",
+      "name": "Scrap Pail",
+      "rect": [
+        120,
+        760,
+        150,
+        130
+      ],
+      "art": [
+        {
+          "poly": "130,780 250,780 236,880 144,880",
+          "fill": "#8a8a7a"
+        },
+        {
+          "circle": [
+            170,
+            778,
+            14
+          ],
+          "fill": "#c86a3a"
+        },
+        {
+          "circle": [
+            205,
+            774,
+            12
+          ],
+          "fill": "#9ac25a"
+        }
+      ],
+      "actions": {
+        "look": "A lidded pail of kitchen scraps: peels, cores, coffee grounds. Nitrogen. The greens.",
+        "open": "You lift the lid. Peels, cores, coffee grounds, a heel of bread. Nitrogen.",
+        "take": [
+          {
+            "if": {
+              "has": "scraps"
+            },
+            "text": "You've got scraps already."
+          },
+          {
+            "text": "You scoop out an armload of kitchen scraps.",
+            "do": [
+              {
+                "give": "scraps"
+              }
+            ]
+          }
+        ],
+        "eat": "There's half an apple on top. {Friend} catches your eye. You leave it for the pile."
+      }
+    },
+    {
+      "id": "barrow",
+      "name": "Manure Barrow",
+      "rect": [
+        480,
+        790,
+        320,
+        150
+      ],
+      "art": [
+        {
+          "poly": "500,820 760,820 730,900 530,900",
+          "fill": "#5a6a7a"
+        },
+        {
+          "ellipse": [
+            630,
+            815,
+            120,
+            26
+          ],
+          "fill": "#4a3420"
+        },
+        {
+          "circle": [
+            770,
+            920,
+            26
+          ],
+          "fill": "#3a3a3a"
+        },
+        {
+          "line": [
+            500,
+            840,
+            450,
+            920
+          ],
+          "stroke": "#6a4a30",
+          "width": 10
+        }
+      ],
+      "actions": {
+        "look": "A wheelbarrow of fresh goat manure, still warm. The neighbor's goats left you a gift before the quiet came. Nitrogen. The greens. Rich, and not for the beds until it's been through a hot pile.",
+        "take": "With your hands? Bold. Bring a bucket.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You shovel a bucketful of fresh manure. It's heavy.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "manure_bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "You'll want a bucket for this."
+          }
+        ],
+        "eat": "No. The goats would be embarrassed for you.",
+        "speak": "You thank the absent goats. Somewhere, a goat is not listening."
+      }
+    },
+    {
+      "id": "fork",
+      "name": "Pitchfork",
+      "rect": [
+        820,
+        460,
+        60,
+        300
+      ],
+      "if": {
+        "notFlag": "tookFork"
+      },
+      "art": [
+        {
+          "line": [
+            850,
+            470,
+            850,
+            760
+          ],
+          "stroke": "#7a6048",
+          "width": 10
+        },
+        {
+          "path": "M830 470 V420 M850 470 V420 M870 470 V420 M830 470 H870",
+          "stroke": "#8a8a8a",
+          "width": 6
+        }
+      ],
+      "actions": {
+        "look": "A long-handled pitchfork leaning against the hot bay, the tines worn bright.",
+        "take": {
+          "text": "You take the pitchfork. It's an awkward thing to carry: two slots' worth.",
+          "do": [
+            {
+              "set": "tookFork"
+            },
+            {
+              "give": "pitchfork"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bench",
+      "name": "Bench",
+      "rect": [
+        950,
+        840,
+        280,
+        110
+      ],
+      "actions": {
+        "look": "A weathered bench in the sun, facing the hills. A good place to let time do some of the work.",
+        "use": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "Sit awhile?",
+                "options": [
+                  {
+                    "text": "Sit a day or two, and watch the light move across the hills.",
+                    "then": [
+                      {
+                        "if": {
+                          "friend": true
+                        },
+                        "text": "You and {friend} sit and talk about nothing much. The days slip by easy.",
+                        "do": [
+                          {
+                            "clock": 1
+                          },
+                          {
+                            "meter": {
+                              "spirit": 1
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "text": "You sit with your thoughts. The days slip by.",
+                        "do": [
+                          {
+                            "clock": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Let a week go by. Weed, mend, rest, wait.",
+                    "then": [
+                      {
+                        "text": "A week of small chores and long evenings. The season moves on.",
+                        "do": [
+                          {
+                            "clock": 3.5
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Not now.",
+                    "then": [
+                      {
+                        "text": "There's work to do."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "speak": "You tell the bench it's doing great work. It's a bench. It is."
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "gate",
+      "label": "Down to the gate"
+    },
+    {
+      "to": "garden",
+      "label": "Down to the garden"
+    }
+  ],
+  "friend": [
+    {
+      "if": {
+        "notFlag": "gotThermo"
+      },
+      "text": "\"Here, I brought this from my place.\" {Friend} hands you a compost thermometer. \"You can't see what a pile's doing inside. This can.\"",
+      "do": [
+        {
+          "set": "gotThermo"
+        },
+        {
+          "give": "thermometer"
+        }
+      ]
+    },
+    {
+      "text": "\"Browns and greens. Two or three parts carbon to one of nitrogen. Leaves and straw to scraps and manure.\""
+    },
+    {
+      "text": "\"It's got to be at least 3 by 3 by 3 feet before it'll really cook. And then it gets hot, 130 to 160. Hot enough to kill weed seeds.\""
+    },
+    {
+      "text": "\"If it smells like ammonia, it wants straw. If it smells like rotten eggs, it wants air, right now.\""
+    },
+    {
+      "text": "\"Turning a hot pile is the best workout I know. Also the best conversation.\""
+    }
+  ]
+}

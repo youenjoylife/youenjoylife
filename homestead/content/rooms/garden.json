@@ -1,0 +1,2113 @@
+{
+  "id": "garden",
+  "name": "The Garden",
+  "first": "The garden steps down the slope in raised beds, framed with old timbers. A glass-lidded cold frame. A table in the open for hardening off. A potting shed with a seed shelf and a dark corner. A rain barrel. Beyond the fence, the Flatirons lean against the sky like books on a shelf.",
+  "desc": [
+    {
+      "if": {
+        "phase": "First Frost"
+      },
+      "text": "Frost on everything. The garden is done for the year."
+    },
+    {
+      "text": "Raised beds, the cold frame, the hardening-off table, the potting shed, the potato patch, the onion bed and the squash vines."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#eee3c8",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#dbe5dc",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,330 140,230 260,290 420,180 560,270 700,200 860,280 1010,170 1180,260 1330,190 1536,270 1536,450 0,450",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,410 200,310 380,370 620,300 860,380 1100,320 1320,390 1536,330 1536,530 0,530",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "poly": "1200,410 1240,220 1295,410",
+      "fill": "#b0674a",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1270,410 1310,238 1365,410",
+      "fill": "#9c5a40",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1340,410 1380,256 1435,410",
+      "fill": "#b97a58",
+      "opacity": 0.9
+    },
+    {
+      "rect": [
+        0,
+        500,
+        1536,
+        524
+      ],
+      "fill": "#b89a62",
+      "r": 0
+    },
+    {
+      "path": "M0 530 Q400 490 800 540 T1536 520 L1536 590 L0 590 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        1180,
+        300,
+        300,
+        260
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "poly": "1160,304 1330,220 1500,304",
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        1200,
+        360,
+        110,
+        200
+      ],
+      "fill": "#3a2a1c"
+    },
+    {
+      "rect": [
+        1330,
+        360,
+        130,
+        18
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1330,
+        410,
+        130,
+        18
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1345,
+        330,
+        30,
+        30
+      ],
+      "fill": "#b4683a"
+    },
+    {
+      "rect": [
+        1390,
+        340,
+        26,
+        20
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "rect": [
+        1425,
+        385,
+        28,
+        25
+      ],
+      "fill": "#b4683a"
+    },
+    {
+      "rect": [
+        1080,
+        470,
+        80,
+        110
+      ],
+      "fill": "#5a6a7a",
+      "r": 20
+    },
+    {
+      "rect": [
+        330,
+        600,
+        300,
+        70
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        340,
+        610,
+        280,
+        30
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        700,
+        600,
+        300,
+        70
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        710,
+        610,
+        280,
+        30
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        330,
+        760,
+        300,
+        70
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        340,
+        770,
+        280,
+        30
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        700,
+        760,
+        300,
+        70
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        710,
+        770,
+        280,
+        30
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        60,
+        640,
+        220,
+        120
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "poly": "60,640 280,640 280,600 60,660",
+      "fill": "#cfe2e8",
+      "opacity": 0.7
+    },
+    {
+      "rect": [
+        1080,
+        720,
+        260,
+        18
+      ],
+      "fill": "#7a5034"
+    },
+    {
+      "rect": [
+        1095,
+        738,
+        14,
+        90
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1310,
+        738,
+        14,
+        90
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        60,
+        860,
+        220,
+        120
+      ],
+      "fill": "#6a4a2e"
+    },
+    {
+      "rect": [
+        1080,
+        880,
+        330,
+        100
+      ],
+      "fill": "#6a4a2e"
+    },
+    {
+      "if": {
+        "flag": "cfOpen"
+      },
+      "poly": "60,640 280,640 300,540 80,560",
+      "fill": "#cfe2e8",
+      "opacity": 0.6
+    },
+    {
+      "if": {
+        "notFlag": "gotSeedlings"
+      },
+      "group": [
+        {
+          "rect": [
+            80,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "rect": [
+            110,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "rect": [
+            140,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "rect": [
+            170,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "rect": [
+            200,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        },
+        {
+          "rect": [
+            230,
+            660,
+            6,
+            30
+          ],
+          "fill": "#6a9a4a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "hardening"
+      },
+      "group": [
+        {
+          "rect": [
+            1100,
+            680,
+            26,
+            40
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "rect": [
+            1140,
+            680,
+            26,
+            40
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "rect": [
+            1180,
+            680,
+            26,
+            40
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "rect": [
+            1220,
+            680,
+            26,
+            40
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "rect": [
+            1260,
+            680,
+            26,
+            40
+          ],
+          "fill": "#b4683a"
+        },
+        {
+          "ellipse": [
+            1113,
+            676,
+            18,
+            10
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            1153,
+            676,
+            18,
+            10
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            1193,
+            676,
+            18,
+            10
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            1233,
+            676,
+            18,
+            10
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            1273,
+            676,
+            18,
+            10
+          ],
+          "fill": "#4a8a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "tomatoesPlanted"
+      },
+      "group": [
+        {
+          "rect": [
+            350,
+            560,
+            6,
+            60
+          ],
+          "fill": "#3f7a2a"
+        },
+        {
+          "rect": [
+            400,
+            560,
+            6,
+            60
+          ],
+          "fill": "#3f7a2a"
+        },
+        {
+          "rect": [
+            450,
+            560,
+            6,
+            60
+          ],
+          "fill": "#3f7a2a"
+        },
+        {
+          "rect": [
+            500,
+            560,
+            6,
+            60
+          ],
+          "fill": "#3f7a2a"
+        },
+        {
+          "rect": [
+            550,
+            560,
+            6,
+            60
+          ],
+          "fill": "#3f7a2a"
+        },
+        {
+          "ellipse": [
+            353,
+            560,
+            20,
+            14
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            403,
+            560,
+            20,
+            14
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            453,
+            560,
+            20,
+            14
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            503,
+            560,
+            20,
+            14
+          ],
+          "fill": "#4a8a3a"
+        },
+        {
+          "ellipse": [
+            553,
+            560,
+            20,
+            14
+          ],
+          "fill": "#4a8a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "tomatoesPicked"
+          }
+        ]
+      },
+      "group": [
+        {
+          "circle": [
+            360,
+            585,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            410,
+            585,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            460,
+            585,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            510,
+            585,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            560,
+            585,
+            9
+          ],
+          "fill": "#c8402a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "bedsAmended"
+      },
+      "group": [
+        {
+          "rect": [
+            340,
+            610,
+            280,
+            20
+          ],
+          "fill": "#2a1c12"
+        },
+        {
+          "rect": [
+            710,
+            610,
+            280,
+            20
+          ],
+          "fill": "#2a1c12"
+        }
+      ]
+    },
+    {
+      "if": {
+        "notFlag": "dugPotatoes"
+      },
+      "group": [
+        {
+          "ellipse": [
+            90,
+            880,
+            16,
+            12
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            130,
+            880,
+            16,
+            12
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            170,
+            880,
+            16,
+            12
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            210,
+            880,
+            16,
+            12
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            250,
+            880,
+            16,
+            12
+          ],
+          "fill": "#4a7a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "notFlag": "pulledOnions"
+      },
+      "group": [
+        {
+          "path": "M720 780 l-6 -34 M720 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M756 780 l-6 -34 M756 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M792 780 l-6 -34 M792 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M828 780 l-6 -34 M828 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M864 780 l-6 -34 M864 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M900 780 l-6 -34 M900 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        },
+        {
+          "path": "M936 780 l-6 -34 M936 780 l6 -34",
+          "stroke": "#6a9a4a",
+          "width": 4
+        }
+      ]
+    },
+    {
+      "if": {
+        "notFlag": "squashIn"
+      },
+      "group": [
+        {
+          "ellipse": [
+            1130,
+            920,
+            40,
+            26
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            1210,
+            920,
+            40,
+            26
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            1290,
+            920,
+            40,
+            26
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "ellipse": [
+            1370,
+            920,
+            40,
+            26
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "if": {
+            "phase": "Late Summer"
+          },
+          "ellipse": [
+            1170,
+            940,
+            26,
+            18
+          ],
+          "fill": "#d08a3a"
+        },
+        {
+          "if": {
+            "phase": "Late Summer"
+          },
+          "ellipse": [
+            1300,
+            935,
+            24,
+            17
+          ],
+          "fill": "#d8a04a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "garlicPlanted"
+      },
+      "group": [
+        {
+          "circle": [
+            360,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        },
+        {
+          "circle": [
+            406,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        },
+        {
+          "circle": [
+            452,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        },
+        {
+          "circle": [
+            498,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        },
+        {
+          "circle": [
+            544,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        },
+        {
+          "circle": [
+            590,
+            790,
+            6
+          ],
+          "fill": "#efe6d8"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phase": "First Frost"
+      },
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e8f0f8",
+      "opacity": 0.35,
+      "r": 0
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "coldframe",
+      "name": "Cold Frame",
+      "rect": [
+        50,
+        560,
+        250,
+        210
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "gotSeedlings"
+            },
+            "text": "A wooden box with an old window for a lid, trapping the sun. Inside, a flat of tomato seedlings the old keeper started. They're crowded and a little leggy, roots pressing at the cells."
+          },
+          {
+            "text": "The cold frame, empty now. Its glass lid catches the sun."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "cfOpen"
+            },
+            "text": "It's already propped open."
+          },
+          {
+            "text": "You prop the glass lid open. Warm, green-smelling air spills out.",
+            "do": [
+              {
+                "set": "cfOpen"
+              }
+            ]
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "flag": "cfOpen"
+            },
+            "text": "You lower the lid. The cold frame holds the day's warmth for the night ahead.",
+            "do": [
+              {
+                "unset": "cfOpen"
+              }
+            ]
+          },
+          {
+            "text": "It's already closed."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "gotSeedlings"
+            },
+            "text": "There's nothing left inside."
+          },
+          {
+            "if": {
+              "notFlag": "cfOpen"
+            },
+            "text": "The lid's closed. Open it first."
+          },
+          {
+            "text": "You lift out the flat of tomato seedlings. Crowded. They need more room before anything else.",
+            "do": [
+              {
+                "set": "gotSeedlings"
+              },
+              {
+                "give": "seedlings"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "shelf",
+      "name": "Seed Shelf",
+      "rect": [
+        1320,
+        320,
+        160,
+        120
+      ],
+      "actions": {
+        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in the old keeper's handwriting, and braids of seed garlic hanging from a nail.",
+        "take": [
+          {
+            "if": {
+              "notFlag": "gotPots"
+            },
+            "text": "You take the stack of bigger pots.",
+            "do": [
+              {
+                "set": "gotPots"
+              },
+              {
+                "give": "pots"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "gotGarlic"
+            },
+            "text": "You take a braid of seed garlic. Fat bulbs from last year's best. These are for planting.",
+            "do": [
+              {
+                "set": "gotGarlic"
+              },
+              {
+                "give": "garlic"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "garlicLost"
+                },
+                {
+                  "notFlag": "gotGarlic2"
+                }
+              ]
+            },
+            "text": "You take the last braid of seed garlic. Better make these count.",
+            "do": [
+              {
+                "set": "gotGarlic2"
+              },
+              {
+                "give": "garlic"
+              }
+            ]
+          },
+          {
+            "text": "Jars of saved seed for next year. You leave them be."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bench",
+      "name": "Potting Bench",
+      "rect": [
+        1190,
+        440,
+        130,
+        120
+      ],
+      "actions": {
+        "look": "A potting bench under the shed roof, dark with old soil.",
+        "make": [
+          {
+            "if": {
+              "has": [
+                "seedlings",
+                "pots",
+                "compost_bucket"
+              ]
+            },
+            "text": "You tip each seedling out of its cramped cell, set it deeper in a bigger pot with a handful of finished compost, and firm it in. Bumping up: more room for roots, a sturdier stem.",
+            "do": [
+              {
+                "take": [
+                  "seedlings",
+                  "pots"
+                ]
+              },
+              {
+                "give": "bumped"
+              },
+              {
+                "clock": 1
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": [
+                "seedlings",
+                "pots"
+              ]
+            },
+            "text": "Seedlings, pots... and something good to pot them into. Finished compost, from the compost yard."
+          },
+          {
+            "if": {
+              "has": "seedlings"
+            },
+            "text": "The seedlings need bigger pots. There are some on the seed shelf."
+          },
+          {
+            "text": "Bring seedlings, pots and compost here to bump them up."
+          }
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "name": "Hardening-Off Table",
+      "rect": [
+        1070,
+        650,
+        280,
+        190
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hardening"
+                },
+                {
+                  "elapsed": [
+                    "hardenStart",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "The tomatoes have thickened up: darker leaves, sturdier stems. They've learned the wind and the sun. Ready to come off the table."
+          },
+          {
+            "if": {
+              "flag": "hardening"
+            },
+            "text": "Your tomatoes, learning the outdoors a little at a time. Not yet."
+          },
+          {
+            "text": "A table in the open, where sheltered seedlings learn the wind and sun before they go into the ground."
+          }
+        ],
+        "use": [
+          {
+            "with": "bumped",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How do you harden them off?",
+                  "options": [
+                    {
+                      "text": "A little longer outside each day, and back under cover at night.",
+                      "then": [
+                        {
+                          "text": "You set them out for a short while and bring them in again. Each day a little longer. It's patient work.",
+                          "do": [
+                            {
+                              "take": "bumped"
+                            },
+                            {
+                              "set": "hardening"
+                            },
+                            {
+                              "mark": "hardenStart"
+                            },
+                            {
+                              "clock": 0.5
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Just leave them out day and night from the start. Tough love.",
+                      "then": [
+                        {
+                          "text": "By evening the leaves are pale and scorched, and the stems are limp. Plants that have only known shelter can't take the full sun and wind all at once. They pull through, barely, but you've lost days. Start again: a little at a time.",
+                          "do": [
+                            {
+                              "clock": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "with": "seedlings",
+            "text": "They're still crowded in their cells. Bump them up into bigger pots first."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hardening"
+                },
+                {
+                  "elapsed": [
+                    "hardenStart",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You gather up the hardened tomatoes.",
+            "do": [
+              {
+                "unset": "hardening"
+              },
+              {
+                "set": "hardened_done"
+              },
+              {
+                "give": "hardened"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "hardening"
+            },
+            "text": "Not yet. They need more days of getting used to the world."
+          },
+          {
+            "text": "Nothing on the table."
+          }
+        ]
+      }
+    },
+    {
+      "id": "beds",
+      "name": "Raised Beds",
+      "rect": [
+        320,
+        540,
+        690,
+        150
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                }
+              ]
+            },
+            "text": "The tomatoes are heavy with fruit, red and splitting at the shoulders. Time to pick."
+          },
+          {
+            "if": {
+              "flag": "tomatoesPlanted"
+            },
+            "text": "Your tomatoes, rooting in and reaching up."
+          },
+          {
+            "if": {
+              "flag": "bedsAmended"
+            },
+            "text": "Beds dressed with dark compost, ready for planting.",
+            "do": [
+              {
+                "skill": "site"
+              }
+            ]
+          },
+          {
+            "text": "Raised beds of pale, tight soil. The ground here is alkaline, and it's hungry for organic matter.",
+            "do": [
+              {
+                "skill": "site"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "compost_bucket",
+            "if": {
+              "flag": "bedsAmended"
+            },
+            "text": "The beds have their compost already."
+          },
+          {
+            "with": "compost_bucket",
+            "text": "You spread the finished compost over the beds and work it into the top of the soil. Dark on pale.",
+            "do": [
+              {
+                "set": "bedsAmended"
+              },
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "manure_bucket",
+            "text": "You start to fling raw manure across the beds... and {friend} catches your arm. Too late for one bed: it'll need weeks before anything tender can go in there, and every weed seed that goat ate is now your problem. Raw manure goes through the hot pile first.",
+            "do": [
+              {
+                "swap": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "skill": "raw_manure"
+              }
+            ]
+          },
+          {
+            "with": "hardened",
+            "if": {
+              "before": "Early Summer"
+            },
+            "do": [
+              {
+                "die": "frost_tomatoes"
+              }
+            ]
+          },
+          {
+            "with": "hardened",
+            "if": {
+              "flag": "bedsAmended"
+            },
+            "text": "You set each tomato deep in the composted bed and firm the soil around it. Seed starting, bumping up, hardening off, transplanting: done, and in the right order. The late frost is behind you.",
+            "do": [
+              {
+                "take": "hardened"
+              },
+              {
+                "set": "tomatoesPlanted"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": [
+                  "seed_sequence",
+                  "site"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "hardened",
+            "text": "You plant them into the bare, pale soil. They'll grow, but this ground is hungry. Finished compost would have given them a better start.",
+            "do": [
+              {
+                "take": "hardened"
+              },
+              {
+                "set": [
+                  "tomatoesPlanted",
+                  "poorBeds"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "seed_sequence"
+              }
+            ]
+          },
+          {
+            "with": "bumped",
+            "text": "They've only known shelter. Straight into the ground, they'd sulk and stall. Harden them off first, on the table in the open."
+          },
+          {
+            "with": "seedlings",
+            "text": "Straight from a crowded flat? Bump them up into bigger pots first, then harden them off."
+          },
+          {
+            "with": "garlic",
+            "text": "The garlic bed is the cleared corner below, by the onions."
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "flag": "tomatoesPlanted"
+            },
+            "text": "You water in the transplants slowly, at the base.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "wateredIn"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                },
+                {
+                  "flag": "poorBeds"
+                }
+              ]
+            },
+            "text": "You pick what there is. A modest harvest from hungry soil.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                }
+              ]
+            },
+            "text": "Basket after basket. The compost paid you back.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "tomatoesPlanted"
+            },
+            "text": "Nothing ready to pick yet."
+          },
+          {
+            "text": "Nothing growing here yet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "garlicbed",
+      "name": "Garlic Bed",
+      "rect": [
+        320,
+        700,
+        330,
+        150
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "garlicPlanted"
+            },
+            "text": "Garlic tucked in for the winter. Next summer's harvest is already underground."
+          },
+          {
+            "text": "A cleared bed, waiting. The old keeper's stake reads: GARLIC."
+          }
+        ],
+        "use": [
+          {
+            "with": "thermometer",
+            "if": {
+              "phase": "Early Fall"
+            },
+            "text": "You push the probe into the soil: 57°F. Below 60. The soil has cooled enough for garlic.",
+            "do": [
+              {
+                "set": "soilCool"
+              }
+            ]
+          },
+          {
+            "with": "thermometer",
+            "text": "You push the probe into the soil: 71°F. Much too warm for garlic.",
+            "do": [
+              {
+                "set": "soilWarmSeen"
+              }
+            ]
+          },
+          {
+            "with": "garlic",
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "You plant the cloves into warm summer soil. Within weeks they sprout, sulk and wither in the heat. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
+            "do": [
+              {
+                "take": "garlic"
+              },
+              {
+                "set": "garlicLost"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "garlic"
+              }
+            ]
+          },
+          {
+            "with": "garlic",
+            "if": {
+              "notFlag": "soilCool"
+            },
+            "text": "{Friend}: \"Check the soil first. It needs to be below 60°F.\" The compost thermometer will do."
+          },
+          {
+            "with": "garlic",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How deep, and how far apart?",
+                  "options": [
+                    {
+                      "text": "Two to three inches deep, about six inches apart, pointy end up.",
+                      "then": [
+                        {
+                          "text": "You and {friend} work down the bed, clove after clove. Two to three inches deep, about six inches apart. The soil closes over them. Next summer is in the ground.",
+                          "do": [
+                            {
+                              "take": "garlic"
+                            },
+                            {
+                              "set": "garlicPlanted"
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "garlic"
+                            },
+                            {
+                              "meter": {
+                                "food": 1,
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Just under the surface, cloves touching. Save space.",
+                      "then": [
+                        {
+                          "text": "{Friend} frowns. \"Too shallow, too crowded. Frost will heave them right out and they'll choke each other.\" You pull them back up."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "A foot deep, so they stay warm.",
+                      "then": [
+                        {
+                          "text": "\"They'll never make it up,\" says {friend}. \"Two to three inches, about six apart.\""
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "make": "Bring seed garlic here in mid-October, once the soil is below 60°F."
+      }
+    },
+    {
+      "id": "potatoes",
+      "name": "Potato Patch",
+      "rect": [
+        50,
+        830,
+        250,
+        170
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "dugPotatoes"
+            },
+            "text": "Turned earth where the potatoes were."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Potato plants, green and growing. Not yet."
+          },
+          {
+            "text": "The potato vines have yellowed and died back. Under them, the harvest is waiting."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "dugPotatoes"
+            },
+            "text": "You've dug them all."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "The plants are still green and growing. Let them finish."
+          },
+          {
+            "text": "You and {friend} fork them up carefully, a heap of potatoes still wearing the garden.",
+            "do": [
+              {
+                "set": "dugPotatoes"
+              },
+              {
+                "give": "potatoes"
+              },
+              {
+                "clock": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "onions",
+      "name": "Onion Bed",
+      "rect": [
+        690,
+        720,
+        330,
+        150
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "pulledOnions"
+            },
+            "text": "The onion bed, pulled."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Onions, tops green and upright."
+          },
+          {
+            "text": "The onion tops have flopped over. Harvest time."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "pulledOnions"
+            },
+            "text": "Nothing left to pull."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Not yet. Let them size up."
+          },
+          {
+            "text": "You pull the onions and shake off the soil.",
+            "do": [
+              {
+                "set": "pulledOnions"
+              },
+              {
+                "give": "onions"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "squash",
+      "name": "Squash Vines",
+      "rect": [
+        1070,
+        860,
+        360,
+        140
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "squashIn"
+            },
+            "text": "Just the frost-blackened vines now."
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "Big leaves, sprawling vines, little squash forming."
+          },
+          {
+            "text": "Winter squash, hard-skinned and heavy. They need to come in before a hard freeze."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "squashIn"
+            },
+            "text": "You've brought them in."
+          },
+          {
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "Not yet. They'll keep ripening on the vine."
+          },
+          {
+            "text": "You and {friend} haul in the winter squash, one heavy armload after another, before the hard freeze can touch them.",
+            "do": [
+              {
+                "set": "squashIn"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "squash_onions"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "shed",
+      "name": "Dark Corner of the Shed",
+      "rect": [
+        1190,
+        360,
+        120,
+        80
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "curing"
+                },
+                {
+                  "elapsed": [
+                    "cureStart",
+                    5
+                  ]
+                }
+              ]
+            },
+            "text": "The potatoes' skins have toughened and set. They're cured, ready to store cool."
+          },
+          {
+            "if": {
+              "flag": "curing"
+            },
+            "text": "Potatoes in a single layer, curing in the warm, humid dark."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "onionsDrying"
+                },
+                {
+                  "elapsed": [
+                    "onionStart",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "The onions' necks are dry and papery. Cured."
+          },
+          {
+            "text": "A dark, warm corner of the potting shed, out of the sun. Humid when the door's shut."
+          }
+        ],
+        "use": [
+          {
+            "with": "potatoes",
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "How do you get the potatoes ready to keep?",
+                  "options": [
+                    {
+                      "text": "Wash them clean in the rain barrel first, so they store nicely.",
+                      "then": [
+                        {
+                          "text": "You scrub every one until it shines, and store them away.",
+                          "do": [
+                            {
+                              "take": "potatoes"
+                            },
+                            {
+                              "die": "potato_mush"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Brush off the loose soil (don't wash), and spread them in a single layer here in the warm, humid dark.",
+                      "then": [
+                        {
+                          "text": "You brush them gently and lay them out one deep. Now: 10 to 14 days in the warm dark, 65 to 75°F, before they go somewhere cool.",
+                          "do": [
+                            {
+                              "take": "potatoes"
+                            },
+                            {
+                              "set": "curing"
+                            },
+                            {
+                              "mark": "cureStart"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "with": "onions",
+            "text": "You hang the onions in loose bunches to dry and cure.",
+            "do": [
+              {
+                "take": "onions"
+              },
+              {
+                "set": "onionsDrying"
+              },
+              {
+                "mark": "onionStart"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "curing"
+                },
+                {
+                  "elapsed": [
+                    "cureStart",
+                    5
+                  ]
+                },
+                {
+                  "notFlag": "potatoesStored"
+                }
+              ]
+            },
+            "text": "You carry the cured potatoes to the coolest corner you can find. They'll keep.",
+            "do": [
+              {
+                "set": "potatoesStored"
+              },
+              {
+                "unset": "curing"
+              },
+              {
+                "meter": {
+                  "food": 3
+                }
+              },
+              {
+                "skill": "potato_curing"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "onionsDrying"
+                },
+                {
+                  "elapsed": [
+                    "onionStart",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "onionsStored"
+                }
+              ]
+            },
+            "text": "You braid the cured onions and hang them to store.",
+            "do": [
+              {
+                "set": "onionsStored"
+              },
+              {
+                "unset": "onionsDrying"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "squash_onions"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "curing"
+            },
+            "text": "Not yet. 10 to 14 days."
+          },
+          {
+            "text": "Nothing here to take."
+          }
+        ],
+        "make": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "Sit on the shed step and let time pass?",
+                "options": [
+                  {
+                    "text": "A day or two.",
+                    "then": [
+                      {
+                        "text": "You sit on the step, shelling beans and talking. The days move.",
+                        "do": [
+                          {
+                            "clock": 1
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A week.",
+                    "then": [
+                      {
+                        "text": "A week of weeding and watering. The garden grows around you.",
+                        "do": [
+                          {
+                            "clock": 3.5
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "No, back to work.",
+                    "then": [
+                      {
+                        "text": "Back to it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "barrel",
+      "name": "Rain Barrel",
+      "rect": [
+        1070,
+        460,
+        100,
+        130
+      ],
+      "actions": {
+        "look": "A rain barrel under the shed's downspout. In this dry country, every drop gets decided on.",
+        "use": [
+          {
+            "with": "bucket",
+            "text": "You fill the bucket from the barrel. Heavy.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "You'll want a bucket."
+          }
+        ],
+        "open": "You lift the lid. Water, dark and still, with a mosquito larva or two doing laps."
+      }
+    },
+    {
+      "id": "sky",
+      "name": "Sky and Hills",
+      "rect": [
+        0,
+        0,
+        1536,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phase": "High Summer"
+            },
+            "text": "Thunderheads stacking over the peaks in the afternoon. This is hail country. You glance at your tomatoes."
+          },
+          {
+            "text": "Big sky over the foothills. Zone 5b, about 5,300 feet: frost until late May, frost again in early October, hail in summer, chinook winds in winter.",
+            "do": [
+              {
+                "skill": "site"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "compost",
+      "label": "Up to the compost yard"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Seed starting, bumping up, hardening off, transplanting. In that order. And nothing tender goes out before late May. Not up here.\""
+    },
+    {
+      "text": "\"Soil here is alkaline. Compost is how we argue with it.\""
+    },
+    {
+      "if": {
+        "phase": "Early Fall"
+      },
+      "text": "\"Garlic goes in mid-October, once the soil's below 60. Two to three inches deep, about six apart.\""
+    },
+    {
+      "if": {
+        "phase": "Late Summer"
+      },
+      "text": "\"Potatoes need curing before they go anywhere. Brush, don't wash. Warm, humid, dark. Ten to fourteen days.\""
+    },
+    {
+      "text": "\"Squash and onions come in before the hard freeze. The onions want drying first.\""
+    }
+  ]
+}

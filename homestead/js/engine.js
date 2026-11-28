@@ -1,0 +1,361 @@
+/* Homestead Gate — engine.
+   Everything the player sees and does is described in /content as JSON.
+   This file only knows how to read rules, test conditions and apply effects. */
+
+const G = {
+  C: null,          // content (config, items, deaths, skills, rooms)
+  S: null,          // live state (saved to localStorage)
+  out: [],          // lines produced by the current action
+  ui: { verb: 'look', sel: null, choice: null, overlay: null },
+};
+
+/* ---------------- content loading ---------------- */
+async function loadContent() {
+  if (window.__CONTENT) return window.__CONTENT;
+  const get = (f) => fetch('content/' + f).then((r) => { if (!r.ok) throw new Error(f); return r.json(); });
+  const index = await get('index.json');
+  const C = {
+    config: await get('config.json'),
+    items: await get('items.json'),
+    deaths: await get('deaths.json'),
+    skills: await get('skills.json'),
+    rooms: {},
+  };
+  for (const f of index.rooms) { const r = await get('rooms/' + f); C.rooms[r.id] = r; }
+  return C;
+}
+
+/* ---------------- state ---------------- */
+function newState() {
+  const c = G.C.config;
+  const meters = {};
+  Object.entries(c.meters).forEach(([k, m]) => { meters[k] = m.start; });
+  return { room: c.start, inv: [], flags: {}, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false };
+}
+const cfg = () => G.C.config;
+const phases = () => cfg().phases;
+function phaseIndex(t = G.S.tick) { return Math.min(phases().length - 1, Math.floor(t / cfg().ticksPerPhase)); }
+function phaseName(t) { return phases()[phaseIndex(t)]; }
+function phaseIdx(name) { const i = phases().indexOf(name); if (i < 0) console.warn('Unknown phase', name); return i; }
+function frostTick() { return (phases().length - 1) * cfg().ticksPerPhase; }
+
+/* ---------------- inventory ---------------- */
+function item(id) { const it = G.C.items.items[id]; if (!it) console.warn('Unknown item', id); return it || { name: id, size: 1 }; }
+function slotsUsed() { return G.S.inv.reduce((n, id) => n + (item(id).size || 1), 0); }
+function has(id) { return G.S.inv.includes(id); }
+function give(id) {
+  if (has(id) && !item(id).stack) return true;
+  const need = item(id).size || 1;
+  if (slotsUsed() + need > cfg().inventorySlots) {
+    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down first.</span>`);
+    return false;
+  }
+  G.S.inv.push(id);
+  say(`<span class="got">+ ${item(id).name}</span>`);
+  return true;
+}
+function drop(id) {
+  const i = G.S.inv.indexOf(id);
+  if (i >= 0) G.S.inv.splice(i, 1);
+  if (G.ui.sel === id) G.ui.sel = null;
+}
+
+/* ---------------- text ---------------- */
+function fill(t) {
+  if (!t) return t;
+  return String(t)
+    .replace(/\{friend\}/g, G.S.friend || 'your friend')
+    .replace(/\{Friend\}/g, G.S.friend || 'Your friend')
+    .replace(/\{phase\}/g, phaseName());
+}
+function say(t) { if (t) G.out.push(fill(t)); }
+
+/* ---------------- conditions ---------------- */
+const OPS = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '<': (a, b) => a < b, '==': (a, b) => a === b, '!=': (a, b) => a !== b };
+const arr = (v) => (Array.isArray(v) ? v : [v]);
+function test(c) {
+  if (!c) return true;
+  if (Array.isArray(c)) return c.every(test);
+  const S = G.S;
+  for (const [k, v] of Object.entries(c)) {
+    let ok = true;
+    switch (k) {
+      case 'flag': ok = arr(v).every((f) => !!S.flags[f]); break;
+      case 'notFlag': ok = arr(v).every((f) => !S.flags[f]); break;
+      case 'has': ok = arr(v).every(has); break;
+      case 'hasAny': ok = arr(v).some(has); break;
+      case 'notHas': ok = arr(v).every((i) => !has(i)); break;
+      case 'friend': ok = !!S.friend === !!v; break;
+      case 'phase': ok = phaseIndex() >= phaseIdx(v); break;
+      case 'before': ok = phaseIndex() < phaseIdx(v); break;
+      case 'phaseIs': ok = arr(v).some((p) => phaseIndex() === phaseIdx(p)); break;
+      case 'count': ok = OPS[v[1]](S.counts[v[0]] || 0, v[2]); break;
+      case 'meter': ok = OPS[v[1]](S.meters[v[0]] || 0, v[2]); break;
+      case 'elapsed': ok = S.marks[v[0]] !== undefined && S.tick - S.marks[v[0]] >= v[1]; break;
+      case 'notElapsed': ok = S.marks[v[0]] !== undefined && S.tick - S.marks[v[0]] < v[1]; break;
+      case 'marked': ok = arr(v).every((m) => S.marks[m] !== undefined); break;
+      case 'skill': ok = arr(v).every((s) => S.skills.includes(s)); break;
+      case 'seen': ok = !!S.seen[v]; break;
+      case 'not': ok = !test(v); break;
+      case 'any': ok = v.some(test); break;
+      case 'all': ok = v.every(test); break;
+      default: console.warn('Unknown condition', k);
+    }
+    if (!ok) return false;
+  }
+  return true;
+}
+
+/* ---------------- effects ---------------- */
+function run(effects) {
+  for (const e of arr(effects || [])) {
+    if (!e) continue;
+    if (typeof e === 'string') { say(e); continue; }
+    for (const [k, v] of Object.entries(e)) apply(k, v);
+  }
+}
+function apply(k, v) {
+  const S = G.S;
+  switch (k) {
+    case 'text': say(v); break;
+    case 'give': arr(v).forEach(give); break;
+    case 'take': arr(v).forEach(drop); break;
+    case 'swap': drop(v[0]); give(v[1]); break;
+    case 'swapIf': if (has(v[0])) { drop(v[0]); give(v[1]); } break;
+    case 'set': arr(v).forEach((f) => { S.flags[f] = true; }); break;
+    case 'unset': arr(v).forEach((f) => { delete S.flags[f]; }); break;
+    case 'inc': arr(v).forEach((n) => { S.counts[n] = (S.counts[n] || 0) + 1; }); break;
+    case 'reset': arr(v).forEach((n) => { S.counts[n] = 0; }); break;
+    case 'mark': arr(v).forEach((m) => { S.marks[m] = S.tick; }); break;
+    case 'unmark': arr(v).forEach((m) => { delete S.marks[m]; }); break;
+    case 'clock': advance(v); break;
+    case 'meter': Object.entries(v).forEach(([m, d]) => meter(m, d)); break;
+    case 'skill': arr(v).forEach(learn); break;
+    case 'die': G.ui.overlay = { kind: 'death', id: v }; break;
+    case 'go': enter(v); break;
+    case 'choice': G.ui.choice = v; break;
+    case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
+    case 'end': G.ui.overlay = { kind: 'end' }; break;
+    default: console.warn('Unknown effect', k);
+  }
+}
+function meter(m, d) {
+  const def = cfg().meters[m];
+  if (!def) return console.warn('Unknown meter', m);
+  const before = G.S.meters[m];
+  G.S.meters[m] = Math.max(0, Math.min(def.max, before + d));
+  const real = G.S.meters[m] - before;
+  if (real) say(`<span class="${real > 0 ? 'up' : 'down'}">${real > 0 ? '+' : ''}${real} ${def.label}</span>`);
+}
+function learn(id) {
+  if (G.S.skills.includes(id)) return;
+  const sk = G.C.skills[id];
+  if (!sk) return console.warn('Unknown skill', id);
+  G.S.skills.push(id);
+  say(`<span class="skill" data-skill="${id}">Learned: ${sk.title}</span>`);
+}
+function advance(n) {
+  const S = G.S;
+  const before = phaseIndex();
+  S.tick = Math.min(frostTick(), S.tick + n);
+  const after = phaseIndex();
+  if (after > before) {
+    for (let p = before + 1; p <= after; p++) {
+      const t = (cfg().phaseText || [])[p];
+      say(`<span class="phase">The season turns: ${phases()[p]}.</span>${t ? ' ' + t : ''}`);
+    }
+  }
+  if (S.tick >= frostTick() && !S.ended) { S.ended = true; G.ui.overlay = { kind: 'end' }; }
+}
+
+/* ---------------- rules ---------------- */
+// A rule list: the first rule whose `if` passes (and whose `with` matches) fires.
+function fire(rules, withItem) {
+  if (!rules) return false;
+  const list = typeof rules === 'string' ? [{ text: rules }] : arr(rules);
+  for (const r of list) {
+    if (withItem ? r.with !== withItem && r.with !== '*' : r.with) continue;
+    if (!test(r.if)) continue;
+    if (r.text) say(r.text);
+    run(r.do);
+    return true;
+  }
+  return false;
+}
+function runAll(rules) {
+  for (const r of arr(rules || [])) if (test(r.if)) { if (r.text) say(r.text); run(r.do); }
+}
+
+/* ---------------- rooms ---------------- */
+function room(id = G.S.room) { return G.C.rooms[id]; }
+function hotspots(r = room()) { return (r.hotspots || []).filter((h) => test(h.if)); }
+function exits(r = room()) { return (r.exits || []).filter((e) => test(e.show)); }
+function enter(id) {
+  const r = room(id);
+  if (!r) return console.warn('Unknown room', id);
+  G.S.room = id;
+  const first = !G.S.seen[id];
+  G.S.seen[id] = (G.S.seen[id] || 0) + 1;
+  say(`<b class="room-title">${r.name}</b>`);
+  if (first && r.first) say(r.first);
+  else fire(r.desc);
+  runAll(r.onEnter);
+  G.pendingAutosave = true;
+}
+
+/* ---------------- defaults ---------------- */
+function dflt(verb, name) {
+  const d = (cfg().defaults || {})[verb] || ['Nothing happens.'];
+  return d[Math.floor(Math.random() * d.length)].replace(/\{name\}/g, name.toLowerCase());
+}
+
+/* ---------------- actions ---------------- */
+function begin() { G.out = []; }
+function finish() {
+  if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
+  if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
+  render();
+}
+
+function actHotspot(id) {
+  const h = hotspots().find((x) => x.id === id);
+  if (!h) return;
+  begin();
+  const verb = G.ui.verb;
+  const sel = G.ui.sel;
+  G.ui.sel = null;
+  const acts = h.actions || {};
+  let done;
+  if (verb === 'use' && sel) {
+    done = fire(acts.use, sel) || fire((item(sel).on || {})[id]);
+    if (!done) say(dflt('useOn', h.name).replace('{item}', item(sel).name.toLowerCase()));
+  } else {
+    done = fire(acts[verb]);
+    if (!done) say(dflt(verb, h.name));
+  }
+  finish();
+}
+
+function actItem(id) {
+  begin();
+  const verb = G.ui.verb;
+  const it = item(id);
+  const acts = it.actions || {};
+  if (verb === 'use' && G.ui.sel && G.ui.sel !== id) {
+    const a = G.ui.sel;
+    G.ui.sel = null;
+    if (!combine(a, id)) say(dflt('combine', it.name).replace('{item}', item(a).name.toLowerCase()));
+  } else if (verb === 'use' && G.ui.sel === id) {
+    G.ui.sel = null;
+    if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
+  } else if (verb === 'use') {
+    G.ui.sel = id;
+    say(`Use the ${it.name.toLowerCase()} on what? Tap something in the scene, another item, or the ${it.name.toLowerCase()} again.`);
+  } else if (verb === 'look') {
+    if (!fire(acts.look)) say(it.look || it.name);
+  } else if (verb === 'make') {
+    if (!make(id)) say(dflt('make', it.name));
+  } else if (verb === 'take') {
+    say(`The ${it.name.toLowerCase()} is already with you.`);
+  } else if (!fire(acts[verb])) say(dflt(verb, it.name));
+  finish();
+}
+function combine(a, b) {
+  for (const c of G.C.items.combos || []) {
+    const [x, y] = c.items;
+    if (((x === a && y === b) || (x === b && y === a)) && test(c.if)) { if (c.text) say(c.text); run(c.do); return true; }
+  }
+  return false;
+}
+function make(id) {
+  const recipes = (G.C.items.recipes || []).filter((r) => r.needs.includes(id));
+  if (!recipes.length) return false;
+  for (const r of recipes) {
+    const missing = r.needs.filter((n) => !has(n));
+    if (missing.length) { say(`To make ${r.name.toLowerCase()} you also need: ${missing.map((m) => item(m).name.toLowerCase()).join(', ')}.`); continue; }
+    if (r.friend && !G.S.friend) { say(r.needFriend || 'This is a two-person job.'); return true; }
+    if (!test(r.if)) { say(r.notYet || 'Not yet.'); return true; }
+    if (r.text) say(r.text);
+    run(r.do);
+    return true;
+  }
+  return true;
+}
+
+function actFriend() {
+  begin();
+  const verb = G.ui.verb;
+  const r = room();
+  const sel = G.ui.sel;
+  G.ui.sel = null;
+  if (verb === 'speak') {
+    const lines = (r.friend || []).filter((l) => test(l.if));
+    if (lines.length) {
+      const key = `talk_${r.id}`;
+      const n = G.S.counts[key] || 0;
+      const l = lines[n % lines.length];
+      G.S.counts[key] = n + 1;
+      say(`<b>${G.S.friend}:</b> ${l.text}`);
+      run(l.do);
+      const sp = `spirit_${r.id}_${phaseIndex()}`;
+      if (!G.S.flags[sp]) { G.S.flags[sp] = true; meter('spirit', 1); }
+    } else say(`${G.S.friend} smiles and keeps working beside you.`);
+  } else if (verb === 'use' && sel) {
+    if (!fire(((cfg().friendUse || {})[sel]))) say(`You offer ${G.S.friend} the ${item(sel).name.toLowerCase()}. "Hang on to it," they say. "You'll know where it goes."`);
+  } else {
+    say(fill((cfg().friendVerbs || {})[verb] || `${G.S.friend} raises an eyebrow.`));
+  }
+  finish();
+}
+
+function actExit(to) {
+  begin();
+  const e = exits().find((x) => x.to === to);
+  if (!e) return finish();
+  if (!test(e.if)) { say(e.blocked || 'You can\'t go that way yet.'); return finish(); }
+  if (e.text) say(e.text);
+  run(e.do);
+  enter(to);
+  advance(e.time !== undefined ? e.time : cfg().travelTime);
+  finish();
+}
+
+function choose(i) {
+  const ch = G.ui.choice;
+  if (!ch) return;
+  const o = ch.options.filter((x) => test(x.if))[i];
+  G.ui.choice = null;
+  begin();
+  if (o.text && o.echo !== false) say(`<i>${o.text}</i>`);
+  fire(o.then);
+  finish();
+}
+
+function setFriendName(name) {
+  const n = (name || '').trim().slice(0, 24) || cfg().friendDefaultName;
+  G.S.friend = n;
+  G.ui.overlay = null;
+  begin();
+  fire(cfg().friendJoins);
+  finish();
+}
+
+/* ---------------- end of season ---------------- */
+function evaluateEnd() {
+  const w = cfg().win;
+  const S = G.S;
+  const checks = Object.entries(w.meters).map(([m, n]) => ({ label: `${cfg().meters[m].label}: ${S.meters[m]} of ${n}`, ok: S.meters[m] >= n }));
+  (w.flags || []).forEach((f) => checks.push({ label: (w.flagLabels || {})[f] || f, ok: !!S.flags[f] }));
+  if (w.friend) checks.push({ label: 'Your best friend beside you', ok: !!S.friend });
+  const won = checks.every((c) => c.ok);
+  const bonus = (cfg().bonusEndings || []).filter((b) => b.skills.every((s) => S.skills.includes(s)));
+  return { checks, won, bonus };
+}
+
+/* ---------------- save / load ---------------- */
+function save() {
+  try { localStorage.setItem(cfg().saveKey, JSON.stringify(G.S)); G.savedAt = Date.now(); } catch (e) { /* storage blocked */ }
+}
+function loadSave() {
+  try { const t = localStorage.getItem(cfg().saveKey); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+}

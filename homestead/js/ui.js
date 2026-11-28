@@ -1,0 +1,278 @@
+/* Homestead Gate — drawing and input */
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ---------- watercolor shapes from JSON ---------- */
+function shape(s) {
+  if (s.if && !test(s.if)) return '';
+  const fill = s.fill || 'none';
+  const st = s.stroke ? ` stroke="${s.stroke}" stroke-width="${s.width || 4}" stroke-linecap="round"` : '';
+  const op = s.opacity !== undefined ? ` opacity="${s.opacity}"` : '';
+  const cls = s.class ? ` class="${s.class}"` : '';
+  const a = `fill="${fill}"${st}${op}${cls}`;
+  if (s.rect) { const [x, y, w, h] = s.rect; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${s.r || 6}" ${a}/>`; }
+  if (s.ellipse) { const [cx, cy, rx, ry] = s.ellipse; return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${a}/>`; }
+  if (s.circle) { const [cx, cy, r] = s.circle; return `<circle cx="${cx}" cy="${cy}" r="${r}" ${a}/>`; }
+  if (s.poly) return `<polygon points="${s.poly}" ${a}/>`;
+  if (s.path) return `<path d="${s.path}" ${a}/>`;
+  if (s.line) { const [x1, y1, x2, y2] = s.line; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s.stroke || fill}" stroke-width="${s.width || 4}" stroke-linecap="round"${op}/>`; }
+  if (s.group) return `<g${cls}${op}>${s.group.map(shape).join('')}</g>`;
+  return '';
+}
+function paint(shapes, w = 1536, h = 1024, id = 'wc') {
+  return `<svg viewBox="0 0 ${w} ${h}" class="paint" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
+        <feComposite in="b" in2="d" operator="arithmetic" k1="0" k2=".55" k3=".6" k4="0"/>
+      </filter>
+      <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .16 0"/></filter>
+    </defs>
+    <g filter="url(#${id})">${shapes.map(shape).join('')}</g>
+    <rect width="${w}" height="${h}" filter="url(#${id}p)"/>
+  </svg>`;
+}
+
+/* ---------- main render ---------- */
+function render() {
+  const S = G.S;
+  const game = $('#game');
+  if (!S || !S.started) { renderTitle(); return; }
+  game.classList.remove('is-title');
+  const r = room();
+  const c = cfg();
+
+  // scene
+  const shapes = (r.art || []).slice();
+  hotspots(r).forEach((h) => (h.art || []).forEach((a) => shapes.push(a)));
+  const tint = (c.phaseTints || [])[phaseIndex()];
+  if (tint) shapes.push({ rect: [0, 0, 1536, 1024], fill: tint, opacity: 0.16, r: 0 });
+  let svg = r.image ? `<img class="paint" src="${esc(r.image)}" alt="">` : paint(shapes);
+  let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
+  hotspots(r).forEach((h) => {
+    const [x, y, w, hh] = h.rect;
+    hs += `<rect class="hs" data-id="${h.id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" tabindex="0" role="button" aria-label="${esc(h.name)}"><title>${esc(h.name)}</title></rect>`;
+  });
+  hs += '</svg>';
+  $('#scene').innerHTML = svg + hs;
+  $('#room-name').textContent = r.name;
+  $('#hover').textContent = '';
+
+  // exits
+  $('#exits').innerHTML = exits(r).map((e) => `<button class="exit${test(e.if) ? '' : ' locked'}" data-to="${e.to}">${esc(e.label)}</button>`).join('');
+
+  // verbs
+  $('#verbs').innerHTML = c.verbs.map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
+
+  // inventory: 12 slots, heavy items span two
+  let used = 0;
+  let inv = S.inv.map((id) => {
+    const it = item(id); const size = it.size || 1; used += size;
+    return `<button class="slot full${size > 1 ? ' wide' : ''}${G.ui.sel === id ? ' sel' : ''}" data-item="${id}" title="${esc(it.name)}">${glyph(it)}<span>${esc(it.name)}</span></button>`;
+  }).join('');
+  for (let i = used; i < c.inventorySlots; i++) inv += '<div class="slot empty" aria-hidden="true"></div>';
+  $('#inv').innerHTML = inv;
+  $('#inv-count').textContent = `${used}/${c.inventorySlots}`;
+  $('#hint').textContent = G.ui.sel ? `Use ${item(G.ui.sel).name} on…` : hintFor(G.ui.verb);
+  $('#hint').classList.toggle('active', !!G.ui.sel);
+
+  // friend
+  $('#friend').hidden = !S.friend;
+  if (S.friend) $('#friend').innerHTML = `${friendFace()}<span><b>${esc(S.friend)}</b><em>Your best friend</em></span>`;
+
+  // meters + season clock
+  $('#meters').innerHTML = Object.entries(c.meters).map(([k, m]) => `<div class="meter" title="${esc(m.tip || '')}"><i class="m-${k}">${meterIcon(k)}</i><span>${m.label}</span><b>${S.meters[k]}</b><div class="pips">${Array.from({ length: m.max }, (_, i) => `<em class="${i < S.meters[k] ? 'on m-' + k : ''}"></em>`).join('')}</div></div>`).join('');
+  $('#clock').innerHTML = seasonClock();
+
+  // text window
+  let html = G.out.map((t) => `<p>${t}</p>`).join('');
+  const ch = G.ui.choice;
+  if (ch) {
+    const opts = ch.options.filter((o) => test(o.if));
+    html += `<p class="ask">${fill(ch.prompt)}</p><div class="choices">${opts.map((o, i) => `<button class="choice" data-choice="${i}">${fill(o.text)}</button>`).join('')}</div>`;
+  }
+  $('#text').innerHTML = html || '<p class="dim">…</p>';
+  game.classList.toggle('asking', !!ch);
+  renderOverlay();
+}
+function hintFor(v) {
+  return { look: 'Look at something', take: 'Take what?', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work' }[v] || '';
+}
+
+function seasonClock() {
+  const p = phases();
+  const t = G.S.tick, tpp = cfg().ticksPerPhase;
+  const total = (p.length - 1) * tpp;
+  const frac = Math.min(1, t / total);
+  const idx = phaseIndex();
+  const days = Math.max(0, Math.round((total - t) * (cfg().daysPerTick || 1)));
+  const segs = p.slice(0, -1).map((name, i) => `<div class="seg${i < idx ? ' past' : i === idx ? ' now' : ''}" style="--c:${cfg().phaseTints[i]}"><span>${name}</span></div>`).join('');
+  return `<div class="clock-head"><b>${p[idx]}</b><span>${idx === p.length - 1 ? 'Frost is here' : `about ${days} days to first frost`}</span></div>
+    <div class="clock-bar">${segs}<div class="needle" style="left:${(frac * 100).toFixed(1)}%"></div></div>`;
+}
+
+/* ---------- small hand-drawn glyphs ---------- */
+function glyph(it) {
+  const g = it.glyph || {};
+  const c = g.color || '#8a6a3a', c2 = g.color2 || '#5a4026';
+  const body = {
+    bucket: `<path d="M8 12 L40 12 L36 42 L12 42 Z" fill="${c}"/><path d="M8 12 Q24 0 40 12" stroke="${c2}" stroke-width="2" fill="none"/>${g.fill ? `<rect x="11" y="14" width="26" height="8" fill="${g.fill}"/>` : ''}`,
+    key: `<circle cx="14" cy="24" r="8" stroke="${c}" stroke-width="4" fill="none"/><path d="M22 24 H42 M36 24 V31 M41 24 V29" stroke="${c}" stroke-width="4"/>`,
+    paper: `<rect x="12" y="6" width="24" height="36" fill="${c}"/><path d="M16 14 H32 M16 20 H32 M16 26 H28" stroke="${c2}" stroke-width="2"/>`,
+    leaves: `<ellipse cx="18" cy="26" rx="10" ry="6" fill="${c}" transform="rotate(-30 18 26)"/><ellipse cx="30" cy="22" rx="10" ry="6" fill="${c2}" transform="rotate(25 30 22)"/><ellipse cx="24" cy="32" rx="9" ry="5" fill="${c}"/>`,
+    straw: `<path d="M10 40 L22 8 M16 40 L26 8 M22 40 L30 8 M28 40 L36 10 M34 40 L40 12" stroke="${c}" stroke-width="3"/>`,
+    scraps: `<path d="M8 22 L40 22 L36 40 L12 40 Z" fill="${c2}"/><circle cx="18" cy="18" r="5" fill="${c}"/><circle cx="28" cy="16" r="5" fill="#9ac25a"/><circle cx="24" cy="22" r="4" fill="#e8d8b0"/>`,
+    fork: `<path d="M24 44 V16 M16 16 V4 M24 16 V4 M32 16 V4 M16 16 H32" stroke="${c}" stroke-width="3" fill="none"/>`,
+    thermo: `<rect x="21" y="4" width="6" height="32" rx="3" fill="${c}"/><circle cx="24" cy="38" r="7" fill="${c2}"/>`,
+    seedling: `<path d="M24 42 V20" stroke="#4a7a3a" stroke-width="3"/><ellipse cx="17" cy="20" rx="8" ry="4" fill="${c}"/><ellipse cx="31" cy="18" rx="8" ry="4" fill="${c}"/><rect x="12" y="38" width="24" height="8" fill="${c2}"/>`,
+    pots: `<path d="M10 20 L22 20 L20 40 L12 40 Z M26 20 L38 20 L36 40 L28 40 Z" fill="${c}"/>`,
+    bulb: `<path d="M24 8 Q36 26 30 40 Q24 44 18 40 Q12 26 24 8 Z" fill="${c}"/><path d="M24 8 V2" stroke="${c2}" stroke-width="2"/>`,
+    potato: `<ellipse cx="18" cy="28" rx="11" ry="8" fill="${c}"/><ellipse cx="32" cy="22" rx="9" ry="7" fill="${c2}"/>`,
+    squash: `<ellipse cx="24" cy="28" rx="16" ry="12" fill="${c}"/><path d="M24 16 V8" stroke="#4a7a3a" stroke-width="3"/>`,
+    onion: `<ellipse cx="24" cy="30" rx="12" ry="11" fill="${c}"/><path d="M24 19 L20 4 M24 19 L28 4" stroke="#6a9a4a" stroke-width="2"/>`,
+    tomato: `<circle cx="24" cy="28" r="13" fill="${c}"/><path d="M18 16 L24 20 L30 16 L24 14 Z" fill="#4a7a3a"/>`,
+    water: `<path d="M24 6 Q38 26 34 34 Q24 46 14 34 Q10 26 24 6 Z" fill="${c}"/>`,
+  }[g.shape] || `<circle cx="24" cy="24" r="14" fill="${c}"/>`;
+  return `<svg viewBox="0 0 48 48" class="glyph">${body}</svg>`;
+}
+function meterIcon(k) {
+  return { food: '<svg viewBox="0 0 24 24"><path d="M5 9h14l-2 11H7z" fill="currentColor"/><path d="M8 9c0-3 8-3 8 0" stroke="currentColor" fill="none" stroke-width="2"/></svg>',
+    water: '<svg viewBox="0 0 24 24"><path d="M12 3c5 7 7 10 5 14a5 5 0 0 1-10 0c-2-4 0-7 5-14z" fill="currentColor"/></svg>',
+    warmth: '<svg viewBox="0 0 24 24"><path d="M12 3c2 5 7 7 5 13a5 5 0 0 1-10 0c-1-4 2-5 2-8 2 1 3 3 3 5 1-3 0-7 0-10z" fill="currentColor"/></svg>',
+    spirit: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" fill="currentColor"/></svg>' }[k] || '';
+}
+function friendFace() {
+  return '<svg viewBox="0 0 48 48" class="face"><circle cx="24" cy="24" r="22" fill="#e8c9a0"/><path d="M6 20 Q24 -4 42 20 Q34 10 24 12 Q14 10 6 20" fill="#6a4a2e"/><circle cx="17" cy="25" r="2.5" fill="#3a2a1a"/><circle cx="31" cy="25" r="2.5" fill="#3a2a1a"/><path d="M16 33 Q24 39 32 33" stroke="#7a3a2a" stroke-width="2.5" fill="none"/></svg>';
+}
+
+/* ---------- overlays ---------- */
+function renderOverlay() {
+  const ov = $('#overlay');
+  const o = G.ui.overlay;
+  if (!o) { ov.hidden = true; ov.innerHTML = ''; return; }
+  ov.hidden = false;
+  const c = cfg();
+  if (o.kind === 'intro') {
+    ov.innerHTML = `<div class="sheet"><div class="sheet-art">${paint(c.introArt || [], 1536, 640, 'wci')}</div><h2>${esc(c.title)}</h2>${c.intro.map((p) => `<p>${fill(p)}</p>`).join('')}<div class="row"><button class="big" id="b-begin">Begin</button></div></div>`;
+  } else if (o.kind === 'name') {
+    ov.innerHTML = `<div class="sheet"><h2>${esc(c.friendPrompt.title)}</h2>${c.friendPrompt.text.map((p) => `<p>${p}</p>`).join('')}
+      <form id="f-name" class="name-form"><label for="friend-name">Your best friend's name</label><input id="friend-name" maxlength="24" autocomplete="off" placeholder="${esc(c.friendDefaultName)}"><button class="big" type="submit">That's them</button></form></div>`;
+    setTimeout(() => { const i = $('#friend-name'); if (i) i.focus(); }, 30);
+  } else if (o.kind === 'death') {
+    const d = G.C.deaths[o.id] || { title: 'The end', joke: 'Something went wrong.', lesson: '' };
+    if (d.skill) learn(d.skill);
+    ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div><div class="row"><button class="big" id="b-retry">Try again from your last save</button></div></div>`;
+  } else if (o.kind === 'end') {
+    const e = evaluateEnd();
+    const end = e.won ? c.endings.win : (c.demo ? c.endings.demo : c.endings.lose);
+    ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
+      <h3>Winter stores</h3><ul class="checks">${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
+      ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
+      <p class="dim">Skills learned: ${G.S.skills.length} of ${Object.keys(G.C.skills).length}</p>
+      <div class="row"><button class="big" id="b-new">Start a new year</button></div></div>`;
+  } else if (o.kind === 'notebook') {
+    const parts = {};
+    Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
+    const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}</button></li>` : '<li class="locked">Not learned yet</li>').join('')}</ul>`).join('')}</nav>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.text.map((p) => `<p>${p}</p>`).join('')}<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+      <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
+  } else if (o.kind === 'log') {
+    ov.innerHTML = `<div class="sheet"><h2>What's happened</h2><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
+  } else if (o.kind === 'menu') {
+    ov.innerHTML = `<div class="sheet small"><h2>Menu</h2><div class="col">
+      <button class="big" data-close>Back to the land</button>
+      <button class="big" id="b-save">Save here</button>
+      <button class="big" id="b-load">Load last save</button>
+      <button class="big" id="b-help">How to play</button>
+      ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
+      </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
+  } else if (o.kind === 'help') {
+    ov.innerHTML = `<div class="sheet small"><h2>How to play</h2>${c.help.map((p) => `<p>${p}</p>`).join('')}<div class="row"><button class="big" data-close>Got it</button></div></div>`;
+  }
+}
+
+/* ---------- title ---------- */
+function renderTitle() {
+  const c = cfg();
+  $('#game').classList.add('is-title');
+  const saved = loadSave();
+  $('#title').innerHTML = `<div class="title-art">${paint(c.introArt || [], 1536, 640, 'wct')}</div>
+    <h1>${esc(c.title)}</h1><p class="sub">${esc(c.subtitle)}</p>
+    <div class="col">${saved && saved.started ? `<button class="big" id="b-continue">Continue · ${esc(phaseNameOf(saved.tick))}</button>` : ''}
+    <button class="big${saved && saved.started ? ' ghost' : ''}" id="b-start">${saved && saved.started ? 'New game' : 'Walk up to the gate'}</button>
+    <button class="big ghost" id="b-help">How to play</button></div>
+    <p class="fine">${esc(c.credit)}</p>`;
+  renderOverlay();
+}
+function phaseNameOf(t) { return phases()[Math.min(phases().length - 1, Math.floor(t / cfg().ticksPerPhase))]; }
+
+/* ---------- input ---------- */
+function startNew() {
+  G.S = newState(); G.S.started = true;
+  G.ui = { verb: 'look', sel: null, choice: null, overlay: { kind: 'intro' } };
+  G.out = [];
+  render();
+}
+function wire() {
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button, .hs');
+    if (!t) return;
+    const id = t.id;
+    if (id === 'b-start' || id === 'b-new') return startNew();
+    if (id === 'b-continue' || id === 'b-load' || id === 'b-retry') {
+      const s = loadSave();
+      if (!s) { G.ui.overlay = null; return startNew(); }
+      G.S = s; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
+      G.out = ['<i>You pick up where you last saved.</i>'];
+      return render();
+    }
+    if (id === 'b-begin') { G.ui.overlay = null; begin(); enter(cfg().start); return finish(); }
+    if (id === 'b-help') { G.ui.overlay = { kind: 'help' }; return renderOverlay(); }
+    if (id === 'b-save') { save(); G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
+    if (id === 'b-restart') { G.ui.overlay = { kind: 'menu', confirm: true }; return renderOverlay(); }
+    if (id === 'b-menu') { G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
+    if (id === 'b-notebook') { G.ui.overlay = { kind: 'notebook', open: G.S.skills[G.S.skills.length - 1] }; return renderOverlay(); }
+    if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
+    if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
+    if (t.hasAttribute('data-close')) { G.ui.overlay = null; return G.S && G.S.started ? render() : renderOverlay(); }
+    if (!G.S || !G.S.started || G.ui.overlay) return;
+    if (t.dataset.choice !== undefined) return choose(+t.dataset.choice);
+    if (G.ui.choice) return;
+    if (t.dataset.verb) { G.ui.verb = t.dataset.verb; G.ui.sel = null; return render(); }
+    if (t.dataset.item) return actItem(t.dataset.item);
+    if (t.dataset.to) return actExit(t.dataset.to);
+    if (id === 'friend') return actFriend();
+    if (t.classList.contains('hs')) return actHotspot(t.dataset.id);
+  });
+  document.addEventListener('submit', (e) => {
+    if (e.target.id === 'f-name') { e.preventDefault(); setFriendName($('#friend-name').value); }
+  });
+  document.addEventListener('mouseover', (e) => {
+    const t = e.target.closest('.hs');
+    if (!t || !G.S || !G.S.started) return;
+    const h = hotspots().find((x) => x.id === t.dataset.id);
+    const v = cfg().verbs.find((x) => x.id === G.ui.verb);
+    $('#hover').textContent = h ? (G.ui.sel ? `Use ${item(G.ui.sel).name} on ${h.name}` : `${v.label} ${h.name}`) : '';
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && G.ui.overlay && !['death', 'end', 'name', 'intro'].includes(G.ui.overlay.kind)) { G.ui.overlay = null; render(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('hs')) { e.preventDefault(); actHotspot(e.target.dataset.id); }
+  });
+}
+
+async function boot() {
+  wire();
+  try { G.C = await loadContent(); }
+  catch (err) {
+    $('#title').innerHTML = '<h1>Homestead Gate</h1><p class="sub">The content folder couldn\'t be loaded.</p><p class="fine">Browsers block reading JSON files straight from disk. From the game folder, run <code>python3 -m http.server</code> and open http://localhost:8000, or open the bundled single-file build.</p>';
+    return;
+  }
+  document.title = G.C.config.title;
+  render();
+}
+window.addEventListener('DOMContentLoaded', boot);
+window.HG = G;

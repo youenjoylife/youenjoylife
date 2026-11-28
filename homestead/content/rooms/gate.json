@@ -1,0 +1,752 @@
+{
+  "id": "gate",
+  "name": "The Gate and Dirt Road",
+  "first": "You're standing on a dirt road at the edge of a small foothill homestead. A five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket upside down on the other. Beyond the gate, a path climbs toward a barn roof and a cluster of sheds.",
+  "desc": [
+    {
+      "if": {
+        "flag": "gateOpen"
+      },
+      "text": "The gate stands open. The path climbs toward the barn and the compost yard."
+    },
+    {
+      "text": "The gate, the note, the bucket on its post, and the long dirt road back down to town."
+    }
+  ],
+  "art": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#e9ddc4",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#d8e2dc",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,380 140,280 260,340 420,230 560,320 700,250 860,330 1010,220 1180,310 1330,240 1536,320 1536,500 0,500",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "0,460 200,360 380,420 620,350 860,430 1100,370 1320,440 1536,380 1536,580 0,580",
+      "fill": "#8f9a6e",
+      "opacity": 0.85
+    },
+    {
+      "poly": "1150,440 1190,250 1245,440",
+      "fill": "#b0674a",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1220,440 1260,268 1315,440",
+      "fill": "#9c5a40",
+      "opacity": 0.9
+    },
+    {
+      "poly": "1290,440 1330,286 1385,440",
+      "fill": "#b97a58",
+      "opacity": 0.9
+    },
+    {
+      "rect": [
+        0,
+        560,
+        1536,
+        464
+      ],
+      "fill": "#c9a86a",
+      "r": 0
+    },
+    {
+      "path": "M0 590 Q400 550 800 600 T1536 580 L1536 650 L0 650 Z",
+      "fill": "#b8955a",
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        110.4,
+        440.0,
+        19.2,
+        72.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "120,260 36.0,464.0 204.0,464.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "120,212.0 60.0,368.0 180.0,368.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1412.0,
+        450.0,
+        16.0,
+        60.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1420,300 1350.0,470.0 1490.0,470.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1420,260.0 1370.0,390.0 1470.0,390.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "path": "M520 1024 Q700 860 760 760 Q820 660 900 560 L960 560 Q900 680 880 780 Q860 900 900 1024 Z",
+      "fill": "#d9c08a"
+    },
+    {
+      "path": "M900 560 Q950 470 1000 420",
+      "stroke": "#d9c08a",
+      "width": 40
+    },
+    {
+      "rect": [
+        990,
+        360,
+        120,
+        70
+      ],
+      "fill": "#8a4a32"
+    },
+    {
+      "poly": "980,362 1050,318 1120,362",
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        1130,
+        380,
+        80,
+        50
+      ],
+      "fill": "#8a6a48"
+    },
+    {
+      "poly": "1124,382 1170,352 1216,382",
+      "fill": "#5a4a40"
+    },
+    {
+      "line": [
+        0,
+        640,
+        650,
+        600
+      ],
+      "stroke": "#6a4a30",
+      "width": 8
+    },
+    {
+      "line": [
+        0,
+        690,
+        650,
+        650
+      ],
+      "stroke": "#6a4a30",
+      "width": 8
+    },
+    {
+      "line": [
+        1230,
+        600,
+        1536,
+        630
+      ],
+      "stroke": "#6a4a30",
+      "width": 8
+    },
+    {
+      "line": [
+        1230,
+        650,
+        1536,
+        680
+      ],
+      "stroke": "#6a4a30",
+      "width": 8
+    },
+    {
+      "rect": [
+        640,
+        470,
+        44,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1176,
+        470,
+        44,
+        320
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M0 620 l-8 -26 M0 620 l2 -32 M0 620 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M211 717 l-8 -26 M211 717 l2 -32 M211 717 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M422 814 l-8 -26 M422 814 l2 -32 M422 814 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M633 911 l-8 -26 M633 911 l2 -32 M633 911 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M844 628 l-8 -26 M844 628 l2 -32 M844 628 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1055 725 l-8 -26 M1055 725 l2 -32 M1055 725 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1266 822 l-8 -26 M1266 822 l2 -32 M1266 822 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1477 919 l-8 -26 M1477 919 l2 -32 M1477 919 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M152 636 l-8 -26 M152 636 l2 -32 M152 636 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M363 733 l-8 -26 M363 733 l2 -32 M363 733 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M574 830 l-8 -26 M574 830 l2 -32 M574 830 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M785 927 l-8 -26 M785 927 l2 -32 M785 927 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M996 644 l-8 -26 M996 644 l2 -32 M996 644 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1207 741 l-8 -26 M1207 741 l2 -32 M1207 741 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1418 838 l-8 -26 M1418 838 l2 -32 M1418 838 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M93 935 l-8 -26 M93 935 l2 -32 M93 935 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M304 652 l-8 -26 M304 652 l2 -32 M304 652 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M515 749 l-8 -26 M515 749 l2 -32 M515 749 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M726 846 l-8 -26 M726 846 l2 -32 M726 846 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M937 943 l-8 -26 M937 943 l2 -32 M937 943 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1148 660 l-8 -26 M1148 660 l2 -32 M1148 660 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1359 757 l-8 -26 M1359 757 l2 -32 M1359 757 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M34 854 l-8 -26 M34 854 l2 -32 M34 854 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M245 951 l-8 -26 M245 951 l2 -32 M245 951 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M456 668 l-8 -26 M456 668 l2 -32 M456 668 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M667 765 l-8 -26 M667 765 l2 -32 M667 765 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M878 862 l-8 -26 M878 862 l2 -32 M878 862 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1089 959 l-8 -26 M1089 959 l2 -32 M1089 959 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1300 676 l-8 -26 M1300 676 l2 -32 M1300 676 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1511 773 l-8 -26 M1511 773 l2 -32 M1511 773 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M186 870 l-8 -26 M186 870 l2 -32 M186 870 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M397 967 l-8 -26 M397 967 l2 -32 M397 967 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M608 684 l-8 -26 M608 684 l2 -32 M608 684 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M819 781 l-8 -26 M819 781 l2 -32 M819 781 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1030 878 l-8 -26 M1030 878 l2 -32 M1030 878 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    },
+    {
+      "path": "M1241 975 l-8 -26 M1241 975 l2 -32 M1241 975 l12 -24",
+      "stroke": "#8a7a40",
+      "width": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "gate",
+      "name": "Gate",
+      "rect": [
+        680,
+        500,
+        500,
+        300
+      ],
+      "art": [],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "gateOpen"
+            },
+            "text": "The gate hangs open on its hinges. The way up is clear."
+          },
+          {
+            "if": {
+              "flag": "unlocked"
+            },
+            "text": "Unlocked, but shut. Weathered pine, five bars, a sag it's had for years."
+          },
+          {
+            "text": "A five-bar gate of weathered pine. A chain loops through the top bar, held by a heavy padlock. It looks old. It also looks like it works."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "gateOpen"
+            },
+            "text": "It's already open."
+          },
+          {
+            "if": {
+              "flag": "unlocked"
+            },
+            "text": "You swing the gate open.",
+            "do": [
+              {
+                "set": "gateOpen"
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": "key"
+            },
+            "text": "You'll need to use the key on the padlock first."
+          },
+          {
+            "text": "The padlock holds. It has had years of practice."
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "flag": "gateOpen"
+            },
+            "text": "You swing the gate shut behind you. Habit. A good one, on a place with goats.",
+            "do": [
+              {
+                "unset": "gateOpen"
+              }
+            ]
+          },
+          {
+            "text": "It's already closed."
+          }
+        ],
+        "use": [
+          {
+            "with": "key",
+            "if": {
+              "notFlag": "unlocked"
+            },
+            "text": "The key turns stiffly, then all at once. The padlock drops open in your hand. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen"
+                ]
+              },
+              {
+                "nameFriend": true
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "That won't open a padlock."
+          }
+        ],
+        "take": "It's a gate. It belongs where it is, doing what it does.",
+        "speak": [
+          {
+            "if": {
+              "notFlag": "unlocked"
+            },
+            "text": "\"Open sesame.\" The gate, being a gate, does nothing."
+          },
+          {
+            "text": "\"Thank you,\" you tell the gate. It creaks. You'll take that as \"you're welcome.\""
+          }
+        ],
+        "eat": "You've been hungrier, but not hungry enough to eat a gate."
+      }
+    },
+    {
+      "id": "note",
+      "name": "Note on the Post",
+      "rect": [
+        600,
+        500,
+        110,
+        130
+      ],
+      "if": {
+        "notFlag": "tookNote"
+      },
+      "art": [
+        {
+          "rect": [
+            612,
+            520,
+            80,
+            100
+          ],
+          "fill": "#efe3c4"
+        },
+        {
+          "line": [
+            626,
+            548,
+            678,
+            548
+          ],
+          "stroke": "#8a6a4a",
+          "width": 3
+        },
+        {
+          "line": [
+            626,
+            568,
+            678,
+            568
+          ],
+          "stroke": "#8a6a4a",
+          "width": 3
+        },
+        {
+          "line": [
+            626,
+            588,
+            664,
+            588
+          ],
+          "stroke": "#8a6a4a",
+          "width": 3
+        }
+      ],
+      "actions": {
+        "look": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+        "take": {
+          "text": "You work the note off its nail and fold it into your pocket.",
+          "do": [
+            {
+              "set": "tookNote"
+            },
+            {
+              "give": "note"
+            }
+          ]
+        },
+        "eat": "Paper is mostly carbon. That's a compost thought, not a supper thought."
+      }
+    },
+    {
+      "id": "bucket",
+      "name": "Rusty Bucket",
+      "rect": [
+        1150,
+        400,
+        110,
+        90
+      ],
+      "if": {
+        "notFlag": "bucketLifted"
+      },
+      "art": [
+        {
+          "poly": "1160,470 1250,470 1236,410 1174,410",
+          "fill": "#8a7a68"
+        },
+        {
+          "rect": [
+            1166,
+            462,
+            78,
+            10
+          ],
+          "fill": "#a0562c",
+          "opacity": 0.7
+        }
+      ],
+      "actions": {
+        "look": "A galvanized bucket, rust at the rim, turned upside down on the gatepost. Upside down, it catches nothing. Where the rain would go, if it ever rained enough...",
+        "take": {
+          "text": "You lift the bucket off the post. Underneath, sitting in a little ring of dust, is an iron key.",
+          "do": [
+            {
+              "set": "bucketLifted"
+            },
+            {
+              "give": "bucket"
+            }
+          ]
+        },
+        "open": "It's a bucket. It's as open as it gets, just upside down.",
+        "speak": "You knock on it. It answers with a hollow bong."
+      }
+    },
+    {
+      "id": "key",
+      "name": "Iron Key",
+      "rect": [
+        1160,
+        450,
+        90,
+        40
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "notFlag": "tookKey"
+          }
+        ]
+      },
+      "art": [
+        {
+          "circle": [
+            1182,
+            470,
+            12
+          ],
+          "stroke": "#4a3a2a",
+          "width": 5
+        },
+        {
+          "line": [
+            1194,
+            470,
+            1236,
+            470
+          ],
+          "stroke": "#4a3a2a",
+          "width": 5
+        }
+      ],
+      "actions": {
+        "look": "An iron key, dry as a bone. Kept out of the weather by a bucket that never caught a drop.",
+        "take": {
+          "text": "You pocket the key.",
+          "do": [
+            {
+              "set": "tookKey"
+            },
+            {
+              "give": "key"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "road",
+      "name": "Dirt Road",
+      "rect": [
+        420,
+        820,
+        640,
+        204
+      ],
+      "actions": {
+        "look": "The road runs down toward town. No engines, no hum. A crow working the ditch. Nobody is coming, and the quiet is starting to sound less like an ending and more like room to breathe.",
+        "speak": "You call down the road. Your voice goes a long way and comes back alone.",
+        "take": "You scoop a handful of road dust. It's mostly decomposed granite. It's not going anywhere, and neither are you."
+      }
+    },
+    {
+      "id": "hills",
+      "name": "Foothills",
+      "rect": [
+        0,
+        160,
+        1536,
+        300
+      ],
+      "actions": {
+        "look": {
+          "text": "The foothills roll up toward the high country, with the tilted red slabs of the Flatirons off to the south. Zone 5b, about 5,300 feet. Frost hangs on here until late May and comes back in early October. Hail in summer. Chinook winds that can strip a roof. A short season, and a generous one if you work with it.",
+          "do": [
+            {
+              "skill": "site"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "buildings",
+      "name": "Barn and Sheds",
+      "rect": [
+        970,
+        300,
+        260,
+        140
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "gateOpen"
+            },
+            "text": "Up the path: a barn, a couple of sheds and, by the smell drifting down, a compost yard."
+          },
+          {
+            "text": "A barn roof and a couple of sheds up the slope, past the gate."
+          }
+        ]
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "compost",
+      "label": "Up the path",
+      "if": {
+        "flag": "gateOpen"
+      },
+      "blocked": "The gate is shut. It's locked, too, unless you've already dealt with that."
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Funny how fast you stop missing the hum once it's gone.\""
+    },
+    {
+      "text": "\"The note said start with the compost. I like whoever wrote that already.\""
+    },
+    {
+      "text": "\"Close the gate behind us when there are animals around. Always. Trust me on this one.\""
+    }
+  ]
+}

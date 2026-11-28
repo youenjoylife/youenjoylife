@@ -1,0 +1,455 @@
+{
+  "frost_tomatoes": {
+    "title": "Out Too Soon",
+    "joke": "A single night in the low 20s. The plants had a good life, briefly.",
+    "lesson": "Up here in zone 5b, around 5,300 feet, the last frost comes in late May. Tender plants go out after that, not before.",
+    "skill": "seed_sequence",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#d8e2ec",
+        "r": 0
+      },
+      {
+        "rect": [
+          0,
+          260,
+          800,
+          160
+        ],
+        "fill": "#b8c4c8",
+        "r": 0
+      },
+      {
+        "rect": [
+          150,
+          240,
+          500,
+          40
+        ],
+        "fill": "#7a5030"
+      },
+      {
+        "path": "M220 250 q-10 -40 -30 -60 M220 250 q10 -40 30 -50",
+        "stroke": "#8a9aa8",
+        "width": 6
+      },
+      {
+        "path": "M310 250 q-10 -40 -30 -60 M310 250 q10 -40 30 -50",
+        "stroke": "#8a9aa8",
+        "width": 6
+      },
+      {
+        "path": "M400 250 q-10 -40 -30 -60 M400 250 q10 -40 30 -50",
+        "stroke": "#8a9aa8",
+        "width": 6
+      },
+      {
+        "path": "M490 250 q-10 -40 -30 -60 M490 250 q10 -40 30 -50",
+        "stroke": "#8a9aa8",
+        "width": 6
+      },
+      {
+        "path": "M580 250 q-10 -40 -30 -60 M580 250 q10 -40 30 -50",
+        "stroke": "#8a9aa8",
+        "width": 6
+      },
+      {
+        "circle": [
+          100,
+          40,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          161,
+          77,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          222,
+          114,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          283,
+          151,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          344,
+          188,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          405,
+          45,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          466,
+          82,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          527,
+          119,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          588,
+          156,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          649,
+          193,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          710,
+          50,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          771,
+          87,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          132,
+          124,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          193,
+          161,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          254,
+          198,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          315,
+          55,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          376,
+          92,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          437,
+          129,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          498,
+          166,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          559,
+          203,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          620,
+          60,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          681,
+          97,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          742,
+          134,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          103,
+          171,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          164,
+          208,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          225,
+          65,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          286,
+          102,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          347,
+          139,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          408,
+          176,
+          3
+        ],
+        "fill": "#ffffff"
+      },
+      {
+        "circle": [
+          469,
+          213,
+          3
+        ],
+        "fill": "#ffffff"
+      }
+    ]
+  },
+  "potato_mush": {
+    "title": "The Cellar Remembers",
+    "joke": "Winter finds a pile of brown mush in the cellar.",
+    "lesson": "Cure potatoes before storing: brush off loose soil (don't wash), spread them in a single layer somewhere warm (65-75°F), humid and dark for 10-14 days, then store them cool.",
+    "skill": "potato_curing",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#3a2e24",
+        "r": 0
+      },
+      {
+        "rect": [
+          80,
+          280,
+          640,
+          30
+        ],
+        "fill": "#6a5038"
+      },
+      {
+        "ellipse": [
+          400,
+          270,
+          180,
+          40
+        ],
+        "fill": "#5a4228"
+      },
+      {
+        "ellipse": [
+          340,
+          255,
+          50,
+          22
+        ],
+        "fill": "#7a6040"
+      },
+      {
+        "ellipse": [
+          460,
+          258,
+          60,
+          20
+        ],
+        "fill": "#4a3420"
+      }
+    ]
+  },
+  "wet_wood": {
+    "title": "All Smoke",
+    "joke": "You have made a lot of smoke and very little heat.",
+    "lesson": "Wet wood won't burn clean in a cookstove. Burn dry wood.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#8a8a88",
+        "r": 0
+      },
+      {
+        "ellipse": [
+          400,
+          160,
+          300,
+          120
+        ],
+        "fill": "#6a6a68",
+        "opacity": 0.8
+      }
+    ]
+  },
+  "goats_in_garden": {
+    "title": "Open Gate",
+    "joke": "The goats are in the garden. The garden is in the goats.",
+    "lesson": "Close every gate behind you, every time.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#c9a86a",
+        "r": 0
+      },
+      {
+        "rect": [
+          200,
+          220,
+          120,
+          60
+        ],
+        "fill": "#efe6d8"
+      },
+      {
+        "rect": [
+          480,
+          230,
+          120,
+          60
+        ],
+        "fill": "#efe6d8"
+      }
+    ]
+  },
+  "wrong_mushroom": {
+    "title": "So Sure",
+    "joke": "You were so sure. The forest was, too.",
+    "lesson": "Never eat a wild mushroom you can't positively identify. Learn with a local guide.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          420
+        ],
+        "fill": "#4a5a3a",
+        "r": 0
+      },
+      {
+        "rect": [
+          380,
+          220,
+          40,
+          90
+        ],
+        "fill": "#efe6d8"
+      },
+      {
+        "ellipse": [
+          400,
+          220,
+          90,
+          40
+        ],
+        "fill": "#e8e0c8"
+      }
+    ]
+  }
+}

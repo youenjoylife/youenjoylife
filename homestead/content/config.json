@@ -1,0 +1,372 @@
+{
+  "title": "Homestead Gate",
+  "subtitle": "A season on a foothill homestead, after the lights go out",
+  "credit": "Every skill in this game comes from \"Doing It With Your Best Friend\" by Yoshua Greenfield, You Enjoy Life Homestead, Boulder County foothills.",
+  "saveKey": "homestead_gate_v1",
+  "start": "gate",
+  "demo": true,
+  "phases": [
+    "Late Spring",
+    "Early Summer",
+    "High Summer",
+    "Late Summer",
+    "Early Fall",
+    "First Frost"
+  ],
+  "phaseTints": [
+    "#9fbf7f",
+    "#c4cf6f",
+    "#e0b85a",
+    "#d49a4c",
+    "#c0713c",
+    "#b9cbe0"
+  ],
+  "phaseText": [
+    "",
+    "The last frost has passed. Late May is behind you, and tender plants can go out.",
+    "Long days. The ditch runs low in the afternoons and the hills go gold.",
+    "The nights are cooling. Gardens up here start thinking about the end.",
+    "Early October is close. The soil is cooling. It's garlic weather, and time to bring things in.",
+    "The first hard frost. Whatever isn't in by now belongs to winter."
+  ],
+  "ticksPerPhase": 14,
+  "daysPerTick": 2,
+  "travelTime": 0.5,
+  "inventorySlots": 12,
+  "meters": {
+    "food": {
+      "label": "Food Stores",
+      "max": 10,
+      "start": 1,
+      "tip": "What's put by for winter."
+    },
+    "water": {
+      "label": "Water",
+      "max": 10,
+      "start": 3,
+      "tip": "Water stored and flowing."
+    },
+    "warmth": {
+      "label": "Warmth",
+      "max": 10,
+      "start": 0,
+      "tip": "Firewood, a laid fire, a tight house."
+    },
+    "spirit": {
+      "label": "Spirit",
+      "max": 10,
+      "start": 4,
+      "tip": "Good company, music, cooking together, doing things with your best friend."
+    }
+  },
+  "win": {
+    "meters": {
+      "food": 7,
+      "water": 5,
+      "warmth": 5
+    },
+    "flags": [
+      "winterFireLaid"
+    ],
+    "flagLabels": {
+      "winterFireLaid": "A winter fire laid"
+    },
+    "friend": true
+  },
+  "bonusEndings": [
+    {
+      "title": "Keeper of the Pile",
+      "skills": [
+        "compost_ratio",
+        "compost_heat",
+        "compost_turn",
+        "compost_smell",
+        "compost_finished"
+      ]
+    },
+    {
+      "title": "Gardener of the Short Season",
+      "skills": [
+        "seed_sequence",
+        "garlic",
+        "potato_curing",
+        "squash_onions"
+      ]
+    }
+  ],
+  "endings": {
+    "win": {
+      "title": "The First Snow",
+      "text": [
+        "The first snow falls slow and fat. You and {friend} sit by the cob oven, bread cooling between you, the cellar full behind you.",
+        "Winter came, the way it always does. This year it found you ready."
+      ]
+    },
+    "lose": {
+      "title": "Frost, Too Soon",
+      "text": [
+        "The frost comes in the night, silver on everything. The cellar shelves are thin.",
+        "The land isn't angry. It just keeps its own calendar. Next year you'll start earlier, and you'll start together."
+      ]
+    },
+    "demo": {
+      "title": "First Frost",
+      "text": [
+        "Frost silvers the beds. This is as far as this early build goes: the Gate, the Compost Yard and the Garden.",
+        "The full game adds the land, the animals, the dairy, the cellar and the fire, everything you need to meet winter properly. Here is how your stores stand."
+      ]
+    }
+  },
+  "verbs": [
+    {
+      "id": "look",
+      "label": "Look"
+    },
+    {
+      "id": "take",
+      "label": "Take"
+    },
+    {
+      "id": "use",
+      "label": "Use"
+    },
+    {
+      "id": "open",
+      "label": "Open"
+    },
+    {
+      "id": "close",
+      "label": "Close"
+    },
+    {
+      "id": "speak",
+      "label": "Speak"
+    },
+    {
+      "id": "eat",
+      "label": "Eat"
+    },
+    {
+      "id": "make",
+      "label": "Make"
+    }
+  ],
+  "defaults": {
+    "look": [
+      "Nothing about the {name} asks for your attention right now."
+    ],
+    "take": [
+      "The {name} stays where it is.",
+      "You can't carry the {name}."
+    ],
+    "use": [
+      "You're not sure how to use the {name} on its own."
+    ],
+    "useOn": [
+      "The {item} and the {name} don't have anything to say to each other.",
+      "You try the {item} on the {name}. Nothing comes of it."
+    ],
+    "combine": [
+      "The {item} and the {name} don't go together."
+    ],
+    "open": [
+      "The {name} doesn't open."
+    ],
+    "close": [
+      "There's nothing to close on the {name}."
+    ],
+    "speak": [
+      "You say a few words to the {name}. It listens the way things on a homestead listen: patiently, without comment."
+    ],
+    "eat": [
+      "You consider eating the {name}. You reconsider.",
+      "Not even in a hard winter."
+    ],
+    "make": [
+      "You can't make anything from the {name} alone."
+    ]
+  },
+  "friendVerbs": {
+    "look": "{Friend}: sun-browned, dirt under the nails, here.",
+    "take": "{Friend} laughs. \"I'm not something you carry. I'm the one who helps you carry things.\"",
+    "open": "\"I'm an open book,\" says {friend}. \"Mostly about compost.\"",
+    "close": "You don't close a friend out. Not this year.",
+    "eat": "{Friend} steps back. \"It's been a long day, but not that long.\"",
+    "make": "\"Make something with me,\" says {friend}. \"Pick the job and I'm there.\""
+  },
+  "friendDefaultName": "Wren",
+  "friendPrompt": {
+    "title": "Someone on the road",
+    "text": [
+      "Footsteps on the dirt road behind you. You know the walk before you turn around.",
+      "It's the person you'd most want beside you for a year like this one. They've come the long way from town, a pack on their back and a grin that says they figured you'd be here."
+    ]
+  },
+  "friendJoins": [
+    {
+      "text": "\"Thought I'd find you at the gate,\" says {friend}. \"Some jobs on a place like this take two people. Most of the good ones, actually.\" They hoist their pack. \"Where do we start?\"",
+      "do": [
+        {
+          "set": "friendJoined"
+        },
+        {
+          "meter": {
+            "spirit": 2
+          }
+        },
+        {
+          "skill": "best_friend"
+        }
+      ]
+    }
+  ],
+  "friendUse": {},
+  "intro": [
+    "You wake at the edge of a small foothill homestead. Grass, dew, a dirt road. Somewhere below, the town has gone quiet: no engines, no hum, no lights.",
+    "Nobody is coming. That's all right. The land has everything you need, if you learn to read it.",
+    "The season is the clock. It's late spring now, and every skill you learn pushes winter back a little further."
+  ],
+  "introArt": [
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "fill": "#efe3c8",
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        420
+      ],
+      "fill": "#dfe6df",
+      "opacity": 0.8,
+      "r": 0
+    },
+    {
+      "poly": "0,420 160,300 300,360 480,250 640,340 820,240 1000,330 1180,220 1360,310 1536,260 1536,640 0,640",
+      "fill": "#9aa6a8",
+      "opacity": 0.75
+    },
+    {
+      "poly": "1060,420 1110,250 1160,420",
+      "fill": "#b0674a"
+    },
+    {
+      "poly": "1130,420 1180,270 1230,420",
+      "fill": "#9c5a40"
+    },
+    {
+      "poly": "1200,420 1250,290 1300,420",
+      "fill": "#b97a58"
+    },
+    {
+      "poly": "0,520 260,430 520,500 800,420 1100,500 1536,430 1536,640 0,640",
+      "fill": "#a8925a"
+    },
+    {
+      "path": "M640 640 Q700 560 760 520 T820 450",
+      "stroke": "#d8c08a",
+      "width": 26
+    },
+    {
+      "rect": [
+        690,
+        470,
+        180,
+        12
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        690,
+        500,
+        180,
+        12
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        680,
+        440,
+        16,
+        90
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        866,
+        440,
+        16,
+        90
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        880,
+        360,
+        70,
+        50
+      ],
+      "fill": "#8a4a32"
+    },
+    {
+      "poly": "872,362 915,330 958,362",
+      "fill": "#5a4a40"
+    },
+    {
+      "rect": [
+        192.8,
+        465.0,
+        14.4,
+        54.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "200,330 137.0,483.0 263.0,483.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "200,294.0 155.0,411.0 245.0,411.0",
+      "fill": "#4a6a44"
+    },
+    {
+      "rect": [
+        1391.2,
+        465.0,
+        17.6,
+        66.0
+      ],
+      "fill": "#5a3d28",
+      "r": 3
+    },
+    {
+      "poly": "1400,300 1323.0,487.0 1477.0,487.0",
+      "fill": "#3f5a3a"
+    },
+    {
+      "poly": "1400,256.0 1345.0,399.0 1455.0,399.0",
+      "fill": "#4a6a44"
+    }
+  ],
+  "help": [
+    "<b>Pick a verb, then a thing.</b> Look, Take, Use, Open, Close, Speak, Eat, Make. Tap a verb, then tap something in the scene or in your pack.",
+    "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on.",
+    "<b>Make</b> on a place (a compost bay, a potting bench) to work there, or on an item to craft with what you carry.",
+    "<b>Your pack holds 12 slots.</b> Heavy things, like a full bucket, take two.",
+    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with winter stores put by.",
+    "<b>Speak to your best friend</b> often. Some jobs only work with two people.",
+    "The game saves whenever you enter a new place, and you can save anytime from the Menu. If you die, you go back to your last save."
+  ]
+}

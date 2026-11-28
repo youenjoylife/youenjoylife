@@ -1,0 +1,243 @@
+{
+  "items": {
+    "note": {
+      "name": "Note",
+      "look": "In a neat, unhurried hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+      "glyph": {
+        "shape": "paper",
+        "color": "#efe3c4",
+        "color2": "#8a6a4a"
+      },
+      "actions": {
+        "eat": "You've eaten worse in a hard spring, but this note might still have something to tell you."
+      }
+    },
+    "bucket": {
+      "name": "Rusty Bucket",
+      "look": "A galvanized bucket, rusty at the rim, sound at the bottom. On a homestead, a bucket is never just a bucket.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "color2": "#6a5a48"
+      }
+    },
+    "key": {
+      "name": "Iron Key",
+      "look": "An old iron key, dry as a bone from its years under the bucket.",
+      "glyph": {
+        "shape": "key",
+        "color": "#6a5a48"
+      }
+    },
+    "leaves": {
+      "name": "Dry Leaves",
+      "look": "An armful of last fall's cottonwood leaves, brown and crisp. Carbon: a \"brown.\"",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#a8743a",
+        "color2": "#8a5a2a"
+      },
+      "actions": {
+        "eat": "Crunchy. Not food. Compost food."
+      }
+    },
+    "straw": {
+      "name": "Flake of Straw",
+      "look": "A flake of dry straw off the bale. Carbon: a \"brown.\" Also the cure for an ammonia-smelling pile.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#d8b860"
+      }
+    },
+    "scraps": {
+      "name": "Kitchen Scraps",
+      "look": "Peels, cores, coffee grounds and wilted greens. Nitrogen: a \"green.\"",
+      "glyph": {
+        "shape": "scraps",
+        "color": "#c86a3a",
+        "color2": "#7a5a3a"
+      },
+      "actions": {
+        "eat": "You eye an apple core. {Friend} eyes you. You put it back. The pile needs it more."
+      }
+    },
+    "manure_bucket": {
+      "name": "Bucket of Fresh Manure",
+      "size": 2,
+      "look": "Fresh goat manure, still warm. Nitrogen, and plenty of it. Not for the garden beds until it has been through a hot pile.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#5a4026"
+      },
+      "actions": {
+        "eat": "No. Absolutely not. The goats would be embarrassed for you."
+      }
+    },
+    "pitchfork": {
+      "name": "Pitchfork",
+      "size": 2,
+      "look": "A long-handled pitchfork, the tines polished by years of turning piles.",
+      "glyph": {
+        "shape": "fork",
+        "color": "#7a6048"
+      }
+    },
+    "thermometer": {
+      "name": "Compost Thermometer",
+      "look": "A long steel probe with a dial on top. It tells you what a pile is really doing inside.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#9aa0a8",
+        "color2": "#b4552c"
+      }
+    },
+    "compost_bucket": {
+      "name": "Bucket of Compost",
+      "size": 2,
+      "look": "Finished compost: dark, crumbly, earthy, nothing in it you could name. Garden gold.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#3a2a1a"
+      },
+      "actions": {
+        "eat": "It smells like the forest floor. That's a compliment to the compost, not an invitation."
+      }
+    },
+    "water_bucket": {
+      "name": "Bucket of Water",
+      "size": 2,
+      "look": "A full bucket from the rain barrel. Heavy. Every drop counts out here.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#5a8aa8"
+      }
+    },
+    "seedlings": {
+      "name": "Tomato Seedlings",
+      "look": "A flat of tomato seedlings, crowded and a little leggy, roots pressing at the cells. They need more room before anything else.",
+      "glyph": {
+        "shape": "seedling",
+        "color": "#6a9a4a",
+        "color2": "#7a5a3a"
+      },
+      "actions": {
+        "eat": "They're babies. Give them a summer first."
+      }
+    },
+    "pots": {
+      "name": "Stack of Pots",
+      "look": "A nested stack of bigger pots, ready for seedlings that have outgrown their cells.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#b4683a"
+      }
+    },
+    "bumped": {
+      "name": "Potted-Up Tomatoes",
+      "size": 2,
+      "look": "Your tomatoes, bumped up into bigger pots with compost. They're greening up, but they've only ever known shelter.",
+      "glyph": {
+        "shape": "seedling",
+        "color": "#5a9a3a",
+        "color2": "#b4683a"
+      }
+    },
+    "hardened": {
+      "name": "Hardened Tomatoes",
+      "size": 2,
+      "look": "Sturdy, dark-leaved tomatoes that have met the wind and sun a little at a time. Ready for the beds, once the frost is behind you.",
+      "glyph": {
+        "shape": "seedling",
+        "color": "#3f7a2a",
+        "color2": "#b4683a"
+      }
+    },
+    "garlic": {
+      "name": "Seed Garlic",
+      "look": "A braid of the old keeper's seed garlic: fat bulbs saved from last year's best. For planting, not for supper.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#efe6d8",
+        "color2": "#a89a7a"
+      },
+      "actions": {
+        "eat": "You could. But every clove you eat now is a bulb you won't have next summer."
+      }
+    },
+    "potatoes": {
+      "name": "Fresh-Dug Potatoes",
+      "size": 2,
+      "look": "A heap of potatoes still wearing the garden. Fresh skins are thin and bruise easily. They need curing before they can keep.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#c8a070",
+        "color2": "#a8804a"
+      },
+      "actions": {
+        "eat": "Raw? {Friend} winces. \"At least let me find the cookstove first.\""
+      }
+    },
+    "onions": {
+      "name": "Onions",
+      "look": "Onions pulled from the bed, tops still green. They need drying and curing before storage.",
+      "glyph": {
+        "shape": "onion",
+        "color": "#c89a5a"
+      }
+    },
+    "tomatoes": {
+      "name": "Ripe Tomatoes",
+      "look": "Warm from the vine, heavy, splitting a little at the shoulder. The taste of high summer.",
+      "glyph": {
+        "shape": "tomato",
+        "color": "#c8402a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You eat one standing in the garden, juice down your wrist. {Friend} does the same. Neither of you says anything for a while.",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "recipes": [
+    {
+      "name": "Potted-up tomatoes",
+      "needs": [
+        "seedlings",
+        "pots",
+        "compost_bucket"
+      ],
+      "text": "You tip each seedling out of its cramped cell, set it deeper in a bigger pot with a handful of finished compost, and firm it in. Bumping up: more room for roots, a sturdier stem.",
+      "do": [
+        {
+          "take": [
+            "seedlings",
+            "pots"
+          ]
+        },
+        {
+          "give": "bumped"
+        },
+        {
+          "clock": 1
+        }
+      ]
+    }
+  ],
+  "combos": []
+}

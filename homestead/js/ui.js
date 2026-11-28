@@ -28,11 +28,13 @@ function render() {
   });
   hs += '</svg>';
   let img = $('#paintimg');
-  if (!img) { $('#zoom').innerHTML = '<img id="paintimg" class="paint" alt=""><div id="hotlayer"></div>'; img = $('#paintimg'); }
+  if (!img) { $('#zoom').innerHTML = '<img id="paintimg" class="paint" alt=""><div id="life" aria-hidden="true"></div><div id="hotlayer"></div>'; img = $('#paintimg'); }
   const url = r.image ? r.image : sceneImage(shapes);
   if (url) img.src = url;
   img.alt = r.name;
-  $('#hotlayer').innerHTML = hs;
+  const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
+  $('#hotlayer').innerHTML = hs + marks;
+  lifeLayer(r);
   game.classList.toggle('micro', !!r.micro);
   [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
   const bl = $('#being'); if (bl) bl.textContent = being();
@@ -70,6 +72,7 @@ function render() {
   $('#clock').innerHTML = seasonClock();
   const hm = $('#hudmeters'); if (hm) hm.innerHTML = hudMeters();
   hudClasses();
+  if (!HUD.full && !HUD.left) setTimeout(autoLandscape, 0);
 
   // text window
   let html = G.out.map((t) => `<p>${t}</p>`).join('');
@@ -79,6 +82,7 @@ function render() {
     html += `<p class="ask">${fill(ch.prompt)}</p><div class="choices">${opts.map((o, i) => `<button class="choice" data-choice="${i}">${fill(o.text)}</button>`).join('')}</div>`;
   }
   $('#text').innerHTML = html || '<p class="dim">…</p>';
+  textFold(!!ch);
   game.classList.toggle('asking', !!ch);
   renderOverlay();
 }
@@ -86,12 +90,19 @@ function defaultAmbience(r) { return (r.art && r.art[0] && r.art[0].rect && r.ar
 
 /* ---------- pinch / wheel / button zoom on the scene ---------- */
 const ZOOM = { z: 1, lz: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false, settle: null, pan: false };
-const HUD = { full: false, pack: false, hide: false, realFs: false };
+const HUD = { full: false, pack: false, hide: false, realFs: false, side: false, left: false };
+// Sideways mode: on a phone held upright (or with rotation locked) the whole game is drawn
+// turned 90 degrees, so turning the phone gives a wide landscape farm. Pointer positions
+// are mapped back into the game's own (rotated) coordinates.
+function sideways() { return HUD.full && HUD.side && innerHeight > innerWidth; }
+function toLocal(x, y) { return sideways() ? { x: y, y: innerWidth - x } : { x, y }; }
+function viewDims() { return sideways() ? { w: innerHeight, h: innerWidth } : { w: innerWidth, h: innerHeight }; }
+function isPhone() { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600; }
 // The picture is sized in pixels to cover the scene box (in the normal layout the box is
 // already 3:2, so cover = fit). While pinching we scale with a cheap transform; once you
 // stop, it's laid out again at the zoomed size so the browser repaints it crisp.
 function zoomBase() {
-  const box = $('#scene').getBoundingClientRect();
+  const box = sideways() ? { left: 0, top: 0, width: innerHeight, height: innerWidth } : $('#scene').getBoundingClientRect();
   const cover = Math.max(box.width / 1536, box.height / 1024) || 1;
   const contain = Math.min(box.width / 1536, box.height / 1024) || cover;
   return { box, w: 1536 * cover, h: 1024 * cover, zmin: HUD.full ? Math.min(1, contain / cover) : 1 };
@@ -108,13 +119,15 @@ function zoomApply() {
   el.style.width = `${b.w * ZOOM.lz}px`; el.style.height = `${b.h * ZOOM.lz}px`;
   el.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.z / ZOOM.lz})`;
   $('#scene').classList.toggle('zoomed', ZOOM.pan);
+  $('#scene').classList.toggle('roomy', cw >= 760);
   const lvl = $('#zoom-level'); if (lvl) lvl.textContent = Math.abs(ZOOM.z - 1) > 0.01 ? `${ZOOM.z.toFixed(1)}×` : '';
   clearTimeout(ZOOM.settle);
   if (Math.abs(ZOOM.lz - ZOOM.z) > 0.01) ZOOM.settle = setTimeout(() => { ZOOM.lz = ZOOM.z; zoomApply(); }, 160);
 }
 function zoomAt(factor, cx, cy) {
   const b = zoomBase();
-  const px = cx - b.box.left, py = cy - b.box.top;
+  const l = toLocal(cx, cy);
+  const px = l.x - b.box.left, py = l.y - b.box.top;
   const nz = Math.max(b.zmin, Math.min(4, ZOOM.z * factor));
   const k = nz / ZOOM.z;
   ZOOM.x = px - (px - ZOOM.x) * k; ZOOM.y = py - (py - ZOOM.y) * k; ZOOM.z = nz;
@@ -144,7 +157,8 @@ function wireZoom() {
       zoomAt(target / ZOOM.z, (a.x + b.x) / 2, (a.y + b.y) / 2);
       ZOOM.moved += 10; ZOOM.suppress = true;
     } else if (ZOOM.pts.size === 1 && ZOOM.pan) {
-      const dx = cur.x - prev.x, dy = cur.y - prev.y;
+      const lp = toLocal(prev.x, prev.y), lc = toLocal(cur.x, cur.y);
+      const dx = lc.x - lp.x, dy = lc.y - lp.y;
       ZOOM.moved += Math.abs(dx) + Math.abs(dy);
       if (ZOOM.moved > 8) { ZOOM.suppress = true; ZOOM.x += dx; ZOOM.y += dy; zoomApply(); }
     }
@@ -153,10 +167,27 @@ function wireZoom() {
   sc.addEventListener('pointerup', up); sc.addEventListener('pointercancel', up); sc.addEventListener('pointerleave', up);
   sc.addEventListener('click', (e) => { if (ZOOM.suppress) { e.stopPropagation(); e.preventDefault(); ZOOM.suppress = false; } }, true);
   // taps on bare ground (hotspot taps are routed here from the main click handler)
-  sc.addEventListener('click', (e) => { if (e.target.closest('.zoom-ctl, .hs, button')) return; sceneTap(e, null); });
+  sc.addEventListener('click', (e) => { if (e.target.closest('.zoom-ctl, .hs, button')) return; sceneTap(e, nearHotspot(e.clientX, e.clientY)); });
+  // press and hold opens the action wheel (the phone-friendly way)
+  sc.addEventListener('pointerdown', (e) => {
+    clearTimeout(HOLD.t);
+    if (e.target.closest('.zoom-ctl') || ZOOM.pts.size > 1 || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    HOLD.x = e.clientX; HOLD.y = e.clientY;
+    const hit = e.target.closest('.hs');
+    const id = hit ? hit.dataset.id : nearHotspot(e.clientX, e.clientY);
+    HOLD.t = setTimeout(() => {
+      if (ZOOM.pts.size !== 1 || ZOOM.moved > 8 || !G.S || !G.S.started || G.ui.overlay || G.ui.choice) return;
+      ZOOM.suppress = true; clearTimeout(TAP.timer); TAP.t = 0;
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (err) { /* no buzz */ }
+      const l = toLocal(HOLD.x, HOLD.y); openRing(l.x, l.y, id);
+    }, 480);
+  });
+  const cancelHold = (e) => { if (e.type !== 'pointermove' || Math.hypot(e.clientX - HOLD.x, e.clientY - HOLD.y) > 10) clearTimeout(HOLD.t); };
+  sc.addEventListener('pointermove', cancelHold); sc.addEventListener('pointerup', cancelHold); sc.addEventListener('pointercancel', cancelHold);
+  sc.addEventListener('contextmenu', (e) => { if (matchMedia('(pointer: coarse)').matches) e.preventDefault(); });
   sc.addEventListener('dblclick', (e) => e.preventDefault());
   sc.addEventListener('wheel', (e) => { if (!(e.ctrlKey || e.metaKey || ZOOM.pan || HUD.full)) return; e.preventDefault(); zoomAt(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX, e.clientY); }, { passive: false });
-  window.addEventListener('resize', () => { zoomApply(); closeRing(); });
+  window.addEventListener('resize', () => { hudClasses(); zoomApply(); closeRing(); setTimeout(autoLandscape, 50); });
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && HUD.realFs) { HUD.realFs = false; if (HUD.full) setFull(false); } });
   document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement && HUD.realFs) { HUD.realFs = false; if (HUD.full) setFull(false); } });
 }
@@ -169,7 +200,8 @@ function sceneTap(e, hsId) {
   const now = performance.now();
   const dbl = now - TAP.t < DOUBLE_MS && Math.hypot(e.clientX - TAP.x, e.clientY - TAP.y) < 40;
   clearTimeout(TAP.timer);
-  if (dbl) { const id = hsId || TAP.id; TAP.t = 0; TAP.id = null; return openRing(e.clientX, e.clientY, id); }
+  if (dbl) { const id = hsId || TAP.id; TAP.t = 0; TAP.id = null; const l = toLocal(e.clientX, e.clientY); return openRing(l.x, l.y, id); }
+  if (hsId && !ringOpen()) ripple(e.clientX, e.clientY, hsId);
   const wasOpen = ringOpen();
   closeRing();
   TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
@@ -186,6 +218,9 @@ function openRing(cx, cy, hsId, sub) {
   if (sub === 'items') {
     title = h ? `Use on ${h.name}` : 'Your pack';
     list = S.inv.length ? S.inv.map((id) => `<button class="ring-row" data-ring="item" data-ring-item="${id}" data-ring-hs="${hsId || ''}">${glyph(item(id))}<span>${esc(item(id).name)}</span></button>`).join('') : '<p class="dim">Your pack is empty.</p>';
+  } else if (sub === 'things') {
+    title = 'Things here';
+    list = hotspots().map((x) => `<button class="ring-row" data-ring="pick" data-ring-hs="${x.id}"><span>${esc(x.name)}</span></button>`).join('') || '<p class="dim">Nothing here to touch.</p>';
   } else if (sub === 'go') {
     title = 'Go to';
     list = exits(room()).map((x) => `<button class="ring-row${test(x.if) ? '' : ' locked'}" data-ring="go" data-ring-to="${x.to}"><span>${esc(x.label)}</span></button>`).join('');
@@ -196,12 +231,15 @@ function openRing(cx, cy, hsId, sub) {
   } else {
     title = room().name;
     petals = verbs.map((v) => `<button class="petal${G.ui.verb === v.id ? ' on' : ''}" data-ring="setverb" data-ring-verb="${v.id}">${v.label}</button>`);
+    petals.push('<button class="petal alt" data-ring="sub" data-ring-sub="things">Things here…</button>');
     petals.push('<button class="petal alt" data-ring="sub" data-ring-sub="go">Go to…</button>');
+    petals.push(`<button class="petal alt" data-ring="marks">${MARKS.on ? 'Hide markers' : 'Show markers'}</button>`);
     petals.push('<button class="petal alt" data-ring="pack">Pack</button>');
     if (HUD.full) petals.push(`<button class="petal alt" data-ring="hide">${HUD.hide ? 'Show panels' : 'Hide panels'}</button>`);
+    if (HUD.full && isPhone() && innerHeight > innerWidth) petals.push(`<button class="petal alt" data-ring="side">${HUD.side ? 'Upright' : 'Sideways'}</button>`);
     petals.push(`<button class="petal alt" data-ring="full">${HUD.full ? 'Leave full screen' : 'Full screen'}</button>`);
   }
-  const vw = window.innerWidth, vh = window.innerHeight;
+  const { w: vw, h: vh } = viewDims();
   if (list) {
     ring.className = 'ring-list';
     ring.innerHTML = `<div class="ring-card"><b>${esc(title)}</b><div class="ring-rows">${list}</div><button class="ring-row back" data-ring="close">Cancel</button></div>`;
@@ -220,11 +258,12 @@ function openRing(cx, cy, hsId, sub) {
     return p.replace('class="petal', `style="--dx:${(Math.cos(a) * R).toFixed(1)}px;--dy:${(Math.sin(a) * R).toFixed(1)}px;--i:${i}" class="petal`);
   }).join('')}</div>`;
   ring.hidden = false;
+  const tt = $('#toast'); if (tt) tt.hidden = true;
   if (typeof sfx === 'function') sfx('tick');
 }
 function ringAct(t) {
   const k = t.dataset.ring; const hs = t.dataset.ringHs;
-  const r = t.getBoundingClientRect(); const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const r = t.getBoundingClientRect(); const lc = toLocal(r.left + r.width / 2, r.top + r.height / 2); const cx = lc.x, cy = lc.y;
   const hub = $('#ring .ring-hub'); const hx = hub ? parseFloat(hub.style.left) : cx, hy = hub ? parseFloat(hub.style.top) : cy;
   if (k === 'close') return closeRing();
   if (k === 'sub') return openRing(hx, hy, hs || null, t.dataset.ringSub);
@@ -239,6 +278,9 @@ function ringAct(t) {
   if (k === 'pack') { HUD.pack = !HUD.pack || !HUD.full; if (!HUD.full) { $('#side').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return hudClasses(); }
   if (k === 'hide') { HUD.hide = !HUD.hide; return hudClasses(); }
   if (k === 'full') return setFull(!HUD.full);
+  if (k === 'side') return setSide(!HUD.side);
+  if (k === 'pick') { const { w, h } = viewDims(); return openRing(w / 2, h / 2, hs); }
+  if (k === 'marks') { MARKS.on = !MARKS.on; try { localStorage.setItem('hg_markers', MARKS.on ? '1' : '0'); } catch (err) { /* private mode */ } return render(); }
 }
 
 /* ---------- full screen with a heads-up display ---------- */
@@ -248,18 +290,30 @@ function hudClasses() {
   g.classList.toggle('pack-open', HUD.full && HUD.pack);
   g.classList.toggle('hud-hidden', HUD.full && HUD.hide);
   document.documentElement.classList.toggle('immersive-on', HUD.full);
+  const sw = sideways();
+  g.classList.toggle('sideways', sw);
+  g.style.width = sw ? `${innerHeight}px` : ''; g.style.height = sw ? `${innerWidth}px` : ''; g.style.left = sw ? `${innerWidth}px` : '';
+  const sb = $('#b-side'); if (sb) { sb.hidden = !(HUD.full && isPhone() && innerHeight > innerWidth); sb.textContent = HUD.side ? 'Upright' : 'Sideways'; }
   const b = $('#b-full'); if (b) { b.textContent = HUD.full ? 'Exit full screen' : 'Full screen'; b.setAttribute('aria-pressed', HUD.full); }
   const p = $('#b-pack'); if (p) p.setAttribute('aria-pressed', HUD.pack);
 }
-function setFull(on) {
+function setSide(on) {
+  HUD.side = on; closeRing(); hudClasses();
+  requestAnimationFrame(() => { zoomReset(); setTimeout(zoomReset, 250); });
+  if (on && sideways()) toast('Turn your phone sideways. Double-tap anything for actions.');
+}
+function setFull(on, auto) {
   HUD.full = on; HUD.pack = false; HUD.hide = false;
+  if (!on && !auto) HUD.left = true;
+  if (on) HUD.side = isPhone() && innerHeight > innerWidth;
   closeRing();
   const de = document.documentElement;
   if (on) {
     const req = de.requestFullscreen || de.webkitRequestFullscreen;
     window.scrollTo(0, 0);
-    if (req && !document.fullscreenElement) {
-      try { const pr = req.call(de); HUD.realFs = true; if (pr && pr.catch) pr.catch(() => { HUD.realFs = false; }); } catch (err) { HUD.realFs = false; }
+    if (req && !auto && !document.fullscreenElement) {
+      const lock = () => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').then(() => setTimeout(() => { hudClasses(); zoomReset(); }, 300)).catch(() => {}); } catch (err) { /* no lock */ } };
+      try { const pr = req.call(de); HUD.realFs = true; if (pr && pr.then) pr.then(lock, () => { HUD.realFs = false; }); } catch (err) { HUD.realFs = false; }
     }
   } else if (HUD.realFs) {
     HUD.realFs = false;
@@ -267,8 +321,14 @@ function setFull(on) {
     if (ex && (document.fullscreenElement || document.webkitFullscreenElement)) try { const pr = ex.call(document); if (pr && pr.catch) pr.catch(() => {}); } catch (err) { /* already out */ }
   }
   hudClasses();
+  FOLD.sig = ''; if (G.S && G.S.started) textFold(!!G.ui.choice);
   requestAnimationFrame(() => { zoomReset(); setTimeout(zoomReset, 250); });
-  if (on) toast(window.innerWidth < window.innerHeight ? 'Drag to look around. Double-tap for actions. Turn your phone sideways for the wide view.' : 'Drag to look around, pinch to zoom. Double-tap anything for actions.');
+  if (on) toast(sideways() ? 'Turn your phone sideways. Drag to look around, double-tap anything for actions.' : (innerWidth < innerHeight ? 'Drag to look around. Double-tap for actions.' : 'Drag to look around, pinch to zoom. Double-tap anything for actions.'));
+}
+// A phone held sideways goes straight into the full-screen farm (unless you left it).
+function autoLandscape() {
+  if (!G.S || !G.S.started || HUD.full || HUD.left || G.ui.overlay) return;
+  if (isPhone() && innerWidth > innerHeight && innerHeight < 520) setFull(true, true);
 }
 function toast(msg) {
   const t = $('#toast'); if (!t) return;
@@ -278,6 +338,74 @@ function toast(msg) {
 function hudMeters() {
   const S = G.S; const c = cfg();
   return Object.entries(c.meters).map(([k, m]) => `<span class="hm" title="${esc(k === 'spirit' && (S.act || 1) >= 3 ? 'Presence' : m.label)}"><i class="m-${k}">${meterIcon(k)}</i><b>${S.meters[k]}</b></span>`).join('');
+}
+
+/* ---------- touch help: markers, near-miss taps, hold, tap ripple ---------- */
+const HOLD = { t: null, x: 0, y: 0 };
+const MARKS = { on: (() => { try { const v = localStorage.getItem('hg_markers'); if (v) return v === '1'; } catch (err) { /* private mode */ } return matchMedia('(pointer: coarse)').matches; })() };
+// A tap that just misses something still counts: pick the closest thing within reach.
+function nearHotspot(cx, cy) {
+  const reach = matchMedia('(pointer: coarse)').matches ? 34 : 14;
+  let best = null, bd = reach;
+  document.querySelectorAll('#hotlayer rect.hs').forEach((el) => {
+    const r = el.getBoundingClientRect();
+    const dx = Math.max(r.left - cx, 0, cx - r.right), dy = Math.max(r.top - cy, 0, cy - r.bottom);
+    const d = Math.hypot(dx, dy);
+    if (d < bd) { bd = d; best = el.dataset.id; }
+  });
+  return best;
+}
+function ripple(cx, cy, id) {
+  const h = hotspots().find((x) => x.id === id); if (!h) return;
+  const host = HUD.full ? $('#game') : document.body;
+  const l = HUD.full ? toLocal(cx, cy) : { x: cx, y: cy };
+  const d = document.createElement('div'); d.className = 'tapfx';
+  d.style.left = `${l.x}px`; d.style.top = `${l.y}px`;
+  const v = cfg().verbs.find((x) => x.id === G.ui.verb);
+  d.innerHTML = `<i></i><span>${esc(G.ui.sel ? 'Use ' + item(G.ui.sel).name + ' on ' + h.name : (v ? v.label + ' ' : '') + h.name)}</span>`;
+  host.appendChild(d); setTimeout(() => d.remove(), 1100);
+}
+
+/* ---------- a living layer over the painting: clouds, pollen, dust, firelight ---------- */
+function lifeLayer(r) {
+  const el = $('#life'); if (!el) return;
+  const key = r.id + ':' + (G.S.act || 1) + ':' + phaseIndex();
+  if (el.dataset.key === key) return;
+  el.dataset.key = key;
+  let seed = 0; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  const amb = (r.ambient || []).map((a) => (typeof a === 'string' ? a : a.sound));
+  const sky = (r.art || []).some((a) => a.brush === 'sky');
+  const late = phaseIndex() >= 3;
+  let html = '';
+  if (r.micro) {
+    for (let i = 0; i < 16; i++) html += `<i class="lf bub" style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 100).toFixed(1)}%;--s:${(6 + rnd() * 16).toFixed(0)}px;--d:${(10 + rnd() * 14).toFixed(1)}s;--dl:-${(rnd() * 20).toFixed(1)}s;--dx:${(rnd() * 60 - 30).toFixed(0)}px"></i>`;
+  } else {
+    if (sky) {
+      for (let i = 0; i < 3; i++) html += `<i class="lf cloud" style="top:${(3 + rnd() * 16).toFixed(1)}%;--w:${(18 + rnd() * 16).toFixed(0)}%;--d:${(110 + rnd() * 90).toFixed(0)}s;--dl:-${(rnd() * 200).toFixed(0)}s"></i>`;
+      const n = late ? 10 : 18;
+      for (let i = 0; i < n; i++) html += `<i class="lf mote${late ? ' leaf' : ''}" style="left:${(rnd() * 100).toFixed(1)}%;top:${(35 + rnd() * 60).toFixed(1)}%;--s:${(3 + rnd() * 4).toFixed(1)}px;--d:${(7 + rnd() * 9).toFixed(1)}s;--dl:-${(rnd() * 16).toFixed(1)}s;--dx:${(rnd() * 80 - 20).toFixed(0)}px;--dy:${(-30 - rnd() * 60).toFixed(0)}px"></i>`;
+      html += '<i class="lf sunwash"></i>';
+    } else {
+      html += '<i class="lf beam"></i>';
+      for (let i = 0; i < 16; i++) html += `<i class="lf dust" style="left:${(15 + rnd() * 70).toFixed(1)}%;top:${(10 + rnd() * 70).toFixed(1)}%;--s:${(2 + rnd() * 2.5).toFixed(1)}px;--d:${(12 + rnd() * 14).toFixed(1)}s;--dl:-${(rnd() * 26).toFixed(1)}s;--dx:${(rnd() * 50 - 25).toFixed(0)}px;--dy:${(rnd() * 40 - 30).toFixed(0)}px"></i>`;
+    }
+    if (amb.includes('fire')) html += '<i class="lf fireglow"></i>';
+    if (amb.includes('aura') || (G.S.act || 1) >= 4) for (let i = 0; i < 10; i++) html += `<i class="lf spark" style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 90).toFixed(1)}%;--d:${(3 + rnd() * 4).toFixed(1)}s;--dl:-${(rnd() * 7).toFixed(1)}s"></i>`;
+  }
+  el.innerHTML = html;
+}
+
+// On touch screens in full screen, the story text folds to a slim strip after a moment.
+const FOLD = { t: null, sig: '' };
+function textFold(asking) {
+  const tb = $('#textbox'); const tx = $('#text'); if (!tb || !tx) return;
+  const sig = G.out.join('|') + (asking ? '?' : '');
+  const fresh = sig !== FOLD.sig; FOLD.sig = sig;
+  const touch = HUD.full && matchMedia('(pointer: coarse)').matches;
+  $('#game').classList.toggle('touch', touch);
+  if (!touch || asking) { tb.classList.remove('folded'); clearTimeout(FOLD.t); return; }
+  if (fresh) { tb.classList.remove('folded'); clearTimeout(FOLD.t); FOLD.t = setTimeout(() => { tb.classList.add('folded'); tx.scrollTop = tx.scrollHeight; }, 6500); }
 }
 
 function hintFor(v) {
@@ -413,10 +541,17 @@ function startNew() {
 function wire() {
   wireZoom();
   $('#ring').addEventListener('click', (e) => { if (e.target.id === 'ring') closeRing(); });
+  $('#textbox').addEventListener('click', (e) => {
+    if (e.target.closest('button') || !HUD.full) return;
+    const tb = $('#textbox'); clearTimeout(FOLD.t);
+    tb.classList.toggle('folded');
+    const tx = $('#text'); tx.scrollTop = tx.scrollHeight;
+  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('button, .hs');
     if (!t) return;
     const id = t.id;
+    if (t.classList.contains('mk')) { if (!G.S || !G.S.started || G.ui.overlay || G.ui.choice) return; return sceneTap(e, t.dataset.id); }
     if (['b-start', 'b-new', 'b-continue', 'b-begin', 'b-retry', 'b-load'].includes(id)) sndStart();
     if (id === 'b-sound' && SND.music && SND.ctx && SND.ctx.state !== 'running') { sndStart(); setTimeout(render, 300); return; }
     if (id === 'b-music' || id === 'b-sound') { sndStart(); SND.music = !SND.music; sndSavePrefs(); if (SND.musicBus) SND.musicBus.gain.value = SND.music ? 0.9 : 0; render(); return; }
@@ -425,6 +560,7 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
     if (id === 'b-continue' || id === 'b-load' || id === 'b-retry') {
@@ -448,7 +584,12 @@ function wire() {
     if (t.dataset.choice !== undefined) return choose(+t.dataset.choice);
     if (t.dataset.ring) return ringAct(t);
     if (G.ui.choice) return;
-    if (t.dataset.verb) { G.ui.verb = t.dataset.verb; G.ui.sel = null; return render(); }
+    if (t.dataset.verb) {
+      const g = $('#game');
+      if (g.classList.contains('touch') && HUD.full && t.dataset.verb === G.ui.verb && !g.classList.contains('verbs-open')) { g.classList.add('verbs-open'); return; }
+      g.classList.remove('verbs-open');
+      G.ui.verb = t.dataset.verb; G.ui.sel = null; return render();
+    }
     if (t.dataset.item) return actItem(t.dataset.item);
     if (t.dataset.to) return actExit(t.dataset.to);
     if (id === 'friend') return actFriend();

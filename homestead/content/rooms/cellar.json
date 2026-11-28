@@ -9,24 +9,38 @@
   ],
   "art": [
     {
-      "rect": [
+      "brush": "stones",
+      "area": [
+        0,
+        60,
+        1536,
+        680
+      ],
+      "n": 160,
+      "size": 26,
+      "color": "#6a5a48"
+    },
+    {
+      "brush": "plaster",
+      "area": [
         0,
         0,
         1536,
-        1024
+        760
       ],
-      "fill": "#6a5a48",
-      "r": 0
+      "color": "#6a5a48"
     },
     {
-      "rect": [
+      "brush": "planks",
+      "area": [
         0,
         760,
         1536,
         264
       ],
-      "fill": "#4a3a2c",
-      "r": 0
+      "dir": "h",
+      "w": 44,
+      "color": "#4a3a2c"
     },
     {
       "rect": [
@@ -39,6 +53,18 @@
       "r": 0
     },
     {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#3a2a1c"
+    },
+    {
       "rect": [
         0,
         740,
@@ -46,19 +72,44 @@
         24
       ],
       "fill": "#3a2a1c",
-      "opacity": 0.8,
+      "opacity": 0.9,
       "r": 0
     },
     {
-      "line": [
-        0,
-        900,
-        1536,
-        900
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
       ],
-      "stroke": "#6a4a30",
-      "width": 3,
-      "opacity": 0.5
+      "dir": "v",
+      "w": 40,
+      "color": "#3a2a1c"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#3a2a1c"
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
     },
     {
       "path": "M0 0 Q768 -120 1536 0 L1536 120 Q768 20 0 120 Z",
@@ -146,8 +197,29 @@
       "fill": "#7a5a3a"
     },
     {
+      "brush": "shadow",
+      "ellipse": [
+        566.0,
+        720.0,
+        52.0,
+        12.0
+      ]
+    },
+    {
       "path": "M520.0 620 Q510.0 690.0 530.0 720.0 L590.0 720.0 Q610.0 690.0 600.0 620 Z",
       "fill": "#b8a888"
+    },
+    {
+      "path": "M578.0 626.0 Q600.0 680.0 584.0 718.0 L590.0 720.0 Q610.0 690.0 600.0 620 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M532.0 634.0 Q526.0 670.0 538.0 700.0",
+      "stroke": "#ffffff",
+      "width": 5.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -159,18 +231,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        560,
+        618.0,
+        36.0,
+        7.0
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         516.0,
         650.0,
         88.0,
         8.0
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        516.0,
+        662.0,
+        88.0,
+        3.0
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        746.0,
+        740.0,
+        52.0,
+        12.0
+      ]
     },
     {
       "path": "M700.0 640 Q690.0 710.0 710.0 740.0 L770.0 740.0 Q790.0 710.0 780.0 640 Z",
       "fill": "#b8a888"
+    },
+    {
+      "path": "M758.0 646.0 Q780.0 700.0 764.0 738.0 L770.0 740.0 Q790.0 710.0 780.0 640 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M712.0 654.0 Q706.0 690.0 718.0 720.0",
+      "stroke": "#ffffff",
+      "width": 5.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -182,18 +296,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        740,
+        638.0,
+        36.0,
+        7.0
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         696.0,
         670.0,
         88.0,
         8.0
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        696.0,
+        682.0,
+        88.0,
+        3.0
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1306.6,
+        750.0,
+        57.2,
+        13.200000000000001
+      ]
     },
     {
       "path": "M1256.0 640 Q1245.0 717.0 1267.0 750.0 L1333.0 750.0 Q1355.0 717.0 1344.0 640 Z",
       "fill": "#9aa8b0"
+    },
+    {
+      "path": "M1319.8 646.6 Q1344.0 706.0 1326.4 747.8 L1333.0 750.0 Q1355.0 717.0 1344.0 640 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1269.2 655.4 Q1262.6 695.0 1275.8 728.0",
+      "stroke": "#ffffff",
+      "width": 5.5,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -205,18 +361,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1300,
+        637.8,
+        39.6,
+        7.700000000000001
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1251.6,
         673.0,
         96.80000000000001,
         8.8
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1251.6,
+        686.2,
+        96.80000000000001,
+        3.3000000000000003
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1445.4,
+        750.0,
+        46.800000000000004,
+        10.8
+      ]
     },
     {
       "path": "M1404.0 660 Q1395.0 723.0 1413.0 750.0 L1467.0 750.0 Q1485.0 723.0 1476.0 660 Z",
       "fill": "#9aa8b0"
+    },
+    {
+      "path": "M1456.2 665.4 Q1476.0 714.0 1461.6 748.2 L1467.0 750.0 Q1485.0 723.0 1476.0 660 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1414.8 672.6 Q1409.4 705.0 1420.2 732.0",
+      "stroke": "#ffffff",
+      "width": 4.5,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -228,14 +426,35 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1440,
+        658.2,
+        32.4,
+        6.3
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1400.4,
         687.0,
         79.2,
         7.2
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1400.4,
+        697.8,
+        79.2,
+        2.7
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
     },
     {
       "if": {
@@ -754,6 +973,23 @@
                 }
               }
             ]
+          },
+          {
+            "with": "hot_sauce",
+            "text": "You shelve the jar of chile ferment. Fierce enough to wake up any winter soup.",
+            "do": [
+              {
+                "take": "hot_sauce"
+              },
+              {
+                "set": "st_chile"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
           }
         ]
       }
@@ -952,6 +1188,24 @@
           }
         ],
         "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "not": {
+                "flag": "st_kraut"
+              }
+            },
+            "text": "The crock is empty. Make kraut first."
+          },
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "do": [
+              {
+                "shrink": "micro_brine"
+              }
+            ]
+          },
           {
             "with": "cabbage",
             "if": {

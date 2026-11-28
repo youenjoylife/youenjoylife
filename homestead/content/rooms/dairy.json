@@ -9,24 +9,38 @@
   ],
   "art": [
     {
-      "rect": [
+      "brush": "plaster",
+      "area": [
         0,
         0,
         1536,
-        1024
+        760
       ],
-      "fill": "#e0dcc8",
-      "r": 0
+      "color": "#e0dcc8"
     },
     {
-      "rect": [
+      "brush": "stones",
+      "area": [
+        0,
+        60,
+        1536,
+        300
+      ],
+      "n": 60,
+      "size": 24,
+      "color": "#9a9488"
+    },
+    {
+      "brush": "planks",
+      "area": [
         0,
         760,
         1536,
         264
       ],
-      "fill": "#9a8a70",
-      "r": 0
+      "dir": "h",
+      "w": 44,
+      "color": "#9a8a70"
     },
     {
       "rect": [
@@ -39,6 +53,18 @@
       "r": 0
     },
     {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#6a5a48"
+    },
+    {
       "rect": [
         0,
         740,
@@ -46,19 +72,53 @@
         24
       ],
       "fill": "#6a5a48",
-      "opacity": 0.8,
+      "opacity": 0.9,
       "r": 0
     },
     {
-      "line": [
-        0,
-        900,
-        1536,
-        900
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
       ],
-      "stroke": "#6a4a30",
-      "width": 3,
-      "opacity": 0.5
+      "dir": "v",
+      "w": 40,
+      "color": "#6a5a48"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#6a5a48"
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1170,
+        110,
+        260,
+        200
+      ],
+      "fill": "#4a3020"
     },
     {
       "rect": [
@@ -79,6 +139,21 @@
       "fill": "#cfe0e4"
     },
     {
+      "rect": [
+        1192,
+        132,
+        216,
+        85.80000000000001
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M1192 231.6 q72.0 -30 132.0 -10 t84.0 6 L1408 288 L1192 288 Z",
+      "fill": "#8a9a6a",
+      "noEdge": true
+    },
+    {
       "line": [
         1300.0,
         132,
@@ -97,6 +172,43 @@
       ],
       "stroke": "#5a3d28",
       "width": 8
+    },
+    {
+      "line": [
+        1204,
+        144,
+        1240,
+        180
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        1160,
+        306,
+        280,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "brush": "rays",
+      "x": 1192,
+      "y": 300,
+      "w": 216,
+      "len": 560,
+      "dx": 0.25,
+      "o": 0.3
+    },
+    {
+      "brush": "motes",
+      "x": 1180,
+      "y": 300,
+      "w": 440,
+      "h": 400,
+      "n": 26
     },
     {
       "rect": [
@@ -172,8 +284,29 @@
       "fill": "#5a3a22"
     },
     {
+      "brush": "shadow",
+      "ellipse": [
+        1306.0,
+        720.0,
+        52.0,
+        12.0
+      ]
+    },
+    {
       "path": "M1260.0 620 Q1250.0 690.0 1270.0 720.0 L1330.0 720.0 Q1350.0 690.0 1340.0 620 Z",
       "fill": "#b8a888"
+    },
+    {
+      "path": "M1318.0 626.0 Q1340.0 680.0 1324.0 718.0 L1330.0 720.0 Q1350.0 690.0 1340.0 620 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1272.0 634.0 Q1266.0 670.0 1278.0 700.0",
+      "stroke": "#ffffff",
+      "width": 5.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -185,18 +318,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1300,
+        618.0,
+        36.0,
+        7.0
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1256.0,
         650.0,
         88.0,
         8.0
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1256.0,
+        662.0,
+        88.0,
+        3.0
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1434.8,
+        720.0,
+        41.6,
+        9.600000000000001
+      ]
     },
     {
       "path": "M1398.0 640 Q1390.0 696.0 1406.0 720.0 L1454.0 720.0 Q1470.0 696.0 1462.0 640 Z",
       "fill": "#b8a888"
+    },
+    {
+      "path": "M1444.4 644.8 Q1462.0 688.0 1449.2 718.4 L1454.0 720.0 Q1470.0 696.0 1462.0 640 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1407.6 651.2 Q1402.8 680.0 1412.4 704.0",
+      "stroke": "#ffffff",
+      "width": 4.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -208,14 +383,35 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1430,
+        638.4,
+        28.8,
+        5.6000000000000005
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1394.8,
         664.0,
         70.4,
         6.4
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1394.8,
+        673.6,
+        70.4,
+        2.4000000000000004
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
     },
     {
       "rect": [
@@ -227,6 +423,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        560,
+        160,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        564,
+        176,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M570 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1086 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         560,
         270,
@@ -234,6 +462,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        560,
+        270,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        564,
+        286,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M570 286 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1086 286 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "if": {
@@ -309,6 +569,24 @@
           }
         ],
         "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "not": {
+                "flag": "milkChilling"
+              }
+            },
+            "text": "Nothing chilling in the cooler right now. Bring in raw milk."
+          },
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "do": [
+              {
+                "shrink": "micro_milk"
+              }
+            ]
+          },
           {
             "with": "milk",
             "if": {
@@ -662,10 +940,10 @@
                   "prompt": "Milk and rennet. How do you make the cheese?",
                   "options": [
                     {
-                      "text": "Warm the milk gently, stir in the rennet, let it set firm. Cut the curd, drain the whey, salt, pack it into the mold, and press it with the weighted lever.",
+                      "text": "Warm the raw milk gently, add a spoon of whey from the last batch for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
                       "then": [
                         {
-                          "text": "You and {friend} warm the milk, stir in the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt it, mold it, and press. By morning: a pale wheel. It will age in the cellar into a wild cheese for winter.",
+                          "text": "You and {friend} warm the raw milk, never boiling it, stir in last batch's whey and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press. By morning: a pale wheel that will grow its own wild rind in the cellar.",
                           "do": [
                             {
                               "take": "cold_milk"
@@ -686,6 +964,9 @@
                               "meter": {
                                 "spirit": 1
                               }
+                            },
+                            {
+                              "skill": "raw_milk"
                             }
                           ]
                         }

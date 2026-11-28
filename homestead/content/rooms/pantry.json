@@ -13,24 +13,26 @@
   ],
   "art": [
     {
-      "rect": [
+      "brush": "plaster",
+      "area": [
         0,
         0,
         1536,
-        1024
+        760
       ],
-      "fill": "#d8c8a8",
-      "r": 0
+      "color": "#d8c8a8"
     },
     {
-      "rect": [
+      "brush": "planks",
+      "area": [
         0,
         760,
         1536,
         264
       ],
-      "fill": "#7a6048",
-      "r": 0
+      "dir": "h",
+      "w": 44,
+      "color": "#7a6048"
     },
     {
       "rect": [
@@ -43,6 +45,18 @@
       "r": 0
     },
     {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
       "rect": [
         0,
         740,
@@ -50,19 +64,44 @@
         24
       ],
       "fill": "#5a3d28",
-      "opacity": 0.8,
+      "opacity": 0.9,
       "r": 0
     },
     {
-      "line": [
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
         0,
-        900,
+        960,
         1536,
-        900
+        64
       ],
-      "stroke": "#6a4a30",
-      "width": 3,
-      "opacity": 0.5
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
     },
     {
       "rect": [
@@ -74,6 +113,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        60,
+        160,
+        700,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        64,
+        176,
+        692,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M70 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M726 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         60,
         300,
@@ -81,6 +152,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        60,
+        300,
+        700,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        64,
+        316,
+        692,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M70 316 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M726 316 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "rect": [
@@ -92,6 +195,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        60,
+        440,
+        700,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        64,
+        456,
+        692,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M70 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M726 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         60,
         580,
@@ -99,6 +234,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        60,
+        580,
+        700,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        64,
+        596,
+        692,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M70 596 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M726 596 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "rect": [
@@ -110,6 +277,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        840,
+        160,
+        640,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        844,
+        176,
+        632,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M850 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1446 176 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         840,
         300,
@@ -117,6 +316,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        840,
+        300,
+        640,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        844,
+        316,
+        632,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M850 316 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1446 316 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "rect": [
@@ -128,6 +359,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        840,
+        440,
+        640,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        844,
+        456,
+        632,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M850 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1446 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         840,
         580,
@@ -135,6 +398,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        840,
+        580,
+        640,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        844,
+        596,
+        632,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M850 596 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M1446 596 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "rect": [
@@ -153,6 +448,16 @@
         140
       ],
       "fill": "#d8c8a0"
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        112,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -178,12 +483,56 @@
     },
     {
       "rect": [
+        96,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        98,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         92,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        94,
+        96,
+        126,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        192,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -209,12 +558,56 @@
     },
     {
       "rect": [
+        176,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        178,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         172,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        174,
+        96,
+        206,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        272,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -240,12 +633,56 @@
     },
     {
       "rect": [
+        256,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        258,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         252,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        254,
+        96,
+        286,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        352,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -271,12 +708,56 @@
     },
     {
       "rect": [
+        336,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        338,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         332,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        334,
+        96,
+        366,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        432,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -302,12 +783,56 @@
     },
     {
       "rect": [
+        416,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        418,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         412,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        414,
+        96,
+        446,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        512,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -333,12 +858,56 @@
     },
     {
       "rect": [
+        496,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        498,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         492,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        494,
+        96,
+        526,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        592,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -364,12 +933,56 @@
     },
     {
       "rect": [
+        576,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        578,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         572,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        574,
+        96,
+        606,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        672,
+        160,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -395,12 +1008,56 @@
     },
     {
       "rect": [
+        656,
+        120,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        658,
+        132,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         652,
         92,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        654,
+        96,
+        686,
+        96
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        892,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -426,12 +1083,56 @@
     },
     {
       "rect": [
+        876,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        878,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         872,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        874,
+        236,
+        906,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        977,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -457,12 +1158,56 @@
     },
     {
       "rect": [
+        961,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        963,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         957,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        959,
+        236,
+        991,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1062,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -488,12 +1233,56 @@
     },
     {
       "rect": [
+        1046,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1048,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         1042,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        1044,
+        236,
+        1076,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1147,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -519,12 +1308,56 @@
     },
     {
       "rect": [
+        1131,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1133,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         1127,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        1129,
+        236,
+        1161,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1232,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -550,12 +1383,56 @@
     },
     {
       "rect": [
+        1216,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1218,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         1212,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        1214,
+        236,
+        1246,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1317,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -581,12 +1458,56 @@
     },
     {
       "rect": [
+        1301,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1303,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         1297,
         232,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        1299,
+        236,
+        1331,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1402,
+        300,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -612,6 +1533,30 @@
     },
     {
       "rect": [
+        1386,
+        260,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1388,
+        272,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         1382,
         232,
         36,
@@ -620,8 +1565,39 @@
       "fill": "#9a8a6a"
     },
     {
+      "line": [
+        1384,
+        236,
+        1416,
+        236
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1256.0,
+        740.0,
+        52.0,
+        12.0
+      ]
+    },
+    {
       "path": "M1210.0 640 Q1200.0 710.0 1220.0 740.0 L1280.0 740.0 Q1300.0 710.0 1290.0 640 Z",
       "fill": "#a89878"
+    },
+    {
+      "path": "M1268.0 646.0 Q1290.0 700.0 1274.0 738.0 L1280.0 740.0 Q1300.0 710.0 1290.0 640 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1222.0 654.0 Q1216.0 690.0 1228.0 720.0",
+      "stroke": "#ffffff",
+      "width": 5.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -633,18 +1609,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1250,
+        638.0,
+        36.0,
+        7.0
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1206.0,
         670.0,
         88.0,
         8.0
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1206.0,
+        682.0,
+        88.0,
+        3.0
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1404.8,
+        730.0,
+        41.6,
+        9.600000000000001
+      ]
     },
     {
       "path": "M1368.0 650 Q1360.0 706.0 1376.0 730.0 L1424.0 730.0 Q1440.0 706.0 1432.0 650 Z",
       "fill": "#e8c060"
+    },
+    {
+      "path": "M1414.4 654.8 Q1432.0 698.0 1419.2 728.4 L1424.0 730.0 Q1440.0 706.0 1432.0 650 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1377.6 661.2 Q1372.8 690.0 1382.4 714.0",
+      "stroke": "#ffffff",
+      "width": 4.0,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -656,14 +1674,35 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1400,
+        648.4,
+        28.8,
+        5.6000000000000005
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1364.8,
         674.0,
         70.4,
         6.4
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1364.8,
+        683.6,
+        70.4,
+        2.4000000000000004
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
     },
     {
       "line": [
@@ -960,7 +1999,7 @@
         170
       ],
       "actions": {
-        "look": "A stoneware jug of cider vinegar. For cleaning, for pickling, for clearing out a refrigerator that has been dead all summer.",
+        "look": "A stoneware jug of the old keeper's house vinegar, cloudy and alive, a rubbery \"mother\" floating at the top. Made from apple scraps, water and time.",
         "take": [
           {
             "if": {
@@ -1000,7 +2039,78 @@
             }
           ]
         },
-        "take": "They're drying. Leave them for the winter pot."
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "chileStarted"
+                },
+                {
+                  "elapsed": [
+                    "chileAt",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "The chile mash is sour, deep and fierce. Fermented. You jar it.",
+            "do": [
+              {
+                "unset": "chileStarted"
+              },
+              {
+                "set": "chileDone"
+              },
+              {
+                "give": "hot_sauce"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "chileStarted"
+            },
+            "text": "Still fermenting. Give it days."
+          },
+          {
+            "text": "They're drying. Use Make to ferment some with salt."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "chileStarted"
+            },
+            "text": "A crock of chiles is already fermenting."
+          },
+          {
+            "if": {
+              "notHas": "salt"
+            },
+            "text": "You need salt."
+          },
+          {
+            "text": "You chop a string of chiles, wear gloves you should have worn sooner, pack them into a small crock with salt until they weep their own brine, and weight them under it. Wild bacteria will do the rest. Nothing added. Nothing needed.",
+            "do": [
+              {
+                "set": "chileStarted"
+              },
+              {
+                "mark": "chileAt"
+              },
+              {
+                "take": "salt"
+              },
+              {
+                "skill": "chile_ferment"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1027,7 +2137,7 @@
         120
       ],
       "actions": {
-        "look": "Salt, baking soda, cinnamon, dried mint, rose hips, cumin, a jar labeled only \"DO NOT\". You do not.",
+        "look": "Salt, cinnamon, dried mint, rose hips, cumin, wild oregano from the hills, and a jar labeled only \"DO NOT\". You do not. Nothing in here came from a factory.",
         "open": {
           "text": "You unscrew the jar labeled \"DO NOT.\" It's full of buttons. You feel you have learned something about the old keeper.",
           "do": [
@@ -1130,6 +2240,199 @@
           "width": 3
         }
       ]
+    },
+    {
+      "id": "vinegarcrock",
+      "name": "Vinegar Crock",
+      "rect": [
+        960,
+        600,
+        200,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "vinegarStarted"
+                },
+                {
+                  "elapsed": [
+                    "vinegarAt",
+                    6
+                  ]
+                }
+              ]
+            },
+            "text": "The vinegar is sharp, clear and alive, a new mother floating on top. Ready."
+          },
+          {
+            "if": {
+              "flag": "vinegarStarted"
+            },
+            "text": "Apple scraps steeping under a cloth, fizzing faintly. Wild yeast first, then the vinegar bacteria. Weeks."
+          },
+          {
+            "text": "An empty crock with a cloth cover and a note in the keeper's hand: SCRAPS + WATER + TIME = VINEGAR. A SPLASH OF THE OLD MOTHER HELPS."
+          }
+        ],
+        "use": [
+          {
+            "with": "scraps",
+            "if": {
+              "notFlag": "vinegarStarted"
+            },
+            "text": "You pack apple scraps and windfalls into the crock, cover them with water and a splash of the old vinegar with its mother, and tie a cloth over the top. Wild yeast will turn the sugar to alcohol, then the vinegar bacteria will turn that to vinegar.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "set": "vinegarStarted"
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ]
+          },
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "vinegarStarted"
+            },
+            "text": "You add the apples to the crock as scraps, chopped.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "vinegarStarted"
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "vinegarStarted"
+                },
+                {
+                  "elapsed": [
+                    "vinegarAt",
+                    6
+                  ]
+                }
+              ]
+            },
+            "text": "You strain off a jug of new vinegar and save the mother for next time.",
+            "do": [
+              {
+                "unset": "vinegarStarted"
+              },
+              {
+                "set": "vinegarDone"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "give": "vinegar"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "vinegarStarted"
+            },
+            "text": "Not yet. Weeks, not days."
+          },
+          {
+            "text": "The crock is empty. Bring apple scraps."
+          }
+        ]
+      },
+      "art": [
+        {
+          "brush": "shadow",
+          "ellipse": [
+            1066.0,
+            740.0,
+            52.0,
+            12.0
+          ]
+        },
+        {
+          "path": "M1020.0 640 Q1010.0 710.0 1030.0 740.0 L1090.0 740.0 Q1110.0 710.0 1100.0 640 Z",
+          "fill": "#a89878"
+        },
+        {
+          "path": "M1078.0 646.0 Q1100.0 700.0 1084.0 738.0 L1090.0 740.0 Q1110.0 710.0 1100.0 640 Z",
+          "fill": "#2a1c10",
+          "opacity": 0.18,
+          "noEdge": true
+        },
+        {
+          "path": "M1032.0 654.0 Q1026.0 690.0 1038.0 720.0",
+          "stroke": "#ffffff",
+          "width": 5.0,
+          "opacity": 0.35
+        },
+        {
+          "ellipse": [
+            1060,
+            640,
+            42.0,
+            10.0
+          ],
+          "fill": "#8a7a5a"
+        },
+        {
+          "ellipse": [
+            1060,
+            638.0,
+            36.0,
+            7.0
+          ],
+          "fill": "#6a5a42"
+        },
+        {
+          "rect": [
+            1016.0,
+            670.0,
+            88.0,
+            8.0
+          ],
+          "fill": "#4a5a7a",
+          "opacity": 0.55,
+          "noEdge": true
+        },
+        {
+          "rect": [
+            1016.0,
+            682.0,
+            88.0,
+            3.0
+          ],
+          "fill": "#4a5a7a",
+          "opacity": 0.4,
+          "noEdge": true
+        }
+      ]
     }
   ],
   "exits": [
@@ -1150,6 +2453,9 @@
     },
     {
       "text": "\"Do you think 'DO NOT' is buttons in every pantry? Or just this one?\""
+    },
+    {
+      "text": "\"Scraps into vinegar. Chiles into fire. It's all just letting the wild things do their work.\""
     }
   ]
 }

@@ -87,7 +87,7 @@ function test(c) {
       case 'has': ok = arr(v).every(has); break;
       case 'hasAny': ok = arr(v).some(has); break;
       case 'notHas': ok = arr(v).every((i) => !has(i)); break;
-      case 'friend': ok = !!S.friend === !!v; break;
+      case 'friend': ok = ((!!S.friend && !S.flags.friendAway) || !!S.flags.helpers) === !!v; break;
       case 'phase': ok = phaseIndex() >= phaseIdx(v); break;
       case 'before': ok = phaseIndex() < phaseIdx(v); break;
       case 'phaseIs': ok = arr(v).some((p) => phaseIndex() === phaseIdx(p)); break;
@@ -133,7 +133,8 @@ function apply(k, v) {
     case 'clock': advance(v); break;
     case 'meter': Object.entries(v).forEach(([m, d]) => meter(m, d)); break;
     case 'skill': arr(v).forEach(learn); break;
-    case 'die': G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break;
+    case 'die': { const dd = G.C.deaths[v]; if (dd && dd.skill) learn(dd.skill); G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break; }
+    case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;
     case 'choice': G.ui.choice = v; break;
@@ -339,6 +340,7 @@ function actFriend() {
   const r = room();
   const sel = G.ui.sel;
   G.ui.sel = null;
+  if (G.S.flags.friendAway) { say(fill(cfg().friendAwayText || '{Friend} is away in town.')); return finish(); }
   if (verb === 'speak') {
     const lines = (r.friend || []).filter((l) => test(l.if));
     if (lines.length) {
@@ -363,13 +365,14 @@ function actExit(to) {
   begin();
   const e = exits().find((x) => x.to === to);
   if (!e) return finish();
+  if (to === '_return') to = G.S.returnRoom || cfg().start;
   if (!test(e.if)) { say(e.blocked || 'You can\'t go that way yet.'); return finish(); }
   runAll(room().onLeave);
   if (G.ui.overlay && G.ui.overlay.kind === 'death') return finish();
   if (e.text) say(e.text);
   run(e.do);
   enter(to);
-  advance(e.time !== undefined ? e.time : cfg().travelTime);
+  advance(e.time !== undefined ? e.time : (room().micro || (G.C.rooms[to] && G.C.rooms[to].micro) ? 0 : cfg().travelTime));
   finish();
 }
 

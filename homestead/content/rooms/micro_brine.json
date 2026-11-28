@@ -1,0 +1,286 @@
+{
+  "id": "micro_brine",
+  "name": "The Brine Sea",
+  "micro": true,
+  "music": false,
+  "ambient": [
+    "micro"
+  ],
+  "first": "Inside the kraut crock, salt-green and glowing. Cabbage cell walls rise like cliffs. Chains of round bacteria drift by, trailing silver bubbles. Rod-shaped ones crowd the shallows. Salt crystals tumble down like slow snow. Far above, the brine's surface shimmers, and one leaf has floated up through it into the air",
+  "desc": [
+    {
+      "text": "Inside the kraut crock, salt-green and glowing."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#d8f4d8",
+      "c2": "#4aa08a",
+      "c3": "#1a4a44",
+      "id": "brn"
+    },
+    {
+      "brush": "glow",
+      "x": 760,
+      "y": 80,
+      "r": 520,
+      "color": "#f0fff0",
+      "o": 0.6,
+      "id": "brn1"
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        120
+      ],
+      "fill": "#e8f8f0",
+      "opacity": 0.5,
+      "noEdge": true
+    },
+    {
+      "path": "M0 120 Q400 100 760 124 T1536 116",
+      "stroke": "#ffffff",
+      "width": 6,
+      "opacity": 0.7
+    },
+    {
+      "rect": [
+        1100,
+        20,
+        260,
+        140
+      ],
+      "fill": "#9ac27a",
+      "r": 40
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        1110,
+        30,
+        240,
+        80
+      ],
+      "n": 60,
+      "colors": [
+        "#e8f0e0",
+        "#7a9a5a"
+      ],
+      "size": 6
+    },
+    {
+      "path": "M60 1024 L160 300 L300 280 L380 1024 Z",
+      "fill": "#8ac27a",
+      "opacity": 0.55
+    },
+    {
+      "path": "M1240 1024 L1300 360 L1460 340 L1536 1024 Z",
+      "fill": "#7ab06a",
+      "opacity": 0.55
+    },
+    {
+      "brush": "cocci",
+      "area": [
+        200,
+        200,
+        900,
+        700
+      ],
+      "n": 40,
+      "color": "#e8f8c0"
+    },
+    {
+      "brush": "rods",
+      "area": [
+        400,
+        400,
+        1000,
+        560
+      ],
+      "n": 110,
+      "color": "#f8e890",
+      "len": 40
+    },
+    {
+      "brush": "crystals",
+      "area": [
+        0,
+        120,
+        1536,
+        900
+      ],
+      "n": 40,
+      "size": 20,
+      "color": "#ffffff"
+    },
+    {
+      "brush": "bubbles",
+      "area": [
+        300,
+        150,
+        900,
+        800
+      ],
+      "n": 30,
+      "size": 24
+    },
+    {
+      "brush": "critter",
+      "kind": "coccus",
+      "x": 500,
+      "y": 380,
+      "s": 1.0,
+      "color": "#e8f8b0"
+    },
+    {
+      "brush": "critter",
+      "kind": "rod",
+      "x": 1000,
+      "y": 740,
+      "s": 1.0,
+      "color": "#f8e070"
+    },
+    {
+      "brush": "critter",
+      "kind": "crystal",
+      "x": 150,
+      "y": 270,
+      "s": 0.8,
+      "color": "#f4f8ff"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "cocci",
+      "name": "Round Bacteria",
+      "rect": [
+        200,
+        200,
+        600,
+        380
+      ],
+      "actions": {
+        "look": "Chains of round bacteria: Leuconostoc, the openers.",
+        "speak": {
+          "text": "\"We start it!\" they sing, trailing bubbles. \"We eat the cabbage sugars and make acid and gas, those bubbles you see. In a few days it gets too sour for us, and we hand the crock to the rods. That's the plan. It's always been the plan.\"",
+          "do": [
+            {
+              "skill": "micro_brine"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rods",
+      "name": "Rod Bacteria",
+      "rect": [
+        600,
+        560,
+        800,
+        380
+      ],
+      "actions": {
+        "look": "Rod-shaped Lactobacillus, thriving in the sourness.",
+        "speak": {
+          "text": "\"Lactic acid. That's our whole art,\" says the oldest rod. \"The sourer it gets, the happier we are, and the fewer spoilers can live here. Keep everything under the brine and we'll keep it all winter. No vinegar, no preservatives. Just us.\"",
+          "do": [
+            {
+              "skill": "micro_brine"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "salt",
+      "name": "Salt Crystals",
+      "rect": [
+        0,
+        120,
+        300,
+        300
+      ],
+      "actions": {
+        "look": "Salt crystals tumbling slowly down.",
+        "speak": {
+          "text": "\"We pull the water out of the cabbage to make the brine,\" the crystals chime. \"And we slow the spoilers just long enough for the good ones to take over.\"",
+          "do": [
+            {
+              "skill": "micro_brine"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf",
+      "name": "Floating Leaf",
+      "rect": [
+        1080,
+        0,
+        320,
+        180
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "microBrineDone"
+            },
+            "text": "Pushed back under. The brine closes over it."
+          },
+          {
+            "text": "One cabbage leaf has floated up through the surface into the air. Up there, gray fuzz is blooming: mold. It can only grow where there's air."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "microBrineDone"
+            },
+            "text": "It's under."
+          },
+          {
+            "text": "You and {friend} swim up, plant your feet on the leaf, and push it down, down, under the shining surface. The fuzz dies off without air. When you're full-size you'll tuck a weight on top. The kraut will be bright, crisp and safe.",
+            "do": [
+              {
+                "set": "microBrineDone"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "micro_brine"
+              }
+            ]
+          }
+        ],
+        "use": {
+          "text": "Use Make to push the leaf back under."
+        }
+      }
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It's like a coral reef in here. A sour coral reef.\""
+    },
+    {
+      "text": "\"Everything under the brine. Now I get WHY.\""
+    }
+  ],
+  "exits": [
+    {
+      "to": "_return",
+      "label": "Grow back to your own size",
+      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+    }
+  ]
+}

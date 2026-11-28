@@ -9,24 +9,26 @@
   ],
   "art": [
     {
-      "rect": [
+      "brush": "plaster",
+      "area": [
         0,
         0,
         1536,
-        1024
+        760
       ],
-      "fill": "#c8b898",
-      "r": 0
+      "color": "#c8b898"
     },
     {
-      "rect": [
+      "brush": "planks",
+      "area": [
         0,
         760,
         1536,
         264
       ],
-      "fill": "#7a6048",
-      "r": 0
+      "dir": "h",
+      "w": 44,
+      "color": "#7a6048"
     },
     {
       "rect": [
@@ -39,6 +41,18 @@
       "r": 0
     },
     {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
       "rect": [
         0,
         740,
@@ -46,19 +60,53 @@
         24
       ],
       "fill": "#5a3d28",
-      "opacity": 0.8,
+      "opacity": 0.9,
       "r": 0
     },
     {
-      "line": [
-        0,
-        900,
-        1536,
-        900
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
       ],
-      "stroke": "#6a4a30",
-      "width": 3,
-      "opacity": 0.5
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1090,
+        130,
+        240,
+        220
+      ],
+      "fill": "#4a3020"
     },
     {
       "rect": [
@@ -77,6 +125,21 @@
         176
       ],
       "fill": "#cfe0e4"
+    },
+    {
+      "rect": [
+        1112,
+        152,
+        196,
+        96.80000000000001
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M1112 264.0 q66.0 -30 121.00000000000001 -10 t75.0 6 L1308 328 L1112 328 Z",
+      "fill": "#8a9a6a",
+      "noEdge": true
     },
     {
       "line": [
@@ -99,6 +162,43 @@
       "width": 8
     },
     {
+      "line": [
+        1124,
+        164,
+        1160,
+        200
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        1080,
+        346,
+        260,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "brush": "rays",
+      "x": 1112,
+      "y": 340,
+      "w": 196,
+      "len": 560,
+      "dx": 0.25,
+      "o": 0.3
+    },
+    {
+      "brush": "motes",
+      "x": 1100,
+      "y": 340,
+      "w": 420,
+      "h": 400,
+      "n": 26
+    },
+    {
       "rect": [
         100,
         160,
@@ -117,6 +217,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        120,
+        200,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        124,
+        216,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M130 216 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M646 216 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         120,
         320,
@@ -124,6 +256,38 @@
         16
       ],
       "fill": "#6a4a30"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        120,
+        320,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        124,
+        336,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M130 336 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M646 336 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
     },
     {
       "rect": [
@@ -135,6 +299,38 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        120,
+        440,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        124,
+        456,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M130 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M646 456 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
       "rect": [
         120,
         560,
@@ -144,6 +340,48 @@
       "fill": "#6a4a30"
     },
     {
+      "brush": "planks",
+      "area": [
+        120,
+        560,
+        560,
+        16
+      ],
+      "dir": "h",
+      "w": 16,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        124,
+        576,
+        552,
+        6
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.25,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "path": "M130 576 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "path": "M646 576 l12 30 l12 -30 Z",
+      "fill": "#5a3d28"
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        162,
+        200,
+        26,
+        6
+      ],
+      "o": 0.18
+    },
+    {
       "rect": [
         140,
         140,
@@ -167,12 +405,56 @@
     },
     {
       "rect": [
+        146,
+        160,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        148,
+        172,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         142,
         132,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        144,
+        136,
+        176,
+        136
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        342,
+        200,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -198,12 +480,56 @@
     },
     {
       "rect": [
+        326,
+        160,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        328,
+        172,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         322,
         132,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        324,
+        136,
+        356,
+        136
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        522,
+        200,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -229,6 +555,30 @@
     },
     {
       "rect": [
+        506,
+        160,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        508,
+        172,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         502,
         132,
         36,
@@ -237,6 +587,26 @@
       "fill": "#9a8a6a"
     },
     {
+      "line": [
+        504,
+        136,
+        536,
+        136
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        162,
+        320,
+        26,
+        6
+      ],
+      "o": 0.18
+    },
+    {
       "rect": [
         140,
         260,
@@ -260,12 +630,56 @@
     },
     {
       "rect": [
+        146,
+        280,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        148,
+        292,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         142,
         252,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        144,
+        256,
+        176,
+        256
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        342,
+        320,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -291,12 +705,56 @@
     },
     {
       "rect": [
+        326,
+        280,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        328,
+        292,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         322,
         252,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        324,
+        256,
+        356,
+        256
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        522,
+        320,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -322,12 +780,56 @@
     },
     {
       "rect": [
+        506,
+        280,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        508,
+        292,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         502,
         252,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        504,
+        256,
+        536,
+        256
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        162,
+        440,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -353,12 +855,56 @@
     },
     {
       "rect": [
+        146,
+        400,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        148,
+        412,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         142,
         372,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        144,
+        376,
+        176,
+        376
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        342,
+        440,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -384,12 +930,56 @@
     },
     {
       "rect": [
+        326,
+        400,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        328,
+        412,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         322,
         372,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        324,
+        376,
+        356,
+        376
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        522,
+        440,
+        26,
+        6
+      ],
+      "o": 0.18
     },
     {
       "rect": [
@@ -415,12 +1005,46 @@
     },
     {
       "rect": [
+        506,
+        400,
+        6,
+        28
+      ],
+      "fill": "#ffffff",
+      "opacity": 0.55,
+      "r": 3,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        508,
+        412,
+        24,
+        12
+      ],
+      "fill": "#f4ecd8",
+      "opacity": 0.7,
+      "r": 2,
+      "noEdge": true
+    },
+    {
+      "rect": [
         502,
         372,
         36,
         10
       ],
       "fill": "#9a8a6a"
+    },
+    {
+      "line": [
+        504,
+        376,
+        536,
+        376
+      ],
+      "stroke": "#6a5a42",
+      "width": 1.5
     },
     {
       "line": [
@@ -678,6 +1302,9 @@
               },
               {
                 "skill": "herbs"
+              },
+              {
+                "set": "herbsJarred"
               }
             ]
           },
@@ -761,6 +1388,57 @@
       "actions": {
         "look": "A note pinned by the window: \"The rest of this cabinet belongs to the Health, Medicine and the Body part of the book.\" A blank page waits for it."
       }
+    },
+    {
+      "id": "loupe",
+      "name": "Little Drawer",
+      "rect": [
+        1110,
+        360,
+        200,
+        120
+      ],
+      "actions": {
+        "look": "A little drawer under the window, its knob worn smooth.",
+        "open": [
+          {
+            "if": {
+              "flag": "gotLoupe"
+            },
+            "text": "Empty now."
+          },
+          {
+            "text": "Inside, on a nest of old seed packets: a brass loupe on a faded ribbon. Engraved around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm, as if someone set it down a moment ago.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1120,
+            380,
+            180,
+            80
+          ],
+          "fill": "#7a5034"
+        },
+        {
+          "circle": [
+            1210,
+            420,
+            8
+          ],
+          "fill": "#c8a040"
+        }
+      ]
     }
   ],
   "exits": [
@@ -775,6 +1453,12 @@
     },
     {
       "text": "\"Comfort and small hurts. For anything big, we get help.\""
+    },
+    {
+      "if": {
+        "notFlag": "gotLoupe"
+      },
+      "text": "\"That little drawer. The old keeper wrote something about it in the letter: 'look closer.'\""
     }
   ],
   "ambient": [

@@ -9,24 +9,26 @@
   ],
   "art": [
     {
-      "rect": [
+      "brush": "plaster",
+      "area": [
         0,
         0,
         1536,
-        1024
+        760
       ],
-      "fill": "#d8b888",
-      "r": 0
+      "color": "#d8b888"
     },
     {
-      "rect": [
+      "brush": "planks",
+      "area": [
         0,
         760,
         1536,
         264
       ],
-      "fill": "#7a5a3a",
-      "r": 0
+      "dir": "h",
+      "w": 44,
+      "color": "#7a5a3a"
     },
     {
       "rect": [
@@ -39,6 +41,18 @@
       "r": 0
     },
     {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
       "rect": [
         0,
         740,
@@ -46,19 +60,53 @@
         24
       ],
       "fill": "#5a3d28",
-      "opacity": 0.8,
+      "opacity": 0.9,
       "r": 0
     },
     {
-      "line": [
-        0,
-        900,
-        1536,
-        900
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        40,
+        680
       ],
-      "stroke": "#6a4a30",
-      "width": 3,
-      "opacity": 0.5
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1296,
+        60,
+        40,
+        680
+      ],
+      "dir": "v",
+      "w": 40,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        610,
+        110,
+        280,
+        220
+      ],
+      "fill": "#4a3020"
     },
     {
       "rect": [
@@ -79,6 +127,21 @@
       "fill": "#cfe0e4"
     },
     {
+      "rect": [
+        632,
+        132,
+        236,
+        96.80000000000001
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M632 244.0 q78.0 -30 143.0 -10 t93.0 6 L868 308 L632 308 Z",
+      "fill": "#8a9a6a",
+      "noEdge": true
+    },
+    {
       "line": [
         750.0,
         132,
@@ -97,6 +160,43 @@
       ],
       "stroke": "#5a3d28",
       "width": 8
+    },
+    {
+      "line": [
+        644,
+        144,
+        680,
+        180
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        600,
+        326,
+        300,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "brush": "rays",
+      "x": 632,
+      "y": 320,
+      "w": 236,
+      "len": 560,
+      "dx": 0.25,
+      "o": 0.3
+    },
+    {
+      "brush": "motes",
+      "x": 620,
+      "y": 320,
+      "w": 460,
+      "h": 400,
+      "n": 26
     },
     {
       "rect": [
@@ -212,8 +312,29 @@
       "r": 20
     },
     {
+      "brush": "shadow",
+      "ellipse": [
+        1153.3,
+        285.0,
+        28.6,
+        6.6000000000000005
+      ]
+    },
+    {
       "path": "M1128.0 230 Q1122.5 268.5 1133.5 285.0 L1166.5 285.0 Q1177.5 268.5 1172.0 230 Z",
       "fill": "#e8dcc0"
+    },
+    {
+      "path": "M1159.9 233.3 Q1172.0 263.0 1163.2 283.9 L1166.5 285.0 Q1177.5 268.5 1172.0 230 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1134.6 237.7 Q1131.3 257.5 1137.9 274.0",
+      "stroke": "#ffffff",
+      "width": 2.75,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -225,18 +346,60 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1150,
+        228.9,
+        19.8,
+        3.8500000000000005
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1125.8,
         246.5,
         48.400000000000006,
         4.4
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1125.8,
+        253.1,
+        48.400000000000006,
+        1.6500000000000001
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1303.0,
+        290.0,
+        26.0,
+        6.0
+      ]
     },
     {
       "path": "M1280.0 240 Q1275.0 275.0 1285.0 290.0 L1315.0 290.0 Q1325.0 275.0 1320.0 240 Z",
       "fill": "#d8c8a0"
+    },
+    {
+      "path": "M1309.0 243.0 Q1320.0 270.0 1312.0 289.0 L1315.0 290.0 Q1325.0 275.0 1320.0 240 Z",
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "noEdge": true
+    },
+    {
+      "path": "M1286.0 247.0 Q1283.0 265.0 1289.0 280.0",
+      "stroke": "#ffffff",
+      "width": 2.5,
+      "opacity": 0.35
     },
     {
       "ellipse": [
@@ -248,14 +411,35 @@
       "fill": "#8a7a5a"
     },
     {
+      "ellipse": [
+        1300,
+        239.0,
+        18.0,
+        3.5
+      ],
+      "fill": "#6a5a42"
+    },
+    {
       "rect": [
         1278.0,
         255.0,
         44.0,
         4.0
       ],
-      "fill": "#6a5a7a",
-      "opacity": 0.6
+      "fill": "#4a5a7a",
+      "opacity": 0.55,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1278.0,
+        261.0,
+        44.0,
+        1.5
+      ],
+      "fill": "#4a5a7a",
+      "opacity": 0.4,
+      "noEdge": true
     },
     {
       "if": {
@@ -307,6 +491,156 @@
           "fill": "#c8a060"
         }
       ]
+    },
+    {
+      "rect": [
+        140,
+        600,
+        120,
+        130
+      ],
+      "fill": "#1a1a1c",
+      "r": 4
+    },
+    {
+      "rect": [
+        150,
+        610,
+        100,
+        110
+      ],
+      "fill": "#2a2a2e",
+      "r": 4
+    },
+    {
+      "circle": [
+        236,
+        666,
+        6
+      ],
+      "fill": "#8a8a90"
+    },
+    {
+      "rect": [
+        130,
+        430,
+        280,
+        12
+      ],
+      "fill": "#4a4a50"
+    },
+    {
+      "circle": [
+        140,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        174,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        208,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        242,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        276,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        310,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        344,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "circle": [
+        378,
+        470,
+        3
+      ],
+      "fill": "#6a6a70"
+    },
+    {
+      "if": {
+        "flag": "stoveLit"
+      },
+      "brush": "glow",
+      "x": 200,
+      "y": 660,
+      "r": 200,
+      "color": "#ffa040",
+      "o": 0.4
+    },
+    {
+      "brush": "planks",
+      "area": [
+        560,
+        560,
+        460,
+        30
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#8a6040"
+    },
+    {
+      "rect": [
+        620,
+        800,
+        360,
+        120
+      ],
+      "fill": "#8a3a2a",
+      "r": 14,
+      "opacity": 0.7
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        630,
+        810,
+        340,
+        100
+      ],
+      "n": 140,
+      "colors": [
+        "#c86a4a",
+        "#5a2a1a"
+      ],
+      "size": 3
     }
   ],
   "hotspots": [
@@ -425,7 +759,7 @@
           },
           {
             "with": "cold_milk",
-            "text": "You set the jar of cold milk on the warming shelf with a spoon of the last batch's yogurt stirred in. By morning it's thick and tangy.",
+            "text": "You set the jar of raw milk on the warming shelf with a spoonful of the last batch stirred in, a culture handed down batch to batch. By morning its own wild bacteria have thickened it, tangy and alive.",
             "do": [
               {
                 "swap": [
@@ -664,6 +998,15 @@
           }
         ],
         "use": [
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "do": [
+              {
+                "shrink": "micro_starter"
+              }
+            ]
+          },
           {
             "with": "flour",
             "text": "You stir in fresh flour and water. By afternoon it's bubbling and doubled.",
@@ -940,8 +1283,29 @@
       },
       "art": [
         {
+          "brush": "shadow",
+          "ellipse": [
+            1044.2,
+            720.0,
+            36.4,
+            8.399999999999999
+          ]
+        },
+        {
           "path": "M1012.0 650 Q1005.0 699.0 1019.0 720.0 L1061.0 720.0 Q1075.0 699.0 1068.0 650 Z",
           "fill": "#a89878"
+        },
+        {
+          "path": "M1052.6 654.2 Q1068.0 692.0 1056.8 718.6 L1061.0 720.0 Q1075.0 699.0 1068.0 650 Z",
+          "fill": "#2a1c10",
+          "opacity": 0.18,
+          "noEdge": true
+        },
+        {
+          "path": "M1020.4 659.8 Q1016.2 685.0 1024.6 706.0",
+          "stroke": "#ffffff",
+          "width": 3.5,
+          "opacity": 0.35
         },
         {
           "ellipse": [
@@ -953,14 +1317,35 @@
           "fill": "#8a7a5a"
         },
         {
+          "ellipse": [
+            1040,
+            648.6,
+            25.2,
+            4.8999999999999995
+          ],
+          "fill": "#6a5a42"
+        },
+        {
           "rect": [
             1009.2,
             671.0,
             61.599999999999994,
             5.6
           ],
-          "fill": "#6a5a7a",
-          "opacity": 0.6
+          "fill": "#4a5a7a",
+          "opacity": 0.55,
+          "noEdge": true
+        },
+        {
+          "rect": [
+            1009.2,
+            679.4,
+            61.599999999999994,
+            2.0999999999999996
+          ],
+          "fill": "#4a5a7a",
+          "opacity": 0.4,
+          "noEdge": true
         }
       ]
     },
@@ -1935,6 +2320,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "set": "basil"
               }
             ]
           },

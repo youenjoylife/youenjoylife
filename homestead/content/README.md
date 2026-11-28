@@ -95,6 +95,17 @@ Several keys in one object must **all** be true.
 - `"onLeave": [rules]` on a room runs every matching rule as you walk out. That's how leaving the goat gate open kills you, or how a forgotten headgate floods the lane.
 - `"events"` in `config.json` fire once when their `if` is true (optionally only in a given `room`), such as the hail storm in High Summer or the chinook in Early Fall.
 
+## Brushes (procedural painting)
+
+Besides plain shapes, any art entry can be a brush that paints hundreds of strokes from a few numbers: `sky`, `range`, `flatirons`, `forest`, `pine`, `tree`, `grass`, `flowers`, `planks`, `plaster`, `stones`, `water`, `rays`, `motes`, `shadow`, `speckle`, `hay`, `soil`, `building`, `fence`, `path`, `rocks`, `bush`, `yucca`, `cactus`, `birds`, and the microscopic ones: `bg`, `glow`, `rods`, `cocci`, `yeast`, `hyphae`, `globules`, `bubbles`, `crystals`, `micelles`, `critter`. Parameters are listed at the top of `js/paint.js`. Brushes follow the season automatically (leaf color, snow on the peaks, frost on the grass).
+
+## Micro rooms, quests, branching and endings
+
+- A room with `"micro": true` is a microscopic world (shimmering frame, no music, a micro sound pad). Send the player there with the effect `{"shrink": "micro_soil"}`. An exit with `"to": "_return"` takes them back to wherever they shrank from.
+- `config.json` `quests`: chapters shown in the Quest log, each with `title`, `text`, `show`, `done` and `steps`.
+- `config.json` `events` can carry a `choice`, which is how the branching story beats work.
+- `config.json` `endingList`: checked top to bottom; the first whose `if` matches (and whose `won` matches whether the winter stores were met) is the ending. `epilogue` lines show when their `if` is true.
+
 ## Sound
 
 Each room can list `"ambient"` sounds: `wind`, `birds`, `creek`, `fire`, `goats`, `hens`, `crickets`, `drip`, `wood` (creaks), `room` (a quiet indoor hum). An entry can be conditional: `{"sound": "fire", "if": {"flag": "stoveLit"}}`. Set `"music": false` on a room that should stay quiet for reading. An effect `{"sound": "fiddle"}` plays the fiddle tune.

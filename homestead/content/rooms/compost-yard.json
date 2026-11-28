@@ -9,35 +9,45 @@
   ],
   "art": [
     {
-      "rect": [
-        0,
-        0,
-        1536,
-        1024
-      ],
-      "fill": "#ece0c6",
-      "r": 0
+      "brush": "sky",
+      "h": 600
     },
     {
-      "rect": [
-        0,
-        0,
-        1536,
-        420
-      ],
-      "fill": "#dbe3d8",
-      "opacity": 0.8,
-      "r": 0
+      "brush": "range",
+      "y": 270,
+      "amp": 140,
+      "color": "#9aa6b8",
+      "snow": true,
+      "seed": 3,
+      "depth": 320,
+      "n": 30
     },
     {
-      "poly": "0,340 140,240 260,300 420,190 560,280 700,210 860,290 1010,180 1180,270 1330,200 1536,280 1536,460 0,460",
-      "fill": "#9aa6a8",
-      "opacity": 0.75
+      "brush": "range",
+      "y": 340,
+      "amp": 90,
+      "color": "#8a9878",
+      "seed": 9,
+      "strata": 14,
+      "depth": 300,
+      "n": 22
     },
     {
-      "poly": "0,420 200,320 380,380 620,310 860,390 1100,330 1320,400 1536,340 1536,540 0,540",
-      "fill": "#8f9a6e",
-      "opacity": 0.85
+      "brush": "forest",
+      "y": 410,
+      "x0": -20,
+      "x1": 1556,
+      "n": 140,
+      "s": 0.32
+    },
+    {
+      "brush": "range",
+      "y": 450,
+      "amp": 40,
+      "color": "#8f9a62",
+      "seed": 21,
+      "depth": 260,
+      "n": 16
     },
     {
       "rect": [
@@ -46,50 +56,131 @@
         1536,
         504
       ],
-      "fill": "#c4a46a",
-      "r": 0
-    },
-    {
-      "path": "M0 550 Q400 510 800 560 T1536 540 L1536 610 L0 610 Z",
-      "fill": "#b8955a",
-      "opacity": 0.6
+      "fill": "#a8a868",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Spring"
+      }
     },
     {
       "rect": [
-        106.0,
-        360,
-        28.0,
-        220.0
+        0,
+        520,
+        1536,
+        504
       ],
-      "fill": "#6a5038",
-      "r": 6
+      "fill": "#b4a862",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Summer"
+      }
     },
     {
-      "ellipse": [
-        120,
-        330.0,
-        130.0,
-        110.0
+      "rect": [
+        0,
+        520,
+        1536,
+        504
       ],
-      "fill": "#7a9452"
+      "fill": "#c4a860",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "High Summer"
+      }
     },
     {
-      "ellipse": [
-        50.0,
-        370.0,
-        80.0,
-        70.0
+      "rect": [
+        0,
+        520,
+        1536,
+        504
       ],
-      "fill": "#8aa25e"
+      "fill": "#c49e58",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Summer"
+      }
     },
     {
-      "ellipse": [
-        190.0,
-        360,
-        80.0,
-        70.0
+      "rect": [
+        0,
+        520,
+        1536,
+        504
       ],
-      "fill": "#6e8a4a"
+      "fill": "#b88e52",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "rect": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "fill": "#c8c4b8",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "path": "M0 550 Q400 510 800 560 T1536 540 L1536 610 L0 610 Z",
+      "fill": "#9a8450",
+      "opacity": 0.35,
+      "noEdge": true
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        520,
+        1536,
+        504
+      ],
+      "n": 500,
+      "colors": [
+        "#7a6440",
+        "#9a8458",
+        "#6a7a40"
+      ],
+      "size": 2.2
+    },
+    {
+      "brush": "grass",
+      "area": [
+        0,
+        510,
+        1536,
+        514
+      ],
+      "n": 1300
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        0,
+        560,
+        1536,
+        444
+      ],
+      "n": 45
+    },
+    {
+      "brush": "tree",
+      "x": 120,
+      "y": 400.0,
+      "s": 1.0,
+      "kind": "cottonwood"
     },
     {
       "rect": [
@@ -446,104 +537,14 @@
       "fill": "#c8a040"
     },
     {
-      "path": "M0 760 l-8 -26 M0 760 l2 -32 M0 760 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M211 857 l-8 -26 M211 857 l2 -32 M211 857 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M422 954 l-8 -26 M422 954 l2 -32 M422 954 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M633 811 l-8 -26 M633 811 l2 -32 M633 811 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M844 908 l-8 -26 M844 908 l2 -32 M844 908 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M1055 765 l-8 -26 M1055 765 l2 -32 M1055 765 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M1266 862 l-8 -26 M1266 862 l2 -32 M1266 862 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M1477 959 l-8 -26 M1477 959 l2 -32 M1477 959 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M152 816 l-8 -26 M152 816 l2 -32 M152 816 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M363 913 l-8 -26 M363 913 l2 -32 M363 913 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M574 770 l-8 -26 M574 770 l2 -32 M574 770 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M785 867 l-8 -26 M785 867 l2 -32 M785 867 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M996 964 l-8 -26 M996 964 l2 -32 M996 964 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M1207 821 l-8 -26 M1207 821 l2 -32 M1207 821 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M1418 918 l-8 -26 M1418 918 l2 -32 M1418 918 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M93 775 l-8 -26 M93 775 l2 -32 M93 775 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M304 872 l-8 -26 M304 872 l2 -32 M304 872 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M515 969 l-8 -26 M515 969 l2 -32 M515 969 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M726 826 l-8 -26 M726 826 l2 -32 M726 826 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
-    },
-    {
-      "path": "M937 923 l-8 -26 M937 923 l2 -32 M937 923 l12 -24",
-      "stroke": "#8a7a40",
-      "width": 3
+      "brush": "grass",
+      "area": [
+        0,
+        760,
+        1536,
+        240
+      ],
+      "n": 280
     },
     {
       "if": {
@@ -632,6 +633,54 @@
         30
       ],
       "fill": "#3a2a1c"
+    },
+    {
+      "brush": "fence",
+      "x0": -20,
+      "x1": 1556,
+      "y": 450,
+      "gap": 150
+    },
+    {
+      "brush": "rocks",
+      "area": [
+        1380,
+        920,
+        140,
+        80
+      ],
+      "n": 3,
+      "size": 22
+    },
+    {
+      "brush": "bush",
+      "x": 40,
+      "y": 980,
+      "r": 60,
+      "kind": "sage"
+    },
+    {
+      "brush": "birds",
+      "x": 700,
+      "y": 100,
+      "w": 300,
+      "h": 80,
+      "n": 3
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        200,
+        720,
+        1000,
+        80
+      ],
+      "n": 200,
+      "colors": [
+        "#6a5030",
+        "#3a2a1a"
+      ],
+      "size": 3
     }
   ],
   "hotspots": [
@@ -1045,6 +1094,24 @@
           }
         ],
         "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "not": {
+                "flag": "hotPile"
+              }
+            },
+            "text": "The hot bay's empty. Build a pile and get it cooking first."
+          },
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "do": [
+              {
+                "shrink": "micro_compost"
+              }
+            ]
+          },
           {
             "with": "thermometer",
             "if": {

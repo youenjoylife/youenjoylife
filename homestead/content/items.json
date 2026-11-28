@@ -313,7 +313,7 @@
     },
     "milk": {
       "name": "Pail of Milk",
-      "look": "Warm goat's milk, frothy, strained through cloth. It needs to cool down fast.",
+      "look": "Warm raw goat's milk, frothy, strained through cloth. Alive with its own good bacteria. It needs to cool down fast.",
       "glyph": {
         "shape": "bucket",
         "color": "#c8c8c0",
@@ -334,15 +334,15 @@
     },
     "cream": {
       "name": "Crock of Cream",
-      "look": "The thin layer of goat cream, skimmed after it rose in the cold.",
+      "look": "Raw goat cream, skimmed after it rose slowly in the cold.",
       "glyph": {
         "shape": "pots",
         "color": "#f4ecd0"
       }
     },
     "yogurt": {
-      "name": "Cultured Yogurt",
-      "look": "Milk cultured thick and tangy in the warm kitchen.",
+      "name": "Cultured Raw Milk",
+      "look": "Raw milk cultured thick and tangy by its own wild bacteria, with a spoonful from the last batch. Nothing bought, nothing added.",
       "glyph": {
         "shape": "pots",
         "color": "#f0e8d8"
@@ -350,7 +350,7 @@
     },
     "butter": {
       "name": "Butter",
-      "look": "Pale goat butter, washed and pressed.",
+      "look": "Cultured raw-cream butter, washed and pressed. Nothing in it but cream, time and a little salt.",
       "glyph": {
         "shape": "paper",
         "color": "#f4e8a8",
@@ -366,14 +366,6 @@
       "glyph": {
         "shape": "pots",
         "color": "#d8c8a8"
-      }
-    },
-    "curd": {
-      "name": "Fresh Curd",
-      "look": "Milk set firm with rennet, cut and drained. Ready for the press.",
-      "glyph": {
-        "shape": "pots",
-        "color": "#f4f0e0"
       }
     },
     "starter": {
@@ -629,14 +621,6 @@
       },
       "size": 2
     },
-    "jar": {
-      "name": "Glass Jar",
-      "look": "A tall quart jar with a lid.",
-      "glyph": {
-        "shape": "water",
-        "color": "#dfe8e4"
-      }
-    },
     "herbs": {
       "name": "Fresh Herbs",
       "look": "Calendula, mint and yarrow from the herb bed.",
@@ -784,7 +768,7 @@
     },
     "cheese": {
       "name": "Wheel of Cheese",
-      "look": "A pale pressed wheel, ready to age in the cellar into a wild cheese.",
+      "look": "A pressed wheel of raw-milk cheese, ready to age in the cellar into a wild cheese with its own rind.",
       "glyph": {
         "shape": "squash",
         "color": "#efe0a0",
@@ -826,17 +810,9 @@
       },
       "size": 2
     },
-    "fiddle": {
-      "name": "Fiddle",
-      "look": "The old keeper's fiddle. One string slightly out, as is tradition.",
-      "glyph": {
-        "shape": "fork",
-        "color": "#8a4a2a"
-      }
-    },
     "vinegar": {
       "name": "Jug of Vinegar",
-      "look": "Cider vinegar from the old keeper's barrel. For cleaning, pickling and salad dressing, in descending order of excitement.",
+      "look": "House vinegar, alive: the old keeper's cider vinegar, made from apple scraps, water and time, with a cloudy mother floating in the jug. Wild acetic bacteria, nothing added.",
       "glyph": {
         "shape": "water",
         "color": "#c8a050"
@@ -899,14 +875,14 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W.\""
+            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. Look closer: everything here is alive, and there's a loupe in the herb drawer that will show you. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W.\""
           }
         ]
       }
     },
     "ketchup": {
       "name": "Old Ketchup",
-      "look": "A bottle of ketchup from before the lights went out. Ketchup is eternal.",
+      "look": "A bottle of ketchup from before the lights went out: sugar, vinegar, and a list of preservatives you can't pronounce. It will outlast us all. Nothing in it is alive.",
       "glyph": {
         "shape": "water",
         "color": "#c8302a"
@@ -927,6 +903,38 @@
             ]
           }
         ]
+      }
+    },
+    "loupe": {
+      "name": "Keeper's Loupe",
+      "look": "A brass loupe on a faded ribbon, warm as if someone just set it down. Engraved around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#c8a040",
+        "color2": "#8a6a20"
+      },
+      "actions": {
+        "use": [
+          {
+            "text": "You lift the loupe to your eye and look at your own hand. Ridges like plowed fields. Something tiny moving in the furrows. You lower it quickly. Try it on something alive: the compost, the kraut, the starter, the milk, the soil."
+          }
+        ]
+      }
+    },
+    "hot_sauce": {
+      "name": "Chile Ferment",
+      "look": "A crock of chiles fermented in their own salty brine: wild, sour, fierce.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#b8301a"
+      }
+    },
+    "seedjar": {
+      "name": "Jar of Saved Seed",
+      "look": "Seed from the old keeper's best plants, saved for decades. Next year's garden in a jar.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#c8b070"
       }
     }
   },

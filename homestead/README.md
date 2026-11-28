@@ -7,7 +7,7 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 - From this folder: `python3 -m http.server`, then open http://localhost:8000.
 - Or `python3 build.py` and open `homestead-gate.html` directly.
 
-## The world (19 rooms)
+## The world (19 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
 
@@ -33,6 +33,14 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 | Trapping and Archery Range | Range safety, practicing until it's boring, the ethical shot |
 | Calendar Room | The final puzzle: pin the whole year on the wall |
 
+**The Small Kingdom:** the old keeper's brass loupe (in the herb cabinet drawer) shrinks you and your friend into five microscopic worlds: inside the hot compost, the kraut brine, the sourdough starter, the raw milk and the living soil. You talk to the microbes (heat-loving bacteria, Leuconostoc and Lactobacillus, wild yeasts, casein micelles, mycorrhizal fungi), learn what they're really doing, and fix something down there that pays off up here: a faster pile, a saved batch of kraut, a starter ready to bake, sweeter cheese milk, a heavier tomato harvest. Finish all five for the Living Ground vision.
+
+**The quest and its choices:** nine chapters in the Quest log. Three events branch the story: the Rivera family at the gate in High Summer, your friend's sister Lena in Late Summer, and the old keeper's return in Early Fall. Each choice costs or gives food, time, help and Spirit, and changes the ending.
+
+**Seven endings:** The Living Ground · The Village on the Hill · The Keeper's Heir · Full Cellar, Empty Table · The First Snow · A Lean Winter, Together · Frost, Too Soon. There's an epilogue for everyone you met.
+
+**Wild and natural:** raw milk throughout, cultured raw butter, raw-milk cheese with wild cultures, salt-only kraut, house vinegar from windfall apples (with its mother), a wild chile ferment, no-nitrite dry cures, wild-yeast sourdough. Nothing bought, nothing added.
+
 **Winning:** reach First Frost with Food Stores 7, Water 5 and Warmth 5, a winter fire laid in the cookstove, and your friend. Bonus titles: Forager, Cheesemaker, Builder, Keeper of the Calendar, Keeper of the Pile.
 
 **Deaths (each with a joke and a lesson):** planting tomatoes before late May, storing uncured potatoes, green wood in the cookstove, leaving the goat gate open, the wrong mushroom, a living roof on light rafters, walking downrange, and lye water to the face.
@@ -51,6 +59,9 @@ Notebook pages are marked by source. Pages from the brief use the book's numbers
 
 - `content/`: all writing and puzzles as JSON (see `content/README.md`)
 - `js/engine.js`: rules, conditions, effects, clock, events, save
-- `js/ui.js`: watercolor rendering, panels, input
+- `js/paint.js`: the watercolor painter and its procedural brushes (skies, ranges, Flatirons, pines, trees, grass, planks, plaster, buildings, fences, rocks, water, light, microbes)
+- `js/ui.js`: panels, zoom, input
+- `js/audio.js`: synthesized music and ambience
+- `tools/content-generator/`: the scripts that generated `content/`, plus `validate.py` and `audit.py` checks
 - `css/style.css`: the look
 - `build.py`: single-file bundle

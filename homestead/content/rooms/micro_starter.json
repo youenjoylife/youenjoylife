@@ -1,0 +1,239 @@
+{
+  "id": "micro_starter",
+  "name": "The Bubble Cathedral",
+  "micro": true,
+  "music": false,
+  "ambient": [
+    "micro"
+  ],
+  "first": "Inside the sourdough starter: a cathedral of bubbles, golden and glossy, held up by stretching strands of gluten. Round yeasts bud and split, breathing out bubbles that rise like slow balloons. Slender bacteria line every wall. Far below, a dark layer of liquid pools",
+  "desc": [
+    {
+      "text": "Inside the sourdough starter: a cathedral of bubbles, golden and glossy, held up by stretching strands of gluten."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#fff4d8",
+      "c2": "#e8c070",
+      "c3": "#8a5a20",
+      "id": "str"
+    },
+    {
+      "brush": "glow",
+      "x": 760,
+      "y": 300,
+      "r": 560,
+      "color": "#fffbe8",
+      "o": 0.6,
+      "id": "str1"
+    },
+    {
+      "brush": "hyphae",
+      "area": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "n": 22,
+      "color": "#f8e8c0"
+    },
+    {
+      "brush": "bubbles",
+      "area": [
+        0,
+        0,
+        1536,
+        900
+      ],
+      "n": 26,
+      "size": 90,
+      "color": "#fff8e8"
+    },
+    {
+      "brush": "yeast",
+      "area": [
+        200,
+        200,
+        1100,
+        600
+      ],
+      "n": 30,
+      "size": 34,
+      "color": "#f8e4b0"
+    },
+    {
+      "brush": "rods",
+      "area": [
+        0,
+        100,
+        1536,
+        800
+      ],
+      "n": 80,
+      "color": "#e8a858",
+      "len": 34
+    },
+    {
+      "rect": [
+        0,
+        880,
+        1536,
+        144
+      ],
+      "fill": "#8a6a3a",
+      "opacity": 0.7,
+      "noEdge": true
+    },
+    {
+      "path": "M0 880 Q760 860 1536 884",
+      "stroke": "#fff0c8",
+      "width": 4,
+      "opacity": 0.6
+    },
+    {
+      "brush": "critter",
+      "kind": "yeast",
+      "x": 560,
+      "y": 470,
+      "s": 1.15,
+      "color": "#f8e0a8"
+    },
+    {
+      "brush": "critter",
+      "kind": "rod",
+      "x": 1230,
+      "y": 380,
+      "s": 0.9,
+      "color": "#e8a050"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "yeast",
+      "name": "Wild Yeasts",
+      "rect": [
+        200,
+        200,
+        800,
+        500
+      ],
+      "actions": {
+        "look": "Round wild yeasts, budding daughters off their sides.",
+        "speak": {
+          "text": "\"We eat the sugars from your flour,\" the yeasts say, \"and breathe out these bubbles, carbon dioxide, which raise your bread. And a little alcohol, which you can smell when we're hungry.\"",
+          "do": [
+            {
+              "skill": "micro_starter"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bacteria",
+      "name": "Slender Bacteria",
+      "rect": [
+        1000,
+        100,
+        520,
+        600
+      ],
+      "actions": {
+        "look": "Lactic acid bacteria, lining every wall.",
+        "speak": {
+          "text": "\"We make the sour,\" they say. \"Lactic acid, a little acetic. It keeps strangers out of the crock and gives your bread its tang. The yeasts and us? Old friends. We eat what they can't. They live in the sourness we make.\"",
+          "do": [
+            {
+              "skill": "micro_starter"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hooch",
+      "name": "Dark Layer",
+      "rect": [
+        0,
+        860,
+        1536,
+        164
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "microStarterDone"
+            },
+            "text": "Fresh flour drifts down like snow. The whole cathedral is rising."
+          },
+          {
+            "text": "A pool of grayish liquid at the bottom: hooch. Alcohol. The starter is hungry."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "microStarterDone"
+            },
+            "text": "They're fed."
+          },
+          {
+            "text": "You call up to the world above, and {friend}, impossibly, hears it as a thought: feed it. When you grow back, you stir in flour and water at once. The yeasts roar, the bubbles rise, and the whole starter doubles in an hour. It's ready to bake.",
+            "do": [
+              {
+                "set": [
+                  "microStarterDone",
+                  "starterFed"
+                ]
+              },
+              {
+                "mark": "fedAt"
+              },
+              {
+                "skill": "micro_starter"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "gluten",
+      "name": "Gluten Strands",
+      "rect": [
+        300,
+        0,
+        900,
+        200
+      ],
+      "actions": {
+        "look": "Stretchy strands of wheat protein, gluten, webbing between the bubbles, trapping them. That's what will hold your loaf up.",
+        "speak": "The gluten strands hum as they stretch. \"Knead us and we line up, long and strong. We hold the bubbles in, and that's what makes your loaf rise instead of puddle.\""
+      }
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It smells like the best bread in the world in here.\""
+    },
+    {
+      "text": "\"So the sour IS the protection. Huh.\""
+    }
+  ],
+  "exits": [
+    {
+      "to": "_return",
+      "label": "Grow back to your own size",
+      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+    }
+  ]
+}

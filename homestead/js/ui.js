@@ -3,39 +3,6 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-/* ---------- watercolor shapes from JSON ---------- */
-function shape(s) {
-  if (s.if && !test(s.if)) return '';
-  const fill = s.fill || 'none';
-  const st = s.stroke ? ` stroke="${s.stroke}" stroke-width="${s.width || 4}" stroke-linecap="round"` : '';
-  const op = s.opacity !== undefined ? ` opacity="${s.opacity}"` : '';
-  const cls = s.class ? ` class="${s.class}"` : '';
-  const a = `fill="${fill}"${st}${op}${cls}`;
-  if (s.rect) { const [x, y, w, h] = s.rect; return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${s.r || 6}" ${a}/>`; }
-  if (s.ellipse) { const [cx, cy, rx, ry] = s.ellipse; return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${a}/>`; }
-  if (s.circle) { const [cx, cy, r] = s.circle; return `<circle cx="${cx}" cy="${cy}" r="${r}" ${a}/>`; }
-  if (s.poly) return `<polygon points="${s.poly}" ${a}/>`;
-  if (s.path) return `<path d="${s.path}" ${a}/>`;
-  if (s.line) { const [x1, y1, x2, y2] = s.line; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s.stroke || fill}" stroke-width="${s.width || 4}" stroke-linecap="round"${op}/>`; }
-  if (s.group) return `<g${cls}${op}>${s.group.map(shape).join('')}</g>`;
-  return '';
-}
-function paint(shapes, w = 1536, h = 1024, id = 'wc') {
-  return `<svg viewBox="0 0 ${w} ${h}" class="paint" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="7" result="n"/>
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
-        <feGaussianBlur in="d" stdDeviation="1.6" result="b"/>
-        <feComposite in="b" in2="d" operator="arithmetic" k1="0" k2=".55" k3=".6" k4="0"/>
-      </filter>
-      <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .16 0"/></filter>
-    </defs>
-    <g filter="url(#${id})">${shapes.map(shape).join('')}</g>
-    <rect width="${w}" height="${h}" filter="url(#${id}p)"/>
-  </svg>`;
-}
-
 /* ---------- main render ---------- */
 function render() {
   const S = G.S;
@@ -49,15 +16,20 @@ function render() {
   const shapes = (r.art || []).slice();
   hotspots(r).forEach((h) => (h.art || []).forEach((a) => shapes.push(a)));
   const tint = (c.phaseTints || [])[phaseIndex()];
-  if (tint) shapes.push({ rect: [0, 0, 1536, 1024], fill: tint, opacity: 0.16, r: 0 });
-  let svg = r.image ? `<img class="paint" src="${esc(r.image)}" alt="">` : paint(shapes);
+  if (tint && !r.micro) shapes.push({ rect: [0, 0, 1536, 1024], fill: tint, opacity: 0.1, r: 0, noEdge: true });
   let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
   hotspots(r).forEach((h) => {
     const [x, y, w, hh] = h.rect;
     hs += `<rect class="hs" data-id="${h.id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" tabindex="0" role="button" aria-label="${esc(h.name)}"><title>${esc(h.name)}</title></rect>`;
   });
   hs += '</svg>';
-  $('#zoom').innerHTML = svg + hs;
+  let img = $('#paintimg');
+  if (!img) { $('#zoom').innerHTML = '<img id="paintimg" class="paint" alt=""><div id="hotlayer"></div>'; img = $('#paintimg'); }
+  const url = r.image ? r.image : sceneImage(shapes);
+  if (url) img.src = url;
+  img.alt = r.name;
+  $('#hotlayer').innerHTML = hs;
+  game.classList.toggle('micro', !!r.micro);
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound))); }
   $('#room-name').textContent = r.name;
@@ -84,7 +56,8 @@ function render() {
 
   // friend
   $('#friend').hidden = !S.friend;
-  if (S.friend) $('#friend').innerHTML = `${friendFace()}<span><b>${esc(S.friend)}</b><em>Your best friend</em></span>`;
+  if (S.friend) $('#friend').innerHTML = `${friendFace()}<span><b>${esc(S.friend)}</b><em>${S.flags.friendAway ? 'Away in town' : 'Your best friend'}</em></span>`;
+  $('#friend').classList.toggle('away', !!S.flags.friendAway);
 
   // meters + season clock
   $('#meters').innerHTML = Object.entries(c.meters).map(([k, m]) => `<div class="meter" title="${esc(m.tip || '')}"><i class="m-${k}">${meterIcon(k)}</i><span>${m.label}</span><b>${S.meters[k]}</b><div class="pips">${Array.from({ length: m.max }, (_, i) => `<em class="${i < S.meters[k] ? 'on m-' + k : ''}"></em>`).join('')}</div></div>`).join('');
@@ -222,14 +195,15 @@ function renderOverlay() {
     setTimeout(() => { const i = $('#friend-name'); if (i) i.focus(); }, 30);
   } else if (o.kind === 'death') {
     const d = G.C.deaths[o.id] || { title: 'The end', joke: 'Something went wrong.', lesson: '' };
-    if (d.skill) learn(d.skill);
     ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div><div class="row"><button class="big" id="b-retry">Try again from your last save</button></div></div>`;
   } else if (o.kind === 'end') {
     const e = evaluateEnd();
-    const end = e.won ? c.endings.win : (c.demo ? c.endings.demo : c.endings.lose);
+    const end = (c.endingList || []).find((x) => test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
       <h3>Winter stores</h3><ul class="checks">${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
+      ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}
+      <p class="dim">One of ${(c.endingList || []).length} endings. Your choices decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
       <p class="dim">Skills learned: ${G.S.skills.length} of ${Object.keys(G.C.skills).length}</p>
       <div class="row"><button class="big" id="b-new">Start a new year</button></div></div>`;
@@ -240,6 +214,12 @@ function renderOverlay() {
     ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}</button></li>` : '<li class="locked">Not learned yet</li>').join('')}</ul>`).join('')}</nav>
       <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.text.map((p) => `<p>${p}</p>`).join('')}${open.source === 'general' ? `<p class="src general">General homesteading practice, not yet checked against the book. Paste the book's ${esc(open.part)} section to replace it.</p>` : `<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
+  } else if (o.kind === 'quest') {
+    const qs = (c.quests || []).filter((q) => test(q.show));
+    const chap = qs.filter((q) => !test(q.done));
+    ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>
+      <ol class="quest">${qs.map((q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol>
+      <div class="row"><button class="big" data-close>Back to the land</button></div></div>`;
   } else if (o.kind === 'log') {
     ov.innerHTML = `<div class="sheet"><h2>What's happened</h2><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'menu') {
@@ -305,6 +285,7 @@ function wire() {
     if (id === 'b-restart') { G.ui.overlay = { kind: 'menu', confirm: true }; return renderOverlay(); }
     if (id === 'b-menu') { G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
     if (id === 'b-notebook') { G.ui.overlay = { kind: 'notebook', open: G.S.skills[G.S.skills.length - 1] }; return renderOverlay(); }
+    if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
     if (t.hasAttribute('data-close')) { G.ui.overlay = null; return G.S && G.S.started ? render() : renderOverlay(); }
@@ -345,3 +326,5 @@ async function boot() {
 }
 window.addEventListener('DOMContentLoaded', boot);
 window.HG = G;
+
+function shrinkFlash() { const d = document.createElement('div'); d.className = 'shrink-flash'; document.body.appendChild(d); setTimeout(() => d.remove(), 1500); if (typeof sfx === 'function') sfx('shrink'); }

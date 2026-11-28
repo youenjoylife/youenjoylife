@@ -1,0 +1,290 @@
+{
+  "id": "micro_soil",
+  "name": "The Root Market",
+  "micro": true,
+  "music": false,
+  "ambient": [
+    "micro"
+  ],
+  "first": "Inside the garden soil, dark and humming. A tomato root plunges past like a tree trunk, furred with root hairs. Golden fungal threads wrap it and run off in every direction, farther than you can see. Bacteria crowd crumbs of compost. Glittering mineral grains lie everywhere, and a pale chalky crust lines the old ground",
+  "desc": [
+    {
+      "text": "Inside the garden soil, dark and humming."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#8a6a3a",
+      "c2": "#4a3020",
+      "c3": "#1a1008",
+      "id": "sl"
+    },
+    {
+      "brush": "glow",
+      "x": 760,
+      "y": 60,
+      "r": 500,
+      "color": "#f8e0a0",
+      "o": 0.35,
+      "id": "sl1"
+    },
+    {
+      "path": "M700 -20 C680 300 760 600 720 1060 L860 1060 C900 600 820 300 840 -20 Z",
+      "fill": "#d8b888"
+    },
+    {
+      "path": "M760 80 q-60 10 -110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M840 170 q60 10 110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M760 260 q-60 10 -110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M840 350 q60 10 110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M760 440 q-60 10 -110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M840 530 q60 10 110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M760 620 q-60 10 -110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M840 710 q60 10 110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M760 800 q-60 10 -110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "path": "M840 890 q60 10 110 40",
+      "stroke": "#e8d0a8",
+      "width": 5
+    },
+    {
+      "brush": "hyphae",
+      "area": [
+        0,
+        100,
+        1536,
+        900
+      ],
+      "n": 30,
+      "color": "#f0c860"
+    },
+    {
+      "brush": "rods",
+      "area": [
+        0,
+        300,
+        1536,
+        700
+      ],
+      "n": 90,
+      "color": "#c8a878",
+      "len": 30
+    },
+    {
+      "brush": "stones",
+      "area": [
+        0,
+        600,
+        1536,
+        400
+      ],
+      "n": 40,
+      "size": 24,
+      "color": "#7a6048"
+    },
+    {
+      "brush": "crystals",
+      "area": [
+        0,
+        200,
+        1536,
+        800
+      ],
+      "n": 40,
+      "size": 12,
+      "color": "#e8f0ff"
+    },
+    {
+      "rect": [
+        0,
+        920,
+        1536,
+        104
+      ],
+      "fill": "#e8e0c8",
+      "opacity": 0.35,
+      "noEdge": true
+    },
+    {
+      "brush": "critter",
+      "kind": "thread",
+      "x": 300,
+      "y": 330,
+      "s": 1.0,
+      "color": "#f0c860"
+    },
+    {
+      "brush": "critter",
+      "kind": "rod",
+      "x": 1200,
+      "y": 540,
+      "s": 0.9,
+      "color": "#c8a070"
+    },
+    {
+      "brush": "critter",
+      "kind": "crystal",
+      "x": 300,
+      "y": 930,
+      "s": 0.5,
+      "color": "#e8e0c8"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "fungi",
+      "name": "Golden Threads",
+      "rect": [
+        0,
+        100,
+        640,
+        500
+      ],
+      "actions": {
+        "look": "Mycorrhizal fungi: golden threads wrapped around the root and stretching away through the dark.",
+        "speak": {
+          "text": "\"We trade,\" the threads whisper, their voices coming from a hundred meters away at once. \"We reach where the root can't, and bring back water and phosphorus. The plant pays us in sugar it makes from sunlight. Fair trade, for four hundred million years.\"",
+          "do": [
+            {
+              "skill": "micro_soil"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bacteria",
+      "name": "Bacteria on the Crumbs",
+      "rect": [
+        880,
+        300,
+        640,
+        500
+      ],
+      "actions": {
+        "look": "Bacteria by the billion on crumbs of your compost.",
+        "speak": {
+          "text": "\"The compost you spread? We're eating it,\" they say happily. \"And we let go of nitrogen the plants can drink. Feed the soil, and the soil feeds the plant. Raw manure? Too hot for us, too much at once. Finished compost is perfect.\"",
+          "do": [
+            {
+              "skill": "micro_soil"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "chalk",
+      "name": "Chalky Crust",
+      "rect": [
+        0,
+        900,
+        1536,
+        124
+      ],
+      "actions": {
+        "look": "A pale crust in the old ground: alkaline soil, the way it is in these foothills. Some minerals lock up in it. Where your compost lies, the dark humus softens it, and life comes back.",
+        "speak": "The chalky crust speaks very slowly, the way stone does. \"Alkaline. Old. Some minerals stay locked in me. Bring compost, bring humus, bring life, and I soften.\""
+      }
+    },
+    {
+      "id": "root",
+      "name": "Tomato Root",
+      "rect": [
+        680,
+        0,
+        220,
+        1024
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "microSoilDone"
+            },
+            "text": "The root hairs are drinking deep. The fungi have found it."
+          },
+          {
+            "text": "The tomato root, furred with hairs. In one spot the golden threads haven't found it yet. It's alone."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "microSoilDone"
+            },
+            "text": "They've met."
+          },
+          {
+            "text": "You and {friend} take a golden thread in your hands, like a rope, and walk it across the dark to the lonely stretch of root. The thread touches, and wraps, and holds. Somewhere above, a tomato plant drinks a little deeper. Your harvest will be heavier for it.",
+            "do": [
+              {
+                "set": "microSoilDone"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "micro_soil"
+              }
+            ]
+          }
+        ],
+        "speak": "The root hums: \"Thirsty. Always thirsty. The golden ones help.\""
+      }
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"The whole garden is connected down here. Every plant.\""
+    },
+    {
+      "text": "\"So compost isn't fertilizer. It's food for THEM.\""
+    }
+  ],
+  "exits": [
+    {
+      "to": "_return",
+      "label": "Grow back to your own size",
+      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+    }
+  ]
+}

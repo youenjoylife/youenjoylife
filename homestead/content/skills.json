@@ -428,5 +428,95 @@
       "An insulated box stays cold if you keep putting cold in: jugs of cold spring water swapped daily, or ice cut in winter. Open it as little as you can."
     ],
     "source": "general"
+  },
+  "raw_milk": {
+    "part": "Dairy",
+    "title": "Raw milk, alive",
+    "text": [
+      "Raw milk carries its own wild lactic bacteria. Kept cold, they rest. Given warmth, they sour the milk into clabber, the start of cultured butter and wild cheese. Clean milking and fast cooling are what keep raw milk good."
+    ],
+    "source": "general"
+  },
+  "wild_vinegar": {
+    "part": "Fermentation and Preservation",
+    "title": "House vinegar from scraps",
+    "text": [
+      "Apple scraps and windfalls in water, covered with cloth, ferment first to a little alcohol (wild yeast), then to vinegar (wild acetic acid bacteria). A cloudy \"mother\" forms on top; save it to start the next batch."
+    ],
+    "source": "general"
+  },
+  "chile_ferment": {
+    "part": "Fermentation and Preservation",
+    "title": "A wild chile ferment",
+    "text": [
+      "Chopped chiles packed with salt make their own brine. Kept under the brine, wild lactic bacteria turn them sour, deep and long-keeping. No vinegar or preservatives needed."
+    ],
+    "source": "general"
+  },
+  "micro_compost": {
+    "part": "Compost",
+    "title": "Inside the hot pile",
+    "text": [
+      "Heat-loving bacteria do most of the work in a hot pile, and their own activity makes the heat. They need air: when oxygen runs out, slower, smellier anaerobic microbes take over, which is why you turn it.",
+      "The white threads in compost are actinomycetes. Their geosmin is the smell of good earth."
+    ],
+    "source": "general"
+  },
+  "micro_brine": {
+    "part": "Fermentation and Preservation",
+    "title": "Inside the kraut",
+    "text": [
+      "Salt pulls water out of the cabbage to make brine and holds back spoilers. Leuconostoc bacteria start the ferment, making bubbles and acid; Lactobacillus finishes it as it gets sourer. Under the brine, almost nothing harmful survives. Mold only grows where vegetables poke up into the air."
+    ],
+    "source": "general"
+  },
+  "micro_starter": {
+    "part": "The Kitchen",
+    "title": "Inside the starter",
+    "text": [
+      "A sourdough starter is a partnership: wild yeasts eat sugars and breathe out carbon dioxide, which raises the bread. Lactic acid bacteria make the sourness, and the acid keeps invaders out. A hungry starter grows a layer of liquid on top. Feed it."
+    ],
+    "source": "general"
+  },
+  "micro_milk": {
+    "part": "Dairy",
+    "title": "Inside the raw milk",
+    "text": [
+      "Milk fat floats as tiny globules. A goat's are smaller than a cow's, so goat cream rises slowly (the book says skim after 48-72 hours chilled).",
+      "Milk protein sits in clusters called casein micelles. Rennet's enzyme snips their outer layer, so they clump together into curd."
+    ],
+    "source": "general"
+  },
+  "micro_soil": {
+    "part": "The Garden",
+    "title": "Inside the living soil",
+    "text": [
+      "Mycorrhizal fungi wrap plant roots and stretch far into the soil, trading water and minerals like phosphorus for sugars the plant makes from sunlight. Soil bacteria break down compost and release nitrogen. Compost feeds the whole market."
+    ],
+    "source": "general"
+  },
+  "micro_all": {
+    "part": "The Philosophy",
+    "title": "One with the small kingdom",
+    "text": [
+      "Every ferment, every pile, every pot of soil is a crowd of living things working with you. A homesteader is a host."
+    ],
+    "source": "general"
+  },
+  "keeper_wisdom": {
+    "part": "Planning and Seasons",
+    "title": "The keeper's last page",
+    "text": [
+      "Start the slow things early. Keep a gate shut and a fire laid. Never do it alone. Save your best seed. Write it down for whoever comes next."
+    ],
+    "source": "general"
+  },
+  "hospitality": {
+    "part": "The Philosophy",
+    "title": "Many hands",
+    "text": [
+      "In a lean year, sharing seems to make the cellar smaller. Usually it makes the work go faster, the nights warmer and the winter shorter."
+    ],
+    "source": "general"
   }
 }

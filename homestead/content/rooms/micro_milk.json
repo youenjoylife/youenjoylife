@@ -1,0 +1,242 @@
+{
+  "id": "micro_milk",
+  "name": "The White Ocean",
+  "micro": true,
+  "music": false,
+  "ambient": [
+    "micro"
+  ],
+  "first": "Inside the raw milk, cold and blue-white, an ocean of drifting spheres. Fat globules, small and countless, float slowly upward like lanterns. Fuzzy clusters of protein tumble by. Wild bacteria drift between them, sleepy in the cold",
+  "desc": [
+    {
+      "text": "Inside the raw milk, cold and blue-white, an ocean of drifting spheres."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#ffffff",
+      "c2": "#d8e4f0",
+      "c3": "#8aa0c0",
+      "id": "mlk"
+    },
+    {
+      "brush": "glow",
+      "x": 760,
+      "y": 100,
+      "r": 600,
+      "color": "#ffffff",
+      "o": 0.7,
+      "id": "mlk1"
+    },
+    {
+      "brush": "globules",
+      "area": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "n": 110,
+      "size": 18,
+      "color": "#fff8e0"
+    },
+    {
+      "brush": "micelles",
+      "area": [
+        100,
+        300,
+        1300,
+        600
+      ],
+      "n": 26,
+      "size": 24,
+      "color": "#f0ecf8",
+      "hair": "#b8a8e8"
+    },
+    {
+      "brush": "rods",
+      "area": [
+        200,
+        400,
+        1100,
+        500
+      ],
+      "n": 40,
+      "color": "#d8c8a0",
+      "len": 30
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        70
+      ],
+      "fill": "#fff8e0",
+      "opacity": 0.7,
+      "noEdge": true
+    },
+    {
+      "brush": "critter",
+      "kind": "globule",
+      "x": 760,
+      "y": 160,
+      "s": 0.9,
+      "color": "#fff4d0"
+    },
+    {
+      "brush": "critter",
+      "kind": "micelle",
+      "x": 480,
+      "y": 540,
+      "s": 1.0,
+      "color": "#f4eedc"
+    },
+    {
+      "brush": "critter",
+      "kind": "rod",
+      "x": 1180,
+      "y": 640,
+      "s": 0.85,
+      "color": "#d8c4a0"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "fat",
+      "name": "Fat Globules",
+      "rect": [
+        0,
+        0,
+        1536,
+        300
+      ],
+      "actions": {
+        "look": "Fat globules, tiny ones, rising so slowly you can barely see them move.",
+        "speak": {
+          "text": "\"We're small,\" they say. \"Smaller than a cow's. That's why we rise so slowly. Give us 48 to 72 hours in the cold and we'll be a thin layer of cream on top for you to skim.\"",
+          "do": [
+            {
+              "skill": [
+                "micro_milk",
+                "cream"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "micelles",
+      "name": "Fuzzy Protein Clusters",
+      "rect": [
+        100,
+        340,
+        800,
+        400
+      ],
+      "actions": {
+        "look": "Casein micelles, round clusters of milk protein with a hairy outer layer that keeps them from sticking together.",
+        "speak": {
+          "text": "\"Our hairy coats keep us apart,\" they say. \"But rennet carries an enzyme that snips them right off. Then we clump, and clump, and that's your curd. That's your cheese.\"",
+          "do": [
+            {
+              "skill": "micro_milk"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wild",
+      "name": "Sleepy Bacteria",
+      "rect": [
+        900,
+        400,
+        600,
+        500
+      ],
+      "actions": {
+        "look": "Wild lactic bacteria from the goats, the barn and the hands that milked: raw milk's own.",
+        "speak": {
+          "text": "\"It's cold, so we rest,\" they yawn. \"Warm us up and we'll turn the milk sugar into lactic acid, thicken it, sour it. Clabber. Your cultured butter and your wild cheese start with us. Raw milk is never empty, friend.\"",
+          "do": [
+            {
+              "skill": [
+                "micro_milk",
+                "raw_milk"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "current",
+      "name": "Cold Current",
+      "rect": [
+        400,
+        760,
+        800,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "microMilkDone"
+            },
+            "text": "The cold holds. Everything here is calm and sweet."
+          },
+          {
+            "text": "A thread of warmth is creeping in from the edge of the crock. Where it touches, the sleepy bacteria are waking up too early."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "microMilkDone"
+            },
+            "text": "It's cold and steady."
+          },
+          {
+            "text": "You and {friend} swim to the crock's wall and wave up through it, and somehow the message gets through: more cold water. The spring runs faster through the trough, the warmth fades, the milk stays sweet. Your cheese will be a good one.",
+            "do": [
+              {
+                "set": "microMilkDone"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": [
+                  "micro_milk",
+                  "milking"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It's like swimming in a snow globe.\""
+    },
+    {
+      "text": "\"Small fat, slow cream. The book was right, and now I've SEEN it.\""
+    }
+  ],
+  "exits": [
+    {
+      "to": "_return",
+      "label": "Grow back to your own size",
+      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+    }
+  ]
+}

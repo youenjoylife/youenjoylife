@@ -1,0 +1,249 @@
+{
+  "id": "micro_compost",
+  "name": "The Hot Heart",
+  "micro": true,
+  "music": false,
+  "ambient": [
+    "micro"
+  ],
+  "first": "The inside of the hot pile, 150 degrees and roaring. Straw fibers like fallen timbers, glistening. Swarms of rod-shaped bacteria pour over every surface, so many it hums. White threads lace through the gaps. Air pockets shrink as you watch, and the light is the color of embers",
+  "desc": [
+    {
+      "text": "The inside of the hot pile, 150 degrees and roaring."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#ffd08a",
+      "c2": "#d8603a",
+      "c3": "#6a2014",
+      "id": "cmp"
+    },
+    {
+      "brush": "glow",
+      "x": 760,
+      "y": 480,
+      "r": 520,
+      "color": "#fff0b0",
+      "o": 0.5,
+      "id": "cmp1"
+    },
+    {
+      "path": "M-40 300 L1600 380",
+      "stroke": "#c8a050",
+      "width": 70,
+      "opacity": 0.85
+    },
+    {
+      "path": "M-40 760 L1600 640",
+      "stroke": "#b89040",
+      "width": 90,
+      "opacity": 0.85
+    },
+    {
+      "path": "M300 -20 L520 1050",
+      "stroke": "#d8b060",
+      "width": 60,
+      "opacity": 0.75
+    },
+    {
+      "brush": "hyphae",
+      "area": [
+        100,
+        100,
+        1300,
+        800
+      ],
+      "n": 16,
+      "color": "#f8f4e8"
+    },
+    {
+      "brush": "rods",
+      "area": [
+        0,
+        0,
+        1536,
+        1024
+      ],
+      "n": 170,
+      "color": "#f0c060",
+      "len": 46
+    },
+    {
+      "brush": "rods",
+      "area": [
+        600,
+        300,
+        500,
+        400
+      ],
+      "n": 60,
+      "color": "#ffe080",
+      "len": 36
+    },
+    {
+      "brush": "bubbles",
+      "area": [
+        1050,
+        120,
+        380,
+        360
+      ],
+      "n": 12,
+      "size": 50,
+      "color": "#fff6e0"
+    },
+    {
+      "circle": [
+        1200,
+        300,
+        120
+      ],
+      "fill": "#fff0d0",
+      "opacity": 0.25
+    },
+    {
+      "brush": "critter",
+      "kind": "rod",
+      "x": 560,
+      "y": 560,
+      "s": 1.1,
+      "color": "#ffd070"
+    },
+    {
+      "brush": "critter",
+      "kind": "thread",
+      "x": 380,
+      "y": 220,
+      "s": 0.9,
+      "color": "#fbf4e4"
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "rods",
+      "name": "Heat-Lovers",
+      "rect": [
+        200,
+        380,
+        700,
+        360
+      ],
+      "actions": {
+        "look": "Bacteria, millions of them, rod-shaped and frantic, eating so fast they make the heat around you.",
+        "speak": {
+          "text": "A chorus, all at once: \"We love it hot! At this heat we eat faster than anything alive. The heat we make kills the weed seeds and the germs that make you sick. Feed us carbon, feed us nitrogen, and give us AIR!\"",
+          "do": [
+            {
+              "skill": "micro_compost"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "threads",
+      "name": "White Threads",
+      "rect": [
+        100,
+        100,
+        600,
+        260
+      ],
+      "actions": {
+        "look": "Fine white threads braided through the straw: actinomycetes, half bacterium, half fungus in shape.",
+        "speak": {
+          "text": "\"Smell that? That's us,\" they say, slow and pleased. \"Geosmin. The smell of good earth after rain. When this pile cools and goes dark and crumbly, we'll still be here.\"",
+          "do": [
+            {
+              "skill": "micro_compost"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "air",
+      "name": "Shrinking Air Pocket",
+      "rect": [
+        1040,
+        120,
+        420,
+        380
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "microCompostDone"
+            },
+            "text": "Fresh air streams through the channel you opened. The heat-lovers swarm toward it."
+          },
+          {
+            "text": "An air pocket, shrinking as you watch. Around its edges the heat-lovers slow down, and something slimier creeps in from the dark: the anaerobes, the rotten-egg crowd."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "microCompostDone"
+            },
+            "text": "The channel is open. It'll hold until the next turn."
+          },
+          {
+            "text": "You and {friend} brace your shoulders against a straw fiber the size of a log and heave. It rolls, and a tunnel of fresh air bursts through. The heat-lovers roar. When you're back to your own size, this pile will cook faster.",
+            "do": [
+              {
+                "set": "microCompostDone"
+              },
+              {
+                "inc": "turns"
+              },
+              {
+                "skill": "micro_compost"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "use": {
+          "text": "Use Make to open a channel for the air."
+        }
+      }
+    },
+    {
+      "id": "straw",
+      "name": "Straw Fiber",
+      "rect": [
+        0,
+        640,
+        1536,
+        200
+      ],
+      "actions": {
+        "look": "A straw fiber, a log of carbon. Tough stuff, lignin and cellulose. The fungi and the patient ones will finish it after the heat has gone.",
+        "speak": "The straw fiber creaks like a ship's timber. \"Lignin,\" it rumbles. \"The toughest thing in the pile. The heat-lovers will soften me, and the fungi will finish me, slowly, after the fire goes out.\""
+      }
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"I can't believe we're IN the compost. I can't believe I'm not grossed out.\""
+    },
+    {
+      "text": "\"They need air. That's why we turn it. That's literally it.\""
+    }
+  ],
+  "exits": [
+    {
+      "to": "_return",
+      "label": "Grow back to your own size",
+      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+    }
+  ]
+}

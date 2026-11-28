@@ -994,7 +994,7 @@
             "text": "Bubbly and domed, smelling of yogurt and green apples. Fed and active."
           },
           {
-            "text": "The old keeper's sourdough starter, in a crock with a cloth over it. Flat and hungry. Feed it, and it feeds you."
+            "text": "Yoshua's sourdough starter, in a crock with a cloth over it. Flat and hungry. Feed it, and it feeds you."
           }
         ],
         "use": [
@@ -1359,7 +1359,7 @@
         220
       ],
       "actions": {
-        "look": "The old keeper's fiddle, hanging on a peg by the window. One string slightly out, as is tradition.",
+        "look": "Yoshua's fiddle, hanging on a peg by the window. One string slightly out, as is tradition.",
         "use": [
           {
             "if": {
@@ -1930,6 +1930,22 @@
           {
             "text": "Bring wood from the woodpile."
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "You dig under the kindling. A page, folded small.",
+            "do": [
+              {
+                "skill": "page_quiet"
+              }
+            ]
+          },
+          {
+            "text": "Kindling, dry and waiting."
+          }
         ]
       },
       "art": [
@@ -1963,7 +1979,7 @@
         60
       ],
       "actions": {
-        "look": "A tin recipe box, dented, full of index cards in the old keeper's hand.",
+        "look": "A tin recipe box, dented, full of index cards in Yoshua's hand.",
         "open": {
           "text": "",
           "do": [
@@ -2048,7 +2064,7 @@
         65
       ],
       "actions": {
-        "look": "Three good knives and a whetstone. The old keeper's motto is scratched into the block: A SHARP KNIFE IS A SAFE KNIFE.",
+        "look": "Three good knives and a whetstone. Yoshua's motto is scratched into the block: A SHARP KNIFE IS A SAFE KNIFE.",
         "make": [
           {
             "if": {
@@ -2260,7 +2276,7 @@
       ],
       "actions": {
         "look": "A tin matchbox. Empty. A note inside: \"Last match, April 3rd. Learn the plough.\"",
-        "open": "Empty. Not even a spent match. The old keeper wasn't kidding.",
+        "open": "Empty. Not even a spent match. Yoshua wasn't kidding.",
         "eat": "There aren't even any matches in it to make this a bad idea."
       },
       "art": [
@@ -2584,6 +2600,179 @@
         {
           "path": "M1405 230 q30 -30 70 -10 q-30 0 -70 10",
           "fill": "#3a2414"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "name": "Oil Lamp",
+      "rect": [
+        920,
+        180,
+        70,
+        90
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "The lamp glows on its own, very softly, with no oil in it. You've stopped asking."
+          },
+          {
+            "text": "An oil lamp on the shelf by the window. You touch the glass chimney: it's warm. Still warm. Nobody has lit it, and there's no oil in the reservoir. You take your hand back."
+          }
+        ],
+        "listen": {
+          "text": "A sound like someone humming in the next room, just below hearing.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "use": "There's no oil. It's warm anyway."
+      },
+      "art": [
+        {
+          "path": "M935 260 q20 -50 40 0 Z",
+          "fill": "#c8a040"
+        },
+        {
+          "rect": [
+            945,
+            190,
+            20,
+            45
+          ],
+          "fill": "#e8f0f0",
+          "opacity": 0.7,
+          "r": 8
+        },
+        {
+          "if": {
+            "act": 3
+          },
+          "brush": "glow",
+          "x": 955,
+          "y": 215,
+          "r": 60,
+          "color": "#ffd890",
+          "o": 0.5,
+          "id": "lampglow"
+        }
+      ]
+    },
+    {
+      "id": "radio",
+      "name": "Old Radio",
+      "rect": [
+        960,
+        470,
+        90,
+        70
+      ],
+      "actions": {
+        "look": "A wooden battery radio on the counter. The batteries are long dead. It's not plugged into anything.",
+        "use": [
+          {
+            "if": {
+              "actIs": [
+                1,
+                2,
+                3
+              ]
+            },
+            "text": "Static. Then, out of nothing, very far away, a voice like a woman reading slowly: \"...we... are... not...\" And then static again. The radio has no batteries.",
+            "do": [
+              {
+                "set": "radio3"
+              }
+            ]
+          },
+          {
+            "if": {
+              "actIs": [
+                4
+              ]
+            },
+            "text": "Static. Then the voice, closer: \"...we... are... not... leaving.\" The fourth word. You've been waiting all summer for the fourth word.",
+            "do": [
+              {
+                "set": "radio4"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "if": {
+              "act": 5
+            },
+            "text": "No static at all. Just her voice, warm, close, as if she were leaning over your shoulder: \"We are not leaving. We are arriving.\"",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "actIs": [
+                1,
+                2,
+                3
+              ]
+            },
+            "text": "You put your ear to the speaker. \"...we... are... not...\" Then breathing, maybe, or wind."
+          },
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "\"...leaving,\" it says, so softly. \"We are not leaving.\"",
+            "do": [
+              {
+                "set": "radio4"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            965,
+            480,
+            80,
+            56
+          ],
+          "fill": "#7a5034",
+          "r": 10
+        },
+        {
+          "circle": [
+            990,
+            508,
+            14
+          ],
+          "fill": "#3a2a1a"
+        },
+        {
+          "rect": [
+            1012,
+            494,
+            24,
+            8
+          ],
+          "fill": "#e8d8a0"
         }
       ]
     }

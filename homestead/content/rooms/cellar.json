@@ -1608,12 +1608,204 @@
       "actions": {
         "look": "You stand still and feel it: cool, still and a little damp, the hillside holding the temperature steady while the world outside swings hot and cold. Cool, dark and damp is exactly what potatoes, apples and roots want."
       }
+    },
+    {
+      "id": "deepdoor",
+      "name": "Low Door in the Earth",
+      "rect": [
+        40,
+        120,
+        160,
+        360
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "deepOpen"
+            },
+            "text": "The low door stands open. Earth-warm light comes from beyond it."
+          },
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "Behind the potato bins, set into the bare earth of the hillside, a low wooden door with no handle and no lock. Carved on the lintel stone: MAY WE BE MALLEABLE. You push it. It doesn't move. You push harder. Nothing.",
+            "do": [
+              {
+                "skill": "t_malleable"
+              }
+            ]
+          },
+          {
+            "text": "Behind the potato bins, the back wall is bare earth. Once, in the lantern light, you thought you saw the outline of a low door in it. Probably roots."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "deepOpen"
+            },
+            "text": "It's open."
+          },
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "You push. Pull. Brace your feet and heave. It's like pushing the hill. The harder you push, the more solid it gets."
+          },
+          {
+            "text": "Just earth."
+          }
+        ],
+        "use": {
+          "text": "Nothing you're holding will open it. Your hands are too full, maybe."
+        },
+        "soften": [
+          {
+            "if": {
+              "flag": "deepOpen"
+            },
+            "text": "It's open."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "handsEmpty": false
+                }
+              ]
+            },
+            "text": "You soften toward the door. But your hands are full of things: tools, jars, plans. The door waits, patient as a goat. (Set down what you carry, or release it. Some doors only open to an empty hand.)"
+          },
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "You set down everything. Your hands are empty. You stop pushing, and stop wanting it to open, and just rest your open palm against the wood. It's warm. The door swings inward on its own, without a sound. The key was the hand you stopped clenching.",
+            "do": [
+              {
+                "set": "deepOpen"
+              },
+              {
+                "evo": 5
+              }
+            ]
+          },
+          {
+            "text": "You lean against the earth wall. It's cool and solid. Just a wall."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "handsEmpty": true
+                },
+                {
+                  "notFlag": "deepOpen"
+                }
+              ]
+            },
+            "text": "You stay with the door, empty-handed, until it opens on its own. It does.",
+            "do": [
+              {
+                "set": "deepOpen"
+              },
+              {
+                "evo": 4
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                }
+              ]
+            },
+            "text": "You stand before the door. Your hands are full. You can feel how full."
+          }
+        ]
+      },
+      "art": [
+        {
+          "if": {
+            "act": 4
+          },
+          "group": [
+            {
+              "rect": [
+                60,
+                150,
+                120,
+                320
+              ],
+              "fill": "#6a4a30",
+              "r": 40
+            },
+            {
+              "rect": [
+                70,
+                120,
+                100,
+                30
+              ],
+              "fill": "#8a8478"
+            }
+          ]
+        },
+        {
+          "if": {
+            "flag": "deepOpen"
+          },
+          "group": [
+            {
+              "rect": [
+                66,
+                160,
+                108,
+                300
+              ],
+              "fill": "#f4e0a8",
+              "r": 38
+            },
+            {
+              "brush": "glow",
+              "x": 120,
+              "y": 300,
+              "r": 220,
+              "color": "#ffe8a0",
+              "o": 0.6,
+              "id": "deepglow"
+            }
+          ]
+        }
+      ]
     }
   ],
   "exits": [
     {
       "to": "kitchen",
       "label": "Up to the kitchen"
+    },
+    {
+      "to": "underhill",
+      "label": "Through the low door",
+      "show": {
+        "flag": "deepOpen"
+      }
     }
   ],
   "friend": [

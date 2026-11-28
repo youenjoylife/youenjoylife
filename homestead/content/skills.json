@@ -503,14 +503,6 @@
     ],
     "source": "general"
   },
-  "keeper_wisdom": {
-    "part": "Planning and Seasons",
-    "title": "The keeper's last page",
-    "text": [
-      "Start the slow things early. Keep a gate shut and a fire laid. Never do it alone. Save your best seed. Write it down for whoever comes next."
-    ],
-    "source": "general"
-  },
   "hospitality": {
     "part": "The Philosophy",
     "title": "Many hands",
@@ -520,95 +512,1198 @@
     "source": "general"
   },
   "page_cairn": {
-    "part": "The Keeper's Journal",
-    "title": "I. Under the cairn",
+    "part": "Yoshua's Journal",
+    "title": "Under the first cairn",
     "text": [
       "\"If you're reading this, you followed the little stacks of stones up from town. Good. People who notice small things are the kind this place needs.",
-      "I built those cairns one a week for a year, all the way down to the edge of town. My granddaughter thought I'd lost my mind. Maybe. But I wanted a path that only the right sort of person would see. — W.\""
+      "I built a cairn a week for a year. My daughter helped with the top stones. She says they're doors for ants. — Y.\""
     ],
-    "source": "story"
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
   },
   "page_gate": {
-    "part": "The Keeper's Journal",
-    "title": "II. The note on the gate",
+    "part": "Yoshua's Journal",
+    "title": "The note on the gate",
     "text": [
       "\"The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
-      "Below it, smaller, as if added later: \"Forgive the riddles. Elias liked riddles. I've gotten into the habit.\""
+      "Below it, smaller: \"She says I should stop writing riddles. I say riddles are how you make people look.\""
     ],
-    "source": "story"
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
   },
   "page_compost": {
-    "part": "The Keeper's Journal",
-    "title": "III. Wrapped with the cellar key",
+    "part": "Yoshua's Journal",
+    "title": "Wrapped with the cellar key",
     "text": [
-      "\"Elias always said the pile was the heart of the place. He's been gone eleven years, and the pile is still going. So is the argument about how much straw.",
-      "I keep the cellar locked because the cellar is the last thing you should open. Feed the land first. Then you'll have something worth keeping down there.\""
+      "\"Day 4. The goat will not be told. I am learning to ask. Pile turned. Fence down on the north side again. Cheese is a disaster. Probably fine.\"",
+      "\"I keep the cellar locked because it's the last thing you should open. Feed the land first.\""
     ],
-    "source": "story"
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
   },
   "page_loft": {
-    "part": "The Keeper's Journal",
-    "title": "IV. In the loft chest",
+    "part": "Yoshua's Journal",
+    "title": "In the loft chest",
     "text": [
-      "\"I worked the power lines for thirty-one years. Lineman. I know exactly what holds the lights up: ten thousand miles of thin wire and a great deal of luck.",
-      "Elias and I built this place for the day the luck ran out. Everyone laughed. Then they bought eggs from us every Saturday for forty years, and nobody laughed anymore.\""
+      "\"I came from the world of noise. Cities, screens, performing a self all day long. I burned out so completely I couldn't hear a bird for a year.",
+      "We moved up here to learn the old way. Nothing here is as hard as I thought, and everything is harder than I expected.\""
     ],
-    "source": "story"
-  },
-  "page_seed": {
-    "part": "The Keeper's Journal",
-    "title": "V. Tucked behind the oldest seed jar",
-    "text": [
-      "\"The oldest seed on this shelf came from Elias's grandmother in 1952. Every year we planted some and saved some. Never all of it. Never.",
-      "That's the whole secret of this place, really. Plant some, save some. It works for seed. It works for everything.\""
-    ],
-    "source": "story"
-  },
-  "page_spring": {
-    "part": "The Keeper's Journal",
-    "title": "VI. Under a stone at the spring",
-    "text": [
-      "\"We found the spring the first summer. Elias cried. A spring is a promise the mountain makes, he said, and you keep your half by keeping it clean.",
-      "He was a soil scientist at the university, before. He gave me the brass loupe on our first anniversary of owning the land. 'Look closer,' he said. 'Everything here is alive.' He was right about that, too.\""
-    ],
-    "source": "story"
-  },
-  "page_buttons": {
-    "part": "The Keeper's Journal",
-    "title": "VII. In the jar marked DO NOT",
-    "text": [
-      "\"The buttons were Elias's. He collected them, one from every coat he ever wore out. I can't throw them away and I can't look at them. Hence the label.",
-      "If you've opened this jar, you're nosy. Good. Nosy people find springs.\""
-    ],
-    "source": "story"
-  },
-  "page_juniper": {
-    "part": "The Keeper's Journal",
-    "title": "VIII. Behind the crayon drawing",
-    "text": [
-      "\"Juniper, my granddaughter, drew this the summer she was six. She named the goat. She wants me to come live with her family in the city, near the hospital.",
-      "Every year I say 'next year.' This year, my knees said it for me. If you're reading this, I finally went. Look after the goat that has her name.\""
-    ],
-    "source": "story"
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
   },
   "page_fire": {
-    "part": "The Keeper's Journal",
-    "title": "IX. Under the flat rock at the fire circle",
+    "part": "Yoshua's Journal",
+    "title": "Under the flat rock at the fire circle",
     "text": [
-      "\"Last match, April 3rd. I could have bought more. I wanted to know if I could still do it the old way, with a board and a stick, like Elias taught me.",
-      "I can. Barely. Took me forty minutes and some language. You'll do better. You're young, and you've got someone holding the board.\""
+      "\"Last match, April 3rd. We decided not to buy more. Forty minutes with the plough, some language, and my daughter cheering. Fire.\"",
+      "\"You'll do better. You've got someone holding the board.\""
     ],
-    "source": "story"
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_wall": {
+    "part": "Yoshua's Journal",
+    "title": "In a niche of the cob wall",
+    "text": [
+      "\"Tried to do the wall alone. It leaned. Called my friend. We finished before sunset. I am slowly accepting the lesson.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_control": {
+    "part": "Yoshua's Journal",
+    "title": "Pinned behind the barn beam",
+    "text": [
+      "\"The land does not respond to control. It responds to relationship. I wrote that down, then argued with it for a week.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_garlic": {
+    "part": "Yoshua's Journal",
+    "title": "Tucked under the garlic stake",
+    "text": [
+      "\"Sat with the garlic every morning this week. Third leaf is a different green. I did nothing. By Thursday something else had solved it. Observation, not reaction. I am not good at this.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_circle": {
+    "part": "Yoshua's Journal",
+    "title": "Folded into the butcher's apron",
+    "text": [
+      "\"The animal gave us its life and we gave it a good one. I cried at the table. My daughter said, 'That's the circle.' She is five.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_quiet": {
+    "part": "Yoshua's Journal",
+    "title": "In the woodbox, under the kindling",
+    "text": [
+      "\"Before the collapse there was a quiet. Not silence: a kind of holding of breath. Empty shelves, shouting screens, tired neighbours. We didn't run. We started building something that wouldn't need the world to stay together.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_noone": {
+    "part": "Yoshua's Journal",
+    "title": "Written on the wall of the room under the hill",
+    "text": [
+      "\"Last night I tried to remember who I was. Nobody came. It was the most peaceful thing I have ever felt.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_wave": {
+    "part": "Yoshua's Journal",
+    "title": "Scratched into the lintel stone",
+    "text": [
+      "\"We are not some solid, static, defined thing. We are an infinite wave of potential. I wrote that in an essay once, thinking it was a metaphor.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_door": {
+    "part": "Yoshua's Journal",
+    "title": "The last page in his hand",
+    "text": [
+      "\"The door is the same door. It has been in the compost, the oven, the gate, the stars. We are only now learning to walk through it.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_turn": {
+    "part": "Yoshua's Journal",
+    "title": "Tucked in the ripe apples",
+    "text": [
+      "\"Whoever you are, it is your turn. Do not be afraid. The apples are ripe.\""
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft fragment, waiting for Yoshua's own words.)"
+  },
+  "page_seed": {
+    "part": "Her Notes",
+    "title": "Behind the oldest seed jar",
+    "text": [
+      "\"Plant some. Save some. Never all of either.\""
+    ],
+    "source": "story",
+    "hand": "In her small, precise hand."
+  },
+  "page_spring": {
+    "part": "Her Notes",
+    "title": "Under a stone at the spring",
+    "text": [
+      "\"Spring found. Keep the box clean, it keeps you. Gave him the loupe today. Engraved it myself.\""
+    ],
+    "source": "story",
+    "hand": "In her small, precise hand."
+  },
+  "page_buttons": {
+    "part": "Her Notes",
+    "title": "In the jar marked DO NOT",
+    "text": [
+      "\"The buttons are hers. One from every coat she outgrows. Do not throw away.\"",
+      "And on the back, in the same hand, pressed hard: \"We are not leaving. We are arriving.\""
+    ],
+    "source": "story",
+    "hand": "In her small, precise hand."
   },
   "page_last": {
-    "part": "The Keeper's Journal",
-    "title": "X. The last page",
+    "part": "Her Notes",
+    "title": "In the cedar drawer",
     "text": [
-      "\"You're in the calendar room, and the whole year is on the wall. Then you've learned what I had to teach, and you don't need my notes anymore.",
-      "The deed is in this box. I signed it over to 'whoever comes next, and stays.' A lawyer would laugh. I don't care. It's true.",
-      "The town will come back, someday, when the lights do. Some of them will walk up the road. Feed them. Teach them. Leave notes for whoever comes after you.",
-      "Elias and I did it together, for forty years. Do it with your best friend. — Wendell Ames, keeper\""
+      "\"This was never a hideout. It is a school.",
+      "The lessons are on the wall. The teachers are in the soil, the goats, the weather and each other. When you have learned the year, you'll understand the rest. Leave the door unlocked for whoever comes next.\""
     ],
-    "source": "story"
+    "source": "story",
+    "hand": "In her small, precise hand."
+  },
+  "page_everywhere": {
+    "part": "Her Notes",
+    "title": "Her last entry",
+    "text": [
+      "\"We are not going anywhere. We are going everywhere.\""
+    ],
+    "source": "story",
+    "hand": "In her small, precise hand."
+  },
+  "page_juniper": {
+    "part": "The Child's Drawings",
+    "title": "PAPA MAMA GOATS ME",
+    "text": [
+      "On the back of the drawing on the refrigerator: a crayon picture of a man, a woman and a small girl, two goats with enormous ears, and a sun wearing sunglasses. The white goat is labeled JUNIPER. The girl has drawn herself the tallest."
+    ],
+    "source": "story",
+    "hand": "A child's drawing, in crayon.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "circle": [
+          150,
+          260,
+          16.8
+        ],
+        "fill": "none",
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          150,
+          276.8,
+          150,
+          332.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          150,
+          296.0,
+          123.6,
+          314.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          150,
+          296.0,
+          176.4,
+          314.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          150,
+          332.0,
+          130.8,
+          380
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          150,
+          332.0,
+          169.2,
+          380
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "circle": [
+          260,
+          250,
+          18.200000000000003
+        ],
+        "fill": "none",
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          260,
+          268.2,
+          260,
+          328.0
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          260,
+          289.0,
+          231.4,
+          308.5
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          260,
+          289.0,
+          288.6,
+          308.5
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          260,
+          328.0,
+          239.2,
+          380
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          260,
+          328.0,
+          280.8,
+          380
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "circle": [
+          370,
+          230,
+          22.400000000000002
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          252.4,
+          370,
+          326.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          278.0,
+          334.8,
+          302.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          278.0,
+          405.2,
+          302.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          326.0,
+          344.4,
+          390
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          326.0,
+          395.6,
+          390
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "ellipse": [
+          520,
+          380,
+          70,
+          34
+        ],
+        "fill": "#efe6d8",
+        "stroke": "#5a5a5a",
+        "width": 4
+      },
+      {
+        "circle": [
+          590,
+          340,
+          24
+        ],
+        "fill": "#efe6d8",
+        "stroke": "#5a5a5a",
+        "width": 4
+      },
+      {
+        "circle": [
+          690,
+          90,
+          50
+        ],
+        "fill": "#f4c838"
+      },
+      {
+        "rect": [
+          650,
+          76,
+          80,
+          18
+        ],
+        "fill": "#2a2a2a"
+      }
+    ]
+  },
+  "page_drawdoor": {
+    "part": "The Child's Drawings",
+    "title": "THE DOOR IN THE PILE",
+    "text": [
+      "Tucked between the slats of the compost bay: a drawing of the three bays, and in the middle one, a small arched door with light coming out of it. A stick-girl is waving at the door. Something tiny is waving back."
+    ],
+    "source": "story",
+    "hand": "A child's drawing, in crayon.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          80,
+          240,
+          640,
+          220
+        ],
+        "fill": "#8a6a48"
+      },
+      {
+        "rect": [
+          300,
+          300,
+          140,
+          160
+        ],
+        "fill": "#f4e070",
+        "r": 70
+      },
+      {
+        "circle": [
+          370,
+          380,
+          10
+        ],
+        "fill": "#3a3a3a"
+      },
+      {
+        "circle": [
+          560,
+          240,
+          19.6
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          259.6,
+          560,
+          324.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          282.0,
+          529.2,
+          303.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          282.0,
+          590.8,
+          303.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          324.0,
+          537.6,
+          380
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          324.0,
+          582.4,
+          380
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          370,
+          300,
+          250,
+          160
+        ],
+        "stroke": "#f4c838",
+        "width": 4
+      },
+      {
+        "line": [
+          370,
+          300,
+          330,
+          160
+        ],
+        "stroke": "#f4c838",
+        "width": 4
+      },
+      {
+        "line": [
+          370,
+          300,
+          410,
+          160
+        ],
+        "stroke": "#f4c838",
+        "width": 4
+      },
+      {
+        "line": [
+          370,
+          300,
+          490,
+          160
+        ],
+        "stroke": "#f4c838",
+        "width": 4
+      }
+    ]
+  },
+  "page_drawfigure": {
+    "part": "The Child's Drawings",
+    "title": "THE TALL MAN IN THE LONG COAT",
+    "text": [
+      "In the herb cabinet drawer: the family standing by the north field, and behind them a very tall figure in a long coat, drawn in white crayon so it barely shows. It has its hand up. Under it, in careful letters: HE SAYS HI."
+    ],
+    "source": "story",
+    "hand": "A child's drawing, in crayon.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "circle": [
+          200,
+          280,
+          16.8
+        ],
+        "fill": "none",
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          200,
+          296.8,
+          200,
+          352.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          200,
+          316.0,
+          173.6,
+          334.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          200,
+          316.0,
+          226.4,
+          334.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          200,
+          352.0,
+          180.8,
+          400
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          200,
+          352.0,
+          219.2,
+          400
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "circle": [
+          300,
+          270,
+          18.200000000000003
+        ],
+        "fill": "none",
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          288.2,
+          300,
+          348.0
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          309.0,
+          271.4,
+          328.5
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          309.0,
+          328.6,
+          328.5
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          348.0,
+          279.2,
+          400
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          348.0,
+          320.8,
+          400
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "circle": [
+          400,
+          300,
+          14.000000000000002
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          314.0,
+          400,
+          360.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          330.0,
+          378.0,
+          345.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          330.0,
+          422.0,
+          345.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          360.0,
+          384.0,
+          400
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          360.0,
+          416.0,
+          400
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "rect": [
+          560,
+          120,
+          70,
+          300
+        ],
+        "fill": "#e8e8f0",
+        "r": 30
+      },
+      {
+        "circle": [
+          595,
+          100,
+          32
+        ],
+        "fill": "#e8e8f0"
+      },
+      {
+        "line": [
+          630,
+          200,
+          690,
+          120
+        ],
+        "stroke": "#e8e8f0",
+        "width": 10
+      }
+    ]
+  },
+  "page_drawlight": {
+    "part": "The Child's Drawings",
+    "title": "WE ARE GOING TO THE LIGHT",
+    "text": [
+      "The last drawing, from the cedar drawer: the homestead from far away, and three figures holding hands, walking up the hill into a huge yellow light. Every animal on the place is watching them go. In the corner, very small, two more figures stand at the gate. One of them is holding a bucket."
+    ],
+    "source": "story",
+    "hand": "A child's drawing, in crayon.",
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "poly": "0,520 0,380 400,240 800,360 800,520",
+        "fill": "#9ac27a"
+      },
+      {
+        "circle": [
+          420,
+          150,
+          140
+        ],
+        "fill": "#f8e070"
+      },
+      {
+        "circle": [
+          360,
+          200,
+          9.8
+        ],
+        "fill": "none",
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          360,
+          209.8,
+          360,
+          242.0
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          360,
+          221.0,
+          344.6,
+          231.5
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          360,
+          221.0,
+          375.4,
+          231.5
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          360,
+          242.0,
+          348.8,
+          270
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "line": [
+          360,
+          242.0,
+          371.2,
+          270
+        ],
+        "stroke": "#3a3a8a",
+        "width": 5
+      },
+      {
+        "circle": [
+          410,
+          190,
+          11.200000000000001
+        ],
+        "fill": "none",
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          410,
+          201.2,
+          410,
+          238.0
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          410,
+          214.0,
+          392.4,
+          226.0
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          410,
+          214.0,
+          427.6,
+          226.0
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          410,
+          238.0,
+          397.2,
+          270
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "line": [
+          410,
+          238.0,
+          422.8,
+          270
+        ],
+        "stroke": "#8a3a6a",
+        "width": 5
+      },
+      {
+        "circle": [
+          460,
+          210,
+          8.4
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          460,
+          218.4,
+          460,
+          246.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          460,
+          228.0,
+          446.8,
+          237.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          460,
+          228.0,
+          473.2,
+          237.0
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          460,
+          246.0,
+          450.4,
+          270
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          460,
+          246.0,
+          469.6,
+          270
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "circle": [
+          80,
+          400,
+          8.4
+        ],
+        "fill": "none",
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          80,
+          408.4,
+          80,
+          436.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          80,
+          418.0,
+          66.8,
+          427.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          80,
+          418.0,
+          93.2,
+          427.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          80,
+          436.0,
+          70.4,
+          460
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          80,
+          436.0,
+          89.6,
+          460
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "circle": [
+          130,
+          400,
+          8.4
+        ],
+        "fill": "none",
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          130,
+          408.4,
+          130,
+          436.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          130,
+          418.0,
+          116.8,
+          427.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          130,
+          418.0,
+          143.2,
+          427.0
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          130,
+          436.0,
+          120.4,
+          460
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      },
+      {
+        "line": [
+          130,
+          436.0,
+          139.6,
+          460
+        ],
+        "stroke": "#5a5a5a",
+        "width": 5
+      }
+    ]
+  },
+  "t_relationship": {
+    "part": "Teachings",
+    "title": "Painted on the barn beam",
+    "text": [
+      "\"The land doesn't respond to control. It responds to relationship.\""
+    ],
+    "source": "teaching"
+  },
+  "t_observation": {
+    "part": "Teachings",
+    "title": "Carved on the garden stake",
+    "text": [
+      "\"Observation is the highest skill on a homestead.\""
+    ],
+    "source": "teaching"
+  },
+  "t_death": {
+    "part": "Teachings",
+    "title": "Burned into the butchery door",
+    "text": [
+      "\"Death is not avoidable at any scale... life and death are not opposites, one isn't good and one isn't bad, they are part of a circle, and feed one another.\""
+    ],
+    "source": "teaching"
+  },
+  "t_rest": {
+    "part": "Teachings",
+    "title": "On a plank over the woodpile",
+    "text": [
+      "\"The most productive thing you can do in winter is rest.\""
+    ],
+    "source": "teaching"
+  },
+  "t_noone": {
+    "part": "Teachings",
+    "title": "Scratched on the fire circle stone",
+    "text": [
+      "\"It is in being with the seasons, the cycles, the changes, that we find out who we actually are (which ironically is no one).\""
+    ],
+    "source": "teaching"
+  },
+  "t_loop": {
+    "part": "Teachings",
+    "title": "Chalked on the pig pen board",
+    "text": [
+      "\"The thing we seek is not a perfect homestead but a place where every output is someone else's input.\""
+    ],
+    "source": "teaching"
+  },
+  "t_malleable": {
+    "part": "Teachings",
+    "title": "Over the door in the earth",
+    "text": [
+      "\"May we be malleable, malleable with our ideas, our ideals, our beliefs, our bodies, our minds, our relationships.\""
+    ],
+    "source": "teaching"
+  },
+  "t_circle": {
+    "part": "Teachings",
+    "title": "The last line",
+    "text": [
+      "\"This book has no ending, for life is not a line but a holographic circle.\""
+    ],
+    "source": "teaching"
   }
 }

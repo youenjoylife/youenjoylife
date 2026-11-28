@@ -1140,7 +1140,7 @@
             "if": {
               "notFlag": "gotSeedlings"
             },
-            "text": "A wooden box with an old window for a lid, trapping the sun. Inside, a flat of tomato seedlings the old keeper started. They're crowded and a little leggy, roots pressing at the cells."
+            "text": "A wooden box with an old window for a lid, trapping the sun. Inside, a flat of tomato seedlings Yoshua started. They're crowded and a little leggy, roots pressing at the cells."
           },
           {
             "text": "The cold frame, empty now. Its glass lid catches the sun."
@@ -1215,7 +1215,7 @@
         120
       ],
       "actions": {
-        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in the old keeper's handwriting, braids of seed garlic. One jar sits behind the others, its label browned with age.",
+        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in Yoshua's handwriting, braids of seed garlic. One jar sits behind the others, its label browned with age.",
         "take": [
           {
             "if": {
@@ -1231,7 +1231,7 @@
                 }
               ]
             },
-            "text": "Behind the jars, the oldest one, its paper label browned: ELIAS'S GRANDMOTHER'S BEANS, 1952. You take a single fat speckled bean, and find a folded page tucked behind the jar.",
+            "text": "Behind the jars, the oldest one, its paper label browned: THE OLDEST BEANS. PLANT SOME, SAVE SOME.. You take a single fat speckled bean, and find a folded page tucked behind the jar.",
             "do": [
               {
                 "set": "gotOldSeed"
@@ -1823,7 +1823,52 @@
           {
             "text": "Nothing growing here yet."
           }
-        ]
+        ],
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "sangToTomatoes"
+                }
+              ]
+            },
+            "text": "You sing to the tomatoes. Badly. {Friend} joins in, worse. You'd swear the plants lean toward you a little. Over the next week they put on growth you can't explain.",
+            "do": [
+              {
+                "set": "sangToTomatoes"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "tomatoesPlanted"
+            },
+            "text": "You hum to the beds as you work."
+          }
+        ],
+        "listen": {
+          "text": "You kneel and listen to the soil. Under the quiet, a faint crackle and seethe: the root market, open for business. In the low sun you could swear the dirt is faintly colored, gold where the fungi run.",
+          "do": [
+            {
+              "evo": 2
+            }
+          ]
+        }
       }
     },
     {
@@ -1844,7 +1889,7 @@
             "text": "Garlic tucked in for the winter. Next summer's harvest is already underground."
           },
           {
-            "text": "A cleared bed, waiting. The old keeper's stake reads: GARLIC."
+            "text": "A cleared bed, waiting. Yoshua's stake reads: GARLIC."
           }
         ],
         "use": [
@@ -2430,7 +2475,7 @@
         60
       ],
       "actions": {
-        "look": "A roll of tough mesh and a bundle of wire hoops, hanging on the shed wall. The old keeper's note pinned to it: HAIL COUNTRY.",
+        "look": "A roll of tough mesh and a bundle of wire hoops, hanging on the shed wall. Yoshua's note pinned to it: HAIL COUNTRY.",
         "take": {
           "text": "You take the hail cloth and hoops.",
           "do": [
@@ -2604,6 +2649,161 @@
             20
           ],
           "fill": "#7aa85a"
+        }
+      ]
+    },
+    {
+      "id": "aphids",
+      "name": "Aphids on the Kale",
+      "rect": [
+        690,
+        840,
+        330,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "aphidsGone"
+            },
+            "text": "Gone. Ladybugs on every leaf, fat and slow. The kale is unharmed."
+          },
+          {
+            "text": "Aphids, gray-green and thick under the kale and cabbage leaves. Some leaves are curling. Your hands itch to do something about it."
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "You spray the leaves with soapy water. It knocks some aphids off. Tomorrow there are more. Fixing it is making you busy, not making it better.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              }
+            ]
+          }
+        ],
+        "take": {
+          "text": "You pick them off by hand for an hour. Your fingers are green and sticky. Tomorrow there are more. Something here wants a different kind of attention."
+        },
+        "stay": [
+          {
+            "if": {
+              "flag": "aphidsGone"
+            },
+            "text": "Already gone."
+          },
+          {
+            "text": "You resist the urge. You sit on the edge of the bed with {friend} and watch. Just watch, every morning, for three days. On the second day, a ladybug. On the third, dozens, and lacewing eggs on their little stalks, and a wren working the rows. By the end of the week the aphids are gone, and you did nothing at all. Observation, not reaction.",
+            "do": [
+              {
+                "set": "aphidsGone"
+              },
+              {
+                "unset": "aphids"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "t_observation"
+              }
+            ]
+          }
+        ],
+        "listen": {
+          "text": "A faint, busy sound from the leaves. Then, from the hedge, a lighter one: wings. Something is coming. Maybe you just need to let it."
+        }
+      },
+      "if": {
+        "all": [
+          {
+            "flag": "aphids"
+          },
+          {
+            "notFlag": "aphidsGone"
+          }
+        ]
+      },
+      "art": [
+        {
+          "brush": "speckle",
+          "area": [
+            700,
+            860,
+            310,
+            80
+          ],
+          "n": 120,
+          "colors": [
+            "#8a9a6a",
+            "#a8b880"
+          ],
+          "size": 2.5
+        }
+      ]
+    },
+    {
+      "id": "stake",
+      "name": "Garlic Stake",
+      "rect": [
+        600,
+        690,
+        50,
+        60
+      ],
+      "actions": {
+        "look": {
+          "text": "The garlic bed's stake. Carved down its length: OBSERVATION IS THE HIGHEST SKILL ON A HOMESTEAD.",
+          "do": [
+            {
+              "skill": "t_observation"
+            }
+          ]
+        },
+        "stay": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "You sit with the garlic bed in the early light, every morning for a week, doing nothing but looking. Under the stake, wedged in the soil, a page in a tin.",
+            "do": [
+              {
+                "skill": "page_garlic"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "clock": 1
+              }
+            ]
+          },
+          {
+            "text": "You look at the stake. It looks back, in its way."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            618,
+            690,
+            12,
+            60
+          ],
+          "fill": "#8a6a48"
         }
       ]
     }

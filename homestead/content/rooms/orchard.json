@@ -781,6 +781,33 @@
         "look": [
           {
             "if": {
+              "act": 5
+            },
+            "text": "The apples are ripe, every one, at once, glowing. Tucked into the crook of the oldest tree, a folded page.",
+            "do": [
+              {
+                "skill": "page_turn"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "actIs": [
+                    1,
+                    2
+                  ]
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "Up close, the apples look painted: each one a perfect stroke of red over gold, as if an unseen hand finished them in the night. You touch one. It's an apple."
+          },
+          {
+            "if": {
               "flag": "gotApples"
             },
             "text": "Picked clean but for the high ones. Those are for the birds."
@@ -826,7 +853,25 @@
             ]
           }
         ],
-        "speak": "You thank the old trees. One drops an apple at your feet, which you choose to interpret generously."
+        "speak": "You thank the old trees. One drops an apple at your feet, which you choose to interpret generously.",
+        "stay": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "You stay in the orchard as the light goes. The bees slow. The shadows slow. Then time itself slows, until a single falling leaf takes as long as a whole thought. When it touches the grass, it's dark, and you've been here an hour.",
+            "do": [
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
       }
     },
     {

@@ -1,7 +1,7 @@
 {
   "id": "pantry",
   "name": "The Pantry",
-  "first": "A narrow room behind the calico curtain, shelves floor to ceiling, cool and dim. Jars with the old keeper's labels. Sacks slumped on the floor: oats, beans. A honey crock. A vinegar jug. Strings of red chiles hanging to dry. A slate on the door with a column of chalk numbers. And somewhere, very faintly, the sound of a mouse having the time of its life.",
+  "first": "A narrow room behind the calico curtain, shelves floor to ceiling, cool and dim. Jars with Yoshua's labels. Sacks slumped on the floor: oats, beans. A honey crock. A vinegar jug. Strings of red chiles hanging to dry. A slate on the door with a column of chalk numbers. And somewhere, very faintly, the sound of a mouse having the time of its life.",
   "desc": [
     {
       "text": "Shelves of jars, sacks on the floor, the honey crock, the vinegar jug, the chile strings, the slate."
@@ -1999,7 +1999,7 @@
         170
       ],
       "actions": {
-        "look": "A stoneware jug of the old keeper's house vinegar, cloudy and alive, a rubbery \"mother\" floating at the top. Made from apple scraps, water and time.",
+        "look": "A stoneware jug of Yoshua's house vinegar, cloudy and alive, a rubbery \"mother\" floating at the top. Made from apple scraps, water and time.",
         "take": [
           {
             "if": {
@@ -2123,7 +2123,7 @@
         210
       ],
       "actions": {
-        "look": "Last year's jars: tomatoes, peaches, pickles. And a box of new canning lids, each in its paper. On the box, in the old keeper's hand: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK. That's underlined three times.",
+        "look": "Last year's jars: tomatoes, peaches, pickles. And a box of new canning lids, each in its paper. On the box, in Yoshua's hand: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK. That's underlined three times.",
         "take": "These are last year's. Save them for when the fresh food runs out."
       }
     },
@@ -2139,7 +2139,7 @@
       "actions": {
         "look": "Salt, cinnamon, dried mint, rose hips, cumin, wild oregano from the hills, and a jar labeled only \"DO NOT\". You do not. Nothing in here came from a factory.",
         "open": {
-          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of buttons. Under the buttons, folded small, a page.",
+          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of small buttons, every color. Under them, folded small, a note.",
           "do": [
             {
               "meter": {
@@ -2209,7 +2209,7 @@
         140
       ],
       "actions": {
-        "look": "The old keeper's tally slate, chalked over in your hand now: FOOD STORES {food}. WATER {water}. WARMTH {warmth}. And at the bottom, in someone else's handwriting, maybe {friend}'s: SPIRIT {spirit}, with a little heart."
+        "look": "Yoshua's tally slate, chalked over in your hand now: FOOD STORES {food}. WATER {water}. WARMTH {warmth}. And at the bottom, in someone else's handwriting, maybe {friend}'s: SPIRIT {spirit}, with a little heart."
       },
       "art": [
         {

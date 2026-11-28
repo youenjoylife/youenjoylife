@@ -967,6 +967,24 @@
         ],
         "use": [
           {
+            "with": "pig_manure",
+            "text": "You fork the pig bedding onto the pile in a good thick layer. The pigs' output, the pile's input.",
+            "do": [
+              {
+                "swap": [
+                  "pig_manure",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "pigManureIn"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
             "with": "pitchfork",
             "if": {
               "flag": "hotPile"
@@ -1050,6 +1068,31 @@
         "look": [
           {
             "if": {
+              "act": 4
+            },
+            "text": "In the middle bay, the pile breathes. Where the steam rises, for half a second, you see the shape of a small arched door, lit from inside. Then it's steam."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 1
+                },
+                {
+                  "phase": "High Summer"
+                },
+                {
+                  "notFlag": "hotDone"
+                },
+                {
+                  "flag": "hotPile"
+                }
+              ]
+            },
+            "text": "At night you can hear it from here: the pile hums, a low, contented sound, like a hive."
+          },
+          {
+            "if": {
               "notFlag": "hotPile"
             },
             "text": "The hot bay, empty, waiting for a pile big enough to cook."
@@ -1094,6 +1137,24 @@
           }
         ],
         "use": [
+          {
+            "with": "pig_manure",
+            "text": "You fork the pig bedding into the hot pile as you turn it. The heat-lovers will make short work of it.",
+            "do": [
+              {
+                "swap": [
+                  "pig_manure",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "pigManureIn"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
           {
             "with": "loupe",
             "if": {
@@ -1354,7 +1415,15 @@
             "with": "pitchfork"
           }
         ],
-        "make": "Use the pitchfork on the hot pile to turn it."
+        "make": "Use the pitchfork on the hot pile to turn it.",
+        "listen": {
+          "text": "You put your ear close to the hot pile. It's working: a crackle, a seethe, billions of small appetites, a sound like distant applause. The pile is alive and it knows you're there.",
+          "do": [
+            {
+              "evo": 2
+            }
+          ]
+        }
       }
     },
     {
@@ -1368,6 +1437,21 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "not": {
+                    "skill": "page_drawdoor"
+                  }
+                }
+              ]
+            },
+            "text": "Between the slats of the aging bay, the corner of a folded piece of paper."
+          },
           {
             "if": {
               "all": [
@@ -1401,10 +1485,10 @@
             "if": {
               "flag": "aging"
             },
-            "text": "The old keeper's batch, with yours beside it, aging slowly. Yours still shows bits of straw and eggshell. Not finished."
+            "text": "Yoshua's batch, with yours beside it, aging slowly. Yours still shows bits of straw and eggshell. Not finished."
           },
           {
-            "text": "The old keeper's batch, half broken down. Still warm. You can still see eggshells, corn husks and the ghost of a cabbage. It's on its way, but not finished."
+            "text": "Yoshua's batch, half broken down. Still warm. You can still see eggshells, corn husks and the ghost of a cabbage. It's on its way, but not finished."
           }
         ],
         "use": [
@@ -1413,7 +1497,23 @@
             "text": "You lift a forkful. Eggshells. A corn husk. This isn't finished. The test for finished compost is dark, crumbly, earthy, with no recognizable original material. Look elsewhere."
           }
         ],
-        "take": "It isn't finished. You can still see what it used to be."
+        "take": "It isn't finished. You can still see what it used to be.",
+        "open": [
+          {
+            "if": {
+              "act": 2
+            },
+            "text": "Between the slats of the bay, a folded crayon drawing.",
+            "do": [
+              {
+                "skill": "page_drawdoor"
+              }
+            ]
+          },
+          {
+            "text": "Just slats and compost."
+          }
+        ]
       }
     },
     {

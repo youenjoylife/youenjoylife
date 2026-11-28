@@ -201,3 +201,25 @@ img.paint { object-fit: cover; }
 @media (prefers-reduced-motion: reduce) { #game.micro #paintimg { animation: none; } .shrink-flash { display: none; } }
 #friend.away { opacity: .55; }
 .nb-l small.pg { color: var(--ochre); }
+
+/* the Ascent */
+.being-label { display: block; font: italic 400 13px var(--font-body); color: var(--ink-soft); letter-spacing: .02em; margin-top: 2px; }
+.margin { display: block; font-style: italic; color: var(--sage); }
+.being { display: inline-block; font: 600 16px var(--font-display); color: var(--rust); letter-spacing: .04em; }
+.newverbs { display: inline-block; font-size: 14px; background: #efe6f6; border: 1px solid #b8a0d8; border-radius: 999px; padding: 1px 10px; color: #5a3a8a; }
+.margin-title { font-style: italic; color: var(--sage); margin-top: -6px; }
+.margin-title span { font-style: normal; font-family: var(--font-display); color: var(--rust); margin-left: 6px; }
+.teaching { font: italic 18px/1.45 var(--font-display); color: var(--sage); border-top: 1px solid var(--line); padding-top: 10px; }
+.final-line { font: italic 600 22px/1.4 var(--font-display); text-align: center; color: var(--rust); margin: 18px 0; text-wrap: balance; }
+.drawing svg { width: 100%; height: auto; border-radius: 6px; margin-bottom: 10px; }
+.verb[data-verb="listen"], .verb[data-verb="stay"] { border-color: #c8a85a; }
+.verb[data-verb="soften"], .verb[data-verb="release"] { border-color: #b8a0d8; }
+#verbs { grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); }
+#game.act-3 #scene { box-shadow: 0 0 0 1px #e8c878, 0 10px 40px -10px rgba(220, 170, 60, .5); }
+#game.act-3 #paintimg { animation: breathe 7s ease-in-out infinite; }
+#game.act-4 #scene, #game.act-5 #scene { box-shadow: 0 0 0 1px #d8c8f0, 0 0 50px 4px rgba(200, 180, 255, .45); }
+#game.act-4 #paintimg { animation: breathe 6s ease-in-out infinite, shimmer 18s ease-in-out infinite; }
+#game.act-5 #paintimg { animation: breathe 5s ease-in-out infinite, shimmer 12s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012); } }
+@keyframes shimmer { 0%, 100% { filter: saturate(1.05) brightness(1.02); } 50% { filter: saturate(1.2) brightness(1.08) hue-rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { #game[class*="act-"] #paintimg { animation: none; } }

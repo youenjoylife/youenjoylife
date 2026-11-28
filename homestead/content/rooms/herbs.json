@@ -1,7 +1,7 @@
 {
   "id": "herbs",
   "name": "Herb and Medicine Cabinet",
-  "first": "A narrow room off the kitchen, all shelves and drying lines. Jars with faded labels in the old keeper's hand: calendula, mint, yarrow. Bundles hang head-down from a cord, papery and fragrant. A stub of a note on the cabinet door: \"For comfort and small hurts. For anything big, get help.\"",
+  "first": "A narrow room off the kitchen, all shelves and drying lines. Jars with faded labels in Yoshua's hand: calendula, mint, yarrow. Bundles hang head-down from a cord, papery and fragrant. A stub of a note on the cabinet door: \"For comfort and small hurts. For anything big, get help.\"",
   "desc": [
     {
       "text": "The drying line, the jars, and the cabinet."
@@ -1283,7 +1283,7 @@
         580
       ],
       "actions": {
-        "look": "Rows of jars: calendula petals, mint, yarrow, rose hips, chamomile. Labels in the old keeper's hand.",
+        "look": "Rows of jars: calendula petals, mint, yarrow, rose hips, chamomile. Labels in Yoshua's hand.",
         "use": [
           {
             "with": "dried_herbs",
@@ -1399,7 +1399,15 @@
         120
       ],
       "actions": {
-        "look": "A little drawer under the window, its knob worn smooth.",
+        "look": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "The little drawer. At the back, under the seed packets, a crayon drawing you didn't notice before."
+          },
+          "A little drawer under the window, its knob worn smooth."
+        ],
         "open": [
           {
             "if": {
@@ -1417,6 +1425,22 @@
                 "give": "loupe"
               }
             ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "You slide the drawing out from under the seed packets.",
+            "do": [
+              {
+                "skill": "page_drawfigure"
+              }
+            ]
+          },
+          {
+            "text": "Just seed packets."
           }
         ]
       },
@@ -1458,7 +1482,7 @@
       "if": {
         "notFlag": "gotLoupe"
       },
-      "text": "\"That little drawer. The old keeper wrote something about it in the letter: 'look closer.'\""
+      "text": "\"That little drawer. Yoshua wrote something about it in the letter: 'look closer.'\""
     }
   ],
   "ambient": [

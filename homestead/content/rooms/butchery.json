@@ -751,6 +751,42 @@
       "if": {
         "flag": "hideReady"
       }
+    },
+    {
+      "id": "teach",
+      "name": "Butchery Door",
+      "rect": [
+        0,
+        140,
+        120,
+        600
+      ],
+      "actions": {
+        "look": {
+          "text": "Burned into the inside of the butchery door, in careful letters: DEATH IS NOT AVOIDABLE AT ANY SCALE... LIFE AND DEATH ARE NOT OPPOSITES, ONE ISN'T GOOD AND ONE ISN'T BAD, THEY ARE PART OF A CIRCLE, AND FEED ONE ANOTHER. A butcher's apron hangs beside it.",
+          "do": [
+            {
+              "skill": "t_death"
+            }
+          ]
+        },
+        "open": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "In the apron pocket, a folded page.",
+            "do": [
+              {
+                "skill": "page_circle"
+              }
+            ]
+          },
+          {
+            "text": "An apron, clean and folded. Nothing in the pockets that you can find. Yet."
+          }
+        ]
+      }
     }
   ],
   "exits": [

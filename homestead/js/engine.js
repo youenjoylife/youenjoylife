@@ -30,7 +30,10 @@ function newState() {
   const c = G.C.config;
   const meters = {};
   Object.entries(c.meters).forEach(([k, m]) => { meters[k] = m.start; });
-  return { room: c.start, inv: [], flags: {}, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false };
+  let cycle = 0;
+  try { cycle = (JSON.parse(localStorage.getItem('homestead_cycle') || '{}').n) || 0; } catch (e) { /* storage blocked */ }
+  const flags = cycle ? { secondCycle: true } : {};
+  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle };
 }
 const cfg = () => G.C.config;
 const phases = () => cfg().phases;
@@ -98,6 +101,11 @@ function test(c) {
       case 'marked': ok = arr(v).every((m) => S.marks[m] !== undefined); break;
       case 'skill': ok = arr(v).every((s) => S.skills.includes(s)); break;
       case 'seen': ok = !!S.seen[v]; break;
+      case 'act': ok = (S.act || 1) >= v; break;
+      case 'actIs': ok = arr(v).includes(S.act || 1); break;
+      case 'evo': ok = (S.evo || 0) >= v; break;
+      case 'cycle': ok = (S.cycle || 0) >= v; break;
+      case 'handsEmpty': ok = (S.inv.length === 0) === !!v; break;
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -140,6 +148,9 @@ function apply(k, v) {
     case 'choice': G.ui.choice = v; break;
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
+    case 'evo': evolve(v); break;
+    case 'act': setAct(v); break;
+    case 'ending': G.S.ended = true; G.ui.overlay = { kind: 'end', ending: v }; if (v === 'stay') rememberCycle(); break;
     case 'end': G.ui.overlay = { kind: 'end' }; break;
     default: console.warn('Unknown effect', k);
   }
@@ -158,6 +169,7 @@ function learn(id) {
   if (!sk) return console.warn('Unknown skill', id);
   G.S.skills.push(id);
   if (typeof sfx === 'function') sfx('skill');
+  evolve(sk.source === 'story' || sk.source === 'teaching' ? 2 : 1, true);
   say(`<span class="skill" data-skill="${id}">Learned: ${sk.title}</span>`);
 }
 function advance(n) {
@@ -172,7 +184,62 @@ function advance(n) {
       if (typeof sfx === 'function') sfx('phase');
     }
   }
-  if (S.tick >= frostTick() && !S.ended) { S.ended = true; G.ui.overlay = { kind: 'end' }; }
+  // Presence falls from hoarding: carrying too much as the days go by.
+  if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= 10) { say('<span class="down">Your arms are full and your mind is fuller.</span>'); meter('spirit', -1); }
+  if (S.tick >= frostTick() && !S.ended) {
+    if ((S.act || 1) >= 4) {
+      // Unfolder and beyond: the season clock no longer holds you.
+      S.tick = frostTick() - cfg().ticksPerPhase * 1.5;
+      say('<span class="phase">The frost comes, silver on everything... and then, somehow, it is late summer again, warm and slow.</span> The seasons have started to turn on their own, forward and back. You are not inside the clock anymore.');
+      S.flags.outsideClock = true;
+    } else { S.ended = true; G.ui.overlay = { kind: 'end' }; }
+  }
+}
+
+/* ---------------- evolution: the five Acts ---------------- */
+function evolve(n, quiet) {
+  const S = G.S;
+  S.evo = Math.max(0, Math.min(100, Math.round(((S.evo || 0) + n) * 10) / 10));
+}
+function being(act = G.S.act || 1) { return ((cfg().acts || [])[act - 1] || {}).title || ''; }
+function setAct(n) {
+  const S = G.S;
+  if ((S.act || 1) >= n) return;
+  S.act = n;
+  const a = (cfg().acts || [])[n - 1] || {};
+  if (a.margin) say(`<span class="margin">In the margin of your journal, in a hand that isn't yours: <i>${a.margin}</i></span>`);
+  if (a.title) say(`<span class="being">${a.title}</span>`);
+  if (a.verbs) say(`<span class="newverbs">New ways of being: ${a.verbs.join(', ')}.</span>`);
+  if (typeof sfx === 'function') sfx('phase');
+}
+function rememberCycle() {
+  try { const c = JSON.parse(localStorage.getItem('homestead_cycle') || '{}'); localStorage.setItem('homestead_cycle', JSON.stringify({ n: (c.n || 0) + 1, friend: G.S.friend })); } catch (e) { /* ignore */ }
+}
+// Defaults for the inner verbs, so every thing in the world answers them.
+function innerVerb(verb, h) {
+  const S = G.S; const act = S.act || 1; const key = `${verb}_${S.room}_${h.id}`;
+  const first = !S.flags[key]; S.flags[key] = true;
+  const name = h.name.toLowerCase();
+  if (verb === 'listen') {
+    say(act >= 4 ? `You listen to the ${name}, and it is listening back.` : act >= 3 ? `You listen to the ${name}. Under the ordinary sounds, something slow and patient, like breathing.` : `You listen. Wind, birds, the tick of your own heart.`);
+    if (first) evolve(0.5);
+  } else if (verb === 'stay') {
+    say(act >= 4 ? `You stay with the ${name} until there's no line between you and it. Time does something soft.` : `You stay with the ${name} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
+    advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
+  } else if (verb === 'soften') {
+    say(`You loosen your grip on how the ${name} should be. It doesn't change. You do, a little.`);
+    if (first) evolve(0.5);
+  } else if (verb === 'release') {
+    say(`You let go of whatever you wanted from the ${name}. It goes on being exactly itself.`);
+    if (first) evolve(0.5);
+  }
+}
+function releaseItem(id) {
+  const it = item(id);
+  if (it.keep) { say(`You try to let go of the ${it.name.toLowerCase()}. Your hand opens, and it stays, lighter somehow. Not this. Not yet.`); return; }
+  drop(id);
+  say(`You open your hand and let the ${it.name.toLowerCase()} go. It returns to where it came from. One less thing to carry.`);
+  meter('spirit', 1); evolve(1);
 }
 
 /* ---------------- rules ---------------- */
@@ -283,6 +350,7 @@ function actHotspot(id) {
     if (!done) say(dflt('useOn', h.name).replace('{item}', item(sel).name.toLowerCase()));
   } else {
     done = fire(acts[verb]);
+    if (!done && ['listen', 'stay', 'soften', 'release'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
   }
   finish();
@@ -309,6 +377,8 @@ function actItem(id) {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
     setDown(id);
+  } else if (verb === 'release') {
+    if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));
   finish();
 }

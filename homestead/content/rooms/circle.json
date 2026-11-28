@@ -1,0 +1,972 @@
+{
+  "id": "circle",
+  "name": "The Circle",
+  "ambient": [
+    "aura",
+    "bells"
+  ],
+  "music": false,
+  "first": "Every place you have tended stands around you at once, in a ring: the pile, the barn, the beds, the cellar, the kitchen, the orchard, the hills, the cob wall. Old chores move around the circle on their own, like a dance: a fork turning, a pail ringing, dough folding, a goat stepping up onto the stand. In the middle, the light from the child's last drawing. {Friend}'s hand is in yours.",
+  "desc": [
+    {
+      "text": "The circle of every place you've tended, and the light in the middle."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#fffbe8",
+      "c2": "#f4dca8",
+      "c3": "#c8a8e0",
+      "id": "cir"
+    },
+    {
+      "brush": "glow",
+      "x": 768,
+      "y": 530,
+      "r": 520,
+      "color": "#fff8d8",
+      "o": 0.95,
+      "id": "cir1"
+    },
+    {
+      "circle": [
+        768,
+        140,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        768,
+        140,
+        100
+      ],
+      "fill": "#e8dcb0"
+    },
+    {
+      "rect": [
+        708,
+        130,
+        36,
+        50
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        750,
+        130,
+        36,
+        50
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "rect": [
+        792,
+        130,
+        36,
+        50
+      ],
+      "fill": "#7a5a3a"
+    },
+    {
+      "ellipse": [
+        768,
+        140,
+        16,
+        14
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "path": "M762 126 q-6 -16 4 -30 M774 126 q6 -16 -4 -30",
+      "stroke": "#fff",
+      "width": 3,
+      "opacity": 0.7
+    },
+    {
+      "circle": [
+        768,
+        140,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        1110,
+        260,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        1110,
+        260,
+        100
+      ],
+      "fill": "#d8e4c8"
+    },
+    {
+      "rect": [
+        1070,
+        250,
+        80,
+        55
+      ],
+      "fill": "#8a3a28"
+    },
+    {
+      "poly": "1062,250 1110,214 1158,250",
+      "fill": "#5a5048"
+    },
+    {
+      "rect": [
+        1096,
+        270,
+        28,
+        35
+      ],
+      "fill": "#3a2414"
+    },
+    {
+      "line": [
+        1096,
+        270,
+        1124,
+        305
+      ],
+      "stroke": "#e8d8c8",
+      "width": 3
+    },
+    {
+      "circle": [
+        1110,
+        260,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        1250,
+        540,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        1250,
+        540,
+        100
+      ],
+      "fill": "#d8e8c0"
+    },
+    {
+      "rect": [
+        1190,
+        510,
+        120,
+        16
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        1190,
+        536,
+        120,
+        16
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "rect": [
+        1190,
+        562,
+        120,
+        16
+      ],
+      "fill": "#4a3424"
+    },
+    {
+      "circle": [
+        1205,
+        506,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1227,
+        506,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1249,
+        506,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1271,
+        506,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1293,
+        506,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1205,
+        532,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1227,
+        532,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1249,
+        532,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1271,
+        532,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1293,
+        532,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1205,
+        558,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1227,
+        558,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1249,
+        558,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1271,
+        558,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1293,
+        558,
+        7
+      ],
+      "fill": "#5a9a3a"
+    },
+    {
+      "circle": [
+        1250,
+        540,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        1110,
+        820,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        1110,
+        820,
+        100
+      ],
+      "fill": "#c8b8a0"
+    },
+    {
+      "rect": [
+        1050,
+        840,
+        120,
+        8
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "ellipse": [
+        1070,
+        828,
+        12,
+        16
+      ],
+      "fill": "#b8a888"
+    },
+    {
+      "ellipse": [
+        1098,
+        828,
+        12,
+        16
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "ellipse": [
+        1126,
+        828,
+        12,
+        16
+      ],
+      "fill": "#d08a3a"
+    },
+    {
+      "ellipse": [
+        1154,
+        828,
+        12,
+        16
+      ],
+      "fill": "#e8d8a0"
+    },
+    {
+      "rect": [
+        1050,
+        796,
+        120,
+        8
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "circle": [
+        1080,
+        786,
+        9
+      ],
+      "fill": "#b89060"
+    },
+    {
+      "circle": [
+        1110,
+        786,
+        9
+      ],
+      "fill": "#b89060"
+    },
+    {
+      "circle": [
+        1140,
+        786,
+        9
+      ],
+      "fill": "#c89a5a"
+    },
+    {
+      "circle": [
+        1110,
+        820,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        768,
+        920,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        768,
+        920,
+        100
+      ],
+      "fill": "#e8d4b0"
+    },
+    {
+      "rect": [
+        728,
+        910,
+        60,
+        55
+      ],
+      "fill": "#2a2a2e"
+    },
+    {
+      "rect": [
+        738,
+        935,
+        40,
+        24
+      ],
+      "fill": "#e8823a"
+    },
+    {
+      "rect": [
+        750,
+        860,
+        14,
+        50
+      ],
+      "fill": "#3a3a3e"
+    },
+    {
+      "ellipse": [
+        810,
+        940,
+        22,
+        14
+      ],
+      "fill": "#b8783a"
+    },
+    {
+      "circle": [
+        768,
+        920,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        420,
+        820,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        420,
+        820,
+        100
+      ],
+      "fill": "#d8e8c8"
+    },
+    {
+      "rect": [
+        414,
+        820,
+        12,
+        50
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "circle": [
+        420,
+        806,
+        42
+      ],
+      "fill": "#6a8a3a"
+    },
+    {
+      "circle": [
+        394,
+        790,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        411,
+        803,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        428,
+        816,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        445,
+        795,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        410,
+        808,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        427,
+        821,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        444,
+        800,
+        6
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "circle": [
+        420,
+        820,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        280,
+        540,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        280,
+        540,
+        100
+      ],
+      "fill": "#d0dce0"
+    },
+    {
+      "poly": "210,570 260,500 300,540 330,510 360,570",
+      "fill": "#7a8a6a"
+    },
+    {
+      "path": "M270 590 q20 -30 0 -50 t10 -40",
+      "stroke": "#8ab0c8",
+      "width": 7
+    },
+    {
+      "poly": "320,530 310,560 330,560",
+      "fill": "#3f5a3a"
+    },
+    {
+      "circle": [
+        280,
+        540,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        420,
+        260,
+        112
+      ],
+      "fill": "#fbf6e8"
+    },
+    {
+      "circle": [
+        420,
+        260,
+        100
+      ],
+      "fill": "#e8d0b8"
+    },
+    {
+      "rect": [
+        360,
+        240,
+        120,
+        60
+      ],
+      "fill": "#b0785a",
+      "r": 16
+    },
+    {
+      "rect": [
+        404,
+        260,
+        32,
+        40
+      ],
+      "fill": "#3a2a1c",
+      "r": 14
+    },
+    {
+      "path": "M354 242 q66 -40 132 0",
+      "fill": "#6a9a48"
+    },
+    {
+      "circle": [
+        420,
+        260,
+        100
+      ],
+      "fill": "none",
+      "stroke": "#f0d890",
+      "width": 5
+    },
+    {
+      "circle": [
+        768,
+        530,
+        190
+      ],
+      "fill": "#fff8e0",
+      "opacity": 0.9
+    },
+    {
+      "brush": "glow",
+      "x": 768,
+      "y": 530,
+      "r": 300,
+      "color": "#ffffff",
+      "o": 0.9,
+      "id": "cir2"
+    },
+    {
+      "rect": [
+        703.1,
+        470,
+        33.800000000000004,
+        104.0
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.5,
+      "r": 16.900000000000002,
+      "noEdge": true
+    },
+    {
+      "circle": [
+        720,
+        457.0,
+        18.200000000000003
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.5,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        755.05,
+        480,
+        29.900000000000002,
+        92.0
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.45,
+      "r": 14.950000000000001,
+      "noEdge": true
+    },
+    {
+      "circle": [
+        770,
+        468.5,
+        16.1
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.45,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        802.9,
+        520,
+        18.2,
+        56.0
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.5,
+      "r": 9.1,
+      "noEdge": true
+    },
+    {
+      "circle": [
+        812,
+        513.0,
+        9.8
+      ],
+      "fill": "#e8d8b0",
+      "opacity": 0.5,
+      "noEdge": true
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "ring",
+      "name": "Every Place at Once",
+      "rect": [
+        160,
+        20,
+        1216,
+        990
+      ],
+      "actions": {
+        "look": "The ring of every place you tended. Each one is still going: the pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you, and all of it is glad of you.",
+        "listen": {
+          "text": "Every place hums its own note. Together they make a chord you've been hearing all year without knowing it.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "hand",
+      "name": "{Friend}'s Hand",
+      "rect": [
+        560,
+        760,
+        420,
+        120
+      ],
+      "actions": {
+        "look": "{Friend}'s hand in yours. Calloused now. Dirt in the creases. Warm.",
+        "speak": "\"Whatever you choose,\" {friend} says, \"I'm with you. That was always the point.\"",
+        "release": "You loosen your grip on {friend}'s hand, and they don't let go. Neither do you. That's what this was about."
+      }
+    },
+    {
+      "id": "light",
+      "name": "The Light",
+      "rect": [
+        578,
+        340,
+        380,
+        380
+      ],
+      "actions": {
+        "look": {
+          "text": "The light in the middle of the circle. In it, three figures, a tall man, a woman, a small girl with a crayon behind her ear, turn toward you and wait. They aren't calling you. They're just glad you came.",
+          "do": [
+            {
+              "skill": [
+                "page_door",
+                "page_everywhere"
+              ]
+            }
+          ]
+        },
+        "listen": {
+          "text": "From inside the light, a child's voice: \"Papa, they're here. The ones with the bucket.\"",
+          "do": [
+            {
+              "skill": "page_door"
+            }
+          ]
+        },
+        "use": {
+          "text": "You can't use the light. You can only choose."
+        },
+        "stay": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
+                "options": [
+                  {
+                    "text": "Step through, together.",
+                    "then": [
+                      {
+                        "text": "",
+                        "do": [
+                          {
+                            "set": "ascended"
+                          },
+                          {
+                            "skill": "t_circle"
+                          },
+                          {
+                            "ending": "through"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Stay, and tend, for whoever comes next.",
+                    "then": [
+                      {
+                        "text": "",
+                        "do": [
+                          {
+                            "set": "ascended"
+                          },
+                          {
+                            "skill": "t_circle"
+                          },
+                          {
+                            "ending": "stay"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Not yet. Stand here a little longer.",
+                    "then": [
+                      {
+                        "text": "You stand in the circle a little longer. There's no hurry. There was never any hurry."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "open": {
+          "text": "",
+          "do": [
+            {
+              "choice": {
+                "prompt": "The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
+                "options": [
+                  {
+                    "text": "Step through, together.",
+                    "then": [
+                      {
+                        "text": "",
+                        "do": [
+                          {
+                            "set": "ascended"
+                          },
+                          {
+                            "skill": "t_circle"
+                          },
+                          {
+                            "ending": "through"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Stay, and tend, for whoever comes next.",
+                    "then": [
+                      {
+                        "text": "",
+                        "do": [
+                          {
+                            "set": "ascended"
+                          },
+                          {
+                            "skill": "t_circle"
+                          },
+                          {
+                            "ending": "stay"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Not yet. Stand here a little longer.",
+                    "then": [
+                      {
+                        "text": "You stand in the circle a little longer. There's no hurry. There was never any hurry."
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "land",
+      "label": "Walk back into the land for now"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"I'm not scared. I thought I would be.\""
+    },
+    {
+      "text": "\"Whichever way. Together.\""
+    }
+  ]
+}

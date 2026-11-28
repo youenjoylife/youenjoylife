@@ -9,9 +9,21 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 
 ## The story
 
-You wake in town the morning after the lights went out. Everyone has gone down to the valley shelter while you slept. A flyer on your fridge and a trail of stone cairns lead up into the foothills to a locked gate, and past it, a homestead someone prepared for whoever might come next. Ten hidden pages of the old keeper's journal tell the story of Wendell Ames, a retired lineman, and Elias, the soil scientist he built the place with over forty years. The root cellar is padlocked until you've fed the land. The calendar room's carved door opens only for water, seed and wing. The year chart hides the last page.
+You wake in a silent town the morning after the lights went out. A flyer and a trail of stone cairns lead up into the foothills, to a homestead a family left behind for whoever came next: Yoshua, his partner and their daughter. Their journals, her notes and the child's drawings are hidden all over the place. The twist, late in the game: the homestead was never a hideout. It was a school.
 
-## The world (22 rooms, plus 5 microscopic ones)
+## The Ascent (five Acts)
+
+A hidden Evolution value (0–100) rises from skills learned, care taken, pages understood, time spent present, and soft rather than forceful choices. Only your title shows, quietly, in the Notebook margin and under the game's name.
+
+1. **Survivor** (skills): light the stove, fill a cellar shelf. Hints of magic: the warm lamp, the patient goat, the humming pile, a radio with no batteries saying three words.
+2. **Tender** (relationship): a long-coated figure raises a hand at the north field. Forcing the goat fails; asking works. Close the loop: goat, pile, garden, kitchen, pigs, and back.
+3. **Observer** (presence): **Listen** and **Stay** appear. Aphids are solved by watching, not spraying. Sit a whole night at the fire circle, and something answers. Spirit becomes Presence; hoarding lowers it.
+4. **Unfolder** (malleability): **Soften** and **Release** appear. The radio says its fourth word. The figure walks beside you. A low door in the earth opens only to an empty hand. The season clock stops holding you; frost no longer ends the game.
+5. **Transcendent**: the map folds into a circle of every place you've tended. Your friend takes your hand. Step through, or stay and tend for whoever comes next, which starts a new cycle with your own note at the gate.
+
+Journal fragments in this build are drafts from the design bible, waiting for Yoshua's real words. The eight Teachings are verbatim from Part One.
+
+## The world (24 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
 

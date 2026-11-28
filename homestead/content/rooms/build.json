@@ -435,7 +435,7 @@
             "text": "Settled layers in the jar: sand at the bottom, then silt, then a good band of clay on top. Enough clay to bind; plenty of sand for strength."
           },
           {
-            "text": "A tall glass jar on a post. The old keeper's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
+            "text": "A tall glass jar on a post. Yoshua's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
           }
         ],
         "use": [
@@ -661,6 +661,22 @@
           },
           {
             "text": "Earth walls, shoulder high, curved at the corners. Unfinished. A room that would hold warmth all winter, if it were closed in."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "cobDone"
+            },
+            "text": "In a niche in the cob, packed with straw, a page.",
+            "do": [
+              {
+                "skill": "page_wall"
+              }
+            ]
+          },
+          {
+            "text": "Solid cob. There's a little niche near the top, but it's out of reach until the wall is built up."
           }
         ]
       }

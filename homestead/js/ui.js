@@ -17,6 +17,9 @@ function render() {
   hotspots(r).forEach((h) => (h.art || []).forEach((a) => shapes.push(a)));
   const tint = (c.phaseTints || [])[phaseIndex()];
   if (tint && !r.micro) shapes.push({ rect: [0, 0, 1536, 1024], fill: tint, opacity: 0.1, r: 0, noEdge: true });
+  const act = S.act || 1;
+  if (!r.micro && act === 3) shapes.push({ rect: [0, 0, 1536, 1024], fill: '#ffd88a', opacity: 0.12, r: 0, noEdge: true });
+  if (!r.micro && act >= 4) shapes.push({ brush: 'glow', x: 768, y: 360, r: 900, color: act >= 5 ? '#fff6e0' : '#f0e4ff', o: act >= 5 ? 0.45 : 0.3, id: 'actglow' + act });
   if (r.mood === 'mystery') shapes.push({ rect: [0, 0, 1536, 1024], fill: '#5a6488', opacity: 0.14, r: 0, noEdge: true });
   let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
   hotspots(r).forEach((h) => {
@@ -31,8 +34,10 @@ function render() {
   img.alt = r.name;
   $('#hotlayer').innerHTML = hs;
   game.classList.toggle('micro', !!r.micro);
+  [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
+  const bl = $('#being'); if (bl) bl.textContent = being();
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); }
-  if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound))); }
+  if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
@@ -41,7 +46,7 @@ function render() {
   $('#exits').innerHTML = exits(r).map((e) => `<button class="exit${test(e.if) ? '' : ' locked'}" data-to="${e.to}">${esc(e.label)}</button>`).join('');
 
   // verbs
-  $('#verbs').innerHTML = c.verbs.map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
+  $('#verbs').innerHTML = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act).map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
 
   // inventory: 12 slots, heavy items span two
   let used = 0;
@@ -61,7 +66,7 @@ function render() {
   $('#friend').classList.toggle('away', !!S.flags.friendAway);
 
   // meters + season clock
-  $('#meters').innerHTML = Object.entries(c.meters).map(([k, m]) => `<div class="meter" title="${esc(m.tip || '')}"><i class="m-${k}">${meterIcon(k)}</i><span>${m.label}</span><b>${S.meters[k]}</b><div class="pips">${Array.from({ length: m.max }, (_, i) => `<em class="${i < S.meters[k] ? 'on m-' + k : ''}"></em>`).join('')}</div></div>`).join('');
+  $('#meters').innerHTML = Object.entries(c.meters).map(([k, m]) => `<div class="meter" title="${esc(m.tip || '')}"><i class="m-${k}">${meterIcon(k)}</i><span>${k === 'spirit' && (S.act || 1) >= 3 ? 'Presence' : m.label}</span><b>${S.meters[k]}</b><div class="pips">${Array.from({ length: m.max }, (_, i) => `<em class="${i < S.meters[k] ? 'on m-' + k : ''}"></em>`).join('')}</div></div>`).join('');
   $('#clock').innerHTML = seasonClock();
 
   // text window
@@ -137,7 +142,7 @@ function wireZoom() {
 }
 
 function hintFor(v) {
-  return { look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work' }[v] || '';
+  return { look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work', listen: 'Listen to what? Everything here makes a sound.', stay: 'Stay with what? Time passes. Things arrive.', soften: 'Soften toward what? Stop pushing.', release: 'Let go of what? Tap an item in your pack to release it.' }[v] || '';
 }
 
 function seasonClock() {
@@ -201,15 +206,16 @@ function renderOverlay() {
     setTimeout(() => { const i = $('#friend-name'); if (i) i.focus(); }, 30);
   } else if (o.kind === 'death') {
     const d = G.C.deaths[o.id] || { title: 'The end', joke: 'Something went wrong.', lesson: '' };
-    ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div><div class="row"><button class="big" id="b-retry">Try again from your last save</button></div></div>`;
+    ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div>${(G.S.act || 1) >= 3 && c.deathTeaching ? `<p class="teaching">${c.deathTeaching}</p>` : ''}<div class="row"><button class="big" id="b-retry">Try again from your last save</button></div></div>`;
   } else if (o.kind === 'end') {
     const e = evaluateEnd();
-    const end = (c.endingList || []).find((x) => test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
+    const end = (o.ending && (c.endingList || []).find((x) => x.id === o.ending)) || (c.endingList || []).find((x) => !x.id && test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
-      <h3>Winter stores</h3><ul class="checks">${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
+      ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
+      ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
       ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}
-      <p class="dim">One of ${(c.endingList || []).length} endings. Your choices decided which.</p>
+      <p class="dim">You were: ${esc(being())}. One of ${(c.endingList || []).length} endings. Your choices, and who you became, decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
       <p class="dim">Skills learned: ${G.S.skills.length} of ${Object.keys(G.C.skills).length}</p>
       <div class="row"><button class="big" id="b-new">Start a new year</button></div></div>`;
@@ -217,8 +223,8 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.text.map((p) => `<p>${p}</p>`).join('')}${open.source === 'story' ? '<p class="src">In the old keeper\'s neat, unhurried hand.</p>' : open.source === 'general' ? `<p class="src general">General homesteading practice, not yet checked against the book. Paste the book's ${esc(open.part)} section to replace it.</p>` : `<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">General homesteading practice, not yet checked against the book. Paste the book's ${esc(open.part)} section to replace it.</p>` : `<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));

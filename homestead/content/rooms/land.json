@@ -971,6 +971,79 @@
       "w": 400,
       "h": 100,
       "n": 6
+    },
+    {
+      "if": {
+        "act": 4
+      },
+      "group": [
+        {
+          "rect": [
+            1430,
+            470,
+            26,
+            110
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.35,
+          "r": 13,
+          "noEdge": true
+        },
+        {
+          "circle": [
+            1443,
+            456,
+            15
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.35,
+          "noEdge": true
+        },
+        {
+          "rect": [
+            1466,
+            490,
+            22,
+            92
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.3,
+          "r": 11,
+          "noEdge": true
+        },
+        {
+          "circle": [
+            1477,
+            478,
+            12
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.3,
+          "noEdge": true
+        },
+        {
+          "rect": [
+            1498,
+            520,
+            16,
+            60
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.3,
+          "r": 8,
+          "noEdge": true
+        },
+        {
+          "circle": [
+            1506,
+            510,
+            9
+          ],
+          "fill": "#f0ecff",
+          "opacity": 0.3,
+          "noEdge": true
+        }
+      ]
     }
   ],
   "hotspots": [
@@ -1048,7 +1121,7 @@
             "text": "Open. The ditch water fans out across the pasture, soaking in deep."
           },
           {
-            "text": "A wooden headgate where the ditch comes onto the place. The old keeper's note, nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
+            "text": "A wooden headgate where the ditch comes onto the place. Yoshua's note, nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
             "do": [
               {
                 "skill": "ditch"
@@ -1217,10 +1290,13 @@
       "actions": {
         "look": [
           {
-            "text": "Split, stacked off the ground on rails, covered on top, open to the wind. Last year's wood, seasoned dry.",
+            "text": "Split, stacked off the ground on rails, covered on top, open to the wind. A plank nailed over the woodpile reads: THE MOST PRODUCTIVE THING YOU CAN DO IN WINTER IS REST.",
             "do": [
               {
-                "skill": "firewood"
+                "skill": [
+                  "firewood",
+                  "t_rest"
+                ]
               }
             ]
           }
@@ -1273,7 +1349,23 @@
               }
             ]
           }
-        ]
+        ],
+        "stay": {
+          "text": "You sit on the woodpile in the low autumn sun and rest. Actually rest. Not planning, not counting. Just resting. It turns out to be the hardest chore on the place.",
+          "do": [
+            {
+              "evo": 2
+            },
+            {
+              "meter": {
+                "spirit": 1
+              }
+            },
+            {
+              "clock": 1
+            }
+          ]
+        }
       }
     },
     {
@@ -1448,6 +1540,62 @@
       "actions": {
         "look": "A small cob house, earth walls the color of the hillside, a living roof gone shaggy. The kitchen's in there, the cellar under it."
       }
+    },
+    {
+      "id": "northfield",
+      "name": "North Field",
+      "rect": [
+        1380,
+        430,
+        156,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "Three shapes at the edge of the trees, a tall one, a middle one, a small one, like heat over a road. They don't move. They don't need to."
+          },
+          {
+            "if": {
+              "act": 2
+            },
+            "text": "The north field, where the grass meets the pines. Sometimes, out of the corner of your eye, there's someone standing there."
+          },
+          {
+            "text": "The north field, running up to the pines."
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "You lift your hand to the shapes at the edge of the trees. The small one lifts hers back.",
+            "do": [
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "text": "You call hello toward the trees. The wind answers. Probably the wind."
+          }
+        ],
+        "listen": {
+          "if": {
+            "act": 3
+          },
+          "text": "From the north field: wind in the grass, and under it, for a moment, a child laughing.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
+      }
     }
   ],
   "exits": [
@@ -1490,6 +1638,13 @@
     {
       "to": "gate",
       "label": "The gate"
+    },
+    {
+      "to": "circle",
+      "label": "The circle",
+      "show": {
+        "act": 5
+      }
     }
   ],
   "onLeave": [

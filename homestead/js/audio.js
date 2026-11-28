@@ -162,11 +162,11 @@ function startLayer(k) {
   const out = ctx.createGain(); out.gain.value = 0; out.connect(SND.ambBus);
   out.gain.setTargetAtTime(1, now, 1.5);
   const L = { out, nodes: [], next: now + 1 + Math.random() * 3 };
-  if (k === 'micro') {
+  if (k === 'micro' || k === 'aura') {
     // a shimmering, slowly beating pad: detuned sines through a wandering filter
     const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900; f.Q.value = 6; f.connect(out);
     const lf = ctx.createOscillator(); const lg = ctx.createGain(); lf.frequency.value = 0.08; lg.gain.value = 600; lf.connect(lg); lg.connect(f.frequency); lf.start(); L.nodes.push(lf);
-    [55, 62, 67, 71, 74].forEach((m, i) => { [0, 0.4].forEach((det) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(m) + det + i * 0.13; const g = ctx.createGain(); g.gain.value = 0.035; o.connect(g); g.connect(f); o.start(); L.nodes.push(o); }); });
+    [55, 62, 67, 71, 74].forEach((m, i) => { [0, 0.4].forEach((det) => { const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(m) + det + i * 0.13; const g = ctx.createGain(); g.gain.value = k === 'aura' ? 0.014 : 0.035; o.connect(g); g.connect(f); o.start(); L.nodes.push(o); }); });
   }
   if (k === 'wind' || k === 'creek' || k === 'fire' || k === 'room') {
     const s = noiseSrc();
@@ -204,6 +204,7 @@ function ambientTick() {
     else if (k === 'crickets') { cricket(L.out, now); L.next = now + 0.6 + Math.random() * 1.2; }
     else if (k === 'drip') { drip(L.out, now); L.next = now + 1.5 + Math.random() * 4; }
     else if (k === 'wood') { creak(L.out, now); L.next = now + 6 + Math.random() * 12; }
+    else if (k === 'bells') { pluck(mtof([84, 86, 88, 91, 93, 96][Math.floor(Math.random() * 6)]), now + 0.05, 0.05, 0.98, L.out); L.next = now + 3 + Math.random() * 6; }
     else if (k === 'micro') { if (Math.random() < 0.5) pluck(mtof([79, 83, 86, 88, 91][Math.floor(Math.random() * 5)]), now + 0.05, 0.05, 0.95, L.out); L.next = now + 1.5 + Math.random() * 3; }
     else L.next = now + 60;
   }

@@ -1017,7 +1017,23 @@
         260
       ],
       "actions": {
-        "look": "Two does in milk: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late.",
+        "look": [
+          {
+            "if": {
+              "actIs": [
+                1
+              ]
+            },
+            "text": "Juniper watches you with a patience that is almost unsettling, as if she knows exactly how this all turns out and has decided to let you find out for yourself."
+          },
+          {
+            "if": {
+              "act": 2
+            },
+            "text": "Juniper and Bramble, chewing, watching. Lately when you look at them, they look back."
+          },
+          "Two does in milk: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late."
+        ],
         "speak": [
           {
             "if": {
@@ -1039,7 +1055,15 @@
             "text": "They talk back. Goats always talk back."
           }
         ],
-        "take": "You'd need two slots and a lot of patience. Goats go where goats decide."
+        "take": "You'd need two slots and a lot of patience. Goats go where goats decide.",
+        "listen": {
+          "text": "You listen to the goats: chewing, the small creak of the barn, Bramble's stomach. Underneath it all, a hum, like the whole barn is purring.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
       }
     },
     {
@@ -1054,6 +1078,65 @@
       "actions": {
         "look": "A raised wooden stand with a stanchion: a slotted headpiece that closes gently around a goat's neck while she eats from a little feed tray. Milking goes best with one person holding the stanchion and the goat, the other milking.",
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "goatAsked"
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
+                  "options": [
+                    {
+                      "text": "Take her collar and pull her up. She's done it a hundred times.",
+                      "then": [
+                        {
+                          "text": "You pull. She pulls back, harder. She's stronger than she looks, and she has all day. The land doesn't respond to control. Try something else.",
+                          "do": [
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Stand beside her. Offer the grain. Wait. Ask.",
+                      "then": [
+                        {
+                          "text": "You stand next to her, grain in your open hand, and wait. You say, out loud, \"Would you?\" After a long minute she steps up onto the stand as if it were her idea. It was. You learn something you'll be learning for years.",
+                          "do": [
+                            {
+                              "set": "goatAsked"
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "skill": "t_relationship"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
           {
             "if": {
               "friend": false
@@ -1114,6 +1197,45 @@
                           ]
                         }
                       ]
+                    },
+                    {
+                      "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
+                      "then": [
+                        {
+                          "text": "You thank Juniper before you begin, out loud, and mean it. You milk slowly, humming, {friend} humming the harmony. The milk rings into the pail. It is the same chore it always was. It feels entirely different.",
+                          "do": [
+                            {
+                              "swap": [
+                                "pail",
+                                "milk"
+                              ]
+                            },
+                            {
+                              "mark": "milkedAt"
+                            },
+                            {
+                              "unset": "dirtyMilk"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "milking"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            },
+                            {
+                              "evo": 2
+                            }
+                          ]
+                        }
+                      ],
+                      "if": {
+                        "act": 4
+                      }
                     },
                     {
                       "text": "No time to fuss. Just milk her as she is.",
@@ -1535,6 +1657,203 @@
             8
           ],
           "fill": "#8a6a20"
+        }
+      ]
+    },
+    {
+      "id": "pigs",
+      "name": "Pig Pen",
+      "rect": [
+        1180,
+        780,
+        340,
+        220
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "pigsFed"
+            },
+            "text": "Two pigs, Turnip and Fig, deeply asleep in clean straw, full of whey and windfalls. A board on the pen is chalked with a diagram: goat, pile, garden, kitchen, pigs, arrows in a circle."
+          },
+          {
+            "text": "Two pigs, Turnip and Fig, pink-and-black and very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Under it, a line in chalk.",
+            "do": [
+              {
+                "skill": "t_loop"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "scraps",
+            "text": "You tip the scraps over the fence. Turnip and Fig fall on them like it's a holiday. Kitchen waste, turned into pigs. And pigs, turned into compost.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "set": "pigsFed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "with": "cold_milk",
+            "text": "You pour the whey from the cheese into their trough. They drink it like it's the best thing that ever happened. Maybe it is.",
+            "do": [
+              {
+                "set": "pigsFed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "with": "apples",
+            "text": "You toss in the windfall apples. Joy, in pig form.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "pigsFed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "text": "You fork a bucket of the pigs' straw bedding and manure. It's steaming, rich: the pigs' output, about to be the pile's input.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "pig_manure"
+                ]
+              }
+            ]
+          }
+        ],
+        "speak": "You tell the pigs about your day. They are extremely supportive.",
+        "listen": {
+          "text": "Grunting, snuffling, a happy sigh. The sound of something with no worries at all.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "make": {
+          "text": "You read the chalk line on the board.",
+          "do": [
+            {
+              "skill": "t_loop"
+            }
+          ]
+        }
+      },
+      "art": [
+        {
+          "rect": [
+            1190,
+            820,
+            320,
+            160
+          ],
+          "fill": "#8a6a48"
+        },
+        {
+          "brush": "planks",
+          "area": [
+            1190,
+            820,
+            320,
+            30
+          ],
+          "dir": "h",
+          "w": 30,
+          "color": "#7a5a3a"
+        },
+        {
+          "ellipse": [
+            1290,
+            930,
+            56,
+            30
+          ],
+          "fill": "#e8a8a0"
+        },
+        {
+          "ellipse": [
+            1420,
+            940,
+            52,
+            28
+          ],
+          "fill": "#3a2a2a"
+        },
+        {
+          "ellipse": [
+            1416,
+            932,
+            18,
+            12
+          ],
+          "fill": "#e8a8a0"
+        },
+        {
+          "rect": [
+            1200,
+            790,
+            120,
+            40
+          ],
+          "fill": "#3a3a3a",
+          "r": 4
+        }
+      ]
+    },
+    {
+      "id": "beam",
+      "name": "Painted Beam",
+      "rect": [
+        500,
+        300,
+        500,
+        40
+      ],
+      "actions": {
+        "look": {
+          "text": "Painted along the beam over the stalls, in faded green letters: THE LAND DOESN'T RESPOND TO CONTROL. IT RESPONDS TO RELATIONSHIP. Pinned behind it, a folded page.",
+          "do": [
+            {
+              "skill": [
+                "t_relationship",
+                "page_control"
+              ]
+            }
+          ]
+        }
+      },
+      "art": [
+        {
+          "rect": [
+            500,
+            306,
+            500,
+            26
+          ],
+          "fill": "#6a8a5a",
+          "opacity": 0.35,
+          "noEdge": true
         }
       ]
     }

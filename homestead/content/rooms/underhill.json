@@ -1,0 +1,973 @@
+{
+  "id": "underhill",
+  "name": "The Room Under the Hill",
+  "ambient": [
+    "aura",
+    "drip"
+  ],
+  "music": false,
+  "first": "Beyond the low door the earth opens into a round room, warm as bread, lit by nothing you can see. Roots come down through the ceiling like the ribs of a basket. The walls are covered, every inch, with crayon drawings and handwriting: hers, his, the child's. It smells like the compost, the cellar and the cob oven all at once. In the middle there's nothing at all, just a soft floor, worn smooth, as if people sat here often.",
+  "desc": [
+    {
+      "text": "The round room under the hill, its walls covered in drawings and handwriting."
+    }
+  ],
+  "art": [
+    {
+      "brush": "bg",
+      "c1": "#f8e8c0",
+      "c2": "#c89a60",
+      "c3": "#5a3a20",
+      "id": "uh"
+    },
+    {
+      "brush": "glow",
+      "x": 768,
+      "y": 480,
+      "r": 620,
+      "color": "#fff4d0",
+      "o": 0.7,
+      "id": "uh1"
+    },
+    {
+      "brush": "hyphae",
+      "area": [
+        0,
+        0,
+        1536,
+        300
+      ],
+      "n": 26,
+      "color": "#e8c890"
+    },
+    {
+      "rect": [
+        80,
+        260,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        110,
+        290,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "line": [
+        110,
+        299,
+        110,
+        318
+      ],
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        145,
+        312,
+        16,
+        9
+      ],
+      "fill": "#f4c838"
+    },
+    {
+      "path": "M88 322 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        217,
+        321,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        247,
+        351,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "line": [
+        247,
+        360,
+        247,
+        379
+      ],
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        282,
+        373,
+        16,
+        9
+      ],
+      "fill": "#6a9a48"
+    },
+    {
+      "path": "M225 383 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        354,
+        382,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        384,
+        412,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "line": [
+        384,
+        421,
+        384,
+        440
+      ],
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        419,
+        434,
+        16,
+        9
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "path": "M362 444 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        491,
+        443,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        521,
+        473,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "line": [
+        521,
+        482,
+        521,
+        501
+      ],
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        556,
+        495,
+        16,
+        9
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M499 505 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        628,
+        504,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        658,
+        534,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "line": [
+        658,
+        543,
+        658,
+        562
+      ],
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        693,
+        556,
+        16,
+        9
+      ],
+      "fill": "#f4c838"
+    },
+    {
+      "path": "M636 566 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        765,
+        565,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        795,
+        595,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "line": [
+        795,
+        604,
+        795,
+        623
+      ],
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        830,
+        617,
+        16,
+        9
+      ],
+      "fill": "#6a9a48"
+    },
+    {
+      "path": "M773 627 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        902,
+        626,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        932,
+        656,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "line": [
+        932,
+        665,
+        932,
+        684
+      ],
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        967,
+        678,
+        16,
+        9
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "path": "M910 688 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        1039,
+        267,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        1069,
+        297,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "line": [
+        1069,
+        306,
+        1069,
+        325
+      ],
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1104,
+        319,
+        16,
+        9
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M1047 329 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        1176,
+        328,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        1206,
+        358,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "line": [
+        1206,
+        367,
+        1206,
+        386
+      ],
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1241,
+        380,
+        16,
+        9
+      ],
+      "fill": "#f4c838"
+    },
+    {
+      "path": "M1184 390 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        1313,
+        389,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        1343,
+        419,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "line": [
+        1343,
+        428,
+        1343,
+        447
+      ],
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1378,
+        441,
+        16,
+        9
+      ],
+      "fill": "#6a9a48"
+    },
+    {
+      "path": "M1321 451 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        150,
+        450,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        180,
+        480,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "line": [
+        180,
+        489,
+        180,
+        508
+      ],
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        215,
+        502,
+        16,
+        9
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "path": "M158 512 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        287,
+        511,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        317,
+        541,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "line": [
+        317,
+        550,
+        317,
+        569
+      ],
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        352,
+        563,
+        16,
+        9
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M295 573 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        424,
+        572,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        454,
+        602,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "line": [
+        454,
+        611,
+        454,
+        630
+      ],
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        489,
+        624,
+        16,
+        9
+      ],
+      "fill": "#f4c838"
+    },
+    {
+      "path": "M432 634 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        561,
+        633,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        591,
+        663,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "line": [
+        591,
+        672,
+        591,
+        691
+      ],
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        626,
+        685,
+        16,
+        9
+      ],
+      "fill": "#6a9a48"
+    },
+    {
+      "path": "M569 695 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        698,
+        274,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        728,
+        304,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "line": [
+        728,
+        313,
+        728,
+        332
+      ],
+      "stroke": "#3a8a4a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        763,
+        326,
+        16,
+        9
+      ],
+      "fill": "#c8402a"
+    },
+    {
+      "path": "M706 336 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        835,
+        335,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        865,
+        365,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "line": [
+        865,
+        374,
+        865,
+        393
+      ],
+      "stroke": "#c8902a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        900,
+        387,
+        16,
+        9
+      ],
+      "fill": "#efe6d8"
+    },
+    {
+      "path": "M843 397 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        972,
+        396,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        1002,
+        426,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "line": [
+        1002,
+        435,
+        1002,
+        454
+      ],
+      "stroke": "#3a3a8a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1037,
+        448,
+        16,
+        9
+      ],
+      "fill": "#f4c838"
+    },
+    {
+      "path": "M980 458 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "rect": [
+        1109,
+        457,
+        90,
+        70
+      ],
+      "fill": "#fbf6e8",
+      "opacity": 0.85,
+      "r": 4
+    },
+    {
+      "circle": [
+        1139,
+        487,
+        9
+      ],
+      "fill": "none",
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "line": [
+        1139,
+        496,
+        1139,
+        515
+      ],
+      "stroke": "#8a3a6a",
+      "width": 3
+    },
+    {
+      "ellipse": [
+        1174,
+        509,
+        16,
+        9
+      ],
+      "fill": "#6a9a48"
+    },
+    {
+      "path": "M1117 519 q20 -8 40 0 t36 0",
+      "stroke": "#6a9a48",
+      "width": 2.5
+    },
+    {
+      "ellipse": [
+        768,
+        900,
+        420,
+        80
+      ],
+      "fill": "#e8c890",
+      "opacity": 0.6
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "walls",
+      "name": "The Walls",
+      "rect": [
+        60,
+        240,
+        1420,
+        480
+      ],
+      "actions": {
+        "look": {
+          "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them in his hand, a line, and in another place, another. You read them all.",
+          "do": [
+            {
+              "skill": "page_noone"
+            }
+          ]
+        },
+        "listen": {
+          "text": "If you hold still, the walls murmur: three voices, laughing at something, far away and very close.",
+          "do": [
+            {
+              "evo": 2
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lintel",
+      "name": "Lintel Stone",
+      "rect": [
+        620,
+        40,
+        300,
+        120
+      ],
+      "actions": {
+        "look": {
+          "text": "On the underside of the lintel, scratched with a nail, his hand again.",
+          "do": [
+            {
+              "skill": "page_wave"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "floor",
+      "name": "The Worn Floor",
+      "rect": [
+        348,
+        820,
+        840,
+        160
+      ],
+      "actions": {
+        "look": "The floor in the middle of the room, worn smooth and soft by people sitting.",
+        "stay": [
+          {
+            "if": {
+              "flag": "noticedFine"
+            },
+            "text": "You've already noticed."
+          },
+          {
+            "text": "You sit down in the middle of the room, and you stay. For a long time you think about the winter, and the cellar, and whether there's enough. Then, slowly, you stop. Nothing is wrong. Nothing has ever been wrong, really, under all the worrying. You are breathing. {Friend} is breathing. The roots are breathing. You stop trying to survive, and notice you are fine.",
+            "do": [
+              {
+                "set": "noticedFine"
+              },
+              {
+                "evo": 8
+              },
+              {
+                "meter": {
+                  "spirit": 3
+                }
+              }
+            ]
+          }
+        ],
+        "release": {
+          "text": "You let go of the last thing you didn't know you were carrying: the idea that you had to earn being here. The room gets a little brighter.",
+          "do": [
+            {
+              "evo": 2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "exits": [
+    {
+      "to": "cellar",
+      "label": "Back through the low door"
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"I don't feel like I'm underground. I feel like I'm inside something that's glad we came.\""
+    },
+    {
+      "text": "\"Look. That's us. At the gate. In the drawing.\""
+    }
+  ]
+}

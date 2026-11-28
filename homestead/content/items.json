@@ -2,7 +2,7 @@
   "items": {
     "note": {
       "name": "Note",
-      "look": "In a neat, unhurried hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+      "look": "In a quick, slanting hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
       "glyph": {
         "shape": "paper",
         "color": "#efe3c4",
@@ -11,7 +11,18 @@
       "actions": {
         "look": [
           {
-            "text": "In a neat, unhurried hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+            "if": {
+              "cycle": 1
+            },
+            "text": "The note on the gatepost, in your own handwriting. You don't remember writing it. \"The land will feed you if you feed it first. Start with the compost. It's your turn again.\"",
+            "do": [
+              {
+                "skill": "page_gate"
+              }
+            ]
+          },
+          {
+            "text": "In a quick, slanting hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
             "do": [
               {
                 "skill": "page_gate"
@@ -29,7 +40,8 @@
         "shape": "bucket",
         "color": "#c8ccd0",
         "color2": "#8a9098"
-      }
+      },
+      "keep": true
     },
     "bucket": {
       "name": "Rusty Bucket",
@@ -38,7 +50,8 @@
         "shape": "bucket",
         "color": "#9a8a78",
         "color2": "#6a5a48"
-      }
+      },
+      "keep": true
     },
     "key": {
       "name": "Iron Key",
@@ -46,7 +59,8 @@
       "glyph": {
         "shape": "key",
         "color": "#6a5a48"
-      }
+      },
+      "keep": true
     },
     "leaves": {
       "name": "Dry Leaves",
@@ -100,7 +114,8 @@
         "shape": "fork",
         "color": "#7a6048"
       },
-      "size": 2
+      "size": 2,
+      "keep": true
     },
     "thermometer": {
       "name": "Compost Thermometer",
@@ -109,7 +124,8 @@
         "shape": "thermo",
         "color": "#9aa0a8",
         "color2": "#b4552c"
-      }
+      },
+      "keep": true
     },
     "compost_bucket": {
       "name": "Bucket of Compost",
@@ -322,7 +338,8 @@
         "shape": "pots",
         "color": "#b8a888"
       },
-      "size": 2
+      "size": 2,
+      "keep": true
     },
     "milk": {
       "name": "Pail of Milk",
@@ -383,7 +400,7 @@
     },
     "starter": {
       "name": "Sourdough Starter",
-      "look": "A crock of wild sourdough starter, the old keeper's, bubbly when fed. Feed it, and it feeds you.",
+      "look": "A crock of wild sourdough starter, Yoshua's, bubbly when fed. Feed it, and it feeds you.",
       "glyph": {
         "shape": "pots",
         "color": "#e8dcc0"
@@ -546,7 +563,8 @@
         "shape": "fork",
         "color": "#7a5030"
       },
-      "size": 2
+      "size": 2,
+      "keep": true
     },
     "dry_wood": {
       "name": "Armload of Dry Wood",
@@ -614,7 +632,8 @@
       "glyph": {
         "shape": "straw",
         "color": "#b8885a"
-      }
+      },
+      "keep": true
     },
     "ember_pot": {
       "name": "Ember Pot",
@@ -825,7 +844,7 @@
     },
     "vinegar": {
       "name": "Jug of Vinegar",
-      "look": "House vinegar, alive: the old keeper's cider vinegar, made from apple scraps, water and time, with a cloudy mother floating in the jug. Wild acetic bacteria, nothing added.",
+      "look": "House vinegar, alive: Yoshua's cider vinegar, made from apple scraps, water and time, with a cloudy mother floating in the jug. Wild acetic bacteria, nothing added.",
       "glyph": {
         "shape": "water",
         "color": "#c8a050"
@@ -875,11 +894,12 @@
         "shape": "pots",
         "color": "#2a2a2e"
       },
-      "size": 2
+      "size": 2,
+      "keep": true
     },
     "letter": {
-      "name": "The Keeper's Letter",
-      "look": "A letter in the same neat, unhurried hand as the note on the gate.",
+      "name": "Yoshua's Letter",
+      "look": "A letter in a quick, slanting hand.",
       "glyph": {
         "shape": "paper",
         "color": "#efe3c4",
@@ -888,7 +908,7 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. I'm too old for another winter alone, so I've gone down to my daughter's. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than I am. The compost will teach you everything if you let it. Look closer: everything here is alive, and there's a loupe in the herb drawer that will show you. And don't do any of this alone. I did, for too long. Find someone. Do it with your best friend. — W. P.S. There are pages of my journal scattered about the place. I couldn't decide whether to burn them or leave them. So I hid them, which is the coward's way of doing both.\""
+            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than our daughter. The compost will teach you everything if you let it. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about the place, because she said a book you have to find is a book you'll actually read. And don't do any of this alone. Do it with your best friend. — Y.\""
           }
         ]
       }
@@ -932,7 +952,8 @@
             "text": "You lift the loupe to your eye and look at your own hand. Ridges like plowed fields. Something tiny moving in the furrows. You lower it quickly. Try it on something alive: the compost, the kraut, the starter, the milk, the soil."
           }
         ]
-      }
+      },
+      "keep": true
     },
     "hot_sauce": {
       "name": "Chile Ferment",
@@ -942,14 +963,6 @@
         "color": "#b8301a"
       }
     },
-    "seedjar": {
-      "name": "Jar of Saved Seed",
-      "look": "Seed from the old keeper's best plants, saved for decades. Next year's garden in a jar.",
-      "glyph": {
-        "shape": "pots",
-        "color": "#c8b070"
-      }
-    },
     "stone": {
       "name": "River Stone",
       "look": "A smooth gray stone from the spring, with a wavy white vein through it like running water.",
@@ -957,16 +970,18 @@
         "shape": "potato",
         "color": "#9a9a98",
         "color2": "#e8e8e4"
-      }
+      },
+      "keep": true
     },
     "oldseed": {
       "name": "The Oldest Seed",
-      "look": "A single fat bean from the oldest jar on the shelf, speckled red and cream. 1952, the label said.",
+      "look": "A single fat bean from the oldest jar on the shelf, speckled red and cream. Forty seasons saved, the label said.",
       "glyph": {
         "shape": "bulb",
         "color": "#c86a5a",
         "color2": "#f4ecd8"
-      }
+      },
+      "keep": true
     },
     "feather": {
       "name": "Hawk Feather",
@@ -975,15 +990,26 @@
         "shape": "leaves",
         "color": "#9a6a3a",
         "color2": "#e8dcc0"
-      }
+      },
+      "keep": true
     },
     "flyer": {
       "name": "Egg Flyer",
-      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — W. A little stack of stones is drawn in the corner.",
+      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. A small child has added a crayon goat in the corner.",
       "glyph": {
         "shape": "paper",
         "color": "#f4ecd0",
         "color2": "#8a6a3a"
+      }
+    },
+    "pig_manure": {
+      "name": "Bucket of Pig Bedding",
+      "size": 2,
+      "look": "Straw and manure from the pig pen. Nitrogen and carbon together, steaming. It belongs in the compost bay.",
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#6a5030"
       }
     }
   },

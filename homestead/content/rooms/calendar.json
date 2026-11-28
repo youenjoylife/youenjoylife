@@ -1,7 +1,7 @@
 {
   "id": "calendar",
   "name": "The Calendar Room",
-  "first": "A small room with one enormous wall: a chart of the whole year, painted in six bands from Late Spring to First Frost. Blank cards and a pot of pins on the sill. It smells of paper and pine. This, you understand, is the room the whole place was built around. The old keeper's last note, pinned in the corner: \"When you can put the whole year on this wall, you won't need my notes anymore.\"",
+  "first": "A small room with one enormous wall: a chart of the whole year, painted in six bands from Late Spring to First Frost. Blank cards and a pot of pins on the sill. It smells of paper and pine. This, you understand, is the room the whole place was built around. Yoshua's last note, pinned in the corner: \"When you can put the whole year on this wall, you won't need my notes anymore.\"",
   "desc": [
     {
       "text": "The great wall chart of the year."
@@ -800,21 +800,27 @@
             "if": {
               "flag": "mysterySolved"
             },
-            "text": "Empty now."
+            "text": "Empty now, but for the smell of cedar."
           },
           {
-            "text": "Inside the cedar drawer: a photograph of two men in their thirties, grinning in front of a half-built cob wall, one holding a brass loupe up to the camera. A property deed, signed over in shaky ink to WHOEVER COMES NEXT, AND STAYS. And the last page.",
+            "text": "Inside the cedar drawer: a photograph of a tall man, a quiet woman and a small girl in front of a half-built cob wall, all three laughing at something outside the frame. A crayon drawing, the last one. And a note in her small, precise hand.",
             "do": [
               {
                 "set": "mysterySolved"
               },
               {
-                "skill": "page_last"
+                "skill": [
+                  "page_last",
+                  "page_drawlight"
+                ]
               },
               {
                 "meter": {
                   "spirit": 3
                 }
+              },
+              {
+                "evo": 4
               }
             ]
           }
@@ -824,21 +830,27 @@
             "if": {
               "flag": "mysterySolved"
             },
-            "text": "Empty now."
+            "text": "Empty now, but for the smell of cedar."
           },
           {
-            "text": "Inside the cedar drawer: a photograph of two men in their thirties, grinning in front of a half-built cob wall, one holding a brass loupe up to the camera. A property deed, signed over in shaky ink to WHOEVER COMES NEXT, AND STAYS. And the last page.",
+            "text": "Inside the cedar drawer: a photograph of a tall man, a quiet woman and a small girl in front of a half-built cob wall, all three laughing at something outside the frame. A crayon drawing, the last one. And a note in her small, precise hand.",
             "do": [
               {
                 "set": "mysterySolved"
               },
               {
-                "skill": "page_last"
+                "skill": [
+                  "page_last",
+                  "page_drawlight"
+                ]
               },
               {
                 "meter": {
                   "spirit": 3
                 }
+              },
+              {
+                "evo": 4
               }
             ]
           }

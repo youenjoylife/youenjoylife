@@ -1,7 +1,7 @@
 {
   "id": "fire",
   "name": "The Fire Circle",
-  "first": "A ring of blackened stones in a clearing, log benches on two sides. Under a flat rock, wrapped in oilcloth: a soft cottonwood board with a groove worn down its length, and a hard stick. A fire plough. No matches anywhere. The old keeper's note: \"The book teaches four ways to make fire. Start with the plough.\"",
+  "first": "A ring of blackened stones in a clearing, log benches on two sides. Under a flat rock, wrapped in oilcloth: a soft cottonwood board with a groove worn down its length, and a hard stick. A fire plough. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. Start with the plough.\"",
   "desc": [
     {
       "text": "The fire ring, the benches, the fire plough under its rock, and a clay pot for carrying embers."
@@ -548,7 +548,55 @@
               }
             ]
           }
-        ]
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "fireMade"
+            },
+            "text": "You sit by the fire, but it's broad day and the night is far off. Come back when the fire's lit and you're ready to sit through the dark."
+          },
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "You sit at the fire, and you stay. The sun goes. The stars come. {Friend} feeds the fire and doesn't speak. Your legs ache, then stop aching. Around the darkest hour the fire burns down to a red eye, and something answers: not a sound, exactly. A presence on the far side of the circle, attentive, warm, the way a field is attentive. It stays with you until the sky grays. When the sun comes up you are not the person who sat down.",
+            "do": [
+              {
+                "set": "nightVigil"
+              },
+              {
+                "evo": 8
+              },
+              {
+                "meter": {
+                  "spirit": 3
+                }
+              },
+              {
+                "clock": 1
+              }
+            ]
+          },
+          {
+            "text": "You sit by the fire a long while. It's good. Something in you isn't ready to stay all night yet.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "listen": {
+          "text": "The fire talks: pops, sighs, the hiss of sap. If you listen long enough it sounds almost like a language.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
       }
     },
     {
@@ -639,6 +687,26 @@
             },
             {
               "clock": 0.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stone",
+      "name": "Carved Stone",
+      "rect": [
+        380,
+        690,
+        160,
+        60
+      ],
+      "actions": {
+        "look": {
+          "text": "A flat stone by the bench, words scratched into it: IT IS IN BEING WITH THE SEASONS, THE CYCLES, THE CHANGES, THAT WE FIND OUT WHO WE ACTUALLY ARE (WHICH IRONICALLY IS NO ONE).",
+          "do": [
+            {
+              "skill": "t_noone"
             }
           ]
         }

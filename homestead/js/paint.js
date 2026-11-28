@@ -393,14 +393,13 @@ BR.critter = (s, r) => {
 
 /* ---------- painting ---------- */
 function filterDefs(id) {
-  return `<filter id="${id}" x="-5%" y="-5%" width="110%" height="110%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
-      <feGaussianBlur in="d" stdDeviation="1.1" result="b"/>
-      <feComposite in="b" in2="d" operator="arithmetic" k1="0" k2=".5" k3=".62" k4="0"/>
+  // A gentle hand-drawn wobble, no blur: edges stay crisp at any zoom.
+  return `<filter id="${id}" x="-2%" y="-2%" width="104%" height="104%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
-    <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .14 0"/></filter>
-    <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .12 0"/></filter>`;
+    <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .07 0"/></filter>
+    <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .05 0"/></filter>`;
 }
 function paint(shapes, w = 1536, h = 1024, id = 'wc', extra = '') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="paint" preserveAspectRatio="xMidYMid slice"${extra}>
@@ -413,8 +412,9 @@ function paint(shapes, w = 1536, h = 1024, id = 'wc', extra = '') {
 // The main scene is painted into an image once per visible state, then reused.
 const PAINT = { key: null, url: null };
 function sceneImage(shapes) {
-  const scale = Math.min(2, Math.max(1.25, (window.devicePixelRatio || 1) * 1.25));
-  const svg = paint(shapes.concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ` width="${Math.round(1536 * scale)}" height="${Math.round(1024 * scale)}"`);
+  // Intrinsic size is the design size; the browser rasterizes the vector image at whatever
+  // size it's laid out, so the zoom code lays it out bigger when you zoom in (sharp, not stretched).
+  const svg = paint(shapes.concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"');
   if (svg === PAINT.key) return null; // unchanged
   PAINT.key = svg;
   try {

@@ -77,16 +77,21 @@ function render() {
 function defaultAmbience(r) { return (r.art && r.art[0] && r.art[0].rect && r.art[0].rect[3] === 1024 && r.id !== 'cellar') ? ['wind', 'birds'] : ['room']; }
 
 /* ---------- pinch / wheel / button zoom on the scene ---------- */
-const ZOOM = { z: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false };
+const ZOOM = { z: 1, lz: 1, x: 0, y: 0, room: null, pts: new Map(), start: null, moved: 0, suppress: false, settle: null };
+// While pinching we scale with a cheap transform; once you stop, the picture is laid out at the
+// zoomed size so the browser repaints it crisp instead of stretching a small bitmap.
 function zoomApply() {
   const el = $('#zoom'); if (!el) return;
   const box = $('#scene').getBoundingClientRect();
   ZOOM.z = Math.max(1, Math.min(4, ZOOM.z));
   ZOOM.x = Math.min(0, Math.max(box.width - box.width * ZOOM.z, ZOOM.x));
   ZOOM.y = Math.min(0, Math.max(box.height - box.height * ZOOM.z, ZOOM.y));
-  el.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.z})`;
+  el.style.width = `${ZOOM.lz * 100}%`; el.style.height = `${ZOOM.lz * 100}%`;
+  el.style.transform = `translate(${ZOOM.x}px, ${ZOOM.y}px) scale(${ZOOM.z / ZOOM.lz})`;
   $('#scene').classList.toggle('zoomed', ZOOM.z > 1.01);
   const lvl = $('#zoom-level'); if (lvl) lvl.textContent = ZOOM.z > 1.01 ? `${ZOOM.z.toFixed(1)}×` : '';
+  clearTimeout(ZOOM.settle);
+  if (Math.abs(ZOOM.lz - ZOOM.z) > 0.01) ZOOM.settle = setTimeout(() => { ZOOM.lz = ZOOM.z; zoomApply(); }, 160);
 }
 function zoomAt(factor, cx, cy) {
   const box = $('#scene').getBoundingClientRect();
@@ -96,7 +101,7 @@ function zoomAt(factor, cx, cy) {
   ZOOM.x = px - (px - ZOOM.x) * k; ZOOM.y = py - (py - ZOOM.y) * k; ZOOM.z = nz;
   zoomApply();
 }
-function zoomReset() { ZOOM.z = 1; ZOOM.x = 0; ZOOM.y = 0; zoomApply(); }
+function zoomReset() { ZOOM.z = 1; ZOOM.lz = 1; ZOOM.x = 0; ZOOM.y = 0; zoomApply(); }
 function wireZoom() {
   const sc = $('#scene');
   sc.addEventListener('pointerdown', (e) => {

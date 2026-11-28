@@ -25,7 +25,8 @@ button:focus-visible, .hs:focus-visible, input:focus-visible { outline: 3px soli
   max-width: 1180px; margin: 0 auto; padding-block: 14px 24px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) 300px;
-  grid-template-areas: "top top" "stage side" "text side";
+  grid-template-areas: "top top" "verbs side" "stage side" "text side" "paths side";
+  grid-template-rows: auto auto auto auto 1fr;
 }
 #game.is-title { display: block; }
 #game.is-title > :not(#title):not(#overlay) { display: none; }
@@ -49,7 +50,7 @@ button:focus-visible, .hs:focus-visible, input:focus-visible { outline: 3px soli
 #stage { grid-area: stage; min-width: 0; }
 #scene { position: relative; aspect-ratio: 3 / 2; width: 100%; border-radius: 6px; overflow: hidden; background: #e8dcc0; box-shadow: 0 1px 0 var(--line), 0 8px 24px -14px rgba(60, 40, 20, .5); }
 #scene { touch-action: none; user-select: none; -webkit-user-select: none; }
-#zoom { position: absolute; inset: 0; transform-origin: 0 0; }
+#zoom { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
 #zoom .paint, #zoom .hot, #hotlayer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #zoom img.paint { object-fit: cover; }
 #scene.zoomed { cursor: grab; }
@@ -86,8 +87,11 @@ img.paint { object-fit: cover; }
 .choice:hover { border-color: var(--ochre); background: #efe3c4; }
 #game.asking #verbs, #game.asking #inv, #game.asking #exits, #game.asking #friend { opacity: .45; pointer-events: none; }
 
-#side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-#verbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-width: 0; align-self: start; }
+#verbbar { grid-area: verbs; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#verbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+#paths { grid-area: paths; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+#paths #exits { margin-top: 0; }
 .verb { background: var(--paper-2); border: 1px solid var(--line); border-radius: 4px; padding: 9px 2px; font: 600 14px var(--font-display); }
 .verb.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .verb:hover:not(.on) { border-color: var(--ochre); }
@@ -164,7 +168,10 @@ img.paint { object-fit: cover; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 @media (max-width: 860px) {
-  #game { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "stage" "text" "side"; }
+  #game { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "verbs" "stage" "text" "paths" "side"; grid-template-rows: none; }
+  #verbbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); padding-block: 6px; margin-block: -6px; }
+  #verbs { grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .verb { padding: 8px 2px; }
   #top { grid-template-columns: 1fr; gap: 8px; }
   .brand { font-size: 19px; }
   .tools { gap: 4px; }

@@ -23,17 +23,22 @@
       <button class="tool" id="b-menu">Menu</button>
     </nav>
   </header>
+  <div id="verbbar">
+    <div id="verbs" role="toolbar" aria-label="Verbs"></div>
+    <div id="hint"></div>
+  </div>
   <section id="stage">
     <div id="scene"><div id="zoom"></div>
       <div class="zoom-ctl" aria-label="Zoom"><button id="z-in" aria-label="Zoom in">+</button><button id="z-out" aria-label="Zoom out">−</button><button id="z-reset" aria-label="Reset zoom">⤢</button><span id="zoom-level"></span></div>
     </div>
     <div class="stage-bar"><span id="room-name"></span><span id="hover"></span></div>
-    <nav id="exits" aria-label="Paths"></nav>
   </section>
   <section id="textbox" aria-live="polite"><div id="text"></div></section>
+  <nav id="paths" aria-label="Go to">
+    <div class="side-h"><span>Go to</span></div>
+    <div id="exits"></div>
+  </nav>
   <aside id="side">
-    <div id="verbs" role="toolbar" aria-label="Verbs"></div>
-    <div id="hint"></div>
     <button id="friend" hidden></button>
     <div class="side-h"><span>Carrying</span><span id="inv-count"></span></div>
     <div id="inv"></div>

@@ -68,6 +68,8 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 **On phones:** glowing markers show everything you can touch (Show/Hide markers in the wheel; names appear when the picture is big enough), a little flash names what you tapped, and "Things here…" lists every object in the room. A phone held sideways goes straight into the full-screen farm. On a phone held upright (or with rotation locked), full screen draws the whole game turned sideways, so you turn the phone and get the wide view (Upright / Sideways switches it). In full screen on a touch screen only your current verb shows (tap it to choose another) and the story text folds to a slim strip after a few seconds (tap it to read).
 
+**The light pass:** every scene is relit before it's painted. Solid things get soft volume shading from the sun's or window's side and a contact shadow where they meet the ground; outdoors, grass grows around their feet, distant ridges sink into haze, the ground gets sun-dappled washes, and clouds have sunlit tops and shaded undersides. Indoors, shadow gathers under the ceiling, in the corners and where walls meet the floor. A broad wash of warm sun and cool shade sits over everything, more golden as the season turns.
+
 **The living layer:** clouds drift across outdoor skies, pollen floats in summer and leaves fall in autumn, dust hangs in indoor light, firelight flickers where there's a fire, sparks gather in the later Acts, and bubbles rise in the microscopic rooms.
 
 **Zoom:** pinch on touch screens, Ctrl+scroll or trackpad pinch on desktop, or the + / − / reset buttons. Hotspots stay tappable while zoomed.

@@ -22,7 +22,8 @@
      {"brush": "cells" | "rods" | "yeast" | "hyphae" | "globules" | "bubbles" | "glow", ...}   (the small kingdom)
 
    Every filled shape gets a darker, translucent edge, the way pigment pools at the
-   rim of a wash. The finished scene is painted once into a high-resolution image
+   rim of a wash. A light pass (enrich) then adds form shading, contact shadows, haze,
+   grass at the base of things, ground washes, indoor shadow and a sun/shade wash. The finished scene is painted once into a high-resolution image
    and cached, so zooming and clicking stay quick. */
 
 /* ---------- seeded randomness and color ---------- */
@@ -63,6 +64,7 @@ function edge(s, fill) {
 }
 function shape(s) {
   if (!s || (s.if && !test(s.if))) return '';
+  if (s.raw) return s.raw;
   if (s.brush) return brush(s);
   const fill = s.fill || 'none';
   const a = attrs(s, fill) + edge(s, fill);
@@ -86,16 +88,20 @@ BR.sky = (s) => {
   let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>
     <radialGradient id="${id}sun"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".25" stop-color="#ffe8b0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe8b0" stop-opacity="0"/></radialGradient></defs>`;
   o += `<rect x="0" y="0" width="1536" height="${h}" fill="url(#${id})"/>`;
+  o += `<defs><linearGradient id="${id}hz" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#fff3d8" stop-opacity="0"/><stop offset="1" stop-color="#fff3d8" stop-opacity=".45"/></linearGradient></defs><rect x="0" y="0" width="1536" height="${h}" fill="url(#${id}hz)"/>`;
   if (s.sun !== false) o += `<circle cx="${s.sunX || 1240}" cy="${s.sunY || 120}" r="170" fill="url(#${id}sun)"/><circle cx="${s.sunX || 1240}" cy="${s.sunY || 120}" r="30" fill="#fff8e4" opacity=".9"/>`;
   const r = rng(7 + p);
   const nC = p === 2 ? 7 : 4;
   for (let i = 0; i < nC; i++) {
     const cx = r() * 1536, cy = 50 + r() * (h * 0.35), w = 120 + r() * 220;
     const tall = p === 2 && i < 2;
-    for (let j = 0; j < 7; j++) {
-      const ex = cx + (r() - 0.5) * w, ey = cy + (r() - 0.6) * (tall ? 90 : 26);
-      o += `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(30 + r() * 60)}" ry="${f1((tall ? 30 : 14) + r() * (tall ? 50 : 18))}" fill="#ffffff" opacity="${f1(0.35 + r() * 0.35)}"/>`;
-    }
+    const puffs = [];
+    for (let j = 0; j < 9; j++) puffs.push([cx + (r() - 0.5) * w, cy + (r() - 0.6) * (tall ? 90 : 26), 30 + r() * 60, (tall ? 30 : 14) + r() * (tall ? 50 : 18)]);
+    const sx = (s.sunX || 1240) > cx ? 1 : -1;
+    const shadeC = mix(top, '#6a7088', 0.35);
+    puffs.forEach(([ex, ey, rx, ry]) => { o += `<ellipse cx="${f1(ex - sx * rx * 0.08)}" cy="${f1(ey + ry * 0.35)}" rx="${f1(rx * 1.02)}" ry="${f1(ry * 0.9)}" fill="${shadeC}" opacity=".2"/>`; });
+    puffs.forEach(([ex, ey, rx, ry]) => { o += `<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="#ffffff" opacity="${f1(0.45 + r() * 0.3)}"/>`; });
+    puffs.forEach(([ex, ey, rx, ry]) => { o += `<ellipse cx="${f1(ex + sx * rx * 0.18)}" cy="${f1(ey - ry * 0.3)}" rx="${f1(rx * 0.6)}" ry="${f1(ry * 0.5)}" fill="#fffaf0" opacity=".55"/>`; });
     o += `<ellipse cx="${f1(cx)}" cy="${f1(cy + (tall ? 50 : 14))}" rx="${f1(w * 0.5)}" ry="8" fill="${shade(top, -0.08)}" opacity=".25"/>`;
   }
   if (p === 5) for (let i = 0; i < 90; i++) o += `<circle cx="${f1(r() * 1536)}" cy="${f1(r() * 1024)}" r="${f1(1.5 + r() * 3)}" fill="#fff" opacity="${f1(0.5 + r() * 0.5)}"/>`;
@@ -399,22 +405,135 @@ function filterDefs(id) {
       <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
     <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .07 0"/></filter>
-    <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .05 0"/></filter>`;
+    <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .05 0"/></filter>
+    <filter id="${id}k"><feTurbulence type="fractalNoise" baseFrequency="0.22" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .22  0 0 0 0 .14  0 0 -1.4 0 .62"/></filter>
+    <filter id="${id}b"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="3" seed="19"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .28  0 0 0 -1.6 .5"/></filter>`;
 }
 function paint(shapes, w = 1536, h = 1024, id = 'wc', extra = '') {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" class="paint" preserveAspectRatio="xMidYMid slice"${extra}>
     <defs>${filterDefs(id)}</defs>
     <g filter="url(#${id})">${shapes.map(shape).join('')}</g>
     <rect width="${w}" height="${h}" filter="url(#${id}g)"/>
+
     <rect width="${w}" height="${h}" filter="url(#${id}p)"/>
   </svg>`;
 }
+/* ---------- the light pass: form, contact shadows, haze, grass at the base, sunlight ----------
+   Runs over every finished scene. It reads the plain shapes (rects, ellipses, polygons) as
+   objects in a lit world: each gets soft volume shading from the light's side, a contact
+   shadow where it meets the ground, and outdoors a few blades of grass around its foot.
+   Distant ridges sink into haze, and a broad wash of warm sun and cool shade sits on top. */
+function bbox(s) {
+  if (s.rect) { const [x, y, w, h] = s.rect; return { x, y, w, h }; }
+  if (s.ellipse) { const [cx, cy, rx, ry] = s.ellipse; return { x: cx - rx, y: cy - ry, w: rx * 2, h: ry * 2 }; }
+  if (s.circle) { const [cx, cy, r] = s.circle; return { x: cx - r, y: cy - r, w: r * 2, h: r * 2 }; }
+  if (s.poly) {
+    const n = String(s.poly).split(/[\s,]+/).filter(Boolean).map(Number);
+    if (n.length < 6 || n.some(isNaN)) return null;
+    const xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    const x = Math.min(...xs), y = Math.min(...ys);
+    return { x, y, w: Math.max(...xs) - x, h: Math.max(...ys) - y };
+  }
+  return null;
+}
+function solidObject(s) {
+  if (!s || s.brush || s.noEdge || s.stroke || s.line || s.group || s.path) return false;
+  if (!s.fill || s.fill[0] !== '#') return false;
+  if (s.opacity !== undefined && s.opacity < 0.6) return false;
+  return true;
+}
+function enrich(shapes) {
+  const live = shapes.filter((s) => s && !(s.if && typeof test === 'function' && !test(s.if)));
+  if (live.some((s) => s.brush && ['rods', 'cocci', 'yeast', 'hyphae', 'globules', 'micelles', 'critter', 'cells'].includes(s.brush))) return shapes;
+  const skyS = live.find((s) => s.brush === 'sky');
+  const outdoor = !!skyS;
+  const raysS = live.find((s) => s.brush === 'rays');
+  const lightX = outdoor ? (skyS.sunX || 1240) : (raysS ? raysS.x + (raysS.w || 0) / 2 : 1100);
+  const p = ph();
+  const out = [];
+  const objs = [];      // bboxes of solid things seen so far
+  const tufts = [];
+  let hazeAfter = -1;
+  live.forEach((s, i) => { if (s.brush && ['range', 'flatirons', 'forest'].includes(s.brush)) hazeAfter = i; });
+  const defs = `<defs>
+    <linearGradient id="volR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity=".26"/><stop offset=".45" stop-color="#fff4dc" stop-opacity="0"/><stop offset=".6" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="volL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity=".26"/><stop offset=".45" stop-color="#fff4dc" stop-opacity="0"/><stop offset=".6" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".28"/></linearGradient>
+    <linearGradient id="volV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".2"/><stop offset=".22" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".72" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".22"/></linearGradient>
+    <radialGradient id="volOR" cx=".64" cy=".32" r=".75"><stop offset="0" stop-color="#fffaf0" stop-opacity=".34"/><stop offset=".45" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".8" stop-color="#1e1208" stop-opacity=".08"/><stop offset="1" stop-color="#1e1208" stop-opacity=".3"/></radialGradient>
+    <radialGradient id="volOL" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fffaf0" stop-opacity=".34"/><stop offset=".45" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".8" stop-color="#1e1208" stop-opacity=".08"/><stop offset="1" stop-color="#1e1208" stop-opacity=".3"/></radialGradient>
+    <radialGradient id="cshad"><stop offset="0" stop-color="#1e1208" stop-opacity=".42"/><stop offset=".55" stop-color="#1e1208" stop-opacity=".2"/><stop offset="1" stop-color="#1e1208" stop-opacity="0"/></radialGradient>
+    <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity="0"/><stop offset=".7" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity=".2"/><stop offset="1" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity="0"/></linearGradient>
+  </defs>`;
+  out.push({ raw: defs });
+  const grassC = shade(SEASON.grass[p], -0.25);
+  // outdoors: sun-dappled washes over the ground, right after the wide grass layer
+  let washAfter = -1;
+  live.forEach((s, i) => { if (s.brush === 'grass' && s.area && s.area[2] >= 1000) washAfter = i; });
+  const washes = () => {
+    const r = rng(41 + p); let o = '<defs><radialGradient id="wl"><stop offset="0" stop-color="#fff2c8" stop-opacity=".22"/><stop offset="1" stop-color="#fff2c8" stop-opacity="0"/></radialGradient><radialGradient id="wd"><stop offset="0" stop-color="#26341a" stop-opacity=".16"/><stop offset="1" stop-color="#26341a" stop-opacity="0"/></radialGradient></defs>';
+    for (let k = 0; k < 12; k++) { const y = 500 + r() * 500, rx = 140 + r() * 260; o += `<ellipse cx="${f1(r() * 1536)}" cy="${f1(y)}" rx="${f1(rx)}" ry="${f1(rx * (0.18 + r() * 0.12))}" fill="url(#${k % 3 === 0 ? 'wd' : 'wl'})"/>`; }
+    return o;
+  };
+  // indoors: shadow gathers where the walls meet the floor and under the ceiling
+  let floorY = null;
+  if (!outdoor) live.forEach((s) => { if (s.brush === 'planks' && s.area && s.area[2] >= 1000 && s.area[1] >= 500) floorY = s.area[1]; });
+  live.forEach((s, i) => {
+    const b = solidObject(s) ? bbox(s) : null;
+    const isObj = b && b.w >= 22 && b.h >= 18 && b.w < 1300 && b.h < 720 && !(b.h < b.w * 0.4 && b.w > 100) && !(floorY !== null && b.y >= floorY - 4);
+    let inside = false;
+    if (isObj) inside = objs.some((o) => b.x >= o.x - 4 && b.y >= o.y - 4 && b.x + b.w <= o.x + o.w + 4 && b.y + b.h <= o.y + o.h + 4);
+    const bottom = isObj ? b.y + b.h : 0;
+    const grounded = isObj && !inside && bottom > (outdoor ? 400 : 520) && b.h >= 26;
+    if (grounded) {
+      const dir = (b.x + b.w / 2) < lightX ? -1 : 1; // shadow falls away from the light
+      const rx = b.w * 0.62 + 6, ry = Math.max(6, Math.min(26, b.w * 0.09));
+      out.push({ raw: `<ellipse cx="${f1(b.x + b.w / 2 - dir * b.w * 0.14)}" cy="${f1(bottom - ry * 0.25)}" rx="${f1(rx)}" ry="${f1(ry)}" fill="url(#cshad)"/>` });
+      if (outdoor && bottom > 430 && bottom < 1000 && (s.rect || s.poly) && b.h >= 30) {
+        const r = rng(Math.round(b.x * 3 + bottom));
+        const n = Math.min(16, 5 + Math.round(b.w / 22));
+        for (let k = 0; k < n; k++) {
+          const x = b.x - 6 + r() * (b.w + 12), hgt = 6 + r() * 14, lean = (r() - 0.5) * 10;
+          tufts.push(`<path d="M${f1(x)} ${f1(bottom + 2)} q${f1(lean * 0.4)} ${f1(-hgt * 0.6)} ${f1(lean)} ${f1(-hgt)}" stroke="${jitterColor(grassC, r, 0.12)}" stroke-width="${f1(1.6 + r() * 1.6)}" fill="none" stroke-linecap="round" opacity=".9"/>`);
+        }
+      }
+    }
+    out.push(s);
+    if (isObj && !inside) {
+      const g = (b.x + b.w / 2) < lightX ? 'R' : 'L';
+      if (s.rect) {
+        const [x, y, w, h] = s.rect; const rr = s.r !== undefined ? s.r : 6;
+        out.push({ raw: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="url(#vol${g})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="url(#volV)"/>` });
+      } else if (s.ellipse || s.circle) {
+        const [cx, cy, rx, ry] = s.ellipse || [s.circle[0], s.circle[1], s.circle[2], s.circle[2]];
+        out.push({ raw: `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#volO${g})"/>` });
+      } else if (s.poly) {
+        out.push({ raw: `<polygon points="${s.poly}" fill="url(#vol${g})"/>` });
+      }
+    }
+    if (isObj && !inside && b.w * b.h > 900) objs.push(b);
+    if (i === washAfter && outdoor) out.push({ raw: washes() });
+    if (i === hazeAfter && outdoor) out.push({ raw: `<rect x="0" y="140" width="1536" height="350" fill="url(#haze)"/>` });
+  });
+  if (tufts.length) out.push({ raw: tufts.join('') });
+  if (!outdoor) {
+    let ao = '<defs><linearGradient id="aoTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1208" stop-opacity=".3"/><stop offset="1" stop-color="#1e1208" stop-opacity="0"/></linearGradient><linearGradient id="aoF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1208" stop-opacity="0"/><stop offset=".5" stop-color="#1e1208" stop-opacity=".22"/><stop offset="1" stop-color="#1e1208" stop-opacity="0"/></linearGradient><linearGradient id="aoS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e1208" stop-opacity=".22"/><stop offset=".12" stop-color="#1e1208" stop-opacity="0"/><stop offset=".88" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".22"/></linearGradient></defs>';
+    ao += '<rect width="1536" height="160" fill="url(#aoTop)"/><rect width="1536" height="1024" fill="url(#aoS)"/>';
+    if (floorY !== null) ao += `<rect x="0" y="${floorY - 50}" width="1536" height="100" fill="url(#aoF)"/>`;
+    out.push({ raw: ao });
+  }
+  // broad light: warm toward the sun or window, cool on the far side
+  const warm = ['#ffe2a8', '#ffe0a0', '#ffd890', '#ffcc80', '#ffbe70', '#e8e0d0'][p];
+  const lx = Math.max(0.05, Math.min(0.95, lightX / 1536));
+  out.push({ raw: `<defs><radialGradient id="sunlight" cx="${f1(lx)}" cy="${outdoor ? 0.08 : 0.3}" r="${outdoor ? 0.9 : 0.75}"><stop offset="0" stop-color="${warm}" stop-opacity="${outdoor ? 0.22 : 0.16}"/><stop offset=".55" stop-color="${warm}" stop-opacity=".04"/><stop offset="1" stop-color="#2a3460" stop-opacity="${outdoor ? 0.05 : 0.08}"/></radialGradient></defs><rect width="1536" height="1024" fill="url(#sunlight)"/>` });
+  return out;
+}
+
 // The main scene is painted into an image once per visible state, then reused.
 const PAINT = { key: null, url: null };
 function sceneImage(shapes) {
   // Intrinsic size is the design size; the browser rasterizes the vector image at whatever
   // size it's laid out, so the zoom code lays it out bigger when you zoom in (sharp, not stretched).
-  const svg = paint(shapes.concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"');
+  const svg = paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"');
   if (svg === PAINT.key) return null; // unchanged
   PAINT.key = svg;
   try {

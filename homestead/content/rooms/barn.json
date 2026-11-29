@@ -329,7 +329,9 @@
       "s": 1.75,
       "color": "#efe6d8",
       "udder": true,
-      "seed": 4
+      "seed": 4,
+      "nubian": true,
+      "earColor": "#d8ccbc"
     },
     {
       "brush": "goat",
@@ -338,7 +340,9 @@
       "s": 1.55,
       "color": "#c8a880",
       "patch": "#8a6a48",
-      "seed": 9
+      "seed": 9,
+      "nubian": true,
+      "earColor": "#8a6a48"
     },
     {
       "brush": "hen",
@@ -353,9 +357,10 @@
       "x": 900,
       "y": 660,
       "s": 1.1,
-      "color": "#ece4d4",
+      "color": "#d8d8d4",
       "flip": false,
-      "seed": 6
+      "seed": 6,
+      "barred": true
     },
     {
       "if": {
@@ -430,7 +435,9 @@
       "y": 702,
       "s": 0.85,
       "color": "#d8c0a0",
-      "seed": 11
+      "seed": 11,
+      "nubian": true,
+      "earColor": "#a88a68"
     }
   ],
   "hotspots": [
@@ -459,7 +466,7 @@
             },
             "text": "Juniper and Bramble, chewing, watching. Lately when you look at them, they look back."
           },
-          "Two does in milk: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late."
+          "Two Nubian does in milk, horns on, long ears hanging past their jaws: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late."
         ],
         "speak": [
           {
@@ -490,7 +497,22 @@
               "evo": 1
             }
           ]
-        }
+        },
+        "stay": [
+          {
+            "text": "You sit on an upturned bucket and just stay. Juniper leans her whole weight against your leg. Bramble works the gate latch with her lips, again, the way she tests everything. Every goat has her own personality, and they'll test every fence you ever build.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -779,7 +801,7 @@
         220
       ],
       "actions": {
-        "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. Eggs in the straw.",
+        "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. A fifth-generation cross Yoshua bred for this land, plus one barred hen from the old hatchery stock. Eggs in the straw, and always one hidden under it.",
         "open": "You open the little door. The hens file out like a committee leaving a long meeting.",
         "take": [
           {
@@ -805,6 +827,23 @@
               },
               {
                 "mark": "eggsAt"
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "A low contented burble from the nest boxes, then the egg song, loud and proud: she wants everyone to know."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stay until dusk. One by one the hens file in and hop up to the roost bar, shuffling, settling, arguing about places. They count the daylight: long days, lots of eggs; short days, they rest. Lock the door now. Coyotes were hunting here before there were chickens.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
               }
             ]
           }
@@ -1043,6 +1082,16 @@
               }
             ]
           }
+        ],
+        "stay": [
+          {
+            "text": "He stays close to his mother and watches you sideways. Louder than the does already. Come autumn he'll stretch his neck and curl his lip at every doe in the barn and pee on his own front legs: his idea of being handsome."
+          }
+        ],
+        "listen": [
+          {
+            "text": "A high, cracking bleat, practicing to be a buck."
+          }
         ]
       },
       "if": {
@@ -1112,7 +1161,7 @@
             "text": "Two pigs, Turnip and Fig, deeply asleep in clean straw, full of whey and windfalls. A board on the pen is chalked with a diagram: goat, pile, garden, kitchen, pigs, arrows in a circle."
           },
           {
-            "text": "Two pigs, Turnip and Fig, pink-and-black and very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Under it, a line in chalk.",
+            "text": "Two pigs, Turnip and Fig: Turnip a red-gold Tamworth, the bacon pig, and Fig a black Berkshire with white feet and a white snout. Very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Under it, a line in chalk.",
             "do": [
               {
                 "skill": "t_loop"
@@ -1192,7 +1241,19 @@
               "skill": "t_loop"
             }
           ]
-        }
+        },
+        "stay": [
+          {
+            "text": "You lean on the rail. Fig flops into the mud puddle and rolls until her whole side is coated: that's how pigs cool off. Turnip roots through the wood chips. Scraps, whey, weeds, windfalls: it all goes in here and comes back out as the richest manure on the place. Pigs need a buddy, too. One alone frets and grows slow.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
       },
       "art": [
         {
@@ -1238,11 +1299,22 @@
           "seed": 3
         },
         {
+          "ellipse": [
+            1235,
+            958,
+            44,
+            11
+          ],
+          "fill": "#5a4430",
+          "noEdge": true,
+          "mud": 1
+        },
+        {
           "brush": "pig",
           "x": 1300,
           "y": 918,
           "s": 0.85,
-          "color": "#e8b0a4",
+          "color": "#c8783a",
           "seed": 5
         },
         {
@@ -1250,10 +1322,10 @@
           "x": 1428,
           "y": 935,
           "s": 0.8,
-          "color": "#3a3030",
-          "belt": "#e8e0d8",
+          "color": "#2e2a2a",
           "flip": true,
-          "seed": 6
+          "seed": 6,
+          "points": "#f0ece4"
         }
       ]
     },

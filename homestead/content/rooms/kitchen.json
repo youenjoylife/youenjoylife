@@ -2004,7 +2004,7 @@
         70
       ],
       "actions": {
-        "look": "A gray cat asleep on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth.",
+        "look": "A gray tabby curled on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth. She's out all day hunting the field edges and home before dark. Almost always.",
         "speak": [
           {
             "if": {
@@ -2036,6 +2036,23 @@
           {
             "with": "*",
             "text": "Moth considers the offering, finds it beneath her, and resumes sleeping."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit with Moth a while. At some point she stretches out into the one patch of sun on the floor, tail twitching at a sound only she can hear. By evening she'll go out, and come back right on time with something that used to be a mouse.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "A purr like a small engine idling. Then it stops: she's heard a mouse in the woodbox."
           }
         ]
       },

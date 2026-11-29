@@ -749,6 +749,26 @@
               }
             ]
           }
+        ],
+        "stay": [
+          {
+            "text": "You sit still at the edge of the trees until dusk. A small group of mule deer drifts down the draw, big ears swiveling, stopping to nibble here, a bite there, never taking much from one plant. They come through every night. Leave one gap in the garden fence and they'll find it the first night.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "Wind in the grass. Then, far up the hill, coyotes: a few yips, then the whole band at once, then nothing. They were here first."
+          }
         ]
       },
       "art": [

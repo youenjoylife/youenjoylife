@@ -319,7 +319,9 @@
       "s": 1.1,
       "color": "#efe6d8",
       "udder": true,
-      "seed": 4
+      "seed": 4,
+      "nubian": true,
+      "earColor": "#d8ccbc"
     },
     {
       "brush": "goat",
@@ -328,7 +330,9 @@
       "s": 1.0,
       "color": "#c8a880",
       "patch": "#8a6a48",
-      "seed": 9
+      "seed": 9,
+      "nubian": true,
+      "earColor": "#8a6a48"
     },
     {
       "brush": "pine",
@@ -1324,6 +1328,76 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "ducks",
+      "name": "Ducks",
+      "rect": [
+        200,
+        770,
+        220,
+        70
+      ],
+      "art": [
+        {
+          "brush": "duck",
+          "x": 250,
+          "y": 800,
+          "s": 0.9,
+          "drake": true
+        },
+        {
+          "brush": "duck",
+          "x": 310,
+          "y": 812,
+          "s": 0.85
+        },
+        {
+          "brush": "duck",
+          "x": 372,
+          "y": 798,
+          "s": 0.85,
+          "flip": true
+        }
+      ],
+      "actions": {
+        "look": "Khaki Campbells, the breed bred in England for eggs: a drake with a dark bronze-green head and two khaki ducks. They dunk their whole bills, then sling mud over everything. Water deep enough to dunk a bill in, and it's muddy a minute later.",
+        "take": [
+          {
+            "if": {
+              "notFlag": "duckEggs"
+            },
+            "text": "You find their eggs in the reeds where they laid them before you let them out: four, big and pale, a little larger than a hen's. More fat and protein; better for baking. Collect them early next time, or they hide them.",
+            "do": [
+              {
+                "set": "duckEggs"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "You've already found today's eggs. A Khaki Campbell lays close to one a day, 280 to 340 a year."
+          }
+        ],
+        "listen": "A drake's soft raspy quack, and the ducks' louder one, laughing at something.",
+        "stay": [
+          {
+            "text": "You watch them work along the pond edge and into the garden margin in a line, nibbling slugs off the leaves. The ducks get the slugs the chickens miss. Their manure is richer than chicken manure, too: compost it first.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "speak": "They answer all at once, then go back to their business."
       }
     }
   ],

@@ -29,6 +29,10 @@ A hidden Evolution value (0–100) rises from skills learned, care taken, pages 
 
 Journal fragments in this build are drafts from the design bible, waiting for Yoshua's real words. The eight Teachings are verbatim from Part One.
 
+## The animals
+
+Every animal is drawn true to form and has a glimpse of its life and its uses, from the books: **Juniper and Bramble**, Nubian does with their horns on and long ears hanging past the jaw (Nubians are the most vocal dairy goats: they yell at the house at milking time); the **buckling**; a **flock** of Yoshua's fifth-generation home-bred cross plus one Barred Rock (they count the daylight; lock the coop at dusk); **Turnip**, a red-gold Tamworth, and **Fig**, a black Berkshire with white feet and snout (a pig needs a buddy, a mud puddle to cool off, and turns scraps and whey into the richest manure on the place); **Khaki Campbell ducks** on the pond (280-340 eggs a year, slug patrol, muddy water); **Moth** the tabby, who keeps the real family cat Bigu's habits (out all day hunting, home before dark); **mule deer** in the foothills (a doe in summer, a forked-antler buck in early fall) and at the river; **coyotes** after dark; a **heron**; **beaver** sign. Try Stay and Listen with them.
+
 ## Discovery
 
 Places stay off the map until you notice them. On the Land you start with only the house, the barn and the gate; looking at the hillside shows the deer trail to the foraging hills, the pond shows the fire circle across it, the woodpile leads your nose to the compost, and so on. Indoors, Moth the cat leads you to the craft room, sweeping by the table uncovers the cellar trapdoor, and the pantry is behind a door you have to notice. A dashed chip counts the paths you haven't found yet. (Exits carry `hidden: {by: [hotspot ids], text, if}` in the room JSON.)

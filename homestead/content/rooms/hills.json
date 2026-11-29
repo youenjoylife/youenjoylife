@@ -750,7 +750,43 @@
             ]
           }
         ]
-      }
+      },
+      "art": [
+        {
+          "if": {
+            "all": [
+              {
+                "phaseIs": "Early Fall"
+              },
+              {
+                "notFlag": "deerDown"
+              }
+            ]
+          },
+          "brush": "muledeer",
+          "x": 1440,
+          "y": 560,
+          "s": 1.15,
+          "antlers": true,
+          "flip": true
+        },
+        {
+          "if": {
+            "phaseIs": [
+              "Late Spring",
+              "Early Summer",
+              "High Summer",
+              "Late Summer"
+            ]
+          },
+          "brush": "muledeer",
+          "x": 1450,
+          "y": 575,
+          "s": 0.95,
+          "color": "#9a8468",
+          "flip": true
+        }
+      ]
     }
   ],
   "exits": [

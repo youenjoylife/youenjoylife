@@ -778,3 +778,70 @@ BR.beaversign = (s, r) => {
   for (let i = 0; i < 12; i++) o += `<circle cx="${f1(x - 30 + r() * 60)}" cy="${f1(y + 2 + r() * 8)}" r="${f1(1.5 + r() * 2)}" fill="#e8d0a0"/>`;
   return o;
 };
+// A pig, standing, facing right unless flip. x,y = middle of the body; s scales.
+BR.pig = (s, r) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#e8a8a0'; const dk = shade(c, -0.22), lt = shade(c, 0.25);
+  let o = `<ellipse cx="${f1(x)}" cy="${f1(y + 30 * k)}" rx="${f1(56 * k)}" ry="${f1(7 * k)}" fill="#1e1208" opacity=".25"/>`;
+  const leg = (lx, col) => `<path d="M${f1(lx - 6 * k)} ${f1(y + 10 * k)} l${f1(1 * k)} ${f1(18 * k)} h${f1(10 * k)} l${f1(1 * k)} ${f1(-18 * k)} Z" fill="${col}"/><path d="M${f1(lx - 5 * k)} ${f1(y + 27 * k)} h${f1(4 * k)} l${f1(-1 * k)} ${f1(4 * k)} Z M${f1(lx + 1 * k)} ${f1(y + 27 * k)} h${f1(4 * k)} l${f1(1 * k)} ${f1(4 * k)} Z" fill="#3a2a22"/>`;
+  o += leg(x - 30 * k, dk) + leg(x + 24 * k, dk);
+  o += `<path d="M${f1(x - 54 * k)} ${f1(y - 14 * k)} q${f1(-12 * k)} ${f1(-6 * k)} ${f1(-8 * k)} ${f1(-14 * k)} q${f1(6 * k)} ${f1(-2 * k)} ${f1(4 * k)} ${f1(6 * k)} q${f1(-3 * k)} ${f1(4 * k)} ${f1(-6 * k)} 0" stroke="${dk}" stroke-width="${f1(2.4 * k)}" fill="none" stroke-linecap="round"/>`;
+  o += `<path d="M${f1(x - 54 * k)} ${f1(y)} C${f1(x - 56 * k)} ${f1(y - 34 * k)} ${f1(x + 30 * k)} ${f1(y - 38 * k)} ${f1(x + 44 * k)} ${f1(y - 14 * k)} C${f1(x + 52 * k)} ${f1(y + 4 * k)} ${f1(x + 40 * k)} ${f1(y + 22 * k)} ${f1(x + 14 * k)} ${f1(y + 22 * k)} L${f1(x - 30 * k)} ${f1(y + 22 * k)} C${f1(x - 50 * k)} ${f1(y + 22 * k)} ${f1(x - 54 * k)} ${f1(y + 12 * k)} ${f1(x - 54 * k)} ${f1(y)} Z" fill="${c}" stroke="${shade(c, -0.4)}" stroke-opacity=".35" stroke-width="${f1(1.4 * k)}"/>`;
+  if (s.spots) for (let i = 0; i < 5; i++) o += `<ellipse cx="${f1(x - 30 * k + r() * 60 * k)}" cy="${f1(y - 14 * k + r() * 22 * k)}" rx="${f1((7 + r() * 8) * k)}" ry="${f1((5 + r() * 5) * k)}" fill="${s.spots}" opacity=".85"/>`;
+  if (s.belt) o += `<path d="M${f1(x - 6 * k)} ${f1(y - 30 * k)} q${f1(4 * k)} ${f1(26 * k)} 0 ${f1(52 * k)} h${f1(18 * k)} q${f1(-4 * k)} ${f1(-26 * k)} 0 ${f1(-52 * k)} Z" fill="${s.belt}" opacity=".9"/>`;
+  o += `<path d="M${f1(x - 40 * k)} ${f1(y - 20 * k)} Q${f1(x)} ${f1(y - 34 * k)} ${f1(x + 34 * k)} ${f1(y - 20 * k)}" stroke="${lt}" stroke-width="${f1(3 * k)}" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  for (let i = 0; i < 10; i++) { const bx = x - 40 * k + r() * 80 * k, by = y - 24 * k + r() * 34 * k; o += `<line x1="${f1(bx)}" y1="${f1(by)}" x2="${f1(bx + 2 * k)}" y2="${f1(by + 4 * k)}" stroke="${dk}" stroke-width="${f1(0.8 * k)}" opacity=".5"/>`; }
+  o += leg(x - 20 * k, c) + leg(x + 32 * k, c);
+  // head: heavy jowl, flat snout disc, floppy ear
+  const hx = x + 50 * k, hy = y - 6 * k;
+  o += `<path d="M${f1(hx - 14 * k)} ${f1(hy - 18 * k)} Q${f1(hx + 10 * k)} ${f1(hy - 20 * k)} ${f1(hx + 22 * k)} ${f1(hy - 2 * k)} L${f1(hx + 22 * k)} ${f1(hy + 12 * k)} Q${f1(hx)} ${f1(hy + 22 * k)} ${f1(hx - 16 * k)} ${f1(hy + 14 * k)} Z" fill="${c}"/>`;
+  o += `<ellipse cx="${f1(hx + 24 * k)}" cy="${f1(hy + 5 * k)}" rx="${f1(5 * k)}" ry="${f1(9 * k)}" fill="${mix(c, '#d88a8a', 0.5)}" stroke="${shade(c, -0.35)}" stroke-width="${f1(1 * k)}"/><ellipse cx="${f1(hx + 25 * k)}" cy="${f1(hy + 2 * k)}" rx="${f1(1.3 * k)}" ry="${f1(2 * k)}" fill="#3a2020"/><ellipse cx="${f1(hx + 25 * k)}" cy="${f1(hy + 8 * k)}" rx="${f1(1.3 * k)}" ry="${f1(2 * k)}" fill="#3a2020"/>`;
+  o += `<path d="M${f1(hx + 6 * k)} ${f1(hy + 13 * k)} q${f1(6 * k)} ${f1(3 * k)} ${f1(12 * k)} ${f1(-1 * k)}" stroke="${shade(c, -0.45)}" stroke-width="${f1(1.2 * k)}" fill="none"/><circle cx="${f1(hx + 8 * k)}" cy="${f1(hy - 6 * k)}" r="${f1(2.2 * k)}" fill="#1a1008"/><circle cx="${f1(hx + 8.6 * k)}" cy="${f1(hy - 6.6 * k)}" r="${f1(0.7 * k)}" fill="#fff"/>`;
+  o += `<path d="M${f1(hx - 6 * k)} ${f1(hy - 16 * k)} q${f1(10 * k)} ${f1(-14 * k)} ${f1(20 * k)} ${f1(-6 * k)} q${f1(-2 * k)} ${f1(12 * k)} ${f1(-8 * k)} ${f1(16 * k)} Z" fill="${dk}"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// A cat curled asleep, tail wrapped round, one ear turned toward you.
+BR.cat = (s, r) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#8a8a90'; const dk = shade(c, -0.3), lt = shade(c, 0.3);
+  let o = `<ellipse cx="${f1(x)}" cy="${f1(y + 18 * k)}" rx="${f1(52 * k)}" ry="${f1(6 * k)}" fill="#1e1208" opacity=".22"/>`;
+  o += `<path d="M${f1(x - 46 * k)} ${f1(y + 16 * k)} C${f1(x - 54 * k)} ${f1(y - 20 * k)} ${f1(x + 10 * k)} ${f1(y - 34 * k)} ${f1(x + 34 * k)} ${f1(y - 8 * k)} C${f1(x + 44 * k)} ${f1(y + 4 * k)} ${f1(x + 40 * k)} ${f1(y + 18 * k)} ${f1(x + 30 * k)} ${f1(y + 18 * k)} Z" fill="${c}"/>`;
+  for (let i = 0; i < 6; i++) { const a = -2.7 + i * 0.4; o += `<path d="M${f1(x - 6 * k + Math.cos(a) * 30 * k)} ${f1(y + 6 * k + Math.sin(a) * 20 * k)} q${f1(-Math.cos(a) * 4 * k)} ${f1(-Math.sin(a) * 3 * k)} ${f1(-Math.cos(a) * 9 * k)} ${f1(-Math.sin(a) * 8 * k)}" stroke="${dk}" stroke-width="${f1(3 * k)}" fill="none" stroke-linecap="round" opacity=".55"/>`; }
+  o += `<path d="M${f1(x - 44 * k)} ${f1(y + 14 * k)} Q${f1(x - 10 * k)} ${f1(y + 28 * k)} ${f1(x + 26 * k)} ${f1(y + 16 * k)}" stroke="${c}" stroke-width="${f1(9 * k)}" fill="none" stroke-linecap="round"/><path d="M${f1(x + 14 * k)} ${f1(y + 18 * k)} q${f1(8 * k)} ${f1(-1 * k)} ${f1(12 * k)} ${f1(-2 * k)}" stroke="${dk}" stroke-width="${f1(9 * k)}" stroke-linecap="round"/>`;
+  const hx = x + 30 * k, hy = y + 2 * k;
+  o += `<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(16 * k)}" ry="${f1(13 * k)}" fill="${c}"/>`;
+  o += `<path d="M${f1(hx - 13 * k)} ${f1(hy - 6 * k)} l${f1(2 * k)} ${f1(-16 * k)} l${f1(9 * k)} ${f1(10 * k)} Z" fill="${c}"/><path d="M${f1(hx + 4 * k)} ${f1(hy - 11 * k)} l${f1(10 * k)} ${f1(-12 * k)} l${f1(3 * k)} ${f1(16 * k)} Z" fill="${c}"/><path d="M${f1(hx - 10 * k)} ${f1(hy - 8 * k)} l${f1(1.5 * k)} ${f1(-9 * k)} l${f1(4 * k)} ${f1(5 * k)} Z" fill="#d8a0a0"/>`;
+  o += `<path d="M${f1(hx - 9 * k)} ${f1(hy - 1 * k)} q${f1(4 * k)} ${f1(3 * k)} ${f1(7 * k)} 0 M${f1(hx + 2 * k)} ${f1(hy - 1 * k)} q${f1(4 * k)} ${f1(3 * k)} ${f1(7 * k)} 0" stroke="#2a2a2a" stroke-width="${f1(1.4 * k)}" fill="none"/>`;
+  o += `<path d="M${f1(hx - 1 * k)} ${f1(hy + 4 * k)} l${f1(2 * k)} ${f1(2 * k)} l${f1(2 * k)} ${f1(-2 * k)} Z" fill="#c88a8a"/>`;
+  for (const d of [-1, 1]) o += `<path d="M${f1(hx + d * 5 * k)} ${f1(hy + 6 * k)} l${f1(d * 16 * k)} ${f1(-2 * k)} M${f1(hx + d * 5 * k)} ${f1(hy + 7 * k)} l${f1(d * 15 * k)} ${f1(3 * k)}" stroke="${lt}" stroke-width="${f1(0.8 * k)}" opacity=".8"/>`;
+  for (let i = 0; i < 3; i++) o += `<path d="M${f1(hx - 6 * k + i * 4 * k)} ${f1(hy - 12 * k)} l${f1(1 * k)} ${f1(5 * k)}" stroke="${dk}" stroke-width="${f1(1.6 * k)}"/>`;
+  return o;
+};
+// A mule deer: big ears, white rump, black-tipped tail; a forked-antler buck if antlers.
+BR.muledeer = (s) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#8a7660'; const dk = shade(c, -0.3), belly = '#e8e0d0';
+  let o = `<ellipse cx="${f1(x)}" cy="${f1(y + 72 * k)}" rx="${f1(50 * k)}" ry="${f1(6 * k)}" fill="#1e1208" opacity=".2"/>`;
+  const leg = (lx, col, bend) => `<path d="M${f1(lx - 4 * k)} ${f1(y + 10 * k)} L${f1(lx - 3 * k + bend)} ${f1(y + 40 * k)} L${f1(lx - 2 * k)} ${f1(y + 70 * k)} L${f1(lx + 2 * k)} ${f1(y + 70 * k)} L${f1(lx + 3 * k + bend)} ${f1(y + 40 * k)} L${f1(lx + 5 * k)} ${f1(y + 10 * k)} Z" fill="${col}"/><path d="M${f1(lx - 3 * k)} ${f1(y + 68 * k)} h${f1(6 * k)} l${f1(1 * k)} ${f1(4 * k)} h${f1(-8 * k)} Z" fill="#2a2018"/>`;
+  o += leg(x - 30 * k, dk, -2 * k) + leg(x + 24 * k, dk, 2 * k);
+  o += `<path d="M${f1(x - 44 * k)} ${f1(y)} C${f1(x - 46 * k)} ${f1(y - 22 * k)} ${f1(x + 30 * k)} ${f1(y - 26 * k)} ${f1(x + 40 * k)} ${f1(y - 10 * k)} C${f1(x + 46 * k)} ${f1(y + 4 * k)} ${f1(x + 36 * k)} ${f1(y + 16 * k)} ${f1(x + 20 * k)} ${f1(y + 16 * k)} L${f1(x - 30 * k)} ${f1(y + 16 * k)} C${f1(x - 44 * k)} ${f1(y + 14 * k)} ${f1(x - 45 * k)} ${f1(y + 8 * k)} ${f1(x - 44 * k)} ${f1(y)} Z" fill="${c}"/>`;
+  o += `<path d="M${f1(x - 26 * k)} ${f1(y + 14 * k)} Q${f1(x)} ${f1(y + 20 * k)} ${f1(x + 26 * k)} ${f1(y + 12 * k)} Q${f1(x)} ${f1(y + 8 * k)} ${f1(x - 26 * k)} ${f1(y + 14 * k)} Z" fill="${belly}" opacity=".7"/>`;
+  o += `<ellipse cx="${f1(x - 40 * k)}" cy="${f1(y - 2 * k)}" rx="${f1(9 * k)}" ry="${f1(12 * k)}" fill="#f2ece0"/><path d="M${f1(x - 46 * k)} ${f1(y - 10 * k)} q${f1(-4 * k)} ${f1(8 * k)} ${f1(-1 * k)} ${f1(16 * k)}" stroke="#2a2018" stroke-width="${f1(4 * k)}" stroke-linecap="round" fill="none"/><path d="M${f1(x - 46 * k)} ${f1(y - 10 * k)} q${f1(-3 * k)} ${f1(6 * k)} ${f1(-1.5 * k)} ${f1(9 * k)}" stroke="#f2ece0" stroke-width="${f1(3.5 * k)}" stroke-linecap="round" fill="none"/>`;
+  o += leg(x - 20 * k, c, -1 * k) + leg(x + 32 * k, c, 1 * k);
+  const hx = x + 50 * k, hy = y - 40 * k;
+  o += `<path d="M${f1(x + 24 * k)} ${f1(y - 14 * k)} Q${f1(x + 36 * k)} ${f1(y - 40 * k)} ${f1(hx - 6 * k)} ${f1(hy - 2 * k)} L${f1(hx + 4 * k)} ${f1(hy + 10 * k)} Q${f1(x + 46 * k)} ${f1(y - 6 * k)} ${f1(x + 38 * k)} ${f1(y + 4 * k)} Z" fill="${c}"/>`;
+  o += `<path d="M${f1(hx - 8 * k)} ${f1(hy - 4 * k)} q${f1(12 * k)} ${f1(-8 * k)} ${f1(20 * k)} ${f1(2 * k)} l${f1(8 * k)} ${f1(10 * k)} q${f1(-2 * k)} ${f1(5 * k)} ${f1(-8 * k)} ${f1(5 * k)} q${f1(-12 * k)} ${f1(-2 * k)} ${f1(-20 * k)} ${f1(-6 * k)} Z" fill="${c}"/>`;
+  o += `<circle cx="${f1(hx + 19 * k)}" cy="${f1(hy + 9 * k)}" r="${f1(2.6 * k)}" fill="#1a1008"/><path d="M${f1(hx + 8 * k)} ${f1(hy + 8 * k)} q${f1(6 * k)} ${f1(6 * k)} ${f1(12 * k)} ${f1(3 * k)}" stroke="#f2ece0" stroke-width="${f1(2.5 * k)}" fill="none"/><circle cx="${f1(hx + 4 * k)}" cy="${f1(hy - 2 * k)}" r="${f1(1.8 * k)}" fill="#1a1008"/>`;
+  // the big mule ears
+  o += `<path d="M${f1(hx - 6 * k)} ${f1(hy - 6 * k)} q${f1(-14 * k)} ${f1(-12 * k)} ${f1(-26 * k)} ${f1(-8 * k)} q${f1(10 * k)} ${f1(10 * k)} ${f1(24 * k)} ${f1(12 * k)} Z" fill="${c}"/><path d="M${f1(hx - 4 * k)} ${f1(hy - 8 * k)} q${f1(-2 * k)} ${f1(-18 * k)} ${f1(-12 * k)} ${f1(-26 * k)} q${f1(-2 * k)} ${f1(14 * k)} ${f1(10 * k)} ${f1(24 * k)} Z" fill="${shade(c, 0.1)}"/><path d="M${f1(hx - 8 * k)} ${f1(hy - 12 * k)} q${f1(-1 * k)} ${f1(-10 * k)} ${f1(-6 * k)} ${f1(-16 * k)}" stroke="#e8d8c8" stroke-width="${f1(2 * k)}" fill="none"/>`;
+  if (s.antlers) { const a = (dx, dy) => `${f1(hx + dx * k)} ${f1(hy + dy * k)}`; o += `<path d="M${a(-2, -10)} Q${a(-12, -30)} ${a(-4, -44)} M${a(-6, -28)} Q${a(-20, -36)} ${a(-24, -50)} M${a(-4, -44)} l${f1(-6 * k)} ${f1(-10 * k)} M${a(-4, -44)} l${f1(6 * k)} ${f1(-10 * k)} M${a(-24, -50)} l${f1(-4 * k)} ${f1(-10 * k)} M${a(-24, -50)} l${f1(6 * k)} ${f1(-8 * k)}" stroke="#c8b898" stroke-width="${f1(3 * k)}" fill="none" stroke-linecap="round"/>`; }
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// A Khaki Campbell duck swimming (or standing if s.stand). Drakes have a dark bronze-green head.
+BR.duck = (s) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#b89a6a'; const dk = shade(c, -0.25); const head = s.drake ? '#3a4a3a' : shade(c, -0.1);
+  let o = s.stand ? `<ellipse cx="${x}" cy="${f1(y + 16 * k)}" rx="${f1(18 * k)}" ry="${f1(3 * k)}" fill="#1e1208" opacity=".22"/><path d="M${f1(x - 4 * k)} ${f1(y + 6 * k)} v${f1(9 * k)} l${f1(5 * k)} ${f1(1 * k)} M${f1(x + 4 * k)} ${f1(y + 6 * k)} v${f1(9 * k)} l${f1(5 * k)} ${f1(1 * k)}" stroke="#d8902a" stroke-width="${f1(2.2 * k)}" fill="none"/>`
+    : `<ellipse cx="${x}" cy="${f1(y + 6 * k)}" rx="${f1(26 * k)}" ry="${f1(4 * k)}" fill="#e8f4f8" opacity=".35"/>`;
+  o += `<path d="M${f1(x - 22 * k)} ${f1(y - 6 * k)} q${f1(-6 * k)} ${f1(-6 * k)} ${f1(-2 * k)} ${f1(-10 * k)} q${f1(10 * k)} ${f1(-4 * k)} ${f1(30 * k)} ${f1(-2 * k)} q${f1(14 * k)} ${f1(4 * k)} ${f1(12 * k)} ${f1(14 * k)} q${f1(-2 * k)} ${f1(10 * k)} ${f1(-18 * k)} ${f1(10 * k)} q${f1(-18 * k)} 0 ${f1(-22 * k)} ${f1(-12 * k)} Z" fill="${c}"/>`;
+  o += `<path d="M${f1(x - 10 * k)} ${f1(y - 10 * k)} q${f1(12 * k)} ${f1(-2 * k)} ${f1(20 * k)} ${f1(6 * k)} q${f1(-10 * k)} ${f1(6 * k)} ${f1(-22 * k)} ${f1(2 * k)} Z" fill="${dk}"/>`;
+  o += `<path d="M${f1(x + 14 * k)} ${f1(y - 6 * k)} q${f1(2 * k)} ${f1(-12 * k)} ${f1(4 * k)} ${f1(-18 * k)}" stroke="${head}" stroke-width="${f1(7 * k)}" stroke-linecap="round" fill="none"/>`;
+  o += `<ellipse cx="${f1(x + 19 * k)}" cy="${f1(y - 26 * k)}" rx="${f1(7 * k)}" ry="${f1(6 * k)}" fill="${head}"/><path d="M${f1(x + 25 * k)} ${f1(y - 27 * k)} q${f1(8 * k)} ${f1(1 * k)} ${f1(10 * k)} ${f1(4 * k)} q${f1(-6 * k)} ${f1(2 * k)} ${f1(-10 * k)} 0 Z" fill="${s.drake ? '#6a8a4a' : '#3a3a30'}"/><circle cx="${f1(x + 21 * k)}" cy="${f1(y - 28 * k)}" r="${f1(1.3 * k)}" fill="#1a1008"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};

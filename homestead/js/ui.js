@@ -57,14 +57,14 @@ function render() {
   const url = r.image ? r.image : sceneImage(shapes);
   if (url) img.src = url;
   img.alt = r.name;
-  const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
+  const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
   $('#hotlayer').innerHTML = hs + marks;
   lifeLayer(r);
   sceneCard(r);
   game.classList.toggle('micro', !!r.micro);
   [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
   const bl = $('#being'); if (bl) bl.textContent = being();
-  if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); }
+  if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
@@ -230,11 +230,15 @@ function sceneTap(e, hsId) {
   clearTimeout(TAP.timer);
   if (dbl) { const id = hsId || TAP.id; TAP.t = 0; TAP.id = null; const l = toLocal(e.clientX, e.clientY); return openRing(l.x, l.y, id); }
   if (hsId && !ringOpen()) ripple(e.clientX, e.clientY, hsId);
+  if (!hsId) litMarks(3500);
   const wasOpen = ringOpen();
   closeRing();
   TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
   if (hsId && !wasOpen) TAP.timer = setTimeout(() => { TAP.t = 0; actHotspot(hsId); }, DOUBLE_MS - 40);
 }
+// Markers light up (with names) for a few seconds, then fade to faint rings.
+let LIT_T = null;
+function litMarks(ms) { const sc = $('#scene'); if (!sc) return; sc.classList.add('marks-lit'); clearTimeout(LIT_T); LIT_T = setTimeout(() => sc.classList.remove('marks-lit'), ms); }
 function ringOpen() { const r = $('#ring'); return r && !r.hidden; }
 function closeRing() { const r = $('#ring'); if (r && !r.hidden) { r.hidden = true; r.innerHTML = ''; } }
 function openRing(cx, cy, hsId, sub) {
@@ -351,7 +355,7 @@ function setFull(on, auto) {
   hudClasses();
   FOLD.sig = ''; if (G.S && G.S.started) textFold(!!G.ui.choice);
   requestAnimationFrame(() => { zoomReset(); setTimeout(zoomReset, 250); });
-  if (on) toast(sideways() ? 'Turn your phone sideways. Drag to look around, double-tap anything for actions.' : (innerWidth < innerHeight ? 'Drag to look around. Double-tap for actions.' : 'Drag to look around, pinch to zoom. Double-tap anything for actions.'));
+  if (on) toast(sideways() ? 'Turn your phone sideways. Drag to look around, double-tap anything for actions.' : (innerWidth < innerHeight ? 'Drag to look around. Double-tap for actions.' : 'Drag to look around, pinch to zoom. Double-tap anything for actions. Tap open ground to show what you can touch.'));
 }
 // A phone held sideways goes straight into the full-screen farm (unless you left it).
 function autoLandscape() {

@@ -383,17 +383,21 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
   -webkit-tap-highlight-color: transparent;
 }
 #hotlayer .mk i {
-  width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fffaf0 0 35%, rgba(255, 236, 190, .85) 36% 60%, rgba(255, 220, 150, 0) 61%);
-  box-shadow: 0 0 0 2px rgba(255, 248, 230, .7), 0 0 12px 3px rgba(255, 214, 130, .55); animation: mkpulse 2.6s ease-in-out infinite;
+  width: 13px; height: 13px; border-radius: 50%; background: transparent; box-sizing: border-box;
+  border: 1.6px solid rgba(255, 250, 236, .95); box-shadow: 0 0 0 1px rgba(30, 22, 14, .35), 0 0 6px 1px rgba(255, 226, 160, .45);
+  opacity: .32; transform: scale(.8); transition: opacity .6s ease, transform .6s ease;
+  animation: mktwinkle 5.2s ease-in-out infinite; animation-delay: var(--dl, 0s);
 }
 #hotlayer .mk span {
-  position: absolute; top: 34px; left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  position: absolute; top: 30px; left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none;
   font: 600 11px/1 var(--font-display); color: #fff8ea; background: rgba(40, 30, 20, .62); padding: 3px 7px; border-radius: 999px;
-  opacity: 0; transition: opacity .2s;
+  opacity: 0; transition: opacity .4s;
 }
-#scene.roomy #hotlayer .mk span, #hotlayer .mk:hover span, #hotlayer .mk:focus span { opacity: 1; }
-#hotlayer .mk:hover i { animation-duration: .9s; }
-@keyframes mkpulse { 0%, 100% { transform: scale(.85); opacity: .75; } 50% { transform: scale(1.15); opacity: 1; } }
+#scene.marks-lit #hotlayer .mk i { opacity: 1; transform: scale(1); }
+#scene.marks-lit.roomy #hotlayer .mk span, #hotlayer .mk:hover span, #hotlayer .mk:focus span { opacity: 1; }
+#hotlayer .mk:hover i { opacity: 1; transform: scale(1.1); }
+/* a brief sparkle now and then, so things catch your eye without covering them */
+@keyframes mktwinkle { 0%, 82%, 100% { box-shadow: 0 0 0 1px rgba(30, 22, 14, .35), 0 0 6px 1px rgba(255, 226, 160, .45); } 90% { box-shadow: 0 0 0 1px rgba(30, 22, 14, .2), 0 0 14px 4px rgba(255, 236, 190, .85); } }
 #game.asking #hotlayer .mk { opacity: .3; }
 
 /* what you tapped */

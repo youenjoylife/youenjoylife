@@ -1053,7 +1053,7 @@
             "text": "Splitting and stacking a winter's wood goes twice as fast with two."
           },
           {
-            "text": "You and {friend} spend long days on it: bucking the fallen pine, splitting, stacking on rails off the ground, bark side up on top, open to the wind so it can season. Two full rows.",
+            "text": "You and {friend} spend long days on it: bucking the deadfall scrub oak, splitting, stacking on rails off the ground, bark side up on top, open to the wind so it can season. Two full rows.",
             "do": [
               {
                 "set": "woodStacked"
@@ -1410,6 +1410,18 @@
           "northfield"
         ],
         "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range."
+      }
+    },
+    {
+      "to": "river",
+      "label": "Down to the river",
+      "hidden": {
+        "by": [
+          "headgate",
+          "pond",
+          "ditchbank"
+        ],
+        "text": "The ditch water comes from somewhere. Follow it down past the headgate and you hear it before you see it: a river along the bottom of the property."
       }
     },
     {

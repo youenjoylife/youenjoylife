@@ -521,7 +521,7 @@
             ]
           },
           {
-            "text": "You and {friend} skin and quarter the deer. The meat is wrapped for the cellar, one haunch set aside whole for dry curing, the hide salted for later, and the fat saved for tallow.",
+            "text": "You and {friend} skin and quarter the deer. The meat is wrapped for the cellar, one haunch set aside whole for dry curing, the hide fleshed right away, before it can turn, and the fat saved for tallow.",
             "do": [
               {
                 "unset": [
@@ -727,7 +727,7 @@
     },
     {
       "id": "hidepile",
-      "name": "Salted Hide",
+      "name": "Fleshed Hide",
       "rect": [
         60,
         420,
@@ -735,9 +735,9 @@
         340
       ],
       "actions": {
-        "look": "The deer hide, salted and folded, waiting for the craft room.",
+        "look": "The deer hide, fleshed and rolled, waiting for the craft room. Hides don't wait long.",
         "take": {
-          "text": "You heft the salted hide.",
+          "text": "You heft the fleshed hide.",
           "do": [
             {
               "give": "hide"

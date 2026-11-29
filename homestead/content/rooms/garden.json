@@ -1589,7 +1589,7 @@
           },
           {
             "with": "compost_bucket",
-            "text": "You spread the finished compost over the beds and work it into the top of the soil. Dark on pale.",
+            "text": "You lay the finished compost over the beds, an inch or two on the surface. You don't till it in: the worms take it down. Dark on pale.",
             "do": [
               {
                 "set": "bedsAmended"
@@ -2285,7 +2285,7 @@
           },
           {
             "with": "onions",
-            "text": "You hang the onions in loose bunches to dry and cure.",
+            "text": "You lay the onions out in the shade where the air moves, two or three weeks, until the necks are dry and the skins rustle. Then you braid them.",
             "do": [
               {
                 "take": "onions"
@@ -2462,7 +2462,7 @@
             "text": "Thunderheads stacking over the peaks in the afternoon. This is hail country. You glance at your tomatoes."
           },
           {
-            "text": "Big sky over the foothills. Zone 5b, about 5,300 feet: frost until late May, frost again in early October, hail in summer, chinook winds in winter.",
+            "text": "Big sky over the foothills. Zone 5b, 5,000 to 6,000 feet: last frost around May 10 to 20 (it can sneak into June), first frost October 5 to 15, hail in summer, chinook winds in spring and fall.",
             "do": [
               {
                 "skill": "site"
@@ -2855,7 +2855,7 @@
       "text": "\"Potatoes need curing before they go anywhere. Brush, don't wash. Warm, humid, dark. Ten to fourteen days.\""
     },
     {
-      "text": "\"Squash and onions come in before the hard freeze. The onions want drying first.\""
+      "text": "\"The squash has to come in before the hard freeze, then cure somewhere warm. The onions come up from August, when the tops flop, and cure in the shade.\""
     }
   ],
   "ambient": [

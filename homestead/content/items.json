@@ -1281,6 +1281,51 @@
         ],
         "eat": "Raw? Emma would. You'd rather put it by properly first."
       }
+    },
+    "nettles": {
+      "name": "Stinging Nettles",
+      "look": "An armful of stinging nettles. Food, medicine, and the plant path to cheese: simmered in a little water and strained, the green liquid sets milk.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#4a7a2a",
+        "color2": "#6a9a3a"
+      },
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "room": [
+                "kitchen",
+                "dairy"
+              ]
+            },
+            "text": "You simmer the nettles in a small amount of water until they wilt, then strain. A jar of dark green liquid: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd. Not as firm as animal rennet, but it's all from the land.",
+            "do": [
+              {
+                "swap": [
+                  "nettles",
+                  "nettle_rennet"
+                ]
+              },
+              {
+                "skill": "rennet"
+              }
+            ]
+          },
+          {
+            "text": "Nettles want a pot of water and a fire: the kitchen, or the dairy."
+          }
+        ],
+        "eat": "Raw? Not unless you like a stinging tongue. Cooked, they're one of the best greens there is."
+      }
+    },
+    "nettle_rennet": {
+      "name": "Nettle Rennet",
+      "look": "Dark green nettle liquid. About 2 tablespoons per gallon sets a soft curd: the plant-based path to cheese.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#5a8a3a"
+      }
     }
   },
   "recipes": [],

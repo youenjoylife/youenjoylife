@@ -2091,7 +2091,7 @@
             "text": "You need salt."
           },
           {
-            "text": "You chop a string of chiles, wear gloves you should have worn sooner, pack them into a small crock with salt until they weep their own brine, and weight them under it. Wild bacteria will do the rest. Nothing added. Nothing needed.",
+            "text": "You chop a string of chiles, wear gloves you should have worn sooner, cover them in a 2% brine in a small crock and weight them under it. Two or three weeks, then blend. Wild bacteria will do the rest. Nothing added. Nothing needed.",
             "do": [
               {
                 "set": "chileStarted"
@@ -2287,7 +2287,7 @@
             "if": {
               "notFlag": "vinegarStarted"
             },
-            "text": "You pack apple scraps and windfalls into the crock, cover them with water and a splash of the old vinegar with its mother, and tie a cloth over the top. Wild yeast will turn the sugar to alcohol, then the vinegar bacteria will turn that to vinegar.",
+            "text": "You pack apple scraps and windfalls into the crock, cover them with water sweetened a little, a tablespoon of honey to the cup, add a splash of the old vinegar with its mother, and tie a cloth over the top. Four to six weeks, stirring now and then. Wild yeast will turn the sugar to alcohol, then the vinegar bacteria will turn that to vinegar.",
             "do": [
               {
                 "take": "scraps"

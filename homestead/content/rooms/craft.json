@@ -478,7 +478,7 @@
         "use": [
           {
             "with": "cured_onions",
-            "text": "You simmer the papery onion skins in water. The water turns gold, then rust. In goes the wool. It comes out the color of the hills in early fall. {Friend} insists on a scarf.",
+            "text": "You simmer the papery onion skins in water. The water turns gold, then rust. In goes the wool, mordanted first with alum so the color holds. It comes out the color of the hills in early fall. {Friend} insists on a scarf.",
             "do": [
               {
                 "meter": {
@@ -520,7 +520,7 @@
             "text": "You need lye water and tallow."
           },
           {
-            "text": "Gloves on, slowly, away from your face. Lye water into melted tallow, stirred until it thickens, then into the mold. It'll cure for weeks before it's gentle on skin.",
+            "text": "Gloves on, slowly, away from your face. Lye water into melted tallow, stirred until it thickens, then into the mold. It cures four to six weeks. Ash-lye soap stays soft: better for laundry than for skin.",
             "do": [
               {
                 "take": [

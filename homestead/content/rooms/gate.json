@@ -699,9 +699,30 @@
           },
           {
             "if": {
-              "has": "key"
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
             },
-            "text": "You'll need to use the key on the padlock first."
+            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen"
+                ]
+              },
+              {
+                "nameFriend": true
+              }
+            ]
           },
           {
             "text": "The padlock holds. It has had years of practice."
@@ -729,7 +750,34 @@
             "if": {
               "notFlag": "unlocked"
             },
-            "text": "The key turns stiffly, then all at once. The padlock drops open in your hand. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen"
+                ]
+              },
+              {
+                "nameFriend": true
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
             "do": [
               {
                 "take": "key"
@@ -883,10 +931,10 @@
       "id": "key",
       "name": "Iron Key",
       "rect": [
-        1160,
-        450,
-        90,
-        40
+        1120,
+        430,
+        170,
+        90
       ],
       "if": {
         "all": [
@@ -960,7 +1008,7 @@
       ],
       "actions": {
         "look": {
-          "text": "The foothills roll up toward the high country, with the tilted red slabs of the Flatirons off to the south. Zone 5b, about 5,300 feet. Frost hangs on here until late May and comes back in early October. Hail in summer. Chinook winds that can strip a roof. A short season, and a generous one if you work with it.",
+          "text": "The foothills roll up toward the high country, with the tilted red slabs of the Flatirons off to the south. Zone 5b, 5,000 to 6,000 feet. Frost hangs on to mid-May, sometimes into June, and comes back in early October. Hail in summer. Chinook winds that can strip a roof. A short season, and a generous one if you work with it.",
           "do": [
             {
               "skill": "site"

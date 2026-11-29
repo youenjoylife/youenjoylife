@@ -52,7 +52,7 @@ function render() {
   // verbs
   $('#verbs').innerHTML = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act).map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
 
-  // inventory: 12 slots, heavy items span two
+  // inventory: config.inventorySlots, heavy items span two
   let used = 0;
   let inv = S.inv.map((id) => {
     const it = item(id); const size = it.size || 1; used += size;
@@ -371,7 +371,7 @@ function ripple(cx, cy, id) {
 /* ---------- a living layer over the painting: clouds, pollen, dust, firelight ---------- */
 function lifeLayer(r) {
   const el = $('#life'); if (!el) return;
-  const key = r.id + ':' + (G.S.act || 1) + ':' + phaseIndex();
+  const key = r.id + ':' + (G.S.act || 1) + ':' + phaseIndex() + ':' + (G.S.flags.stoveLit ? 1 : 0) + (G.S.flags.fireMade ? 1 : 0);
   if (el.dataset.key === key) return;
   el.dataset.key = key;
   let seed = 0; for (const ch of r.id) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
@@ -395,7 +395,37 @@ function lifeLayer(r) {
     if (amb.includes('fire')) html += '<i class="lf fireglow"></i>';
     if (amb.includes('aura') || (G.S.act || 1) >= 4) for (let i = 0; i < 10; i++) html += `<i class="lf spark" style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 90).toFixed(1)}%;--d:${(3 + rnd() * 4).toFixed(1)}s;--dl:-${(rnd() * 7).toFixed(1)}s"></i>`;
   }
+  if (!r.micro) html += motion(r, rnd, sky, amb);
   el.innerHTML = html;
+}
+// Simple movement over the painting: birds, butterflies, swaying grass, ripples, smoke, embers.
+function motion(r, rnd, sky, amb) {
+  const p = phaseIndex(); const F = G.S.flags; let o = '';
+  const pct = (x, y) => `left:${(x / 15.36).toFixed(2)}%;top:${(y / 10.24).toFixed(2)}%`;
+  if (sky) {
+    const nb = p === 5 ? 1 : 3;
+    for (let i = 0; i < nb; i++) o += `<i class="lf bird" style="top:${(6 + rnd() * 18).toFixed(1)}%;--d:${(26 + rnd() * 20).toFixed(0)}s;--dl:-${(rnd() * 40).toFixed(0)}s;--s:${(0.7 + rnd() * 0.6).toFixed(2)}"><svg viewBox="0 0 24 10"><path d="M1 6 Q6 0 12 6 Q18 0 23 6" /></svg></i>`;
+    if (p >= 1 && p <= 3) for (let i = 0; i < 3; i++) o += `<i class="lf fly" style="left:${(10 + rnd() * 80).toFixed(1)}%;top:${(55 + rnd() * 30).toFixed(1)}%;--d:${(9 + rnd() * 8).toFixed(1)}s;--dl:-${(rnd() * 12).toFixed(1)}s"><svg viewBox="0 0 20 14"><g class="w"><path d="M10 7 Q2 -2 1 6 Q3 11 10 8Z" fill="${['#f0c040', '#f4f0e8', '#e88a3a'][i % 3]}"/><path d="M10 7 Q18 -2 19 6 Q17 11 10 8Z" fill="${['#e8b030', '#e8e4dc', '#d87a2a'][i % 3]}"/></g></svg></i>`;
+    // swaying grass along the bottom edge
+    const gc = ['#6a8a3a', '#7a8a3a', '#8a8a3a', '#9a8a42', '#9a7a42', '#9a9a8a'][p];
+    let blades = '';
+    for (let i = 0; i < 26; i++) { const x = rnd() * 1536, h = 28 + rnd() * 40, y = 1024 - rnd() * 30; blades += `<path class="sway" style="--d:${(2.6 + rnd() * 2).toFixed(1)}s;--dl:-${(rnd() * 4).toFixed(1)}s" d="M${x.toFixed(0)} ${y.toFixed(0)} q${(rnd() * 10 - 5).toFixed(0)} ${(-h / 2).toFixed(0)} ${(rnd() * 16 - 8).toFixed(0)} ${(-h).toFixed(0)}" stroke="${gc}" stroke-width="${(2.5 + rnd() * 2).toFixed(1)}" fill="none" stroke-linecap="round"/>`; }
+    o += `<svg class="lf grassfg" viewBox="0 0 1536 1024" preserveAspectRatio="none">${blades}</svg>`;
+  }
+  (r.art || []).forEach((a) => {
+    if (a.brush === 'water' && a.ellipse) { const [cx, cy, rx, ry] = a.ellipse; for (let i = 0; i < 2; i++) o += `<i class="lf ripple" style="${pct(cx + (rnd() - 0.5) * rx, cy + (rnd() - 0.3) * ry * 0.6)};--d:${(4 + rnd() * 3).toFixed(1)}s;--dl:-${(rnd() * 6).toFixed(1)}s"></i>`; }
+    if (a.brush === 'river' && a.pts) {
+      const P = a.pts;
+      for (let i = 0; i < 14; i++) { const j = Math.floor(rnd() * (P.length - 1)); const off = (rnd() - 0.5) * (a.w || 120) * 0.7; const [x0, y0] = P[j], [x1, y1] = P[j + 1];
+        o += `<i class="lf flow" style="--x0:${(x0 / 15.36).toFixed(2)}%;--y0:${((y0 + off) / 10.24).toFixed(2)}%;--x1:${(x1 / 15.36).toFixed(2)}%;--y1:${((y1 + off) / 10.24).toFixed(2)}%;--d:${(5 + rnd() * 4).toFixed(1)}s;--dl:-${(rnd() * 9).toFixed(1)}s"></i>`; }
+      if (p >= 1 && p <= 3) for (let i = 0; i < 2; i++) o += `<i class="lf dragon" style="${pct(300 + rnd() * 900, (P[1] || P[0])[1] - 70)};--d:${(6 + rnd() * 5).toFixed(1)}s;--dl:-${(rnd() * 6).toFixed(1)}s"><svg viewBox="0 0 30 12"><path d="M2 6 H22" stroke="#2a6a8a" stroke-width="2.5" stroke-linecap="round"/><g class="w"><ellipse cx="14" cy="3" rx="8" ry="2.4" fill="#d8eef8" opacity=".8"/><ellipse cx="14" cy="9" rx="8" ry="2.4" fill="#d8eef8" opacity=".8"/></g></svg></i>`;
+    }
+    if (a.brush === 'building' && a.chimney && F.stoveLit) { const cx = a.x + a.w * 0.76, cy = a.y - a.h * 0.45 * 0.9; for (let i = 0; i < 4; i++) o += `<i class="lf puff" style="${pct(cx, cy)};--d:6s;--dl:-${(i * 1.5).toFixed(1)}s"></i>`; }
+  });
+  if (r.wildlife && p < 5) o += `<i class="lf deer" style="top:${r.wildlife.y}%;--d:70s;--dl:-${(rnd() * 70).toFixed(0)}s"><svg viewBox="0 0 60 50"><g fill="#7a5a3a"><ellipse cx="28" cy="22" rx="16" ry="8"/><rect x="16" y="26" width="3" height="18"/><rect x="22" y="26" width="3" height="18"/><rect x="34" y="26" width="3" height="18"/><rect x="39" y="26" width="3" height="18"/><path d="M40 18 L48 6 L52 8 L46 20 Z"/><ellipse cx="51" cy="7" rx="5" ry="3.5"/><path d="M48 3 l-2 -4 M50 3 l1 -4" stroke="#7a5a3a" stroke-width="1.5"/></g><path d="M12 18 q-4 -2 -3 2" stroke="#e8e0d0" stroke-width="3" fill="none"/></svg></i>`;
+  if (r.id === 'fire' && (F.fireMade || F.nightVigil)) for (let i = 0; i < 12; i++) o += `<i class="lf ember" style="${pct(700 + rnd() * 140, 700)};--d:${(2.5 + rnd() * 2.5).toFixed(1)}s;--dl:-${(rnd() * 5).toFixed(1)}s;--dx:${(rnd() * 60 - 30).toFixed(0)}px"></i>`;
+  if (r.id === 'kitchen' && F.stoveLit) for (let i = 0; i < 4; i++) o += `<i class="lf ember" style="${pct(180 + rnd() * 50, 640)};--d:${(1.6 + rnd()).toFixed(1)}s;--dl:-${(rnd() * 3).toFixed(1)}s;--dx:${(rnd() * 16 - 8).toFixed(0)}px"></i>`;
+  return o;
 }
 
 // On touch screens in full screen, the story text folds to a slim strip after a moment.
@@ -451,6 +481,10 @@ function glyph(it) {
   }[g.shape] || `<circle cx="24" cy="24" r="14" fill="${c}"/>`;
   return `<svg viewBox="0 0 48 48" class="glyph">${body}</svg>`;
 }
+function bookRef(ref) {
+  // "Part Three: ..." is Book 1; "Book 2: ..." is the fermenting book.
+  return String(ref).replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
+}
 function meterIcon(k) {
   return { food: '<svg viewBox="0 0 24 24"><path d="M5 9h14l-2 11H7z" fill="currentColor"/><path d="M8 9c0-3 8-3 8 0" stroke="currentColor" fill="none" stroke-width="2"/></svg>',
     water: '<svg viewBox="0 0 24 24"><path d="M12 3c5 7 7 10 5 14a5 5 0 0 1-10 0c-2-4 0-7 5-14z" fill="currentColor"/></svg>',
@@ -494,7 +528,7 @@ function renderOverlay() {
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
     ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">General homesteading practice, not yet checked against the book. Paste the book's ${esc(open.part)} section to replace it.</p>` : `<p class="src">From "Doing It With Your Best Friend," Part: ${esc(open.part)}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));

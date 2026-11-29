@@ -564,7 +564,7 @@
                       "text": "Clay and sand on the tarp with water, tread it barefoot together, roll it with the tarp, tread again, then work in straw until it holds together like stiff bread dough.",
                       "then": [
                         {
-                          "text": "You and {friend} stomp and laugh and roll the tarp, stomp and roll, mud to the knees. You fold in straw until the cob holds a shape. Then you build it onto the wall in thick, kneaded handfuls, course by course, up to the roof line. The room is closed in.",
+                          "text": "You and {friend} stomp and laugh and roll the tarp, stomp and roll, mud to the knees. You fold in straw until the cob holds a shape. Then you build it onto the wall in thick, kneaded handfuls, one lift of a foot or less at a time, letting each dry a day or three before the next. Over the weeks the room closes in.",
                           "do": [
                             {
                               "swap": [
@@ -726,7 +726,7 @@
                       "text": "Beef up the structure first: heavier rafters and decking built for 25-40 lbs per square foot when saturated. Then the most careful layer, an EPDM membrane, then drainage, soil and plants.",
                       "then": [
                         {
-                          "text": "You and {friend} sister heavier rafters onto the old ones, deck it solid, and lay the EPDM membrane slowly, seams sealed, edges turned up. Then drainage, soil and sod. A roof that grows, and holds warmth in.",
+                          "text": "You and {friend} sister heavier rafters onto the old ones (the book says an engineer should look at any existing roof first), deck it solid, and lay the EPDM membrane slowly, seams sealed, edges turned up. Then a drainage layer and a light growing mix, not topsoil, and sod. A roof that grows, and holds warmth in.",
                           "do": [
                             {
                               "set": "roofDone"

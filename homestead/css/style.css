@@ -446,3 +446,34 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 .exit.unknown::after { content: ' ?'; color: #8a6ad0; }
 #game.immersive .exit.unknown { background: rgba(40, 30, 50, .55); color: #e8e0ff; border-color: rgba(200, 180, 255, .5); }
 .slot .glyph text { pointer-events: none; }
+
+/* simple movement */
+.bird { left: 0; width: calc(26px * var(--s)); height: calc(12px * var(--s)); animation: flyacross var(--d) linear infinite; animation-delay: var(--dl); }
+.bird svg { width: 100%; height: 100%; overflow: visible; animation: flap .5s ease-in-out infinite alternate; transform-origin: 50% 60%; }
+.bird path { fill: none; stroke: #3a3a42; stroke-width: 1.8; stroke-linecap: round; }
+@keyframes flyacross { from { left: -4%; transform: translateY(0); } 50% { transform: translateY(-14px); } to { left: 104%; transform: translateY(6px); } }
+@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(-.5); } }
+.fly { width: 16px; height: 12px; animation: flutter var(--d) ease-in-out infinite; animation-delay: var(--dl); }
+.fly svg { width: 100%; height: 100%; }
+.fly .w { animation: wing .18s ease-in-out infinite alternate; transform-origin: 50% 50%; transform-box: fill-box; }
+@keyframes wing { from { transform: scaleX(1); } to { transform: scaleX(.25); } }
+@keyframes flutter { 0% { transform: translate(0, 0); } 20% { transform: translate(40px, -24px); } 40% { transform: translate(70px, 6px); } 60% { transform: translate(30px, -30px); } 80% { transform: translate(-20px, -10px); } 100% { transform: translate(0, 0); } }
+.grassfg { inset: 0; width: 100%; height: 100%; }
+.grassfg .sway { transform-box: fill-box; transform-origin: 50% 100%; animation: sway var(--d) ease-in-out infinite alternate; animation-delay: var(--dl); }
+@keyframes sway { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+.ripple { width: 60px; height: 14px; margin: -7px 0 0 -30px; border-radius: 50%; border: 1.5px solid rgba(240, 250, 255, .8); animation: ripple var(--d) ease-out infinite; animation-delay: var(--dl); }
+@keyframes ripple { from { transform: scale(.15); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+.puff { width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: radial-gradient(circle, rgba(238, 238, 242, .75), rgba(238, 238, 242, 0) 70%); animation: puff var(--d) ease-out infinite; animation-delay: var(--dl); }
+@keyframes puff { from { transform: translate(0, 0) scale(.6); opacity: .9; } to { transform: translate(-40px, -140px) scale(3); opacity: 0; } }
+.ember { width: 4px; height: 4px; border-radius: 50%; background: #ffb040; box-shadow: 0 0 6px 2px rgba(255, 140, 40, .8); animation: ember var(--d) ease-out infinite; animation-delay: var(--dl); }
+@keyframes ember { from { transform: translate(0, 0); opacity: 1; } to { transform: translate(var(--dx), -120px); opacity: 0; } }
+.flow { width: 34px; height: 2px; border-radius: 2px; background: rgba(240, 250, 255, .75); animation: flowalong var(--d) linear infinite; animation-delay: var(--dl); }
+@keyframes flowalong { 0% { left: var(--x0); top: var(--y0); opacity: 0; } 15% { opacity: .9; } 85% { opacity: .8; } 100% { left: var(--x1); top: var(--y1); opacity: 0; } }
+.dragon { width: 26px; height: 11px; animation: dart var(--d) ease-in-out infinite; animation-delay: var(--dl); }
+.dragon svg { width: 100%; height: 100%; }
+.dragon .w { animation: wing .08s linear infinite alternate; transform-origin: 50% 50%; transform-box: fill-box; }
+@keyframes dart { 0%, 100% { transform: translate(0, 0); } 20% { transform: translate(60px, -10px); } 25% { transform: translate(60px, -10px); } 50% { transform: translate(-30px, 8px); } 55% { transform: translate(-30px, 8px); } 80% { transform: translate(20px, -20px); } }
+.deer { left: 0; width: 46px; height: 38px; animation: deerwalk var(--d) linear infinite; animation-delay: var(--dl); }
+.deer svg { width: 100%; height: 100%; animation: bob .7s ease-in-out infinite alternate; }
+@keyframes deerwalk { 0% { left: -6%; } 45% { left: 40%; } 55% { left: 40%; } 100% { left: 106%; } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }

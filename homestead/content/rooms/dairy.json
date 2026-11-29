@@ -546,7 +546,7 @@
                 }
               ]
             },
-            "text": "Your milk sits in the cold running water. Goat cream rises slowly, in a thin layer, because the fat globules are small. It needs 48 to 72 hours."
+            "text": "Your milk sits in the cold running water. Goat milk holds most of its cream in suspension. Left cold for two or three days, only a thin layer comes up. A separator does it properly."
           },
           {
             "if": {
@@ -562,7 +562,7 @@
                 }
               ]
             },
-            "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has risen. Ready to skim."
+            "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has come up, not much. Goat milk keeps most of it. Skim what's there."
           },
           {
             "text": "A stone trough with spring water running through it, cold as January. Milk goes in here the moment it's strained."
@@ -761,7 +761,7 @@
                 }
               ]
             },
-            "text": "You could take it, but the cream hasn't had time to rise. 48 to 72 hours, chilled. Unless you find a cream separator."
+            "text": "Goat milk holds its cream; only a little comes up, and it takes two or three days of cold. A cream separator would do it properly."
           },
           {
             "if": {
@@ -837,13 +837,13 @@
             "do": [
               {
                 "choice": {
-                  "prompt": "Cultured butter: you'll churn the yogurt with water. What temperature water?",
+                  "prompt": "Cultured butter: the cultured cream is thick and tangy. How cold should it be when you churn?",
                   "options": [
                     {
-                      "text": "Cold, around 60°F.",
+                      "text": "Chilled hard: 34 to 38°F.",
                       "then": [
                         {
-                          "text": "You add cold water, around 60°F, and churn. The cultured butter gathers in tangy golden clumps. You wash and press it.",
+                          "text": "You chill it hard, 34 to 38°F, and churn. The cultured butter gathers in tangy white clumps: goat butter is white, not yellow. You wash it in cold water and press it.",
                           "do": [
                             {
                               "take": "yogurt"
@@ -870,7 +870,7 @@
                       "text": "Warm, to speed it up.",
                       "then": [
                         {
-                          "text": "The butterfat goes soft and greasy and won't gather. You've made warm, sad yogurt soup. Next time: cold water, around 60°F.",
+                          "text": "The butterfat goes soft and greasy and won't gather. You've made warm, sad soup. Next time: chill it to 34 to 38°F first.",
                           "do": [
                             {
                               "take": "yogurt"
@@ -885,10 +885,10 @@
                       ]
                     },
                     {
-                      "text": "Ice-cold, straight from the spring.",
+                      "text": "Just cool, around 60°F.",
                       "then": [
                         {
-                          "text": "Too cold. It churns and churns and never quite comes together. Around 60°F is the sweet spot.",
+                          "text": "Not cold enough. It churns and churns and never quite comes together. Chill it hard, 34 to 38°F.",
                           "do": [
                             {
                               "clock": 0.5
@@ -924,13 +924,20 @@
           {
             "if": {
               "not": {
-                "has": [
-                  "cold_milk",
-                  "rennet"
+                "all": [
+                  {
+                    "has": "cold_milk"
+                  },
+                  {
+                    "hasAny": [
+                      "rennet",
+                      "nettle_rennet"
+                    ]
+                  }
                 ]
               }
             },
-            "text": "You need chilled milk and rennet."
+            "text": "You need chilled milk and rennet: from the buckling's fourth stomach, or nettles from the river."
           },
           {
             "text": "",
@@ -940,10 +947,10 @@
                   "prompt": "Milk and rennet. How do you make the cheese?",
                   "options": [
                     {
-                      "text": "Warm the raw milk gently, add a spoon of whey from the last batch for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
+                      "text": "Warm the raw milk gently to 88-90°F, add active clabber for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
                       "then": [
                         {
-                          "text": "You and {friend} warm the raw milk, never boiling it, stir in last batch's whey and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press. By morning: a pale wheel that will grow its own wild rind in the cellar.",
+                          "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
                           "do": [
                             {
                               "take": "cold_milk"
@@ -1037,7 +1044,7 @@
   ],
   "friend": [
     {
-      "text": "\"Goat cream takes its time. Small fat globules. 48 to 72 hours in the cold, then skim.\""
+      "text": "\"Goat milk holds its cream. Cow cream rises on its own; goat cream mostly stays mixed. The book says get a separator.\""
     },
     {
       "if": {
@@ -1046,7 +1053,7 @@
       "text": "\"If you ever find a cream separator, it saves days. I'd check the hay loft.\""
     },
     {
-      "text": "\"Butter from cream, or culture the milk into yogurt and churn it with water around 60 degrees.\""
+      "text": "\"Culture the cream warm, then chill it hard before you churn. Cold cream comes together.\""
     },
     {
       "text": "\"Cheese needs rennet. Old way is the fourth stomach of a young ruminant.\""

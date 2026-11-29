@@ -3,513 +3,695 @@
     "part": "The Philosophy",
     "title": "Some doors only open with a friend",
     "text": [
-      "A homestead is not a solo act. Turning a hot compost pile, hoisting a carcass, tamping cob, milking while someone holds the stanchion: many of the best jobs take two people.",
-      "Spirit rises from good company, music, cooking together and doing the work side by side."
-    ]
+      "Yoshua never wanted to be self-sufficient. He wanted to take on a little more each year, with people around him. \"It's not about doing it all yourself. It's about creating community around what you do.\"",
+      "His favorite kind of company has its hands busy: canning tomatoes together, shoveling goat poop, turning a pile. Something passes between people working side by side, whatever is being said.",
+      "Some jobs on this land are made for two. Find your friend, and the door opens."
+    ],
+    "ref": "Part Two: Community, Not Self-Sufficiency, PDF p. 45; Book 2, Composting Animals (\"the microbes being our friends\")",
+    "source": "book"
   },
   "site": {
     "part": "The Garden",
-    "title": "Know your place: zone 5b, 5,300 feet",
+    "title": "Know your place: zone 5b, 5,000-6,000 feet",
     "text": [
-      "These foothills are zone 5b, at about 5,300 feet.",
-      "The last frost comes in late May and the first frost in early October, roughly 130-145 growing days.",
-      "The soil is alkaline. Expect hail and chinook winds."
-    ]
+      "These foothills are zone 5b (winter lows of -15 to -10°F) at 5,000-6,000 feet. Yoshua's land sits at 5,430.",
+      "Average last frost is May 10-20, though frost is possible into June. Average first frost is October 5-15. That's 138-158 days between frosts, and one late or early frost can cut it well short.",
+      "The soil is alkaline clay or rocky loam, pH 7.0-8.0. Expect 16-20 inches of precipitation a year, hail in almost any month, and chinook winds from the west in spring and fall."
+    ],
+    "ref": "Part Two: Colorado Foothills, Zone 5b Specifics, PDF p. 40",
+    "source": "book"
   },
   "read_land": {
     "part": "The Land",
     "title": "Read slope, water and sun",
     "text": [
-      "Walk the land before you change it. Water runs downhill and gathers where the slope flattens. A south-facing slope warms first in spring and dries fastest. The north side holds snow and shade.",
-      "Put things where the land already wants them: gardens in the sun near water, the cellar into the cool hillside, the compost uphill of the garden so gravity helps haul."
+      "Before you do anything on a piece of land, learn it. Many people say do nothing permanent the first year, just observe: wind, where water flows and pools after storms, shade, compaction, where plants thrive.",
+      "Walk it after rain and snowmelt. Water always flows downhill. Willows, cottonwoods, cattails, rushes and sedges mark moist soil or shallow groundwater. Many Colorado soils have a caliche hardpan 6-18 inches down that turns water sideways.",
+      "Read the weeds like a map: curly dock means iron-rich, compacted soil; dandelion is aerating compacted ground. A big south-facing boulder holds the day's heat into the night, a warm pocket for something tender."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Two: Reading Your Land, PDF p. 36; Reading Water on Your Land, PDF p. 52; Zone 5b Specifics (microclimates), PDF p. 41"
   },
   "ditch": {
     "part": "The Land",
-    "title": "Flood irrigation and your turn",
+    "title": "Ditch water and your share",
     "text": [
-      "Many foothill places get irrigation water by ditch, in turns. When it's your turn, open the headgate and let the water spread across the field; when your turn ends, close it, so the next place downstream gets theirs.",
-      "Flood irrigation soaks deep. It favors fewer, heavier waterings over many light ones."
+      "If you have water rights and ditch access, ditch water is your most abundant and affordable source, typically rich in minerals and silt that benefit the garden. Learn your water rights before you count on it.",
+      "Yoshua's place has one ditch share, and some years it barely runs. They rent extra ditch water when they need it, and mix in well, city water, drip, sprinklers and hand watering, whatever the week calls for.",
+      "With only 16-20 inches of precipitation a year, about half what a vegetable garden needs, \"it's not the amount of inches you've got, it's how you use them.\""
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Two: Water, Your Most Important Resource (Irrigation Options), PDF p. 41; Water, What We Actually Work With, PDF p. 58"
   },
   "water_store": {
     "part": "The Land",
     "title": "Secure water for winter",
     "text": [
-      "Plan several sources: a clean, covered cistern; a spring kept clear; full crocks in the cellar. Keep them covered, keep animals out, and treat drinking water you're unsure of, for example by boiling it."
+      "A spring is developed with a collection box, and the box must be covered to keep out livestock, debris and light, which encourages algae. Never graze, compact or disturb the soil uphill of a spring; that recharge area must stay porous and vegetated.",
+      "Colorado lets you collect up to 110 gallons of rainwater per property, in two barrels: fine for seedlings, but not drinking water.",
+      "When in doubt, heat wins. A rolling boil for one minute kills bacteria, viruses and parasites; above 6,500 feet, boil for three. Boiling doesn't remove sediment, so for questionable water, filter first, then boil."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Two: Spring Development, PDF p. 56; Irrigation Options, PDF p. 42; Making Water Safe to Drink, PDF p. 59-60"
   },
   "compost_ratio": {
     "part": "Compost",
     "title": "Browns to greens: 2-3 to 1",
     "text": [
-      "Build a pile with 2-3 parts carbon to 1 part nitrogen.",
-      "Carbon, the browns: dry leaves and straw. Nitrogen, the greens: kitchen scraps and fresh manure."
-    ]
+      "Roughly two to three parts brown to one part green, by volume. Some say equal parts works, but Yoshua finds more brown tends to be better.",
+      "Browns are dry, dead and carbon-heavy: straw, dry leaves, wood chips, cardboard, sawdust. Greens are wet, fresh and nitrogen-heavy: grass clippings, kitchen scraps, fresh manure, green weeds.",
+      "Get it roughly right and the pile does the work itself. Never compost anything sprayed, or hay and manure from an unknown source: persistent herbicides survive the pile."
+    ],
+    "ref": "Part Three: Four-Pile Rotation, PDF p. 63-64; Carbon and Nitrogen, PDF p. 66-67",
+    "source": "book"
   },
   "compost_heat": {
     "part": "Compost",
     "title": "Size and heat: 3 x 3 x 3",
     "text": [
-      "Move a pile to the hot bay only when it is at least 3 x 3 x 3 feet.",
-      "A pile that size heats to 130-160°F, which kills weed seeds and pathogens."
-    ]
+      "Move the building pile to the hot bay when it's big enough: at least 3 x 3 x 3 feet. It heats to 130-160°F and kills weed seeds and pathogens.",
+      "Steam when you turn it means the hot phase is going. Mass holds heat: going into winter a three-foot cube freezes through, but a five-foot pile often keeps a hot core all winter."
+    ],
+    "ref": "Part Three: Four-Pile Rotation and Hot Pile Temperature Guide, PDF p. 64; Composting Through a Colorado Winter, PDF p. 70",
+    "source": "book"
   },
   "compost_turn": {
     "part": "Compost",
     "title": "Turn every 5-7 days while hot",
     "text": [
-      "While the pile is hot, turn it every 5-7 days. Turning is a two-person job."
-    ]
+      "While the pile is hot, turn it every 5-7 days.",
+      "Once winter cold sets in, stop turning: turning a winter pile lets out what heat it has for no benefit. Keep adding scraps all winter, covering each addition with carbon."
+    ],
+    "ref": "Part Three: Four-Pile Rotation, PDF p. 64; Composting Through a Colorado Winter, PDF p. 70",
+    "source": "book"
   },
   "compost_smell": {
     "part": "Compost",
     "title": "Read the pile with your nose",
     "text": [
-      "Ammonia smell: too much nitrogen. Add dry straw between the layers and turn.",
-      "Rotten-egg smell: the pile has gone anaerobic. Turn it immediately."
-    ]
+      "Ammonia smell: too much nitrogen. Add dry straw and turn. That's nitrogen escaping, and you want to keep it.",
+      "Rotten-egg smell: anaerobic. Turn immediately. Slimy: too wet and too much nitrogen. Won't heat: too dry or too much carbon.",
+      "An earthy smell and dark color mean it's working perfectly."
+    ],
+    "ref": "Part Three: Troubleshooting Your Compost, PDF p. 64",
+    "source": "book"
   },
   "compost_finished": {
     "part": "Compost",
     "title": "How to know it's finished",
     "text": [
-      "Finished compost is dark, crumbly and earthy, with no recognizable original material."
-    ]
+      "Finished compost is dark, crumbly and smells like a forest floor. You shouldn't be able to tell what went into it.",
+      "It should be about half the volume you started with, and cool: a pile that still warms after turning isn't finished. Worms showing up means it's nearly there, 2-4 weeks out.",
+      "Even after it stops heating, a month or two sitting undisturbed lets fungi settle in and stable humus form. Cured compost works better."
+    ],
+    "ref": "Part Three: Knowing When It's Done and Curing, PDF p. 70; Troubleshooting (worms), PDF p. 64",
+    "source": "book"
   },
   "raw_manure": {
     "part": "Compost",
     "title": "Manure goes through the pile first",
     "text": [
-      "Don't spread raw manure on the beds. Put it through a hot pile and spread the finished compost instead."
-    ]
+      "Most manure goes through the compost first. Chicken manure is very hot, about 10:1 carbon to nitrogen, and can burn plants until it's composted down. A hot pile at 130-160°F also kills the weed seeds that came through the animal.",
+      "Rabbit manure is the one exception: it can go straight onto the beds without burning anything.",
+      "Know where your manure and hay come from. Some herbicides pass through an animal and survive composting, and can kill your tomatoes years later."
+    ],
+    "ref": "Part Three: Carbon and Nitrogen (C:N table, What Not to Compost), PDF p. 66-67; Four-Pile Rotation, PDF p. 64; Part Seven: Rabbits, PDF p. 234; Book 2: Compost",
+    "source": "book"
   },
   "seed_sequence": {
     "part": "The Garden",
     "title": "Start, bump up, harden off, transplant",
     "text": [
-      "Seed starting, bumping up, hardening off and transplanting happen in that order.",
-      "Planting out too early, before late May, loses the crop to frost."
-    ]
+      "Seed starting, bumping up, hardening off and transplanting go in that order. Bump up when a seedling has two sets of true leaves, into a 3-4 inch pot, lifting it by a leaf, never the stem.",
+      "Harden off over 7-10 days: a few hours of shade on day one, then more sun each day, then all day and night once nights stay above about 45-50°F for tomatoes.",
+      "Tomatoes, peppers, basil, cucumbers and squash go out after the last frost, late May to early June. \"In Colorado, June 1st is a 'safe' bet.\""
+    ],
+    "ref": "Part Four: From Seed to Garden, Bumping Up, Hardening Off and Transplanting, PDF p. 85-89",
+    "source": "book"
   },
   "hail": {
     "part": "The Garden",
     "title": "Hail country",
     "text": [
-      "The foothills get summer hail. Hail cloth stretched over hoops lets light and rain through and stops the stones."
+      "Summer hail is the real threat here. One July, a freak storm wiped out Yoshua's entire garden in five minutes.",
+      "Learn the sky. Cumulus building into thunderheads means afternoon storms in a Colorado summer. Those thick black clouds can give you a few minutes' warning to cover what you can.",
+      "Keep covers close in July and watch the forecasts. Some crops shrug it off: garlic has survived hail that flattened other plants."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part One: The Non-Dual Approach, PDF p. 33; Part Two: Reading Sky and Land and Weather Reading, PDF p. 38-39; Garlic, PDF p. 116; Part Eighteen calendar (July), PDF p. 508"
   },
   "garlic": {
     "part": "The Garden",
     "title": "Garlic goes in mid-October",
     "text": [
-      "Plant garlic in mid-October, after the soil cools below 60°F.",
-      "Set cloves 2-3 inches deep, about 6 inches apart. Planting in summer fails."
-    ]
+      "Plant garlic after the soil cools below 60°F, typically around October 15 in the Boulder County foothills.",
+      "Set cloves 2-3 inches deep, 6 inches apart, in rows 12 inches apart. Depth matters: shallow garlic makes small bulbs. Cover with 4-6 inches of straw and leave it through winter and spring.",
+      "Hardneck types suit this climate best. Harvest the next July."
+    ],
+    "ref": "Part Four: Garlic, PDF p. 116-117; Colorado Foothills Planting Calendar, PDF p. 108",
+    "source": "book"
   },
   "potato_curing": {
     "part": "The Garden",
     "title": "Cure potatoes before storing",
     "text": [
-      "Brush off loose soil. Do not wash.",
-      "Spread them in a single layer in a warm (65-75°F), humid, dark place for 10-14 days, then store them cool.",
-      "Skip curing and they rot in the cellar."
-    ]
+      "Brush off loose soil gently. Don't wash.",
+      "Lay them in a single layer somewhere warm (65-75°F), humid and dark for 10-14 days, covered loosely with burlap or cardboard. Then move them to cool (38-45°F), dark, humid storage.",
+      "Without curing, potatoes rot in storage. Cured, they hold 6 months easily. Check monthly and pull any soft ones."
+    ],
+    "ref": "Part Four: Harvesting and Curing Potatoes, PDF p. 128-129",
+    "source": "book"
   },
   "squash_onions": {
     "part": "The Garden",
     "title": "Bring them in before the hard freeze",
     "text": [
-      "Bring winter squash and onions in before a hard freeze.",
-      "Onions need drying and curing before storage."
-    ]
+      "Harvest everything before the first killing frost (October 5-15 on average), and bring in all the winter squash. Cure squash at 80-85°F for 10-14 days: uncured it keeps 2-3 months, cured 4-6.",
+      "Onions are ready when half to two-thirds of the tops have flopped, usually from August on. Cure them in shade with good airflow for 2-3 weeks, until the necks are dry and the skins rustle, then braid them.",
+      "Store both somewhere dry: squash at 50-55°F, onions at 35-50°F."
+    ],
+    "ref": "Part Four: Winter Squash, PDF p. 115; Onions, PDF p. 117-118; Part Eighteen calendar (October), PDF p. 508; Root cellar table, PDF p. 315-316",
+    "source": "book"
   },
   "orchard": {
     "part": "Fruit",
     "title": "Keeping apples",
     "text": [
-      "Pick keepers by hand, gently, and store only sound, unbruised fruit. One bruised apple spoils its neighbors.",
-      "Apples like the cold and a little humidity. Keep them apart from potatoes, which they can make sprout."
+      "Apples and pears keep longest of all the fruit: cold, around 32-35°F, with high humidity. Thick-skinned tree fruit like this can last 2-6 months, depending on the variety.",
+      "Keep apples away from other produce. They give off ethylene gas, which speeds ripening and spoilage in the vegetables nearby.",
+      "Check the store once a month and take out anything starting to rot. Pears are different: pick them slightly under-ripe and firm, and let them ripen at room temperature for a few days before eating."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Five: Storing the Harvest, Fruit and Berries, PDF p. 182; Part Nine: Cold Storage and Root Cellaring, PDF p. 315-316"
   },
   "drying": {
     "part": "Fruit",
     "title": "Drying fruit in dry country",
     "text": [
-      "The foothills' dry air and sun make drying easy. Spread berries in a single layer on screens, out of direct dust, turn them, and bring them in at night."
+      "Drying is the oldest preservation method there is: get the moisture below 10% and microbes stop growing. The foothills are ideal for it, with low humidity, plenty of sun and clean dry air.",
+      "Serviceberries dry beautifully, into something like a blueberry raisin that's good for baking. A simple solar dryer, a screened wooden frame with a dark back and a glass or plastic cover, gets up to 120-140°F.",
+      "For apple rings, peel, core and slice them 1/4 inch thick, dip them in lemon water so they don't brown, and dry at 135°F for 6-12 hours."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Nine: Drying and Dehydrating, PDF p. 313-314; Part Five: Storing the Harvest, PDF p. 182"
   },
   "forage_greens": {
     "part": "Foraging",
     "title": "Wild greens",
     "text": [
-      "Young spring greens are tender; older ones go bitter. Only pick what you can positively identify, away from roads and sprayed ground, and leave plenty for the plants to come back."
+      "The first rule of foraging is absolute: never eat anything unless you are certain what it is. \"Not pretty sure. Not it looks like. Certain.\"",
+      "In March and April, look for dandelion, chickweed, miner's lettuce, wood sorrel and early nettles. Dandelion leaves are mildest when they're young, in spring, before the plant flowers.",
+      "Learn one or two plants at a time, and follow them through a whole season. Step lightly, harvest carefully, and leave more than you take."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Six: Before You Ever Pick Anything, PDF p. 184; Monthly Foraging Calendar, PDF p. 187; Dandelion, PDF p. 191; PDF p. 217"
   },
   "forage_berries": {
     "part": "Foraging",
     "title": "Serviceberries",
     "text": [
-      "Serviceberries ripen purple-blue in early summer along foothill draws. They're sweet, seedy and good fresh or dried."
+      "Serviceberry (Saskatoon) is one of the best native shrubs in Colorado. Its white flowers are among the first to bloom, in April, and the small blue-purple berries come in June-July, among the earliest fruit of the year.",
+      "They're sweet and mild, with a slight almond taste from the seeds, and genuinely good raw. You can also make them into jam, syrup or pie, or dry them for the trail.",
+      "Bears, birds and deer feed heavily on them in June, so don't wait. Fresh berries keep about a week; dried or frozen, 10 months or more."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Six: Trees of the Colorado Foothills, Serviceberry, PDF p. 209; Part Five: Storing the Harvest, PDF p. 182"
   },
   "mushroom_rule": {
     "part": "Foraging",
-    "title": "Never a mushroom you can't name",
+    "title": "Mushrooms: certainty or nothing",
     "text": [
-      "Never eat a wild mushroom you cannot positively identify. Learn with a local guide."
-    ]
+      "Mushrooms are the one place where \"probably\" isn't good enough. A failed ferment is compost, but a misidentified mushroom can kill you, and it has killed experienced foragers, not just beginners.",
+      "The rule: never eat a mushroom you can't identify \"with total, boring, unexciting certainty.\" Learn one mushroom completely before moving on to the next, and when in doubt, set it down.",
+      "A book is a starting reference, not a teacher. Go out with someone who knows this land's mushrooms and can put one in your hand and say \"yes, that\" or \"no, not that.\" Even with a mushroom known to be safe, try only a little the first time."
+    ],
+    "ref": "Part Six: Mushrooms, Certainty or Nothing, PDF p. 219; The Foolproof and the Deadly, PDF p. 213-214; PDF p. 185; A Note Before You Begin, PDF p. 3",
+    "source": "book"
   },
   "cattail": {
     "part": "Foraging",
     "title": "Cattail fluff",
     "text": [
-      "Last year's cattail heads burst into fluff that catches a spark or a coal easily. Gather it dry and keep it dry."
+      "Dried cattail fluff is the classic tinder, and there's plenty of it anywhere there's standing water. Gather it dry and keep it dry.",
+      "A coal from a fire-starter has to land in a tinder bundle before you can blow it into flame. Make the bundle from dry grass twisted into a bird's nest, with dried cattail fluff at the heart.",
+      "Cattail is one of the most complete survival plants there is. Its shoots, pollen and roots are food, the leaves can be woven, and the fluff works as insulation and tinder."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Sixteen: Fire, Tinder, PDF p. 482 and PDF p. 490; Part Six: Cattail, PDF p. 198"
   },
   "goats": {
     "part": "The Animals",
     "title": "Gates and goats",
     "text": [
-      "Close every gate behind you. Goats test fences daily and find an open gate immediately."
+      "Goats are extraordinary escape artists, and what holds one goat won't hold another. Close every gate behind you.",
+      "The most reliable perimeter is woven wire on wooden posts, at least 4 feet high. Nubians can clear 4 feet easily, so 5 feet is safer. An electric wire inside the fence at nose height works well: one zap and they lose interest in the fence.",
+      "The other rule is that a goat must never get wet. Three solid walls, a roof and a dry floor are enough, but the shelter has to stay dry even in driving rain."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Seven: Housing and Fencing, PDF p. 245"
   },
   "milking": {
     "part": "Dairy",
     "title": "Milking: twice a day, clean and cold",
     "text": [
-      "Milk the goats morning and evening, using the stanchion.",
-      "Bad hygiene or skipping the cool-down spoils the milk."
-    ]
+      "Milk morning and evening; the afternoon milking gives about half what the morning one does. Keep the same person, the same time and the same routine every day. A stressed goat won't let her milk down, however long you milk.",
+      "Settle her on the stand with grain. Wipe the udder with a warm damp cloth, and strip the first squirts into a dark strip cup to check for clots. Squeeze rather than pull, and milk until the udder is soft and empty.",
+      "Afterward, dip the teats; the teat opening stays open for about 30 minutes. Strain the milk through a filter into clean glass jars and refrigerate it right away. Raw milk handled this way stays fresh 7-10 days."
+    ],
+    "ref": "Part Seven: The Milking Relationship, PDF p. 249-250; PDF p. 248; Part Eight: Our Chèvre, PDF p. 284; Handling Raw Milk, PDF p. 286",
+    "source": "book"
   },
   "cream": {
     "part": "Dairy",
-    "title": "Goat cream rises slowly",
+    "title": "Goat cream and the separator",
     "text": [
-      "Goat cream rises slowly, in a thin layer, because the fat globules are small.",
-      "Skim after 48-72 hours chilled, or use a cream separator if you can find one."
-    ]
+      "Cow's milk throws its cream: it rises on its own and is easy to skim. Goat and sheep milk hold their cream in suspension, so most of it stays mixed through the milk.",
+      "To get real cream from goat milk, the book says to use a cream separator. Without one, you get butter-making cream from cow milk, or from store heavy cream that you culture a little longer."
+    ],
+    "ref": "Part Eight: Goat, Cow, and Sheep Milk, What Changes, PDF p. 277; Cultured Butter, PDF p. 292; Book 2: Raw milk (dairy chapter)",
+    "source": "book"
   },
   "butter": {
     "part": "Dairy",
-    "title": "Butter from cream, or from cultured yogurt",
+    "title": "Cultured butter",
     "text": [
-      "Butter is churned from the cream.",
-      "Or culture the milk into yogurt and churn it with cold water around 60°F."
-    ]
+      "Stir about 2 tablespoons of active clabber or crème fraîche into the cream, then leave it covered at 68-72°F for 12-24 hours until it thickens and smells pleasantly sour. That's crème fraîche.",
+      "Chill it hard, to 34-38°F, then churn it: a mixer, a food processor, or a half-full jar shaken for 10-20 minutes. It goes whipped, then breaks, and suddenly there's butter and buttermilk. Save the buttermilk.",
+      "Wash the butter in cold or ice water until the water runs clear, or it will go rancid fast. Salt it at 1.5-2% by weight if you like. Goat butter comes out white, not yellow."
+    ],
+    "ref": "Part Eight: Cultured Butter, The Forgotten Art, PDF p. 291-292; Book 2: Cultured Butter and Buttermilk",
+    "source": "book"
   },
   "rennet": {
     "part": "Dairy",
     "title": "Rennet",
     "text": [
-      "Rennet is traditionally made from the fourth stomach of a young ruminant. Making your own is how cheese begins."
-    ]
+      "Rennet is the enzyme that turns milk into a firm curd instead of the soft set of yogurt. Traditionally it comes from the fourth stomach (the abomasum) of a young kid, lamb or calf, which makes chymosin to digest its mother's milk. The animal has to still be nursing.",
+      "Clean the stomach, cut it into strips and dry them thoroughly somewhere warm and airy, then store them in salt. Soak a 1-inch square in warm salted whey for 24 hours to make a rennet solution. Its strength varies, so you have to experiment.",
+      "Nettles give a plant-based option: about 2 tablespoons of strained, simmered nettle liquid per gallon of milk sets a soft curd."
+    ],
+    "ref": "Part Eight: Rennet, What It Is and How to Make Your Own, PDF p. 296-297",
+    "source": "book"
   },
   "cheese": {
     "part": "Fermentation and Preservation",
     "title": "Wild cheese for winter",
     "text": [
-      "Fermented vegetables, cultured butter and wild cheese are the long-lasting winter stores."
-    ]
+      "Raw milk left on the counter at 68-75°F sours and thickens on its own into clabber within 48-72 hours. Save a few tablespoons and it seeds the next batch. That's your wild cheese culture, and it belongs to your place.",
+      "For a simple aged tomme, warm 2 gallons of raw milk to 88-90°F, stir in 1/4 cup active clabber, and wait 45-60 minutes. Add rennet and leave it until you get a clean break. Cut the curd, cook it slowly up to 100°F, then press it for 12 hours, flip it, and press it for 12 more.",
+      "Rub the wheel with coarse non-iodized salt and age it at 50-55°F and 75-85% humidity. Turn it daily for the first week and salt it every 2-3 days for two weeks. It's a young tomme at 4 weeks, fuller at 8-12, and hard at 6 months.",
+      "What grows on the rind is information. Brush back heavy blue-green mold with a brine-damp cloth, and scrape off anything fuzzy black or orange-red that smells bad. Cultured butter keeps too, if you wash it until the water runs clear."
+    ],
+    "ref": "Book 1: Part Eight Dairy - Clabber p. 272; Cultured Butter p. 276-277; Aged Cheese / Simple Aged Tomme p. 277-279",
+    "source": "book"
   },
   "eggs": {
     "part": "Fermentation and Preservation",
     "title": "Water-glassing eggs",
     "text": [
-      "Preserve eggs by water-glassing in a crock: about 1 oz of pickling lime per quart of water.",
-      "Unwashed eggs only."
-    ]
+      "Use clean, unwashed eggs. Wipe off mud and droppings, but leave the bloom alone: that thin outer layer is what protects the shell.",
+      "Weigh out 1 ounce of pickling lime (the powder, not the fruit) for every quart of non-chlorinated water and whisk it in. Lower the eggs in pointy end down, leave a few inches of headspace, and close the crock tight against air and evaporation.",
+      "Keep it cool and dark, and check now and then that the eggs are still covered. Most of the lime settles to the bottom, and that's normal. Kept this way, eggs last 1 to 2 years."
+    ],
+    "ref": "Book 2: Preserving Fruit and Veggies - Preserved Eggs in Lime Water (Water Glassing); Book 1: Quick Reference, Egg Mastery and Preservation p. 507",
+    "source": "book"
   },
   "kraut": {
     "part": "Fermentation and Preservation",
     "title": "Fermented vegetables",
     "text": [
-      "Fermented vegetables are one of the long-lasting winter stores.",
-      "Shredded cabbage packed with salt in a crock makes its own brine. Keep the vegetables under the brine. (Ratios here are general practice until checked against the book.)"
-    ]
+      "Weigh the shredded vegetables and add 2 to 3 percent of that weight in non-iodized salt, about 20-30 g per kilogram. Iodized salt holds the ferment back. Salt mellows as the kraut sours, so a batch that tastes a little salty going in usually comes out right.",
+      "For one jar, slice a 2 lb head of cabbage 1/8 inch thin, add 1 tablespoon of salt, and massage it for 5-10 minutes until it's limp and wet. Pack it hard into a quart jar until the brine covers it, leaving 1-2 inches of headspace. Cap it with a folded outer leaf and a weight.",
+      "Cover it loosely so the gas can escape, and keep it at 65-75°F out of the sun. Push down anything that floats. It's crisp and mild at 3-5 days, sourer at 7-10, and fully developed at 3-4 weeks. Then move it somewhere cold.",
+      "As the author puts it: \"The brine itself is the protection.\""
+    ],
+    "ref": "Book 1: Part Nine - Lacto-Fermented Vegetables / Wild Sauerkraut p. 290-291, Our Salt Ratio for Kraut and Kimchi p. 293; Book 2: Fermenting Vegetables - \"Classic\" Sauerkraut",
+    "source": "book"
   },
   "gambrel": {
     "part": "Meat and Harvest",
     "title": "Hanging a carcass",
     "text": [
-      "Hang a carcass by the hind legs with a gambrel, on a strong overhead support, clear of the ground. It takes two people."
-    ]
+      "Hang the animal by the hind legs right after dispatch so it bleeds out fully; full bleeding is essential to meat quality. For a goat, allow 5-10 minutes before you start skinning.",
+      "A gambrel is a spreader bar set through the Achilles tendons. Use it to hoist the carcass onto a strong overhead support, where it must hang clear of the ground. Have the hanging point, table, knives, buckets and hose ready before the animal arrives.",
+      "Then age it cold: hang a goat at 34-38°F for 5-10 days before butchering. Work with an experienced hand the first time if you can."
+    ],
+    "ref": "Part Ten: Processing Goats and Sheep, PDF p. 340-341; Processing Pigs, Hanging and Splitting, PDF p. 348; Aging Meat, PDF p. 335; PDF p. 336",
+    "source": "book"
   },
   "dry_cure": {
     "part": "Meat and Harvest",
-    "title": "Dry curing takes weeks",
+    "title": "Dry curing takes weeks, or months",
     "text": [
-      "Dry curing is no-nitrite and wild-culture.",
-      "Charcuterie takes weeks, so it only pays off if you start early."
-    ]
+      "Salt draws out moisture, makes the meat hostile to pathogens and concentrates flavor. Weigh the meat and use 2.5-3% of that weight in salt. Seal and refrigerate it, turning every 2-3 days, for about 1 day per 1/4 inch of thickness.",
+      "Then hang it, often for weeks: guanciale 4-8 weeks at 55-60°F and 75% humidity. Big cuts take months, and a whole prosciutto leg ages 12-24 months. It's done when it has lost about 30-40% of its weight. Start early.",
+      "The book's salami is wild-cultured and has no nitrite, but the author says plainly that nitrite is what's recommended if you're new. Without it, salt and a fast sour ferment are the only safeguard. White bloom is welcome; anything that smells rotten goes to the compost."
+    ],
+    "ref": "Part Ten: Dry Curing, The Charcuterie Tradition, PDF p. 355-357; Elk and Pork Salami, No Nitrite, PDF p. 363-364; Book 2: curing chapter",
+    "source": "book"
   },
   "fire_plough": {
     "part": "Fire",
     "title": "The fire plough and the tinder bundle",
     "text": [
-      "Primitive fire starting has several methods; the fire plough is one.",
-      "Wet tinder fails. A dry tinder bundle works."
-    ]
+      "The book gives four ways to an ember: hand drill, bow drill, flint and steel, and the fire plough. For the plough, rub a hardwood stick back and forth along a groove in a soft fireboard with steady pressure, until the dust at the end of the groove smoulders into an ember.",
+      "Friction wood must be soft, dry and dead: not green, not resinous, not rotten. If it dents under a thumbnail without crumbling, it's in the right range. Pine, spruce and fir glaze over with pitch; take dead wood still standing, not the piece lying in the damp.",
+      "The ember has to land in a tinder bundle. Dried grass is the base; grass plus a soft down like cattail fluff or thistle down works better, and shredded juniper bark is excellent. Wet tinder fails."
+    ],
+    "ref": "Part Sixteen: Fire, Beyond the Campfire (Primitive Fire Starting), PDF p. 490; Learning the Hand Drill / What Actually Works Around Here, PDF pp. 480-482",
+    "source": "book"
   },
   "firewood": {
     "part": "Fire",
     "title": "Dry wood only",
     "text": [
-      "Wet wood in the cookstove makes a lot of smoke and very little heat. Season it: split, stacked off the ground, covered on top, open to the wind."
-    ]
+      "The book's fuel rule is simple: dry wood, never green, never treated wood or plywood. In this dry climate dead standing wood is usually ready to burn, so take wood that's still up off the ground rather than the piece lying in the damp. Green-cut timber wants 1-2 years of seasoning.",
+      "Hardwood (oak, fruit woods, Russian olive, apple) burns hotter and longer and is better for cooking over. Softwood like pine, fir, spruce and juniper is high in sap: more smoke, more popping and a more bitter taste. Inside a lidded cast-iron pot, the wood matters much less."
+    ],
+    "ref": "Part Sixteen: Cooking Over the Fire (Types of Wood), PDF pp. 483-484; What Not to Bother With, PDF p. 482; Part Fifteen: Rocket Mass Heaters, PDF p. 455; Timber Frame/Cordwood, PDF p. 453",
+    "source": "general"
   },
   "winter_fire": {
     "part": "Fire",
-    "title": "Lay the winter fire",
+    "title": "Small fire, long heat",
     "text": [
-      "A fire laid ahead, with tinder, kindling and dry wood in place, is a fire you can light in the dark with cold hands."
+      "The book doesn't describe laying a fire in advance. Its winter fire is the rocket mass heater: small, dry branch wood (1-3 inches) burned very hot, with the exhaust run through a cob bench that soaks up the heat. It uses 80-90% less wood than a conventional stove.",
+      "A single 2-3 hour fire in the morning can heat a well-insulated room all day and into the night, the bench radiating for 8-24 hours at 80-100°F. As the book puts it: \"don't let the heat leave until it's given you everything it has.\"",
+      "On the calendar, October is \"Firewood in. Wind-proof everything before the chinooks.\""
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Part Fifteen: Rocket Mass Heaters, The Most Efficient Wood Heat / Small Fire, Long Heat, PDF pp. 455-456; Part Eighteen: The Annual Homestead Flow (Fall), PDF p. 530"
   },
   "sourdough": {
     "part": "The Kitchen",
     "title": "Sourdough and the cob oven",
     "text": [
-      "Feed the starter, and it feeds you.",
-      "The cob oven is ready when you can hold your hand 6 inches from the oven floor for 3-4 seconds. Too hot burns the loaf; too cool gives no crust."
-    ]
+      "To start a starter, mix 50 g whole-grain flour (rye or whole wheat) with 50 g unchlorinated water. Every day, discard all but 50 g and feed it another 50 g of flour and 50 g of water. Bubbles show up around day 3-4. By day 5-7 it should double within 4-8 hours of a feeding and smell pleasantly sour.",
+      "If you're not baking, keep 50-100 g in the cold and feed it weekly. To test whether it's ready, drop a spoonful in water: if it floats, it's ready. A basic batch is 1000 g flour, about 700 g water, 200 g active starter and 25 g salt, enough for two loaves.",
+      "The cob oven is ready when you can hold your hand 6 inches from the oven floor for 3-4 seconds. Much hotter and the bottom burns. Cooler and you get no proper crust.",
+      "Bake the bread first, while the oven is hottest. Then roasted vegetables, then slow meats, and last, drying herbs. One firing feeds the whole day."
+    ],
+    "ref": "Book 1: Part Nine - Building a Wild Starter p. 293; Part Fifteen - Outdoor Wood-Fired Bread Oven p. 442; Quick Reference p. 506. Book 2: Homemade Sourdough Starter, Starter Maintenance, My 'Classic' Rustic Sourdough Bread",
+    "source": "book"
   },
   "nixtamal": {
     "part": "The Kitchen",
-    "title": "Nixtamalization with wood-ash lye",
+    "title": "Corn for masa",
     "text": [
-      "Nixtamalize corn with wood-ash lye water.",
-      "Pour off the clear water and leave the settled ash behind."
-    ]
+      "Flint corn is dried on the cob for grinding into masa and polenta.",
+      "The old way to prepare it is nixtamal: simmer the dry corn in clear wood-ash water until the skins slip, then rinse it well, and rinse again.",
+      "Ash water is lye, and lye is caustic. Use clean hardwood ash, wear gloves, pour slowly and away from your face, and pour off only the clear liquid, leaving the settled ash behind."
+    ],
+    "ref": "Book 1: Part Four - Corn p. 99 (dried corn for masa and polenta); Part Thirteen - Wood Ash Lye p. 407 (soap, caustic). Neither book gives a nixtamal method.",
+    "source": "general"
   },
   "herbs": {
     "part": "Health, Medicine and the Body",
     "title": "Drying herbs",
     "text": [
-      "Hang herbs in small bunches somewhere dark, dry and airy, out of the sun, until they crumble. Store them in closed jars.",
-      "Use herbs for comfort and simple care, and see a professional for anything serious."
+      "Bundle 5-10 stems with a rubber band and hang them upside down somewhere warm, well ventilated and dark. The darkness keeps the volatile oils and the color. At this elevation most herbs dry in 1-3 weeks.",
+      "Test by crushing a leaf: if it crumbles at once, it's dry; if it bends, give it more time. Dried yarrow, hung the same way, stores well for 1-2 years.",
+      "The book writes about plants as one family's practice and tradition, not as prescriptions: \"I don't recommend you do as I do.\" Think for yourself."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Nine: Drying and Dehydrating (Air Drying), PDF p. 313; Part Six: Yarrow (harvest), PDF p. 191; Part Twelve: Medicine, PDF p. 396"
   },
   "tallow": {
     "part": "Crafts",
     "title": "Tallow candles",
     "text": [
-      "Render fat slowly into tallow, then dip a wick again and again, letting each layer cool, until the candle is thick enough."
+      "Render the fat slowly: cut it to 1 inch or smaller, add 1/4 cup water so it doesn't scorch, and cook at 225-250°F until it runs clear. Strain it well. Any protein left in the fat makes a candle smoke and smell.",
+      "Dip the wick again and again, letting each layer cool before the next. Tallow candles are the humbler tradition: they smoke more and burn faster, but they're free if you're already rendering fat. Mixing in even 10-20% beeswax firms the candle and slows the burn."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Thirteen: Crafts of the Homestead (Candles, Tallow and Beeswax), PDF pp. 420-421; Part Ten: Lard, Rendering and Uses (tallow is the same render), PDF p. 354"
   },
   "hide": {
     "part": "Hides and Animal Materials",
     "title": "Scraping a hide",
     "text": [
-      "Flesh the hide clean of fat and membrane, stretch it, and let it dry. A dried hide becomes a rug or a seat cover. Softening it takes more work."
+      "Hides rot. You have a window, sometimes hours, sometimes a day, to start the work or freeze the hide. Miss it and the whole thing is compost.",
+      "Stretch the fresh hide on a frame or a fleshing beam and scrape off all fat and flesh, working from the center outward: 2-4 hours for a goat or deer. Left to dry like that, it dries stiff, as rawhide.",
+      "Soft leather is the brain tan: work the animal's own brain paste into the hide for 30-60 minutes, then pull and stretch it the whole time it dries, 2-4 hours. Smoke both sides 30-60 minutes so it stays soft when wet."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Fourteen: Everything the Animal Still Has to Give, PDF pp. 431-432; Leather Tanning (Brain Tanning, Step by Step), PDF p. 432"
   },
   "soap": {
     "part": "Crafts",
     "title": "Soap from ash and tallow",
     "text": [
-      "Lye from wood ash plus rendered fat makes soap. Lye is caustic, so protect your skin and eyes. Let soap cure before using it."
+      "\"Soap is fat plus an alkali, full stop.\" For lye the old way, use hardwood ash (oak, maple, beech); pine ash is too weak to make soap. Pour rainwater slowly through sifted ash in a leaching barrel and run it through a second time. A fresh egg should float with a quarter-sized patch showing; if it sinks, simmer the lye down, never boiling hard.",
+      "Handle lye with real respect: gloves, eye protection, good ventilation, and children and animals out of the room. Weigh the fat precisely; guessing gives a bar that won't lather or one that burns skin.",
+      "Ash lye makes a softer, sometimes semi-liquid soap, used more for laundry and cleaning than for skin. A hard lye bar cures 4-6 weeks somewhere cool, dry and airy, and that cure is not optional."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Thirteen: Crafts of the Homestead (Soap, Two Real Methods; Traditional Lye Soap; Wood Ash Lye, The Old Way), PDF pp. 421-422"
   },
   "dye": {
     "part": "Crafts",
     "title": "Onion-skin dye",
     "text": [
-      "Dry onion skins simmered in water make a warm gold-to-rust dye for wool."
+      "Onion skins give yellow-orange to deep rust. Most plant dyes need a mordant to bind the color so it doesn't wash out; alum is the most common and gentlest. Black walnut hulls are the exception and bind on their own.",
+      "Simmer the skins in water for 30-60 minutes, then strain. Add wool that's already mordanted and wetted, simmer gently another 30-60 minutes, and let it cool in the bath before rinsing."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Thirteen: Natural Dyeing (Plant Dyes), PDF p. 423"
   },
   "jar_test": {
     "part": "Building and Natural Materials",
     "title": "The jar test",
     "text": [
-      "Test your soil before building with it. Shake soil and water in a jar and let it settle into layers to see how much clay, silt and sand you have."
-    ]
+      "Test your soil before building with it. Fill a jar with soil and water, shake it hard, and let it settle for several hours. Sand settles first at the bottom, then silt, and clay last, because it stays suspended longest. A good cob soil shows visible clay.",
+      "Back it up with the squeeze test: a ball of subsoil that holds its shape has clay; one that crumbles is too sandy; one that's sticky and never crumbles is nearly pure clay and needs more sand. Our gritty foothills subsoil is often closer to a rammed earth mix than a cob mix, so test before you decide."
+    ],
+    "ref": "Part Fifteen: The Cob Mix (squeeze test, jar test), PDF p. 441; Colorado Clay Specifically, PDF p. 447; Rammed Earth, PDF p. 449",
+    "source": "book"
   },
   "cob": {
     "part": "Building and Natural Materials",
     "title": "Cob",
     "text": [
-      "Cob needs the right mix of clay, sand and straw, and a friend to tread it.",
-      "Natural building also includes adobe, straw bale, cordwood, rammed earth, timber frame, natural plaster and the living roof."
-    ]
+      "Cob is roughly 20-30% clay subsoil to 70-80% sharp sand (angular, not beach sand): about 1 part clay soil to 3-4 parts sand, with straw at 15-20% by volume, until a twisted rope of it holds together. Screen the soil through 1/2-inch mesh first.",
+      "Tread it on a tarp, stomp and fold, 20-30 minutes a batch. Build in layers no more than 12 inches high, letting each dry 1-3 days, on a foundation at least 6 inches above grade (12-18 is better). Too much clay, or drying too fast, gives big cracks.",
+      "\"A perfect cob wall on a poor foundation will fail.\""
+    ],
+    "ref": "Part Fifteen: Cob, Earth, Sand, and Straw (The Cob Mix; Building with Cob, The Process), PDF pp. 440-443",
+    "source": "book"
   },
   "living_roof": {
     "part": "Building and Natural Materials",
     "title": "The living roof",
     "text": [
-      "A living roof adds 25-40 lbs per square foot when saturated, so the roof structure must be built for the load.",
-      "Waterproofing (an EPDM membrane) is the most critical layer."
-    ]
+      "A living roof is heavy: a 4-inch growing medium adds 25-40 lbs per square foot when saturated, so the roof must be designed for that load. The book says any existing structure must be assessed by an engineer before you add one.",
+      "Waterproofing is the most critical layer: EPDM rubber membrane, all seams sealed, edges turned up, because a leak is hard to find under the soil. Then 1-2 inches of drainage (pumice, perlite or drainage board).",
+      "The growing medium is not topsoil, which is too heavy and too rich. Use roughly 50/30/20 crushed brick, pumice and compost, planted with sedums or native grasses, yarrow and wildflowers. It can soak up and slowly release up to 75% of the rain."
+    ],
+    "ref": "Part Fifteen: Living Roofs, PDF p. 458",
+    "source": "book"
   },
   "archery": {
     "part": "Trapping, Archery and Hunting",
-    "title": "Range safety and practice",
+    "title": "Practice until it's boring",
     "text": [
-      "Never go downrange until everyone's bows are down. Know what's behind your target.",
-      "Practice until your arrows group tightly before you ever aim at an animal. A clean, ethical shot is the whole point."
+      "Archery skill is built by repetition: 20-30 arrows a day at varying distances builds the form, the muscle memory and the feel for your bow. \"Thousands of arrows, shot slowly enough to notice what each one taught.\"",
+      "The release comes from everything before it: breath, stance, draw, anchor point, focus. A missed arrow is information about your form or focus; meet it with curiosity, not frustration.",
+      "A traditional recurve or longbow has no sights or mechanical aids and takes longer to learn. A compound bow is easier for beginners and more accurate at range."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Part Seventeen: Archery, Hunting, and Wild Harvest (Archery, The Practice), PDF p. 494; Archery, Many Bows, One Draw, PDF p. 498"
   },
   "hunt": {
     "part": "Trapping, Archery and Hunting",
-    "title": "The ethical shot",
+    "title": "The ethical hunt",
     "text": [
-      "Wait for a close, calm, broadside shot, or don't shoot. Thank the animal. Waste nothing."
+      "Hunt legally. Colorado Parks and Wildlife issues licenses and tags for every species, and \"hunting without a license is poaching.\" Archery season for deer typically opens September 1 and runs through September; a deer gives 50-80 lbs of lean meat.",
+      "Meat quality starts at the kill. Bleed the animal, open it from sternum to pelvis without cutting the gut, save the heart and liver for that day, prop the cavity open, and skin it as soon as you can. The goal is below 40°F as fast as possible.",
+      "The book treats hunting as a practice, not a sport: \"the skill matters, but the relationship matters more.\" Nothing is wasted."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Seventeen: How Archery Found Me / Hunting in Colorado / Field Dressing, PDF pp. 494-495; Part Ten: Wild Game, PDF p. 367"
   },
   "calendar": {
     "part": "Planning and Seasons",
     "title": "Keeper of the Calendar",
     "text": [
-      "The year is one long sequence. Seed starting before late May, transplanting after it; dry cures started early; garlic in mid-October; squash and onions in before the hard freeze; potatoes cured before the cellar.",
-      "Read the whole year at once and winter stops being a surprise."
-    ]
+      "The year is one long sequence. Start seeds indoors from February to April, and set tomatoes and peppers out after the last frost, June 1 as the target. Plant garlic once the soil cools below 60°F, around October 15.",
+      "The first killing frost comes October 5-15 on average, and everything gets harvested before it, all the winter squash too. Potatoes cure 10-14 days somewhere warm, dark and humid before the cellar. In November, with the cold, comes pig slaughter and the cures. October: firewood in.",
+      "\"Read it as a rhythm, not a rulebook.\" Your own land will shift these edges by weeks."
+    ],
+    "ref": "Part Eighteen: The Annual Calendar, Boulder County Foothills, PDF pp. 507-508; The Annual Homestead Flow, PDF pp. 526-530; Part Four: Garlic, PDF p. 117; Harvesting and Curing Potatoes, PDF p. 129",
+    "source": "book"
   },
   "pantry": {
     "part": "Fermentation and Preservation",
     "title": "A mouse-proof pantry",
     "text": [
-      "Mice find grain sacks. Decant dry goods into tins or glass with tight lids, keep the floor swept, and check the corners. A pantry is only as good as its worst container."
+      "Mice find grain sacks. Sacks don't stop mice. Tins and glass with tight lids do, so decant your dry goods, keep the floor swept, and check the corners.",
+      "Moisture is the other thief. Dry food keeps because the water is gone: get it below about 10 percent and spoilage stops. Store dried fruit, herbs and herb salt airtight so they stay that way.",
+      "Dry beans are the easy keepers. Shelled, dried a little more, and stored in jars, they keep for years."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Book 1: Part Nine - Drying and Dehydrating p. 298; Part Four - Bush Beans and Pole Beans p. 110; Book 2: Dried Fruit, Herb Salt"
   },
   "beans": {
     "part": "The Kitchen",
     "title": "Cooking dry beans",
     "text": [
-      "Pick dry beans over for little stones, rinse them, soak them overnight, then simmer them slowly until tender. Soaking saves fuel, and fuel is precious."
+      "Let the pods dry on the plant until they rattle. Shell them, dry them a little more, and store them in jars, where they keep for years.",
+      "To cook them, pick them over for little stones and rinse. Soak them overnight in plenty of water, then simmer until fully tender but not mushy. Soaking first shortens the cook, and on a wood stove that saves fuel."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Book 1: Part Four - Bush Beans and Pole Beans p. 110; Book 2: Homemade Tempeh (soak overnight, cook until tender)"
   },
   "pump": {
     "part": "The Land",
     "title": "Priming a pitcher pump",
     "text": [
-      "A hand pitcher pump often needs priming: pour a little water down the top to seal the leather cup, then pump steadily until the water comes."
+      "Old hand pumps often need priming: a little water poured down the top before they'll draw.",
+      "Water from an untreated source isn't drinking water just because it came up clean. Yoshua runs his untreated well through a basic filter for the garden. For drinking, filter first, then boil."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Not covered (pitcher pumps are not in the book); related: Part Two: Sprinklers, PDF p. 42; Making Water Safe to Drink, PDF p. 60"
   },
   "food_safety": {
     "part": "Fermentation and Preservation",
     "title": "When in doubt, throw it out",
     "text": [
-      "Never eat from a jar with a bulging lid, a broken seal, spurting liquid or an off smell. Dispose of it carefully, without tasting. The same goes for anything that has sat warm too long."
+      "Before you open a canned jar, look at it. If it's leaking, moldy, smells wrong or has a bulging lid, throw it out without tasting it. Botulism is rare, but nearly all of it comes from bad canning, and low-acid foods like vegetables and meat are the risky ones.",
+      "Water-bath canning is only for high-acid foods: fruit, jams, pickles and tomatoes with added acid. Low-acid food needs a pressure canner. A jar that didn't seal goes in the cold and gets eaten within 2-4 weeks.",
+      "With ferments, a white film of kahm yeast is harmless: just skim it off. Bright-colored mold (orange, red, blue or green), anything fuzzy or hairy, slime, or a rotten, putrid smell means it goes in the bin. In the author's words: \"if something smells bad... it is bad.\""
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 2: On Fermentation Safety; Canning Precautions; Kraut and Lacto-Fermentation Issues. Book 1: Part Nine - Water Bath Canning p. 297-298"
   },
   "cast_iron": {
     "part": "The Kitchen",
     "title": "Cast iron",
     "text": [
-      "Keep cast iron dry and lightly oiled. A thin coat of fat baked on, over and over, makes a slick surface that lasts generations. Don't leave it soaking."
+      "Keep cast iron dry and lightly oiled, and don't leave it soaking. A thin coat of fat baked on again and again makes a slick surface that lasts generations.",
+      "A heavy pan holds heat. Preheat it in a hot oven and it'll crisp a pizza crust from below. It also makes dosas, injera and uttapam, and it cooks bacon well if you start it in a cold pan.",
+      "Cook in animal fats. Lard handles high heat at around 375°F, and tallow goes higher, past 400°F."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Book 2: Cast Iron Pizza, Dosa and Uttapam, Injera, bacon notes; Book 1: Part Eleven - The Fat Kitchen p. 368-369"
   },
   "coldbox": {
     "part": "Fermentation and Preservation",
     "title": "A cold box without power",
     "text": [
-      "An insulated box stays cold if you keep putting cold in: jugs of cold spring water swapped daily, or ice cut in winter. Open it as little as you can."
+      "An insulated box only stays cold if you keep putting cold into it, like jugs of cold spring water swapped every day. Open it as little as you can.",
+      "For keeping food a long time, the books rely on the root cellar: cool and dark at 32-50°F, with the right humidity for each crop. Potatoes like 38-40°F in the dark. Carrots and beets like 32-35°F packed in damp sand. Winter squash likes 50-55°F and dry air.",
+      "No cellar? Bury a metal can with its lid just above the soil, line it with straw, and pack roots in damp sand or straw inside. Through winter it holds 35-45°F. Check it monthly and pull anything that's starting to rot."
     ],
-    "source": "general"
+    "source": "general",
+    "ref": "Book 1: Part Nine - Cold Storage and Root Cellaring p. 300-301"
   },
   "raw_milk": {
     "part": "Dairy",
     "title": "Raw milk, alive",
     "text": [
-      "Raw milk carries its own wild lactic bacteria. Kept cold, they rest. Given warmth, they sour the milk into clabber, the start of cultured butter and wild cheese. Clean milking and fast cooling are what keep raw milk good."
+      "Raw milk carries its own native lactic bacteria, and it's the only milk that will sour naturally into clabber. Left at 68-75°F it starts to thicken in 24-48 hours and sets in 48-72. That's the start of cultured butter and wild cheese.",
+      "The book is plain that dairy can carry pathogens if the animal, the milking or the storage isn't sound. \"Cleanliness is the practice that makes raw milk safe\": a healthy animal, clean equipment, milk filtered quickly and chilled unless it's being fermented right away.",
+      "It's one homesteader's practice, not professional or medical advice, and the book notes that conventional guidance, for infants especially, cautions against raw milk."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Eight: Raw Milk, What It Actually Is, PDF p. 285-286; Clabber, PDF p. 287; A Note Before You Begin, PDF p. 3; PDF p. 248"
   },
   "wild_vinegar": {
     "part": "Fermentation and Preservation",
     "title": "House vinegar from scraps",
     "text": [
-      "Apple scraps and windfalls in water, covered with cloth, ferment first to a little alcohol (wild yeast), then to vinegar (wild acetic acid bacteria). A cloudy \"mother\" forms on top; save it to start the next batch."
+      "Fill a jar about three-quarters full of apple scraps, cover them with water, and add enough sugar to make it slightly sweet, about 1 tablespoon per cup. A splash of raw vinegar with its mother gets it going faster. Tie a cloth over the top.",
+      "Stir every day or so. Wild yeast turns the sugar into alcohol first, then Acetobacter, which needs air, turns the alcohol into vinegar. When the scraps sink and it tastes tangy, after about 4-6 weeks, strain it and let it age.",
+      "The mother is the white, jelly-like mat on top, and it's a colony of the vinegar bacteria. Save it to start the next batch. A thin white film of kahm yeast can just be skimmed off, but throw the batch out if you see fuzzy or brightly colored mold."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 2: Homemade Apple Cider Vinegar (ACV) - 'Alternatively' scrap method; Book 1: Part Nine - The Three Types of Fermentation p. 290, Quick Reference Vinegars p. 509"
   },
   "chile_ferment": {
     "part": "Fermentation and Preservation",
     "title": "A wild chile ferment",
     "text": [
-      "Chopped chiles packed with salt make their own brine. Kept under the brine, wild lactic bacteria turn them sour, deep and long-keeping. No vinegar or preservatives needed."
+      "Chop fresh chiles and cover them with a 2 percent salt brine, or blend them into a paste with garlic and a little water. Book 2's version is 10-12 hot chiles, 2-4 roasted red peppers, 4 cloves of garlic, 2 tablespoons of sea salt and 1 cup of water. Wear gloves and keep your hands away from your eyes.",
+      "Jar it with headspace and keep it under the brine. Leave the lid loose for a milder, fruitier ferment, or tight for a deeper, more robust one. Let it go 2-3 weeks, then blend it.",
+      "Salt and wild lactic bacteria do the preserving, so there's no vinegar or preservative to add. Once it tastes right, keep it cold. Chiles you'd rather keep dry get strung up on a ristra in dry air."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 1: Quick Reference, Fermented Vegetables and Condiments p. 507 (hot sauce: peppers + 2% brine, 2-3 weeks); Book 2: Fermented Hot Sauce; Book 1: Part Nine - Drying, Chili peppers p. 298"
   },
   "micro_compost": {
     "part": "Compost",
     "title": "Inside the hot pile",
     "text": [
-      "Heat-loving bacteria do most of the work in a hot pile, and their own activity makes the heat. They need air: when oxygen runs out, slower, smellier anaerobic microbes take over, which is why you turn it.",
-      "The white threads in compost are actinomycetes. Their geosmin is the smell of good earth."
+      "In the hot pile, heat-loving (thermophilic) life is running, and the steam when you turn it is the sign. Starve it of air and it goes anaerobic and smells of rotten eggs, which is why you turn.",
+      "The white threads in compost are fungal mycelium working on the tough lignin. When the heat fades, the aging pile belongs to fungi and worms, and that's where stable humus forms."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Three: Four-Pile Rotation and Troubleshooting, PDF p. 64; The Slow Pile, PDF p. 68"
   },
   "micro_brine": {
     "part": "Fermentation and Preservation",
     "title": "Inside the kraut",
     "text": [
-      "Salt pulls water out of the cabbage to make brine and holds back spoilers. Leuconostoc bacteria start the ferment, making bubbles and acid; Lactobacillus finishes it as it gets sourer. Under the brine, almost nothing harmful survives. Mold only grows where vegetables poke up into the air."
+      "Salt pulls water out of the cabbage to make the brine, and it holds back the spoilers while the good bacteria get going.",
+      "Lactic acid bacteria (Lactobacillus) eat the cabbage's sugars and turn them into lactic acid and bubbles of carbon dioxide. As the acid builds, the brine turns sour and hostile to harmful bacteria. That's why it keeps.",
+      "All of this happens without air. Mold and kahm yeast can only grow where something pokes up out of the brine. Lift out the moldy bit, push everything else back under, and weight it down."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 1: Part Nine - The Basics / Three Types of Fermentation p. 290, Wild Sauerkraut note p. 291; Book 2: How Fermentation Works Scientifically; Fermenting Vegetables"
   },
   "micro_starter": {
     "part": "The Kitchen",
     "title": "Inside the starter",
     "text": [
-      "A sourdough starter is a partnership: wild yeasts eat sugars and breathe out carbon dioxide, which raises the bread. Lactic acid bacteria make the sourness, and the acid keeps invaders out. A hungry starter grows a layer of liquid on top. Feed it."
+      "A sourdough starter is a partnership caught from the wild. Wild yeasts eat the flour's sugars and breathe out carbon dioxide, which raises the bread, plus a little alcohol that mostly bakes off.",
+      "Lactic acid bacteria, Lactobacillus among them, turn sugars into lactic acid and sometimes a little acetic acid. That's the sour. The acid lowers the pH and keeps harmful bacteria out.",
+      "A fed, healthy starter doubles in about 4-8 hours. A neglected one can look weird and funky, but scoop away the top and even a little healthy starter at the bottom will bring it back. Feed it."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 2: How Fermentation Works Scientifically; Homemade Sourdough Starter; Sourdough Starter Maintenance; Sourdough Bread Tips. Book 1: Part Nine - Building a Wild Starter p. 293"
   },
   "micro_milk": {
     "part": "Dairy",
     "title": "Inside the raw milk",
     "text": [
-      "Milk fat floats as tiny globules. A goat's are smaller than a cow's, so goat cream rises slowly (the book says skim after 48-72 hours chilled).",
-      "Milk protein sits in clusters called casein micelles. Rennet's enzyme snips their outer layer, so they clump together into curd."
+      "Milk fat floats as tiny globules. Fat is lighter than water, so it tends to rise as cream. In goat milk, though, the cream mostly stays suspended, which is why the book reaches for a separator.",
+      "Milk protein, casein, sits in microscopic clusters called micelles that carry most of the milk's calcium and phosphorus. Add acid or rennet and the micelles join together into curd.",
+      "Lactic bacteria drift between them, eating milk sugar (lactose) and making lactic acid. That lowers the pH and slowly turns the milk into clabber."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Eight: The Building Blocks of Milk, PDF p. 279-280; Goat, Cow, and Sheep Milk, PDF p. 277"
   },
   "micro_soil": {
     "part": "The Garden",
     "title": "Inside the living soil",
     "text": [
-      "Mycorrhizal fungi wrap plant roots and stretch far into the soil, trading water and minerals like phosphorus for sugars the plant makes from sunlight. Soil bacteria break down compost and release nitrogen. Compost feeds the whole market."
+      "A plant doesn't eat fertilizer the way you eat food. It sends sugars out through its roots, up to 40% of what it makes from sunlight, to feed the bacteria, fungi, protozoa and nematodes around it. They in turn make minerals available in forms the plant can absorb.",
+      "Fungal networks are the main mineral delivery system between soil and root, and every pass of a tiller tears them apart. Feed the biology with compost and mulch, and the biology feeds your plants."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part One: Feeding Soil Not Plants, PDF p. 26; Part Two: Soil Health, Building Soil at Your Elevation, PDF p. 44-45"
   },
   "micro_all": {
     "part": "The Philosophy",
     "title": "One with the small kingdom",
     "text": [
-      "Every ferment, every pile, every pot of soil is a crowd of living things working with you. A homesteader is a host."
+      "Yoshua once thought of calling his ferment book \"Fermenting Your Best Friend\": the microbes being our friends.",
+      "Every crock, every pile, every bed of soil is full of them, working alongside you. \"It's not us vs them, we are all as one.\" You are less a grower than a host, a tender of soil."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Book 2: Lacto-Fermentation and Composting Animals; Part One: Feeding Soil Not Plants, PDF p. 26"
   },
   "hospitality": {
     "part": "The Philosophy",
     "title": "Many hands",
     "text": [
-      "In a lean year, sharing seems to make the cellar smaller. Usually it makes the work go faster, the nights warmer and the winter shorter."
+      "A friend has ten gallons of milk and no way to use it before it turns. You take it, make cheese, and give back half. Everyone leaves with more than they came with.",
+      "Yoshua calls his savings account \"freezers filled to the brim and an endless sea of mason jars.\" When hail took his whole garden one July, friends came with food and cooked him meals. What comes back through people is worth more than what you could have kept."
     ],
-    "source": "general"
+    "source": "book",
+    "ref": "Part Two: Community, Not Self-Sufficiency (Finding the Gaps, Giving It Away), PDF p. 46-47; Part One: The Non-Dual Approach, PDF p. 33"
   },
   "page_cairn": {
     "part": "Yoshua's Journal",
@@ -2086,6 +2268,122 @@
         "path": "M370 320 q10 8 20 0 M410 320 q10 8 20 0",
         "stroke": "#8a5a1a",
         "width": 4
+      }
+    ]
+  },
+  "riparian": {
+    "part": "Foraging",
+    "title": "Trees that hold the riverbank",
+    "source": "book",
+    "ref": "Part Six: Trees of the Colorado Foothills (Cottonwood, White Poplar, Willow), PDF p. 203-205; Part Sixteen: Learning the Hand Drill, PDF p. 480",
+    "text": [
+      "Cottonwood and willow roots bind stream banks; cottonwood's canopy makes the riparian habitat that supports enormous biodiversity. Plant cottonwood along any water on your land.",
+      "The sticky, resinous buds of late winter and early spring, infused in olive oil for several weeks, make the traditional 'Balm of Gilead' salve base. Willow's inner bark holds salicin, the aspirin family: one of the oldest documented plant medicines, in the book's telling as tradition, not advice.",
+      "Willow water: crush a handful of fresh green tips, cover with water, steep a day or two, and soak cuttings in it before planting. Basket whips are cut in late winter or early spring before the leaves. Dead, dry cottonwood at the base of a creekside tree makes the hearth board for a hand drill."
+    ]
+  },
+  "wild_fruit": {
+    "part": "Foraging",
+    "title": "Wild plum and chokecherry",
+    "source": "book",
+    "ref": "Part Six: Trees of the Colorado Foothills (Wild Plum, Chokecherry), PDF p. 207-208",
+    "text": [
+      "Wild plum grows in draws, fence lines and canyon edges: white flowers in April before the leaves, small red-yellow-orange fruit in August. Tart and complex, for jam, jelly, fermenting and drying.",
+      "Chokecherry flowers in May and gives dark red-purple berries in August and September, very astringent raw. The astringency mostly cooks out: syrup, jelly, wine.",
+      "The seeds of both carry amygdalin. Use the fruit only: never eat the seeds or crack the pits. Their bark carries tannin for tanning hides."
+    ]
+  },
+  "page_river": {
+    "part": "Amiya's Drawings",
+    "title": "THE RIVER IS ALWAYS LEAVING",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A wavy blue band across the page with fish in it, every fish smiling, and a girl on the bank with her arms out wide. Underneath, dictated: \"The river is always leaving and it's always here. Like Papa.\""
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "path": "M0 300 Q200 240 400 300 T800 300 L800 400 Q600 340 400 400 T0 400 Z",
+        "fill": "#7ab0d8"
+      },
+      {
+        "ellipse": [
+          250,
+          340,
+          30,
+          12
+        ],
+        "fill": "#e8a040"
+      },
+      {
+        "ellipse": [
+          520,
+          360,
+          30,
+          12
+        ],
+        "fill": "#e8a040"
+      },
+      {
+        "circle": [
+          600,
+          150,
+          22
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          600,
+          172,
+          600,
+          240
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          560,
+          190,
+          640,
+          190
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          600,
+          240,
+          580,
+          280
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
+      },
+      {
+        "line": [
+          600,
+          240,
+          620,
+          280
+        ],
+        "stroke": "#3a8a4a",
+        "width": 5
       }
     ]
   }

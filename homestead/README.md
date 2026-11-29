@@ -35,7 +35,7 @@ Places stay off the map until you notice them. On the Land you start with only t
 
 Some things hide secrets you only find by looking twice (hotspot `secret`), and three **mystery items** keep their names and powers to themselves until you use them: a hollow bone in the fire circle's ashes (the Elk-Bone Whistle: blown on open ground, the land shows you every hidden path), a veined stone in the spring box (the Hearthstone: gives back warmth, then needs time to gather more), and a humming seed under the windfalls (the Grandmother Seed: planted in the garden, it gives more than it takes). Items carry `mystery: {name, look, reveal}`; the `reveal` effect names them.
 
-## The world (24 rooms, plus 5 microscopic ones)
+## The world (25 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.
 
@@ -61,6 +61,7 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 | Fire Circle | The fire plough and a dry tinder bundle (wet tinder fails), the ember pot |
 | Trapping and Archery Range | Range safety, practicing until it's boring, the ethical shot |
 | Calendar Room | The final puzzle: pin the whole year on the wall |
+| The River | Cottonwood (Balm of Gilead buds, hearth-board wood), willow (willow water, basket whips), stinging nettles (nettle rennet: the plant path to cheese), wild plum and chokecherry (never the pits), a heron, beaver sign and tracks, and making river water safe to drink |
 
 **The Small Kingdom:** the old keeper's brass loupe (in the herb cabinet drawer) shrinks you and your friend into five microscopic worlds: inside the hot compost, the kraut brine, the sourdough starter, the raw milk and the living soil. You talk to the microbes (heat-loving bacteria, Leuconostoc and Lactobacillus, wild yeasts, casein micelles, mycorrhizal fungi), learn what they're really doing, and fix something down there that pays off up here: a faster pile, a saved batch of kraut, a starter ready to bake, sweeter cheese milk, a heavier tomato harvest. Finish all five for the Living Ground vision.
 
@@ -74,7 +75,7 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 **Deaths (each with a joke and a lesson):** planting tomatoes before late May, storing uncured potatoes, green wood in the cookstove, leaving the goat gate open, the wrong mushroom, a living roof on light rafters, walking downrange, and lye water to the face.
 
-**Sound:** music and ambience are synthesized live in `js/audio.js`: a plucked-string folk accompaniment whose chords shift with the season, and room sounds set by each room's `ambient` list. The music fades whenever a choice or reading screen is open, and the kitchen fiddle plays a tune.
+**Sound:** music and ambience are synthesized live in `js/audio.js` (the wind is a light breeze in grass and leaves with irregular gusts; the river babbles): a plucked-string folk accompaniment whose chords shift with the season, and room sounds set by each room's `ambient` list. The music fades whenever a choice or reading screen is open, and the kitchen fiddle plays a tune.
 
 **Full screen and the action wheel:** the Full screen button fills the screen with the farm and floats the controls over it as a translucent heads-up display (season and meters on top, verbs, story text and Go to chips over the picture, the pack as a slide-out drawer). Drag to look around, pinch or Ctrl+scroll to zoom. Double-tap or double-click anything for an action wheel: on an object it offers every verb you have plus Use item…; on bare ground it changes your verb, opens the pack, travels, hides the panels, or leaves full screen. Press and hold anything does the same on a phone. A single tap still does your current verb, and a tap that just misses something still counts. Escape closes the wheel, then leaves full screen. The wheel works in the normal layout too.
 
@@ -86,11 +87,11 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 **Zoom:** pinch on touch screens, Ctrl+scroll or trackpad pinch on desktop, or the + / − / reset buttons. Hotspots stay tappable while zoomed.
 
-**Systems:** eight verbs, a 12-slot pack (heavy things take two slots, and Take on a pack item sets it down in the room), the Season Clock, four meters, a named best friend for two-person jobs, timed processes (compost, curing, chilling, drying, aging, dry curing), seasonal events (hail, chinook), autosave on entering a room, save anytime, and a Notebook of skills.
+**Systems:** eight verbs, a 16-slot pack (heavy things take two slots; Take on a pack item, tapped twice, sets it down in the room), the Season Clock, four meters, a named best friend for two-person jobs, timed processes (compost, curing, chilling, drying, aging, dry curing), seasonal events (hail, chinook), autosave on entering a room, save anytime, and a Notebook of skills.
 
 ## Where the facts come from
 
-Notebook pages are marked by source. Pages from the brief use the book's numbers exactly. Pages marked with a dot are **general practice**: the land, ditch turns, orchard, foraging, herbs, crafts, hail cloth, archery and the kraut method. They're placeholders for the book's own words. Paste a Part and it gets converted.
+Every practical Notebook page has been checked against Yoshua's two books, *Doing It With Your Best Friend* and *Fermenting With Your Best Friend*, and rewritten to their numbers; each page names the book, Part and page it comes from. A few pages cover things the books don't (the pitcher pump, firewood stacking, laying a winter fire, range safety, nixtamal, cast iron, beans, the cold box); those are marked as general practice. Room text that contradicted the books was corrected (frost dates and elevation, goat cream needing a separator, cultured butter chilled to 34-38°F before churning and coming out white, clabber-started cheese pressed 12 + 12 hours, onions cured in shade, squash cured warm, compost laid on top not tilled in, cob raised in lifts of a foot or less, dry cures starting with the cold, and more). The review and its notes live in `tools/content-generator/book_check/`; `book_pages.py` and `book_fixes.py` apply them.
 
 ## Layout
 

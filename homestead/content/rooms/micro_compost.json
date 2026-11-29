@@ -152,9 +152,9 @@
         260
       ],
       "actions": {
-        "look": "Fine white threads braided through the straw: actinomycetes, half bacterium, half fungus in shape.",
+        "look": "Fine white threads braided through the straw: fungal mycelium, slowly taking apart the toughest part of the straw, the lignin.",
         "speak": {
-          "text": "\"Smell that? That's us,\" they say, slow and pleased. \"Geosmin. The smell of good earth after rain. When this pile cools and goes dark and crumbly, we'll still be here.\"",
+          "text": "\"Smell that? That's us,\" they say, slow and pleased. \"The smell of good earth after rain. When this pile cools and goes dark and crumbly, we'll still be here.\"",
           "do": [
             {
               "skill": "micro_compost"

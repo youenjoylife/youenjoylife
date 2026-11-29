@@ -245,7 +245,7 @@
             "text": "It's under."
           },
           {
-            "text": "You and {friend} swim up, plant your feet on the leaf, and push it down, down, under the shining surface. The fuzz dies off without air. When you're full-size you'll tuck a weight on top. The kraut will be bright, crisp and safe.",
+            "text": "You and {friend} swim up and look hard at the fuzz. That part has to go. When you're full-size you lift out the moldy leaf, push everything else back under the shining brine, and tuck a weight on top. The kraut will be bright, crisp and safe.",
             "do": [
               {
                 "set": "microBrineDone"

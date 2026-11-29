@@ -726,3 +726,55 @@ BR.person = (s, r) => {
   if (s.hat === 'brim') o += `<ellipse cx="${x}" cy="${f1(hy - hr * 0.55)}" rx="${f1(hr * 1.9)}" ry="${f1(hr * 0.3)}" fill="${s.hatColor || '#a88a58'}"/><path d="M${f1(x - hr * 0.8)} ${f1(hy - hr * 0.55)} Q${f1(x)} ${f1(hy - hr * 1.7)} ${f1(x + hr * 0.8)} ${f1(hy - hr * 0.55)} Z" fill="${s.hatColor || '#a88a58'}"/><rect x="${f1(x - hr * 0.8)}" y="${f1(hy - hr * 0.8)}" width="${f1(hr * 1.6)}" height="${f1(hr * 0.18)}" fill="${shade(s.hatColor || '#a88a58', -0.4)}"/>`;
   return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
 };
+// A river: a band of water along a centerline [[x,y],...] of width w, with muddy banks, stones and glints.
+function smoothPath(pts) { let d = `M${pts[0][0]} ${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i]; d += ` Q${x0 + (x1 - x0) / 2} ${y0} ${(x0 + x1) / 2} ${(y0 + y1) / 2} T${x1} ${y1}`; } return d; }
+BR.river = (s, r) => {
+  const pts = s.pts, w = s.w || 120, p = ph(); const up = pts.map(([x, y]) => [x, y - w / 2]), dn = pts.map(([x, y]) => [x, y + w / 2]);
+  const sk = SEASON.sky[p];
+  const band = (a, b) => `${smoothPath(a)} L${b[b.length - 1][0]} ${b[b.length - 1][1]} ${smoothPath(b.slice().reverse()).replace(/^M/, 'L')} Z`;
+  let o = `<defs><linearGradient id="rvr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${mix(sk[1], '#7aa0b0', 0.5)}"/><stop offset=".5" stop-color="#5a8298"/><stop offset="1" stop-color="#3e6276"/></linearGradient></defs>`;
+  o += `<path d="${band(up.map(([x, y]) => [x, y - 14]), dn.map(([x, y]) => [x, y + 16]))}" fill="#7a6648"/>`;
+  o += `<path d="${band(up, dn)}" fill="url(#rvr)"/>`;
+  o += `<path d="${band(up.map(([x, y]) => [x, y + 2]), up.map(([x, y]) => [x, y + w * 0.22]))}" fill="${sk[1]}" opacity=".35"/>`;
+  for (let i = 0; i < 40; i++) { const t = r() * (pts.length - 1), j = Math.floor(t), f = t - j; const [ax, ay] = pts[j], [bx, by] = pts[Math.min(j + 1, pts.length - 1)]; const x = ax + (bx - ax) * f, y = ay + (by - ay) * f + (r() - 0.5) * w * 0.8; o += `<path d="M${f1(x - 14)} ${f1(y)} q14 -3 28 0" stroke="#e8f4f8" stroke-width="${f1(1 + r() * 1.5)}" fill="none" opacity="${f1(0.25 + r() * 0.45)}"/>`; }
+  o += BR.stones({ area: [pts[0][0], pts[0][1] + w / 2 - 6, pts[pts.length - 1][0] - pts[0][0], 22], n: 40, size: 9, color: '#8a8478' }, r);
+  o += BR.stones({ area: [pts[0][0], pts[0][1] - w / 2 - 14, pts[pts.length - 1][0] - pts[0][0], 16], n: 30, size: 7, color: '#9a9488' }, r);
+  return o;
+};
+BR.willow = (s, r) => {
+  const { x, y } = s; const w = s.w || 220, p = ph(); let o = `<ellipse cx="${x}" cy="${y + 4}" rx="${f1(w * 0.55)}" ry="12" fill="#1e1208" opacity=".2"/>`;
+  const leaf = p === 5 ? '#b8a878' : p >= 4 ? '#c8b050' : ['#8aa858', '#7a9a4a', '#7a9a4a', '#8a9a48'][p];
+  for (let i = 0; i < 46; i++) { const bx = x + (r() - 0.5) * w * 0.6, top = y - 120 - r() * 90, lean = (r() - 0.5) * w * 0.9; o += `<path d="M${f1(bx)} ${y} Q${f1(bx + lean * 0.3)} ${f1(top)} ${f1(bx + lean)} ${f1(top + 40 + r() * 60)}" stroke="${i % 3 ? '#8a5a3a' : '#a8683a'}" stroke-width="${f1(1.5 + r() * 2)}" fill="none"/>`;
+    for (let q = 0; q < 6; q++) { const t = 0.3 + q * 0.12; const lx = bx + lean * t * t + lean * 0.3 * (1 - t) * t * 2, ly = y + (top - y) * (2 * t * (1 - t)) + (top + 70 - y) * t * t; if (p < 5) o += `<path d="M${f1(lx)} ${f1(ly)} q${f1(4 + r() * 4)} ${f1(6 + r() * 6)} ${f1(2)} ${f1(14 + r() * 8)}" stroke="${jitterColor(leaf, r, 0.12)}" stroke-width="3" fill="none" stroke-linecap="round"/>`; } }
+  return o;
+};
+BR.nettle = (s, r) => {
+  const { x, y } = s; const w = s.w || 160; let o = '';
+  for (let i = 0; i < 22; i++) { const sx = x + (r() - 0.5) * w, H = 60 + r() * 70; o += `<line x1="${f1(sx)}" y1="${y}" x2="${f1(sx + (r() - 0.5) * 8)}" y2="${f1(y - H)}" stroke="#4a6a2a" stroke-width="2.2"/>`;
+    for (let l = 0; l < 4; l++) { const ly = y - H * (0.3 + l * 0.18), side = l % 2 ? 1 : -1, L = 12 - l * 1.5; o += `<path d="M${f1(sx)} ${f1(ly)} l${f1(side * L)} ${f1(-L * 0.4)} l${f1(-side * 2)} ${f1(L * 0.35)} l${f1(side * 2)} ${f1(L * 0.3)} Z" fill="${jitterColor('#5a8a3a', r, 0.1)}"/>`; }
+    if (ph() >= 2) o += `<path d="M${f1(sx)} ${f1(y - H * 0.6)} q6 4 4 12" stroke="#a8b878" stroke-width="2" fill="none"/>`; }
+  return o;
+};
+BR.heron = (s) => {
+  const { x, y } = s; const k = s.s || 1; const c = '#8a96a4', dk = '#5a6470';
+  return `<ellipse cx="${x}" cy="${y + 2}" rx="${f1(26 * k)}" ry="${f1(4 * k)}" fill="#e8f4f8" opacity=".35"/>
+  <line x1="${f1(x - 4 * k)}" y1="${y}" x2="${f1(x - 2 * k)}" y2="${f1(y - 62 * k)}" stroke="#4a4a40" stroke-width="${f1(2.4 * k)}"/><line x1="${f1(x + 6 * k)}" y1="${y}" x2="${f1(x + 4 * k)}" y2="${f1(y - 62 * k)}" stroke="#4a4a40" stroke-width="${f1(2.4 * k)}"/>
+  <path d="M${f1(x - 26 * k)} ${f1(y - 80 * k)} Q${f1(x - 6 * k)} ${f1(y - 112 * k)} ${f1(x + 22 * k)} ${f1(y - 96 * k)} Q${f1(x + 18 * k)} ${f1(y - 66 * k)} ${f1(x - 4 * k)} ${f1(y - 60 * k)} Q${f1(x - 30 * k)} ${f1(y - 62 * k)} ${f1(x - 26 * k)} ${f1(y - 80 * k)} Z" fill="${c}"/>
+  <path d="M${f1(x - 30 * k)} ${f1(y - 74 * k)} l${f1(-14 * k)} ${f1(10 * k)}" stroke="${dk}" stroke-width="${f1(3 * k)}"/>
+  <path d="M${f1(x + 16 * k)} ${f1(y - 96 * k)} C${f1(x + 34 * k)} ${f1(y - 120 * k)} ${f1(x + 4 * k)} ${f1(y - 138 * k)} ${f1(x + 20 * k)} ${f1(y - 158 * k)}" stroke="${c}" stroke-width="${f1(7 * k)}" fill="none" stroke-linecap="round"/>
+  <ellipse cx="${f1(x + 22 * k)}" cy="${f1(y - 160 * k)}" rx="${f1(8 * k)}" ry="${f1(6 * k)}" fill="#c8d0d8"/><path d="M${f1(x + 28 * k)} ${f1(y - 161 * k)} l${f1(24 * k)} ${f1(4 * k)} l${f1(-24 * k)} ${f1(2 * k)} Z" fill="#d8a838"/>
+  <path d="M${f1(x + 16 * k)} ${f1(y - 164 * k)} l${f1(-16 * k)} ${f1(-4 * k)}" stroke="#2a2a30" stroke-width="${f1(2 * k)}" stroke-linecap="round"/><circle cx="${f1(x + 24 * k)}" cy="${f1(y - 162 * k)}" r="${f1(1.4 * k)}" fill="#1a1a10"/>`;
+};
+BR.tracks = (s, r) => {
+  const [x, y, w, h] = s.area; let o = `<ellipse cx="${f1(x + w / 2)}" cy="${f1(y + h / 2)}" rx="${f1(w / 2)}" ry="${f1(h / 2)}" fill="#6a5438" opacity=".55"/>`;
+  for (let i = 0; i < 7; i++) { const tx = x + 20 + i * (w - 40) / 6, ty = y + h / 2 + (i % 2 ? -10 : 10); o += `<path d="M${f1(tx - 4)} ${f1(ty)} q-3 -9 1 -13 q2 6 3 13 Z M${f1(tx + 4)} ${f1(ty)} q3 -9 -1 -13 q-2 6 -3 13 Z" fill="#3a2a18" opacity=".8"/>`; }
+  for (let i = 0; i < 4; i++) { const tx = x + 30 + i * 40, ty = y + h * 0.8; o += `<circle cx="${f1(tx)}" cy="${f1(ty)}" r="4" fill="#3a2a18" opacity=".7"/>${[-1, -0.4, 0.4, 1, 1.4].map((a) => `<circle cx="${f1(tx + a * 6)}" cy="${f1(ty - 7)}" r="1.6" fill="#3a2a18" opacity=".7"/>`).join('')}`; }
+  return o;
+};
+BR.beaversign = (s, r) => {
+  const { x, y } = s; let o = '';
+  o += `<path d="M${x - 14} ${y} l2 -36 l6 8 l6 -12 l4 10 l6 -4 l-2 34 Z" fill="#c8a878"/><path d="M${x - 12} ${y - 30} q12 10 22 -4" stroke="#8a6a48" stroke-width="2" fill="none"/>`;
+  for (let i = 0; i < 9; i++) { const a = (r() - 0.5) * 0.6; o += `<line x1="${f1(x + 20 + r() * 40)}" y1="${f1(y - 4 - r() * 20)}" x2="${f1(x + 90 + r() * 40)}" y2="${f1(y - 4 - r() * 20 + a * 40)}" stroke="${r() < 0.5 ? '#c8a878' : '#8a6a48'}" stroke-width="${f1(4 + r() * 3)}" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 12; i++) o += `<circle cx="${f1(x - 30 + r() * 60)}" cy="${f1(y + 2 + r() * 8)}" r="${f1(1.5 + r() * 2)}" fill="#e8d0a0"/>`;
+  return o;
+};

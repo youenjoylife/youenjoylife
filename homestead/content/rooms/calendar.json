@@ -435,7 +435,7 @@
                                               "prompt": "Card 3 of 8: \"Starting a dry cure\". Where does it go?",
                                               "options": [
                                                 {
-                                                  "text": "Early, so it has weeks: Early or High Summer",
+                                                  "text": "When the cold comes: cures begin late in the year",
                                                   "then": [
                                                     {
                                                       "text": "",
@@ -671,7 +671,7 @@
                                                   ]
                                                 },
                                                 {
-                                                  "text": "The week before First Frost",
+                                                  "text": "In the heat of High Summer, so it dries fast",
                                                   "then": [
                                                     {
                                                       "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",

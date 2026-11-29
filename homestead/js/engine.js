@@ -235,7 +235,7 @@ function advance(n) {
     }
   }
   // Presence falls from hoarding: carrying too much as the days go by.
-  if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= 10) { say('<span class="down">Your arms are full and your mind is fuller.</span>'); meter('spirit', -1); }
+  if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">Your arms are full and your mind is fuller.</span>'); meter('spirit', -1); }
   if (S.tick >= frostTick() && !S.ended) {
     if ((S.act || 1) >= 4) {
       // Unfolder and beyond: the season clock no longer holds you.
@@ -410,6 +410,7 @@ function actHotspot(id) {
 
 function actItem(id) {
   begin();
+  if (G.ui.verb !== 'take' || (G.ui.confirmDrop && G.ui.confirmDrop !== id)) G.ui.confirmDrop = null;
   const verb = G.ui.verb;
   const it = item(id);
   const acts = it.actions || {};
@@ -428,7 +429,9 @@ function actItem(id) {
   } else if (verb === 'make') {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
-    setDown(id);
+    // Taking something you already carry asks first, so nothing vanishes by accident.
+    if (G.ui.confirmDrop === id) { G.ui.confirmDrop = null; setDown(id); }
+    else { G.ui.confirmDrop = id; say(`The ${it.name.toLowerCase()} is already in your pack. <span class="dim">Tap it again with Take to set it down here.</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));

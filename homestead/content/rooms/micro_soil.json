@@ -179,7 +179,7 @@
       "actions": {
         "look": "Mycorrhizal fungi: golden threads wrapped around the root and stretching away through the dark.",
         "speak": {
-          "text": "\"We trade,\" the threads whisper, their voices coming from a hundred meters away at once. \"We reach where the root can't, and bring back water and phosphorus. The plant pays us in sugar it makes from sunlight. Fair trade, for four hundred million years.\"",
+          "text": "\"We trade,\" the threads whisper, their voices coming from a hundred meters away at once. \"We reach where the root can't, and bring back water and minerals. The plant pays us in sugar, up to forty percent of what it makes it makes from sunlight. Fair trade, for four hundred million years.\"",
           "do": [
             {
               "skill": "micro_soil"

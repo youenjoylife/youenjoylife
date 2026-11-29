@@ -1,0 +1,204 @@
+{
+ "pages": {
+  "fire_plough": {
+   "title": "The fire plough and the tinder bundle",
+   "text": [
+    "The book gives four ways to an ember: hand drill, bow drill, flint and steel, and the fire plough. For the plough, rub a hardwood stick back and forth along a groove in a soft fireboard with steady pressure, until the dust at the end of the groove smoulders into an ember.",
+    "Friction wood must be soft, dry and dead: not green, not resinous, not rotten. If it dents under a thumbnail without crumbling, it's in the right range. Pine, spruce and fir glaze over with pitch; take dead wood still standing, not the piece lying in the damp.",
+    "The ember has to land in a tinder bundle. Dried grass is the base; grass plus a soft down like cattail fluff or thistle down works better, and shredded juniper bark is excellent. Wet tinder fails."
+   ],
+   "ref": "Part Sixteen: Fire, Beyond the Campfire (Primitive Fire Starting), PDF p. 490; Learning the Hand Drill / What Actually Works Around Here, PDF pp. 480-482",
+   "covered": true,
+   "changes": "Kept the plough (the book lists it as one of four methods, so the fire circle puzzle stays consistent) and added the book's wood rules (soft, dry, dead, thumbnail test, no resinous wood) and its tinder list; the author's own first fire was a hand drill, which the page now frames as one of the four."
+  },
+  "firewood": {
+   "title": "Dry wood only",
+   "text": [
+    "The book's fuel rule is simple: dry wood, never green, never treated wood or plywood. In this dry climate dead standing wood is usually ready to burn, so take wood that's still up off the ground rather than the piece lying in the damp. Green-cut timber wants 1-2 years of seasoning.",
+    "Hardwood (oak, fruit woods, Russian olive, apple) burns hotter and longer and is better for cooking over. Softwood like pine, fir, spruce and juniper is high in sap: more smoke, more popping and a more bitter taste. Inside a lidded cast-iron pot, the wood matters much less."
+   ],
+   "ref": "Part Sixteen: Cooking Over the Fire (Types of Wood), PDF pp. 483-484; What Not to Bother With, PDF p. 482; Part Fifteen: Rocket Mass Heaters, PDF p. 455; Timber Frame/Cordwood, PDF p. 453",
+   "covered": false,
+   "changes": "The book never describes a firewood stack (split, off the ground, covered, open to wind); rewrote around what it does say: dead standing wood, 1-2 years for green-cut timber, never green/treated, hardwood over softwood. The woodpile and 'green rounds' puzzles still work, but the game's pine firewood runs against the book's hardwood preference (see conflicts)."
+  },
+  "winter_fire": {
+   "title": "Small fire, long heat",
+   "text": [
+    "The book doesn't describe laying a fire in advance. Its winter fire is the rocket mass heater: small, dry branch wood (1-3 inches) burned very hot, with the exhaust run through a cob bench that soaks up the heat. It uses 80-90% less wood than a conventional stove.",
+    "A single 2-3 hour fire in the morning can heat a well-insulated room all day and into the night, the bench radiating for 8-24 hours at 80-100°F. As the book puts it: \"don't let the heat leave until it's given you everything it has.\"",
+    "On the calendar, October is \"Firewood in. Wind-proof everything before the chinooks.\""
+   ],
+   "ref": "Part Fifteen: Rocket Mass Heaters, The Most Efficient Wood Heat / Small Fire, Long Heat, PDF pp. 455-456; Part Eighteen: The Annual Homestead Flow (Fall), PDF p. 530",
+   "covered": false,
+   "changes": "Laying a winter fire ahead isn't in the book (the page was 'general'); rewrote around the book's rocket mass heater numbers and its October 'Firewood in'. The kitchen 'lay the winter fire' action and calendar card 8 now have no book source, though nothing in the book contradicts them; retitled to match the book."
+  },
+  "herbs": {
+   "title": "Drying herbs",
+   "text": [
+    "Bundle 5-10 stems with a rubber band and hang them upside down somewhere warm, well ventilated and dark. The darkness keeps the volatile oils and the color. At this elevation most herbs dry in 1-3 weeks.",
+    "Test by crushing a leaf: if it crumbles at once, it's dry; if it bends, give it more time. Dried yarrow, hung the same way, stores well for 1-2 years.",
+    "The book writes about plants as one family's practice and tradition, not as prescriptions: \"I don't recommend you do as I do.\" Think for yourself."
+   ],
+   "ref": "Part Nine: Drying and Dehydrating (Air Drying), PDF p. 313; Part Six: Yarrow (harvest), PDF p. 191; Part Twelve: Medicine, PDF p. 396",
+   "covered": true,
+   "changes": "Added the book's numbers (5-10 stems, warm/ventilated/dark, 1-3 weeks, crumble-vs-bend test, yarrow 1-2 years); replaced the generic 'see a professional' line with the book's own framing (personal practice, think for yourself), which still keeps it from reading as medical advice."
+  },
+  "tallow": {
+   "title": "Tallow candles",
+   "text": [
+    "Render the fat slowly: cut it to 1 inch or smaller, add 1/4 cup water so it doesn't scorch, and cook at 225-250°F until it runs clear. Strain it well. Any protein left in the fat makes a candle smoke and smell.",
+    "Dip the wick again and again, letting each layer cool before the next. Tallow candles are the humbler tradition: they smoke more and burn faster, but they're free if you're already rendering fat. Mixing in even 10-20% beeswax firms the candle and slows the burn."
+   ],
+   "ref": "Part Thirteen: Crafts of the Homestead (Candles, Tallow and Beeswax), PDF pp. 420-421; Part Ten: Lard, Rendering and Uses (tallow is the same render), PDF p. 354",
+   "covered": true,
+   "changes": "Added the book's rendering numbers (1-inch pieces, 1/4 cup water, 225-250°F, strain), its warning that leftover protein makes smoky candles, and the 10-20% beeswax tip; dipping method unchanged."
+  },
+  "soap": {
+   "title": "Soap from ash and tallow",
+   "text": [
+    "\"Soap is fat plus an alkali, full stop.\" For lye the old way, use hardwood ash (oak, maple, beech); pine ash is too weak to make soap. Pour rainwater slowly through sifted ash in a leaching barrel and run it through a second time. A fresh egg should float with a quarter-sized patch showing; if it sinks, simmer the lye down, never boiling hard.",
+    "Handle lye with real respect: gloves, eye protection, good ventilation, and children and animals out of the room. Weigh the fat precisely; guessing gives a bar that won't lather or one that burns skin.",
+    "Ash lye makes a softer, sometimes semi-liquid soap, used more for laundry and cleaning than for skin. A hard lye bar cures 4-6 weeks somewhere cool, dry and airy, and that cure is not optional."
+   ],
+   "ref": "Part Thirteen: Crafts of the Homestead (Soap, Two Real Methods; Traditional Lye Soap; Wood Ash Lye, The Old Way), PDF pp. 421-422",
+   "covered": true,
+   "changes": "Added the book's ash lye method (hardwood only, leaching barrel, double pass, egg-float test), its full safety list (gloves plus eye protection, ventilation, kids and animals out), precise weighing, 4-6 week cure, and its note that ash-lye soap is soft and for laundry more than skin."
+  },
+  "dye": {
+   "title": "Onion-skin dye",
+   "text": [
+    "Onion skins give yellow-orange to deep rust. Most plant dyes need a mordant to bind the color so it doesn't wash out; alum is the most common and gentlest. Black walnut hulls are the exception and bind on their own.",
+    "Simmer the skins in water for 30-60 minutes, then strain. Add wool that's already mordanted and wetted, simmer gently another 30-60 minutes, and let it cool in the bath before rinsing."
+   ],
+   "ref": "Part Thirteen: Natural Dyeing (Plant Dyes), PDF p. 423",
+   "covered": true,
+   "changes": "Corrected the color range to the book's 'yellow-orange to deep rust' and added the steps the page skipped: alum mordant, 30-60 min extraction, strain, 30-60 min dye simmer, cool in the bath."
+  },
+  "hide": {
+   "title": "Scraping a hide",
+   "text": [
+    "Hides rot. You have a window, sometimes hours, sometimes a day, to start the work or freeze the hide. Miss it and the whole thing is compost.",
+    "Stretch the fresh hide on a frame or a fleshing beam and scrape off all fat and flesh, working from the center outward: 2-4 hours for a goat or deer. Left to dry like that, it dries stiff, as rawhide.",
+    "Soft leather is the brain tan: work the animal's own brain paste into the hide for 30-60 minutes, then pull and stretch it the whole time it dries, 2-4 hours. Smoke both sides 30-60 minutes so it stays soft when wet."
+   ],
+   "ref": "Part Fourteen: Everything the Animal Still Has to Give, PDF pp. 431-432; Leather Tanning (Brain Tanning, Step by Step), PDF p. 432",
+   "covered": true,
+   "changes": "Added the book's rot window (hours to a day; start or freeze), fleshing time (2-4 hrs, center outward), the fact that an unworked dried hide is stiff rawhide, and the brain-tan timings (30-60 min, 2-4 hrs pulling, 30-60 min smoke per side). The craft room's rug-from-a-dried-hide still fits."
+  },
+  "jar_test": {
+   "title": "The jar test",
+   "text": [
+    "Test your soil before building with it. Fill a jar with soil and water, shake it hard, and let it settle for several hours. Sand settles first at the bottom, then silt, and clay last, because it stays suspended longest. A good cob soil shows visible clay.",
+    "Back it up with the squeeze test: a ball of subsoil that holds its shape has clay; one that crumbles is too sandy; one that's sticky and never crumbles is nearly pure clay and needs more sand. Our gritty foothills subsoil is often closer to a rammed earth mix than a cob mix, so test before you decide."
+   ],
+   "ref": "Part Fifteen: The Cob Mix (squeeze test, jar test), PDF p. 441; Colorado Clay Specifically, PDF p. 447; Rammed Earth, PDF p. 449",
+   "covered": true,
+   "changes": "Added the book's settling time (several hours), the settling order and why, the squeeze test, and its Colorado note that local subsoil may suit rammed earth better than cob."
+  },
+  "cob": {
+   "title": "Cob",
+   "text": [
+    "Cob is roughly 20-30% clay subsoil to 70-80% sharp sand (angular, not beach sand): about 1 part clay soil to 3-4 parts sand, with straw at 15-20% by volume, until a twisted rope of it holds together. Screen the soil through 1/2-inch mesh first.",
+    "Tread it on a tarp, stomp and fold, 20-30 minutes a batch. Build in layers no more than 12 inches high, letting each dry 1-3 days, on a foundation at least 6 inches above grade (12-18 is better). Too much clay, or drying too fast, gives big cracks.",
+    "\"A perfect cob wall on a poor foundation will fail.\""
+   ],
+   "ref": "Part Fifteen: Cob, Earth, Sand, and Straw (The Cob Mix; Building with Cob, The Process), PDF pp. 440-443",
+   "covered": true,
+   "changes": "Replaced the vague 'right mix' with the book's ratios (20-30% clay/70-80% sharp sand, 1:3-4, straw 15-20%, rope test, 1/2-inch screen), tarp time, 12-inch lifts with 1-3 days drying, foundation heights; dropped the list of other building methods to make room."
+  },
+  "living_roof": {
+   "title": "The living roof",
+   "text": [
+    "A living roof is heavy: a 4-inch growing medium adds 25-40 lbs per square foot when saturated, so the roof must be designed for that load. The book says any existing structure must be assessed by an engineer before you add one.",
+    "Waterproofing is the most critical layer: EPDM rubber membrane, all seams sealed, edges turned up, because a leak is hard to find under the soil. Then 1-2 inches of drainage (pumice, perlite or drainage board).",
+    "The growing medium is not topsoil, which is too heavy and too rich. Use roughly 50/30/20 crushed brick, pumice and compost, planted with sedums or native grasses, yarrow and wildflowers. It can soak up and slowly release up to 75% of the rain."
+   ],
+   "ref": "Part Fifteen: Living Roofs, PDF p. 458",
+   "covered": true,
+   "changes": "Load figure (25-40 lbs/sq ft) was right; added that it's for a 4-inch medium, the engineer assessment, EPDM seam/edge details, the drainage layer, the 50/30/20 non-topsoil mix, plants and the 75% stormwater figure."
+  },
+  "archery": {
+   "title": "Practice until it's boring",
+   "text": [
+    "Archery skill is built by repetition: 20-30 arrows a day at varying distances builds the form, the muscle memory and the feel for your bow. \"Thousands of arrows, shot slowly enough to notice what each one taught.\"",
+    "The release comes from everything before it: breath, stance, draw, anchor point, focus. A missed arrow is information about your form or focus; meet it with curiosity, not frustration.",
+    "A traditional recurve or longbow has no sights or mechanical aids and takes longer to learn. A compound bow is easier for beginners and more accurate at range."
+   ],
+   "ref": "Part Seventeen: Archery, Hunting, and Wild Harvest (Archery, The Practice), PDF p. 494; Archery, Many Bows, One Draw, PDF p. 498",
+   "covered": false,
+   "changes": "The book has no range-safety rules (no 'bows down', 'know what's behind your target'), so they are dropped from the page; it now uses the book's practice numbers (20-30 arrows/day, varying distances) and its 'missed arrow is information'. The range board's carved rules and the 'bows down' puzzle remain game-side safety with no book source, though nothing contradicts them. Retitled."
+  },
+  "hunt": {
+   "title": "The ethical hunt",
+   "text": [
+    "Hunt legally. Colorado Parks and Wildlife issues licenses and tags for every species, and \"hunting without a license is poaching.\" Archery season for deer typically opens September 1 and runs through September; a deer gives 50-80 lbs of lean meat.",
+    "Meat quality starts at the kill. Bleed the animal, open it from sternum to pelvis without cutting the gut, save the heart and liver for that day, prop the cavity open, and skin it as soon as you can. The goal is below 40°F as fast as possible.",
+    "The book treats hunting as a practice, not a sport: \"the skill matters, but the relationship matters more.\" Nothing is wasted."
+   ],
+   "ref": "Part Seventeen: How Archery Found Me / Hunting in Colorado / Field Dressing, PDF pp. 494-495; Part Ten: Wild Game, PDF p. 367",
+   "covered": true,
+   "changes": "The book never mentions waiting for a broadside shot or thanking the animal; replaced those with what it does say on ethics (licensing, CPW, poaching), its archery season and deer yield, and its field-dressing steps. The hills puzzle's broadside/clean-shot choice and 'stand in thanks' moment stay game-side, not book-sourced, but don't contradict it."
+  },
+  "calendar": {
+   "title": "Keeper of the Calendar",
+   "text": [
+    "The year is one long sequence. Start seeds indoors from February to April, and set tomatoes and peppers out after the last frost, June 1 as the target. Plant garlic once the soil cools below 60°F, around October 15.",
+    "The first killing frost comes October 5-15 on average, and everything gets harvested before it, all the winter squash too. Potatoes cure 10-14 days somewhere warm, dark and humid before the cellar. In November, with the cold, comes pig slaughter and the cures. October: firewood in.",
+    "\"Read it as a rhythm, not a rulebook.\" Your own land will shift these edges by weeks."
+   ],
+   "ref": "Part Eighteen: The Annual Calendar, Boulder County Foothills, PDF pp. 507-508; The Annual Homestead Flow, PDF pp. 526-530; Part Four: Garlic, PDF p. 117; Harvesting and Curing Potatoes, PDF p. 129",
+   "covered": true,
+   "changes": "Added the book's dates (June 1 transplant target, garlic below 60°F ~Oct 15, killing frost Oct 5-15, potatoes cure 10-14 days, firewood in October); removed 'dry cures started early', because the book puts curing in November ('curing starts with the cold'), so calendar card 3 now conflicts with it (see conflicts)."
+  }
+ },
+ "room_conflicts": [
+  {
+   "file": "rooms/calendar.json",
+   "game_says": "Card 3 of 8: \"Starting a dry cure\" ... correct answer: \"Early, so it has weeks: Early or High Summer\"",
+   "book_says": "Curing is a cold-season job: November is \"Pig slaughter... Render lard, make sausage, begin cures\", and the Flow chart says \"Charcuterie season begins: curing starts with the cold.\" The slaughter section also calls processing in cold weather ideal.",
+   "ref": "Part Eighteen: The Annual Calendar, PDF p. 508; The Annual Homestead Flow (Fall, November), PDF p. 530; Part Ten: chilling the carcass, PDF p. 349"
+  },
+  {
+   "file": "rooms/build.json",
+   "game_says": "Then you build it onto the wall in thick, kneaded handfuls, course by course, up to the roof line. The room is closed in.",
+   "book_says": "Apply cob \"in layers no more than 12 inches high at a time. Each layer must dry enough to support the next (1-3 days depending on weather). Higher than 12 inches at once and the wall begins to slump from its own weight.\" Raising a wall from shoulder height to the roof line takes several lifts over days, not one session.",
+   "ref": "Part Fifteen: Building with Cob, The Process, PDF p. 443"
+  },
+  {
+   "file": "rooms/build.json",
+   "game_says": "You and {friend} sister heavier rafters onto the old ones, deck it solid, and lay the EPDM membrane slowly, seams sealed, edges turned up. Then drainage, soil and sod.",
+   "book_says": "\"Any existing structure must be assessed by an engineer before adding a living roof.\" And the growing medium is \"not topsoil: too heavy and nutrient-rich\"; use roughly 50/30/20 crushed brick, pumice and compost over 1-2 inches of pumice/perlite drainage.",
+   "ref": "Part Fifteen: Living Roofs, PDF p. 458"
+  },
+  {
+   "file": "rooms/land.json",
+   "game_says": "You and {friend} spend long days on it: bucking the fallen pine, splitting, stacking on rails off the ground",
+   "book_says": "Softwood (pine, fir, spruce, juniper) is \"not recommended for cooking over\" (sap, smoke, bitter taste); hardwood is better. For lye, \"softwood ash like pine doesn't carry enough alkalinity to saponify fat properly.\" The cookstove's ash, which the game calls 'clean white hardwood ash' and uses for lye, would come from this pine.",
+   "ref": "Part Sixteen: Types of Wood, PDF pp. 483-484; Part Thirteen: Wood Ash Lye, PDF p. 422"
+  },
+  {
+   "file": "rooms/craft.json",
+   "game_says": "Lye water into melted tallow, stirred until it thickens, then into the mold. It'll cure for weeks before it's gentle on skin.",
+   "book_says": "Wood ash lye (the game's lye comes from the ash crock) is potassium hydroxide and \"makes a softer, sometimes semi-liquid soap rather than a hard bar, historically used for laundry and household cleaning more than for skin.\" The 4-6 week cure into a hard bar belongs to store-bought lye soap. The book's safety list is also gloves plus eye protection, good ventilation, and children and animals out of the room.",
+   "ref": "Part Thirteen: Soap, Two Real Methods / Wood Ash Lye, PDF pp. 421-422"
+  },
+  {
+   "file": "rooms/kitchen.json",
+   "game_says": "You stir the ash into water and let it settle overnight. Now what? ... Gently pour off the clear water and leave the settled ash behind.",
+   "book_says": "The book's ash lye is made by slowly pouring rainwater through sifted hardwood ash in a leaching barrel, running it through twice, and testing strength with a floating egg (quarter-sized patch showing; if it sinks, simmer it down). Settled-and-decanted ash water isn't the book's method, and the book requires the strength test before soap. (This crock feeds both nixtamal and soap; the nixtamal use is outside my pages.)",
+   "ref": "Part Thirteen: Wood Ash Lye, The Old Way, PDF p. 422"
+  },
+  {
+   "file": "rooms/craft.json",
+   "game_says": "You simmer the papery onion skins in water. The water turns gold, then rust. In goes the wool.",
+   "book_says": "\"Most plant dyes need a mordant\" (alum the most common) so the color doesn't wash out; walnut is the named exception, not onion. Process: simmer dye material 30-60 min, strain, add pre-mordanted wetted fiber, simmer 30-60 min, cool in the bath before rinsing.",
+   "ref": "Part Thirteen: Natural Dyeing (Plant Dyes), PDF p. 423"
+  },
+  {
+   "file": "rooms/butchery.json",
+   "game_says": "the hide salted for later ... The deer hide, salted and folded, waiting for the craft room.",
+   "book_says": "The book offers no salting: \"hides rot. You have a window (sometimes hours, sometimes a day) to either start the process or freeze the hide for later. Miss it and the whole thing is compost.\" A minor conflict: salting isn't wrong in itself, but it isn't the book's method.",
+   "ref": "Part Fourteen: Everything the Animal Still Has to Give, PDF pp. 431-432"
+  }
+ ]
+}

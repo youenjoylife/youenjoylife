@@ -172,17 +172,20 @@ function startLayer(k) {
     const s = noiseSrc();
     const f = ctx.createBiquadFilter();
     const g = ctx.createGain();
-    if (k === 'wind') { f.type = 'bandpass'; f.frequency.value = 420; f.Q.value = 0.7; g.gain.value = 0.16; }
+    // wind is a breeze in grass and leaves: high, light, with irregular gusts (a slow low swell sounds like surf)
+    if (k === 'wind') { f.type = 'highpass'; f.frequency.value = 1300; f.Q.value = 0.5; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; f.disconnect(); s.connect(f); f.connect(lp); lp.connect(g); g.gain.value = 0.03; L.g = g; L.windLp = lp; }
     if (k === 'creek') { f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 0.9; g.gain.value = 0.07; }
     if (k === 'fire') { f.type = 'lowpass'; f.frequency.value = 380; g.gain.value = 0.12; }
     if (k === 'room') { f.type = 'lowpass'; f.frequency.value = 220; g.gain.value = 0.05; }
-    s.connect(f); f.connect(g); g.connect(out); s.start();
-    // slow gusts / ripples
-    const lfo = ctx.createOscillator(); const lg = ctx.createGain();
-    lfo.frequency.value = k === 'wind' ? 0.07 : k === 'creek' ? 0.9 : 0.25; lg.gain.value = g.gain.value * 0.7;
-    lfo.connect(lg); lg.connect(g.gain); lfo.start();
-    if (k === 'wind') { const l2 = ctx.createOscillator(); const g2 = ctx.createGain(); l2.frequency.value = 0.05; g2.gain.value = 180; l2.connect(g2); g2.connect(f.frequency); l2.start(); L.nodes.push(l2); }
-    L.nodes.push(s, lfo);
+    if (k !== 'wind') s.connect(f), f.connect(g);
+    g.connect(out); s.start();
+    L.nodes.push(s);
+    if (k !== 'wind') {
+      // quick ripples for water, slow breathing for fire and rooms
+      const lfo = ctx.createOscillator(); const lg = ctx.createGain();
+      lfo.frequency.value = k === 'creek' ? 1.3 : 0.25; lg.gain.value = g.gain.value * (k === 'creek' ? 0.35 : 0.5);
+      lfo.connect(lg); lg.connect(g.gain); lfo.start(); L.nodes.push(lfo);
+    }
   }
   SND.layers[k] = L;
 }
@@ -197,7 +200,9 @@ function ambientTick() {
   const ctx = SND.ctx, now = ctx.currentTime;
   for (const [k, L] of Object.entries(SND.layers)) {
     if (now < L.next) continue;
-    if (k === 'fire') { crackle(L.out, now); L.next = now + 0.05 + Math.random() * 0.35; }
+    if (k === 'wind') { const peak = 0.045 + Math.random() * 0.05, up = 1.2 + Math.random() * 2.5; L.g.gain.cancelScheduledValues(now); L.g.gain.setTargetAtTime(peak, now, up / 3); L.g.gain.setTargetAtTime(0.022 + Math.random() * 0.012, now + up, 1 + Math.random() * 1.5); L.windLp.frequency.setTargetAtTime(3800 + Math.random() * 2600, now, 1); L.next = now + up + 2 + Math.random() * 7; }
+    else if (k === 'creek') { bubble(L.out, now); L.next = now + 0.12 + Math.random() * 0.5; }
+    else if (k === 'fire') { crackle(L.out, now); L.next = now + 0.05 + Math.random() * 0.35; }
     else if (k === 'birds') { chirp(L.out, now); L.next = now + 2 + Math.random() * 6; }
     else if (k === 'goats') { bleat(L.out, now); L.next = now + 8 + Math.random() * 14; }
     else if (k === 'hens') { cluck(L.out, now); L.next = now + 1.5 + Math.random() * 5; }
@@ -208,6 +213,11 @@ function ambientTick() {
     else if (k === 'micro') { if (Math.random() < 0.5) pluck(mtof([79, 83, 86, 88, 91][Math.floor(Math.random() * 5)]), now + 0.05, 0.05, 0.95, L.out); L.next = now + 1.5 + Math.random() * 3; }
     else L.next = now + 60;
   }
+}
+function bubble(out, t) {
+  const ctx = SND.ctx; const o = ctx.createOscillator(); const g = ctx.createGain();
+  const f0 = 500 + Math.random() * 900; o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f0 * (1.4 + Math.random() * 0.6), t + 0.06);
+  env(g, t, 0.005, 0.02 + Math.random() * 0.02, 0.07); o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.1);
 }
 function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
 function crackle(out, t) {

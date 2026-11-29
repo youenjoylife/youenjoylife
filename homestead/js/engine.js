@@ -84,10 +84,12 @@ function checkSecret(h) {
   if (G.S.flags['secret_' + key] || (sc.verb || 'look') !== G.ui.verb || (sc.if && !test(sc.if))) return;
   G.S.counts['sx_' + key] = (G.S.counts['sx_' + key] || 0) + 1;
   if (G.S.counts['sx_' + key] < (sc.times || 2)) return;
-  if (sc.give && slotsUsed() + (item(sc.give).size || 1) > cfg().inventorySlots) { say('<span class="dim">Something else is there, but your hands are full.</span>'); return; }
+  if (sc.give && !has(sc.give) && slotsUsed() + (item(sc.give).size || 1) > cfg().inventorySlots) { say('<span class="dim">Something else is there, but your hands are full.</span>'); return; }
   G.S.flags['secret_' + key] = true;
   say(`<span class="found">✦</span> ${sc.text}`);
   if (sc.give) give(sc.give);
+  if (sc.skill) learn(sc.skill);
+  if (sc.evo) evolve(sc.evo);
 }
 function slotsUsed() { return G.S.inv.reduce((n, id) => n + (item(id).size || 1), 0); }
 function has(id) { return G.S.inv.includes(id); }

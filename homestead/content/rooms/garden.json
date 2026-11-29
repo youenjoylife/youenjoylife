@@ -1869,6 +1869,13 @@
             }
           ]
         }
+      },
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "skill": "page_feet",
+        "evo": 1,
+        "text": "Pressed into the soil at the end of a bed, under a stone: a drawing."
       }
     },
     {
@@ -2650,7 +2657,14 @@
           ],
           "fill": "#7aa85a"
         }
-      ]
+      ],
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "skill": "page_sweetgrass",
+        "evo": 1,
+        "text": "Braided into the edge of the bed with the sweetgrass: a strip of paper."
+      }
     },
     {
       "id": "aphids",

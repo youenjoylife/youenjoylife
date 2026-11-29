@@ -696,6 +696,13 @@
             }
           ]
         }
+      },
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "skill": "page_sunsleep",
+        "evo": 1,
+        "text": "Wedged under a bench: a drawing, a little sooty."
       }
     },
     {
@@ -716,6 +723,165 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "emma",
+      "name": "Emma",
+      "rect": [
+        1375,
+        430,
+        110,
+        300
+      ],
+      "if": {
+        "phase": "Early Summer"
+      },
+      "art": [
+        {
+          "brush": "person",
+          "x": 1430,
+          "y": 720,
+          "s": 0.88,
+          "coat": "#6a5a3a",
+          "vest": "#8a6a4a",
+          "pants": "#5a4a38",
+          "skin": "#d0a078",
+          "hair": "#4a3018",
+          "hairStyle": "wild",
+          "barefoot": true,
+          "prop": "bow",
+          "seed": 9
+        }
+      ],
+      "actions": {
+        "look": "Emma: barefoot, hair full of grass and a jay feather, a bow across her back, a fur-trimmed vest worn soft. She's sitting on her heels by the ring like she grew there.",
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "whistle"
+                },
+                {
+                  "notFlag": "known_whistle"
+                }
+              ]
+            },
+            "text": "Her eyes go straight to your pocket. \"You found my whistle. Lost it in those ashes a winter ago. Keep it. Blow it on open ground. The land answers.\"",
+            "do": [
+              {
+                "reveal": "whistle"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "talk_emma",
+                    ">=",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "emmaGift"
+                }
+              ]
+            },
+            "text": "\"Here.\" She unwraps a cloth: a long dark strip of meat. \"Cow elk, off the road below the canyon. Clean side. Backstrap. Get it cold.\"",
+            "do": [
+              {
+                "set": "emmaGift"
+              },
+              {
+                "give": "backstrap"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_emma",
+                "==",
+                0
+              ]
+            },
+            "text": "She doesn't get up. \"Emma. I wintered here once. Mostly I sleep outside. The house keeps out everything worth hearing.\"",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "inc": "talk_emma"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_emma",
+                "==",
+                1
+              ]
+            },
+            "text": "\"Deer and elk killed on the road can be salvaged in Colorado with a free permit. Call Parks and Wildlife, or the sheriff or state patrol, within 48 hours. Rules change. Check before you count on it.\"",
+            "do": [
+              {
+                "inc": "talk_emma"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_emma",
+                "==",
+                2
+              ]
+            },
+            "text": "\"Heat's the enemy. In warm weather, two or three hours in the sun before field dressing and the meat starts to go. Gut it, bag it, get it cold.\"",
+            "do": [
+              {
+                "inc": "talk_emma"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_emma",
+                "==",
+                3
+              ]
+            },
+            "text": "\"Trust your nose. Good wild meat smells of iron, grass and something sweet. Sour, green or sulfur, you stop. The backstraps are usually the cleanest part of the animal.\"",
+            "do": [
+              {
+                "inc": "talk_emma"
+              }
+            ]
+          },
+          {
+            "text": "She looks at you a long moment. \"You're doing all right. Sleep out one night. You'll wake up already inside the day.\"",
+            "do": [
+              {
+                "reset": "talk_emma"
+              },
+              {
+                "inc": "talk_emma"
+              }
+            ]
+          }
+        ],
+        "take": "\"Try it,\" she says, not moving. You don't.",
+        "listen": "She's so quiet you can hear the grass. Then you realize that's what she's doing too."
       }
     }
   ],

@@ -2292,7 +2292,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">The map folds.</span> The land, the barn, the kitchen, the orchard, the pile, the cellar, the hills: you are standing in all of them at once, a circle of every place you've tended, and in the middle of it the light from the child's last drawing. {Friend} takes your hand.",
+      "text": "<span class=\"phase\">The map folds.</span> The land, the barn, the kitchen, the orchard, the pile, the cellar, the hills: you are standing in all of them at once, a circle of every place you've tended, and in the middle of it the light from Amiya's last drawing. {Friend} takes your hand.",
       "do": [
         {
           "act": 5
@@ -2731,7 +2731,7 @@
       "done": {
         "flag": "mysterySolved"
       },
-      "doneText": "Yoshua, his partner and their daughter built a school, not a hideout. The lessons were on the wall all along.",
+      "doneText": "Yoshua, Aja and their daughter Amiya built a school, not a hideout. The lessons were on the wall all along.",
       "steps": [
         {
           "t": "Gather their journal pages and drawings (see the Notebook)",
@@ -7702,7 +7702,7 @@
       "if": {
         "flag": "mysterySolved"
       },
-      "text": "<b>The child's last drawing</b> hangs in the kitchen now. Two small figures at the gate, one holding a bucket. You know who they are."
+      "text": "<b>Amiya's last drawing</b> hangs in the kitchen now. Two small figures at the gate, one holding a bucket. You know who they are."
     },
     {
       "if": {

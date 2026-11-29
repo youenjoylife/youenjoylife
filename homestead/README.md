@@ -9,7 +9,13 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 
 ## The story
 
-You wake in a silent town the morning after the lights went out. A flyer and a trail of stone cairns lead up into the foothills, to a homestead a family left behind for whoever came next: Yoshua, his partner and their daughter. Their journals, her notes and the child's drawings are hidden all over the place. The twist, late in the game: the homestead was never a hideout. It was a school.
+You wake in a silent town the morning after the lights went out. A flyer and a trail of stone cairns lead up into the foothills, to a homestead a family left behind for whoever came next: Yoshua, Aja and their daughter Amiya. Their journals, her notes and the child's drawings are hidden all over the place. The twist, late in the game: the homestead was never a hideout. It was a school.
+
+## The people
+
+**The family who lived here**, found only through what they left: **Yoshua** (journal pages in a quick, slanting hand: does a million things at once, laughs at himself, and keeps bringing it back to God), **Aja** (notes in a round, looping hand: the medicine maker, tinctures, hydrosols, oxymels, herbs drying in the rafters, Earthsilk tallow butter) and their daughter **Amiya** (crayon drawings that stop you in your tracks: "Why are you walking so fast? The ants aren't late."). Some pages are hidden: look twice at the starter, the compost fork, the barn bell, the herb jars, the herb bed, the ditch bank, the garden beds and the fire-circle benches.
+
+**Neighbours you meet**, from early summer on: **Trevor** in the barn (the first apprentice; tends the animals), **Emma** at the fire circle (sleeps outside, salvages roadkill, knows whose bone whistle that is, and brings you an elk backstrap), and from high summer **Farmer John Clay** in the butchery (longtime farmer and trained whole-animal butcher: slaughter, the gambrel, aging). What they teach comes from *Doing It With Your Best Friend*. The family's pages are drafts waiting for their own words.
 
 ## The Ascent (five Acts)
 

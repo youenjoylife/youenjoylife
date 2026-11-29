@@ -787,6 +787,123 @@
           }
         ]
       }
+    },
+    {
+      "id": "john",
+      "name": "Farmer John Clay",
+      "rect": [
+        985,
+        440,
+        120,
+        340
+      ],
+      "if": {
+        "phase": "High Summer"
+      },
+      "art": [
+        {
+          "brush": "person",
+          "x": 1045,
+          "y": 770,
+          "s": 1.0,
+          "coat": "#5a6a7a",
+          "pants": "#3a3a40",
+          "skin": "#e8b894",
+          "hair": "#8a8a88",
+          "beard": "#a8a8a4",
+          "hat": "cap",
+          "hatColor": "#4a5a3a",
+          "apron": "#e8e0d0",
+          "prop": "knife",
+          "seed": 2
+        }
+      ],
+      "actions": {
+        "look": "Farmer John Clay: broad, gray-bearded, a striped apron over his work shirt, running a knife along a steel until the edge goes whisper-quiet. He's done this ten thousand times and still does it carefully.",
+        "speak": [
+          {
+            "if": {
+              "count": [
+                "talk_john",
+                "==",
+                0
+              ]
+            },
+            "text": "He looks up from the steel without stopping the knife. \"John Clay. Farmer, and a whole-animal butcher by training. Yoshua learned from me. Looks like you will too.\"",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "inc": "talk_john"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_john",
+                "==",
+                1
+              ]
+            },
+            "text": "\"Slaughter day starts heavy. Grief is right there, and that's all right. Once the spirit has left the body, something shifts. Now it's meat. Now we can rejoice: we've done a powerful, sacred thing and we can feed our people.\"",
+            "do": [
+              {
+                "inc": "talk_john"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_john",
+                "==",
+                2
+              ]
+            },
+            "text": "\"Hang it by the hind legs on the gambrel, clear of the ground. Keep the gut tract intact. A punctured gut contaminates the meat.\"",
+            "do": [
+              {
+                "inc": "talk_john"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_john",
+                "==",
+                3
+              ]
+            },
+            "text": "\"Age it. That's the single biggest thing. Dry aging is 34 to 38 degrees, 75 to 85 percent humidity, good airflow. Chicken and rabbit, a day or two at most. Goat and lamb, five to ten days. Pork, five to seven, never past ten.\"",
+            "do": [
+              {
+                "inc": "talk_john"
+              }
+            ]
+          },
+          {
+            "text": "\"Raise it yourself and nothing is anonymous. Every bite knows the whole story.\" He tests the edge on a hair of his forearm. \"Come back when you've got questions. Or meat.\"",
+            "do": [
+              {
+                "reset": "talk_john"
+              },
+              {
+                "inc": "talk_john"
+              }
+            ]
+          }
+        ],
+        "take": "John is not portable. He'd also object.",
+        "listen": "Steel on steel, slow and even. Under it, he's humming something old."
+      }
     }
   ],
   "exits": [

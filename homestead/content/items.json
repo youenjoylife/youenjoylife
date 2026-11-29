@@ -908,7 +908,7 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than our daughter. The compost will teach you everything if you let it. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about the place, because she said a book you have to find is a book you'll actually read. And don't do any of this alone. Do it with your best friend. — Y.\""
+            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. The goats are Juniper and Bramble; Juniper is kind and Bramble is not. Moth the cat came with the house. The starter is older than Amiya. The compost will teach you everything if you let it. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about the place, because she said a book you have to find is a book you'll actually read. And don't do any of this alone. Do it with your best friend. — Y.\""
           }
         ]
       }
@@ -1242,6 +1242,44 @@
             "text": "It hums against your palm. It wants soil. Good soil, in the garden."
           }
         ]
+      }
+    },
+    "backstrap": {
+      "name": "Elk Backstrap",
+      "look": "A long dark strip of clean elk backstrap from Emma, wrapped in cloth. It smells of iron and grass and something sweet. It wants to be cold.",
+      "glyph": {
+        "shape": "scraps",
+        "color": "#8a2a2a",
+        "color2": "#c8a080"
+      },
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "room": [
+                "cellar",
+                "kitchen",
+                "icebox",
+                "butchery"
+              ]
+            },
+            "text": "You trim it and hang it somewhere cold. It'll feed you for days.",
+            "do": [
+              {
+                "take": "backstrap"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Not here. It wants to be cold: the cellar, the kitchen, the butchery."
+          }
+        ],
+        "eat": "Raw? Emma would. You'd rather put it by properly first."
       }
     }
   },

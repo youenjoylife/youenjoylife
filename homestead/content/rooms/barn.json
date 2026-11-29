@@ -1085,7 +1085,14 @@
           ],
           "fill": "#8a6a20"
         }
-      ]
+      ],
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "skill": "page_bramble",
+        "evo": 1,
+        "text": "Behind the bell, folded small and slightly chewed: a page."
+      }
     },
     {
       "id": "pigs",
@@ -1283,6 +1290,122 @@
           "noEdge": true
         }
       ]
+    },
+    {
+      "id": "trevor",
+      "name": "Trevor",
+      "rect": [
+        1000,
+        560,
+        130,
+        350
+      ],
+      "if": {
+        "phase": "Early Summer"
+      },
+      "art": [
+        {
+          "brush": "person",
+          "x": 1062,
+          "y": 900,
+          "s": 1.05,
+          "coat": "#8a3a2a",
+          "plaid": "#2a2a2a",
+          "pants": "#4a5a6a",
+          "skin": "#d8a884",
+          "hair": "#6a4a2a",
+          "hat": "brim",
+          "hatColor": "#b8985a",
+          "prop": "bucket",
+          "seed": 4
+        }
+      ],
+      "actions": {
+        "look": "Trevor: tall, a wide-brimmed hat, a flannel shirt with the sleeves rolled, a bucket of fresh water in one hand. The goats keep drifting toward him the way plants lean at a window.",
+        "speak": [
+          {
+            "if": {
+              "count": [
+                "talk_trevor",
+                "==",
+                0
+              ]
+            },
+            "text": "Juniper has her chin on his arm and won't move it. \"Trevor. I was the first apprentice up here. I come by to check on the animals. They tell you everything if you hang around long enough.\"",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "inc": "talk_trevor"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_trevor",
+                "==",
+                1
+              ]
+            },
+            "text": "\"Minerals, a salt lick, alfalfa, and free range of whatever's growing. Plus all the weeds out of the garden. That's most of what keeps them healthy.\"",
+            "do": [
+              {
+                "inc": "talk_trevor"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_trevor",
+                "==",
+                2
+              ]
+            },
+            "text": "\"One doe here's got one side of her udder bigger than the other. Not mastitis. Her kids favored one teat her first year, so that side got milked less. Sometimes a little blood in the milk. It clears up on its own.\"",
+            "do": [
+              {
+                "inc": "talk_trevor"
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "talk_trevor",
+                "==",
+                3
+              ]
+            },
+            "text": "\"When they kid, let them. Hands off, mostly. Watch. Don't hover.\"",
+            "do": [
+              {
+                "inc": "talk_trevor"
+              }
+            ]
+          },
+          {
+            "text": "\"We built the North Star garden, John and Yoshua and me. Fifty by fifty. About ten beds two and a half feet wide, a foot and a half of path between.\" He scratches Bramble behind the ear. Bramble allows it, for once.",
+            "do": [
+              {
+                "reset": "talk_trevor"
+              },
+              {
+                "inc": "talk_trevor"
+              }
+            ]
+          }
+        ],
+        "take": "Trevor laughs. \"I'll carry myself, thanks.\"",
+        "listen": "He's talking to the goats under his breath. They seem to be answering."
+      }
     }
   ],
   "onLeave": [

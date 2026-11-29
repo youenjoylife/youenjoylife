@@ -556,6 +556,12 @@
             ]
           }
         ]
+      },
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "give": "warmstone",
+        "text": "The stone with the wavy white vein. You pick it out of the cold water and it isn't cold. It's warm."
       }
     },
     {

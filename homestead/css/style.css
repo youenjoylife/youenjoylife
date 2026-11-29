@@ -439,3 +439,10 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 #game.immersive #textbox.folded #text { max-height: 2.9em; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
 #game.immersive #textbox.folded::after { content: 'Tap to read'; position: absolute; right: 10px; top: -10px; font: 600 10px/1 var(--font-display); background: var(--ink); color: var(--paper); padding: 3px 7px; border-radius: 999px; }
 #game.immersive #textbox.folded .room-title { display: none; }
+
+/* discovery */
+.found { color: #6a4ab0; font-weight: 600; font-family: var(--font-display); }
+.exit.unknown { background: none; border-style: dashed; color: var(--ink-soft); font-style: italic; }
+.exit.unknown::after { content: ' ?'; color: #8a6ad0; }
+#game.immersive .exit.unknown { background: rgba(40, 30, 50, .55); color: #e8e0ff; border-color: rgba(200, 180, 255, .5); }
+.slot .glyph text { pointer-events: none; }

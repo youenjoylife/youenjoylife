@@ -628,7 +628,15 @@
     },
     {
       "to": "trailhead",
-      "label": "Edge of town, toward the foothills"
+      "label": "Edge of town, toward the foothills",
+      "hidden": {
+        "by": [
+          "hills",
+          "board",
+          "post"
+        ],
+        "text": "At the end of the street the pavement gives out, and a path heads toward the foothills."
+      }
     }
   ],
   "friend": []

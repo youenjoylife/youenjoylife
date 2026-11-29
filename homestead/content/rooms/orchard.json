@@ -1069,6 +1069,12 @@
             ]
           }
         ]
+      },
+      "secret": {
+        "verb": "look",
+        "times": 2,
+        "give": "humseed",
+        "text": "Under the windfalls, half buried, a seed far too big for any apple. You hold it to your ear without meaning to."
       }
     }
   ],

@@ -2967,11 +2967,23 @@
     },
     {
       "to": "pantry",
-      "label": "The pantry"
+      "label": "The pantry",
+      "hidden": {
+        "by": [
+          "pantrydoor"
+        ],
+        "text": "The painted door opens on shelves going back into the dark. A pantry."
+      }
     },
     {
       "to": "icebox",
-      "label": "The old refrigerator"
+      "label": "The old refrigerator",
+      "hidden": {
+        "by": [
+          "fridge"
+        ],
+        "text": "The old refrigerator. Dead, and still full. You'll have to face it sometime."
+      }
     },
     {
       "to": "cellar",
@@ -2979,15 +2991,41 @@
       "if": {
         "flag": "cellarKey"
       },
-      "blocked": "The cellar trapdoor is padlocked. A tag hangs from the lock, in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST."
+      "blocked": "The cellar trapdoor is padlocked. A tag hangs from the lock, in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
+      "hidden": {
+        "by": [
+          "broom",
+          "table",
+          "woodbox"
+        ],
+        "text": "Under the rug, swept clean along one edge: the outline of a trapdoor with an iron ring. The root cellar.",
+        "if": {
+          "flag": "cellarKey"
+        }
+      }
     },
     {
       "to": "herbs",
-      "label": "The herb and medicine cabinet"
+      "label": "The herb and medicine cabinet",
+      "hidden": {
+        "by": [
+          "sill",
+          "lamp",
+          "kettle"
+        ],
+        "text": "Beside the window, a narrow cabinet door you took for a panel. It smells of dried sage."
+      }
     },
     {
       "to": "craft",
-      "label": "The craft room"
+      "label": "The craft room",
+      "hidden": {
+        "by": [
+          "cat",
+          "woodbox"
+        ],
+        "text": "Moth uncurls, stretches, and slips through a door left ajar. You follow her eyes: looms, candles, a dye vat. A craft room."
+      }
     },
     {
       "to": "calendar",
@@ -2995,7 +3033,16 @@
       "if": {
         "flag": "calendarOpen"
       },
-      "blocked": "The narrow door won't open. There's no keyhole. Carved into the wood at eye height: three small hollows, a wavy line, a seed, a wing. And under them: BRING WHAT THE LAND IS MADE OF."
+      "blocked": "The narrow door won't open. There's no keyhole. Carved into the wood at eye height: three small hollows, a wavy line, a seed, a wing. And under them: BRING WHAT THE LAND IS MADE OF.",
+      "hidden": {
+        "by": [
+          "carveddoor"
+        ],
+        "text": "The carved door is a real door, narrow, with no keyhole. Something is kept behind it.",
+        "if": {
+          "flag": "calendarOpen"
+        }
+      }
     }
   ],
   "friend": [

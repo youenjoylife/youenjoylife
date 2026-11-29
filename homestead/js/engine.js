@@ -43,7 +43,52 @@ function phaseIdx(name) { const i = phases().indexOf(name); if (i < 0) console.w
 function frostTick() { return (phases().length - 1) * cfg().ticksPerPhase; }
 
 /* ---------------- inventory ---------------- */
-function item(id) { const it = G.C.items.items[id]; if (!it) console.warn('Unknown item', id); return it || { name: id, size: 1 }; }
+function item(id) {
+  const it = G.C.items.items[id]; if (!it) console.warn('Unknown item', id);
+  // A mystery item goes by what it looks like until you learn what it does.
+  if (it && it.mystery && G.S && !G.S.flags['known_' + id]) return Object.assign({}, it, { name: it.mystery.name, look: it.mystery.look, glyph: { shape: 'mystery', color: (it.glyph || {}).color }, mysteryUnknown: true });
+  return it || { name: id, size: 1 };
+}
+function reveal(id) {
+  const it = G.C.items.items[id]; if (!it || G.S.flags['known_' + id]) return;
+  G.S.flags['known_' + id] = true;
+  say(`<span class="found">✦ What it really is: ${it.name}.</span> ${it.mystery.reveal || ''}`);
+  if (typeof sfx === 'function') sfx('skill');
+}
+/* ---------- discovery: places you haven't found yet stay off the map ---------- */
+function exitKnown(e, r = room()) {
+  const h = e.hidden; if (!h) return true;
+  if (G.S.seen[e.to]) return true;
+  if ((G.S.found || {})[r.id + '>' + e.to]) return true;
+  return !!(h.if && test(h.if));
+}
+function knownExits(r = room()) { return exits(r).filter((e) => exitKnown(e, r)); }
+function discover(hsId) {
+  const r = room();
+  (r.exits || []).forEach((e) => {
+    if (!e.hidden || !(e.hidden.by || []).includes(hsId) || exitKnown(e, r) || !test(e.show)) return;
+    G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true;
+    say(`<span class="found">✦ New place: ${e.label}.</span> ${e.hidden.text || ''}`);
+    if (typeof sfx === 'function') sfx('phase');
+  });
+}
+function revealAllPlaces(rid) {
+  const r = room(rid); let n = 0;
+  (r.exits || []).forEach((e) => { if (e.hidden && !exitKnown(e, r) && test(e.show)) { G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true; n++; say(`<span class="found">✦ New place: ${e.label}.</span>`); } });
+  return n;
+}
+// A hotspot can hold a secret: do the same thing to it enough times and something turns up.
+function checkSecret(h) {
+  const sc = h.secret; if (!sc) return;
+  const key = G.S.room + ':' + h.id;
+  if (G.S.flags['secret_' + key] || (sc.verb || 'look') !== G.ui.verb || (sc.if && !test(sc.if))) return;
+  G.S.counts['sx_' + key] = (G.S.counts['sx_' + key] || 0) + 1;
+  if (G.S.counts['sx_' + key] < (sc.times || 2)) return;
+  if (sc.give && slotsUsed() + (item(sc.give).size || 1) > cfg().inventorySlots) { say('<span class="dim">Something else is there, but your hands are full.</span>'); return; }
+  G.S.flags['secret_' + key] = true;
+  say(`<span class="found">✦</span> ${sc.text}`);
+  if (sc.give) give(sc.give);
+}
 function slotsUsed() { return G.S.inv.reduce((n, id) => n + (item(id).size || 1), 0); }
 function has(id) { return G.S.inv.includes(id); }
 function give(id) {
@@ -101,6 +146,7 @@ function test(c) {
       case 'marked': ok = arr(v).every((m) => S.marks[m] !== undefined); break;
       case 'skill': ok = arr(v).every((s) => S.skills.includes(s)); break;
       case 'seen': ok = !!S.seen[v]; break;
+      case 'room': ok = arr(v).includes(S.room); break;
       case 'act': ok = (S.act || 1) >= v; break;
       case 'actIs': ok = arr(v).includes(S.act || 1); break;
       case 'evo': ok = (S.evo || 0) >= v; break;
@@ -148,6 +194,8 @@ function apply(k, v) {
     case 'choice': G.ui.choice = v; break;
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
+    case 'reveal': arr(v).forEach(reveal); break;
+    case 'revealPlaces': { const n = revealAllPlaces(v); if (!n) say('<span class="dim">Nothing new answers. You know every path from here.</span>'); break; }
     case 'evo': evolve(v); break;
     case 'act': setAct(v); break;
     case 'ending': G.S.ended = true; G.ui.overlay = { kind: 'end', ending: v }; if (v === 'stay') rememberCycle(); break;
@@ -353,6 +401,8 @@ function actHotspot(id) {
     if (!done && ['listen', 'stay', 'soften', 'release'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
   }
+  checkSecret(h);
+  discover(id);
   finish();
 }
 
@@ -372,7 +422,7 @@ function actItem(id) {
     G.ui.sel = id;
     say(`Use the ${it.name.toLowerCase()} on what? Tap something in the scene, another item, or the ${it.name.toLowerCase()} again.`);
   } else if (verb === 'look') {
-    if (!fire(acts.look)) say(it.look || it.name);
+    if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {

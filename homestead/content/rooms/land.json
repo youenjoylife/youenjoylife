@@ -1331,31 +1331,79 @@
     },
     {
       "to": "garden",
-      "label": "The garden"
+      "label": "The garden",
+      "hidden": {
+        "by": [
+          "house",
+          "ditchbank",
+          "headgate"
+        ],
+        "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here."
+      }
     },
     {
       "to": "compost",
-      "label": "The compost yard"
+      "label": "The compost yard",
+      "hidden": {
+        "by": [
+          "seasoned",
+          "kindlingbox",
+          "fresh"
+        ],
+        "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming."
+      }
     },
     {
       "to": "orchard",
-      "label": "Orchard and berry rows"
+      "label": "Orchard and berry rows",
+      "hidden": {
+        "by": [
+          "pasture",
+          "northfield"
+        ],
+        "text": "Beyond the pasture fence, crooked old trees in rows, and berry canes run wild between them."
+      }
     },
     {
       "to": "hills",
-      "label": "The foraging hills"
+      "label": "The foraging hills",
+      "hidden": {
+        "by": [
+          "hillside"
+        ],
+        "text": "A deer trail you hadn't noticed climbs the hillside, up into the foraging hills."
+      }
     },
     {
       "to": "build",
-      "label": "The build site"
+      "label": "The build site",
+      "hidden": {
+        "by": [
+          "cistern",
+          "ditchbank"
+        ],
+        "text": "Down by the ditch: a tarp weighted with stones, a pile of sand, a wall half built and left. A build site."
+      }
     },
     {
       "to": "fire",
-      "label": "The fire circle"
+      "label": "The fire circle",
+      "hidden": {
+        "by": [
+          "pond"
+        ],
+        "text": "Across the pond, through the cattails, a ring of stones and three log benches. A fire circle."
+      }
     },
     {
       "to": "range",
-      "label": "The archery range"
+      "label": "The archery range",
+      "hidden": {
+        "by": [
+          "northfield"
+        ],
+        "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range."
+      }
     },
     {
       "to": "gate",

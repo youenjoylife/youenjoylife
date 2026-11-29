@@ -45,7 +45,9 @@ function render() {
   $('#hover').textContent = '';
 
   // exits
-  $('#exits').innerHTML = exits(r).map((e) => `<button class="exit${test(e.if) ? '' : ' locked'}" data-to="${e.to}">${esc(e.label)}</button>`).join('');
+  const kn = knownExits(r); const unknown = exits(r).length - kn.length;
+  $('#exits').innerHTML = kn.map((e) => `<button class="exit${test(e.if) ? '' : ' locked'}" data-to="${e.to}">${esc(e.label)}</button>`).join('')
+    + (unknown ? `<button class="exit unknown" data-hidden-hint="1" title="Look around: touching things reveals new places">${unknown === 1 ? 'One path not yet found' : unknown + ' paths not yet found'}</button>` : '');
 
   // verbs
   $('#verbs').innerHTML = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act).map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
@@ -223,7 +225,7 @@ function openRing(cx, cy, hsId, sub) {
     list = hotspots().map((x) => `<button class="ring-row" data-ring="pick" data-ring-hs="${x.id}"><span>${esc(x.name)}</span></button>`).join('') || '<p class="dim">Nothing here to touch.</p>';
   } else if (sub === 'go') {
     title = 'Go to';
-    list = exits(room()).map((x) => `<button class="ring-row${test(x.if) ? '' : ' locked'}" data-ring="go" data-ring-to="${x.to}"><span>${esc(x.label)}</span></button>`).join('');
+    list = knownExits(room()).map((x) => `<button class="ring-row${test(x.if) ? '' : ' locked'}" data-ring="go" data-ring-to="${x.to}"><span>${esc(x.label)}</span></button>`).join('');
   } else if (h) {
     title = h.name;
     petals = verbs.filter((v) => v.id !== 'use').map((v) => `<button class="petal" data-ring="verb" data-ring-verb="${v.id}" data-ring-hs="${hsId}">${v.label}</button>`);
@@ -436,6 +438,7 @@ function glyph(it) {
     straw: `<path d="M10 40 L22 8 M16 40 L26 8 M22 40 L30 8 M28 40 L36 10 M34 40 L40 12" stroke="${c}" stroke-width="3"/>`,
     scraps: `<path d="M8 22 L40 22 L36 40 L12 40 Z" fill="${c2}"/><circle cx="18" cy="18" r="5" fill="${c}"/><circle cx="28" cy="16" r="5" fill="#9ac25a"/><circle cx="24" cy="22" r="4" fill="#e8d8b0"/>`,
     fork: `<path d="M24 44 V16 M16 16 V4 M24 16 V4 M32 16 V4 M16 16 H32" stroke="${c}" stroke-width="3" fill="none"/>`,
+    mystery: `<circle cx="24" cy="24" r="15" fill="#3a2e4a"/><circle cx="24" cy="24" r="15" fill="none" stroke="#c8b0f0" stroke-width="2" stroke-dasharray="3 4"/><text x="24" y="31" text-anchor="middle" font-size="20" font-family="Georgia, serif" fill="#efe4ff">?</text>`,
     thermo: `<rect x="21" y="4" width="6" height="32" rx="3" fill="${c}"/><circle cx="24" cy="38" r="7" fill="${c2}"/>`,
     seedling: `<path d="M24 42 V20" stroke="#4a7a3a" stroke-width="3"/><ellipse cx="17" cy="20" rx="8" ry="4" fill="${c}"/><ellipse cx="31" cy="18" rx="8" ry="4" fill="${c}"/><rect x="12" y="38" width="24" height="8" fill="${c2}"/>`,
     pots: `<path d="M10 20 L22 20 L20 40 L12 40 Z M26 20 L38 20 L36 40 L28 40 Z" fill="${c}"/>`,
@@ -591,6 +594,7 @@ function wire() {
       G.ui.verb = t.dataset.verb; G.ui.sel = null; return render();
     }
     if (t.dataset.item) return actItem(t.dataset.item);
+    if (t.dataset.hiddenHint) { begin(); say('<span class="dim">Somewhere here, a way you haven\'t noticed yet. Look closely at things. Touch them. Some places only show themselves to people who pay attention.</span>'); return finish(); }
     if (t.dataset.to) return actExit(t.dataset.to);
     if (id === 'friend') return actFriend();
     if (t.classList.contains('hs')) return sceneTap(e, t.dataset.id);

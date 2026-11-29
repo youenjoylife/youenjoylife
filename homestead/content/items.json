@@ -1011,6 +1011,238 @@
         "color": "#9a8a78",
         "fill": "#6a5030"
       }
+    },
+    "whistle": {
+      "name": "Elk-Bone Whistle",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#efe4cc",
+        "color2": "#a89878"
+      },
+      "look": "A bone whistle, carved by someone patient. Blown on open ground, the land answers: paths you missed show themselves.",
+      "mystery": {
+        "name": "Hollow Bone",
+        "look": "Light and smooth, as long as your finger. A hole bored through one end and a notch cut near it. Someone patient made this.",
+        "reveal": "Blow it on open ground and the land answers. Paths you hadn't noticed show themselves."
+      },
+      "keep": true,
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "room": "land"
+            },
+            "text": "You blow. A thin high note goes out over the pasture and comes back from every direction at once: the hillside, the pond, the old trees, the north field. For a moment you can see every path there is.",
+            "do": [
+              {
+                "reveal": "whistle"
+              },
+              {
+                "revealPlaces": "land"
+              }
+            ]
+          },
+          {
+            "if": {
+              "room": "barn"
+            },
+            "text": "One soft note. Juniper and Bramble lift their heads together and come to you, even Bramble, and lean.",
+            "do": [
+              {
+                "reveal": "whistle"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "room": [
+                "hills",
+                "garden",
+                "orchard",
+                "compost",
+                "fire",
+                "range",
+                "build",
+                "gate"
+              ]
+            },
+            "text": "The note goes out and comes back changed, as if the land is turning to listen.",
+            "do": [
+              {
+                "reveal": "whistle"
+              },
+              {
+                "revealPlaces": "land"
+              }
+            ]
+          },
+          {
+            "text": "You blow softly. Indoors the note just bounces off the walls. It wants open ground.",
+            "do": [
+              {
+                "reveal": "whistle"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "warmstone": {
+      "name": "Hearthstone",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#8a8a90",
+        "color2": "#e8e0d0"
+      },
+      "look": "A gray stone with a wavy white vein. It holds warmth, gives it back when you need it, and takes a long while to gather more.",
+      "mystery": {
+        "name": "Veined Stone",
+        "look": "A smooth gray stone with a wavy white vein. It's warmer than the spring it sat in. Warmer than your hand.",
+        "reveal": "Held close, it gives back warmth. Then it needs a long while to gather more."
+      },
+      "keep": true,
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "notElapsed": [
+                "hearth",
+                5
+              ]
+            },
+            "text": "Cool for now. It gathers warmth slowly, like everything here."
+          },
+          {
+            "text": "You hold it against your chest. Warmth comes out of it, slow and deep, like sitting with your back to a sunny wall.",
+            "do": [
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "mark": "hearth"
+              },
+              {
+                "reveal": "warmstone"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "humseed": {
+      "name": "Grandmother Seed",
+      "glyph": {
+        "shape": "seedling",
+        "color": "#c8a050",
+        "color2": "#6a4a30"
+      },
+      "look": "An old variety carried for generations. Planted in good soil, it gives more than it takes.",
+      "mystery": {
+        "name": "Humming Seed",
+        "look": "A big flat seed, striped, the size of a coin. Hold it to your ear and you'd swear it hums.",
+        "reveal": "An old variety, carried hand to hand for generations. Planted in good soil, it gives back more than it takes."
+      },
+      "on": {
+        "beds": [
+          {
+            "text": "You press it into the soft bed with your thumb and cover it. By the time you straighten up there's a green hook through the soil, already. It's going to be enormous.",
+            "do": [
+              {
+                "take": "humseed"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "reveal": "humseed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
+        "garlicbed": [
+          {
+            "text": "You press it into the soft bed with your thumb and cover it. By the time you straighten up there's a green hook through the soil, already. It's going to be enormous.",
+            "do": [
+              {
+                "take": "humseed"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "reveal": "humseed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
+        "herbbed": [
+          {
+            "text": "You press it into the soft bed with your thumb and cover it. By the time you straighten up there's a green hook through the soil, already. It's going to be enormous.",
+            "do": [
+              {
+                "take": "humseed"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "reveal": "humseed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "room": "garden"
+            },
+            "text": "You press it into the soft bed with your thumb and cover it. By the time you straighten up there's a green hook through the soil, already. It's going to be enormous.",
+            "do": [
+              {
+                "take": "humseed"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "reveal": "humseed"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "text": "It hums against your palm. It wants soil. Good soil, in the garden."
+          }
+        ]
+      }
     }
   },
   "recipes": [],

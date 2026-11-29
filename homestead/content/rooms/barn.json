@@ -1304,11 +1304,25 @@
     },
     {
       "to": "dairy",
-      "label": "The dairy room"
+      "label": "The dairy room",
+      "hidden": {
+        "by": [
+          "pailhook",
+          "stanchion"
+        ],
+        "text": "Beyond the milking stand, a cool whitewashed room with a churn and a press. The dairy."
+      }
     },
     {
       "to": "butchery",
-      "label": "The butchery shed"
+      "label": "The butchery shed",
+      "hidden": {
+        "by": [
+          "pigs",
+          "gate"
+        ],
+        "text": "Past the pig pen, a shed with a stout beam and a hook. The butchery shed."
+      }
     }
   ],
   "friend": [

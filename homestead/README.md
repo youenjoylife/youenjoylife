@@ -23,6 +23,12 @@ A hidden Evolution value (0–100) rises from skills learned, care taken, pages 
 
 Journal fragments in this build are drafts from the design bible, waiting for Yoshua's real words. The eight Teachings are verbatim from Part One.
 
+## Discovery
+
+Places stay off the map until you notice them. On the Land you start with only the house, the barn and the gate; looking at the hillside shows the deer trail to the foraging hills, the pond shows the fire circle across it, the woodpile leads your nose to the compost, and so on. Indoors, Moth the cat leads you to the craft room, sweeping by the table uncovers the cellar trapdoor, and the pantry is behind a door you have to notice. A dashed chip counts the paths you haven't found yet. (Exits carry `hidden: {by: [hotspot ids], text, if}` in the room JSON.)
+
+Some things hide secrets you only find by looking twice (hotspot `secret`), and three **mystery items** keep their names and powers to themselves until you use them: a hollow bone in the fire circle's ashes (the Elk-Bone Whistle: blown on open ground, the land shows you every hidden path), a veined stone in the spring box (the Hearthstone: gives back warmth, then needs time to gather more), and a humming seed under the windfalls (the Grandmother Seed: planted in the garden, it gives more than it takes). Items carry `mystery: {name, look, reveal}`; the `reveal` effect names them.
+
 ## The world (24 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.

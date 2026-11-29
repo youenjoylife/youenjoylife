@@ -422,6 +422,81 @@
       "s": 0.9,
       "seed": 75,
       "detail2": 1
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "stagHere"
+      },
+      "group": [
+        {
+          "brush": "glow",
+          "x": 880,
+          "y": 420,
+          "r": 380,
+          "color": "#ffffff",
+          "o": 0.9,
+          "id": "stagmist"
+        },
+        {
+          "ellipse": [
+            880,
+            500,
+            300,
+            30
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.55
+        },
+        {
+          "ellipse": [
+            820,
+            470,
+            220,
+            18
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.4
+        },
+        {
+          "ellipse": [
+            960,
+            530,
+            260,
+            22
+          ],
+          "fill": "#f8f6ff",
+          "opacity": 0.45
+        },
+        {
+          "brush": "muledeer",
+          "x": 880,
+          "y": 400,
+          "s": 1.7,
+          "color": "#efeae0",
+          "antlers": true,
+          "flip": true
+        },
+        {
+          "brush": "glow",
+          "x": 880,
+          "y": 330,
+          "r": 170,
+          "color": "#fffbe8",
+          "o": 0.6,
+          "id": "staghalo"
+        },
+        {
+          "ellipse": [
+            860,
+            520,
+            340,
+            26
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.5
+        }
+      ]
     }
   ],
   "hotspots": [
@@ -600,6 +675,23 @@
       ],
       "actions": {
         "look": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. And at the bottom, newer: \"Trapping: check the law where you are, check traps daily, kill clean.\""
+      }
+    },
+    {
+      "tag": "ripples",
+      "id": "stag",
+      "name": "The Pale Stag",
+      "rect": [
+        760,
+        280,
+        260,
+        230
+      ],
+      "if": {
+        "flag": "stagHere"
+      },
+      "actions": {
+        "look": "A stag the color of bone, in a mist that wasn't there a moment ago. It looks straight at you."
       }
     }
   ],

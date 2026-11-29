@@ -820,6 +820,45 @@ BR.cat = (s, r) => {
   return o;
 };
 // A mule deer: big ears, white rump, black-tipped tail; a forked-antler buck if antlers.
+// The night-digger: a low moss-backed creature with a frost-white stripe and lit eyes.
+BR.digger = (s) => {
+  const k = s.s || 1, x = s.x, y = s.y; const P = (dx, dy) => `${f1(x + dx * k)} ${f1(y + dy * k)}`;
+  let o = `<ellipse cx="${P(0, 22).split(' ')[0]}" cy="${f1(y + 22 * k)}" rx="${f1(46 * k)}" ry="${f1(6 * k)}" fill="#1e1208" opacity=".25"/>`;
+  // tail, a plume
+  o += `<path d="M${P(-34, 0)} C${P(-60, -10)} ${P(-70, -46)} ${P(-48, -58)} C${P(-36, -40)} ${P(-30, -20)} ${P(-24, -6)} Z" fill="#2e3428"/><path d="M${P(-40, -6)} C${P(-58, -20)} ${P(-60, -40)} ${P(-50, -52)}" stroke="#e8f0f2" stroke-width="${f1(5 * k)}" fill="none" stroke-linecap="round" opacity=".85"/>`;
+  // body
+  o += `<path d="M${P(-38, 10)} C${P(-44, -20)} ${P(10, -30)} ${P(30, -14)} C${P(40, -6)} ${P(44, 6)} ${P(36, 16)} C${P(10, 22)} ${P(-20, 22)} ${P(-38, 10)} Z" fill="#3a4232"/>`;
+  for (let i = 0; i < 9; i++) o += `<circle cx="${f1(x + (-30 + i * 7) * k)}" cy="${f1(y + (-16 + Math.sin(i) * 3) * k)}" r="${f1((3 + (i % 3)) * k)}" fill="#5a6e3a" opacity=".85"/>`;
+  o += `<path d="M${P(-34, -6)} C${P(-20, -24)} ${P(14, -26)} ${P(30, -12)}" stroke="#eef6f8" stroke-width="${f1(5 * k)}" fill="none" stroke-linecap="round"/>`;
+  // legs and claws
+  [-24, -12, 14, 26].forEach((lx) => { o += `<path d="M${P(lx - 3, 12)} l0 ${f1(9 * k)} l${f1(8 * k)} 0 l0 ${f1(-9 * k)} Z" fill="#262a20"/><path d="M${P(lx + 4, 21)} l${f1(4 * k)} ${f1(1 * k)} M${P(lx + 4, 19)} l${f1(4 * k)} 0" stroke="#d8d0b8" stroke-width="${f1(1 * k)}"/>`; });
+  // head and long snout, nose down
+  o += `<path d="M${P(26, -12)} C${P(40, -18)} ${P(52, -6)} ${P(62, 8)} L${P(58, 12)} C${P(46, 8)} ${P(34, 10)} ${P(28, 8)} Z" fill="#30382a"/><circle cx="${P(61, 11).split(' ')[0]}" cy="${f1(y + 11 * k)}" r="${f1(2.6 * k)}" fill="#141410"/>`;
+  o += `<path d="M${P(30, -12)} q${f1(4 * k)} ${f1(-8 * k)} ${f1(8 * k)} ${f1(-2 * k)}" fill="#30382a"/>`;
+  // lit eyes
+  o += `<circle cx="${P(44, -6).split(' ')[0]}" cy="${f1(y - 6 * k)}" r="${f1(6 * k)}" fill="#ffd870" opacity=".25"/><circle cx="${P(44, -6).split(' ')[0]}" cy="${f1(y - 6 * k)}" r="${f1(2.4 * k)}" fill="#ffe8a0"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// A crow, perched. white: one white flight feather.
+BR.crow = (s) => {
+  const k = s.s || 1, x = s.x, y = s.y; const P = (dx, dy) => `${f1(x + dx * k)} ${f1(y + dy * k)}`;
+  let o = `<path d="M${P(-16, 4)} L${P(-34, 14)} L${P(-30, 6)} L${P(-36, 4)} Z" fill="#14161c"/>`;
+  o += `<path d="M${P(-18, 4)} C${P(-16, -12)} ${P(4, -16)} ${P(14, -8)} C${P(18, 2)} ${P(10, 14)} ${P(-4, 14)} C${P(-12, 14)} ${P(-18, 10)} ${P(-18, 4)} Z" fill="#1a1c24"/>`;
+  o += `<path d="M${P(-14, 0)} C${P(-6, -8)} ${P(6, -8)} ${P(10, -2)} L${P(-20, 10)} Z" fill="#262a36"/>`;
+  if (s.white) o += `<path d="M${P(-12, 4)} L${P(-30, 10)}" stroke="#f4f4f0" stroke-width="${f1(2.4 * k)}" stroke-linecap="round"/>`;
+  o += `<circle cx="${P(14, -10).split(' ')[0]}" cy="${f1(y - 10 * k)}" r="${f1(7 * k)}" fill="#1a1c24"/><path d="M${P(20, -12)} L${P(30, -9)} L${P(20, -7)} Z" fill="#2a2a30"/><circle cx="${P(16, -12).split(' ')[0]}" cy="${f1(y - 12 * k)}" r="${f1(1.3 * k)}" fill="#c8d0e0"/>`;
+  o += `<path d="M${P(0, 14)} l${f1(-2 * k)} ${f1(8 * k)} M${P(4, 14)} l${f1(2 * k)} ${f1(8 * k)}" stroke="#14161c" stroke-width="${f1(1.6 * k)}"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// A brown trout seen through water: spots, and a few red ones.
+BR.trout = (s) => {
+  const k = s.s || 1, x = s.x, y = s.y, op = s.o || 0.75; const P = (dx, dy) => `${f1(x + dx * k)} ${f1(y + dy * k)}`;
+  let o = `<g opacity="${op}"><path d="M${P(-60, 0)} C${P(-40, -16)} ${P(30, -18)} ${P(56, -2)} C${P(30, 14)} ${P(-40, 14)} ${P(-60, 0)} Z" fill="#8a6a3a"/>`;
+  o += `<path d="M${P(-58, 0)} L${P(-82, -14)} L${P(-78, 0)} L${P(-82, 14)} Z" fill="#6a5230"/><path d="M${P(-40, 6)} C${P(-10, 12)} ${P(30, 10)} ${P(54, 0)}" stroke="#e8d8a8" stroke-width="${f1(5 * k)}" fill="none" opacity=".6"/>`;
+  for (let i = 0; i < 16; i++) { const dx = -44 + (i * 37) % 92, dy = -8 + (i * 13) % 12; o += `<circle cx="${P(dx, dy).split(' ')[0]}" cy="${f1(y + dy * k)}" r="${f1(1.8 * k)}" fill="${i % 4 === 0 ? '#c8402a' : '#2a1c10'}"/>`; }
+  o += `<circle cx="${P(44, -4).split(' ')[0]}" cy="${f1(y - 4 * k)}" r="${f1(2.6 * k)}" fill="#1a1008"/><path d="M${P(56, -2)} q${f1(4 * k)} ${f1(4 * k)} ${f1(-2 * k)} ${f1(6 * k)}" stroke="#4a3418" stroke-width="${f1(2 * k)}" fill="none"/></g>`;
+  return o;
+};
 BR.muledeer = (s) => {
   const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#8a7660'; const dk = shade(c, -0.3), belly = '#e8e0d0';
   let o = `<ellipse cx="${f1(x)}" cy="${f1(y + 72 * k)}" rx="${f1(50 * k)}" ry="${f1(6 * k)}" fill="#1e1208" opacity=".2"/>`;

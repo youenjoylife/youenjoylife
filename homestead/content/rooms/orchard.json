@@ -936,6 +936,37 @@
     {
       "raw": "<defs><radialGradient id=\"sunw700_760\"><stop offset=\"0\" stop-color=\"#fff2c8\" stop-opacity=\"0.19\"/><stop offset=\"1\" stop-color=\"#fff2c8\" stop-opacity=\"0\"/></radialGradient></defs><ellipse cx=\"700\" cy=\"760\" rx=\"380\" ry=\"60\" fill=\"url(#sunw700_760)\"/>",
       "detail2": 1
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "bearCame"
+      },
+      "group": [
+        {
+          "raw": "<path d=\"M470 330 L520 470 L560 520\" stroke=\"#5a4028\" stroke-width=\"14\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M472 334 l8 -10 l8 12\" stroke=\"#f0e4c8\" stroke-width=\"6\" fill=\"none\"/><path d=\"M540 500 q20 -10 30 6 M520 480 q-18 -6 -24 10\" stroke=\"#6a7a3a\" stroke-width=\"8\" fill=\"none\"/>"
+        },
+        {
+          "ellipse": [
+            620,
+            760,
+            16,
+            8
+          ],
+          "fill": "#3a2a1a"
+        }
+      ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "lionTracks"
+      },
+      "group": [
+        {
+          "raw": "<g transform=\"translate(1000 800)\"><ellipse cx=\"0\" cy=\"4\" rx=\"7\" ry=\"6\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-6\" cy=\"-5\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-1\" cy=\"-8\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"5\" cy=\"-7\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"8\" cy=\"-2\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/></g><g transform=\"translate(1040 794)\"><ellipse cx=\"0\" cy=\"4\" rx=\"7\" ry=\"6\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-6\" cy=\"-5\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-1\" cy=\"-8\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"5\" cy=\"-7\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"8\" cy=\"-2\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/></g><g transform=\"translate(1080 788)\"><ellipse cx=\"0\" cy=\"4\" rx=\"7\" ry=\"6\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-6\" cy=\"-5\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-1\" cy=\"-8\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"5\" cy=\"-7\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"8\" cy=\"-2\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/></g><g transform=\"translate(1120 782)\"><ellipse cx=\"0\" cy=\"4\" rx=\"7\" ry=\"6\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-6\" cy=\"-5\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-1\" cy=\"-8\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"5\" cy=\"-7\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"8\" cy=\"-2\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/></g><g transform=\"translate(1160 776)\"><ellipse cx=\"0\" cy=\"4\" rx=\"7\" ry=\"6\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-6\" cy=\"-5\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"-1\" cy=\"-8\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"5\" cy=\"-7\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/><circle cx=\"8\" cy=\"-2\" r=\"2.4\" fill=\"#4a3a2a\" opacity=\".6\"/></g>"
+        }
+      ]
     }
   ],
   "hotspots": [

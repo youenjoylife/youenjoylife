@@ -1668,54 +1668,6 @@
   },
   "events": [
     {
-      "id": "hail",
-      "room": "garden",
-      "if": {
-        "all": [
-          {
-            "phase": "High Summer"
-          },
-          {
-            "flag": "tomatoesPlanted"
-          },
-          {
-            "notFlag": "hailCover"
-          }
-        ]
-      },
-      "text": "<span class=\"down\">A green-black sky, a rising wind, then hail: white marbles bouncing off the beds for ten long minutes. Your tomatoes are shredded. Most will come back, but you've lost weeks of fruit.</span> Hail cloth would have saved them.",
-      "do": [
-        {
-          "set": "hailHit"
-        }
-      ]
-    },
-    {
-      "id": "hailSaved",
-      "room": "garden",
-      "if": {
-        "all": [
-          {
-            "phase": "High Summer"
-          },
-          {
-            "flag": "tomatoesPlanted"
-          },
-          {
-            "flag": "hailCover"
-          }
-        ]
-      },
-      "text": "Hail hammers the valley one afternoon, white marbles bouncing off the hail cloth. Under it, your tomatoes barely notice.",
-      "do": [
-        {
-          "meter": {
-            "spirit": 1
-          }
-        }
-      ]
-    },
-    {
       "id": "chinook",
       "if": {
         "phase": "Early Fall"
@@ -2301,6 +2253,1508 @@
           "go": "circle"
         }
       ]
+    },
+    {
+      "id": "hail",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "notFlag": "hailDone"
+          }
+        ]
+      },
+      "text": "<span class=\"down\">A green-black sky over the peaks, a cold gust, then hail: white marbles hammering the beds for ten long minutes, then gone, as if it never happened. The sun comes back out on a ruin.</span> Chard and kale hang in ribbons. The squash leaves are shot through like old lace. The beans are stripped to stems.",
+      "do": [
+        {
+          "set": "hailDone"
+        },
+        {
+          "mark": "hailDay"
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "hailCover"
+              },
+              "text": "Under the hail cloth, the tomatoes stand untouched, the only green thing that looks like itself.",
+              "do": []
+            },
+            {
+              "if": {
+                "notFlag": "hailCover"
+              },
+              "text": "The tomatoes are shredded to the stalks.",
+              "do": [
+                {
+                  "set": "tomatoesHailed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "choice": {
+            "prompt": "You stand in the wreck. What do you do?",
+            "options": [
+              {
+                "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
+                "then": [
+                  {
+                    "text": "You and {friend} pull the shredded plants into the barrow and sow quick crops in the warm soil: bush beans, turnips, lettuce, radishes. There's maybe ten weeks to frost. It might be enough.",
+                    "do": [
+                      {
+                        "set": "hailPull"
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": "hail_recovery"
+                      },
+                      {
+                        "ripple": "After the hail, you pulled the beds and sowed again."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
+                "then": [
+                  {
+                    "text": "Slow work, plant by plant. You leave every chard crown and squash vine that still has a living tip, and drop bean seeds into the bare patches between them.",
+                    "do": [
+                      {
+                        "set": "hailTrim"
+                      },
+                      {
+                        "clock": 1.5
+                      },
+                      {
+                        "skill": "hail_recovery"
+                      },
+                      {
+                        "ripple": "After the hail, you cut back the dead and kept the living."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
+                "then": [
+                  {
+                    "text": "It's hard not to touch it. You sit on the bench by the beds a long time instead, and then you go do something else.",
+                    "do": [
+                      {
+                        "set": "hailSit"
+                      },
+                      {
+                        "evo": 2
+                      },
+                      {
+                        "skill": "hail_recovery"
+                      },
+                      {
+                        "ripple": "After the hail, you left the garden alone and waited."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hailSitBack",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "hailSit"
+          },
+          {
+            "elapsed": [
+              "hailDay",
+              6
+            ]
+          }
+        ]
+      },
+      "text": "Twelve days after the hail, the garden is talking back. The chard and kale have pushed out new leaves from the crown, thicker and darker than before. The squash has sent a fresh runner off the old vine. Under the soil the potatoes never noticed a thing. The beans are gone for good.",
+      "do": [
+        {
+          "meter": {
+            "food": 1,
+            "spirit": 1
+          }
+        },
+        {
+          "ripple": "The chard, kale, squash and potatoes came back on their own. The beans didn't."
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "roll": [
+                  "hailVolunteers",
+                  55
+                ]
+              },
+              "text": "And something you never planted: dill and cilantro sprouting everywhere, from seed heads the hail threshed and scattered.",
+              "do": [
+                {
+                  "meter": {
+                    "spirit": 1
+                  }
+                },
+                {
+                  "ripple": "The hail sowed dill and cilantro all through the beds."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hailPullBack",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "hailPull"
+          },
+          {
+            "elapsed": [
+              "hailDay",
+              6
+            ]
+          }
+        ]
+      },
+      "text": "Your second sowing is up in neat rows: beans unfolding, radishes nearly ready. Then, at the compost pile, you stop. The chard you pulled after the hail has rooted in the heap and is growing out of it, fat and green.",
+      "do": [
+        {
+          "meter": {
+            "food": 1
+          }
+        },
+        {
+          "ripple": "The chard you pulled up grew back anyway, in the compost pile."
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hailTrimBack",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "hailTrim"
+          },
+          {
+            "elapsed": [
+              "hailDay",
+              6
+            ]
+          }
+        ]
+      },
+      "text": "Half the garden came back on its own and the other half you planted. It took twice the work of either, and it looks like a patchwork quilt. It's going to feed you.",
+      "do": [
+        {
+          "meter": {
+            "food": 2
+          }
+        },
+        {
+          "ripple": "The garden came back half wild, half replanted."
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "frostBeans",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "hailPull"
+              },
+              {
+                "flag": "hailTrim"
+              }
+            ]
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "roll": [
+                  "earlyFrost",
+                  35
+                ]
+              },
+              "text": "<span class=\"down\">An early frost, the first night of October, a week before the beans you sowed after the hail were ready.</span> You pick what you can in the cold morning: a few handfuls.",
+              "do": [
+                {
+                  "ripple": "An early frost took the beans you sowed after the hail, a week too soon."
+                }
+              ]
+            },
+            {
+              "text": "The beans you sowed after the hail come in thick, just ahead of the frost. You pick for two days.",
+              "do": [
+                {
+                  "meter": {
+                    "food": 1
+                  }
+                },
+                {
+                  "ripple": "The beans sown after the hail beat the frost."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "digger",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "notFlag": "diggerDone"
+          }
+        ]
+      },
+      "text": "Something has been in the beds overnight: dozens of small cone-shaped holes, each the size of a fist, the soil flicked neatly aside. In the gray before sunrise you see it. Low and round, the size of a cat, its back furred with something like moss, a stripe down it white as frost. Its eyes hold a little light of their own. It's nose-deep in the garlic bed and it hasn't noticed you.",
+      "do": [
+        {
+          "set": [
+            "diggerDone",
+            "diggerHere"
+          ]
+        },
+        {
+          "mark": "diggerDay"
+        },
+        {
+          "choice": {
+            "prompt": "The creature digs. What do you do?",
+            "options": [
+              {
+                "text": "Grab the shovel and run at it. Get it out of the beds for good.",
+                "then": [
+                  {
+                    "text": "It doesn't run. It turns its back to you, stamps twice, and lifts that frost-white plume of a tail. You know what's coming a half-second too late. You smell like it for three days, and so does the shovel. It leaves, in its own time, and doesn't come back.",
+                    "do": [
+                      {
+                        "unset": "diggerHere"
+                      },
+                      {
+                        "set": "diggerGone"
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
+                        }
+                      },
+                      {
+                        "ripple": "You chased the night-digger out of the garden."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "You have the bow. Shoot it.",
+                "then": [
+                  {
+                    "text": "It drops without a sound. Up close it's smaller than it looked, and the moss on its back is just fur, already dull. You bury it under the plum tree. When you lift it, its belly is round and heavy, and you understand why: it's full of cutworms, fat and gray, dozens of them.",
+                    "do": [
+                      {
+                        "unset": "diggerHere"
+                      },
+                      {
+                        "set": "diggerGone"
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
+                        }
+                      },
+                      {
+                        "evo": 1
+                      },
+                      {
+                        "skill": "night_digger"
+                      },
+                      {
+                        "ripple": "You shot the night-digger. Its belly was full of cutworms."
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "has": "bow"
+                }
+              },
+              {
+                "text": "Stay still. Watch what it's actually doing.",
+                "then": [
+                  {
+                    "text": "You hold still so long your knees ache. It noses into a hole and comes up with a cutworm, fat and gray and curled like a letter C. Crunches it. Another hole, another one. Every one of those holes is a cutworm that won't chew through a seedling at the soil line tonight. When the sun clears the ridge it waddles off toward the compost yard, not hurrying, and looks back at you once.",
+                    "do": [
+                      {
+                        "unset": "diggerHere"
+                      },
+                      {
+                        "set": "diggerWatched"
+                      },
+                      {
+                        "evo": 3
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "night_digger"
+                      },
+                      {
+                        "ripple": "You watched the night-digger instead of chasing it."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "cutworms",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "diggerGone"
+          },
+          {
+            "elapsed": [
+              "diggerDay",
+              10
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "roll": [
+                  "cutwormWave",
+                  70
+                ]
+              },
+              "text": "<span class=\"down\">Cutworms.</span> One morning, a row of young cabbages lies flat, each stem clipped clean at the soil line as if with scissors. The next morning, more. Nothing is digging them out of the beds at night anymore.",
+              "do": [
+                {
+                  "meter": {
+                    "food": -1
+                  }
+                },
+                {
+                  "skill": "night_digger"
+                },
+                {
+                  "ripple": "Without the night-digger, cutworms took a row of young cabbages."
+                }
+              ]
+            },
+            {
+              "text": "A few seedlings clipped off at the soil line, here and there. Cutworms. Nothing digs them out at night anymore. You start checking the beds with a flashlight.",
+              "do": [
+                {
+                  "skill": "night_digger"
+                },
+                {
+                  "ripple": "Without the night-digger, you hunt cutworms by flashlight."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "diggerGift",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "diggerWatched"
+          },
+          {
+            "elapsed": [
+              "diggerDay",
+              10
+            ]
+          }
+        ]
+      },
+      "text": "The cone-shaped holes still appear some mornings, fewer now. Your fall starts stand untouched, not one clipped stem in the whole garden. In the compost yard, the pile has been dug into and loosened all along one side, the way you'd turn it yourself if you had the time.",
+      "do": [
+        {
+          "meter": {
+            "food": 1
+          }
+        },
+        {
+          "ripple": "The night-digger kept the cutworms down, and turned your compost besides."
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "crows",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "notFlag": "crowsDone"
+          }
+        ]
+      },
+      "text": "Crows, a dozen of them, walking the north field in their careful way and pulling up the sprouted seed. One of them sits apart on the fence post, a single white feather in its wing, and watches you with its head tilted. It makes a sound like a question.",
+      "do": [
+        {
+          "set": [
+            "crowsDone",
+            "crowsHere"
+          ]
+        },
+        {
+          "mark": "crowDay"
+        },
+        {
+          "choice": {
+            "prompt": "The crows are taking your seed. What do you do?",
+            "options": [
+              {
+                "text": "Shoot one and hang it on the fence, the old farmers' way.",
+                "then": [
+                  {
+                    "text": "The flock explodes off the field, shouting. You hang the dead one on the wire. By evening there isn't a crow on the place. From the cottonwoods past the pond, the white-feathered one watches you hang it.",
+                    "do": [
+                      {
+                        "unset": "crowsHere"
+                      },
+                      {
+                        "set": "crowsShot"
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
+                        }
+                      },
+                      {
+                        "skill": "crows"
+                      },
+                      {
+                        "ripple": "You shot a crow and hung it on the fence."
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "has": "bow"
+                }
+              },
+              {
+                "text": "Build a scarecrow from your old city clothes.",
+                "then": [
+                  {
+                    "text": "Your old jacket, a broom handle and a sack of straw for a head. The crows keep off the field for nine days. On the tenth, the white-feathered one is sitting on its shoulder, and the others are back to work underneath.",
+                    "do": [
+                      {
+                        "unset": "crowsHere"
+                      },
+                      {
+                        "set": "crowsScared"
+                      },
+                      {
+                        "ripple": "You put up a scarecrow. The crows learned it in nine days."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave a sunflower head on the far post for them. Share.",
+                "then": [
+                  {
+                    "text": "You set an old sunflower head on the far fence post, away from the field, and step back. The white-feathered one drops onto it first, then the rest. They're louder about it than they need to be.",
+                    "do": [
+                      {
+                        "unset": "crowsHere"
+                      },
+                      {
+                        "set": "crowsFed"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "crows"
+                      },
+                      {
+                        "ripple": "You shared with the crows."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hoppers",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "crowsDone"
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "crowsShot"
+              },
+              "text": "<span class=\"down\">Grasshoppers.</span> Late summer, and the dry grass hums with them. They come into the beds in waves and lace the bean leaves and the lettuce. No crows work the field anymore. And whenever you walk out, a crow somewhere starts scolding, and the others take it up. They remember your face.",
+              "do": [
+                {
+                  "meter": {
+                    "food": -1,
+                    "spirit": -1
+                  }
+                },
+                {
+                  "ripple": "With the crows gone, grasshoppers chewed the garden. The crows remember your face."
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "crowsFed"
+              },
+              "text": "Grasshoppers rise out of the dry grass in late summer, and the crows walk the edges of the garden snapping them up, a dozen black shapes working like hired hands. On the far post one morning, the white-feathered crow has left something: a small blue glass bead, smooth as a seed.",
+              "do": [
+                {
+                  "meter": {
+                    "spirit": 1
+                  }
+                },
+                {
+                  "ripple": "The crows ate the grasshoppers, and the white-feathered one left you a blue bead."
+                },
+                {
+                  "rules": [
+                    {
+                      "if": {
+                        "roll": [
+                          "crowsBold",
+                          30
+                        ]
+                      },
+                      "text": "They're bold now, though. One afternoon they strip a whole row of ripening corn before you can wave them off.",
+                      "do": [
+                        {
+                          "meter": {
+                            "food": -1
+                          }
+                        },
+                        {
+                          "ripple": "Fed crows got bold and took a row of corn."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Grasshoppers in late summer, and the crows come and go with them, eating some, ignoring the scarecrow entirely. It's about even.",
+              "do": [
+                {
+                  "ripple": "The crows and the grasshoppers came out about even."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "stag",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "any": [
+              {
+                "flag": "archeryReady"
+              },
+              {
+                "has": "bow"
+              }
+            ]
+          },
+          {
+            "notFlag": "stagDone"
+          }
+        ]
+      },
+      "text": "The air at the range goes still. The insects stop. At the far end, beyond the bales, in a mist that wasn't there a moment ago, stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes out, the grass bows down the whole length of the lane. It looks straight at you, and it isn't afraid.",
+      "do": [
+        {
+          "set": [
+            "stagDone",
+            "stagHere"
+          ]
+        },
+        {
+          "mark": "stagDay"
+        },
+        {
+          "choice": {
+            "prompt": "The pale stag waits. What do you do?",
+            "options": [
+              {
+                "text": "Nock an arrow and draw.",
+                "then": [
+                  {
+                    "if": {
+                      "roll": [
+                        "stagArrow",
+                        50
+                      ]
+                    },
+                    "text": "You loose. The stag simply isn't there. The arrow flies on through the mist, past the backstop, and thunks into the old hollow cottonwood beyond it. A deep hum. Then the bees come out of the trunk like smoke. You run, swatting, all the way to the pond. The board at the range was right: KNOW WHAT'S BEHIND IT.",
+                    "do": [
+                      {
+                        "unset": "stagHere"
+                      },
+                      {
+                        "set": [
+                          "stagMissed",
+                          "wildHive"
+                        ]
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
+                        }
+                      },
+                      {
+                        "ripple": "You shot at the pale stag. Your arrow hit a wild hive behind it."
+                      }
+                    ]
+                  },
+                  {
+                    "text": "The arrow strikes. The stag kneels, and as it kneels it changes: an old mule deer buck, gray in the muzzle, his teeth worn almost to the gums. He wouldn't have seen another winter. You sit with him a while. Then you and {friend} carry him down to the butchery, and there will be meat through the cold months.",
+                    "do": [
+                      {
+                        "unset": "stagHere"
+                      },
+                      {
+                        "set": "stagTaken"
+                      },
+                      {
+                        "meter": {
+                          "food": 3
+                        }
+                      },
+                      {
+                        "ripple": "You took the pale stag. He was an old buck, and he fed you through the winter."
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "has": "bow"
+                }
+              },
+              {
+                "text": "Lower the bow. Just look at it.",
+                "then": [
+                  {
+                    "text": "You lower the bow and look. It looks back. Then it turns and walks up the draw toward the hills, unhurried, and at the top of the rise it stops and waits, the way a person waits for you to catch up. When you get there it's gone. Where it stood: a white salt lick, licked smooth, and a trail you've never seen running north along the ridge.",
+                    "do": [
+                      {
+                        "unset": "stagHere"
+                      },
+                      {
+                        "set": "stagFollowed"
+                      },
+                      {
+                        "evo": 3
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      },
+                      {
+                        "ripple": "You lowered the bow and followed the pale stag up the draw."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Shout and wave your arms. Drive it off the range.",
+                "then": [
+                  {
+                    "text": "You shout. It doesn't flinch. It finishes looking at you, then leaves in its own time, walking straight through the backstop as if the earth were fog.",
+                    "do": [
+                      {
+                        "unset": "stagHere"
+                      },
+                      {
+                        "set": "stagShooed"
+                      },
+                      {
+                        "ripple": "You drove the pale stag off. It left when it was ready."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "stagAfter",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "stagDone"
+          },
+          {
+            "elapsed": [
+              "stagDay",
+              12
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "stagTaken"
+              },
+              "text": "The deer don't come down the draw anymore. Not one, all fall. The grass in the draw stands tall and unbrowsed. Your garden is untouched, and the evenings feel emptier.",
+              "do": [
+                {
+                  "meter": {
+                    "food": 1
+                  }
+                },
+                {
+                  "ripple": "After the stag, the deer stayed away. The garden was safe and the evenings were quiet."
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "stagFollowed"
+              },
+              "do": [
+                {
+                  "rules": [
+                    {
+                      "if": {
+                        "roll": [
+                          "herdComes",
+                          50
+                        ]
+                      },
+                      "text": "The herd comes down the draw at dusk now, more of them than before, and one night they find the garden. By morning the late cabbages are chewed to the stems. Behind them on the ridge, for a moment, something pale.",
+                      "do": [
+                        {
+                          "meter": {
+                            "food": -1
+                          }
+                        },
+                        {
+                          "ripple": "The deer came back in numbers, and found the garden."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The deer come down the draw at dusk now, and keep to it, grazing along the trail the stag showed you. You find you look for them every evening.",
+                      "do": [
+                        {
+                          "meter": {
+                            "spirit": 1
+                          }
+                        },
+                        {
+                          "ripple": "The deer came back and kept to the draw."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "stagMissed"
+              },
+              "do": [
+                {
+                  "rules": [
+                    {
+                      "if": {
+                        "roll": [
+                          "hiveLives",
+                          60
+                        ]
+                      },
+                      "text": "You go back to the hollow cottonwood with a smoker and slow hands. The colony survived your arrow. Honeycomb is showing at the crack, and you take one small piece of it, leaving the rest for their winter.",
+                      "do": [
+                        {
+                          "meter": {
+                            "food": 1,
+                            "spirit": 1
+                          }
+                        },
+                        {
+                          "ripple": "The wild hive you hit survived, and shared a little honey."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "You go back to the hollow cottonwood. It's silent. Robber wasps got into the hive through the split your arrow made. It's empty.",
+                      "do": [
+                        {
+                          "ripple": "The wild hive you hit didn't survive the split your arrow made."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "text": "Some evenings at dusk, you think you see something pale in the draw. It's always gone when you look straight at it.",
+              "do": [
+                {
+                  "ripple": "Something pale still walks the draw at dusk."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "oldOne",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "count": [
+              "fish",
+              "<=",
+              2
+            ]
+          },
+          {
+            "notFlag": "oldOneDone"
+          }
+        ]
+      },
+      "text": "Something moves in the deep pool, under the cut bank: a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars in it. She holds in the current without moving a fin. She's been here a long time. Your line is in your hand.",
+      "do": [
+        {
+          "set": [
+            "oldOneDone",
+            "oldOneHere"
+          ]
+        },
+        {
+          "mark": "oldOneDay"
+        },
+        {
+          "choice": {
+            "prompt": "The old one holds in the pool. What do you do?",
+            "options": [
+              {
+                "text": "Take her. That's a week of meals.",
+                "then": [
+                  {
+                    "text": "It takes a long time. When she's finally in the grass she's heavier than you imagined, and her belly is full of orange eggs. That evening there's fish for everyone, and some to smoke.",
+                    "do": [
+                      {
+                        "unset": "oldOneHere"
+                      },
+                      {
+                        "set": "oldOneTaken"
+                      },
+                      {
+                        "meter": {
+                          "food": 2
+                        }
+                      },
+                      {
+                        "skill": "old_fish"
+                      },
+                      {
+                        "ripple": "You took the old trout from the deep pool. She was full of eggs."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Let her be. Watch her hold there.",
+                "then": [
+                  {
+                    "text": "You wind in your line and sit on the bank. She holds in the current, then drifts down to the tail of the pool where the gravel is clean, and turns, and turns again, sweeping it with her tail.",
+                    "do": [
+                      {
+                        "unset": "oldOneHere"
+                      },
+                      {
+                        "set": "oldOneFree"
+                      },
+                      {
+                        "evo": 2
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "old_fish"
+                      },
+                      {
+                        "ripple": "You let the old trout be."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "redds",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "flag": "oldOneDone"
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "oldOneFree"
+              },
+              "text": "At the tail of the deep pool, the gravel has pale scrubbed patches in it: redds, trout nests. The old one is on one of them, with a smaller male shadowing her. Next spring this water will be thick with fry.",
+              "do": [
+                {
+                  "meter": {
+                    "spirit": 2
+                  }
+                },
+                {
+                  "ripple": "The old trout spawned in the gravel. The river will be fuller next year."
+                }
+              ]
+            },
+            {
+              "text": "The gravel at the tail of the deep pool is clean and empty. No redds this fall. The small trout are still there, but the pool feels younger.",
+              "do": [
+                {
+                  "ripple": "No trout spawned in the deep pool this fall."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hayMath",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "notFlag": "hayDone"
+          }
+        ]
+      },
+      "text": "You climb to the loft and count bales, then do the winter math on the back of your hand. A milking doe eats a lot of hay through a long foothills winter, and the loft isn't full. Juniper and Bramble watch you climb back down. Bramble is the older of the two, and her milk is already tapering.",
+      "do": [
+        {
+          "set": "hayDone"
+        },
+        {
+          "choice": {
+            "prompt": "There isn't hay enough for everything. What do you do?",
+            "options": [
+              {
+                "text": "Keep them both in milk. Trade food stores for hay.",
+                "then": [
+                  {
+                    "text": "You trade two sacks of beans and a crock of kraut down the valley for a wagonload of hay. Both does stay in milk, and every morning all winter there'll be a warm pail.",
+                    "do": [
+                      {
+                        "set": "keepBoth"
+                      },
+                      {
+                        "meter": {
+                          "food": -1,
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "hay_math"
+                      },
+                      {
+                        "ripple": "You kept both goats in milk and traded stores for hay."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Dry Bramble off early, so she eats less. Milk only Juniper.",
+                "then": [
+                  {
+                    "text": "You stop milking Bramble, a little less each day, until her udder goes soft and slack. A dry doe needs less hay than one in milk. She'll rest, and come back into milk with the spring kids.",
+                    "do": [
+                      {
+                        "set": "brambleDry"
+                      },
+                      {
+                        "skill": "hay_math"
+                      },
+                      {
+                        "ripple": "You dried Bramble off early to stretch the hay."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Butcher Bramble for winter meat. Ask Farmer John to show you.",
+                "then": [
+                  {
+                    "text": "John comes up the road with his knives rolled in canvas. \"Clean and quick and grateful,\" he says, \"that's the whole of it.\" It is clean, and quick. Afterward you hang the meat in the cool shed and stand a long time at the barn door. Juniper calls for her for three days.",
+                    "do": [
+                      {
+                        "set": "brambleGone"
+                      },
+                      {
+                        "meter": {
+                          "food": 3,
+                          "spirit": -2
+                        }
+                      },
+                      {
+                        "skill": "hay_math"
+                      },
+                      {
+                        "ripple": "You butchered Bramble for winter meat. Juniper called for her for three days."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "hayAfter",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "flag": "hayDone"
+          },
+          {
+            "phase": "First Frost"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "keepBoth"
+              },
+              "do": [
+                {
+                  "rules": [
+                    {
+                      "if": {
+                        "roll": [
+                          "longWinter",
+                          40
+                        ]
+                      },
+                      "text": "The first hard frost comes early and the cold settles in for good. You go through the hay faster than your math said. By midwinter you'll be rationing it, but the pails keep coming.",
+                      "do": [
+                        {
+                          "ripple": "The cold came early, and the hay ran thin."
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Two pails every morning now, steaming in the frost. Cheese on the cellar shelf, butter in the crock. The hay is holding.",
+                      "do": [
+                        {
+                          "meter": {
+                            "food": 1
+                          }
+                        },
+                        {
+                          "ripple": "Both goats milked into the winter, and the hay held."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "brambleDry"
+              },
+              "text": "Bramble is fat and sassy, dry and resting, testing the gate latch with her lips. One pail a morning is enough. The hay is holding.",
+              "do": [
+                {
+                  "ripple": "Dried off, Bramble rested, and the hay held."
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "brambleGone"
+              },
+              "text": "Juniper has stopped calling. She eats more slowly than she did, and she leans on you longer when you milk. The hay will easily last.",
+              "do": [
+                {
+                  "ripple": "Juniper is alone in the barn now. The hay will easily last."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "applesRest",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "flag": "gotApples"
+          },
+          {
+            "notFlag": "applesDone"
+          }
+        ]
+      },
+      "text": "Your baskets are full and the trees are still heavy. High up, the reddest apples. In the grass, windfalls, buzzing with wasps. Deer tracks under every tree. And in the soft dirt by the old tree's trunk, a track you don't know: broad, five toes, longer than your hand.",
+      "do": [
+        {
+          "set": "applesDone"
+        },
+        {
+          "mark": "applesDay"
+        },
+        {
+          "choice": {
+            "prompt": "What about the rest of the fruit?",
+            "options": [
+              {
+                "text": "Pick every last apple and clean up every windfall.",
+                "then": [
+                  {
+                    "text": "Two more days on the ladder. Every apple, every windfall, the bruised ones to the goats and the cider crock. The orchard looks scrubbed. Nothing for anyone but you.",
+                    "do": [
+                      {
+                        "set": "applesStripped"
+                      },
+                      {
+                        "meter": {
+                          "food": 2
+                        }
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": "bears_fruit"
+                      },
+                      {
+                        "ripple": "You stripped the orchard bare."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave the high fruit on the trees for the birds.",
+                "then": [
+                  {
+                    "text": "You leave the top of every tree hung with red. The birds will have a feast.",
+                    "do": [
+                      {
+                        "set": "applesLeft"
+                      },
+                      {
+                        "meter": {
+                          "food": 1
+                        }
+                      },
+                      {
+                        "skill": "bears_fruit"
+                      },
+                      {
+                        "ripple": "You left the high apples on the trees."
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Haul the bruised seconds up to the far draw for the deer.",
+                "then": [
+                  {
+                    "text": "You pile the seconds in a heap up the draw, well away from the house. That evening the deer find it, and you watch them from the porch until dark.",
+                    "do": [
+                      {
+                        "set": "applesFed"
+                      },
+                      {
+                        "meter": {
+                          "food": 1,
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "bears_fruit"
+                      },
+                      {
+                        "ripple": "You fed the deer the bruised apples."
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "ripples"
+    },
+    {
+      "id": "bearNight",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "flag": "applesDone"
+          },
+          {
+            "elapsed": [
+              "applesDay",
+              6
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "applesLeft"
+                  },
+                  {
+                    "roll": [
+                      "bear",
+                      55
+                    ]
+                  }
+                ]
+              },
+              "text": "<span class=\"down\">A black bear came in the night.</span> It climbed the old tree for the high apples, and two big limbs split under it and hang to the ground, white wood showing. There's scat full of apple seeds by the fence. That tree will bear less for years. Apples on the tree near a house are an invitation, in bear country.",
+              "do": [
+                {
+                  "set": "bearCame"
+                },
+                {
+                  "meter": {
+                    "food": -1
+                  }
+                },
+                {
+                  "ripple": "The high apples called a bear down. It broke two limbs on the old tree."
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "applesLeft"
+              },
+              "text": "A cloud of cedar waxwings finds the high apples, sleek and masked and whistling thinly, and strips the tops of the trees in an afternoon. You watch the whole time.",
+              "do": [
+                {
+                  "meter": {
+                    "spirit": 2
+                  }
+                },
+                {
+                  "ripple": "Waxwings came for the high apples."
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "applesFed"
+              },
+              "text": "The deer come every evening now, more each week, more than the draw can feed. They stand in the open, crowded together. And one frosty morning, beside the apple pile, a line of big round tracks with no claw marks: a mountain lion. Feeding brings them all together, the deer and what hunts them. (It's why Colorado doesn't allow people to feed deer.)",
+              "do": [
+                {
+                  "set": "lionTracks"
+                },
+                {
+                  "ripple": "Feeding the deer drew them in crowds, and a mountain lion followed."
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "applesStripped"
+                  },
+                  {
+                    "roll": [
+                      "barkDeer",
+                      50
+                    ]
+                  }
+                ]
+              },
+              "text": "With not one apple left in the orchard, the deer turn to what's left: they strip bark from the young trees along the fence. You wrap the trunks in hardware cloth, too late for two of them.",
+              "do": [
+                {
+                  "ripple": "With no apples left, the deer stripped bark from the young trees."
+                }
+              ]
+            },
+            {
+              "text": "The orchard is clean and quiet. Whatever came by in the night found nothing and moved on.",
+              "do": [
+                {
+                  "ripple": "The bare orchard gave nothing away. Whatever came by moved on."
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "ripples"
     }
   ],
   "verbs": [

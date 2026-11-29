@@ -41,6 +41,20 @@ Some things hide secrets you only find by looking twice (hotspot `secret`), and 
 
 **Arrival hints.** Every place opens with a card over the painting: the season, the place's name, and one line that sets the scene. While something is still hidden there, the line is often a small clue toward it ("The rug has been swept clean along one edge, as if it's been lifted"); once you've found it, that clue drops away, and the card alternates clues with ordinary scene-setting lines and seasonal ones. The line also appears in the story text, and tapping the place name under the painting shows the card again. Rooms carry `hint: [text | {text, if, clue}]`, written by `tools/content-generator/hints.py`; the conditions `unfound: <room>` and `secretLeft: <hotspot>` drive the clues.
 
+## Ripples: choices that move other things
+
+Seven turning points across the year, each with real costs and gifts and no right answer. What you choose sets things moving that come back weeks later, and many outcomes also depend on the year's own fate: each playthrough gets a random seed, and a `roll` comes out the same all year but differently next year. So the same choice can play out differently from one year to the next.
+
+- **The hail (High Summer).** A July hailstorm shreds the garden. Pull the beds and resow quick crops, cut back only the dead, or leave it and wait. Left alone, chard, kale, squash and potatoes come back and the beans don't, and the hail may scatter dill and cilantro seed. Resown beans may or may not beat an early frost.
+- **The night-digger (Early Summer).** A moss-backed, frost-striped creature digs holes in the beds at night. Chase it, shoot it, or watch it. It's eating cutworms. Without it, cutworms clip the young cabbages.
+- **The crows (Early Summer).** One has a white feather. Shoot one and hang it on the fence, put up a scarecrow, or share a sunflower head. Shot, they leave, the grasshoppers boom, and the crows remember your face. Fed, they eat the grasshoppers and leave you a blue bead, but they may get bold.
+- **The pale stag (Late Summer, archery range).** Draw, lower the bow, or drive it off. An arrow may take an old buck for winter meat, or fly on into a wild hive behind it (KNOW WHAT'S BEHIND IT). Lowering the bow shows you a new trail, and the deer come back.
+- **The old one (Late Summer, river).** Fish the new deep pool lightly and an old hen trout full of eggs appears. Take her, or let her spawn in the fall gravel. Fish the pool hard and it goes quiet, and she never comes.
+- **Winter hay (Early Fall, barn).** There isn't hay enough. Keep both does in milk and trade stores for hay, dry Bramble off early, or have Farmer John help you butcher her. If she's gone, Juniper is alone in the barn.
+- **The apples (Early Fall, orchard).** Strip the trees, leave the high fruit for the birds, or haul seconds to the deer. A bear may come for the high apples and break limbs, or waxwings may. Fed deer crowd in and draw a mountain lion. A bare orchard can mean bark-stripped young trees.
+
+Each consequence leaves a line in **Ripples so far** (in the Journal) and in **What you set moving** at the year's end. Six new general-practice Notebook pages back the real skills: after the hail, cone-shaped holes, crows remember, the old fish, winter hay math, and fruit, bears and deer. Authored in `tools/content-generator/ripples.py`; the engine adds the `roll` condition, the `ripple` effect and a `rules` effect for conditional consequences.
+
 ## The world (25 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.

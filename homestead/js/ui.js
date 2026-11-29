@@ -3,6 +3,15 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* the year's ripples: each thing a choice set moving, in order, grouped by season */
+function ripplesHtml(title) {
+  const rs = G.S.ripples || [];
+  if (!rs.length) return '';
+  let last = '', out = '';
+  rs.forEach((r) => { if (r.phase !== last) { out += `<li class="rp-phase">${esc(r.phase)}</li>`; last = r.phase; } out += `<li>${r.text}</li>`; });
+  return `<h3>${esc(title)}</h3><p class="dim">Nothing here is right or wrong. Each thing you did moved other things. Next year the land will roll differently.</p><ul class="ripples">${out}</ul>`;
+}
+
 /* ---------- arrival card: the place's name and one line that sets the scene ---------- */
 const CARD = { key: null, t: null };
 function sceneCard(r, force) {
@@ -536,6 +545,7 @@ function renderOverlay() {
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
       ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}
+      ${ripplesHtml('What you set moving')}
       <p class="dim">You were: ${esc(being())}. One of ${(c.endingList || []).length} endings. Your choices, and who you became, decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
       <p class="dim">Skills learned: ${G.S.skills.length} of ${Object.keys(G.C.skills).length}</p>
@@ -554,7 +564,7 @@ function renderOverlay() {
       <ol class="quest">${qs.map((q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol>
       <div class="row"><button class="big" data-close>Back to the land</button></div></div>`;
   } else if (o.kind === 'log') {
-    ov.innerHTML = `<div class="sheet"><h2>What's happened</h2><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
+    ov.innerHTML = `<div class="sheet"><h2>What's happened</h2>${ripplesHtml('Ripples so far')}<h3>Day by day</h3><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'menu') {
     ov.innerHTML = `<div class="sheet small"><h2>Menu</h2><div class="col">
       <button class="big" data-close>Back to the land</button>

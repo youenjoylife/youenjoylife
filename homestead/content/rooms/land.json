@@ -770,6 +770,145 @@
           "noEdge": true
         }
       ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "crowsHere"
+      },
+      "group": [
+        {
+          "brush": "crow",
+          "x": 1090,
+          "y": 830,
+          "s": 1.3
+        },
+        {
+          "brush": "crow",
+          "x": 1200,
+          "y": 862,
+          "s": 1.2,
+          "flip": true
+        },
+        {
+          "brush": "crow",
+          "x": 1320,
+          "y": 826,
+          "s": 1.25
+        },
+        {
+          "brush": "crow",
+          "x": 1250,
+          "y": 900,
+          "s": 1.35
+        },
+        {
+          "rect": [
+            1028,
+            520,
+            8,
+            70
+          ],
+          "fill": "#6a5238"
+        },
+        {
+          "brush": "crow",
+          "x": 1034,
+          "y": 506,
+          "s": 1.3,
+          "white": true
+        }
+      ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "crowsFed"
+      },
+      "group": [
+        {
+          "rect": [
+            1028,
+            520,
+            8,
+            70
+          ],
+          "fill": "#6a5238"
+        },
+        {
+          "brush": "crow",
+          "x": 1034,
+          "y": 506,
+          "s": 1.1,
+          "white": true
+        }
+      ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "crowsShot"
+      },
+      "group": [
+        {
+          "rect": [
+            1028,
+            520,
+            8,
+            70
+          ],
+          "fill": "#6a5238"
+        },
+        {
+          "line": [
+            1032,
+            528,
+            1032,
+            548
+          ],
+          "stroke": "#3a3028",
+          "width": 2
+        },
+        {
+          "raw": "<g transform=\"translate(1032 572) rotate(180)\"><path d=\"M-12 0 C-10 -14 8 -16 12 -6 C14 4 6 14 -4 14 Z\" fill=\"#1a1c24\"/><path d=\"M-12 4 L-26 12 L-22 4 Z\" fill=\"#14161c\"/></g>"
+        }
+      ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "crowsScared"
+      },
+      "group": [
+        {
+          "rect": [
+            1250,
+            470,
+            8,
+            130
+          ],
+          "fill": "#6a5238"
+        },
+        {
+          "rect": [
+            1222,
+            500,
+            64,
+            6
+          ],
+          "fill": "#6a5238"
+        },
+        {
+          "raw": "<path d=\"M1228 500 L1280 500 L1274 560 L1234 560 Z\" fill=\"#4a5a7a\"/><circle cx=\"1254\" cy=\"486\" r=\"14\" fill=\"#d8b870\"/><path d=\"M1238 478 L1270 478 L1262 466 L1246 466 Z\" fill=\"#5a4030\"/>"
+        },
+        {
+          "brush": "crow",
+          "x": 1262,
+          "y": 490,
+          "s": 0.9,
+          "white": true
+        }
+      ]
     }
   ],
   "hotspots": [
@@ -1398,6 +1537,55 @@
           }
         ],
         "speak": "They answer all at once, then go back to their business."
+      }
+    },
+    {
+      "tag": "ripples",
+      "id": "crowpost",
+      "name": "The White-Feathered Crow",
+      "rect": [
+        990,
+        470,
+        100,
+        120
+      ],
+      "if": {
+        "any": [
+          {
+            "flag": "crowsHere"
+          },
+          {
+            "flag": "crowsFed"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "crowsFed"
+            },
+            "text": "The white-feathered crow, on its post, watching you with interest. It clicks its beak at you, which you decide is hello."
+          },
+          "A crow with one white feather in its wing, watching you with its head tilted, the way someone watches to see what you'll do."
+        ],
+        "speak": [
+          {
+            "if": {
+              "flag": "crowsFed"
+            },
+            "text": "You say good morning. It says something back, low and gurgling, then something that sounds almost exactly like the barn door creaking.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          "It tilts its head the other way. Not yet."
+        ],
+        "listen": "Crows have dozens of calls. This one is making a soft clicking, mostly to itself."
       }
     }
   ],

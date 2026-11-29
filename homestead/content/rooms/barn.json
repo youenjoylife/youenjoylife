@@ -342,7 +342,10 @@
       "patch": "#8a6a48",
       "seed": 9,
       "nubian": true,
-      "earColor": "#8a6a48"
+      "earColor": "#8a6a48",
+      "if": {
+        "notFlag": "brambleGone"
+      }
     },
     {
       "brush": "hen",
@@ -513,6 +516,42 @@
             ]
           }
         ]
+      },
+      "if": {
+        "notFlag": "brambleGone"
+      }
+    },
+    {
+      "tag": "ripples",
+      "id": "juniper",
+      "name": "Juniper",
+      "rect": [
+        180,
+        520,
+        340,
+        260
+      ],
+      "if": {
+        "flag": "brambleGone"
+      },
+      "actions": {
+        "look": "Juniper, white and dignified, alone in the barn now. She watches the gate more than she used to.",
+        "speak": "Juniper leans into your scratching, longer than she used to.",
+        "listen": "Just one goat chewing now. The barn is quieter than it should be.",
+        "stay": {
+          "text": "You sit with Juniper a long time. She leans her whole weight on your leg and doesn't move.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            },
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "take": "Goats go where goats decide. Juniper decides to stay right here."
       }
     },
     {

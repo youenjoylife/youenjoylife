@@ -33,7 +33,7 @@ function newState() {
   let cycle = 0;
   try { cycle = (JSON.parse(localStorage.getItem('homestead_cycle') || '{}').n) || 0; } catch (e) { /* storage blocked */ }
   const flags = cycle ? { secondCycle: true } : {};
-  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle };
+  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle, seed: Math.floor(Math.random() * 1e9), ripples: [] };
 }
 const cfg = () => G.C.config;
 const phases = () => cfg().phases;
@@ -122,6 +122,24 @@ function fill(t) {
 }
 function say(t) { if (t) G.out.push(fill(t)); }
 
+/* ---------------- fate ----------------
+   Each year (playthrough) has its own seed, so a "roll" comes out the same every time
+   you ask it in one game, and differently in the next. */
+function roll(key) {
+  if (G.S.seed === undefined) G.S.seed = Math.floor(Math.random() * 1e9);
+  let h = (G.S.seed ^ 0x9e3779b9) >>> 0;
+  for (const ch of String(key)) { h = Math.imul(h ^ ch.charCodeAt(0), 0x85ebca6b) >>> 0; h ^= h >>> 13; }
+  h = Math.imul(h ^ (h >>> 16), 0xc2b2ae35) >>> 0;
+  return ((h ^ (h >>> 16)) >>> 0) % 100;
+}
+/* Ripples: one line per thing that a choice set moving, kept for the year's ending. */
+function addRipple(t) {
+  G.S.ripples = G.S.ripples || [];
+  const text = fill(t);
+  G.S.ripples.push({ phase: phaseName(), room: G.S.room, text });
+  say(`<span class="rip-line">〰 ${text}</span>`);
+}
+
 /* ---------------- conditions ---------------- */
 const OPS = { '>=': (a, b) => a >= b, '<=': (a, b) => a <= b, '>': (a, b) => a > b, '<': (a, b) => a < b, '==': (a, b) => a === b, '!=': (a, b) => a !== b };
 const arr = (v) => (Array.isArray(v) ? v : [v]);
@@ -149,6 +167,7 @@ function test(c) {
       case 'skill': ok = arr(v).every((s) => S.skills.includes(s)); break;
       case 'seen': ok = !!S.seen[v]; break;
       case 'room': ok = arr(v).includes(S.room); break;
+      case 'roll': ok = roll(v[0]) < v[1]; break;
       case 'unfound': ok = arr(v).some((to) => exits().some((e) => e.to === to && (e.hidden ? !exitKnown(e) : !S.seen[to]))); break;
       case 'secretLeft': ok = arr(v).some((h) => !S.flags['secret_' + S.room + ':' + h]); break;
       case 'act': ok = (S.act || 1) >= v; break;
@@ -196,6 +215,8 @@ function apply(k, v) {
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;
     case 'choice': G.ui.choice = v; break;
+    case 'ripple': addRipple(v); break;
+    case 'rules': fire(v); break;
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;
@@ -384,6 +405,7 @@ function dflt(verb, name) {
 function begin() { G.out = []; }
 function checkEvents() {
   for (const ev of cfg().events || []) {
+    if (G.ui.choice || G.ui.overlay) break; // one question at a time; the rest wait for the next step
     G.S.fired = G.S.fired || {};
     if (G.S.fired[ev.id]) continue;
     if (ev.room && ev.room !== G.S.room) continue;

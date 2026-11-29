@@ -737,6 +737,64 @@
     {
       "raw": "<defs><radialGradient id=\"sunw560_790\"><stop offset=\"0\" stop-color=\"#fff2c8\" stop-opacity=\"0.22\"/><stop offset=\"1\" stop-color=\"#fff2c8\" stop-opacity=\"0\"/></radialGradient></defs><ellipse cx=\"560\" cy=\"790\" rx=\"260\" ry=\"40\" fill=\"url(#sunw560_790)\"/>",
       "detail2": 1
+    },
+    {
+      "tag": "ripples",
+      "ellipse": [
+        720,
+        680,
+        110,
+        26
+      ],
+      "fill": "#2e5a6a",
+      "opacity": 0.45
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "flag": "oldOneHere"
+      },
+      "group": [
+        {
+          "brush": "trout",
+          "x": 720,
+          "y": 682,
+          "s": 1.25,
+          "o": 0.7
+        }
+      ]
+    },
+    {
+      "tag": "ripples",
+      "if": {
+        "all": [
+          {
+            "flag": "oldOneFree"
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "group": [
+        {
+          "ellipse": [
+            840,
+            700,
+            36,
+            9
+          ],
+          "fill": "#d8ccb0",
+          "opacity": 0.7
+        },
+        {
+          "brush": "trout",
+          "x": 840,
+          "y": 696,
+          "s": 0.9,
+          "o": 0.6
+        }
+      ]
     }
   ],
   "hotspots": [
@@ -1112,6 +1170,160 @@
       "actions": {
         "look": "Smooth river stones, every color the mountains are made of.",
         "take": "You pick one up, warm on top and cold underneath, and put it back where the river left it."
+      }
+    },
+    {
+      "tag": "ripples",
+      "id": "pool",
+      "name": "The Deep Pool",
+      "rect": [
+        610,
+        640,
+        230,
+        80
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "The old one, holding in the current under the cut bank. She hasn't moved a fin."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "oldOneFree"
+                },
+                {
+                  "phase": "Early Fall"
+                }
+              ]
+            },
+            "text": "Pale scrubbed patches in the gravel at the tail of the pool: redds. The old one is on one of them."
+          },
+          {
+            "if": {
+              "flag": "poolQuiet"
+            },
+            "text": "The deep pool, green and still. Nothing rises. Nothing moves."
+          },
+          "Deep green water under a cut bank, where the current slows. Trout hold here in the cool, facing upstream, waiting for whatever the river brings them."
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "poolQuiet"
+            },
+            "text": "You fish the pool for an hour. Nothing. You've taken what it had to give this year."
+          },
+          {
+            "if": {
+              "before": "Early Summer"
+            },
+            "text": "The river's still high and brown with snowmelt. Wait for it to clear."
+          },
+          {
+            "if": {
+              "count": [
+                "fish",
+                ">=",
+                3
+              ]
+            },
+            "text": "One more trout, small, after a long time. Then nothing, all afternoon. The pool has gone quiet.",
+            "do": [
+              {
+                "inc": "fish"
+              },
+              {
+                "set": "poolQuiet"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "ripple": "You fished the deep pool until it went quiet."
+              }
+            ]
+          },
+          {
+            "if": {
+              "count": [
+                "fish",
+                ">=",
+                1
+              ]
+            },
+            "text": "A grasshopper on the hook, drifted along the cut bank. A brown trout, a foot long, gold-bellied. You knock it on the head and thank it.",
+            "do": [
+              {
+                "inc": "fish"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "text": "You cut a willow pole, tie on a line and a small hook from the craft room, and catch a grasshopper for bait. You drift it along the cut bank. A flash, a tug, and a brown trout, a foot long, gold-bellied and spotted, is flapping in the grass. Supper.",
+            "do": [
+              {
+                "inc": "fish"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "old_fish"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "Just your hands and a willow pole will do. Try Take."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "oldOneFree"
+            },
+            "text": "You sit by the pool. Somewhere under the cut bank the old one is holding, and the river runs through her gills the way time runs through you.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ]
+          },
+          {
+            "text": "You watch the pool. A rise, then rings spreading. A caddis fly coming off the water. Trout eat what the river brings; they don't chase.",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
+        "listen": "Under the riffle's hiss, the deep pool is almost silent."
       }
     }
   ],

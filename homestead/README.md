@@ -39,6 +39,8 @@ Places stay off the map until you notice them. On the Land you start with only t
 
 Some things hide secrets you only find by looking twice (hotspot `secret`), and three **mystery items** keep their names and powers to themselves until you use them: a hollow bone in the fire circle's ashes (the Elk-Bone Whistle: blown on open ground, the land shows you every hidden path), a veined stone in the spring box (the Hearthstone: gives back warmth, then needs time to gather more), and a humming seed under the windfalls (the Grandmother Seed: planted in the garden, it gives more than it takes). Items carry `mystery: {name, look, reveal}`; the `reveal` effect names them.
 
+**Arrival hints.** Every place opens with a card over the painting: the season, the place's name, and one line that sets the scene. While something is still hidden there, the line is often a small clue toward it ("The rug has been swept clean along one edge, as if it's been lifted"); once you've found it, that clue drops away, and the card alternates clues with ordinary scene-setting lines and seasonal ones. The line also appears in the story text, and tapping the place name under the painting shows the card again. Rooms carry `hint: [text | {text, if, clue}]`, written by `tools/content-generator/hints.py`; the conditions `unfound: <room>` and `secretLeft: <hotspot>` drive the clues.
+
 ## The world (25 rooms, plus 5 microscopic ones)
 
 The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, cistern and woodpile. From there you reach every place on the homestead.

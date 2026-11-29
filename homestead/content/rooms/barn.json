@@ -1540,5 +1540,35 @@
     "goats",
     "hens",
     "wood"
+  ],
+  "hint": [
+    {
+      "text": "Behind the milking stand, the air comes in cold and wet, like stone.",
+      "clue": 1,
+      "if": {
+        "unfound": "dairy"
+      }
+    },
+    {
+      "text": "Beyond the pig pen, a swept path runs to a shed that keeps cool on purpose.",
+      "clue": 1,
+      "if": {
+        "unfound": "butchery"
+      }
+    },
+    {
+      "text": "The old bell on the beam has something tucked behind it.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "bell"
+      }
+    },
+    {
+      "text": "New kids, new chicks. The barn smells of milk and straw.",
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    "Hay dust in the light, and every animal watching to see what you'll do."
   ]
 }

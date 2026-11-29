@@ -3090,5 +3090,44 @@
       }
     }
   ],
-  "onLeave": []
+  "onLeave": [],
+  "hint": [
+    {
+      "text": "Beside the window, one panel of the wall smells faintly of sage.",
+      "clue": 1,
+      "if": {
+        "unfound": "herbs"
+      }
+    },
+    {
+      "text": "The cat watches a door that isn't quite shut.",
+      "clue": 1,
+      "if": {
+        "unfound": "craft"
+      }
+    },
+    {
+      "text": "A painted door, and behind it, something that smells of cumin and old oats.",
+      "clue": 1,
+      "if": {
+        "unfound": "pantry"
+      }
+    },
+    {
+      "text": "The rug has been swept clean along one edge, as if it's been lifted.",
+      "clue": 1,
+      "if": {
+        "unfound": "cellar"
+      }
+    },
+    {
+      "text": "Something in the starter crock is wriggling with life, if you look closely enough.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "starter"
+      }
+    },
+    "Warm earth walls. This room has fed a family for years.",
+    "Every jar and peg in here is where someone's hand expected it to be."
+  ]
 }

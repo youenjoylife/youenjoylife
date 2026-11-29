@@ -33,6 +33,13 @@
       "n": 22
     },
     {
+      "brush": "flatirons",
+      "x": 880,
+      "y": 330,
+      "s": 0.75,
+      "detail2": 1
+    },
+    {
       "brush": "forest",
       "y": 440,
       "x0": -20,
@@ -176,6 +183,31 @@
       "n": 45
     },
     {
+      "brush": "bush",
+      "x": 640,
+      "y": 560,
+      "r": 38,
+      "seed": 41,
+      "detail2": 1
+    },
+    {
+      "brush": "bush",
+      "x": 930,
+      "y": 556,
+      "r": 44,
+      "seed": 43,
+      "detail2": 1
+    },
+    {
+      "brush": "bush",
+      "x": 40,
+      "y": 610,
+      "r": 50,
+      "seed": 47,
+      "kind": "sage",
+      "detail2": 1
+    },
+    {
       "brush": "pine",
       "x": 150,
       "y": 300,
@@ -186,6 +218,36 @@
       "x": 1400,
       "y": 320,
       "s": 0.9
+    },
+    {
+      "ellipse": [
+        768,
+        735,
+        340,
+        112
+      ],
+      "fill": "#9a8458",
+      "opacity": 0.32,
+      "noEdge": true,
+      "detail2": 1
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        470,
+        650,
+        600,
+        170
+      ],
+      "n": 160,
+      "colors": [
+        "#8a7448",
+        "#b8a070",
+        "#6a5a3a"
+      ],
+      "size": 2,
+      "seed": 77,
+      "detail2": 1
     },
     {
       "ellipse": [
@@ -234,6 +296,20 @@
       ],
       "fill": "#b4683a",
       "r": 30
+    },
+    {
+      "poly": "292,628 512,622 520,648 296,652",
+      "fill": "#4a5a3a",
+      "opacity": 0.9,
+      "detail2": 1
+    },
+    {
+      "path": "M300 640 q40 6 80 0 t80 2 t60 -2",
+      "stroke": "#2a3420",
+      "width": 1.5,
+      "fill": "none",
+      "opacity": 0.6,
+      "detail2": 1
     },
     {
       "rect": [
@@ -310,6 +386,10 @@
         46
       ],
       "fill": "#2a2220"
+    },
+    {
+      "raw": "<g stroke-linecap=\"round\"><line x1=\"700\" y1=\"716\" x2=\"806\" y2=\"724\" stroke=\"#1a1412\" stroke-width=\"9\"/><line x1=\"726\" y1=\"733\" x2=\"826\" y2=\"706\" stroke=\"#221a16\" stroke-width=\"8\"/><line x1=\"748\" y1=\"702\" x2=\"790\" y2=\"738\" stroke=\"#2a201a\" stroke-width=\"7\"/><line x1=\"702\" y1=\"714\" x2=\"740\" y2=\"717\" stroke=\"#5a5450\" stroke-width=\"2\" opacity=\".6\"/><line x1=\"790\" y1=\"711\" x2=\"822\" y2=\"704\" stroke=\"#8a8480\" stroke-width=\"2\" opacity=\".5\"/></g>",
+      "detail2": 1
     },
     {
       "brush": "speckle",
@@ -392,6 +472,42 @@
       "w": 300,
       "h": 80,
       "n": 3
+    },
+    {
+      "raw": "<path d=\"M312 619 L486 616\" stroke=\"#7a5434\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M312 618 L486 615\" stroke=\"#5a3a22\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"490\" cy=\"619\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><path d=\"M306 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M330 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M354 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M378 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M402 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M426 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M450 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><line x1=\"322\" y1=\"588\" x2=\"478\" y2=\"578\" stroke=\"#c89a68\" stroke-width=\"2.5\" opacity=\".6\" stroke-linecap=\"round\"/><circle cx=\"480\" cy=\"580\" r=\"6\" fill=\"#3a2418\"/><ellipse cx=\"548\" cy=\"650\" rx=\"48\" ry=\"9\" fill=\"#2a1c10\" opacity=\".22\"/><polygon points=\"506,646 520,602 568,592 592,618 584,648\" fill=\"#8a8478\"/><polygon points=\"520,602 568,592 592,618 552,616\" fill=\"#a8a296\"/><path d=\"M526 612 q18 -6 40 -4\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" opacity=\".3\"/><circle cx=\"540\" cy=\"630\" r=\"4\" fill=\"#c8c060\" opacity=\".55\"/><circle cx=\"574\" cy=\"632\" r=\"3\" fill=\"#8a9a6a\" opacity=\".6\"/>",
+      "detail2": 1
+    },
+    {
+      "raw": "<ellipse cx=\"1162\" cy=\"690\" rx=\"70\" ry=\"12\" fill=\"#2a1c10\" opacity=\".25\"/><path d=\"M1098 640 C1096 600 1226 600 1224 640 C1222 690 1194 694 1161 694 C1128 694 1100 690 1098 640 Z\" fill=\"#b4683a\"/><path d=\"M1186 612 C1222 626 1222 672 1196 690 C1214 664 1212 632 1186 612 Z\" fill=\"#7a3a1a\" opacity=\".45\"/><ellipse cx=\"1132\" cy=\"636\" rx=\"14\" ry=\"22\" fill=\"#f0b080\" opacity=\".35\"/><path d=\"M1104 652 q57 14 114 0\" stroke=\"#8a4424\" stroke-width=\"3\" fill=\"none\" opacity=\".6\"/><path d=\"M1106 662 q55 12 110 0\" stroke=\"#e8a070\" stroke-width=\"1.5\" fill=\"none\" opacity=\".5\"/><ellipse cx=\"1161\" cy=\"608\" rx=\"48\" ry=\"12\" fill=\"#9a5430\"/><ellipse cx=\"1161\" cy=\"608\" rx=\"40\" ry=\"8\" fill=\"#3a2a22\"/><ellipse cx=\"1158\" cy=\"608\" rx=\"30\" ry=\"5\" fill=\"#8a8480\"/><path d=\"M1114 608 C1110 552 1212 552 1208 608\" stroke=\"#4a4a50\" stroke-width=\"3\" fill=\"none\"/><path d=\"M1116 604 C1114 560 1206 560 1204 604\" stroke=\"#9a9aa0\" stroke-width=\"1\" fill=\"none\" opacity=\".5\"/><circle cx=\"1114\" cy=\"610\" r=\"4\" fill=\"#4a4a50\"/><circle cx=\"1208\" cy=\"610\" r=\"4\" fill=\"#4a4a50\"/>",
+      "detail2": 1
+    },
+    {
+      "raw": "<ellipse cx=\"462\" cy=\"738\" rx=\"80\" ry=\"12\" fill=\"#2a1c10\" opacity=\".25\"/><path d=\"M392 726 C396 704 432 694 470 696 C510 698 536 708 532 726 C528 742 490 748 456 746 C420 746 390 740 392 726 Z\" fill=\"#8a8478\"/><path d=\"M398 720 C406 704 440 698 470 700 C504 702 526 710 526 720 C500 728 430 730 398 720 Z\" fill=\"#a8a296\"/><g stroke=\"#5a5650\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M418 712 h10 M432 712 h6 M442 712 h12 M458 712 h8 M470 712 h14 M488 712 h8 M500 712 h10\"/><path d=\"M424 720 h14 M442 720 h8 M454 720 h16 M474 720 h6 M484 720 h14\"/><path d=\"M470 730 m-8 0 a8 5 0 1 0 8 -5 a5 3 0 1 0 -5 3\"/></g>",
+      "detail2": 1
+    },
+    {
+      "raw": "<path d=\"M390 764 L570 764\" stroke=\"#4a2e1a\" stroke-width=\"5\" opacity=\".55\"/><path d=\"M400 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M430 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M460 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M490 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M520 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><ellipse cx=\"384\" cy=\"785\" rx=\"14\" ry=\"26\" fill=\"#5a3a22\"/><ellipse cx=\"384\" cy=\"785\" rx=\"10.9\" ry=\"21.3\" fill=\"#c8a070\"/><ellipse cx=\"384\" cy=\"785\" rx=\"7.7\" ry=\"14.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><ellipse cx=\"384\" cy=\"785\" rx=\"4.5\" ry=\"8.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><line x1=\"384\" y1=\"785\" x2=\"392.4\" y2=\"777.2\" stroke=\"#7a5434\" stroke-width=\"1\" opacity=\".6\"/><ellipse cx=\"576\" cy=\"785\" rx=\"14\" ry=\"26\" fill=\"#5a3a22\"/><ellipse cx=\"576\" cy=\"785\" rx=\"10.9\" ry=\"21.3\" fill=\"#c8a070\"/><ellipse cx=\"576\" cy=\"785\" rx=\"7.7\" ry=\"14.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><ellipse cx=\"576\" cy=\"785\" rx=\"4.5\" ry=\"8.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><line x1=\"576\" y1=\"785\" x2=\"584.4\" y2=\"777.2\" stroke=\"#7a5434\" stroke-width=\"1\" opacity=\".6\"/><path d=\"M970 764 L1150 764\" stroke=\"#4a2e1a\" stroke-width=\"5\" opacity=\".55\"/><path d=\"M980 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M1010 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M1040 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M1070 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><path d=\"M1100 790 q8 -4 16 0\" stroke=\"#4a2e1a\" stroke-width=\"2\" fill=\"none\" opacity=\".4\"/><ellipse cx=\"964\" cy=\"785\" rx=\"14\" ry=\"26\" fill=\"#5a3a22\"/><ellipse cx=\"964\" cy=\"785\" rx=\"10.9\" ry=\"21.3\" fill=\"#c8a070\"/><ellipse cx=\"964\" cy=\"785\" rx=\"7.7\" ry=\"14.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><ellipse cx=\"964\" cy=\"785\" rx=\"4.5\" ry=\"8.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><line x1=\"964\" y1=\"785\" x2=\"972.4\" y2=\"777.2\" stroke=\"#7a5434\" stroke-width=\"1\" opacity=\".6\"/><ellipse cx=\"1156\" cy=\"785\" rx=\"14\" ry=\"26\" fill=\"#5a3a22\"/><ellipse cx=\"1156\" cy=\"785\" rx=\"10.9\" ry=\"21.3\" fill=\"#c8a070\"/><ellipse cx=\"1156\" cy=\"785\" rx=\"7.7\" ry=\"14.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><ellipse cx=\"1156\" cy=\"785\" rx=\"4.5\" ry=\"8.3\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><line x1=\"1156\" y1=\"785\" x2=\"1164.4\" y2=\"777.2\" stroke=\"#7a5434\" stroke-width=\"1\" opacity=\".6\"/>",
+      "detail2": 1
+    },
+    {
+      "raw": "<ellipse cx=\"170\" cy=\"738\" rx=\"110\" ry=\"12\" fill=\"#2a1c10\" opacity=\".25\"/><line x1=\"70\" y1=\"740\" x2=\"66\" y2=\"636\" stroke=\"#5a3a22\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"270\" y1=\"740\" x2=\"274\" y2=\"636\" stroke=\"#5a3a22\" stroke-width=\"7\" stroke-linecap=\"round\"/><polygon points=\"103,720 102,724.8 99.1,729 94.8,732 89.6,733.4 84.1,733 79.2,730.9 88,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"103,720 102,724.8 99.1,729 94.8,732 89.6,733.4 84.1,733 79.2,730.9\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"114.1,733.4 108.9,731.9 104.6,728.8 101.9,724.5 101,719.7 102.1,714.8 105.1,710.7 116,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"114.1,733.4 108.9,731.9 104.6,728.8 101.9,724.5 101,719.7 102.1,714.8 105.1,710.7\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"129.5,716.6 131.8,712.1 135.8,708.7 140.8,706.8 146.3,706.7 151.5,708.3 155.6,711.5 144,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"129.5,716.6 131.8,712.1 135.8,708.7 140.8,706.8 146.3,706.7 151.5,708.3 155.6,711.5\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"177.7,707.5 182.3,710.2 185.5,714.1 186.9,718.9 186.4,723.8 183.9,728.2 179.9,731.5 172,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"177.7,707.5 182.3,710.2 185.5,714.1 186.9,718.9 186.4,723.8 183.9,728.2 179.9,731.5\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"213,726.7 209.5,730.4 204.7,732.8 199.3,733.5 194,732.4 189.5,729.6 186.3,725.6 200,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"213,726.7 209.5,730.4 204.7,732.8 199.3,733.5 194,732.4 189.5,729.6 186.3,725.6\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"219,730.8 215.3,727.1 213.3,722.6 213.2,717.6 215.1,713 218.8,709.4 223.6,707.1 228,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"219,730.8 215.3,727.1 213.3,722.6 213.2,717.6 215.1,713 218.8,709.4 223.6,707.1\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"245.3,710.6 249.8,707.7 255.1,706.5 260.5,707.1 265.3,709.4 268.9,713.1 270.8,717.8 256,720\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"245.3,710.6 249.8,707.7 255.1,706.5 260.5,707.1 265.3,709.4 268.9,713.1 270.8,717.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"113.8,683.7 116.3,688 117,692.9 115.6,697.7 112.4,701.7 107.9,704.4 102.6,705.5 102,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"113.8,683.7 116.3,688 117,692.9 115.6,697.7 112.4,701.7 107.9,704.4 102.6,705.5\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"137.7,703.6 132.5,705.3 127.1,705.2 122,703.4 118,700.1 115.6,695.7 115.1,690.8 130,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"137.7,703.6 132.5,705.3 127.1,705.2 122,703.4 118,700.1 115.6,695.7 115.1,690.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"144.2,697.4 143,692.6 143.8,687.7 146.5,683.4 150.6,680.2 155.8,678.6 161.3,678.8 158,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"144.2,697.4 143,692.6 143.8,687.7 146.5,683.4 150.6,680.2 155.8,678.6 161.3,678.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"181.9,679 187.3,678.6 192.6,679.9 197,682.8 199.9,687 201,691.8 200.1,696.6 186,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"181.9,679 187.3,678.6 192.6,679.9 197,682.8 199.9,687 201,691.8 200.1,696.6\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"228.8,690 228.6,694.9 226.5,699.4 222.7,703 217.8,705.1 212.3,705.4 207.1,704 214,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"228.8,690 228.6,694.9 226.5,699.4 222.7,703 217.8,705.1 212.3,705.4 207.1,704\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"242.3,705.5 236.9,704.7 232.2,702.2 228.8,698.4 227.1,693.7 227.4,688.8 229.7,684.3 242,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"242.3,705.5 236.9,704.7 232.2,702.2 228.8,698.4 227.1,693.7 227.4,688.8 229.7,684.3\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"255.1,690.5 256.7,685.8 260,681.9 264.7,679.4 270.1,678.5 275.4,679.4 280.1,682 270,692\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"255.1,690.5 256.7,685.8 260,681.9 264.7,679.4 270.1,678.5 275.4,679.4 280.1,682\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"91.5,650.9 96.5,652.9 100.4,656.4 102.6,660.9 102.9,665.8 101.2,670.5 97.7,674.3 88,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"91.5,650.9 96.5,652.9 100.4,656.4 102.6,660.9 102.9,665.8 101.2,670.5 97.7,674.3\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"130,668.8 127.1,673 122.8,676 117.6,677.4 112.1,677 107.2,674.9 103.4,671.3 116,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"130,668.8 127.1,673 122.8,676 117.6,677.4 112.1,677 107.2,674.9 103.4,671.3\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"136.9,675.9 132.6,672.8 129.9,668.5 129,663.7 130.1,658.8 133.1,654.7 137.5,651.8 144,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"136.9,675.9 132.6,672.8 129.9,668.5 129,663.7 130.1,658.8 133.1,654.7 137.5,651.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"159.8,656.1 163.8,652.7 168.8,650.8 174.3,650.7 179.5,652.3 183.6,655.5 186.3,659.8 172,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"159.8,656.1 163.8,652.7 168.8,650.8 174.3,650.7 179.5,652.3 183.6,655.5 186.3,659.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"210.3,654.2 213.5,658.1 214.9,662.9 214.4,667.8 211.9,672.2 207.9,675.5 202.8,677.3 200,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"210.3,654.2 213.5,658.1 214.9,662.9 214.4,667.8 211.9,672.2 207.9,675.5 202.8,677.3\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><polygon points=\"237.5,674.4 232.7,676.8 227.3,677.5 222,676.4 217.5,673.6 214.3,669.6 213,664.8 228,664\" fill=\"#d0aa76\" stroke=\"#7a5434\" stroke-width=\"1\"/><polyline points=\"237.5,674.4 232.7,676.8 227.3,677.5 222,676.4 217.5,673.6 214.3,669.6 213,664.8\" fill=\"none\" stroke=\"#5a3a22\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>",
+      "detail2": 1
+    },
+    {
+      "raw": "<ellipse cx=\"1300\" cy=\"772\" rx=\"48\" ry=\"9\" fill=\"#2a1c10\" opacity=\".25\"/><path d=\"M1262 732 L1264 770 Q1300 780 1338 770 L1340 732 Z\" fill=\"#6a4a30\"/><line x1=\"1270\" y1=\"740\" x2=\"1271\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1280\" y1=\"740\" x2=\"1281\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1290\" y1=\"740\" x2=\"1291\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1300\" y1=\"740\" x2=\"1301\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1310\" y1=\"740\" x2=\"1311\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1320\" y1=\"740\" x2=\"1321\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><line x1=\"1330\" y1=\"740\" x2=\"1331\" y2=\"772\" stroke=\"#4a2e1a\" stroke-width=\"1.5\" opacity=\".5\"/><ellipse cx=\"1301\" cy=\"732\" rx=\"39\" ry=\"10\" fill=\"#5a3a22\"/><ellipse cx=\"1301\" cy=\"732\" rx=\"30.4\" ry=\"8.2\" fill=\"#c8a070\"/><ellipse cx=\"1301\" cy=\"732\" rx=\"21.5\" ry=\"5.5\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><ellipse cx=\"1301\" cy=\"732\" rx=\"12.5\" ry=\"3.2\" fill=\"none\" stroke=\"#8a6a44\" stroke-width=\"1.2\" opacity=\".7\"/><line x1=\"1301\" y1=\"732\" x2=\"1324.4\" y2=\"729\" stroke=\"#7a5434\" stroke-width=\"1\" opacity=\".6\"/><polygon points=\"1290,728 1312,722 1318,736 1296,740\" fill=\"#7a7a82\"/><line x1=\"1292\" y1=\"728\" x2=\"1312\" y2=\"723\" stroke=\"#d8d8e0\" stroke-width=\"1.5\"/><line x1=\"1306\" y1=\"728\" x2=\"1348\" y2=\"684\" stroke=\"#a87a48\" stroke-width=\"6\" stroke-linecap=\"round\"/><g stroke=\"#b8905a\" stroke-width=\"3\" stroke-linecap=\"round\"><line x1=\"1230\" y1=\"770\" x2=\"1256\" y2=\"752\"/><line x1=\"1236\" y1=\"774\" x2=\"1262\" y2=\"760\"/><line x1=\"1352\" y1=\"776\" x2=\"1374\" y2=\"760\"/></g><g fill=\"#d8b888\"><ellipse cx=\"1250\" cy=\"782\" rx=\"5\" ry=\"2\"/><ellipse cx=\"1340\" cy=\"786\" rx=\"4\" ry=\"2\"/><ellipse cx=\"1368\" cy=\"780\" rx=\"5\" ry=\"2\"/></g>",
+      "detail2": 1
+    },
+    {
+      "if": {
+        "flag": "fireMade"
+      },
+      "brush": "flame",
+      "x": 706,
+      "y": 604,
+      "w": 124,
+      "h": 116,
+      "seed": 5,
+      "detail2": 1
     }
   ],
   "hotspots": [
@@ -911,5 +1027,22 @@
         "flag": "fireMade"
       }
     }
+  ],
+  "hint": [
+    {
+      "text": "Something glints in the old ashes.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "ashes"
+      }
+    },
+    {
+      "text": "The log benches are worn smooth where someone sat to watch the sun go down.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "benches"
+      }
+    },
+    "No matches anywhere. Just a ring of stones, a board and a stick."
   ]
 }

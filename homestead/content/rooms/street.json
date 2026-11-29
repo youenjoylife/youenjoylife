@@ -639,5 +639,15 @@
       }
     }
   ],
-  "friend": []
+  "friend": [],
+  "hint": [
+    {
+      "text": "Past the last storefront, the foothills catch the light. Someone has been leaving a trail.",
+      "clue": 1,
+      "if": {
+        "unfound": "trailhead"
+      }
+    },
+    "A town holding its breath. Bread still on the racks."
+  ]
 }

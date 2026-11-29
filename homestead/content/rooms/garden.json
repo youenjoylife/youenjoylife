@@ -2861,5 +2861,40 @@
   "ambient": [
     "birds",
     "wind"
+  ],
+  "hint": [
+    {
+      "text": "One bed has been walked barefoot, more than once.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "beds"
+      }
+    },
+    {
+      "text": "The herb bed smells sweet in a way the herbs alone don't explain.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "herbbed"
+      }
+    },
+    {
+      "text": "Seedlings in the cold frame, leaning toward the light.",
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "text": "The beds are loud with bees. Something is ready every day.",
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "text": "Squash vines going gold. Harvest is a race against the cold.",
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    "Terraced beds stepping down the slope, each one somebody's patience."
   ]
 }

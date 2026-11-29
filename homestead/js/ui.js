@@ -3,6 +3,22 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* ---------- arrival card: the place's name and one line that sets the scene ---------- */
+const CARD = { key: null, t: null };
+function sceneCard(r, force) {
+  const key = G.S.room + ':' + (G.S.seen[G.S.room] || 0);
+  if (!force && CARD.key === key) return;
+  CARD.key = key;
+  let el = $('#card');
+  if (!el) { el = document.createElement('div'); el.id = 'card'; el.setAttribute('aria-hidden', 'true'); el.addEventListener('pointerdown', (e) => { e.stopPropagation(); el.classList.remove('on'); }); $('#scene').appendChild(el); }
+  const where = r.micro ? 'Inside, very small' : phaseName();
+  el.innerHTML = `<small>${esc(where)}</small><b>${esc(r.name)}</b>${G.ui.hint ? `<p>${G.ui.hint}</p>` : ''}`;
+  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(CARD.t);
+  const ms = 2600 + Math.min(4200, (G.ui.hint || '').length * 45);
+  CARD.t = setTimeout(() => el.classList.remove('on'), ms);
+}
+
 /* ---------- main render ---------- */
 function render() {
   const S = G.S;
@@ -35,6 +51,7 @@ function render() {
   const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
   $('#hotlayer').innerHTML = hs + marks;
   lifeLayer(r);
+  sceneCard(r);
   game.classList.toggle('micro', !!r.micro);
   [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
   const bl = $('#being'); if (bl) bl.textContent = being();
@@ -665,3 +682,5 @@ window.addEventListener('DOMContentLoaded', boot);
 window.HG = G;
 
 function shrinkFlash() { const d = document.createElement('div'); d.className = 'shrink-flash'; document.body.appendChild(d); setTimeout(() => d.remove(), 1500); if (typeof sfx === 'function') sfx('shrink'); }
+// Tap the place name under the scene to see its card again.
+document.addEventListener('click', (e) => { if (e.target.closest('#room-name') && G.S && G.S.started) sceneCard(room(), true); });

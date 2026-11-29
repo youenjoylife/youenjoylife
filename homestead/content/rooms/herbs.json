@@ -1494,5 +1494,15 @@
   ],
   "ambient": [
     "room"
+  ],
+  "hint": [
+    {
+      "text": "Under the papery bundles, one jar sits a little apart from the rest.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "jars"
+      }
+    },
+    "Calendula, mint, yarrow. The air in here is the color of tea."
   ]
 }

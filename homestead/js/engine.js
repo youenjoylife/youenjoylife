@@ -149,6 +149,8 @@ function test(c) {
       case 'skill': ok = arr(v).every((s) => S.skills.includes(s)); break;
       case 'seen': ok = !!S.seen[v]; break;
       case 'room': ok = arr(v).includes(S.room); break;
+      case 'unfound': ok = arr(v).some((to) => exits().some((e) => e.to === to && (e.hidden ? !exitKnown(e) : !S.seen[to]))); break;
+      case 'secretLeft': ok = arr(v).some((h) => !S.flags['secret_' + S.room + ':' + h]); break;
       case 'act': ok = (S.act || 1) >= v; break;
       case 'actIs': ok = arr(v).includes(S.act || 1); break;
       case 'evo': ok = (S.evo || 0) >= v; break;
@@ -350,10 +352,26 @@ function enter(id) {
   const first = !G.S.seen[id];
   G.S.seen[id] = (G.S.seen[id] || 0) + 1;
   say(`<b class="room-title">${r.name}</b>`);
+  G.ui.hint = sceneHint(r);
+  if (G.ui.hint) say(`<span class="scene-hint">${G.ui.hint}</span>`);
   if (first && r.first) say(r.first);
   else fire(r.desc);
   runAll(r.onEnter);
   G.pendingAutosave = true;
+}
+
+/* A one-line arrival hint. Clues (things still hidden here) come first, and alternate
+   with the room's ordinary lines on later visits so it never nags. */
+function sceneHint(r = room()) {
+  const all = (r.hint || []).map((h) => (typeof h === 'string' ? { text: h } : h)).filter((h) => test(h.if));
+  if (!all.length) return '';
+  const n = G.S.seen[r.id] || 1;
+  const clues = all.filter((h) => h.clue), plain = all.filter((h) => !h.clue);
+  const seasonal = plain.filter((h) => h.if), general = plain.filter((h) => !h.if);
+  const quiet = seasonal.length ? seasonal.concat(general) : general;
+  const both = clues.length && quiet.length;
+  const pool = clues.length && (n % 2 === 1 || !quiet.length) ? clues : quiet.length ? quiet : clues;
+  return fill(pool[(both ? Math.floor((n - 1) / 2) : n - 1) % pool.length].text);
 }
 
 /* ---------------- defaults ---------------- */

@@ -1940,5 +1940,15 @@
   "ambient": [
     "wind",
     "birds"
+  ],
+  "hint": [
+    {
+      "text": "The old fork leans just so, as if someone left it mid-thought.",
+      "clue": 1,
+      "if": {
+        "secretLeft": "fork"
+      }
+    },
+    "Warmth rising off a pile on a cool morning. Rot, doing its holy work."
   ]
 }

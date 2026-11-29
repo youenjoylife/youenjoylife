@@ -1825,5 +1825,16 @@
   "ambient": [
     "drip",
     "room"
+  ],
+  "hint": [
+    {
+      "text": "The far wall is colder than the rest, and it isn't quite stone.",
+      "clue": 1,
+      "if": {
+        "unfound": "underhill"
+      }
+    },
+    "Ten degrees cooler, and it smells like apples remembered.",
+    "Empty bins are a promise. That's what the summer is for."
   ]
 }

@@ -267,7 +267,14 @@ BR.water = (s, r) => {
   let o = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bot}"/><stop offset="1" stop-color="${top}"/></linearGradient></defs>`;
   o += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})"/>`;
   for (let i = 0; i < 18; i++) { const wx = cx + (r() - 0.5) * rx * 1.4, wy = cy + (r() - 0.5) * ry * 1.2; o += `<path d="M${f1(wx - 20)} ${f1(wy)} q20 -5 40 0" stroke="#e8f4f8" stroke-width="2" fill="none" opacity="${f1(0.3 + r() * 0.4)}"/>`; }
-  o += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#6a5a3a" stroke-width="5" opacity=".35"/>`;
+  const sk = SEASON.sky[p];
+  o += `<defs><linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[1]}" stop-opacity=".7"/><stop offset=".45" stop-color="${sk[0]}" stop-opacity=".25"/><stop offset="1" stop-color="${sk[0]}" stop-opacity="0"/></linearGradient><clipPath id="${id}c"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath></defs>`;
+  o += `<g clip-path="url(#${id}c)"><rect x="${cx - rx}" y="${cy - ry}" width="${rx * 2}" height="${ry * 2}" fill="url(#${id}r)"/>`;
+  for (let i = 0; i < 3; i++) { const gx = cx + (r() - 0.5) * rx, gy = cy + (r() - 0.2) * ry * 0.6; for (let q = 1; q <= 3; q++) o += `<ellipse cx="${f1(gx)}" cy="${f1(gy)}" rx="${f1(q * 12)}" ry="${f1(q * 3.5)}" fill="none" stroke="#f4fbff" stroke-width="1.2" opacity="${f1(0.5 - q * 0.12)}"/>`; }
+  for (let i = 0; i < 14; i++) o += `<ellipse cx="${f1(cx + (r() - 0.5) * rx * 1.5)}" cy="${f1(cy + (r() - 0.6) * ry)}" rx="${f1(4 + r() * 10)}" ry="1.4" fill="#ffffff" opacity="${f1(0.4 + r() * 0.4)}"/>`;
+  o += `<ellipse cx="${cx}" cy="${f1(cy - ry * 0.98)}" rx="${f1(rx * 0.95)}" ry="${f1(ry * 0.18)}" fill="#3a4a30" opacity=".25"/></g>`;
+  if (p >= 1 && p <= 3) for (let i = 0; i < 7; i++) { const a = r() * Math.PI * 2, d = 0.35 + r() * 0.5; const lx = cx + Math.cos(a) * rx * d, ly = cy + Math.sin(a) * ry * d, R = 9 + r() * 8; o += `<path d="M${f1(lx)} ${f1(ly)} L${f1(lx + R)} ${f1(ly - 2)} A${f1(R)} ${f1(R * 0.45)} 0 1 1 ${f1(lx + R * 0.9)} ${f1(ly + 3)} Z" fill="${jitterColor('#5a8a3a', r, 0.12)}"/>`; if (r() < 0.35) o += `<circle cx="${f1(lx - 2)}" cy="${f1(ly - 3)}" r="4.5" fill="${r() < 0.5 ? '#f4e8f0' : '#e8a0c0'}"/><circle cx="${f1(lx - 2)}" cy="${f1(ly - 3)}" r="1.6" fill="#f0d040"/>`; }
+  o += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="#4a3a24" stroke-width="7" opacity=".3"/><ellipse cx="${cx}" cy="${f1(cy + 2)}" rx="${f1(rx + 6)}" ry="${f1(ry + 5)}" fill="none" stroke="#6a5a3a" stroke-width="4" opacity=".25"/>`;
   if (s.reeds) for (let i = 0; i < s.reeds; i++) { const a = Math.PI + r() * Math.PI; const rxp = cx + Math.cos(a) * rx * (0.9 + r() * 0.15), ryp = cy + Math.sin(a) * ry * 0.95 + 4; const hh = 30 + r() * 50; o += `<path d="M${f1(rxp)} ${f1(ryp)} q${f1((r() - 0.5) * 10)} ${f1(-hh / 2)} ${f1((r() - 0.5) * 14)} ${f1(-hh)}" stroke="${SEASON.grassDark[p]}" stroke-width="2.5" fill="none"/>`; if (r() < 0.4) o += `<ellipse cx="${f1(rxp)}" cy="${f1(ryp - hh * 0.75)}" rx="3.5" ry="11" fill="#6a4a2a"/>`; }
   return o;
 };
@@ -291,6 +298,8 @@ BR.building = (s, r) => {
   if (kind === 'cob') {
     o += BR.plaster({ area: [x, y, w, h], color: s.color || '#c8925a' }, r);
     o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f1(w * 0.06)}" fill="none" stroke="${shade(s.color || '#c8925a', -0.3)}" stroke-width="3" opacity=".5"/>`;
+    for (let i = 0; i < w * h / 60; i++) { const sx = x + r() * w, sy = y + r() * h, a = (r() - 0.5) * 3; o += `<line x1="${f1(sx)}" y1="${f1(sy)}" x2="${f1(sx + Math.cos(a) * 5)}" y2="${f1(sy + Math.sin(a) * 5)}" stroke="${r() < 0.6 ? '#e8c880' : shade(s.color || '#c8925a', -0.25)}" stroke-width="1" opacity=".55"/>`; }
+    o += BR.stones({ area: [x, y + h * 0.86, w, h * 0.12], n: Math.round(w / 9), size: h * 0.07, color: '#8a8478' }, r);
     // living roof: rounded sod with grasses
     o += `<path d="M${f1(x - w * 0.08)} ${f1(y + 6)} Q${f1(x + w / 2)} ${f1(y - roofH)} ${f1(x + w * 1.08)} ${f1(y + 6)} Z" fill="${['#6a8a4a', '#6a9a48', '#8a9a48', '#a89a50', '#a88a4a', '#b8b8a8'][p]}"/>`;
     o += BR.grass({ area: [x - w * 0.05, y - roofH * 0.55, w * 1.1, roofH * 0.55], n: Math.round(w * 1.2), k: 0.8 }, r);
@@ -302,7 +311,19 @@ BR.building = (s, r) => {
     for (let i = 0; i <= w; i += kind === 'barn' ? 44 : 36) o += `<rect x="${f1(x + i - 2)}" y="${y}" width="4" height="${h}" fill="${shade(wall, -0.3)}" opacity=".7"/>`;
     const rc = p === 5 ? '#e8ecf0' : (s.roof || '#5a5048');
     o += `<polygon points="${f1(x - w * 0.08)},${f1(y + 4)} ${f1(x + w / 2)},${f1(y - roofH)} ${f1(x + w * 1.08)},${f1(y + 4)}" fill="${rc}"/>`;
-    for (let k = 1; k < 7; k++) { const t = k / 7; const yy = y - roofH + roofH * t; const half = (w * 0.58) * t; o += `<line x1="${f1(x + w / 2 - half)}" y1="${f1(yy)}" x2="${f1(x + w / 2 + half)}" y2="${f1(yy)}" stroke="${shade(rc, -0.25)}" stroke-width="1.6" opacity=".6"/>`; for (let q = 0; q < 10 * t; q++) { const sx = x + w / 2 - half + (q + 0.5) * (2 * half / (10 * t)); o += `<line x1="${f1(sx)}" y1="${f1(yy)}" x2="${f1(sx)}" y2="${f1(yy + roofH / 7)}" stroke="${shade(rc, -0.2)}" stroke-width="1" opacity=".4"/>`; } }
+    const cid = 'roof' + Math.round(x) + '_' + Math.round(y);
+    o += `<defs><clipPath id="${cid}"><polygon points="${f1(x - w * 0.08)},${f1(y + 4)} ${f1(x + w / 2)},${f1(y - roofH)} ${f1(x + w * 1.08)},${f1(y + 4)}"/></clipPath></defs><g clip-path="url(#${cid})">`;
+    const rows = Math.max(5, Math.round(roofH / 9)), tab = Math.max(7, w / 14);
+    for (let k = 0; k < rows; k++) {
+      const yy = y - roofH + (roofH + 4) * (k / rows), rh = (roofH + 4) / rows;
+      for (let sx = x - w * 0.1 - (k % 2) * tab / 2; sx < x + w * 1.1; sx += tab) {
+        const c2 = jitterColor(rc, r, 0.1);
+        o += `<path d="M${f1(sx)} ${f1(yy)} h${f1(tab - 1)} v${f1(rh * 0.7)} q${f1(-(tab - 1) / 2)} ${f1(rh * 0.6)} ${f1(-(tab - 1))} 0 Z" fill="${c2}" stroke="${shade(rc, -0.35)}" stroke-width=".9" stroke-opacity=".6"/>`;
+      }
+    }
+    o += `</g><path d="M${f1(x - w * 0.08)} ${f1(y + 4)} L${f1(x + w / 2)} ${f1(y - roofH)} L${f1(x + w * 1.08)} ${f1(y + 4)}" stroke="${shade(rc, -0.4)}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+    o += `<rect x="${f1(x)}" y="${f1(y + 3)}" width="${f1(w)}" height="${f1(h * 0.08)}" fill="#1e1208" opacity=".25"/>`;
+    if (kind === 'barn') o += `<path d="M${x} ${y + 2} V${y + h} M${x + w} ${y + 2} V${y + h}" stroke="#efe4d0" stroke-width="5" opacity=".85"/>`;
     o += `<polygon points="${f1(x + w / 2)},${f1(y - roofH)} ${f1(x + w * 1.08)},${f1(y + 4)} ${f1(x + w * 0.75)},${f1(y + 4)}" fill="#2a1c10" opacity=".15"/>`;
   }
   // door and windows
@@ -542,3 +563,128 @@ function sceneImage(shapes) {
   } catch (e) { PAINT.url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
   return PAINT.url;
 }
+
+/* ---------- characters and details (hand-built) ---------- */
+// The goat: facing right unless flip. x,y is the middle of the body; s scales it.
+BR.goat = (s, r) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#efe6d8'; const dk = shade(c, -0.22), dd = shade(c, -0.4), lt = shade(c, 0.35);
+  const hx = x + 58 * k, hy = y - 36 * k;
+  let o = `<ellipse cx="${f1(x + 4 * k)}" cy="${f1(y + 52 * k)}" rx="${f1(58 * k)}" ry="${f1(8 * k)}" fill="#1e1208" opacity=".22"/>`;
+  const leg = (lx, col, bend) => `<path d="M${f1(lx - 4 * k)} ${f1(y + 12 * k)} L${f1(lx - 4.5 * k + bend)} ${f1(y + 32 * k)} L${f1(lx - 3.5 * k)} ${f1(y + 48 * k)} L${f1(lx + 3.5 * k)} ${f1(y + 48 * k)} L${f1(lx + 4 * k + bend)} ${f1(y + 32 * k)} L${f1(lx + 5 * k)} ${f1(y + 12 * k)} Z" fill="${col}"/><ellipse cx="${f1(lx + bend * 0.5)}" cy="${f1(y + 32 * k)}" rx="${f1(4.6 * k)}" ry="${f1(3.4 * k)}" fill="${col}"/><path d="M${f1(lx - 4 * k)} ${f1(y + 46 * k)} h${f1(8 * k)} l${f1(1 * k)} ${f1(5 * k)} h${f1(-10 * k)} Z" fill="#3a2a1a"/><line x1="${f1(lx)}" y1="${f1(y + 46.5 * k)}" x2="${f1(lx)}" y2="${f1(y + 51 * k)}" stroke="#7a6a5a" stroke-width="${f1(0.8 * k)}"/>`;
+  o += leg(x - 30 * k, dk, -1.5 * k) + leg(x + 22 * k, dk, 1.5 * k);
+  // tail
+  o += `<path d="M${f1(x - 42 * k)} ${f1(y - 12 * k)} q${f1(-10 * k)} ${f1(-6 * k)} ${f1(-6 * k)} ${f1(-18 * k)} q${f1(6 * k)} ${f1(6 * k)} ${f1(10 * k)} ${f1(14 * k)} Z" fill="${c}"/>`;
+  // body
+  o += `<path d="M${f1(x - 46 * k)} ${f1(y - 6 * k)} C${f1(x - 46 * k)} ${f1(y - 26 * k)} ${f1(x + 30 * k)} ${f1(y - 30 * k)} ${f1(x + 40 * k)} ${f1(y - 14 * k)} C${f1(x + 50 * k)} ${f1(y + 2 * k)} ${f1(x + 40 * k)} ${f1(y + 22 * k)} ${f1(x + 22 * k)} ${f1(y + 22 * k)} C${f1(x)} ${f1(y + 26 * k)} ${f1(x - 30 * k)} ${f1(y + 24 * k)} ${f1(x - 40 * k)} ${f1(y + 14 * k)} C${f1(x - 48 * k)} ${f1(y + 6 * k)} ${f1(x - 47 * k)} ${f1(y)} ${f1(x - 46 * k)} ${f1(y - 6 * k)} Z" fill="${c}" stroke="${dd}" stroke-opacity=".35" stroke-width="${f1(1.4 * k)}"/>`;
+  o += `<path d="M${f1(x - 34 * k)} ${f1(y + 14 * k)} Q${f1(x)} ${f1(y + 26 * k)} ${f1(x + 32 * k)} ${f1(y + 14 * k)} Q${f1(x)} ${f1(y + 8 * k)} ${f1(x - 34 * k)} ${f1(y + 14 * k)} Z" fill="${dk}" opacity=".5"/>`;
+  o += `<path d="M${f1(x - 36 * k)} ${f1(y - 16 * k)} Q${f1(x)} ${f1(y - 28 * k)} ${f1(x + 32 * k)} ${f1(y - 18 * k)}" stroke="${lt}" stroke-width="${f1(3 * k)}" fill="none" opacity=".55" stroke-linecap="round"/>`;
+  if (s.patch) o += `<path d="M${f1(x - 10 * k)} ${f1(y - 22 * k)} q${f1(18 * k)} ${f1(-4 * k)} ${f1(26 * k)} ${f1(6 * k)} q${f1(-4 * k)} ${f1(14 * k)} ${f1(-20 * k)} ${f1(12 * k)} q${f1(-12 * k)} ${f1(-6 * k)} ${f1(-6 * k)} ${f1(-18 * k)} Z" fill="${s.patch}" opacity=".85"/>`;
+  for (let i = 0; i < 22; i++) { const fx = x + (r() - 0.5) * 80 * k, fy = y + (r() - 0.45) * 34 * k; o += `<path d="M${f1(fx)} ${f1(fy)} q${f1(3 * k)} ${f1(3 * k)} ${f1(1 * k)} ${f1(7 * k)}" stroke="${dk}" stroke-width="${f1(1 * k)}" fill="none" opacity=".55"/>`; }
+  if (s.udder) o += `<ellipse cx="${f1(x - 8 * k)}" cy="${f1(y + 23 * k)}" rx="${f1(9 * k)}" ry="${f1(6 * k)}" fill="#e8b8a8"/><line x1="${f1(x - 12 * k)}" y1="${f1(y + 27 * k)}" x2="${f1(x - 12 * k)}" y2="${f1(y + 31 * k)}" stroke="#d89888" stroke-width="${f1(2 * k)}" stroke-linecap="round"/><line x1="${f1(x - 4 * k)}" y1="${f1(y + 27 * k)}" x2="${f1(x - 4 * k)}" y2="${f1(y + 31 * k)}" stroke="#d89888" stroke-width="${f1(2 * k)}" stroke-linecap="round"/>`;
+  o += leg(x - 20 * k, c, -1 * k) + leg(x + 30 * k, c, 1 * k);
+  // neck and head
+  o += `<path d="M${f1(x + 26 * k)} ${f1(y - 16 * k)} Q${f1(x + 42 * k)} ${f1(y - 34 * k)} ${f1(hx - 6 * k)} ${f1(hy - 4 * k)} L${f1(hx + 4 * k)} ${f1(hy + 10 * k)} Q${f1(x + 48 * k)} ${f1(y - 6 * k)} ${f1(x + 40 * k)} ${f1(y + 6 * k)} Z" fill="${c}"/>`;
+  o += `<path d="M${f1(hx - 12 * k)} ${f1(hy - 6 * k)} q${f1(10 * k)} ${f1(-12 * k)} ${f1(22 * k)} ${f1(-4 * k)} l${f1(12 * k)} ${f1(14 * k)} q${f1(4 * k)} ${f1(8 * k)} ${f1(-4 * k)} ${f1(12 * k)} q${f1(-14 * k)} ${f1(4 * k)} ${f1(-24 * k)} ${f1(-4 * k)} Z" fill="${c}" stroke="${dd}" stroke-opacity=".35" stroke-width="${f1(1.2 * k)}"/>`;
+  o += `<ellipse cx="${f1(hx + 18 * k)}" cy="${f1(hy + 11 * k)}" rx="${f1(6 * k)}" ry="${f1(4.5 * k)}" fill="${mix(c, '#d8a8a0', 0.5)}"/><circle cx="${f1(hx + 21 * k)}" cy="${f1(hy + 9 * k)}" r="${f1(1.2 * k)}" fill="#3a2a1a"/><path d="M${f1(hx + 14 * k)} ${f1(hy + 15 * k)} q${f1(4 * k)} ${f1(2 * k)} ${f1(8 * k)} ${f1(-1 * k)}" stroke="#5a3a2a" stroke-width="${f1(1 * k)}" fill="none"/>`;
+  o += `<path d="M${f1(hx + 10 * k)} ${f1(hy + 16 * k)} q${f1(-1 * k)} ${f1(9 * k)} ${f1(-4 * k)} ${f1(14 * k)} q${f1(4 * k)} ${f1(-2 * k)} ${f1(7 * k)} ${f1(-12 * k)} Z" fill="${dk}"/>`;
+  // horns and ears
+  o += `<path d="M${f1(hx - 2 * k)} ${f1(hy - 8 * k)} q${f1(-6 * k)} ${f1(-18 * k)} ${f1(-22 * k)} ${f1(-22 * k)}" stroke="#7a6a58" stroke-width="${f1(4 * k)}" fill="none" stroke-linecap="round"/><path d="M${f1(hx + 3 * k)} ${f1(hy - 9 * k)} q${f1(-4 * k)} ${f1(-17 * k)} ${f1(-18 * k)} ${f1(-23 * k)}" stroke="#9a8a74" stroke-width="${f1(3.2 * k)}" fill="none" stroke-linecap="round"/><path d="M${f1(hx - 1 * k)} ${f1(hy - 12 * k)} q${f1(-5 * k)} ${f1(-12 * k)} ${f1(-14 * k)} ${f1(-17 * k)}" stroke="#c8bca8" stroke-width="${f1(0.9 * k)}" fill="none" opacity=".7"/>`;
+  o += `<path d="M${f1(hx - 8 * k)} ${f1(hy - 3 * k)} q${f1(-14 * k)} ${f1(2 * k)} ${f1(-18 * k)} ${f1(10 * k)} q${f1(10 * k)} ${f1(2 * k)} ${f1(18 * k)} ${f1(-4 * k)} Z" fill="${dk}"/><path d="M${f1(hx - 10 * k)} ${f1(hy - 1 * k)} q${f1(-9 * k)} ${f1(2 * k)} ${f1(-12 * k)} ${f1(6 * k)}" stroke="#d8a8a0" stroke-width="${f1(1.6 * k)}" fill="none"/>`;
+  // eye: amber with the sideways pupil
+  o += `<ellipse cx="${f1(hx + 6 * k)}" cy="${f1(hy + 1 * k)}" rx="${f1(3.6 * k)}" ry="${f1(2.8 * k)}" fill="#d8a838"/><rect x="${f1(hx + 3.6 * k)}" y="${f1(hy + 0.4 * k)}" width="${f1(4.8 * k)}" height="${f1(1.3 * k)}" rx="${f1(0.6 * k)}" fill="#1a1008"/><circle cx="${f1(hx + 7.2 * k)}" cy="${f1(hy - 0.6 * k)}" r="${f1(0.8 * k)}" fill="#fff"/><path d="M${f1(hx + 2 * k)} ${f1(hy - 2 * k)} q${f1(4 * k)} ${f1(-2.5 * k)} ${f1(8 * k)} 0" stroke="${dd}" stroke-width="${f1(0.9 * k)}" fill="none"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// The hen: facing right unless flip.
+BR.hen = (s, r) => {
+  const k = s.s || 1, x = s.x, y = s.y; const c = s.color || '#a85a2a'; const dk = shade(c, -0.25), lt = shade(c, 0.3);
+  let o = `<ellipse cx="${f1(x + 2 * k)}" cy="${f1(y + 30 * k)}" rx="${f1(30 * k)}" ry="${f1(5 * k)}" fill="#1e1208" opacity=".24"/>`;
+  for (const lx of [x - 6 * k, x + 8 * k]) o += `<path d="M${f1(lx)} ${f1(y + 16 * k)} l${f1(-1 * k)} ${f1(12 * k)} M${f1(lx - 1 * k)} ${f1(y + 28 * k)} l${f1(-6 * k)} ${f1(2 * k)} M${f1(lx - 1 * k)} ${f1(y + 28 * k)} l${f1(6 * k)} ${f1(2 * k)} M${f1(lx - 1 * k)} ${f1(y + 28 * k)} l${f1(1 * k)} ${f1(3 * k)}" stroke="#d8a030" stroke-width="${f1(2.2 * k)}" stroke-linecap="round" fill="none"/>`;
+  [[-34, -30, -0.9], [-30, -36, -0.6], [-24, -38, -0.35], [-38, -22, -1.2]].forEach(([dx, dy, a], i) => { o += `<ellipse cx="${f1(x + dx * k)}" cy="${f1(y + dy * k)}" rx="${f1(5 * k)}" ry="${f1(16 * k)}" transform="rotate(${f1(a * 57)} ${f1(x + dx * k)} ${f1(y + dy * k)})" fill="${i % 2 ? dk : shade(c, -0.4)}"/>`; });
+  o += `<path d="M${f1(x - 30 * k)} ${f1(y - 8 * k)} C${f1(x - 30 * k)} ${f1(y - 28 * k)} ${f1(x + 10 * k)} ${f1(y - 26 * k)} ${f1(x + 20 * k)} ${f1(y - 14 * k)} C${f1(x + 30 * k)} ${f1(y - 2 * k)} ${f1(x + 22 * k)} ${f1(y + 20 * k)} ${f1(x)} ${f1(y + 20 * k)} C${f1(x - 22 * k)} ${f1(y + 20 * k)} ${f1(x - 32 * k)} ${f1(y + 6 * k)} ${f1(x - 30 * k)} ${f1(y - 8 * k)} Z" fill="${c}"/>`;
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 6 - row; i++) { const sx = x - 22 * k + i * 8 * k + row * 4 * k, sy = y + 2 * k + row * 6 * k; o += `<path d="M${f1(sx - 4 * k)} ${f1(sy)} q${f1(4 * k)} ${f1(5 * k)} ${f1(8 * k)} 0" stroke="${dk}" stroke-width="${f1(1.2 * k)}" fill="none" opacity=".7"/>`; }
+  o += `<path d="M${f1(x - 18 * k)} ${f1(y - 6 * k)} q${f1(16 * k)} ${f1(-8 * k)} ${f1(26 * k)} ${f1(4 * k)} q${f1(-10 * k)} ${f1(14 * k)} ${f1(-26 * k)} ${f1(8 * k)} Z" fill="${dk}" opacity=".8"/>`;
+  for (let i = 0; i < 3; i++) o += `<path d="M${f1(x - 14 * k + i * 6 * k)} ${f1(y - 2 * k)} l${f1(4 * k)} ${f1(9 * k)}" stroke="${shade(c, -0.45)}" stroke-width="${f1(1 * k)}" opacity=".6"/>`;
+  o += `<path d="M${f1(x - 24 * k)} ${f1(y - 14 * k)} Q${f1(x - 4 * k)} ${f1(y - 26 * k)} ${f1(x + 12 * k)} ${f1(y - 18 * k)}" stroke="${lt}" stroke-width="${f1(2.4 * k)}" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  const hx = x + 22 * k, hy = y - 22 * k;
+  o += `<path d="M${f1(x + 12 * k)} ${f1(y - 10 * k)} Q${f1(x + 14 * k)} ${f1(hy)} ${f1(hx - 2 * k)} ${f1(hy - 6 * k)} L${f1(hx + 8 * k)} ${f1(hy + 4 * k)} Q${f1(hx + 6 * k)} ${f1(y - 6 * k)} ${f1(x + 22 * k)} ${f1(y - 2 * k)} Z" fill="${c}"/>`;
+  o += `<circle cx="${f1(hx)}" cy="${f1(hy)}" r="${f1(9.5 * k)}" fill="${c}"/>`;
+  o += `<path d="M${f1(hx - 8 * k)} ${f1(hy - 7 * k)} q${f1(1 * k)} ${f1(-9 * k)} ${f1(5 * k)} ${f1(-4 * k)} q${f1(2 * k)} ${f1(-8 * k)} ${f1(5 * k)} ${f1(-2 * k)} q${f1(3 * k)} ${f1(-7 * k)} ${f1(5 * k)} ${f1(0)} q${f1(3 * k)} ${f1(-4 * k)} ${f1(3 * k)} ${f1(3 * k)} Z" fill="#c8302a"/>`;
+  o += `<path d="M${f1(hx + 8 * k)} ${f1(hy - 1 * k)} l${f1(9 * k)} ${f1(3 * k)} l${f1(-9 * k)} ${f1(3 * k)} Z" fill="#d8a030"/><path d="M${f1(hx + 7 * k)} ${f1(hy + 5 * k)} q${f1(3 * k)} ${f1(10 * k)} ${f1(-2 * k)} ${f1(10 * k)} q${f1(-3 * k)} ${f1(-4 * k)} ${f1(0)} ${f1(-10 * k)} Z" fill="#c8302a"/>`;
+  o += `<circle cx="${f1(hx + 2 * k)}" cy="${f1(hy - 1 * k)}" r="${f1(2.3 * k)}" fill="#d8a030"/><circle cx="${f1(hx + 2.3 * k)}" cy="${f1(hy - 1 * k)}" r="${f1(1.4 * k)}" fill="#1a1008"/><circle cx="${f1(hx + 2.8 * k)}" cy="${f1(hy - 1.6 * k)}" r="${f1(0.5 * k)}" fill="#fff"/>`;
+  return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
+};
+// Flames in a firebox: tongues of color over a bed of embers.
+BR.flame = (s, r) => {
+  const { x, y, w, h } = s; let o = `<rect x="${x}" y="${f1(y + h * 0.78)}" width="${w}" height="${f1(h * 0.22)}" rx="4" fill="#5a1a0a"/>`;
+  for (let i = 0; i < Math.round(w / 6); i++) o += `<circle cx="${f1(x + r() * w)}" cy="${f1(y + h * (0.82 + r() * 0.14))}" r="${f1(2 + r() * 3)}" fill="${['#ff7a20', '#ffb030', '#c83a10'][Math.floor(r() * 3)]}" opacity="${f1(0.6 + r() * 0.4)}"/>`;
+  const layers = [['#c8401a', 1, 0.95], ['#f07a20', 0.8, 0.95], ['#ffb43a', 0.6, 0.95], ['#ffe9a0', 0.35, 0.9]];
+  layers.forEach(([col, sc, op]) => {
+    const n = 5;
+    for (let i = 0; i < n; i++) {
+      const bx = x + w * (0.12 + 0.76 * (i + 0.5) / n) + (r() - 0.5) * 6, bw = (w / n) * (0.9 + r() * 0.6) * (0.6 + sc * 0.5), th = h * (0.45 + r() * 0.4) * sc, base = y + h * 0.85;
+      const lean = (r() - 0.5) * bw * 0.8;
+      o += `<path d="M${f1(bx - bw / 2)} ${f1(base)} C${f1(bx - bw / 2)} ${f1(base - th * 0.5)} ${f1(bx + lean - bw * 0.15)} ${f1(base - th * 0.7)} ${f1(bx + lean)} ${f1(base - th)} C${f1(bx + lean + bw * 0.1)} ${f1(base - th * 0.6)} ${f1(bx + bw / 2)} ${f1(base - th * 0.45)} ${f1(bx + bw / 2)} ${f1(base)} Z" fill="${col}" opacity="${op}"/>`;
+    }
+  });
+  return o;
+};
+BR.herbs = (s, r) => {
+  const { x, y, w } = s; const n = s.n || 5; let o = `<path d="M${x} ${y} q${f1(w / 2)} 14 ${w} 0" stroke="#8a6a48" stroke-width="2.5" fill="none"/>`;
+  const cols = [['#6a8a4a', '#8aa860'], ['#7a8a6a', '#a8b090'], ['#5a7a3a', '#7a9a50'], ['#8a7a9a', '#a898b8'], ['#a8983a', '#c8b860']];
+  for (let i = 0; i < n; i++) {
+    const bx = x + w * (i + 0.5) / n, by = y + 6 + Math.sin((i + 0.5) / n * Math.PI) * 6; const [a, b] = cols[i % cols.length]; const L = 40 + r() * 26;
+    o += `<line x1="${f1(bx)}" y1="${f1(by - 6)}" x2="${f1(bx)}" y2="${f1(by + 6)}" stroke="#8a6a48" stroke-width="1.5"/><rect x="${f1(bx - 5)}" y="${f1(by + 4)}" width="10" height="7" fill="#c8a060"/>`;
+    for (let j = 0; j < 9; j++) { const a2 = (r() - 0.5) * 0.7; o += `<path d="M${f1(bx)} ${f1(by + 10)} q${f1(Math.sin(a2) * L * 0.5)} ${f1(L * 0.5)} ${f1(Math.sin(a2) * L)} ${f1(L * (0.8 + r() * 0.2))}" stroke="${r() < 0.5 ? a : b}" stroke-width="${f1(2 + r() * 2)}" fill="none" stroke-linecap="round"/>`; }
+    if (i % cols.length === 3) for (let j = 0; j < 8; j++) o += `<circle cx="${f1(bx + (r() - 0.5) * 18)}" cy="${f1(by + L * (0.7 + r() * 0.3))}" r="2" fill="#b89ad8"/>`;
+  }
+  return o;
+};
+BR.ristra = (s, r) => {
+  const { x, y } = s; const L = s.len || 160; let o = `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + L}" stroke="#a88a5a" stroke-width="2"/>`;
+  for (let i = 0; i < L / 9; i++) { const cy = y + 8 + i * 9; for (const side of [-1, 1]) { const a = side * (20 + r() * 30); o += `<path d="M${x} ${f1(cy)} q${f1(side * 6)} 4 ${f1(side * 4 + Math.sin(a / 57) * 10)} ${f1(20 + r() * 6)}" stroke="${jitterColor('#a8281a', r, 0.12)}" stroke-width="${f1(5 + r() * 2)}" stroke-linecap="round" fill="none"/>`; } }
+  o += `<path d="M${x - 4} ${y + 2} q4 -8 8 0" stroke="#6a8a3a" stroke-width="3" fill="none"/>`;
+  return o;
+};
+BR.pots = (s, r) => {
+  const { x, y } = s; const n = s.n || 3; let o = `<rect x="${x - 10}" y="${y - 4}" width="${n * 58 + 20}" height="6" rx="3" fill="#4a4a4e"/>`;
+  for (let i = 0; i < n; i++) {
+    const px = x + i * 58 + 26, R = 18 + (i % 2) * 6, py = y + 30 + R;
+    o += `<path d="M${px} ${y} v${f1(py - y - R - 8)}" stroke="#4a4a4e" stroke-width="2"/><path d="M${px - 4} ${f1(py - R - 10)} q4 -6 8 0" stroke="#4a4a4e" stroke-width="2" fill="none"/>`;
+    o += `<ellipse cx="${px}" cy="${f1(py)}" rx="${R}" ry="${f1(R * 0.9)}" fill="#b8683a"/><ellipse cx="${f1(px - R * 0.35)}" cy="${f1(py - R * 0.3)}" rx="${f1(R * 0.3)}" ry="${f1(R * 0.45)}" fill="#f0b080" opacity=".6"/><path d="M${f1(px + R * 0.2)} ${f1(py + R * 0.75)} q${f1(R * 0.5)} ${f1(-R * 0.3)} ${f1(R * 0.7)} ${f1(-R)}" stroke="#7a3a1a" stroke-width="3" fill="none" opacity=".5"/>`;
+    o += `<rect x="${f1(px - 3)}" y="${f1(py - R - 10)}" width="6" height="12" rx="2" fill="#8a4a2a"/>`;
+  }
+  return o;
+};
+BR.tools = (s, r) => {
+  const { x, y } = s; const k = s.s || 1; let o = '';
+  // pitchfork and rake leaning on the wall, a coil of rope on a peg
+  o += `<line x1="${x}" y1="${y}" x2="${f1(x + 26 * k)}" y2="${f1(y + 250 * k)}" stroke="#a88050" stroke-width="${f1(7 * k)}" stroke-linecap="round"/><line x1="${f1(x + 1)}" y1="${f1(y + 4)}" x2="${f1(x + 24 * k)}" y2="${f1(y + 240 * k)}" stroke="#d8b080" stroke-width="${f1(1.5 * k)}" opacity=".5"/>`;
+  o += `<path d="M${f1(x - 16 * k)} ${f1(y - 50 * k)} v${f1(34 * k)} q0 ${f1(16 * k)} ${f1(16 * k)} ${f1(16 * k)} q${f1(16 * k)} 0 ${f1(16 * k)} ${f1(-16 * k)} v${f1(-34 * k)} M${f1(x)} ${f1(y - 54 * k)} v${f1(54 * k)}" stroke="#6a6a70" stroke-width="${f1(3.5 * k)}" fill="none" stroke-linecap="round"/>`;
+  const rx = x + 50 * k;
+  o += `<line x1="${f1(rx)}" y1="${f1(y - 40 * k)}" x2="${f1(rx + 20 * k)}" y2="${f1(y + 250 * k)}" stroke="#9a7048" stroke-width="${f1(6 * k)}" stroke-linecap="round"/><rect x="${f1(rx - 26 * k)}" y="${f1(y - 48 * k)}" width="${f1(52 * k)}" height="${f1(7 * k)}" rx="2" fill="#6a6a70"/>`;
+  for (let i = 0; i < 8; i++) o += `<line x1="${f1(rx - 23 * k + i * 6.6 * k)}" y1="${f1(y - 42 * k)}" x2="${f1(rx - 23 * k + i * 6.6 * k)}" y2="${f1(y - 30 * k)}" stroke="#6a6a70" stroke-width="${f1(2 * k)}"/>`;
+  const cx = x + 120 * k, cy = y + 10 * k;
+  o += `<circle cx="${f1(cx)}" cy="${f1(cy - 30 * k)}" r="${f1(4 * k)}" fill="#5a3a22"/>`;
+  for (let i = 0; i < 6; i++) o += `<ellipse cx="${f1(cx)}" cy="${f1(cy + i * 1.5 * k)}" rx="${f1((26 - i * 1.6) * k)}" ry="${f1((30 - i * 1.8) * k)}" fill="none" stroke="${i % 2 ? '#c8a870' : '#a88a58'}" stroke-width="${f1(4 * k)}"/>`;
+  o += `<path d="M${f1(cx + 10 * k)} ${f1(cy + 28 * k)} q${f1(6 * k)} ${f1(20 * k)} ${f1(-4 * k)} ${f1(36 * k)}" stroke="#b89a68" stroke-width="${f1(4 * k)}" fill="none"/>`;
+  return o;
+};
+BR.cobweb = (s) => {
+  const { x, y } = s; const R = s.r || 70; const dir = s.dir || 1; let o = '';
+  const spokes = [0, 0.3, 0.6, 0.9, 1.2, 1.5].map((a) => [Math.cos(a) * dir, Math.sin(a)]);
+  spokes.forEach(([dx, dy]) => { o += `<line x1="${x}" y1="${y}" x2="${f1(x + dx * R)}" y2="${f1(y + dy * R)}" stroke="#f4f0e8" stroke-width="1" opacity=".45"/>`; });
+  for (let ring = 1; ring <= 4; ring++) { const rr = R * ring / 4.4; let d = ''; spokes.forEach(([dx, dy], i) => { d += `${i ? 'Q' + f1(x + (dx + spokes[i - 1][0]) / 2 * rr * 0.86) + ' ' + f1(y + (dy + spokes[i - 1][1]) / 2 * rr * 0.86) + ' ' : 'M'}${f1(x + dx * rr)} ${f1(y + dy * rr)} `; }); o += `<path d="${d}" stroke="#f4f0e8" stroke-width=".9" fill="none" opacity=".4"/>`; }
+  return o;
+};
+BR.straw = (s, r) => { const [x, y, w, h] = s.area; let o = ''; for (let i = 0; i < (s.n || 200); i++) { const hx = x + r() * w, hy = y + r() * h, a = (r() - 0.5) * 2.4, L = 8 + r() * 16; o += `<line x1="${f1(hx)}" y1="${f1(hy)}" x2="${f1(hx + Math.cos(a) * L)}" y2="${f1(hy + Math.sin(a) * L * 0.4)}" stroke="${r() < 0.5 ? '#c8a858' : '#e8d088'}" stroke-width="1.4" opacity="${f1(0.45 + r() * 0.4)}" stroke-linecap="round"/>`; } return o; };
+BR.sunflowers = (s, r) => {
+  const { x, y } = s; const n = s.n || 3; const p = ph(); let o = '';
+  for (let i = 0; i < n; i++) {
+    const fx = x + i * 16 + (r() - 0.5) * 6, H = 70 + r() * 50, top = y - H;
+    o += `<path d="M${f1(fx)} ${y} q${f1((r() - 0.5) * 10)} ${f1(-H / 2)} 0 ${f1(-H)}" stroke="#5a7a3a" stroke-width="3" fill="none"/>`;
+    for (let l = 0; l < 3; l++) { const ly = y - H * (0.25 + l * 0.22), side = l % 2 ? 1 : -1; o += `<path d="M${f1(fx)} ${f1(ly)} q${f1(side * 12)} -10 ${f1(side * 20)} 0 q${f1(-side * 10)} 8 ${f1(-side * 20)} 0 Z" fill="#6a8a3a"/>`; }
+    if (p >= 1 && p <= 3) { for (let q = 0; q < 12; q++) { const a = q / 12 * Math.PI * 2; o += `<ellipse cx="${f1(fx + Math.cos(a) * 10)}" cy="${f1(top + Math.sin(a) * 10)}" rx="6" ry="2.6" transform="rotate(${f1(a * 57)} ${f1(fx + Math.cos(a) * 10)} ${f1(top + Math.sin(a) * 10)})" fill="${q % 2 ? '#f0c030' : '#e8a820'}"/>`; } o += `<circle cx="${f1(fx)}" cy="${f1(top)}" r="7" fill="#5a3a1a"/>`; }
+    else if (p >= 4) o += `<circle cx="${f1(fx)}" cy="${f1(top + 4)}" r="7" fill="#4a3018"/>`;
+  }
+  return o;
+};

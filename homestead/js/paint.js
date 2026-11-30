@@ -572,7 +572,7 @@ function sceneImage(shapes, holes) {
   if (svg === PAINT.key) return null; // unchanged
   PAINT.key = svg;
   try {
-    if (PAINT.url) URL.revokeObjectURL(PAINT.url);
+    if (PAINT.url) { const old = PAINT.url; setTimeout(() => URL.revokeObjectURL(old), 8000); } // animations may still be cutting from it
     PAINT.url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
   } catch (e) { PAINT.url = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
   return PAINT.url;

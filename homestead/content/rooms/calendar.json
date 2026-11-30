@@ -2741,7 +2741,11 @@
           ],
           "fill": "#c8a040"
         }
-      ]
+      ],
+      "anim": {
+        "type": "lid",
+        "inside": "warm"
+      }
     }
   ],
   "exits": [

@@ -2156,7 +2156,11 @@
           ],
           "fill": "#a8784a"
         }
-      ]
+      ],
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
+      }
     },
     {
       "id": "recipebox",
@@ -2241,7 +2245,11 @@
           "fill": "#a8302a",
           "r": 4
         }
-      ]
+      ],
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
+      }
     },
     {
       "id": "knives",
@@ -2497,7 +2505,11 @@
           "fill": "#c8a040",
           "r": 4
         }
-      ]
+      ],
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
+      }
     },
     {
       "id": "sill",
@@ -2650,7 +2662,12 @@
           ],
           "fill": "#e8a030"
         }
-      ]
+      ],
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "dark"
+      }
     },
     {
       "id": "pantrydoor",
@@ -2702,7 +2719,11 @@
           "stroke": "#9a5a3a",
           "width": 4
         }
-      ]
+      ],
+      "anim": {
+        "type": "curtain",
+        "inside": "dark"
+      }
     },
     {
       "id": "carveddoor",
@@ -2808,7 +2829,12 @@
           "path": "M1405 230 q30 -30 70 -10 q-30 0 -70 10",
           "fill": "#3a2414"
         }
-      ]
+      ],
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "warm"
+      }
     },
     {
       "id": "lamp",

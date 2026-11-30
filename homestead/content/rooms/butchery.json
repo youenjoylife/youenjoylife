@@ -878,6 +878,11 @@
             "text": "An apron, clean and folded. Nothing in the pockets that you can find. Yet."
           }
         ]
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "sky"
       }
     },
     {

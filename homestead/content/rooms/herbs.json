@@ -1469,7 +1469,11 @@
           ],
           "fill": "#c8a040"
         }
-      ]
+      ],
+      "anim": {
+        "type": "drawer",
+        "inside": "dark"
+      }
     }
   ],
   "exits": [

@@ -1513,6 +1513,10 @@
             ]
           }
         ]
+      },
+      "anim": {
+        "type": "drawer",
+        "inside": "dark"
       }
     },
     {
@@ -1557,6 +1561,10 @@
         "look": "The freezer compartment. An ice cube tray, dry. A box of popsicles turned to a sticky rainbow puddle.",
         "open": "You open the freezer. It's room temperature in there, which is somehow the saddest thing in the house.",
         "eat": "The popsicle puddle is tempting in a way you're not proud of."
+      },
+      "anim": {
+        "type": "flap",
+        "inside": "cold"
       }
     },
     {

@@ -2097,6 +2097,11 @@
       "actions": {
         "look": "Main Street below. No cars moving. No people. A traffic light hangs dark over the intersection. On the far hills, the morning sun is turning the foothills gold, exactly as if nothing happened.",
         "open": "You push up the sash. Cool air, birdsong, and under it nothing at all. No engines anywhere. The whole town is holding its breath."
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "sky"
       }
     },
     {
@@ -2179,6 +2184,11 @@
             ]
           }
         ]
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "dark"
       }
     },
     {
@@ -2226,6 +2236,11 @@
             }
           ]
         }
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "right",
+        "inside": "sky"
       }
     }
   ],

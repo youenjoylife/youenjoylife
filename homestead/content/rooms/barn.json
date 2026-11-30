@@ -887,6 +887,11 @@
             ]
           }
         ]
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "dark"
       }
     },
     {
@@ -959,6 +964,10 @@
             "text": "You'd break your back carrying hay you don't need yet."
           }
         ]
+      },
+      "anim": {
+        "type": "flap",
+        "inside": "dark"
       }
     },
     {
@@ -1051,6 +1060,11 @@
             "text": "It's already closed."
           }
         ]
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "right",
+        "inside": "sky"
       }
     },
     {

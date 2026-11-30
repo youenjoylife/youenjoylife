@@ -154,8 +154,9 @@ function sndTick() {
 /* ---------- recorded themes ----------
    "Waking at the Gate" carries the first evening, until the first dawn.
    "Empty Gate at Dawn" plays once when you wake by the stove, and whenever you stand at the gate.
+   "Streamside Quiet" plays whenever you're at the river.
    While one plays, the fingerpicked music rests. Reading and choices duck it low. */
-const TRACKS = { waking: { src: 'music/waking-at-the-gate.mp3', loop: true }, dawn: { src: 'music/empty-gate-at-dawn.mp3', loop: false } };
+const TRACKS = { waking: { src: 'music/waking-at-the-gate.mp3', loop: true }, dawn: { src: 'music/empty-gate-at-dawn.mp3', loop: false }, stream: { src: 'music/streamside-quiet.mp3', loop: true } };
 const REC = { els: {}, gains: {}, now: null, dawnHeard: false, atGate: false, lastRoom: null };
 function recEl(k) {
   if (REC.els[k]) return REC.els[k];
@@ -175,6 +176,7 @@ function recPrime() {
 function recWanted() {
   if (!G || !G.S || !SND.music) return null;
   if (!(G.S.flags || {}).dawnDone) return 'waking';              // the first evening
+  if (G.S.room === 'river') return 'stream';                      // "Streamside Quiet", whenever you're at the river
   if (!REC.dawnHeard) return 'dawn';                              // the first morning, once through
   if (REC.atGate) return 'dawn';                                  // back at the gate
   return null;                                                    // the fingerpicking takes over
@@ -192,7 +194,7 @@ function recTick() {
   const want = recWanted();
   if (want !== REC.now) {
     const old = REC.now;
-    if (old) { const el = REC.els[old]; setTimeout(() => { if (REC.now !== old) el.pause(); }, 3000); }
+    if (old) { const el = REC.els[old]; setTimeout(() => { if (REC.now !== old) el.pause(); }, 3000); if (old === 'dawn') REC.dawnHeard = true; }
     REC.now = want;
     if (want) { const el = recEl(want); const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
   }

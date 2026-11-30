@@ -1281,6 +1281,10 @@
             ]
           }
         ]
+      },
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
       }
     },
     {
@@ -2520,6 +2524,10 @@
           }
         ],
         "open": "You lift the lid. Water, dark and still, with a mosquito larva or two doing laps."
+      },
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
       }
     },
     {

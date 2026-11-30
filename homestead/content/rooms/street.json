@@ -521,6 +521,11 @@
         "look": "A blue sedan stopped dead in the road, driver's door open, keys in the ignition. The dashboard is dark. A child's car seat in the back, empty. Whoever was driving got out and walked.",
         "use": "You turn the key. Not a click. Whatever took the lights took this too.",
         "open": "You look inside. A paper map of the county is folded on the passenger seat. Gate Road is circled in pen, going up into the foothills."
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "dark"
       }
     },
     {

@@ -811,6 +811,11 @@
           }
         ],
         "eat": "You've been hungrier, but not hungry enough to eat a gate."
+      },
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "sky"
       }
     },
     {
@@ -1103,7 +1108,11 @@
           ],
           "fill": "#c83a2a"
         }
-      ]
+      ],
+      "anim": {
+        "type": "flap",
+        "inside": "dark"
+      }
     }
   ],
   "exits": [

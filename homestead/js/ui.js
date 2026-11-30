@@ -737,3 +737,73 @@ window.HG = G;
 function shrinkFlash() { const d = document.createElement('div'); d.className = 'shrink-flash'; document.body.appendChild(d); setTimeout(() => d.remove(), 1500); if (typeof sfx === 'function') sfx('shrink'); }
 // Tap the place name under the scene to see its card again.
 document.addEventListener('click', (e) => { if (e.target.closest('#room-name') && G.S && G.S.started) sceneCard(room(), true); });
+
+/* ---------- things move: doors swing, lids lift, what you take flies to your pack ----------
+   The moving piece is cut from the painting itself (the scene image as a background,
+   sized and offset to the hotspot), so it's the real painted door that opens. */
+const ACT_RAW = actHotspot;
+actHotspot = function (id) {
+  const pre = actSnap(id);
+  ACT_RAW(id);
+  try { if (pre) actAnimate(pre); } catch (e) { /* animation is decoration only */ }
+};
+function actSnap(id) {
+  if (!G.S || !G.S.started || HUD.side) return null;
+  const h = hotspots().find((x) => x.id === id); const img = $('#paintimg');
+  if (!h || !img || !img.src) return null;
+  return { id, h, verb: G.ui.verb, room: G.S.room, src: img.src, inv: G.S.inv.slice(),
+    state: JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv, G.S.counts]) };
+}
+function cutout(src, [x, y, w, h], cls) {
+  const d = document.createElement('div');
+  d.className = cls;
+  d.style.cssText = `left:${(x / 15.36).toFixed(3)}%;top:${(y / 10.24).toFixed(3)}%;width:${(w / 15.36).toFixed(3)}%;height:${(h / 10.24).toFixed(3)}%;`
+    + `background-image:url("${src}");background-size:${(153600 / w).toFixed(2)}% ${(102400 / h).toFixed(2)}%;`
+    + `background-position:${w >= 1536 ? 0 : (x / (1536 - w) * 100).toFixed(3)}% ${h >= 1024 ? 0 : (y / (1024 - h) * 100).toFixed(3)}%;`;
+  return d;
+}
+function actAnimate(pre) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const zoom = $('#zoom'); if (!zoom) return;
+  const a = pre.h.anim;
+  const moved = G.S.room !== pre.room;
+  if (moved && !(a && ['open', 'use'].includes(pre.verb))) return;
+  const changed = moved || JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv, G.S.counts]) !== pre.state;
+  // opening and closing
+  if (a && ['open', 'close', 'use'].includes(pre.verb) && (pre.verb !== 'use' || changed)) {
+    const box = document.createElement('div'); box.className = `act-anim act-${a.type} hinge-${a.hinge || 'left'}`;
+    const inside = cutout(pre.src, pre.h.rect, `act-inside in-${a.inside || 'dark'}`); inside.style.backgroundImage = 'none';
+    const leaf = cutout(pre.src, pre.h.rect, 'act-leaf');
+    const mode = !changed ? 'rattle' : pre.verb === 'close' ? 'shut' : 'swing';
+    box.classList.add('m-' + mode);
+    // opening into another place: hold the old scene while the door opens, then fade through
+    if (moved) { box.classList.add('trans'); box.appendChild(cutout(pre.src, [0, 0, 1536, 1024], 'act-old')); }
+    if (mode !== 'rattle') box.appendChild(inside);
+    box.appendChild(leaf);
+    zoom.insertBefore(box, $('#hotlayer'));
+    const hold = mode === 'rattle' ? 450 : moved ? 1500 : 3200;
+    setTimeout(() => box.classList.add('done'), hold);
+    setTimeout(() => box.remove(), hold + 1000);
+    if (typeof sfx === 'function') try { sfx(mode === 'rattle' ? 'tick' : 'phase'); } catch (e) { /* quiet */ }
+    return;
+  }
+  // taking: the thing lifts out of the scene and flies to where you carry things
+  const gained = G.S.inv.filter((i) => !pre.inv.includes(i));
+  if (pre.verb === 'take' && gained.length) {
+    const zr = zoom.getBoundingClientRect(); const [x, y, w, h] = pre.h.rect;
+    const piece = cutout(pre.src, pre.h.rect, 'act-fly');
+    const left = zr.left + zr.width * x / 1536, top = zr.top + zr.height * y / 1024, pw = zr.width * w / 1536, ph = zr.height * h / 1024;
+    piece.style.left = left + 'px'; piece.style.top = top + 'px'; piece.style.width = pw + 'px'; piece.style.height = ph + 'px';
+    const slot = document.querySelector(`#inv .slot[data-item="${gained[gained.length - 1]}"]`);
+    const target = (slot && slot.offsetParent && !HUD.full) ? slot : ($('#b-pack') && $('#b-pack').offsetParent ? $('#b-pack') : slot);
+    if (!target) return;
+    const tr = target.getBoundingClientRect();
+    const k = Math.min(1, 56 / Math.max(pw, ph));
+    piece.style.setProperty('--dx', (tr.left + tr.width / 2 - (left + pw / 2)) + 'px');
+    piece.style.setProperty('--dy', (tr.top + tr.height / 2 - (top + ph / 2)) + 'px');
+    piece.style.setProperty('--k', k.toFixed(3));
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 1100);
+    if (slot) { slot.classList.add('caught'); setTimeout(() => slot.classList.remove('caught'), 900); }
+  }
+}

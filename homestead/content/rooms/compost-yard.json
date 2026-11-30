@@ -1696,6 +1696,10 @@
           }
         ],
         "eat": "There's half an apple on top. {Friend} catches your eye. You leave it for the pile."
+      },
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
       }
     },
     {

@@ -1792,7 +1792,12 @@
             }
           ]
         }
-      ]
+      ],
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "warm"
+      }
     }
   ],
   "exits": [

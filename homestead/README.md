@@ -59,6 +59,8 @@ Like Shadowgate, it starts with very little: a gate, a note, an upturned bucket.
 
 Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`, `earlyExits` and `colorHoles`, verb `if`/`learn`, the wake events and quest visibility. Run it after `hints.py`, which rewrites hint lists. The pencil effect is `pencilWrap()` in `js/paint.js`.
 
+**Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
+
 ## Ripples: choices that move other things
 
 Seven turning points across the year, each with real costs and gifts and no right answer. What you choose sets things moving that come back weeks later, and many outcomes also depend on the year's own fate: each playthrough gets a random seed, and a `roll` comes out the same all year but differently next year. So the same choice can play out differently from one year to the next.
@@ -115,7 +117,7 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 **Sound:** music and ambience are synthesized live in `js/audio.js` (the wind is a light breeze in grass and leaves with irregular gusts; the river babbles): a plucked-string folk accompaniment whose chords shift with the season, and room sounds set by each room's `ambient` list. The music fades whenever a choice or reading screen is open, and the kitchen fiddle plays a tune.
 
-**Recorded themes** (in `music/`): "Waking at the Gate" plays from the opening story through the whole first evening, looping until the first dawn. "Empty Gate at Dawn" plays once when you wake by the stove, and again whenever you come back to the gate. While a recording plays, the fingerpicked music rests, and choices and reading screens duck it low. The Music button turns both off. See `recTick()` in `js/audio.js`.
+**Recorded themes** (in `music/`): "Waking at the Gate" plays from the opening story through the whole first evening, looping until the first dawn. "Empty Gate at Dawn" plays once when you wake by the stove, and again whenever you come back to the gate. "Streamside Quiet" plays whenever you're at the river. While a recording plays, the fingerpicked music rests, and choices and reading screens duck it low. The Music button turns both off. See `recTick()` in `js/audio.js`.
 
 **Full screen and the action wheel:** the Full screen button fills the screen with the farm and floats the controls over it as a translucent heads-up display (season and meters on top, verbs, story text and Go to chips over the picture, the pack as a slide-out drawer). Drag to look around, pinch or Ctrl+scroll to zoom. Double-tap or double-click anything for an action wheel: on an object it offers every verb you have plus Use item…; on bare ground it changes your verb, opens the pack, travels, hides the panels, or leaves full screen. Press and hold anything does the same on a phone. A single tap still does your current verb, and a tap that just misses something still counts. Escape closes the wheel, then leaves full screen. The wheel works in the normal layout too.
 

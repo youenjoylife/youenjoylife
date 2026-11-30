@@ -61,6 +61,16 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 
 **Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
 
+## Who were they?
+
+The game never says. You hear about the family three ways, and you decide what's true.
+
+- **How It Began.** Seven journal pages found as you explore, about how the homestead came to be, adapted from the opening of *Doing It With Your Best Friend*: the rooftop garden in Brooklyn that fried over the Fourth of July, a quarter acre in Denver, not being afraid when the world shut down, meeting Aja, the goats in a snowstorm born the same week as Amiya, the five acres, and the last page, "Don't take my word… question everything." Drafts awaiting the family's own words.
+- **Their mistakes.** Yoshua's page about the year he wouldn't put up the hail cloth, a carved rule that Aja corrected, and Amiya's crayon drawing PAPA TALKING ABOUT THE LAND, with everyone asleep.
+- **Voices.** Outsiders, all fictional, reach you by letter (your friend brings them up from the mailbox) or appear as faint figures who talk and fade: Delia the mail carrier, Amiya's friend Sky, the county office, Hal from the next place over, Wren who stayed one summer, an unsigned letter from a man who left a workshop frustrated, and Walt who farmed here in the 1950s. Each believes something different. None of it suggests harm; the doubts are about strangeness, certainty, rules and withdrawal.
+
+After each voice you're asked what you make of it. Your answers aren't scored. The year's end shows **What you came to believe**: each person's view beside your answer, a closing line that reflects your leaning back to you, and Yoshua's own words: question everything. The quest **Who Were They?** tracks the pages and the voices. Authored in `tools/content-generator/voices.py`; the engine adds the `believe` effect.
+
 ## Ripples: choices that move other things
 
 Seven turning points across the year, each with real costs and gifts and no right answer. What you choose sets things moving that come back weeks later, and many outcomes also depend on the year's own fate: each playthrough gets a random seed, and a `roll` comes out the same all year but differently next year. So the same choice can play out differently from one year to the next.

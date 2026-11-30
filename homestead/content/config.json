@@ -3828,6 +3828,930 @@
           "set": "barnAwake"
         }
       ]
+    },
+    {
+      "id": "pg_f_rooftop",
+      "tag": "voices",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "seen": "garden"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_rooftop"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pinned inside the potting-shed door, a journal page, water-stained, about a garden on a Brooklyn roof.",
+      "do": [
+        {
+          "skill": "f_rooftop"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_denver",
+      "tag": "voices",
+      "room": "compost",
+      "if": {
+        "all": [
+          {
+            "seen": "compost"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_denver"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Tucked in a coffee can of seed packets by the bench, a folded journal page: \"A quarter acre.\"",
+      "do": [
+        {
+          "skill": "f_denver"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_aja",
+      "tag": "voices",
+      "room": "herbs",
+      "if": {
+        "all": [
+          {
+            "seen": "herbs"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_aja"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pressed between the pages of the herb book, like a flower, a journal page about Aja.",
+      "do": [
+        {
+          "skill": "f_aja"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_goats",
+      "tag": "voices",
+      "room": "dairy",
+      "if": {
+        "all": [
+          {
+            "seen": "dairy"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_goats"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> On a nail by the cooler, a journal page, curled from the damp: \"Goats in a snowstorm.\"",
+      "do": [
+        {
+          "skill": "f_goats"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_five",
+      "tag": "voices",
+      "room": "build",
+      "if": {
+        "all": [
+          {
+            "seen": "build"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_five"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Wrapped around a pencil stub in the jar of tools, a journal page: \"Five acres.\"",
+      "do": [
+        {
+          "skill": "f_five"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_afraid",
+      "tag": "voices",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "seen": "cellar"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_afraid"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In the lantern's light, a journal page tucked behind the oldest jar: \"I wasn't afraid.\"",
+      "do": [
+        {
+          "skill": "f_afraid"
+        }
+      ]
+    },
+    {
+      "id": "pg_f_question",
+      "tag": "voices",
+      "room": "underhill",
+      "if": {
+        "all": [
+          {
+            "seen": "underhill"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "f_question"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Low on the wall, under all the crayon, the last page of How It Began, in Yoshua's tall slanting hand.",
+      "do": [
+        {
+          "skill": "f_question"
+        }
+      ]
+    },
+    {
+      "id": "pg_m_hail",
+      "tag": "voices",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "seen": "garden"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "m_hail"
+            }
+          },
+          {
+            "flag": "hailDone"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Rolled inside the hail cloth's hoops, a page in Yoshua's hand, a little sheepish.",
+      "do": [
+        {
+          "skill": "m_hail"
+        }
+      ]
+    },
+    {
+      "id": "pg_m_rule",
+      "tag": "voices",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "seen": "range"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "m_rule"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> On the rules board, under one of the carved rules, a newer line scratched in a different hand.",
+      "do": [
+        {
+          "skill": "m_rule"
+        }
+      ]
+    },
+    {
+      "id": "pg_m_talk",
+      "tag": "voices",
+      "room": "craft",
+      "if": {
+        "all": [
+          {
+            "seen": "craft"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "m_talk"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pinned over the wool basket, a crayon drawing that makes you laugh out loud.",
+      "do": [
+        {
+          "skill": "m_talk"
+        }
+      ]
+    },
+    {
+      "id": "vo_delia",
+      "tag": "voices",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "elapsed": [
+              "milkedAt",
+              1
+            ]
+          }
+        ]
+      },
+      "text": "{Friend} walks up from the gate with something from the mailbox. A postcard, a picture of the Flatirons on the front, the stamp paid in eggs, by the look of the crayon egg drawn next to it. It's from the mail carrier, written long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
+      "do": [
+        {
+          "skill": "v_delia"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "Hiding from the world, or hiding the world from a child. What do you make of it?",
+            "options": [
+              {
+                "text": "They were protecting her. Anyone would.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, the mail carrier",
+                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
+                          "stance": "trust",
+                          "you": "They were protecting her. Anyone would."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Cutting off the news is how people disappear from the world.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, the mail carrier",
+                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
+                          "stance": "doubt",
+                          "you": "Cutting off the news is how people disappear from the world."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Maybe both. Maybe it depends on the day.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, the mail carrier",
+                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
+                          "stance": "open",
+                          "you": "Maybe both. Maybe it depends on the day."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_sky",
+      "tag": "voices",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
+      },
+      "text": "Wedged in a crack of the barn wall, at a child's height, a folded sheet of paper covered in crayon. <span class=\"found\">✦ A voice: Sky.</span>",
+      "do": [
+        {
+          "skill": "v_sky"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"Not weird. Just early.\" What do you make of it?",
+            "options": [
+              {
+                "text": "A child saw them more clearly than the grown-ups did.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Sky, Amiya's friend",
+                          "held": "They weren't weird, just early.",
+                          "stance": "trust",
+                          "you": "A child saw them more clearly than the grown-ups did."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Kids will believe anything that comes with a cat.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Sky, Amiya's friend",
+                          "held": "They weren't weird, just early.",
+                          "stance": "doubt",
+                          "you": "Kids will believe anything that comes with a cat."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Weird and early might be the same thing.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Sky, Amiya's friend",
+                          "held": "They weren't weird, just early.",
+                          "stance": "open",
+                          "you": "Weird and early might be the same thing."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_county",
+      "tag": "voices",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "{Friend} walks up from the gate with something from the mailbox. A long envelope with a county seal, three notices folded inside. The last one has pencil on it. <span class=\"found\">✦ A voice: the county office.</span>",
+      "do": [
+        {
+          "skill": "v_county"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "Unpermitted, unlicensed, unanswered. What do you make of it?",
+            "options": [
+              {
+                "text": "They built what worked and invited the inspector up for the jar test. That's honest.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The county office",
+                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
+                          "stance": "trust",
+                          "you": "They built what worked and invited the inspector up for the jar test. That's honest."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Rules exist for reasons. Ignoring three notices isn't nothing.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The county office",
+                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
+                          "stance": "doubt",
+                          "you": "Rules exist for reasons. Ignoring three notices isn't nothing."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "The county saw paperwork. The family saw a home. Both are real.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The county office",
+                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
+                          "stance": "open",
+                          "you": "The county saw paperwork. The family saw a home. Both are real."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_hal",
+      "tag": "voices",
+      "room": "hills",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "The wind drops. On the ridge above the spring, where nobody was a moment ago, an old man in a sweat-stained hat is leaning on a fence post that isn't there, looking down at the homestead. He doesn't seem surprised to see you. He talks as if you'd asked him something, and while he talks, the grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
+      "do": [
+        {
+          "set": "echo_hal"
+        },
+        {
+          "skill": "v_hal"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "Faith or foolishness. What do you make of it?",
+            "options": [
+              {
+                "text": "Faith. They'd prepared for exactly this.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Hal, the neighbor",
+                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
+                          "stance": "trust",
+                          "you": "Faith. They'd prepared for exactly this."
+                        }
+                      },
+                      {
+                        "unset": "echo_hal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Foolishness. Staying up here with a child was a gamble.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Hal, the neighbor",
+                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
+                          "stance": "doubt",
+                          "you": "Foolishness. Staying up here with a child was a gamble."
+                        }
+                      },
+                      {
+                        "unset": "echo_hal"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "From the outside, faith and foolishness look the same.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Hal, the neighbor",
+                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
+                          "stance": "open",
+                          "you": "From the outside, faith and foolishness look the same."
+                        }
+                      },
+                      {
+                        "unset": "echo_hal"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_wren",
+      "tag": "voices",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "text": "Dusk at the fire circle. Across the ring, on the log bench, someone young is sitting with their knees pulled up, poking the coals with a stick. The coals don't move. They look up at you the way you look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+      "do": [
+        {
+          "set": "echo_wren"
+        },
+        {
+          "skill": "v_wren"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"A cult of compost, maybe.\" What do you make of it?",
+            "options": [
+              {
+                "text": "Nobody kept Wren there. That's not a cult; that's a home.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Wren, who stayed one summer",
+                          "held": "A cult of compost, maybe. Nobody made them stay.",
+                          "stance": "trust",
+                          "you": "Nobody kept Wren there. That's not a cult; that's a home."
+                        }
+                      },
+                      {
+                        "unset": "echo_wren"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Someone who talks for hours about the land speaking can pull people in.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Wren, who stayed one summer",
+                          "held": "A cult of compost, maybe. Nobody made them stay.",
+                          "stance": "doubt",
+                          "you": "Someone who talks for hours about the land speaking can pull people in."
+                        }
+                      },
+                      {
+                        "unset": "echo_wren"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "It was both, the way most families are.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Wren, who stayed one summer",
+                          "held": "A cult of compost, maybe. Nobody made them stay.",
+                          "stance": "open",
+                          "you": "It was both, the way most families are."
+                        }
+                      },
+                      {
+                        "unset": "echo_wren"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_martin",
+      "tag": "voices",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "text": "{Friend} walks up from the gate with something from the mailbox. A plain envelope, no return address, the letter inside written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span>",
+      "do": [
+        {
+          "skill": "v_martin"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"What if the answer isn't in you?\" What do you make of it?",
+            "options": [
+              {
+                "text": "They were honest that they didn't have his answers. That's rare.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The unsigned letter",
+                          "held": "Quietly dangerous: telling people the answer is in them.",
+                          "stance": "trust",
+                          "you": "They were honest that they didn't have his answers. That's rare."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "He has a point. \"The answer is in you\" can be a way to dodge responsibility.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The unsigned letter",
+                          "held": "Quietly dangerous: telling people the answer is in them.",
+                          "stance": "doubt",
+                          "you": "He has a point. \"The answer is in you\" can be a way to dodge responsibility."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Some people need a shovel. Some need a map. Both are fair.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "The unsigned letter",
+                          "held": "Quietly dangerous: telling people the answer is in them.",
+                          "stance": "open",
+                          "you": "Some people need a shovel. Some need a map. Both are fair."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vo_walt",
+      "tag": "voices",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "text": "Late at night the stove ticks down, and there's a man at the long table who wasn't there when you came in: overalls, big hands folded, a cup of coffee he isn't drinking. The kitchen around him is a different kitchen, linoleum and a calendar from 1955, and then it isn't. <span class=\"found\">✦ A voice: Walt.</span>",
+      "do": [
+        {
+          "set": "echo_walt"
+        },
+        {
+          "skill": "v_walt"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"Listen to the person who wants to stay.\" What do you make of it?",
+            "options": [
+              {
+                "text": "The family stayed when it was hard. Maybe that's the whole thing.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Walt, who farmed here before",
+                          "held": "Listen to the person who wants to stay.",
+                          "stance": "trust",
+                          "you": "The family stayed when it was hard. Maybe that's the whole thing."
+                        }
+                      },
+                      {
+                        "unset": "echo_walt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Staying isn't always wise. Walt might have saved his family by leaving.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Walt, who farmed here before",
+                          "held": "Listen to the person who wants to stay.",
+                          "stance": "doubt",
+                          "you": "Staying isn't always wise. Walt might have saved his family by leaving."
+                        }
+                      },
+                      {
+                        "unset": "echo_walt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Everyone who's lived here has had to answer that for themselves.",
+                "echo": true,
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Walt, who farmed here before",
+                          "held": "Listen to the person who wants to stay.",
+                          "stance": "open",
+                          "you": "Everyone who's lived here has had to answer that for themselves."
+                        }
+                      },
+                      {
+                        "unset": "echo_walt"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   ],
   "verbs": [
@@ -4482,6 +5406,63 @@
           "t": "Open the cedar drawer",
           "done": {
             "flag": "mysterySolved"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Who Were They?",
+      "text": "Everyone who knew them believed something different.",
+      "tag": "voices",
+      "show": {
+        "flag": "barnAwake"
+      },
+      "done": {
+        "all": [
+          {
+            "count": [
+              "voices",
+              ">=",
+              7
+            ]
+          },
+          {
+            "skill": [
+              "f_rooftop",
+              "f_denver",
+              "f_afraid",
+              "f_aja",
+              "f_goats",
+              "f_five",
+              "f_question"
+            ]
+          }
+        ]
+      },
+      "doneText": "You've heard all of them, and read how it began. What's true is up to you now.",
+      "steps": [
+        {
+          "t": "Read how it began (journal pages)",
+          "done": {
+            "skill": [
+              "f_rooftop",
+              "f_denver",
+              "f_afraid",
+              "f_aja",
+              "f_goats",
+              "f_five",
+              "f_question"
+            ]
+          }
+        },
+        {
+          "t": "Hear what others believed of them",
+          "done": {
+            "count": [
+              "voices",
+              ">=",
+              7
+            ]
           }
         }
       ]

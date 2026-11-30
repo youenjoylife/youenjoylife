@@ -568,3 +568,8 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 @media (prefers-reduced-motion: reduce) { .act-anim, .act-fly { display: none; } }
 .act-anim.trans { z-index: 3; }
 .act-old { inset: 0; }
+
+.beliefs { list-style: none; padding: 0; margin: 6px 0 12px; display: flex; flex-direction: column; gap: 6px; }
+.beliefs li b { display: block; font-family: var(--font-display); }
+.beliefs li span { color: var(--ink-soft); font-style: italic; font-size: 15px; }
+.beliefs li em { display: block; font-size: 15px; }

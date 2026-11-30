@@ -3,6 +3,18 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* what you came to believe about the family, beside what everyone else believed */
+function beliefsHtml(end) {
+  const bs = G.S.beliefs || [];
+  if (!bs.length) return '';
+  const n = { trust: 0, doubt: 0, open: 0 }; bs.forEach((b) => { n[b.stance] = (n[b.stance] || 0) + 1; });
+  const lean = n.trust > n.doubt + n.open ? 'You came to see them as good people, seen through other people\'s fears.'
+    : n.doubt > n.trust + n.open ? 'You never quite trusted them. They would have told you to keep asking.'
+    : 'You let them be more than one thing. That may be as close to the truth as anyone came.';
+  const rows = bs.map((b) => `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>You said: ${esc(b.you)}</span></li>`).join('');
+  return `<h3>${end ? 'What you came to believe' : 'What you believe so far'}</h3><ul class="beliefs">${rows}</ul>${end ? `<p class="final-line" style="font-size:18px">${lean}</p><p class="dim">"Don't take my word, or anyone's, as the ultimate truth. Question everything." — Yoshua</p>` : ''}`;
+}
+
 /* the year's ripples: each thing a choice set moving, in order, grouped by season */
 function ripplesHtml(title) {
   const rs = G.S.ripples || [];
@@ -267,7 +279,11 @@ function sceneTap(e, hsId) {
   clearTimeout(TAP.timer);
   if (dbl) { const id = hsId || TAP.id; TAP.t = 0; TAP.id = null; const l = toLocal(e.clientX, e.clientY); return openRing(l.x, l.y, id); }
   if (hsId && !ringOpen()) ripple(e.clientX, e.clientY, hsId);
-  if (!hsId) litMarks(3500);
+  if (!hsId) {
+    litMarks(3500);
+    const r = room();
+    if (!awake(r) && !r.micro && !TAP.pencilTold) { TAP.pencilTold = true; toast('This part is still pencil. The things in color are the ones you can learn about now. As you learn, the rest fills in.'); }
+  }
   const wasOpen = ringOpen();
   closeRing();
   TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
@@ -588,6 +604,7 @@ function renderOverlay() {
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
       ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}
+      ${beliefsHtml(true)}
       ${ripplesHtml('What you set moving')}
       <p class="dim">You were: ${esc(being())}. One of ${(c.endingList || []).length} endings. Your choices, and who you became, decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
@@ -597,8 +614,8 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));
@@ -607,7 +624,7 @@ function renderOverlay() {
       <ol class="quest">${qs.map((q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol>
       <div class="row"><button class="big" data-close>Back to the land</button></div></div>`;
   } else if (o.kind === 'log') {
-    ov.innerHTML = `<div class="sheet"><h2>What's happened</h2>${ripplesHtml('Ripples so far')}<h3>Day by day</h3><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
+    ov.innerHTML = `<div class="sheet"><h2>What's happened</h2>${beliefsHtml(false)}${ripplesHtml('Ripples so far')}<h3>Day by day</h3><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'menu') {
     ov.innerHTML = `<div class="sheet small"><h2>Menu</h2><div class="col">
       <button class="big" data-close>Back to the land</button>

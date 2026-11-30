@@ -217,6 +217,7 @@ function apply(k, v) {
     case 'choice': G.ui.choice = v; break;
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
+    case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; break; // the season clock starts at the first dawn
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;

@@ -513,6 +513,38 @@
       "h": 116,
       "seed": 5,
       "detail2": 1
+    },
+    {
+      "tag": "voices",
+      "if": {
+        "flag": "echo_wren"
+      },
+      "group": [
+        {
+          "brush": "glow",
+          "x": 1300,
+          "y": 605.2,
+          "r": 180.39999999999998,
+          "color": "#eef4ff",
+          "o": 0.5,
+          "id": "echofire"
+        },
+        {
+          "group": [
+            {
+              "brush": "person",
+              "x": 1300,
+              "y": 720,
+              "s": 0.82,
+              "seed": 3,
+              "coat": "#6a7a6a",
+              "hairStyle": "long",
+              "hair": "#6a4a2a"
+            }
+          ],
+          "opacity": 0.5
+        }
+      ]
     }
   ],
   "hotspots": [

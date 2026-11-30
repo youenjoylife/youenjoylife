@@ -824,6 +824,38 @@
         "#5a2a1a"
       ],
       "size": 3
+    },
+    {
+      "tag": "voices",
+      "if": {
+        "flag": "echo_walt"
+      },
+      "group": [
+        {
+          "brush": "glow",
+          "x": 1060,
+          "y": 644.0,
+          "r": 198.0,
+          "color": "#eef4ff",
+          "o": 0.5,
+          "id": "echokitchen"
+        },
+        {
+          "group": [
+            {
+              "brush": "person",
+              "x": 1060,
+              "y": 770,
+              "s": 0.9,
+              "seed": 3,
+              "coat": "#4a5a7a",
+              "hat": "cap",
+              "hair": "#8a8070"
+            }
+          ],
+          "opacity": 0.5
+        }
+      ]
     }
   ],
   "hotspots": [

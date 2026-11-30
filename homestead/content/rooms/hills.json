@@ -747,6 +747,39 @@
     {
       "raw": "<defs><radialGradient id=\"sunw560_700\"><stop offset=\"0\" stop-color=\"#fff2c8\" stop-opacity=\"0.19\"/><stop offset=\"1\" stop-color=\"#fff2c8\" stop-opacity=\"0\"/></radialGradient></defs><ellipse cx=\"560\" cy=\"700\" rx=\"340\" ry=\"70\" fill=\"url(#sunw560_700)\"/>",
       "detail2": 1
+    },
+    {
+      "tag": "voices",
+      "if": {
+        "flag": "echo_hal"
+      },
+      "group": [
+        {
+          "brush": "glow",
+          "x": 1180,
+          "y": 500.8,
+          "r": 171.6,
+          "color": "#eef4ff",
+          "o": 0.5,
+          "id": "echohills"
+        },
+        {
+          "group": [
+            {
+              "brush": "person",
+              "x": 1180,
+              "y": 610,
+              "s": 0.78,
+              "seed": 3,
+              "coat": "#7a6a50",
+              "hat": "brim",
+              "beard": true,
+              "hair": "#c8c0b0"
+            }
+          ],
+          "opacity": 0.5
+        }
+      ]
     }
   ],
   "hotspots": [

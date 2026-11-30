@@ -40,6 +40,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && SN
 
 function sndStart() {
   unlockIOS();
+  recPrime();
   if (SND.started) { sndResume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
@@ -125,7 +126,8 @@ function musicWanted() {
 function sndTick() {
   const ctx = SND.ctx;
   if (!ctx) return;
-  const want = musicWanted();
+  recTick();
+  const want = musicWanted() && !recPlaying();
   const target = want ? 0.9 : 0;
   SND.musicBus.gain.setTargetAtTime(target, ctx.currentTime, want ? 1.2 : 0.35);
   const tempo = 62; // slow, unhurried
@@ -147,6 +149,55 @@ function sndTick() {
     if (SND.beat % 8 === 0) SND.bar += 1;
   }
   ambientTick();
+}
+
+/* ---------- recorded themes ----------
+   "Waking at the Gate" carries the first evening, until the first dawn.
+   "Empty Gate at Dawn" plays once when you wake by the stove, and whenever you stand at the gate.
+   While one plays, the fingerpicked music rests. Reading and choices duck it low. */
+const TRACKS = { waking: { src: 'music/waking-at-the-gate.mp3', loop: true }, dawn: { src: 'music/empty-gate-at-dawn.mp3', loop: false } };
+const REC = { els: {}, gains: {}, now: null, dawnHeard: false, atGate: false, lastRoom: null };
+function recEl(k) {
+  if (REC.els[k]) return REC.els[k];
+  const el = new Audio(TRACKS[k].src); el.preload = 'auto'; el.loop = TRACKS[k].loop; el.volume = 0;
+  el.addEventListener('ended', () => { if (k === 'dawn') { REC.dawnHeard = true; REC.atGate = false; } if (REC.now === k) REC.now = null; });
+  REC.els[k] = el;
+  // Route through Web Audio where we can (iOS ignores element volume); straight out otherwise.
+  if (SND.ctx && /^https?:/.test(location.protocol)) {
+    try { const g = SND.ctx.createGain(); g.gain.value = 0; SND.ctx.createMediaElementSource(el).connect(g); g.connect(SND.ctx.destination); REC.gains[k] = g; el.volume = 1; } catch (e) { /* fall back to element volume */ }
+  }
+  return el;
+}
+function recPrime() {
+  // called from a tap: start each element once so the browser lets it play later
+  try { Object.keys(TRACKS).forEach((k) => { const el = recEl(k); if (el.paused && REC.now !== k) { const pr = el.play(); if (pr && pr.then) pr.then(() => { if (REC.now !== k) el.pause(); }).catch(() => {}); } }); } catch (e) { /* no audio */ }
+}
+function recWanted() {
+  if (!G || !G.S || !SND.music) return null;
+  if (!(G.S.flags || {}).dawnDone) return 'waking';              // the first evening
+  if (!REC.dawnHeard) return 'dawn';                              // the first morning, once through
+  if (REC.atGate) return 'dawn';                                  // back at the gate
+  return null;                                                    // the fingerpicking takes over
+}
+function recVol(k, v) {
+  const el = REC.els[k]; if (!el) return;
+  const g = REC.gains[k];
+  if (g) g.gain.setTargetAtTime(v, SND.ctx.currentTime, 0.6); else el.volume = Math.max(0, Math.min(1, el.volume + (v - el.volume) * 0.35));
+}
+function recPlaying() { return !!REC.now; }
+function recTick() {
+  if (!G || !G.S) return;
+  // arriving at the gate (after the first morning) plays the dawn theme again, once per visit
+  if (G.S.room !== REC.lastRoom) { REC.atGate = G.S.room === 'gate' && REC.dawnHeard && !!G.S.flags.dawnDone; REC.lastRoom = G.S.room; if (REC.atGate && REC.els.dawn) REC.els.dawn.currentTime = 0; }
+  const want = recWanted();
+  if (want !== REC.now) {
+    const old = REC.now;
+    if (old) { const el = REC.els[old]; setTimeout(() => { if (REC.now !== old) el.pause(); }, 3000); }
+    REC.now = want;
+    if (want) { const el = recEl(want); const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
+  }
+  if (REC.now) recVol(REC.now, (musicWanted() || !G.S.started) ? 0.8 : 0.15);
+  Object.keys(REC.els).forEach((k) => { if (k !== REC.now && !REC.els[k].paused) recVol(k, 0); }); // fade the others out
 }
 
 /* ---------- ambience ---------- */

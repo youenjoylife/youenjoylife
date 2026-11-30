@@ -573,3 +573,34 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 .beliefs li b { display: block; font-family: var(--font-display); }
 .beliefs li span { color: var(--ink-soft); font-style: italic; font-size: 15px; }
 .beliefs li em { display: block; font-size: 15px; }
+
+/* Amiya's drawing and the web of your year */
+.nb-views { margin-bottom: 8px !important; border-bottom: 1px solid var(--line); padding-bottom: 6px !important; }
+.amiya-map { width: 100%; height: auto; border-radius: 6px; box-shadow: inset 0 0 0 1px var(--line); }
+.amiya-map .m-label { font: 2.6px 'Patrick Hand', 'Comic Sans MS', var(--font-display); fill: #6a5e52; }
+.amiya-map .m-label.on { fill: #3a2a1a; font-weight: 700; }
+.amiya-map .m-title { font: 5px 'Patrick Hand', 'Comic Sans MS', var(--font-display); fill: #c84a3a; letter-spacing: .3px; }
+.amiya-map .m-sig { font: 3px 'Patrick Hand', 'Comic Sans MS', cursive; fill: #6a5e52; }
+.amiya-map .omen { animation: omen 3.4s ease-in-out infinite; }
+.amiya-map .omen.done { animation: none; opacity: .9; }
+@keyframes omen { 50% { opacity: .45; } }
+.amiya-map .m-you { animation: youbob 2.4s ease-in-out infinite; }
+@keyframes youbob { 50% { transform: translateY(-.6px); } }
+.year-web { width: 100%; height: auto; border-radius: 6px; }
+.year-web .w-label { font: 2.6px var(--font-display); fill: #f4e8c8; }
+.w-list { margin: 2px 0 10px; padding-left: 20px; font-size: 15px; }
+.w-list li.w-choice { color: var(--rust); font-weight: 600; }
+.notebook h4 { font: 600 14px var(--font-display); margin: 10px 0 2px; color: var(--sage); }
+.handwriting { font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 19px; }
+.lastyear { font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 19px; padding-left: 18px; }
+
+/* night: motes become fireflies */
+#game.night #life .mote { background: #f8ff9a; box-shadow: 0 0 8px 3px rgba(220, 255, 120, .8); }
+#game.night #life .cloud { opacity: .25; }
+
+/* fading verbs */
+.verb.ghost { opacity: .28; filter: blur(.4px); border-style: dashed; transition: opacity 2s ease; }
+.verb.ghost:hover { opacity: .7; filter: none; }
+.verb[data-verb="stay"] { transition: transform 1s ease; }
+#game.act-5 .verb[data-verb="stay"] { box-shadow: 0 0 0 2px #e8c878, 0 0 18px rgba(232, 200, 120, .5); }
+.beliefs li .lastsaid { display: block; font-size: 14px; color: #6a7a9a; }

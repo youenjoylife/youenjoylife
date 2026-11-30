@@ -32,10 +32,38 @@ function newState() {
   Object.entries(c.meters).forEach(([k, m]) => { meters[k] = m.start; });
   let cycle = 0;
   try { cycle = (JSON.parse(localStorage.getItem('homestead_cycle') || '{}').n) || 0; } catch (e) { /* storage blocked */ }
+  const years = pastYears();
+  cycle = Math.max(cycle, years.length);
+  const past = years.length ? years[years.length - 1] : null;
   const flags = cycle ? { secondCycle: true } : {};
-  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle, seed: Math.floor(Math.random() * 1e9), ripples: [] };
+  if (past) flags.yearTwo = true;
+  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle, seed: Math.floor(Math.random() * 1e9), ripples: [], past };
 }
 const cfg = () => G.C.config;
+/* ---------------- years ----------------
+   When a year ends, what you did and believed is written down. Next year, it's waiting
+   on the hill for you, in someone else's handwriting that turns out to be your own. */
+function pastYears() { try { return JSON.parse(localStorage.getItem('homestead_years') || '[]'); } catch (e) { return []; } }
+function archiveYear(title) {
+  if (!G.S || G.S.archived) return;
+  G.S.archived = true;
+  const years = pastYears();
+  years.push({ n: years.length + 1, friend: G.S.friend, ending: title || '', ripples: (G.S.ripples || []).map((r) => ({ text: r.text, thread: r.thread, phase: r.phase })),
+    beliefs: (G.S.beliefs || []).map((b) => ({ who: b.who, you: b.you, stance: b.stance })), being: typeof being === 'function' ? being() : '', date: new Date().toISOString().slice(0, 10) });
+  try { localStorage.setItem('homestead_years', JSON.stringify(years.slice(-6))); } catch (e) { /* private mode */ }
+}
+/* "You left the apples" becomes "I left the apples": last year's ripples, in the first person */
+function firstPerson(t) {
+  const verb = /^(\w+ed|left|took|kept|let|fed|shot|put|drove|hunt|fished|stripped|lowered|dried|got|ran|sat|knew|found|gave|made|hit|cut|set|lost|sent)$/;
+  return t.replace(/\b([Yy])ou (\w+)/g, (m, y, w) => (verb.test(w) ? 'I ' : (y === 'Y' ? 'Me ' : 'me ')) + w)
+    .replace(/\byour\b/g, 'my').replace(/\bYour\b/g, 'My').replace(/\byou\b/g, 'me');
+}
+/* the moon, as it is tonight in the real sky: 0 new, 0.5 full */
+function moonPhase(d = new Date()) {
+  const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14);
+  const p = ((d.getTime() - ref) / 86400000 / syn) % 1;
+  return p < 0 ? p + 1 : p;
+}
 const phases = () => cfg().phases;
 function phaseIndex(t = G.S.tick) { return Math.min(phases().length - 1, Math.floor(t / cfg().ticksPerPhase)); }
 function phaseName(t) { return phases()[phaseIndex(t)]; }
@@ -112,9 +140,22 @@ function drop(id) {
 }
 
 /* ---------------- text ---------------- */
+function lastYear(kind) {
+  const p = G.S && G.S.past; if (!p) return '';
+  if (kind === 'friend') return p.friend || 'a friend';
+  if (kind === 'deed') {
+    const rs = (p.ripples || []).filter((r) => /^You /.test(r.text));
+    const r = rs.length ? rs[(G.S.seed || 0) % rs.length] : null;
+    return r ? r.text.replace(/^You /, 'they ').replace(/\byour\b/g, 'their').replace(/\.$/, '') : 'they kept to themselves';
+  }
+  if (kind === 'belief') { const b = (p.beliefs || [])[0]; return b ? b.you : ''; }
+  return '';
+}
 function fill(t) {
   if (!t) return t;
   return String(t)
+    .replace(/\{lastFriend\}/g, () => lastYear('friend'))
+    .replace(/\{lastDeed\}/g, () => lastYear('deed'))
     .replace(/\{friend\}/g, G.S.friend || 'your friend')
     .replace(/\{Friend\}/g, G.S.friend || 'Your friend')
     .replace(/\{phase\}/g, phaseName())
@@ -135,8 +176,8 @@ function roll(key) {
 /* Ripples: one line per thing that a choice set moving, kept for the year's ending. */
 function addRipple(t) {
   G.S.ripples = G.S.ripples || [];
-  const text = fill(t);
-  G.S.ripples.push({ phase: phaseName(), room: G.S.room, text });
+  const text = fill(typeof t === 'string' ? t : t.text);
+  G.S.ripples.push({ phase: phaseName(), room: G.S.room, text, thread: (t && t.thread) || 'year' });
   say(`<span class="rip-line">〰 ${text}</span>`);
 }
 

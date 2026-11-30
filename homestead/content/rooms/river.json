@@ -1244,7 +1244,10 @@
                 "clock": 0.5
               },
               {
-                "ripple": "You fished the deep pool until it went quiet."
+                "ripple": {
+                  "text": "You fished the deep pool until it went quiet.",
+                  "thread": "river"
+                }
               }
             ]
           },

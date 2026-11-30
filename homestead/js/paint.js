@@ -551,11 +551,17 @@ function enrich(shapes) {
 
 // The main scene is painted into an image once per visible state, then reused.
 const PAINT = { key: null, url: null };
+/* shapes painted on top of everything, pencil included (night, for one) */
+function overlayMarkup(list) {
+  if (!list || !list.length) return '';
+  const svg = paint(list, 1536, 1024, 'wco');
+  return svg.slice(svg.indexOf('>', svg.indexOf('<svg')) + 1, svg.lastIndexOf('</svg>'));
+}
 /* Pencil: a place you haven't learned yet. The whole painting is drawn again on top in
    graphite (color drained, lightened, hatched), with soft holes where things are still in
    color. `holes` is a list of [x, y, w, h]; null means no pencil. */
-function pencilWrap(svg, holes) {
-  if (!holes) return svg;
+function pencilWrap(svg, holes, over) {
+  if (!holes) return over ? svg.slice(0, svg.lastIndexOf('</svg>')) + over + '</svg>' : svg;
   const open = svg.indexOf('>', svg.indexOf('<svg')) + 1, close = svg.lastIndexOf('</svg>');
   const h = holes.map(([x, y, w, hh]) => `<ellipse cx="${x + w / 2}" cy="${y + hh / 2}" rx="${w / 2 + 34}" ry="${hh / 2 + 34}" fill="#000"/>`).join('');
   const veil = `<defs><filter id="pcg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.30 0.55 0.15 0 0.10  0.29 0.54 0.14 0 0.09  0.26 0.50 0.13 0 0.07  0 0 0 1 0"/><feComponentTransfer><feFuncR type="gamma" exponent="0.8"/><feFuncG type="gamma" exponent="0.8"/><feFuncB type="gamma" exponent="0.82"/></feComponentTransfer></filter>`
@@ -563,12 +569,12 @@ function pencilWrap(svg, holes) {
     + `<mask id="pcm" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="1024"><rect width="1536" height="1024" fill="#fff"/><g filter="url(#pcb)">${h}</g></mask>`
     + `<pattern id="pch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><line x1="0" y1="0" x2="0" y2="7" stroke="#3a342e" stroke-width=".8" opacity=".2"/></pattern></defs>`
     + `<g mask="url(#pcm)"><use href="#pcscene" filter="url(#pcg)"/><rect width="1536" height="1024" fill="#f4eee0" opacity=".16"/><rect width="1536" height="1024" fill="url(#pch)"/></g>`;
-  return svg.slice(0, open) + '<g id="pcscene">' + svg.slice(open, close) + '</g>' + veil + svg.slice(close);
+  return svg.slice(0, open) + '<g id="pcscene">' + svg.slice(open, close) + '</g>' + veil + (over || '') + svg.slice(close);
 }
-function sceneImage(shapes, holes) {
+function sceneImage(shapes, holes, overShapes) {
   // Intrinsic size is the design size; the browser rasterizes the vector image at whatever
   // size it's laid out, so the zoom code lays it out bigger when you zoom in (sharp, not stretched).
-  const svg = pencilWrap(paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"'), holes);
+  const svg = pencilWrap(paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"'), holes, overlayMarkup(overShapes));
   if (svg === PAINT.key) return null; // unchanged
   PAINT.key = svg;
   try {

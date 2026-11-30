@@ -772,6 +772,10 @@
       ]
     },
     {
+      "tag": "unfold",
+      "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
+    },
+    {
       "tag": "ripples",
       "if": {
         "flag": "crowsHere"
@@ -909,10 +913,6 @@
           "white": true
         }
       ]
-    },
-    {
-      "tag": "unfold",
-      "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
     }
   ],
   "hotspots": [

@@ -61,6 +61,16 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 
 **Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
 
+## Deeper layers
+
+- **Amiya's drawing.** The Notebook opens on a child's map of the homestead. Places you've learned are crayon, places you've only seen are pencil, and places you've heard about are a faint question mark. You and your friend are drawn where you're standing. As the year goes on, crayon appears for things that haven't happened yet: a pale stag at the range, a big fish by the river, a bear by the orchard, hail over the garden, a stranger walking up to the gate. Once they happen, the crayon darkens. A notice says when something new appears.
+- **The web of your year.** A second Notebook page draws your ripples like threads in soil: each turning point branches from you, with the gold choice you made and the green consequences it set moving, and the full list below.
+- **Night, and the real moon.** The first evening darkens as you work: golden at the gate, starlit by the time you carry fire home. Wren and Walt come after dark and bring it with them. Any night sky shows the moon as it really is on the day you play, worked out from the date (`moonPhase()`).
+- **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
+- **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
+
+Script order matters, because some scripts replace what others wrote: `hints.py`, then `unfold.py`, then `yeartwo.py`.
+
 ## Who were they?
 
 The game never says. You hear about the family three ways, and you decide what's true.

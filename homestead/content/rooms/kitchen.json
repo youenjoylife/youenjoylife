@@ -2036,7 +2036,30 @@
         70
       ],
       "actions": {
-        "look": "A gray tabby curled on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth. She's out all day hunting the field edges and home before dark. Almost always.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "yearTwo"
+                },
+                {
+                  "notFlag": "y2Cat"
+                }
+              ]
+            },
+            "text": "Moth opens one eye, looks at you for a long moment, and closes it again, the way you'd look at someone who's been gone a while.",
+            "do": [
+              {
+                "set": "y2Cat"
+              }
+            ],
+            "tag": "yeartwo"
+          },
+          {
+            "text": "A gray tabby curled on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth. She's out all day hunting the field edges and home before dark. Almost always."
+          }
+        ],
         "speak": [
           {
             "if": {
@@ -2506,6 +2529,18 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "flag": "yearTwo"
+            },
+            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the plough. You'll be all right, the way we were. — {lastFriend} and me.\"",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ],
+            "tag": "yeartwo"
+          },
+          {
             "text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the plough.\"",
             "do": [
               {
@@ -2515,6 +2550,18 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "flag": "yearTwo"
+            },
+            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the plough. You'll be all right, the way we were. — {lastFriend} and me.\"",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ],
+            "tag": "yeartwo"
+          },
           {
             "text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the plough.\"",
             "do": [

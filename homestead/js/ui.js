@@ -3,6 +3,152 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+/* ---------- evening, night, and tonight's real moon ----------
+   The first evening darkens as you work: golden at the gate, starlit by the time you
+   carry fire home. Visitors who come after dark bring the dark with them. The moon in
+   any night sky is the moon as it really is tonight. */
+function nightLevel(r) {
+  if (!G.S || r.micro) return 0;
+  const f = G.S.flags;
+  if (f.echo_walt || f.echo_wren) return 0.75;
+  if (!f.dawnDone && f.unlocked) return Math.min(0.82, 0.25 + (G.S.tick || 0) * 0.5 + (f.fireMade ? 0.25 : 0));
+  if (!f.dawnDone) return 0.12; // the gate, at golden dusk
+  return 0;
+}
+function moonSvg(cx, cy, R, ph) {
+  // lit fraction from the real phase: draw the dark disc, then the lit part as two arcs
+  const k = Math.cos(ph * 2 * Math.PI); // 1 new, -1 full
+  const waxing = ph < 0.5, rx = Math.abs(k) * R;
+  const lit = '#fbf6dc', dark = '#3a4058';
+  const half = waxing ? `M${cx} ${cy - R} A${R} ${R} 0 0 1 ${cx} ${cy + R}` : `M${cx} ${cy - R} A${R} ${R} 0 0 0 ${cx} ${cy + R}`;
+  const term = `A${rx.toFixed(1)} ${R} 0 0 ${(waxing ? k > 0 : k < 0) ? 0 : 1} ${cx} ${cy - R}`;
+  return `<circle cx="${cx}" cy="${cy}" r="${R * 2.6}" fill="${lit}" opacity=".08"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="${dark}" opacity=".7"/><path d="${half} ${term} Z" fill="${lit}"/>`;
+}
+function nightShapes(r, lv) {
+  const sky = (r.art || []).some((a) => a.brush === 'sky');
+  const out = [];
+  if (lv < 0.2) { out.push({ rect: [0, 0, 1536, 1024], fill: '#ffb060', opacity: 0.16, r: 0, noEdge: true }); return out; }
+  out.push({ rect: [0, 0, 1536, 1024], fill: lv > 0.5 ? '#0c1834' : '#3a2a5a', opacity: Math.min(0.62, lv * 0.72), r: 0, noEdge: true });
+  if (sky && lv > 0.4) {
+    let st = ''; let seed = 7;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    for (let i = 0; i < 90; i++) { const x = rnd() * 1536, y = rnd() * 330, z = rnd(); st += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(0.8 + z * 1.8).toFixed(1)}" fill="#fff8e8" opacity="${(0.35 + z * 0.6).toFixed(2)}"/>`; }
+    out.push({ raw: `<g opacity="${Math.min(1, (lv - 0.35) * 2.4).toFixed(2)}">${st}${moonSvg(1240, 120, 34, moonPhase())}</g>` });
+  }
+  if (!sky) out.push({ brush: 'glow', x: 420, y: 520, r: 520, color: '#ffc070', o: 0.35, id: 'lamp' });
+  return out;
+}
+
+/* ---------- Amiya's drawing: the map that colors in as you learn ----------
+   Places you've learned are crayon. Places you've seen are pencil. Places you've only
+   heard about are faint dashes. You and your friend are drawn where you stand. Later in
+   the year, crayon starts appearing on things that haven't happened yet. */
+const MAP = {
+  gate: [50, 92, 'gate', '#c8873a'], trailhead: [37, 97, 'road', '#b8a070'], street: [20, 97, 'town', '#8a8aa0'], apartment: [9, 93, 'town', '#8a8aa0'],
+  land: [52, 79, 'field', '#9ab04a'], kitchen: [46, 61, 'house', '#d08a3a'], pantry: [36, 55, 'jar', '#c89a4a'], herbs: [57, 54, 'leaf', '#6aa04a'],
+  craft: [35, 64, 'spool', '#b06aa0'], icebox: [57, 64, 'box', '#8ab0c8'], cellar: [46, 71, 'door', '#8a6a4a'], calendar: [46, 49, 'sun', '#e0b040'],
+  underhill: [37, 74, 'cave', '#c86a3a'], barn: [70, 60, 'barn', '#c0402a'], dairy: [80, 53, 'pail', '#e8e0d0'], butchery: [81, 64, 'knife', '#a05040'],
+  garden: [28, 79, 'sprout', '#4a9a3a'], compost: [22, 68, 'pile', '#7a5a2a'], orchard: [72, 82, 'apple', '#d0402a'], fire: [17, 86, 'flame', '#f07a20'],
+  river: [8, 92, 'wave', '#3a8ac8'], hills: [62, 22, 'peak', '#6a8a4a'], range: [88, 76, 'target', '#d04a3a'], build: [60, 44, 'wall', '#b08060'], circle: [50, 36, 'ring', '#e8c040'],
+};
+function mapIcon(kind, x, y, fill, ink) {
+  const f = fill || 'none', st = `stroke="${ink}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
+  const I = {
+    gate: `<path d="M${x - 7} ${y + 4} v-9 M${x + 7} ${y + 4} v-9 M${x - 7} ${y - 3} h14 M${x - 7} ${y} h14 M${x - 7} ${y - 3} l14 3" ${st} fill="none"/>`,
+    road: `<path d="M${x - 8} ${y + 3} q8 -6 16 0" ${st} fill="none" stroke-dasharray="2 2"/>`,
+    town: `<path d="M${x - 7} ${y + 4} v-7 l4 -4 l4 4 v7 z M${x + 1} ${y + 4} v-9 h6 v9 z" fill="${f}" ${st}/>`,
+    field: `<path d="M${x - 9} ${y + 3} q9 -8 18 0" fill="${f}" ${st}/><path d="M${x - 4} ${y} v-3 M${x} ${y - 1} v-4 M${x + 4} ${y} v-3" ${st}/>`,
+    house: `<path d="M${x - 7} ${y + 5} v-7 l7 -6 l7 6 v7 z" fill="${f}" ${st}/><path d="M${x - 2} ${y + 5} v-4 h4 v4" ${st} fill="none"/><path d="M${x + 4} ${y - 6} v-4" ${st}/>`,
+    barn: `<path d="M${x - 8} ${y + 5} v-7 l3 -5 h10 l3 5 v7 z" fill="${f}" ${st}/><path d="M${x - 3} ${y + 5} v-6 h6 v6 M${x - 3} ${y - 1} l6 6 M${x + 3} ${y - 1} l-6 6" ${st} fill="none"/>`,
+    jar: `<rect x="${x - 3}" y="${y - 4}" width="6" height="8" rx="1.5" fill="${f}" ${st}/>`, leaf: `<path d="M${x - 4} ${y + 4} q0 -9 8 -8 q1 8 -8 8 z" fill="${f}" ${st}/>`,
+    spool: `<circle cx="${x}" cy="${y}" r="4" fill="${f}" ${st}/>`, box: `<rect x="${x - 4}" y="${y - 5}" width="8" height="10" rx="1" fill="${f}" ${st}/>`,
+    door: `<path d="M${x - 4} ${y + 4} v-6 q4 -5 8 0 v6 z" fill="${f}" ${st}/>`, sun: `<circle cx="${x}" cy="${y}" r="3.5" fill="${f}" ${st}/><path d="M${x} ${y - 7} v2 M${x} ${y + 5} v2 M${x - 7} ${y} h2 M${x + 5} ${y} h2" ${st}/>`,
+    cave: `<path d="M${x - 7} ${y + 4} q7 -14 14 0 z" fill="${f}" ${st}/>`, pail: `<path d="M${x - 4} ${y - 3} h8 l-1 7 h-6 z" fill="${f}" ${st}/><path d="M${x - 4} ${y - 3} q4 -5 8 0" ${st} fill="none"/>`,
+    knife: `<path d="M${x - 5} ${y + 3} l8 -8 l2 2 l-8 8 z" fill="${f}" ${st}/>`, sprout: `<path d="M${x} ${y + 4} v-6 M${x} ${y - 1} q-5 -1 -5 -5 q5 0 5 5 q5 -1 5 -5 q-5 0 -5 5" fill="${f}" ${st}/>`,
+    pile: `<path d="M${x - 7} ${y + 4} q7 -12 14 0 z" fill="${f}" ${st}/>`, apple: `<circle cx="${x - 3}" cy="${y}" r="3" fill="${f}" ${st}/><circle cx="${x + 3}" cy="${y + 1}" r="3" fill="${f}" ${st}/><path d="M${x} ${y - 6} v3" ${st}/>`,
+    flame: `<path d="M${x} ${y + 5} q-6 -4 0 -12 q6 8 0 12 z" fill="${f}" ${st}/>`, wave: `<path d="M${x - 7} ${y} q3 -3 6 0 t6 0 M${x - 7} ${y + 4} q3 -3 6 0 t6 0" ${st} fill="none"/>`,
+    peak: `<path d="M${x - 9} ${y + 4} l6 -9 l4 5 l3 -3 l5 7 z" fill="${f}" ${st}/>`, target: `<circle cx="${x}" cy="${y}" r="5" fill="${f}" ${st}/><circle cx="${x}" cy="${y}" r="2" fill="none" ${st}/>`,
+    wall: `<path d="M${x - 7} ${y + 4} v-6 h14 v6 z" fill="${f}" ${st}/>`, ring: `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="${fill || ink}" stroke-width="2.2"/>`,
+  };
+  return I[kind] || I.spool;
+}
+const OMENS = [
+  { event: 'stag', room: 'range', at: [80, 88], after: 'High Summer', draw: (c, f) => `<path d="M-6 -3 h11 v6 h-11 z M-5 3 v5 M4 3 v5 M5 -3 l3 -6 M7 -7 l-2 -3 M7 -7 l3 -2" stroke="${c}" stroke-width="1.4" fill="${f || '#fffef6'}"/>` },
+  { event: 'oldOne', room: 'river', at: [7, 76], after: 'High Summer', draw: (c) => `<path d="M-8 0 q8 -6 16 0 q-8 6 -16 0 z M8 0 l4 -3 v6 z" stroke="${c}" stroke-width="1.3" fill="#e8b070"/>` },
+  { event: 'bearNight', room: 'orchard', at: [63, 92], after: 'Late Summer', draw: (c) => `<circle cx="0" cy="0" r="4.5" fill="#3a2a1a" stroke="${c}"/><circle cx="-3" cy="-4.5" r="1.6" fill="#3a2a1a"/><circle cx="3" cy="-4.5" r="1.6" fill="#3a2a1a"/>` },
+  { event: 'hail', room: 'garden', at: [30, 88], after: 'Early Summer', draw: (c) => `<g fill="#fff" stroke="${c}" stroke-width=".8"><circle cx="-3" cy="-1" r="1.5"/><circle cx="2" cy="1" r="1.5"/><circle cx="0" cy="-4" r="1.5"/><circle cx="4" cy="-3" r="1.5"/></g>` },
+  { event: '_stranger', room: 'gate', at: [58, 97], after: 'Early Fall', draw: (c) => `<circle cx="0" cy="-6" r="2" fill="none" stroke="${c}" stroke-width="1.2"/><path d="M0 -4 v5 M-3 -2 h6 M0 1 l-2 4 M0 1 l2 4" stroke="${c}" stroke-width="1.2"/>` },
+];
+function omensNow() {
+  if ((G.S.act || 1) < 3 && phaseIndex() < 2) return [];
+  return OMENS.filter((m) => phaseIndex() >= phaseIdx(m.after) - 1 && (m.event === '_stranger' ? true : true));
+}
+function amiyaMap() {
+  const S = G.S, inked = S.inked || {}, found = S.found || {};
+  const heard = new Set(Object.keys(found).map((k) => k.split('>')[1]));
+  const known = (id) => !!(S.seen[id] || heard.has(id));
+  const ink = '#4a4038';
+  let o = `<svg viewBox="0 0 100 100" class="amiya-map" role="img" aria-label="Amiya's drawing of the homestead"><defs><filter id="crayon"><feTurbulence baseFrequency="0.9" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.2"/></filter></defs>`;
+  o += `<rect width="100" height="100" fill="#fbf6e8"/>`;
+  // the hills, the river, the pond and the road, always in pencil
+  o += `<path d="M0 30 q12 -14 24 -6 q10 -12 22 -4 q12 -14 26 -2 q14 -10 28 0" stroke="${ink}" stroke-width=".5" fill="none" opacity=".55"/><path d="M0 36 q15 -8 30 -2 q18 -10 36 0 q16 -8 34 0" stroke="${ink}" stroke-width=".4" fill="none" opacity=".35"/>`;
+  o += `<path d="M2 100 q6 -10 2 -18 q-4 -10 6 -14" stroke="#3a8ac8" stroke-width="${inked.river ? 1.6 : 0.6}" fill="none" opacity="${inked.river ? 0.9 : 0.4}" stroke-dasharray="${known('river') ? '' : '1.5 1.5'}"/>`;
+  o += `<ellipse cx="35" cy="83" rx="6" ry="2.6" fill="${inked.land ? '#8ac0d8' : 'none'}" stroke="${ink}" stroke-width=".4" opacity=".7"/>`;
+  o += `<path d="M50 100 q-2 -6 0 -10 q4 -6 2 -14" stroke="${ink}" stroke-width=".5" fill="none" stroke-dasharray="1.2 1" opacity=".6"/>`;
+  // paths between places you know
+  const drawn = new Set();
+  Object.entries(MAP).forEach(([id]) => { const r = G.C.rooms[id]; if (!r || !known(id)) return; (r.exits || []).forEach((e) => { const k = [id, e.to].sort().join('-'); if (drawn.has(k) || !MAP[e.to] || !known(e.to)) return; drawn.add(k); const [x1, y1] = MAP[id], [x2, y2] = MAP[e.to]; o += `<path d="M${x1} ${y1} Q${(x1 + x2) / 2 + (y2 - y1) * 0.12} ${(y1 + y2) / 2 - (x2 - x1) * 0.12} ${x2} ${y2}" stroke="${ink}" stroke-width=".35" fill="none" stroke-dasharray="1 1.2" opacity=".5"/>`; }); });
+  // places
+  Object.entries(MAP).forEach(([id, [x, y, kind, col]]) => {
+    if (!known(id)) return;
+    const r = G.C.rooms[id]; const name = (r && r.name || id).replace(/^The /, '');
+    const st = inked[id] ? 'crayon' : S.seen[id] ? 'pencil' : 'heard';
+    o += `<g class="m-${st}"${st === 'crayon' ? ' filter="url(#crayon)"' : ''} opacity="${st === 'heard' ? 0.45 : 1}" transform="translate(${x} ${y}) scale(.72) translate(${-x} ${-y})">${mapIcon(kind, x, y, st === 'crayon' ? col : null, st === 'crayon' ? '#3a2a1a' : ink)}</g>`;
+    o += `<text x="${x}" y="${y + 7.5}" text-anchor="middle" class="m-label${st === 'crayon' ? ' on' : ''}" opacity="${st === 'heard' ? 0.5 : 1}">${esc(st === 'heard' ? '?' : name.length > 16 ? name.split(' ')[0] : name)}</text>`;
+  });
+  // things that haven't happened yet, in crayon
+  const fired = S.fired || {};
+  omensNow().forEach((m) => { if (!MAP[m.room] || !known(m.room)) return; const done = m.event !== '_stranger' && fired[m.event]; o += `<g class="omen${done ? ' done' : ''}" filter="url(#crayon)" transform="translate(${m.at[0]} ${m.at[1]}) scale(.62)">${m.draw(done ? '#7a5a3a' : '#b080d8')}</g>`; });
+  // you and your friend, where you stand
+  const here = MAP[S.room];
+  if (here) o += `<g class="m-you"><circle cx="${here[0] - 6}" cy="${here[1] - 9}" r="1.6" fill="#f0c890" stroke="#3a2a1a" stroke-width=".5"/><path d="M${here[0] - 6} ${here[1] - 7.4} v3.4 M${here[0] - 7.6} ${here[1] - 6} h3.2 M${here[0] - 6} ${here[1] - 4} l-1.4 2.6 M${here[0] - 6} ${here[1] - 4} l1.4 2.6" stroke="#2a6ac8" stroke-width=".8"/>${S.friend && !S.flags.friendAway ? `<circle cx="${here[0] - 2.4}" cy="${here[1] - 9}" r="1.6" fill="#e8b878" stroke="#3a2a1a" stroke-width=".5"/><path d="M${here[0] - 2.4} ${here[1] - 7.4} v3.4 M${here[0] - 4} ${here[1] - 6} h3.2 M${here[0] - 2.4} ${here[1] - 4} l-1.4 2.6 M${here[0] - 2.4} ${here[1] - 4} l1.4 2.6" stroke="#c84a6a" stroke-width=".8"/>` : ''}</g>`;
+  o += `<text x="50" y="7" text-anchor="middle" class="m-title">OUR HOMSTED</text><text x="97" y="99" text-anchor="end" class="m-sig">by Amiya</text></svg>`;
+  const omens = omensNow().filter((m) => known(m.room));
+  return o + `<p class="dim">Crayon is what you've learned. Pencil is what you've only seen. A <b>?</b> is somewhere you've heard about. ${omens.length ? '<b>Some of the crayon is for things that haven\'t happened yet.</b>' : ''}</p>`;
+}
+/* ---------- the web of your year: every choice and what it set moving, drawn like threads in soil ---------- */
+const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', year: 'Other things' };
+function yearWeb(ripples) {
+  const groups = {}; (ripples || []).forEach((r) => { (groups[r.thread || 'year'] = groups[r.thread || 'year'] || []).push(r); });
+  const keys = Object.keys(groups);
+  if (!keys.length) return '<p class="dim">Nothing yet. Every choice you make out there will grow a thread here, and every thread will branch.</p>';
+  const cx = 50, cy = 50; let o = `<svg viewBox="0 0 100 100" class="year-web" role="img" aria-label="The web of your year">`;
+  o += `<rect width="100" height="100" fill="#2a2018"/>`;
+  keys.forEach((k, i) => {
+    const a = (i / keys.length) * Math.PI * 2 - Math.PI / 2, list = groups[k];
+    const tx = cx + Math.cos(a) * 26, ty = cy + Math.sin(a) * 26;
+    o += `<path d="M${cx} ${cy} Q${cx + Math.cos(a + 0.5) * 14} ${cy + Math.sin(a + 0.5) * 14} ${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="#e8d8a8" stroke-width=".6" fill="none" opacity=".8"/>`;
+    list.forEach((r, j) => {
+      const b = a + (j - (list.length - 1) / 2) * 0.32, d = 8 + j * 2.5;
+      const x = tx + Math.cos(b) * d, y = ty + Math.sin(b) * d;
+      o += `<path d="M${tx.toFixed(1)} ${ty.toFixed(1)} Q${(tx + Math.cos(b - 0.4) * d * 0.6).toFixed(1)} ${(ty + Math.sin(b - 0.4) * d * 0.6).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}" stroke="#c8b888" stroke-width=".3" fill="none" opacity=".7"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${j === 0 ? 1.5 : 1.1}" fill="${j === 0 ? '#f0c040' : '#a8d0a0'}"><title>${esc(r.text)}</title></circle>`;
+    });
+    o += `<circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="1.8" fill="#f4e8c8"/><text x="${(cx + Math.cos(a) * 21).toFixed(1)}" y="${(cy + Math.sin(a) * 21 - 2.2).toFixed(1)}" text-anchor="middle" class="w-label">${esc(THREADS[k] || k)}</text>`;
+  });
+  o += `<circle cx="${cx}" cy="${cy}" r="3" fill="#f0c040"/><text x="${cx}" y="${cy + 6.5}" text-anchor="middle" class="w-label">you</text></svg>`;
+  const lists = keys.map((k) => `<h4>${esc(THREADS[k] || k)}</h4><ol class="w-list">${groups[k].map((r, j) => `<li class="${j === 0 ? 'w-choice' : ''}">${r.text}</li>`).join('')}</ol>`).join('');
+  return o + `<p class="dim">Gold is a choice you made. Green is what it set moving.</p>${lists}`;
+}
+function notebookView(v) {
+  if (v === 'web') return `<div class="eyebrow">Your year</div><h3>The web of your year</h3>${yearWeb(G.S.ripples)}`;
+  if (v === 'last' && G.S.past) {
+    const p = G.S.past;
+    const lines = (p.ripples || []).filter((r, i, a) => a.findIndex((x) => x.thread === r.thread) === i || r.thread === 'year').slice(0, 9).map((r) => `<li>${esc(firstPerson(r.text))}</li>`).join('');
+    return `<div class="eyebrow">Found on the kitchen table</div><h3>A journal from last year</h3><p class="handwriting">The handwriting is almost familiar.</p><ul class="lastyear">${lines || '<li>Mostly blank. A few pressed flowers.</li>'}</ul>${p.friend ? `<p class="handwriting">— and ${esc(p.friend)}, who did most of the heavy lifting.</p>` : ''}${p.beliefs && p.beliefs.length ? `<p class="dim">In the margin: "${esc(p.beliefs[p.beliefs.length - 1].you)}"</p>` : ''}`;
+  }
+  return `<div class="eyebrow">Pinned inside the cover</div><h3>Amiya's drawing</h3>${amiyaMap()}<p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b> things in this notebook.</p>`;
+}
+
 /* what you came to believe about the family, beside what everyone else believed */
 function beliefsHtml(end) {
   const bs = G.S.beliefs || [];
@@ -11,7 +157,8 @@ function beliefsHtml(end) {
   const lean = n.trust > n.doubt + n.open ? 'You came to see them as good people, seen through other people\'s fears.'
     : n.doubt > n.trust + n.open ? 'You never quite trusted them. They would have told you to keep asking.'
     : 'You let them be more than one thing. That may be as close to the truth as anyone came.';
-  const rows = bs.map((b) => `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>You said: ${esc(b.you)}</span></li>`).join('');
+  const before = (G.S.past && G.S.past.beliefs) || [];
+  const rows = bs.map((b) => { const lb = before.find((x) => x.who === b.who); return `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>You said: ${esc(b.you)}</span>${lb ? `<span class="lastsaid">Last year you said: ${esc(lb.you)}${lb.stance !== b.stance ? ' <b>You\'ve changed your mind.</b>' : ''}</span>` : ''}</li>`; }).join('');
   return `<h3>${end ? 'What you came to believe' : 'What you believe so far'}</h3><ul class="beliefs">${rows}</ul>${end ? `<p class="final-line" style="font-size:18px">${lean}</p><p class="dim">"Don't take my word, or anyone's, as the ultimate truth. Question everything." — Yoshua</p>` : ''}`;
 }
 
@@ -25,8 +172,24 @@ function ripplesHtml(title) {
 }
 
 /* Verbs arrive as you need them, the way the game teaches. */
-function verbsNow() { return cfg().verbs.filter((v) => (!v.act || (G.S.act || 1) >= v.act) && test(v.if)); }
+function verbsNow() { const f = fadedVerbs(); return cfg().verbs.filter((v) => (!v.act || (G.S.act || 1) >= v.act) && test(v.if) && !(f.gone && f.has(v.id))); }
+/* In the last Act the verbs fade, one by one, the doing ones first. They still work as
+   ghosts if you reach for them. At the circle, only Stay is left. */
+const FADE_ORDER = ['make', 'eat', 'close', 'open', 'take', 'use', 'speak', 'soften', 'release', 'listen', 'look'];
+function fadedVerbs() {
+  const set = new Set();
+  if (!G.S || (G.S.act || 1) < 5) return set;
+  FADE_ORDER.slice(0, Math.floor((G.S.counts.stillness || 0) / 4)).forEach((v) => set.add(v));
+  if (G.S.room === 'circle') { FADE_ORDER.forEach((v) => set.add(v)); set.gone = true; }
+  return set;
+}
 function newVerbs() {
+  const fv = fadedVerbs();
+  if (fv.size && !G.S.flags.fadeTold) { G.S.flags.fadeTold = true; G.out.push('<span class="newverb">Your verbs are starting to fade. You don\'t reach for them the way you used to. They still work, if you need them.</span>'); }
+  if (fv.gone && !G.S.flags.stillTold) { G.S.flags.stillTold = true; G.out.push('<span class="newverb">Here there is nothing left to do. Only Stay.</span>'); }
+  // a new crayon mark in Amiya's drawing
+  const om = omensNow().filter((m) => G.S.seen[m.room] || Object.keys(G.S.found || {}).some((k) => k.endsWith('>' + m.room))).length;
+  if (om > (G.S.counts.omens || 0)) { G.S.counts.omens = om; G.out.push('<span class="found">✦ Something new has appeared in Amiya\'s drawing. (Notebook)</span>'); }
   G.S.verbsKnown = G.S.verbsKnown || {};
   const fresh = verbsNow().filter((v) => !G.S.verbsKnown[v.id]);
   const first = Object.keys(G.S.verbsKnown).length === 0;
@@ -88,6 +251,8 @@ function render() {
   if (!r.micro && act === 3) shapes.push({ rect: [0, 0, 1536, 1024], fill: '#ffd88a', opacity: 0.12, r: 0, noEdge: true });
   if (!r.micro && act >= 4) shapes.push({ brush: 'glow', x: 768, y: 360, r: 900, color: act >= 5 ? '#fff6e0' : '#f0e4ff', o: act >= 5 ? 0.45 : 0.3, id: 'actglow' + act });
   if (r.mood === 'mystery') shapes.push({ rect: [0, 0, 1536, 1024], fill: '#5a6488', opacity: 0.14, r: 0, noEdge: true });
+  const night = nightLevel(r);
+  const over = night > 0 ? nightShapes(r, night) : null;
   const asleep = !r.micro && !awake(r);
   let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
   hotspots(r).forEach((h) => {
@@ -101,7 +266,7 @@ function render() {
   G.S.inked = G.S.inked || {};
   const inkNow = !asleep && !r.micro && !G.S.inked[r.id];
   if (inkNow) { G.S.inked[r.id] = true; inkIn(shapes, r.wake ? (r.colorHoles || (r.early ? hotspots(r).filter((h) => r.early.includes(h.id)).map((h) => h.rect) : [])) : []); }
-  const url = r.image ? r.image : sceneImage(shapes, asleep ? (r.colorHoles || hotspots(r).map((h) => h.rect)) : null);
+  const url = r.image ? r.image : sceneImage(shapes, asleep ? (r.colorHoles || hotspots(r).map((h) => h.rect)) : null, over);
   if (url) img.src = url;
   img.alt = r.name;
   const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
@@ -110,6 +275,7 @@ function render() {
   sceneCard(r);
   game.classList.toggle('micro', !!r.micro);
   game.classList.toggle('asleep', asleep);
+  game.classList.toggle('night', night > 0.45);
   [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
   const bl = $('#being'); if (bl) bl.textContent = being();
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
@@ -125,7 +291,7 @@ function render() {
 
   // verbs
   newVerbs();
-  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
+  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}${fadedVerbs().has(v.id) ? ' ghost' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
 
   // inventory: config.inventorySlots, heavy items span two
   let used = 0;
@@ -588,7 +754,7 @@ function renderOverlay() {
   ov.hidden = false;
   const c = cfg();
   if (o.kind === 'intro') {
-    ov.innerHTML = `<div class="sheet"><div class="sheet-art">${paint(c.introArt || [], 1536, 640, 'wci')}</div><h2>${esc(c.title)}</h2>${c.intro.map((p) => `<p>${fill(p)}</p>`).join('')}<div class="row"><button class="big" id="b-begin">Begin</button></div></div>`;
+    ov.innerHTML = `<div class="sheet"><div class="sheet-art">${paint(c.introArt || [], 1536, 640, 'wci')}</div><h2>${esc(c.title)}</h2>${(G.S.past && c.introYearTwo ? c.introYearTwo : c.intro).map((p) => `<p>${fill(p)}</p>`).join('')}<div class="row"><button class="big" id="b-begin">Begin</button></div></div>`;
   } else if (o.kind === 'name') {
     ov.innerHTML = `<div class="sheet"><h2>${esc(c.friendPrompt.title)}</h2>${c.friendPrompt.text.map((p) => `<p>${p}</p>`).join('')}
       <form id="f-name" class="name-form"><label for="friend-name">Your best friend's name</label><input id="friend-name" maxlength="24" autocomplete="off" placeholder="${esc(c.friendDefaultName)}"><button class="big" type="submit">That's them</button></form></div>`;
@@ -600,6 +766,7 @@ function renderOverlay() {
     const e = evaluateEnd();
     const end = (o.ending && (c.endingList || []).find((x) => x.id === o.ending)) || (c.endingList || []).find((x) => !x.id && test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
+    archiveYear(end.title);
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
@@ -614,8 +781,8 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : `<p>Every skill you learn by doing gets written here, in the book's own method.</p><p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b>.</p>`}</article></div>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : notebookView(o.view || 'map')}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));
@@ -703,6 +870,7 @@ function wire() {
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
+    if (t.dataset.nbview && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = null; G.ui.overlay.view = t.dataset.nbview; return renderOverlay(); }
     if (t.hasAttribute('data-close')) { G.ui.overlay = null; return G.S && G.S.started ? render() : renderOverlay(); }
     if (!G.S || !G.S.started || G.ui.overlay) return;
     if (t.dataset.choice !== undefined) return choose(+t.dataset.choice);
@@ -760,6 +928,7 @@ document.addEventListener('click', (e) => { if (e.target.closest('#room-name') &
    sized and offset to the hotspot), so it's the real painted door that opens. */
 const ACT_RAW = actHotspot;
 actHotspot = function (id) {
+  if (G.S && (G.S.act || 1) >= 5) G.S.counts.stillness = (G.S.counts.stillness || 0) + 1;
   const pre = actSnap(id);
   ACT_RAW(id);
   try { if (pre) actAnimate(pre); } catch (e) { /* animation is decoration only */ }

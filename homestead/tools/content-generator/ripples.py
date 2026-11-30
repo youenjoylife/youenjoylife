@@ -176,8 +176,18 @@ def fix(effects):
     for e in merged:
         if isinstance(e, dict): e.pop('_chain', None)
     return merged
+THREAD = {'hail': 'hail', 'hailSitBack': 'hail', 'hailPullBack': 'hail', 'hailTrimBack': 'hail', 'frostBeans': 'hail',
+          'digger': 'digger', 'cutworms': 'digger', 'diggerGift': 'digger', 'crows': 'crows', 'hoppers': 'crows',
+          'stag': 'stag', 'stagAfter': 'stag', 'oldOne': 'river', 'redds': 'river', 'hayMath': 'goats', 'hayAfter': 'goats',
+          'applesRest': 'apples', 'bearNight': 'apples'}
+def thread(x, t):
+    """Tag every ripple with the turning point it belongs to, for the web in the Notebook."""
+    if isinstance(x, list): return [thread(i, t) for i in x]
+    if isinstance(x, dict):
+        return {k: ({"text": v, "thread": t} if k == 'ripple' and isinstance(v, str) else thread(v, t)) for k, v in x.items()}
+    return x
 for e in E:
-    e['do'] = fix(e.get('do', []))
+    e['do'] = thread(fix(e.get('do', [])), THREAD.get(e['id'], 'year'))
     e['tag'] = TAG
 cfg['events'] = [e for e in cfg['events'] if e['id'] not in ids and e['id'] != 'hailSaved'] + E
 save('config.json', cfg)
@@ -273,7 +283,7 @@ rv['hotspots'].append({"tag": TAG, "id": "pool", "name": "The Deep Pool", "rect"
              "Deep green water under a cut bank, where the current slows. Trout hold here in the cool, facing upstream, waiting for whatever the river brings them."],
     "take": [{"if": {"flag": "poolQuiet"}, "text": "You fish the pool for an hour. Nothing. You've taken what it had to give this year."},
              {"if": {"before": "Early Summer"}, "text": "The river's still high and brown with snowmelt. Wait for it to clear."},
-             {"if": {"count": ["fish", ">=", 3]}, "text": "One more trout, small, after a long time. Then nothing, all afternoon. The pool has gone quiet.", "do": [{"inc": "fish"}, {"set": "poolQuiet"}, {"clock": 0.5}, {"ripple": "You fished the deep pool until it went quiet."}]},
+             {"if": {"count": ["fish", ">=", 3]}, "text": "One more trout, small, after a long time. Then nothing, all afternoon. The pool has gone quiet.", "do": [{"inc": "fish"}, {"set": "poolQuiet"}, {"clock": 0.5}, {"ripple": {"text": "You fished the deep pool until it went quiet.", "thread": "river"}}]},
              {"if": {"count": ["fish", ">=", 1]}, "text": "A grasshopper on the hook, drifted along the cut bank. A brown trout, a foot long, gold-bellied. You knock it on the head and thank it.", "do": [{"inc": "fish"}, {"meter": {"food": 1}}, {"clock": 0.5}]},
              {"text": "You cut a willow pole, tie on a line and a small hook from the craft room, and catch a grasshopper for bait. You drift it along the cut bank. A flash, a tug, and a brown trout, a foot long, gold-bellied and spotted, is flapping in the grass. Supper.", "do": [{"inc": "fish"}, {"meter": {"spirit": 1}}, {"clock": 0.5}, {"skill": "old_fish"}]}],
     "use": [{"with": "*", "text": "Just your hands and a willow pole will do. Try Take."}],

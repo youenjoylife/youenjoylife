@@ -1150,6 +1150,21 @@
   "mood": "mystery",
   "hint": [
     {
+      "text": "Someone has added new stones to the cairns since last year. You don't remember doing it.",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "notFlag": "unlocked"
+          }
+        ]
+      },
+      "urgent": 1,
+      "tag": "yeartwo"
+    },
+    {
       "text": "Past the gate, everything looks drawn in pencil. Only the gate, and the few things beside it, look real.",
       "if": {
         "notFlag": "unlocked"

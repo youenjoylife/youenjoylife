@@ -501,3 +501,16 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 .ripples li::before { content: '〰'; position: absolute; left: -4px; color: #6a9aa4; font-size: 11px; top: 3px; }
 .ripples li.rp-phase { padding-left: 0; font: 600 13px var(--font-display); color: var(--rust); text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
 .ripples li.rp-phase::before { content: none; }
+
+/* ink: a pencil drawing filling in with color */
+#zoom img.inkold { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at 50% 55%, transparent var(--inkr, 0%), #000 calc(var(--inkr, 0%) + 18%));
+          mask-image: radial-gradient(circle at 50% 55%, transparent var(--inkr, 0%), #000 calc(var(--inkr, 0%) + 18%));
+  animation: inkspread 3.2s cubic-bezier(.5, 0, .3, 1) forwards; }
+@property --inkr { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+@keyframes inkspread { 0% { --inkr: -18%; opacity: 1; } 85% { --inkr: 100%; opacity: 1; } 100% { --inkr: 110%; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #zoom img.inkold { animation: none; display: none; } }
+.verb.fresh { animation: versefresh 1.2s ease-in-out 3; box-shadow: 0 0 0 3px #e8c878; }
+@keyframes versefresh { 50% { box-shadow: 0 0 0 6px rgba(232, 200, 120, .4); transform: translateY(-2px); } }
+.newverb { display: block; font-family: var(--font-display); color: var(--rust); }
+#game.asleep #life { filter: grayscale(1); opacity: .75; }

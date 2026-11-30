@@ -66,7 +66,7 @@ function knownExits(r = room()) { return exits(r).filter((e) => exitKnown(e, r))
 function discover(hsId) {
   const r = room();
   (r.exits || []).forEach((e) => {
-    if (!e.hidden || !(e.hidden.by || []).includes(hsId) || exitKnown(e, r) || !test(e.show)) return;
+    if (!e.hidden || !(e.hidden.by || []).includes(hsId) || exitKnown(e, r) || !exits(r).includes(e)) return;
     G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true;
     say(`<span class="found">✦ New place: ${e.label}.</span> ${e.hidden.text || ''}`);
     if (typeof sfx === 'function') sfx('phase');
@@ -74,7 +74,7 @@ function discover(hsId) {
 }
 function revealAllPlaces(rid) {
   const r = room(rid); let n = 0;
-  (r.exits || []).forEach((e) => { if (e.hidden && !exitKnown(e, r) && test(e.show)) { G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true; n++; say(`<span class="found">✦ New place: ${e.label}.</span>`); } });
+  exits(r).forEach((e) => { if (e.hidden && !exitKnown(e, r)) { G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true; n++; say(`<span class="found">✦ New place: ${e.label}.</span>`); } });
   return n;
 }
 // A hotspot can hold a secret: do the same thing to it enough times and something turns up.
@@ -217,6 +217,7 @@ function apply(k, v) {
     case 'choice': G.ui.choice = v; break;
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
+    case 'dayOne': G.S.tick = 0; break; // the season clock starts at the first dawn
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;
@@ -337,8 +338,12 @@ function runAll(rules) {
 function room(id = G.S.room) { return G.C.rooms[id]; }
 const PILE_ID = '_pile';
 function pileItems(id = G.S.room) { return ((G.S.dropped || {})[id] || []); }
+/* A place is "asleep" (drawn in pencil) until you've learned what it first asks of you.
+   Asleep, it offers only its early hotspots and exits. Rooms without `wake` are always awake. */
+function awake(r = room()) { return !r.wake || test(r.wake); }
+function earlyOk(list, id, r) { return awake(r) || !list || list.includes(id); }
 function hotspots(r = room()) {
-  const list = (r.hotspots || []).filter((h) => test(h.if));
+  const list = (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r));
   if (r.id === G.S.room && pileItems(r.id).length) {
     list.push({ id: PILE_ID, name: 'Things you set down', rect: [1250, 880, 270, 130],
       art: [{ ellipse: [1385, 960, 120, 34], fill: '#8a6a48', opacity: 0.85 }, { ellipse: [1340, 935, 46, 30], fill: '#a8885a' }, { ellipse: [1420, 930, 40, 32], fill: '#7a5a3a' }] });
@@ -365,7 +370,7 @@ function pileAction(verb) {
     G.ui.choice = { prompt: 'Pick up what?', options: items.map((id) => ({ text: item(id).name, echo: false, then: [{ do: [{ pickup: id }] }] })).concat([{ text: 'Leave it all here.', echo: false, then: [{ text: 'You leave the pile where it is.' }] }]) };
   } else say(`Your things, set down here: ${items.map((id) => item(id).name.toLowerCase()).join(', ')}.`);
 }
-function exits(r = room()) { return (r.exits || []).filter((e) => test(e.show)); }
+function exits(r = room()) { return (r.exits || []).filter((e) => test(e.show) && earlyOk(r.earlyExits, e.to, r)); }
 function enter(id) {
   const r = room(id);
   if (!r) return console.warn('Unknown room', id);
@@ -387,6 +392,8 @@ function sceneHint(r = room()) {
   const all = (r.hint || []).map((h) => (typeof h === 'string' ? { text: h } : h)).filter((h) => test(h.if));
   if (!all.length) return '';
   const n = G.S.seen[r.id] || 1;
+  const urgent = all.find((h) => h.urgent);
+  if (urgent) return fill(urgent.text);
   const clues = all.filter((h) => h.clue), plain = all.filter((h) => !h.clue);
   const seasonal = plain.filter((h) => h.if), general = plain.filter((h) => !h.if);
   const quiet = seasonal.length ? seasonal.concat(general) : general;
@@ -463,7 +470,7 @@ function actItem(id) {
     if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
   } else if (verb === 'use') {
     G.ui.sel = id;
-    say(`Use the ${it.name.toLowerCase()} on what? Tap something in the scene, another item, or the ${it.name.toLowerCase()} again.`);
+    say(`What do you want to use the ${it.name.toLowerCase()} on? <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} again.</span>`);
   } else if (verb === 'look') {
     if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {

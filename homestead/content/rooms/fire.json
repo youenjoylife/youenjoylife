@@ -1035,6 +1035,54 @@
   ],
   "hint": [
     {
+      "text": "A ring of stones, a board with a groove, a hard stick. A coal is easy. What would catch it?",
+      "if": {
+        "all": [
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "notHas": "tinder_bundle"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "You have tinder. Now the hard part, with both arms.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "has": "tinder_bundle"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "Fire you can carry: there's a clay pot with a wire bail.",
+      "if": {
+        "all": [
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "notHas": "ember_pot"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
       "text": "Something glints in the old ashes.",
       "clue": 1,
       "if": {
@@ -1049,5 +1097,28 @@
       }
     },
     "No matches anywhere. Just a ring of stones, a board and a stick."
+  ],
+  "wake": {
+    "flag": "fireMade"
+  },
+  "colorHoles": [
+    [
+      290,
+      570,
+      220,
+      80
+    ],
+    [
+      560,
+      640,
+      420,
+      160
+    ],
+    [
+      1080,
+      580,
+      160,
+      120
+    ]
   ]
 }

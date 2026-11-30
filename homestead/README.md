@@ -9,7 +9,7 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 
 ## The story
 
-You wake in a silent town the morning after the lights went out. A flyer and a trail of stone cairns lead up into the foothills, to a homestead a family left behind for whoever came next: Yoshua, Aja and their daughter Amiya. Their journals, her notes and the child's drawings are hidden all over the place. The twist, late in the game: the homestead was never a hideout. It was a school.
+The lights went out and the town emptied. You followed a trail of stone cairns up into the foothills, and the game begins where they end: at a locked gate, in the evening, in front of a homestead a family left behind for whoever came next: Yoshua, Aja and their daughter Amiya. Their journals, her notes and the child's drawings are hidden all over the place. The twist, late in the game: the homestead was never a hideout. It was a school.
 
 ## The people
 
@@ -41,6 +41,24 @@ Some things hide secrets you only find by looking twice (hotspot `secret`), and 
 
 **Arrival hints.** Every place opens with a card over the painting: the season, the place's name, and one line that sets the scene. While something is still hidden there, the line is often a small clue toward it ("The rug has been swept clean along one edge, as if it's been lifted"); once you've found it, that clue drops away, and the card alternates clues with ordinary scene-setting lines and seasonal ones. The line also appears in the story text, and tapping the place name under the painting shows the card again. Rooms carry `hint: [text | {text, if, clue}]`, written by `tools/content-generator/hints.py`; the conditions `unfound: <room>` and `secretLeft: <hotspot>` drive the clues.
 
+## How the game unfolds
+
+Like Shadowgate, it starts with very little: a gate, a note, an upturned bucket. Every new place offers a few things to touch and one question, and answering it opens the next.
+
+- **Pencil and color.** Past the gate, the homestead is drawn in pencil. A place stays pencil until you've learned what it first asks of you, and only what you can touch right now is in color. When you learn it, color floods across the scene. Amiya's drawing on the kitchen table explains the rule: WHEN YOU LEARN IT IT GETS COLORS.
+- **The first evening.**
+  1. The key is under the bucket.
+  2. The house is cold, and the matchbox is empty except for a note: "Learn the plough."
+  3. Looking at the pond shows a path to the fire circle.
+  4. The fire plough needs a tinder bundle, so you go up to the hills for dry grass and cattail fluff.
+  5. You make fire, carry embers home in the clay pot and fetch dry wood from the woodpile.
+  6. You light the stove.
+- **Dawn.** The season clock starts at your first dawn. The kitchen and the land fill in with color, and the goats are calling. The first milking wakes the barn, and from there the land opens by discovery.
+- **Verbs** arrive as you need them: Use when you first carry something, Close when you open the gate, Speak when your friend arrives, Make at the fire circle, Eat once you can cook. The game says so when each one appears.
+- **Quests** appear when they become relevant, and the opening quests show their steps one at a time. Selecting an item asks, "What do you want to use the key on?"
+
+Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`, `earlyExits` and `colorHoles`, verb `if`/`learn`, the wake events and quest visibility. Run it after `hints.py`, which rewrites hint lists. The pencil effect is `pencilWrap()` in `js/paint.js`.
+
 ## Ripples: choices that move other things
 
 Seven turning points across the year, each with real costs and gifts and no right answer. What you choose sets things moving that come back weeks later, and many outcomes also depend on the year's own fate: each playthrough gets a random seed, and a `roll` comes out the same all year but differently next year. So the same choice can play out differently from one year to the next.
@@ -61,7 +79,7 @@ The Gate opens onto **The Land**, the hub: pond, ditch and headgate, pasture, ci
 
 | Room | What you learn by doing |
 |---|---|
-| Your Apartment, Main Street, The Edge of Town | The silent morning, the radio's looping message, the notice board, the cairns and the first journal page |
+| Your Apartment, Main Street, The Edge of Town | Reachable later, back down Gate Road once the barn is awake: the silent morning, the radio's looping message, the notice board, the cairns and the first journal page |
 | Gate and Dirt Road | The note, the bucket, the key, and your best friend arrives |
 | The Land | Reading slope, water and sun; ditch turns; cleaning the cistern; seasoned vs. green wood |
 | Compost Yard | 2-3:1 browns to greens, 3x3x3 ft, 130-160°F, turning every 5-7 days, ammonia vs. rotten-egg fixes, the finished-compost test |

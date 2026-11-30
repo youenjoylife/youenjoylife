@@ -1582,6 +1582,16 @@
   ],
   "hint": [
     {
+      "text": "Two does with tight, full udders, calling. A pail hangs on its hook. They won't wait all day.",
+      "if": {
+        "not": {
+          "marked": "milkedAt"
+        }
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
       "text": "Behind the milking stand, the air comes in cold and wet, like stone.",
       "clue": 1,
       "if": {
@@ -1609,5 +1619,45 @@
       }
     },
     "Hay dust in the light, and every animal watching to see what you'll do."
+  ],
+  "wake": {
+    "marked": "milkedAt"
+  },
+  "early": [
+    "goats",
+    "juniper",
+    "stanchion",
+    "pailhook",
+    "coop",
+    "trevor"
+  ],
+  "earlyExits": [
+    "land"
+  ],
+  "colorHoles": [
+    [
+      180,
+      520,
+      340,
+      260
+    ],
+    [
+      470,
+      390,
+      230,
+      380
+    ],
+    [
+      700,
+      300,
+      80,
+      90
+    ],
+    [
+      740,
+      360,
+      220,
+      220
+    ]
   ]
 }

@@ -1117,7 +1117,10 @@
     },
     {
       "to": "trailhead",
-      "label": "Back down Gate Road"
+      "label": "Back down Gate Road, to town",
+      "show": {
+        "flag": "barnAwake"
+      }
     }
   ],
   "friend": [
@@ -1137,7 +1140,50 @@
   ],
   "mood": "mystery",
   "hint": [
+    {
+      "text": "Past the gate, everything looks drawn in pencil. Only the gate, and the few things beside it, look real.",
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
     "The roofs up the road are waiting for someone. Maybe you.",
     "A chained gate, an upturned bucket, a note. Things left on purpose."
+  ],
+  "wake": {
+    "flag": "unlocked"
+  },
+  "colorHoles": [
+    [
+      680,
+      500,
+      500,
+      300
+    ],
+    [
+      600,
+      500,
+      110,
+      130
+    ],
+    [
+      1150,
+      400,
+      110,
+      90
+    ],
+    [
+      1120,
+      430,
+      170,
+      90
+    ],
+    [
+      300,
+      540,
+      140,
+      120
+    ]
   ]
 }

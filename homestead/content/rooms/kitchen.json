@@ -1,7 +1,7 @@
 {
   "id": "kitchen",
   "name": "The Kitchen",
-  "first": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a narrow door to the calendar room. A gray cat asleep on the woodbox, who clearly considers all of this hers.",
+  "first": "The house is cold and dim, and all of it is pencil and shadow: thick earth walls, a deep window, shelves, a long table. Only a few things have any color. A black cookstove, cold to the touch. A woodbox. A little tin matchbox on the shelf. And a gray cat, asleep on the woodbox, who opens one eye at you and closes it again.",
   "desc": [
     {
       "text": "Cookstove, starter, table, fiddle, the cob oven out back, the cellar trapdoor and the calendar room."
@@ -2464,8 +2464,26 @@
         50
       ],
       "actions": {
-        "look": "A tin matchbox. Empty. A note inside: \"Last match, April 3rd. Learn the plough.\"",
-        "open": "Empty. Not even a spent match. Yoshua wasn't kidding.",
+        "look": [
+          {
+            "text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the plough.\"",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the plough.\"",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ]
+          }
+        ],
         "eat": "There aren't even any matches in it to make this a bad idea."
       },
       "art": [
@@ -3093,6 +3111,47 @@
   "onLeave": [],
   "hint": [
     {
+      "text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry, split wood, and the woodbox only has kindling.",
+      "if": {
+        "all": [
+          {
+            "has": "ember_pot"
+          },
+          {
+            "notHas": "dry_wood"
+          },
+          {
+            "notFlag": "stoveLit"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "Embers and dry wood. The stove is waiting.",
+      "if": {
+        "all": [
+          {
+            "has": "ember_pot"
+          },
+          {
+            "notFlag": "stoveLit"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "A cold stove. A matchbox on the shelf, empty except for a note.",
+      "if": {
+        "notFlag": "stoveLit"
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
       "text": "Beside the window, one panel of the wall smells faintly of sage.",
       "clue": 1,
       "if": {
@@ -3129,5 +3188,51 @@
     },
     "Warm earth walls. This room has fed a family for years.",
     "Every jar and peg in here is where someone's hand expected it to be."
-  ]
+  ],
+  "wake": {
+    "flag": "stoveLit"
+  },
+  "early": [
+    "stove",
+    "matches",
+    "woodbox",
+    "cat",
+    "table"
+  ],
+  "earlyExits": [
+    "land"
+  ],
+  "colorHoles": [
+    [
+      110,
+      100,
+      330,
+      670
+    ],
+    [
+      560,
+      540,
+      460,
+      220
+    ],
+    [
+      430,
+      600,
+      130,
+      70
+    ],
+    [
+      430,
+      650,
+      130,
+      110
+    ],
+    [
+      1250,
+      240,
+      60,
+      50
+    ]
+  ],
+  "firstAwake": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a narrow door to the calendar room. A gray cat asleep on the woodbox, who clearly considers all of this hers."
 }

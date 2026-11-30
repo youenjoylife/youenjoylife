@@ -909,6 +909,10 @@
           "white": true
         }
       ]
+    },
+    {
+      "tag": "unfold",
+      "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
     }
   ],
   "hotspots": [
@@ -1746,6 +1750,67 @@
   ],
   "hint": [
     {
+      "text": "Everything here is pencil, except a little cob house with a sod roof. Its chimney is cold.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "not": {
+              "seen": "kitchen"
+            }
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "Down by the pond, the pencil lines go darker, as if someone kept going over them. Someone used to walk there.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "unfound": "fire"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "High on the slope, one thin line is drawn in color: a deer trail, going up into the hills.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "seen": "fire"
+          },
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "unfound": "hills"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
+      "text": "The chimney is still cold. The house is waiting for fire.",
+      "if": {
+        "notFlag": "stoveLit"
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
       "text": "Water always knows the way down. Follow the ditch, and listen for running water.",
       "clue": 1,
       "if": {
@@ -1806,5 +1871,53 @@
       }
     },
     "The whole homestead, laid open on the slope. Every path here leads somewhere."
+  ],
+  "wake": {
+    "flag": "stoveLit"
+  },
+  "early": [
+    "house",
+    "pond",
+    "hillside",
+    "seasoned",
+    "kindlingbox"
+  ],
+  "earlyExits": [
+    "kitchen",
+    "gate",
+    "fire",
+    "hills"
+  ],
+  "colorHoles": [
+    [
+      70,
+      730,
+      460,
+      180
+    ],
+    [
+      60,
+      480,
+      310,
+      120
+    ],
+    [
+      370,
+      480,
+      90,
+      70
+    ],
+    [
+      740,
+      330,
+      220,
+      170
+    ],
+    [
+      1150,
+      250,
+      120,
+      150
+    ]
   ]
 }

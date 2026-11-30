@@ -12,6 +12,36 @@ function ripplesHtml(title) {
   return `<h3>${esc(title)}</h3><p class="dim">Nothing here is right or wrong. Each thing you did moved other things. Next year the land will roll differently.</p><ul class="ripples">${out}</ul>`;
 }
 
+/* Verbs arrive as you need them, the way the game teaches. */
+function verbsNow() { return cfg().verbs.filter((v) => (!v.act || (G.S.act || 1) >= v.act) && test(v.if)); }
+function newVerbs() {
+  G.S.verbsKnown = G.S.verbsKnown || {};
+  const fresh = verbsNow().filter((v) => !G.S.verbsKnown[v.id]);
+  const first = Object.keys(G.S.verbsKnown).length === 0;
+  fresh.forEach((v) => { G.S.verbsKnown[v.id] = true; });
+  if (!first && fresh.length) {
+    const v = fresh[fresh.length - 1];
+    G.out.push(`<span class="newverb">New: <b>${esc(v.label)}</b>. ${v.learn || ''}</span>`);
+    if (typeof toast === 'function') setTimeout(() => toast(`New: ${v.label}. ${v.learn || ''}`), 50);
+    G.ui.verbFlash = v.id;
+  }
+}
+
+/* ---------- pencil and ink ----------
+   A place you haven't learned yet is drawn in pencil: color drained, paper showing
+   through, light hatching. What you can touch right now stays in color. */
+const INK = { url: null };
+function inkIn(shapes, holes) {
+  const zoom = $('#zoom'); if (!zoom) return;
+  const svg = pencilWrap(paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"'), holes || []);
+  try { const prev = INK.url; if (prev) setTimeout(() => URL.revokeObjectURL(prev), 6000); INK.url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); } catch (e) { return; }
+  zoom.querySelectorAll('.inkold').forEach((n) => n.remove());
+  const old = document.createElement('img'); old.className = 'paint inkold'; old.alt = ''; old.src = INK.url;
+  const life = $('#life'); zoom.insertBefore(old, life || null);
+  setTimeout(() => old.remove(), 3400);
+  if (typeof sfx === 'function') try { sfx('phase'); } catch (e) { /* sound off */ }
+}
+
 /* ---------- arrival card: the place's name and one line that sets the scene ---------- */
 const CARD = { key: null, t: null };
 function sceneCard(r, force) {
@@ -46,6 +76,7 @@ function render() {
   if (!r.micro && act === 3) shapes.push({ rect: [0, 0, 1536, 1024], fill: '#ffd88a', opacity: 0.12, r: 0, noEdge: true });
   if (!r.micro && act >= 4) shapes.push({ brush: 'glow', x: 768, y: 360, r: 900, color: act >= 5 ? '#fff6e0' : '#f0e4ff', o: act >= 5 ? 0.45 : 0.3, id: 'actglow' + act });
   if (r.mood === 'mystery') shapes.push({ rect: [0, 0, 1536, 1024], fill: '#5a6488', opacity: 0.14, r: 0, noEdge: true });
+  const asleep = !r.micro && !awake(r);
   let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
   hotspots(r).forEach((h) => {
     const [x, y, w, hh] = h.rect;
@@ -54,7 +85,11 @@ function render() {
   hs += '</svg>';
   let img = $('#paintimg');
   if (!img) { $('#zoom').innerHTML = '<img id="paintimg" class="paint" alt=""><div id="life" aria-hidden="true"></div><div id="hotlayer"></div>'; img = $('#paintimg'); }
-  const url = r.image ? r.image : sceneImage(shapes);
+  // the first time a place is seen awake, its pencil drawing fills in with color
+  G.S.inked = G.S.inked || {};
+  const inkNow = !asleep && !r.micro && !G.S.inked[r.id];
+  if (inkNow) { G.S.inked[r.id] = true; inkIn(shapes, r.wake ? (r.colorHoles || (r.early ? hotspots(r).filter((h) => r.early.includes(h.id)).map((h) => h.rect) : [])) : []); }
+  const url = r.image ? r.image : sceneImage(shapes, asleep ? (r.colorHoles || hotspots(r).map((h) => h.rect)) : null);
   if (url) img.src = url;
   img.alt = r.name;
   const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
@@ -62,6 +97,7 @@ function render() {
   lifeLayer(r);
   sceneCard(r);
   game.classList.toggle('micro', !!r.micro);
+  game.classList.toggle('asleep', asleep);
   [1, 2, 3, 4, 5].forEach((n) => game.classList.toggle('act-' + n, (S.act || 1) === n));
   const bl = $('#being'); if (bl) bl.textContent = being();
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
@@ -76,7 +112,8 @@ function render() {
     + (unknown ? `<button class="exit unknown" data-hidden-hint="1" title="Look around: touching things reveals new places">${unknown === 1 ? 'One path not yet found' : unknown + ' paths not yet found'}</button>` : '');
 
   // verbs
-  $('#verbs').innerHTML = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act).map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
+  newVerbs();
+  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
 
   // inventory: config.inventorySlots, heavy items span two
   let used = 0;
@@ -87,7 +124,7 @@ function render() {
   for (let i = used; i < c.inventorySlots; i++) inv += '<div class="slot empty" aria-hidden="true"></div>';
   $('#inv').innerHTML = inv;
   $('#inv-count').textContent = `${used}/${c.inventorySlots}`;
-  $('#hint').textContent = G.ui.sel ? `Use ${item(G.ui.sel).name} on…` : hintFor(G.ui.verb);
+  $('#hint').textContent = G.ui.sel ? `What do you want to use the ${item(G.ui.sel).name.toLowerCase()} on?` : hintFor(G.ui.verb);
   $('#hint').classList.toggle('active', !!G.ui.sel);
 
   // friend
@@ -245,7 +282,7 @@ function openRing(cx, cy, hsId, sub) {
   const ring = $('#ring'); if (!ring) return;
   const S = G.S; const c = cfg();
   const h = hsId ? hotspots().find((x) => x.id === hsId) : null;
-  const verbs = c.verbs.filter((v) => !v.act || (S.act || 1) >= v.act);
+  const verbs = verbsNow();
   let petals = []; let title; let list = '';
   if (sub === 'items') {
     title = h ? `Use on ${h.name}` : 'Your pack';
@@ -362,8 +399,10 @@ function autoLandscape() {
   if (!G.S || !G.S.started || HUD.full || HUD.left || G.ui.overlay) return;
   if (isPhone() && innerWidth > innerHeight && innerHeight < 520) setFull(true, true);
 }
-function toast(msg) {
+function toast(msg, tries = 0) {
   const t = $('#toast'); if (!t) return;
+  // one voice at a time: wait for the arrival card to fade before speaking
+  if (document.querySelector('#card.on') && tries < 20) { clearTimeout(toast.wait); toast.wait = setTimeout(() => toast(msg, tries + 1), 500); return; }
   t.textContent = msg; t.hidden = false; t.classList.remove('go'); void t.offsetWidth; t.classList.add('go');
   clearTimeout(toast.tm); toast.tm = setTimeout(() => { t.hidden = true; }, 4200);
 }

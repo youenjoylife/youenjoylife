@@ -1244,6 +1244,21 @@
   ],
   "hint": [
     {
+      "text": "Dry grass rattles everywhere up here. At the creek bend, last year's cattails are bursting into fluff.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "notHas": "tinder_bundle"
+          }
+        ]
+      },
+      "tag": "unfold",
+      "urgent": 1
+    },
+    {
       "text": "High in the rocks, the spring runs warmer than it should.",
       "clue": 1,
       "if": {

@@ -3,7 +3,7 @@
   "subtitle": "The lights went out. The town went quiet. The stones lead up the hill.",
   "credit": "Every skill in this game is drawn from \"Doing It With Your Best Friend\" by Yoshua Greenfield, You Enjoy Life Homestead, Boulder County foothills. Notebook pages marked with a dot are general practice awaiting the book's own words.",
   "saveKey": "homestead_gate_v2",
-  "start": "apartment",
+  "start": "gate",
   "demo": false,
   "phases": [
     "Late Spring",
@@ -3755,6 +3755,79 @@
         }
       ],
       "tag": "ripples"
+    },
+    {
+      "id": "fireInks",
+      "tag": "unfold",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "fireInked"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> As the flames take, color runs out across the clearing like spilled ink: gray stones, green moss on the log benches, the gold of the cottonwood leaves overhead. The fire circle is awake.",
+      "do": [
+        {
+          "set": "fireInked"
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "tag": "unfold",
+      "if": {
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "notFlag": "dawnDone"
+          }
+        ]
+      },
+      "text": "The stove ticks and settles. You and {friend} eat what you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the pencil lines of the homestead are filling in, the barn first, red as a barn should be. And from the barn, loud and indignant, the goats are calling.",
+      "do": [
+        {
+          "set": "dawnDone"
+        },
+        {
+          "skill": "page_pencil"
+        },
+        {
+          "dayOne": true
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "barnWakes",
+      "tag": "unfold",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "marked": "milkedAt"
+          },
+          {
+            "notFlag": "barnAwake"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it.",
+      "do": [
+        {
+          "set": "barnAwake"
+        }
+      ]
     }
   ],
   "verbs": [
@@ -3768,7 +3841,27 @@
     },
     {
       "id": "use",
-      "label": "Use"
+      "label": "Use",
+      "if": {
+        "any": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "flag": "tookNote"
+          },
+          {
+            "flag": "tookKey"
+          },
+          {
+            "flag": "gotLetter"
+          },
+          {
+            "flag": "unlocked"
+          }
+        ]
+      },
+      "learn": "Choose something you carry, then what to use it on."
     },
     {
       "id": "open",
@@ -3776,19 +3869,49 @@
     },
     {
       "id": "close",
-      "label": "Close"
+      "label": "Close",
+      "if": {
+        "flag": "unlocked"
+      },
+      "learn": "On a farm, you close what you open behind you."
     },
     {
       "id": "speak",
-      "label": "Speak"
+      "label": "Speak",
+      "if": {
+        "flag": "friendJoined"
+      },
+      "learn": "Talk to people and animals. They answer in their own way."
     },
     {
       "id": "eat",
-      "label": "Eat"
+      "label": "Eat",
+      "if": {
+        "any": [
+          {
+            "seen": "hills"
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "learn": "Eat what the land gives you. Carefully."
     },
     {
       "id": "make",
-      "label": "Make"
+      "label": "Make",
+      "if": {
+        "any": [
+          {
+            "seen": "fire"
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "learn": "Make things with your hands: fire, bread, compost, cheese."
     },
     {
       "id": "listen",
@@ -3917,10 +4040,10 @@
     ]
   },
   "intro": [
-    "You wake to silence. No hum, no traffic, no voices. The power is out, and it is not coming back on.",
-    "The town is empty. Not ruined: empty, as if everyone stepped out for a moment and kept walking. You don't know where they went, or why nobody woke you.",
-    "Above the town the foothills shine in the sun. Years ago a family up there sold eggs on Saturdays: a tall man, a quiet woman, a small girl with crayons. They left a trail of little stacked stones for whoever might follow.",
-    "It's late spring. The season is your clock now. Find out what happened, find the place at the end of the stones, and learn what it has to teach you before the first frost."
+    "The lights went out in the spring, and they didn't come back on. One morning the town was simply empty: bread still on the bakery racks, a car in the road with its door hanging open, nobody anywhere.",
+    "Above the town, someone had stacked little cairns of flat stones beside a dirt road into the foothills, one every hundred steps, each balanced with care. You followed them all day.",
+    "Now it's evening, and the cairns end at a gate. Past it, the whole homestead looks drawn in pencil, as if someone sketched it and never finished coloring it in. Only the gate looks real.",
+    "It's late spring. Tomorrow is the first day of your season, and the season is your clock now. Learn this place before the first frost."
   ],
   "introArt": [
     {
@@ -4081,7 +4204,10 @@
             "seen": "gate"
           }
         }
-      ]
+      ],
+      "show": {
+        "seen": "street"
+      }
     },
     {
       "title": "The Way",
@@ -4132,6 +4258,9 @@
       ],
       "done": {
         "flag": "ascended"
+      },
+      "show": {
+        "flag": "barnAwake"
       }
     },
     {
@@ -4170,17 +4299,146 @@
       ]
     },
     {
+      "title": "The Cold House",
+      "text": "A cold stove, an empty matchbox, and the night coming on.",
+      "tag": "unfold",
+      "show": {
+        "seen": "kitchen"
+      },
+      "done": {
+        "flag": "stoveLit"
+      },
+      "doneText": "You made fire with your own two arms and carried it home. The house is warm, and it's waking up.",
+      "steps": [
+        {
+          "t": "Find out why there are no matches",
+          "done": {
+            "flag": "readMatches"
+          }
+        },
+        {
+          "t": "Find the fire plough",
+          "done": {
+            "any": [
+              {
+                "has": "fire_plough"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          },
+          "show": {
+            "flag": "readMatches"
+          }
+        },
+        {
+          "t": "Make a tinder bundle that will catch a coal",
+          "done": {
+            "any": [
+              {
+                "has": "tinder_bundle"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          },
+          "show": {
+            "any": [
+              {
+                "has": "fire_plough"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Make fire",
+          "done": {
+            "flag": "fireMade"
+          },
+          "show": {
+            "any": [
+              {
+                "has": "tinder_bundle"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Carry the fire home to the cookstove",
+          "done": {
+            "flag": "stoveLit"
+          },
+          "show": {
+            "flag": "fireMade"
+          }
+        }
+      ]
+    },
+    {
+      "title": "The Goats Are Calling",
+      "text": "Two does with full udders, and they won't wait all day.",
+      "tag": "unfold",
+      "show": {
+        "flag": "dawnDone"
+      },
+      "done": {
+        "marked": "milkedAt"
+      },
+      "doneText": "Warm milk in the pail, and the barn came into color around you.",
+      "steps": [
+        {
+          "t": "Go to the barn",
+          "done": {
+            "seen": "barn"
+          }
+        },
+        {
+          "t": "Take the pail from its hook",
+          "done": {
+            "any": [
+              {
+                "has": "pail"
+              },
+              {
+                "marked": "milkedAt"
+              }
+            ]
+          },
+          "show": {
+            "seen": "barn"
+          }
+        },
+        {
+          "t": "Milk at the stand, two of you together",
+          "done": {
+            "marked": "milkedAt"
+          },
+          "show": {
+            "any": [
+              {
+                "has": "pail"
+              },
+              {
+                "marked": "milkedAt"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "title": "The Family on the Hill",
       "text": "Who lived here? Where did they go?",
       "show": {
-        "any": [
-          {
-            "seen": "land"
-          },
-          {
-            "flag": "foundCairnPage"
-          }
-        ]
+        "flag": "barnAwake"
       },
       "done": {
         "flag": "mysterySolved"
@@ -4261,7 +4519,10 @@
             "flag": "bedsAmended"
           }
         }
-      ]
+      ],
+      "show": {
+        "marked": "milkedAt"
+      }
     },
     {
       "title": "III. Fire and Bread",
@@ -4302,7 +4563,10 @@
             "flag": "winterFireLaid"
           }
         }
-      ]
+      ],
+      "show": {
+        "flag": "stoveLit"
+      }
     },
     {
       "title": "IV. Raw and Wild",
@@ -4372,7 +4636,10 @@
             ]
           }
         }
-      ]
+      ],
+      "show": {
+        "marked": "milkedAt"
+      }
     },
     {
       "title": "V. The Small Kingdom",
@@ -4567,7 +4834,10 @@
             "flag": "winterFireLaid"
           }
         }
-      ]
+      ],
+      "show": {
+        "flag": "barnAwake"
+      }
     }
   ],
   "endingList": [

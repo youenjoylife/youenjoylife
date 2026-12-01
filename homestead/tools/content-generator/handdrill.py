@@ -22,7 +22,7 @@ f['first'] = ("A ring of blackened stones, log benches on two sides. Under a fla
 f['desc'] = [{"text": "The fire ring, the benches, the hand drill under its rock, a clay pot for carrying embers."}]
 p = next(h for h in f['hotspots'] if h['id'] == 'plough')
 p['name'] = 'Hand Drill'
-p['actions']['look'] = "A notched cottonwood hearth board with blackened sockets, and a dry mullein stalk for a spindle. Spun between flat palms, pressing down, it grinds hot dust into the notch until it smolders into a coal."
+p['actions']['look'] = "A notched cottonwood hearth board and a mullein spindle. Spun between flat palms, pressing down, it grinds hot dust into the notch until it smolders into a coal."
 p['actions']['take'] = [{"if": {"has": "fire_plough"}, "text": "You have it."},
   {"text": "You unwrap the hand drill. Pressed flat beneath it, a folded page.", "do": [{"give": "fire_plough"}, {"skill": "page_fire"}]}]
 ring = next(h for h in f['hotspots'] if h['id'] == 'ring')
@@ -38,7 +38,7 @@ for rule in ring['actions']['make']:
         ch['prompt'] = "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?"
         opts = ch['options']
         opts[0]['text'] = "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently."
-        opts[0]['then'][0]['text'] = "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. You tip it into the nest and blow, soft, then steady. It glows, and bursts into flame. A tent of kindling over it, fed as it takes. Fire, from wood and your own two hands."
+        opts[0]['then'][0]['text'] = "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands."
         if {"take": "kindling"} not in opts[0]['then'][0]['do']: opts[0]['then'][0]['do'].insert(1, {"take": "kindling"})
         opts[1]['text'] = "Spin it fast and light, to save your hands."
         opts[1]['then'][0]['text'] = "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down."
@@ -51,7 +51,7 @@ choice_rule = next(r for r in make if any(isinstance(d, dict) and 'choice' in d 
 choice = next(d for d in choice_rule['do'] if 'choice' in d)
 pre = [
   {"tag": TAG, "if": {"all": [{"has": "fire_plough"}, {"notHas": "kindling"}, {"notFlag": "fireMade"}]},
-   "text": "A coal in a nest flares for a few seconds, then it's gone, unless something feeds it. Kindling: thin dry sticks, pencil- to thumb-thick. There's a kindling box by the woodpile on the land."},
+   "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."},
   {"tag": TAG, "if": {"all": [{"has": "dry_grass"}, {"has": "cattail"}, {"notHas": "tinder_bundle"}, {"has": "fire_plough"}, {"notFlag": "fireMade"}]},
    "text": "First the nest: dry grass folded loose, cattail fluff tucked in its heart. A tinder bundle.",
    "do": [{"take": ["dry_grass", "cattail"]}, {"give": "tinder_bundle"}, choice]},
@@ -64,7 +64,7 @@ out = []
 for r in make:
     if r.get('text', '').startswith("You'll need a tinder bundle") or r.get('text', '').startswith("A coal is easy. Catching it"):
         out += pre
-        r['text'] = "A coal is easy. Catching it is the hard part. You need a tinder bundle: dry grass with cattail fluff at its heart. Both grow in the hills, up the deer trail."
+        r['text'] = "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills."
     if r.get('text') == "You need the hand drill." or r.get('text', '').startswith("You need something to make a coal"):
         r['text'] = "You need something to make a coal. Under the flat rock by the benches: the hand drill."
     out.append(r)
@@ -72,7 +72,7 @@ ring['actions']['make'] = out
 # using the drill on the ring does the same as Make
 ring['actions']['use'] = [dict(r, **{"with": "fire_plough"}) for r in out if r.get('if') != {"notHas": "fire_plough"}] + [r for r in (ring['actions'].get('use') or []) if isinstance(r, dict) and r.get('with') not in (None, 'fire_plough')]
 ring['actions']['look'] = [{"if": {"flag": "fireMade"}, "text": "A small, bright fire crackles in the ring."},
-  {"text": "Blackened stones, cold ash. A fire needs the hand drill for a coal, a tinder bundle to catch it, kindling to feed it, and your own two hands. Then Make, on the ring."}]
+  {"text": "Cold ash. A fire needs the hand drill for a coal, a tinder bundle to catch it, kindling to feed it. Then Make, on the ring."}]
 # a notch and blackened sockets on the board; the stick becomes a pale mullein spindle
 for a in f['art']:
     if a.get('line') == [320, 590, 480, 580]: a['stroke'] = '#d8c49a'; a['width'] = 7

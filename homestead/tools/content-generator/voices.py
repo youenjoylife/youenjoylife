@@ -77,24 +77,24 @@ VOICE_HAND = "One person's account of the family. Not the truth; theirs."
 def voice(pid, title, text): page(pid, VOI, title, text, source='voice', hand=VOICE_HAND)
 voice('v_delia', "Delia, the mail carrier", [
   "They paid for stamps in eggs. Every Tuesday the little girl waved at my truck like I was a parade.",
-  "The last year, they stopped the newspaper. Said they didn't need the news anymore. Folks on my route said they were hiding from the world. I figured they were hiding the world from that little girl for a while. Can't blame them."])
+  "The last year, they stopped the newspaper. Folks said they were hiding from the world. I figured they were hiding the world from that little girl a while. Can't blame them."])
 voice('v_sky', "A letter in crayon", [
   "DEAR AMIYA. My mom says your family is weird because your dad talks to the goats. I said the goats talk back. She said thats what I mean.",
   "I think you are not weird, you are just early. Can I come see the cat that tells you things. Love, SKY. P.S. I colored the stove orange like you said."])
 voice('v_county', "The county office", [
-  "NOTICE (THIRD). Unpermitted structures on this parcel: a cob dwelling addition and a timber outbuilding with an earthen roof. Neighbors report an unlicensed school or retreat, with paying visitors.",
+  "NOTICE (THIRD). Unpermitted structures: a cob addition and a timber outbuilding with an earthen roof. Neighbors report an unlicensed school, with paying visitors.",
   "Prior notices unanswered. Contact this office to schedule an inspection.",
   "Across the bottom, in pencil: \"We'd love to have you up. Bring boots. We'll show you the jar test.\""])
 voice('v_hal', "Hal, from the next place over", [
   "Nice people. Strange people. Wouldn't take a check for eggs, only a trade. Ask him a simple question, you'd get a story about a tomato.",
-  "When the lights went out, the valley went down to the shelter. They didn't. Faith or foolishness, and seventy years haven't taught me the difference. Their goats were the fattest in the county."])
+  "When the lights went out, the valley went to the shelter. They didn't. Faith or foolishness; seventy years haven't taught me the difference. Fattest goats in the county, though."])
 voice('v_wren', "Wren, who stayed one summer", [
-  "I came up here broken, wanting someone to tell me what to do with my life. They didn't fix me. They handed me a shovel.",
+  "I came up here broken, wanting someone to tell me what to do. They didn't fix me. They handed me a shovel.",
   "Town called it a cult. A cult of compost, maybe. Nobody made me stay; Aja would have driven me to the bus. I never asked.",
   "Yoshua could talk for hours about the land speaking. Some nights I believed him. Some nights I thought he loved his own voice. Probably both."])
 voice('v_martin', "A letter, unsigned", [
   "I paid for a weekend of teachings and got a shovel and a riddle. Every question got a question back.",
-  "I wanted answers. They kept saying the answer was already in me. That's dangerous in a quiet way. What if it isn't? What if some of us need someone to just tell us?",
+  "They kept saying the answer was already in me. That's dangerous in a quiet way. What if it isn't? What if some of us need someone to just tell us?",
   "I hope you find what you came for. I didn't."])
 voice('v_walt', "Walt, who farmed here before", [
   "We had this place from fifty-four to fifty-eight. The drought of fifty-six took the wheat, and the hail took what was left.",
@@ -126,13 +126,13 @@ def ask(who, prompt, opts, after=None):
         {"text": t, "echo": True, "then": [{"text": "", "do": [{"believe": {"who": who, "held": HELD[who], "stance": st, "you": t}}] + (after or [])}]} for st, t in opts]}}
 
 E = [
-  found('f_rooftop', 'garden', "Inside the potting-shed door, a water-stained journal page about a Brooklyn roof."),
+  found('f_rooftop', 'garden', "Inside the potting-shed door, a water-stained page about a Brooklyn roof."),
   found('f_denver', 'compost', "In a coffee can of seed packets, a folded journal page: \"A quarter acre.\""),
   found('f_aja', 'herbs', "Pressed in the herb book like a flower, a journal page about Aja."),
   found('f_goats', 'dairy', "On a nail by the cooler, a damp-curled page: \"Goats in a snowstorm.\""),
   found('f_five', 'build', "Wrapped around a pencil stub, a journal page: \"Five acres.\""),
   found('f_afraid', 'cellar', "Behind the oldest jar, a journal page: \"I wasn't afraid.\""),
-  found('f_question', 'underhill', "Low on the wall, under the crayon, the last page of How It Began, in Yoshua's slanting hand."),
+  found('f_question', 'underhill', "Under the crayon, the last page of How It Began, in Yoshua's hand."),
   found('m_hail', 'garden', "Rolled in the hail cloth's hoops, a sheepish page in Yoshua's hand.", {"flag": "hailDone"}),
   found('m_rule', 'range', "Under a carved rule, a newer line scratched in a different hand."),
   found('m_talk', 'craft', "Over the wool basket, a crayon drawing that makes you laugh out loud."),
@@ -140,13 +140,13 @@ E = [
 LET = lambda who: "{Friend} brings something up from the mailbox. "
 E += [
   {"id": "vo_delia", "tag": TAG, "if": {"all": [{"flag": "barnAwake"}, {"friend": True}, {"elapsed": ["milkedAt", 1]}]},
-   "text": LET('') + "A postcard of the Flatirons, a crayon egg drawn by the stamp. From the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
+   "text": LET('') + "A Flatirons postcard from the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
    "do": [{"skill": "v_delia"}, {"inc": "voices"}, ask("Delia, the mail carrier", "Hiding from the world, or hiding the world from a child. What do you make of it?", [
      ("trust", "They were protecting her. Anyone would."),
      ("doubt", "Cutting off the news is how people disappear from the world."),
      ("open", "Maybe both. Maybe it depends on the day.")])]},
   {"id": "vo_sky", "tag": TAG, "room": "barn", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Early Summer"}]},
-   "text": "In a crack of the barn wall, at a child's height, a folded sheet covered in crayon. <span class=\"found\">✦ A voice: Sky.</span>",
+   "text": "In the barn wall, at a child's height, a folded sheet of crayon. <span class=\"found\">✦ A voice: Sky.</span>",
    "do": [{"skill": "v_sky"}, {"inc": "voices"}, ask("Sky, Amiya's friend", "\"Not weird. Just early.\" What do you make of it?", [
      ("trust", "A child saw them more clearly than the grown-ups did."),
      ("doubt", "Kids will believe anything that comes with a cat."),
@@ -158,13 +158,13 @@ E += [
      ("doubt", "Rules exist for reasons. Ignoring three notices isn't nothing."),
      ("open", "The county saw paperwork. The family saw a home. Both are real.")])]},
   {"id": "vo_hal", "tag": TAG, "room": "hills", "if": {"all": [{"flag": "barnAwake"}, {"phase": "High Summer"}]},
-   "text": "The wind drops. On the ridge, where nobody was a moment ago, an old man in a sweat-stained hat leans on a fence post that isn't there. He talks as if you'd asked him something, and the grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
+   "text": "On the ridge, where nobody was, an old man in a sweat-stained hat leans on a post that isn't there. He talks as if you'd asked him something. The grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
    "do": [{"set": "echo_hal"}, {"skill": "v_hal"}, {"inc": "voices"}, ask("Hal, the neighbor", "Faith or foolishness. What do you make of it?", [
      ("trust", "Faith. They'd prepared for exactly this."),
      ("doubt", "Foolishness. Staying up here with a child was a gamble."),
      ("open", "From the outside, faith and foolishness look the same.")], after=[{"unset": "echo_hal"}])]},
   {"id": "vo_wren", "tag": TAG, "room": "fire", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Late Summer"}]},
-   "text": "Dusk at the fire circle. Someone young sits on the log bench, poking the coals with a stick. The coals don't move. They look at you the way you look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+   "text": "Dusk. Someone young pokes the fire-circle coals with a stick. The coals don't move. They look at you the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
    "do": [{"set": "echo_wren"}, {"skill": "v_wren"}, {"inc": "voices"}, ask("Wren, who stayed one summer", "\"A cult of compost, maybe.\" What do you make of it?", [
      ("trust", "Nobody kept Wren there. That's not a cult; that's a home."),
      ("doubt", "Someone who talks for hours about the land speaking can pull people in."),
@@ -176,7 +176,7 @@ E += [
      ("doubt", "He has a point. \"The answer is in you\" can be a way to dodge responsibility."),
      ("open", "Some people need a shovel. Some need a map. Both are fair.")])]},
   {"id": "vo_walt", "tag": TAG, "room": "kitchen", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Early Fall"}]},
-   "text": "Late at night, a man at the long table who wasn't there before: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a calendar from 1955. Then not. <span class=\"found\">✦ A voice: Walt.</span>",
+   "text": "Late at night, a man at the long table: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a 1955 calendar. Then not. <span class=\"found\">✦ A voice: Walt.</span>",
    "do": [{"set": "echo_walt"}, {"skill": "v_walt"}, {"inc": "voices"}, ask("Walt, who farmed here before", "\"Listen to the person who wants to stay.\" What do you make of it?", [
      ("trust", "The family stayed when it was hard. Maybe that's the whole thing."),
      ("doubt", "Staying isn't always wise. Walt might have saved his family by leaving."),
@@ -201,8 +201,12 @@ ECHO = {'hills': ('echo_hal', 1180, 610, 0.78, {"coat": "#7a6a50", "hat": "brim"
         'kitchen': ('echo_walt', 1060, 770, 0.9, {"coat": "#4a5a7a", "hat": "cap", "hair": "#8a8070"})}
 for rid, (flag, x, y, s, look) in ECHO.items():
     p = os.path.join(C, 'rooms', f'{rid}.json'); r = json.load(open(p))
-    r['art'] = [a for a in r['art'] if a.get('tag') != TAG] + [{"tag": TAG, "if": {"flag": flag}, "group": [
+    fig = {"tag": TAG, "if": {"flag": flag}, "group": [
         {"brush": "glow", "x": x, "y": y - 140 * s, "r": 220 * s, "color": "#eef4ff", "o": 0.5, "id": "echo" + rid},
-        {"group": [dict({"brush": "person", "x": x, "y": y, "s": s, "seed": 3}, **look)], "opacity": 0.5}]}]
+        {"group": [dict({"brush": "person", "x": x, "y": y, "s": s, "seed": 3}, **look)], "opacity": 0.5}]}
+    # replace in place, so re-runs keep the figure at the same layer
+    at = next((i for i, a in enumerate(r['art']) if a.get('tag') == TAG), None)
+    rest = [a for a in r['art'] if a.get('tag') != TAG]
+    r['art'] = rest + [fig] if at is None else rest[:at] + [fig] + rest[at:]
     json.dump(r, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n')
 print('voices:', len([k for k in P if k.startswith('v_')]), 'founding:', len([k for k in P if k.startswith('f_')]), 'mistakes:', len([k for k in P if k.startswith('m_')]))

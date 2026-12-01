@@ -16,7 +16,16 @@ def load(p): return json.load(open(os.path.join(C, p)))
 def save(p, d):
     with open(os.path.join(C, p), 'w') as f: json.dump(d, f, indent=2, ensure_ascii=False); f.write('\n')
 def room(rid): return load(f'rooms/{rid}.json')
-def save_room(r): save(f"rooms/{'compost-yard' if r['id'] == 'compost' else r['id']}.json", r)
+def save_room(r):
+    # put this script's art and hotspots back where they were, so re-runs don't reshuffle layers
+    pos = r.pop('_pos', None)
+    if pos:
+        for key, at in zip(('art', 'hotspots'), pos):
+            if at is None: continue
+            mine = [x for x in r[key] if x.get('tag') == TAG]; rest = [x for x in r[key] if x.get('tag') != TAG]
+            r[key] = rest[:at] + mine + rest[at:]
+    _save_room(r)
+def _save_room(r): save(f"rooms/{'compost-yard' if r['id'] == 'compost' else r['id']}.json", r)
 TAG = 'ripples'
 
 def opt(text, then, cond=None):
@@ -121,7 +130,7 @@ E.append({"id": "hayMath", "room": "barn", "if": {"all": [{"phase": "Early Fall"
   "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off.",
   "do": [{"set": "hayDone"}, {"choice": {"prompt": "There isn't hay enough for everything. What do you do?", "options": [
     opt("Keep them both in milk. Trade food stores for hay.", [{"text": "Two sacks of beans and a crock of kraut buy a wagonload of hay. Warm pails all winter.", "do": [{"set": "keepBoth"}, {"meter": {"food": -1, "spirit": 1}}, {"skill": "hay_math"}, {"ripple": "You traded stores for hay."}]}]),
-    opt("Dry Bramble off early, so she eats less. Milk only Juniper.", [{"text": "You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll freshen with the spring kids.", "do": [{"set": "brambleDry"}, {"skill": "hay_math"}, {"ripple": "You dried Bramble off early."}]}]),
+    opt("Dry Bramble off early, so she eats less. Milk only Juniper.", [{"text": "You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll milk again with the spring kids.", "do": [{"set": "brambleDry"}, {"skill": "hay_math"}, {"ripple": "You dried Bramble off early."}]}]),
     opt("Butcher Bramble for winter meat. Ask Farmer John to show you.", [{"text": "John comes with his knives. \"Clean and quick and grateful,\" he says. \"That's the whole of it.\" It is. Juniper calls for her for three days.", "do": [{"set": "brambleGone"}, {"meter": {"food": 3, "spirit": -2}}, {"skill": "hay_math"}, {"ripple": "You butchered Bramble. Juniper called for her three days."}]}]),
   ]}}]})
 E.append({"id": "hayAfter", "room": "barn", "if": {"all": [{"flag": "hayDone"}, {"phase": "First Frost"}]},
@@ -225,6 +234,8 @@ save('skills.json', sk)
 
 # ================================================================ rooms: creatures to see, Bramble's absence, the deep pool
 def strip(r):
+    first = lambda lst: next((i - sum(1 for y in lst[:i] if y.get('tag') == TAG) for i, x in enumerate(lst) if x.get('tag') == TAG), None)
+    r['_pos'] = [first(r['art']), first(r['hotspots'])]
     r['art'] = [a for a in r['art'] if a.get('tag') != TAG]
     r['hotspots'] = [h for h in r['hotspots'] if h.get('tag') != TAG]
 

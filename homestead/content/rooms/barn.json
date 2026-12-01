@@ -577,7 +577,7 @@
           "Juniper, white and dignified, alone now. She watches the gate."
         ],
         "speak": "Juniper leans into your scratching, longer than she used to.",
-        "listen": "Just one goat chewing now. The barn is quieter than it should be.",
+        "listen": "One goat chewing. The barn is too quiet.",
         "stay": {
           "text": "You sit with Juniper. She leans her whole weight on your leg.",
           "do": [
@@ -591,7 +591,7 @@
             }
           ]
         },
-        "take": "Goats go where goats decide. Juniper decides to stay right here."
+        "take": "Juniper decides to stay right here."
       }
     },
     {
@@ -721,13 +721,13 @@
                               ]
                             },
                             {
-                              "mark": "milkedAt"
-                            },
-                            {
                               "unset": "dirtyMilk"
                             },
                             {
                               "clock": 0.5
+                            },
+                            {
+                              "mark": "milkedAt"
                             },
                             {
                               "skill": "milking"
@@ -754,13 +754,13 @@
                               ]
                             },
                             {
-                              "mark": "milkedAt"
-                            },
-                            {
                               "unset": "dirtyMilk"
                             },
                             {
                               "clock": 0.5
+                            },
+                            {
+                              "mark": "milkedAt"
                             },
                             {
                               "skill": "milking"
@@ -787,13 +787,13 @@
                               ]
                             },
                             {
-                              "mark": "milkedAt"
-                            },
-                            {
                               "unset": "dirtyMilk"
                             },
                             {
                               "clock": 0.5
+                            },
+                            {
+                              "mark": "milkedAt"
                             },
                             {
                               "skill": "milking"

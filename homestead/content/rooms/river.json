@@ -1191,7 +1191,7 @@
             "if": {
               "flag": "oldOneHere"
             },
-            "text": "The old one, holding in the current under the cut bank. She hasn't moved a fin."
+            "text": "The old one, holding under the cut bank."
           },
           {
             "if": {
@@ -1212,14 +1212,14 @@
             },
             "text": "The deep pool, green and still. Nothing rises. Nothing moves."
           },
-          "Deep green water under a cut bank. Trout hold here in the cool, facing upstream, waiting for what the river brings."
+          "Deep green water under a cut bank. Trout hold here, facing upstream."
         ],
         "take": [
           {
             "if": {
               "flag": "poolQuiet"
             },
-            "text": "An hour of fishing. Nothing. You've taken what it had to give this year."
+            "text": "An hour. Nothing. You've taken what it had this year."
           },
           {
             "if": {
@@ -1235,7 +1235,7 @@
                 3
               ]
             },
-            "text": "One more small trout, after a long time. Then nothing. The pool has gone quiet.",
+            "text": "One more small trout. Then the pool goes quiet.",
             "do": [
               {
                 "inc": "fish"
@@ -1278,7 +1278,7 @@
             ]
           },
           {
-            "text": "A willow pole, a line, a small hook from the craft room, a grasshopper for bait. You drift it along the cut bank. A flash, a tug: a brown trout, a foot long, gold-bellied. Supper.",
+            "text": "A willow pole, a small hook from the craft room, a grasshopper drifted along the cut bank. A flash, a tug: a brown trout, a foot long. Supper.",
             "do": [
               {
                 "inc": "fish"
@@ -1308,7 +1308,7 @@
             "if": {
               "flag": "oldOneFree"
             },
-            "text": "Under the cut bank the old one holds, and the river runs through her gills the way time runs through you.",
+            "text": "The old one holds, and the river runs through her the way time runs through you.",
             "do": [
               {
                 "meter": {
@@ -1321,7 +1321,7 @@
             ]
           },
           {
-            "text": "A rise, rings spreading, a caddis fly lifting off. Trout eat what the river brings; they don't chase.",
+            "text": "A rise, rings spreading. Trout eat what the river brings; they don't chase.",
             "do": [
               {
                 "evo": 1

@@ -2,7 +2,7 @@
   "items": {
     "note": {
       "name": "Note",
-      "look": "In a quick, slanting hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+      "look": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
       "glyph": {
         "shape": "paper",
         "color": "#efe3c4",
@@ -22,7 +22,7 @@
             ]
           },
           {
-            "text": "In a quick, slanting hand: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+            "text": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
             "do": [
               {
                 "skill": "page_gate"
@@ -35,7 +35,7 @@
     },
     "pail": {
       "name": "Milk Pail",
-      "look": "A scrubbed stainless milk pail. It's for milk and nothing else.",
+      "look": "A scrubbed steel pail. For milk, nothing else.",
       "glyph": {
         "shape": "bucket",
         "color": "#c8ccd0",
@@ -45,7 +45,7 @@
     },
     "bucket": {
       "name": "Rusty Bucket",
-      "look": "Rusty at the rim, sound at the bottom. On a homestead, a bucket is never just a bucket.",
+      "look": "Rusty at the rim, sound at the bottom. Never just a bucket.",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -76,7 +76,7 @@
     },
     "straw": {
       "name": "Flake of Straw",
-      "look": "Dry straw. Carbon, a \"brown.\" Also bedding, cob fiber, and the cure for an ammonia-smelling pile.",
+      "look": "Dry straw. A \"brown.\" Bedding, cob fiber, and the cure for an ammonia-smelling pile.",
       "glyph": {
         "shape": "straw",
         "color": "#d8b860"
@@ -96,7 +96,7 @@
     },
     "manure_bucket": {
       "name": "Bucket of Fresh Manure",
-      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -130,7 +130,7 @@
     },
     "thermometer": {
       "name": "Compost Thermometer",
-      "look": "A steel probe with a dial. Tells you what a pile, or soil, is really doing.",
+      "look": "A steel probe with a dial. It tells you what a pile is really doing.",
       "glyph": {
         "shape": "thermo",
         "color": "#9aa0a8",
@@ -140,7 +140,7 @@
     },
     "compost_bucket": {
       "name": "Bucket of Compost",
-      "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -164,7 +164,7 @@
     },
     "water_bucket": {
       "name": "Bucket of Water",
-      "look": "A full bucket. Heavy. Every drop counts. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "A full bucket. Heavy. Every drop counts. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -217,7 +217,7 @@
     },
     "hardened": {
       "name": "Hardened Tomatoes",
-      "look": "Sturdy, dark-leaved, used to wind and sun. Ready for the beds once frost is past.",
+      "look": "Sturdy, dark-leaved, used to wind. Ready for the beds after frost.",
       "glyph": {
         "shape": "seedling",
         "color": "#3f7a2a",
@@ -242,7 +242,7 @@
         "color2": "#a89a7a"
       },
       "actions": {
-        "eat": "Every clove eaten now is a bulb you won't have next summer."
+        "eat": "Every clove eaten now is a bulb lost next summer."
       }
     },
     "potatoes": {
@@ -338,7 +338,7 @@
     },
     "eggs": {
       "name": "Basket of Eggs",
-      "look": "Brown and blue eggs, still dusty. Unwashed, their natural coating is intact.",
+      "look": "Brown and blue eggs, dusty. Unwashed, their coating is intact.",
       "glyph": {
         "shape": "potato",
         "color": "#e8d8b8",
@@ -359,7 +359,7 @@
     },
     "lime": {
       "name": "Pickling Lime",
-      "look": "Pickling lime (calcium hydroxide), for water-glassing eggs. Keep it off your skin and out of your eyes.",
+      "look": "Pickling lime (calcium hydroxide), for water-glassing eggs. Keep it off skin and out of eyes.",
       "glyph": {
         "shape": "paper",
         "color": "#f0f0ea",
@@ -378,7 +378,7 @@
     },
     "milk": {
       "name": "Pail of Milk",
-      "look": "Warm raw goat's milk, strained and frothy, alive with its own good bacteria. It needs to cool fast.",
+      "look": "Warm raw goat's milk, alive with its own good bacteria. It needs to cool fast.",
       "glyph": {
         "shape": "bucket",
         "color": "#c8c8c0",
@@ -407,7 +407,7 @@
     },
     "yogurt": {
       "name": "Cultured Raw Milk",
-      "look": "Raw milk cultured thick and tangy by its own wild bacteria and a spoonful from the last batch. Nothing bought.",
+      "look": "Raw milk cultured thick by its own wild bacteria and a spoonful from the last batch.",
       "glyph": {
         "shape": "pots",
         "color": "#f0e8d8"
@@ -422,12 +422,12 @@
         "color2": "#d8c870"
       },
       "actions": {
-        "eat": "A pat of butter off the knife. {Friend} pretends not to notice, then does the same."
+        "eat": "Butter off the knife. {Friend} pretends not to notice, then does the same."
       }
     },
     "rennet": {
       "name": "Rennet",
-      "look": "Rennet, from the fourth stomach of the young buckling. A small thing that turns milk to cheese.",
+      "look": "Rennet, from the young buckling's fourth stomach. It turns milk to cheese.",
       "glyph": {
         "shape": "pots",
         "color": "#d8c8a8"
@@ -680,7 +680,7 @@
     },
     "clay_soil": {
       "name": "Bucket of Subsoil",
-      "look": "Heavy subsoil, sticky when wet. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "Heavy subsoil, sticky when wet. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -848,7 +848,7 @@
     },
     "cheese": {
       "name": "Wheel of Cheese",
-      "look": "A pressed raw-milk wheel, ready to age in the cellar into a wild cheese with its own rind.",
+      "look": "A pressed raw-milk wheel, ready to age into a wild cheese with its own rind.",
       "glyph": {
         "shape": "squash",
         "color": "#efe0a0",
@@ -882,7 +882,7 @@
     },
     "spring_water": {
       "name": "Bucket of Spring Water",
-      "look": "Cold, clear spring water. Drinking water. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "Cold, clear spring water. Drinking water. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -905,7 +905,7 @@
     },
     "vinegar": {
       "name": "Jug of Vinegar",
-      "look": "Yoshua's living cider vinegar: apple scraps, water and time, a cloudy mother floating in the jug. Wild acetic bacteria, nothing added.",
+      "look": "Yoshua's living cider vinegar: apple scraps, water, time, a cloudy mother floating in the jug.",
       "glyph": {
         "shape": "water",
         "color": "#c8a050"
@@ -969,14 +969,14 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. Juniper is kind and Bramble is not. Moth came with the house. The starter is older than Amiya. The compost will teach you everything. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about, because a book you have to find is a book you'll read. And don't do this alone. Do it with your best friend. — Y.\""
+            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. Juniper is kind and Bramble is not. Moth came with the house. The compost will teach you everything. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about; a book you have to find is a book you'll read. Don't do this alone. Do it with your best friend. — Y.\""
           }
         ]
       }
     },
     "ketchup": {
       "name": "Old Ketchup",
-      "look": "Ketchup from before: sugar, vinegar, preservatives you can't pronounce. It will outlast us all. Nothing in it is alive.",
+      "look": "Ketchup from before. It will outlast us all. Nothing in it is alive.",
       "glyph": {
         "shape": "water",
         "color": "#c8302a"
@@ -984,7 +984,7 @@
       "actions": {
         "eat": [
           {
-            "text": "A dot on your finger. It tastes exactly like the old world. {Friend} looks at you strangely. You feel strange.",
+            "text": "It tastes exactly like the old world. {Friend} looks at you strangely.",
             "do": [
               {
                 "take": "ketchup"
@@ -1001,7 +1001,7 @@
     },
     "loupe": {
       "name": "Keeper's Loupe",
-      "look": "A brass loupe on a faded ribbon, warm as if just set down. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE.",
+      "look": "A brass loupe, warm as if just set down. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE.",
       "glyph": {
         "shape": "thermo",
         "color": "#c8a040",
@@ -1010,7 +1010,7 @@
       "actions": {
         "use": [
           {
-            "text": "Your own hand through the loupe: ridges like plowed fields, something tiny moving in the furrows. You lower it quickly. Try something alive: compost, kraut, starter, milk, soil."
+            "text": "Your hand through the loupe: plowed ridges, something tiny moving in the furrows. Try something alive: compost, kraut, starter, milk, soil."
           }
         ]
       },
@@ -1056,7 +1056,7 @@
     },
     "flyer": {
       "name": "Egg Flyer",
-      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. A small child has added a crayon goat in the corner.",
+      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. A crayon goat in the corner.",
       "glyph": {
         "shape": "paper",
         "color": "#f4ecd0",
@@ -1066,7 +1066,7 @@
     "pig_manure": {
       "name": "Bucket of Pig Bedding",
       "size": 2,
-      "look": "Steaming pig-pen straw and manure: nitrogen and carbon together. For the compost bay. (Open to tip it out.) (Open it to tip it out.)",
+      "look": "Steaming pig-pen straw and manure: nitrogen and carbon together. For the compost bay. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -1093,7 +1093,7 @@
         "color": "#efe4cc",
         "color2": "#a89878"
       },
-      "look": "A bone whistle, carved by someone patient. On open ground, the land answers: paths you missed show themselves.",
+      "look": "A bone whistle. On open ground, the land answers: paths you missed show themselves.",
       "mystery": {
         "name": "Hollow Bone",
         "look": "Smooth, finger-long, bored through one end and notched. Someone patient made this.",
@@ -1106,7 +1106,7 @@
             "if": {
               "room": "land"
             },
-            "text": "A thin high note goes out over the pasture and comes back from every direction at once. For a moment you can see every path there is.",
+            "text": "A thin note goes out and comes back from every direction. For a moment you can see every path there is.",
             "do": [
               {
                 "reveal": "whistle"
@@ -1173,7 +1173,7 @@
         "color": "#8a8a90",
         "color2": "#e8e0d0"
       },
-      "look": "A white-veined gray stone. It gives back warmth when you need it, then takes a long while to gather more.",
+      "look": "A white-veined stone. It gives back warmth, then slowly gathers more.",
       "mystery": {
         "name": "Veined Stone",
         "look": "A white-veined gray stone, warmer than the spring it sat in. Warmer than your hand.",
@@ -1192,7 +1192,7 @@
             "text": "Cool for now. It gathers warmth slowly, like everything here."
           },
           {
-            "text": "Against your chest, warmth comes out of it, slow and deep, like a sunny wall at your back.",
+            "text": "Warmth comes out of it, slow and deep, like a sunny wall at your back.",
             "do": [
               {
                 "meter": {
@@ -1221,12 +1221,12 @@
       "mystery": {
         "name": "Humming Seed",
         "look": "A striped seed the size of a coin. Held to your ear, it hums.",
-        "reveal": "An old variety, carried hand to hand for generations. In good soil it gives more than it takes."
+        "reveal": "Carried hand to hand for generations. In good soil it gives more than it takes."
       },
       "on": {
         "beds": [
           {
-            "text": "You thumb it into the soft bed. By the time you straighten up, a green hook is through the soil. It's going to be enormous.",
+            "text": "You thumb it into the bed. By the time you straighten up, a green hook is through the soil.",
             "do": [
               {
                 "take": "humseed"
@@ -1247,7 +1247,7 @@
         ],
         "garlicbed": [
           {
-            "text": "You thumb it into the soft bed. By the time you straighten up, a green hook is through the soil. It's going to be enormous.",
+            "text": "You thumb it into the bed. By the time you straighten up, a green hook is through the soil.",
             "do": [
               {
                 "take": "humseed"
@@ -1268,7 +1268,7 @@
         ],
         "herbbed": [
           {
-            "text": "You thumb it into the soft bed. By the time you straighten up, a green hook is through the soil. It's going to be enormous.",
+            "text": "You thumb it into the bed. By the time you straighten up, a green hook is through the soil.",
             "do": [
               {
                 "take": "humseed"
@@ -1294,7 +1294,7 @@
             "if": {
               "room": "garden"
             },
-            "text": "You thumb it into the soft bed. By the time you straighten up, a green hook is through the soil. It's going to be enormous.",
+            "text": "You thumb it into the bed. By the time you straighten up, a green hook is through the soil.",
             "do": [
               {
                 "take": "humseed"
@@ -1320,7 +1320,7 @@
     },
     "backstrap": {
       "name": "Elk Backstrap",
-      "look": "Clean elk backstrap from Emma, wrapped in cloth. Iron, grass, something sweet. It wants to be cold.",
+      "look": "Elk backstrap from Emma, wrapped in cloth. It wants to be cold.",
       "glyph": {
         "shape": "scraps",
         "color": "#8a2a2a",
@@ -1358,7 +1358,7 @@
     },
     "nettles": {
       "name": "Stinging Nettles",
-      "look": "Stinging nettles. Food, medicine, and a plant path to cheese: simmered in a little water and strained, the green liquid sets milk.",
+      "look": "Stinging nettles. Simmered in a little water and strained, the green liquid sets milk.",
       "glyph": {
         "shape": "leaves",
         "color": "#4a7a2a",
@@ -1373,7 +1373,7 @@
                 "dairy"
               ]
             },
-            "text": "Nettles simmered in a little water until they wilt, then strained: a jar of nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd. Not as firm as animal rennet, but all from the land.",
+            "text": "Nettles simmered in a little water until they wilt, then strained: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd, softer than animal rennet.",
             "do": [
               {
                 "swap": [
@@ -1390,7 +1390,7 @@
             "text": "Nettles want a pot and a fire: the kitchen, or the dairy."
           }
         ],
-        "eat": "Raw? Only if you like a stinging tongue. Cooked, they're one of the best greens there is."
+        "eat": "Raw? Not unless you like a stinging tongue. Cook them."
       }
     },
     "nettle_rennet": {
@@ -1474,14 +1474,14 @@
         "herbs",
         "water_bucket"
       ],
-      "text": "The herbs want drying, or a hot kettle. Try the drying rack, or the cookstove."
+      "text": "The herbs want the drying rack, or a hot kettle."
     },
     {
       "items": [
         "honey",
         "dried_herbs"
       ],
-      "text": "A spoon of honey stirred into the dried herbs. Small luxuries matter in a hard year."
+      "text": "A spoon of honey into the dried herbs. Small luxuries matter."
     },
     {
       "tag": "fixes",

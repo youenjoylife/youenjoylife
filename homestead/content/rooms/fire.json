@@ -702,7 +702,7 @@
         80
       ],
       "actions": {
-        "look": "A notched cottonwood hearth board with blackened sockets, and a dry mullein stalk for a spindle. Spun between flat palms, pressing down, it grinds hot dust into the notch until it smolders into a coal.",
+        "look": "A notched cottonwood hearth board and a mullein spindle. Spun between flat palms, pressing down, it grinds hot dust into the notch until it smolders into a coal.",
         "take": [
           {
             "if": {
@@ -742,7 +742,7 @@
             "text": "A small, bright fire crackles in the ring."
           },
           {
-            "text": "Blackened stones, cold ash. A fire needs the hand drill for a coal, a tinder bundle to catch it, kindling to feed it, and your own two hands. Then Make, on the ring."
+            "text": "Cold ash. A fire needs the hand drill for a coal, a tinder bundle to catch it, kindling to feed it. Then Make, on the ring."
           }
         ],
         "make": [
@@ -794,7 +794,7 @@
                 }
               ]
             },
-            "text": "A coal in a nest flares for a few seconds, then it's gone, unless something feeds it. Kindling: thin dry sticks, pencil- to thumb-thick. There's a kindling box by the woodpile on the land."
+            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."
           },
           {
             "tag": "handdrill",
@@ -836,7 +836,7 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. You tip it into the nest and blow, soft, then steady. It glows, and bursts into flame. A tent of kindling over it, fed as it takes. Fire, from wood and your own two hands.",
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
@@ -937,7 +937,7 @@
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "A coal is easy. Catching it is the hard part. You need a tinder bundle: dry grass with cattail fluff at its heart. Both grow in the hills, up the deer trail."
+            "text": "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills."
           },
           {
             "text": "",
@@ -950,7 +950,7 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. You tip it into the nest and blow, soft, then steady. It glows, and bursts into flame. A tent of kindling over it, fed as it takes. Fire, from wood and your own two hands.",
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
@@ -1101,7 +1101,7 @@
                 }
               ]
             },
-            "text": "A coal in a nest flares for a few seconds, then it's gone, unless something feeds it. Kindling: thin dry sticks, pencil- to thumb-thick. There's a kindling box by the woodpile on the land.",
+            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile.",
             "with": "fire_plough"
           },
           {
@@ -1144,7 +1144,7 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. You tip it into the nest and blow, soft, then steady. It glows, and bursts into flame. A tent of kindling over it, fed as it takes. Fire, from wood and your own two hands.",
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
@@ -1248,7 +1248,7 @@
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "A coal is easy. Catching it is the hard part. You need a tinder bundle: dry grass with cattail fluff at its heart. Both grow in the hills, up the deer trail.",
+            "text": "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills.",
             "with": "fire_plough"
           },
           {
@@ -1262,7 +1262,7 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. You tip it into the nest and blow, soft, then steady. It glows, and bursts into flame. A tent of kindling over it, fed as it takes. Fire, from wood and your own two hands.",
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"

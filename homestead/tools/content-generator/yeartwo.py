@@ -18,7 +18,7 @@ TAG = 'yeartwo'
 
 cfg = load('config.json')
 cfg['introYearTwo'] = [
-  "A year has gone around. The town is still empty. Beside Gate Road, someone has added new cairns since last spring, balanced with the same care.",
+  "A year has gone around. The town is still empty. Beside Gate Road, someone has added new cairns, balanced with the same care.",
   "You follow them all day. You don't remember stacking any stones. You're almost sure.",
   "At evening the cairns end at a gate. The homestead has gone faded again, as if no one had ever lived it in.",
   "It's late spring. Whoever was here before left things for whoever came next.",
@@ -28,7 +28,7 @@ def ask(who, held, prompt, opts):
         {"text": t, "then": [{"text": "", "do": [{"believe": {"who": who, "held": held, "stance": st, "you": t}}]}]} for st, t in opts]}}
 E = [
   {"id": "y2_dawn", "tag": TAG, "if": {"all": [{"flag": "yearTwo"}, {"flag": "dawnDone"}, {"notFlag": "y2Journal"}]},
-   "text": "<span class=\"found\">✦</span> Beside Amiya's drawing, a newer notebook, soft from handling. The handwriting is almost familiar. It's about last year, the hail, the goats, and someone called {lastFriend}. <span class=\"dim\">(Notebook: A journal from last year)</span>",
+   "text": "<span class=\"found\">✦</span> Beside Amiya's drawing, a newer notebook in almost-familiar handwriting, about last year and someone called {lastFriend}. <span class=\"dim\">(Notebook: A journal from last year)</span>",
    "do": [{"set": "y2Journal"}]},
   {"id": "y2_delia", "tag": TAG, "if": {"all": [{"flag": "yearTwo"}, {"flag": "barnAwake"}, {"friend": True}, {"phase": "Early Summer"}]},
    "text": "{Friend} brings another Flatirons postcard from Delia. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",

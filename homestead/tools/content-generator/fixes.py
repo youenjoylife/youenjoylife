@@ -102,3 +102,23 @@ print('fixes: thread paths, dairy, buckets, barrel, starter, straw, words')
 gt = room('gate')
 hs(gt, 'hills')['rect'] = [0, 160, 1536, 140]
 put(gt)
+
+# milk: the clock starts when the pail is full, not before the milking, and the walk to the
+# dairy (and a stop or two) is fine. It still turns if it's really left.
+def walk(o, fn):
+    if isinstance(o, dict):
+        fn(o)
+        for v in o.values(): walk(v, fn)
+    elif isinstance(o, list):
+        for v in o: walk(v, fn)
+def mark_after_clock(o):
+    do = o.get('do')
+    if isinstance(do, list) and {"mark": "milkedAt"} in do and {"clock": 0.5} in do and {"swap": ["pail", "milk"]} in do:
+        do.remove({"mark": "milkedAt"}); do.insert(do.index({"clock": 0.5}) + 1, {"mark": "milkedAt"})
+bn = room('barn'); walk(bn, mark_after_clock); put(bn)
+dy = room('dairy')
+for u in hs(dy, 'cooler')['actions']['use']:
+    if u.get('with') == 'milk' and u.get('if') in ({"elapsed": ["milkedAt", 1]}, {"elapsed": ["milkedAt", 2]}):
+        u['if'] = {"elapsed": ["milkedAt", 2]}
+        u['text'] = "It sat warm too long, and it's turned. Milk wants the cold right after milking."
+put(dy)

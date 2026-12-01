@@ -49,7 +49,7 @@ l = room('land')
 l['hotspots'] = [h for h in l['hotspots'] if h.get('tag') != TAG]
 l['hotspots'].append({"tag": TAG, "id": "prints", "name": "Footprints in the Dew", "rect": [1230, 600, 170, 90], "if": {"act": 2},
   "art": [{"raw": "".join(f'<ellipse cx="{1250 + i * 26}" cy="{680 - i * 12}" rx="5" ry="9" fill="#e8f0f0" opacity=".7" transform="rotate(-30 {1250 + i * 26} {680 - i * 12})"/>' for i in range(6))}],
-  "actions": {"look": {"text": "Bare footprints in the dew, long and narrow, crossing the north field where the figure stood. In the middle they stop. Not at a fence or a tree. They just stop, as if whoever made them stepped up onto something that wasn't there.", "do": [{"set": "sawPrints"}, {"evo": 2}]},
+  "actions": {"look": {"text": "Bare footprints in the dew cross the north field where the figure stood. In the middle they stop, as if whoever made them stepped up onto something that wasn't there.", "do": [{"set": "sawPrints"}, {"evo": 2}]},
     "stay": {"text": "You stand where the prints stop. The air is warmer than it should be, and smells faintly of bread.", "do": [{"evo": 1}]}}})
 put(l)
 
@@ -59,7 +59,7 @@ sk = {k: v for k, v in sk.items() if v.get('tag') != TAG}
 sk['v_delia2'] = {"tag": TAG, "part": "Voices", "source": "voice", "title": "Delia's last Tuesday", "hand": "One person's account of the family. Not the truth; theirs.", "text": [
   "I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.",
   "Three of them walked up into it, the little one in the middle holding both their hands, the gray cat trotting behind. The cat came back down. They didn't.",
-  "My truck radio had been dead since the outage. It said one word, clear as church: <i>everywhere</i>. Then it was dusk again, and I drove home and didn't tell my husband. Make of it what you want. I've been making something of it for a year."]}
+  "My truck radio had been dead since the outage. It said one word, clear as church: <i>everywhere</i>. Then it was dusk again. I didn't tell my husband. Make of it what you want. I've been making something of it for a year."]}
 # 9. the calendar's last page, rewritten toward the door (a draft, like every family page)
 sk['page_last']['text'] = [
   "\"This was never a hideout. It's a school. We built it so we could learn to leave.",
@@ -84,7 +84,7 @@ E = [
   {"id": "storesWarn2", "tag": TAG, "if": {"all": [{"flag": "barnAwake"}, {"friend": True}, {"phase": "Early Fall"}]}, "do": [{"storesCheck": True}]},
   # year two: someone saw last year's pair walk into the light
   {"id": "y2_hal", "tag": TAG, "room": "hills", "if": {"all": [{"flag": "yearTwo"}, {"pastEnding": "through"}, {"phase": "High Summer"}]},
-   "text": "Old Hal is on the ridge again, leaning on a post that isn't there. \"Last fall,\" he says, not turning, \"I saw two of 'em walk up into that light. Same as the family.\" He looks at you a long time. \"Huh,\" he says. And he's gone.",
+   "text": "Old Hal is on the ridge again. \"Last fall,\" he says, not turning, \"I saw two of 'em walk up into that light. Same as the family.\" He looks at you a long time. \"Huh.\" And he's gone.",
    "do": [{"evo": 2}]},
 ]
 ids = {e['id'] for e in E}
@@ -106,8 +106,8 @@ save('config.json', cfg)
 # 8. under the hill: your own year, drawn before you came; the five hollows over the door
 u = room('underhill')
 walls = next(h for h in u['hotspots'] if h['id'] == 'walls')
-prepend(walls, 'look', {"text": "Goats, the pile with a door in it, the fire circle, the tall man in the long coat, with lines in his hand between. Lower down, newer crayon in the same child's hand: {wallYou}. Dated in the corner: the spring before you came.", "do": [{"skill": "page_noone"}, {"set": "sawYourself"}, {"evo": 3}]})
+prepend(walls, 'look', {"text": "Goats, the pile with a door in it, the tall man in the long coat. Lower down, newer crayon in the same child's hand: {wallYou}. Dated the spring before you came.", "do": [{"skill": "page_noone"}, {"set": "sawYourself"}, {"evo": 3}]})
 lintel = next(h for h in u['hotspots'] if h['id'] == 'lintel')
-prepend(lintel, 'look', {"text": "Over the low door, five thumb-sized hollows in the clay, each with a crayon mark: a hand, a circle, an eye, an open palm, a dot inside a ring. The ones you've learned are warm. Underneath, scratched with a nail, his hand again.", "do": [{"skill": "page_wave"}, {"set": "sawHollows"}]})
+prepend(lintel, 'look', {"text": "Over the low door, five hollows in the clay, each with a crayon mark: a hand, a circle, an eye, an open palm, a dot inside a ring. The ones you've learned are warm. Underneath, scratched with a nail, his hand again.", "do": [{"skill": "page_wave"}, {"set": "sawHollows"}]})
 put(u)
 print('spine: beats placed, Delia again, stores warnings, the five hollows')

@@ -1,7 +1,7 @@
 {
   "id": "kitchen",
   "name": "The Kitchen",
-  "first": "The house is cold and gray with dusk: earth walls, a deep window, a long table. A few things catch the last light. A cold black cookstove. A woodbox. A tin matchbox on the shelf. And a gray cat on the woodbox, who opens one eye at you and closes it.",
+  "first": "The house is cold and gray with dusk. A few things catch the last light: a cold black cookstove, a woodbox, a tin matchbox on the shelf, and a gray cat who opens one eye at you and closes it.",
   "desc": [
     {
       "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."
@@ -3294,7 +3294,7 @@
   "onLeave": [],
   "hint": [
     {
-      "text": "Embers alone won't catch in a cold firebox. It wants dry split wood, and the woodbox has only kindling. The seasoned woodpile is by the pond.",
+      "text": "Embers won't catch a cold firebox alone. It wants dry split wood, from the seasoned woodpile by the pond.",
       "if": {
         "all": [
           {

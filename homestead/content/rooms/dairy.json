@@ -668,10 +668,10 @@
             "if": {
               "elapsed": [
                 "milkedAt",
-                1
+                2
               ]
             },
-            "text": "It sat warm too long and turned. Milk has to be cooled right after milking.",
+            "text": "It sat warm too long, and it's turned. Milk wants the cold right after milking.",
             "do": [
               {
                 "swap": [

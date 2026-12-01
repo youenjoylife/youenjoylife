@@ -35,9 +35,8 @@ function newState() {
   const years = pastYears();
   cycle = Math.max(cycle, years.length);
   const past = years.length ? years[years.length - 1] : null;
-  const flags = cycle ? { secondCycle: true } : {};
-  if (past) flags.yearTwo = true;
-  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle, seed: Math.floor(Math.random() * 1e9), ripples: [], past };
+  const flags = {}; // one year is the whole game: every playthrough is the first year
+  return { room: c.start, inv: [], flags, counts: {}, marks: {}, meters, tick: 0, season: 0, friend: null, skills: [], seen: {}, log: [], ended: false, evo: 0, act: 1, cycle: 0, seed: Math.floor(Math.random() * 1e9), ripples: [], past: null };
 }
 const cfg = () => G.C.config;
 /* ---------------- years ----------------
@@ -52,7 +51,7 @@ function storesCheck() {
   if (!short.length && S.flags.winterFireLaid) { say('{Friend} walks the place with you at dusk, counting under their breath, and then just smiles. "We\'re going to make it."'); return; }
   const lines = short.map(([k]) => words[k]).filter(Boolean);
   if (!S.flags.winterFireLaid) lines.push('And there\'s no winter fire laid in the cookstove yet.');
-  say(`<span class="warn">{Friend} stands in the cellar doorway at dusk, counting. "${lines.join(' ')}"</span> <span class="dim">(The first frost comes at the end of Early Fall.)</span>`);
+  say(`<span class="warn">{Friend} stands in the cellar doorway at dusk, counting. "${lines.join(' ')}"</span> <span class="dim">(The frost will come when the house is ready for it.)</span>`);
 }
 function archiveYear(title, endingId) {
   if (!G.S || G.S.archived) return;
@@ -75,8 +74,14 @@ function moonPhase(d = new Date()) {
   return p < 0 ? p + 1 : p;
 }
 const phases = () => cfg().phases;
-function phaseIndex(t = G.S.tick) { return Math.min(phases().length - 1, Math.floor(t / cfg().ticksPerPhase)); }
-function phaseName(t) { return phases()[phaseIndex(t)]; }
+/* The season is where you are in the year's work, not a clock. Each season turns when what it
+   asks of you is done (config.seasonGates), and the next season's work opens. */
+function phaseIndex() {
+  const S = G.S; if (!S) return 0;
+  if (S.season === undefined) S.season = Math.min(phases().length - 1, Math.floor((S.tick || 0) / cfg().ticksPerPhase));
+  return Math.min(phases().length - 1, S.season);
+}
+function phaseName() { return phases()[phaseIndex()]; }
 function phaseIdx(name) { const i = phases().indexOf(name); if (i < 0) console.warn('Unknown phase', name); return i; }
 function frostTick() { return (phases().length - 1) * cfg().ticksPerPhase; }
 
@@ -328,26 +333,17 @@ function learn(id) {
 }
 function advance(n) {
   const S = G.S;
-  const before = phaseIndex();
-  S.tick = Math.min(frostTick(), S.tick + n);
-  const after = phaseIndex();
-  if (after > before) {
-    for (let p = before + 1; p <= after; p++) {
-      const t = (cfg().phaseText || [])[p];
-      say(`<span class="phase">The season turns: ${phases()[p]}.</span>${t ? ' ' + t : ''}`);
-      if (typeof sfx === 'function') sfx('phase');
-    }
-  }
+  S.tick = (S.tick || 0) + n; // days pass for things that take time: a pile heating, seedlings hardening
   // Presence falls from hoarding: carrying too much as the days go by.
   if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
-  if (S.tick >= frostTick() && !S.ended) {
-    if ((S.act || 1) >= 4 && !S.flags.outsideClock) {
-      // Unfolder and beyond: the season clock lets go of you, once. The next frost is the real one.
-      S.tick = frostTick() - cfg().ticksPerPhase * 1.5;
-      say('<span class="phase">The frost comes, silver on everything... and then, somehow, it is late summer again, warm and slow.</span> The year has folded back on itself, once. It will not fold again. Whatever you came here to learn, learn it now.');
-      S.flags.outsideClock = true;
-    } else { S.ended = true; G.ui.overlay = { kind: 'end' }; }
-  }
+}
+function checkSeason() {
+  const S = G.S; const idx = phaseIndex(); const gates = cfg().seasonGates || [];
+  if (S.ended || idx >= phases().length - 1 || !gates[idx] || !test(gates[idx])) return;
+  S.season = idx + 1; S.marks['season' + S.season] = S.tick;
+  const t = (cfg().phaseText || [])[S.season];
+  say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
+  if (typeof sfx === 'function') sfx('phase');
 }
 
 /* ---------------- evolution: the five Acts ---------------- */
@@ -595,6 +591,7 @@ function checkEvents() {
 function finish() {
   if (G.S && !G.ui.overlay && !G.ui.choice && G.paceTick) noticeMore();
   G.paceTick = false;
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }

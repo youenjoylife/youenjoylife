@@ -27,7 +27,7 @@
     "Long, hot days. Thunderheads over the peaks. Hail weather.",
     "Cooling nights. Everything ripening is racing to finish.",
     "Early October is near. The soil cools. Garlic weather, and time to bring everything in.",
-    "The first hard frost. Whatever isn't in belongs to winter."
+    "Everything you needed is in."
   ],
   "ticksPerPhase": 10,
   "daysPerTick": 3,
@@ -6186,6 +6186,22 @@
           "mark": "fallBegan"
         }
       ]
+    },
+    {
+      "id": "frostFinale",
+      "tag": "pacing",
+      "if": {
+        "phase": "First Frost"
+      },
+      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. {Friend} is already pulling on their coat. \"It's time,\" they say. \"The circle.\"",
+      "do": [
+        {
+          "act": 5
+        },
+        {
+          "set": "frostCame"
+        }
+      ]
     }
   ],
   "verbs": [
@@ -7497,7 +7513,7 @@
   "endingList": [
     {
       "id": "through",
-      "title": "Everywhere",
+      "title": "",
       "art": [
         {
           "rect": [
@@ -7523,12 +7539,12 @@
           "fill": "#c8d8a0"
         }
       ],
-      "final": "\"This book has no ending, for life is not a line but a holographic circle.\"",
       "text": [
-        "You and {friend} walk up the hill into the light from the child's drawing. It doesn't feel like leaving. It feels like the moment before you remember a word.",
-        "Behind you, the homestead hums. Ahead, three figures turn and wave: a tall man, a woman, a small girl with a crayon behind her ear.",
-        "\"We are not going anywhere,\" she says. \"We are going everywhere.\""
-      ]
+        "You step into the light.",
+        "White. Warm. No sound at all, and then every sound at once.",
+        "And then nothing you have words for."
+      ],
+      "white": true
     },
     {
       "id": "stay",
@@ -12173,5 +12189,64 @@
     "II. Feed the Land First",
     "III. Fire and Bread",
     "IV. Raw and Wild"
+  ],
+  "seasonGates": [
+    {
+      "all": [
+        {
+          "flag": "stoveLit"
+        },
+        {
+          "flag": "barnAwake"
+        },
+        {
+          "flag": "bedsAmended"
+        }
+      ]
+    },
+    {
+      "flag": "tomatoesPlanted"
+    },
+    {
+      "all": [
+        {
+          "flag": "hailDone"
+        },
+        {
+          "flag": "tracksRead"
+        }
+      ]
+    },
+    {
+      "flag": "tomatoesPicked"
+    },
+    {
+      "all": [
+        {
+          "flag": "winterFireLaid"
+        },
+        {
+          "meter": [
+            "food",
+            ">=",
+            6
+          ]
+        },
+        {
+          "meter": [
+            "water",
+            ">=",
+            4
+          ]
+        },
+        {
+          "meter": [
+            "warmth",
+            ">=",
+            4
+          ]
+        }
+      ]
+    }
   ]
 }

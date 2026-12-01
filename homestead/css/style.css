@@ -698,3 +698,15 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .quest-more { margin: 8px 0; }
 /* "You notice…": a place showing itself a little at a time */
 #text .notice { font-style: italic; color: var(--ochre, #b9832f); }
+/* the end: white light */
+#overlay .whiteout { position: fixed; inset: 0; z-index: 80; background: #fffdf6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; animation: wfade 4s ease forwards; }
+#overlay .whiteout p { font-family: var(--font-display, serif); font-size: clamp(18px, 2.6vw, 28px); color: #8a7a5a; max-width: 30ch; margin: 0; opacity: 0; animation: wline 3.2s ease var(--d) forwards; }
+#overlay .whiteout .w-end { font-size: clamp(14px, 1.6vw, 18px); letter-spacing: .3em; text-transform: uppercase; color: #c8b890; animation: wlast 4s ease var(--d) forwards; }
+#overlay .whiteout .w-again { margin-top: 40px; background: none; border: 1px solid #e8dcc0; color: #b8a880; border-radius: 999px; padding: 8px 18px; font: inherit; opacity: 0; animation: wlast 3s ease var(--d) forwards; }
+@keyframes wfade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wline { 0% { opacity: 0; } 25% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes wlast { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #overlay .whiteout, #overlay .whiteout p, #overlay .whiteout .w-end, #overlay .whiteout .w-again { animation: none; opacity: 1; } }
+#overlay .whiteout p { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(30ch, 86vw); }
+#overlay .whiteout .w-again { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); margin: 0; }
+@media (prefers-reduced-motion: reduce) { #overlay .whiteout p { position: static; transform: none; } #overlay .whiteout .w-again { position: static; transform: none; } }

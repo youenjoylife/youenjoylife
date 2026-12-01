@@ -126,7 +126,18 @@ Script order matters, because some scripts replace what others wrote: `hints.py`
 
 ## One year, a little at a time
 
-The whole story fits in one year (`pacing.py`). Each Act arrives with its season if you haven't reached it sooner: Act 2 by Early Summer, Act 3 by High Summer, Act 4 by Late Summer, Act 5 in Early Fall. A season is 10 steps of 3 days, about 150 days to the first frost, and the winter targets are 6 food, 4 water, 4 warmth. In Act 4 or later the year folds back once at the frost (one strange echo of late summer), then the next frost is the real end.
+The game is one year, from the gate in late spring to the first frost, and every playthrough is that first year.
+
+**The season follows your work, not a clock** (`checkSeason` in engine.js, `seasonGates` in `pacing.py`). Each season turns when its work is done, and that opens the next season's work:
+- Late Spring to Early Summer: fire in the stove, the barn awake, the beds fed with compost.
+- Early Summer to High Summer: the tomatoes planted (after the last frost).
+- High Summer to Late Summer: the hail weathered, and you've met the river.
+- Late Summer to Early Fall: the tomatoes picked.
+- Early Fall to First Frost: the winter fire laid and the stores in (6 food, 4 water, 4 warmth).
+
+Days still pass with what you do (piles heat, seedlings harden), and the clock shows the day, but nothing runs out. The Acts arrive with the seasons if you haven't reached them sooner (Act 2 by Early Summer, Act 3 by High Summer, Act 4 by Late Summer, Act 5 in Early Fall). First Frost isn't a season you live in; it's the end of the year.
+
+**The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can step into the light, or stay and tend. Stepping in is white light, a few words, and "The end." It never says what happened to you.
 
 Places show themselves a little at a time (`paced` and `noticeMore` in engine.js): a few things at first, then one or two more with each thing you do there ("You notice the flour bin and the hand mill."), useful things before scenery. Things that appear because of the story show at once. Automated tests skip this (as they skip typing and hands-on skills) unless `window.HG_PACE` is set.
 

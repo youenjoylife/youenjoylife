@@ -717,15 +717,11 @@ function hintFor(v) {
 }
 
 function seasonClock() {
-  const p = phases();
-  const t = G.S.tick, tpp = cfg().ticksPerPhase;
-  const total = (p.length - 1) * tpp;
-  const frac = Math.min(1, t / total);
-  const idx = phaseIndex();
-  const days = Math.max(0, Math.round((total - t) * (cfg().daysPerTick || 1)));
+  const p = phases(); const idx = phaseIndex(); const n = p.length - 1;
   const segs = p.slice(0, -1).map((name, i) => `<div class="seg${i < idx ? ' past' : i === idx ? ' now' : ''}" style="--c:${cfg().phaseTints[i]}"><span>${name}</span></div>`).join('');
-  return `<div class="clock-head"><b>${p[idx]}</b><span>${idx === p.length - 1 ? 'Frost is here' : `about ${days} days to first frost`}</span></div>
-    <div class="clock-bar">${segs}<div class="needle" style="left:${(frac * 100).toFixed(1)}%"></div></div>`;
+  const day = Math.max(1, Math.round((G.S.tick || 0) * (cfg().daysPerTick || 1)) + 1);
+  return `<div class="clock-head"><b>${idx === n ? 'First frost' : p[idx]}</b><span>${idx === n ? 'The year is done' : 'Day ' + day}</span></div>
+    <div class="clock-bar">${segs}<div class="needle" style="left:${(Math.min(idx, n) / n * 100 + (idx < n ? 100 / n / 2 : 0)).toFixed(1)}%"></div></div>`;
 }
 
 /* ---------- small hand-drawn glyphs ---------- */
@@ -788,6 +784,11 @@ function renderOverlay() {
     const end = (o.ending && (c.endingList || []).find((x) => x.id === o.ending)) || (c.endingList || []).find((x) => !x.id && test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
     archiveYear(end.title, o.ending || (e.won ? 'win' : 'lose'));
+    if (end.white) {
+      // white light, and no answers
+      ov.innerHTML = `<div class="whiteout" role="dialog" aria-label="The end">${end.text.map((p, i) => `<p style="--d:${2 + i * 3.2}s">${fill(p)}</p>`).join('')}<p class="w-end" style="--d:${3 + end.text.length * 3.2 + 2}s">The end.</p><button class="w-again" id="b-new" style="--d:${3 + end.text.length * 3.2 + 6}s">Start again at the gate</button></div>`;
+      return;
+    }
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
@@ -878,8 +879,8 @@ function renderTitle() {
     <div class="t-top"><p class="t-kicker">${years ? `Year ${years + 1}` : 'A story in six seasons'}</p><h1>${esc(c.title)}</h1>
       <p class="t-lines">${lines.map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join(' ')}</p></div>
     <div class="t-bottom">
-      <button class="big t-go" id="b-start">${saved && saved.started ? 'Begin a new year' : 'Walk up to the gate'}</button>
-      <div class="t-row">${saved && saved.started ? `<button class="t-link" id="b-continue">Continue · ${esc(phaseNameOf(saved.tick))}</button>` : ''}<button class="t-link" id="b-help">How to play</button></div>
+      <button class="big t-go" id="b-start">${saved && saved.started ? 'Start again at the gate' : 'Walk up to the gate'}</button>
+      <div class="t-row">${saved && saved.started ? `<button class="t-link" id="b-continue">Continue · ${esc(phases()[Math.min(phases().length - 1, saved.season !== undefined ? saved.season : Math.floor(saved.tick / cfg().ticksPerPhase))])}</button>` : ''}<button class="t-link" id="b-help">How to play</button></div>
       <p class="t-fine">${esc(c.credit)}</p>
     </div>`;
   if (!TITLE.wired) {

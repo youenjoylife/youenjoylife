@@ -852,7 +852,7 @@
       ],
       "actions": {
         "look": {
-          "text": "In the light, a tall man, a woman, a small girl with a crayon behind her ear. Not calling. Just glad you came.",
+          "text": "Light like noon, standing up out of the ground. Inside it, shapes that might be a tall man, a woman, a small girl. Or might only be the light. It hums the chord you've heard all year: the pile, the brine, the bread, the goats.",
           "do": [
             {
               "skill": [
@@ -878,10 +878,10 @@
           "do": [
             {
               "choice": {
-                "prompt": "The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
+                "prompt": "Everything you learned this year was the code. The door has been here the whole time. What do you do?",
                 "options": [
                   {
-                    "text": "Step through, together.",
+                    "text": "Step into the light.",
                     "then": [
                       {
                         "text": "",
@@ -936,10 +936,10 @@
           "do": [
             {
               "choice": {
-                "prompt": "The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
+                "prompt": "Everything you learned this year was the code. The door has been here the whole time. What do you do?",
                 "options": [
                   {
-                    "text": "Step through, together.",
+                    "text": "Step into the light.",
                     "then": [
                       {
                         "text": "",

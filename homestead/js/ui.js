@@ -788,7 +788,7 @@ function renderOverlay() {
     archiveYear(end.title, o.ending || (e.won ? 'win' : 'lose'));
     if (end.white) {
       // white light, and no answers
-      ov.innerHTML = `<div class="whiteout" role="dialog" aria-label="The end">${end.text.map((p, i) => `<p style="--d:${2 + i * 3.2}s">${fill(p)}</p>`).join('')}<p class="w-end" style="--d:${3 + end.text.length * 3.2 + 2}s">The end.</p><button class="w-again" id="b-new" style="--d:${3 + end.text.length * 3.2 + 6}s">Start again at the gate</button></div>`;
+      ov.innerHTML = `<div class="whiteout${end.holo ? ' holo' : ''}" role="dialog" aria-label="The end">${end.holo ? `<div class="holo-field" aria-hidden="true">${($('#paintimg') || {}).src ? `<img class="holo-a" src="${$('#paintimg').src}" alt=""><img class="holo-b" src="${$('#paintimg').src}" alt="">` : ''}<div class="holo-glow"></div></div>` : ''}${end.text.map((p, i) => `<p style="--d:${2 + i * 4.2}s">${fill(p)}</p>`).join('')}<p class="w-end" style="--d:${3 + end.text.length * 4.2 + 2}s">The end.</p><button class="w-again" id="b-new" style="--d:${3 + end.text.length * 4.2 + 6}s">Start again at the gate</button></div>`;
       return;
     }
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}

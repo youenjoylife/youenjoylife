@@ -843,7 +843,7 @@
     },
     {
       "id": "light",
-      "name": "The Light",
+      "name": "The Fold",
       "rect": [
         578,
         340,
@@ -852,7 +852,7 @@
       ],
       "actions": {
         "look": {
-          "text": "Light like noon, standing up out of the ground. Inside it, shapes that might be a tall man, a woman, a small girl. Or might only be the light. It hums the chord you've heard all year: the pile, the brine, the bread, the goats.",
+          "text": "Not light, exactly. A place where the air is folded, shimmering like heat, like the inside of a soap bubble. Deep in it, every place you tended, small and bright, each inside the next. And shapes that might be a tall man, a woman, a small girl. Or might only be the shimmer.",
           "do": [
             {
               "skill": [
@@ -881,7 +881,7 @@
                 "prompt": "Everything you learned this year was the code. The door has been here the whole time. What do you do?",
                 "options": [
                   {
-                    "text": "Step into the light.",
+                    "text": "Let go, and go in.",
                     "then": [
                       {
                         "text": "",
@@ -939,7 +939,7 @@
                 "prompt": "Everything you learned this year was the code. The door has been here the whole time. What do you do?",
                 "options": [
                   {
-                    "text": "Step into the light.",
+                    "text": "Let go, and go in.",
                     "then": [
                       {
                         "text": "",

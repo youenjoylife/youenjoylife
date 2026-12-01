@@ -79,7 +79,8 @@ save('config.json', cfg)
 # ---------------------------------------------------------------- the end: white light, and no answers
 ci = json.load(open(os.path.join(C, 'rooms', 'circle.json')))
 light = next(h for h in ci['hotspots'] if h['id'] == 'light')
-light['actions']['look'] = {"text": "Light like noon, standing up out of the ground. Inside it, shapes that might be a tall man, a woman, a small girl. Or might only be the light. It hums the chord you've heard all year: the pile, the brine, the bread, the goats.", "do": [{"skill": ["page_door", "page_everywhere"]}]}
+light['name'] = "The Fold"
+light['actions']['look'] = {"text": "Not light, exactly. A place where the air is folded, shimmering like heat, like the inside of a soap bubble. Deep in it, every place you tended, small and bright, each inside the next. And shapes that might be a tall man, a woman, a small girl. Or might only be the shimmer.", "do": [{"skill": ["page_door", "page_everywhere"]}]}
 PROMPT = "Everything you learned this year was the code. The door has been here the whole time. What do you do?"
 for verb in ('stay', 'open'):
     rules = light['actions'][verb]
@@ -90,13 +91,18 @@ for verb in ('stay', 'open'):
             if not ch: continue
             ch['prompt'] = PROMPT
             for o in ch['options']:
-                if o['text'].startswith('Step'): o['text'] = 'Step into the light.'
+                if o['text'].startswith(('Step', 'Let go')): o['text'] = 'Let go, and go in.'
 json.dump(ci, open(os.path.join(C, 'rooms', 'circle.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'rooms', 'circle.json'), 'a').write('\n')
 cfg = load('config.json')
 th = next(e for e in cfg['endingList'] if e.get('id') == 'through')
 th['title'] = ''
 th['white'] = True
-th['text'] = ["You step into the light.", "White. Warm. No sound at all, and then every sound at once.", "A hand in yours, or the memory of one.", "And then nothing you have words for."]
+th['holo'] = True
+th['text'] = ["The circle turns inside out.",
+              "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
+              "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
+              "A hand in yours, or the memory of one.",
+              "And then nothing you have words for."]
 th.pop('final', None)
 save('config.json', cfg)
 print('pacing: the white-light ending')

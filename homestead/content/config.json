@@ -2074,7 +2074,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">At the far end of the north field</span>, a figure in a long coat stands very still. It raises one hand. You blink, and the field is only a field. {Friend} saw it too. Neither of you says so.",
+      "text": "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
       "do": [
         {
           "act": 2
@@ -2372,7 +2372,7 @@
       "if": {
         "act": 4
       },
-      "text": "The long-coated figure walks beside you along the ditch, like heat over a road. When you turn, there's only the water, and {friend} smiling strangely.",
+      "text": "Along the ditch you have the feeling someone is keeping pace with you on the far bank, like heat over a road. When you turn, there's only the water, and {friend} smiling strangely.",
       "do": [
         {
           "evo": 1
@@ -2989,7 +2989,7 @@
           }
         ]
       },
-      "text": "On the ridge, where nobody was, an old man in a sweat-stained hat leans on a post that isn't there. He talks as if you'd asked him something. The grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
+      "text": "On the ridge the wind drops all at once. Close by, an old man's voice, talking as if you'd asked him something. You turn: a fence post, a hat-shaped shadow on the grass, nothing else. The voice goes on a while anyway. <span class=\"found\">✦ A voice: Hal.</span>",
       "do": [
         {
           "set": "echo_hal"
@@ -3089,7 +3089,7 @@
           }
         ]
       },
-      "text": "Dusk. Someone young pokes the fire-circle coals with a stick. The coals don't move. They look at you the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
       "do": [
         {
           "set": "echo_wren"
@@ -3279,7 +3279,7 @@
           }
         ]
       },
-      "text": "Late at night, a man at the long table: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a 1955 calendar. Then not. <span class=\"found\">✦ A voice: Walt.</span>",
+      "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span>",
       "do": [
         {
           "set": "echo_walt"
@@ -7610,12 +7610,14 @@
         }
       ],
       "text": [
-        "You step into the light.",
-        "White. Warm. No sound at all, and then every sound at once.",
+        "The circle turns inside out.",
+        "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
+        "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
         "A hand in yours, or the memory of one.",
         "And then nothing you have words for."
       ],
-      "white": true
+      "white": true,
+      "holo": true
     },
     {
       "id": "stay",

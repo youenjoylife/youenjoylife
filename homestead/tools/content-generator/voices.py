@@ -158,13 +158,13 @@ E += [
      ("doubt", "Rules exist for reasons. Ignoring three notices isn't nothing."),
      ("open", "The county saw paperwork. The family saw a home. Both are real.")])]},
   {"id": "vo_hal", "tag": TAG, "room": "hills", "if": {"all": [{"flag": "barnAwake"}, {"phase": "High Summer"}]},
-   "text": "On the ridge, where nobody was, an old man in a sweat-stained hat leans on a post that isn't there. He talks as if you'd asked him something. The grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
+   "text": "On the ridge the wind drops all at once. Close by, an old man's voice, talking as if you'd asked him something. You turn: a fence post, a hat-shaped shadow on the grass, nothing else. The voice goes on a while anyway. <span class=\"found\">✦ A voice: Hal.</span>",
    "do": [{"set": "echo_hal"}, {"skill": "v_hal"}, {"inc": "voices"}, ask("Hal, the neighbor", "Faith or foolishness. What do you make of it?", [
      ("trust", "Faith. They'd prepared for exactly this."),
      ("doubt", "Foolishness. Staying up here with a child was a gamble."),
      ("open", "From the outside, faith and foolishness look the same.")], after=[{"unset": "echo_hal"}])]},
   {"id": "vo_wren", "tag": TAG, "room": "fire", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Late Summer"}]},
-   "text": "Dusk. Someone young pokes the fire-circle coals with a stick. The coals don't move. They look at you the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+   "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
    "do": [{"set": "echo_wren"}, {"skill": "v_wren"}, {"inc": "voices"}, ask("Wren, who stayed one summer", "\"A cult of compost, maybe.\" What do you make of it?", [
      ("trust", "Nobody kept Wren there. That's not a cult; that's a home."),
      ("doubt", "Someone who talks for hours about the land speaking can pull people in."),
@@ -176,7 +176,7 @@ E += [
      ("doubt", "They have a point. \"The answer is in you\" can be a way to dodge responsibility."),
      ("open", "Some people need a shovel. Some need a map. Both are fair.")])]},
   {"id": "vo_walt", "tag": TAG, "room": "kitchen", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Early Fall"}]},
-   "text": "Late at night, a man at the long table: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a 1955 calendar. Then not. <span class=\"found\">✦ A voice: Walt.</span>",
+   "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span>",
    "do": [{"set": "echo_walt"}, {"skill": "v_walt"}, {"inc": "voices"}, ask("Walt, who farmed here before", "\"Listen to the person who wants to stay.\" What do you make of it?", [
      ("trust", "The family stayed when it was hard. Maybe that's the whole thing."),
      ("doubt", "Staying isn't always wise. Walt might have saved his family by leaving."),
@@ -202,8 +202,8 @@ ECHO = {'hills': ('echo_hal', 1180, 610, 0.78, {"coat": "#7a6a50", "hat": "brim"
 for rid, (flag, x, y, s, look) in ECHO.items():
     p = os.path.join(C, 'rooms', f'{rid}.json'); r = json.load(open(p))
     fig = {"tag": TAG, "if": {"flag": flag}, "group": [
-        {"brush": "glow", "x": x, "y": y - 140 * s, "r": 220 * s, "color": "#eef4ff", "o": 0.5, "id": "echo" + rid},
-        {"group": [dict({"brush": "person", "x": x, "y": y, "s": s, "seed": 3}, **look)], "opacity": 0.5}]}
+        {"brush": "glow", "x": x, "y": y - 140 * s, "r": 220 * s, "color": "#eef4ff", "o": 0.16, "id": "echo" + rid},
+        {"group": [dict({"brush": "person", "x": x, "y": y, "s": s, "seed": 3}, **look)], "opacity": 0.12}]}
     # replace in place, so re-runs keep the figure at the same layer
     at = next((i for i, a in enumerate(r['art']) if a.get('tag') == TAG), None)
     rest = [a for a in r['art'] if a.get('tag') != TAG]

@@ -367,3 +367,14 @@ cfg['events'] = [e for e in cfg['events'] if e['id'] not in ids] + E
 th = next(e for e in cfg['endingList'] if e.get('id') == 'through')
 save('config.json', cfg)
 print('fixes: round 7')
+
+# ---------------------------------------------------------------- round 8: felt more than shown
+cfg = load('config.json')
+FELT = {
+  'act2': "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
+  'figureWalks': "Along the ditch you have the feeling someone is keeping pace with you on the far bank, like heat over a road. When you turn, there's only the water, and {friend} smiling strangely.",
+}
+for e in cfg['events']:
+    if e['id'] in FELT: e['text'] = FELT[e['id']]
+save('config.json', cfg)
+print('fixes: round 8')

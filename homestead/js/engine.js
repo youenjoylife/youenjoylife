@@ -806,5 +806,14 @@ function save() {
   try { localStorage.setItem(cfg().saveKey, JSON.stringify(G.S)); G.savedAt = Date.now(); } catch (e) { /* storage blocked */ }
 }
 function loadSave() {
-  try { const t = localStorage.getItem(cfg().saveKey); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+  try { const t = localStorage.getItem(cfg().saveKey); if (t) return JSON.parse(t); } catch (e) { /* storage blocked */ }
+  return midwaySave();
+}
+// A build can carry a prepared mid-year save (window.HG_MIDSAVE), for playing from the middle of the year.
+function midwaySave() {
+  if (typeof window === 'undefined' || !window.HG_MIDSAVE) return null;
+  const S = JSON.parse(JSON.stringify(window.HG_MIDSAVE));
+  S.rev = {}; // places you've been show everything they had
+  Object.keys(S.seen || {}).forEach((rid) => { const r = G.C.rooms[rid]; if (r) S.rev[rid] = (r.hotspots || []).map((h) => h.id); });
+  return S;
 }

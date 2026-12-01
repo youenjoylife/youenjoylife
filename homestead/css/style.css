@@ -716,3 +716,17 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .intro-text.typing p.t-cur::after { content: '▍'; opacity: .55; animation: tcaret 1s steps(2) infinite; margin-left: 1px; }
 .season-ask { border: 1px dashed var(--line, #d8c8a8); border-radius: 10px; padding: 10px 14px; margin: 0 0 12px; }
 .season-ask p { margin: 4px 0 0; font-style: italic; }
+/* the end, holographic: the circle comes apart into every place at once, shimmering, then white */
+#overlay .whiteout.holo { background: transparent; animation: holobg 30s ease forwards; }
+#overlay .whiteout .holo-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; animation: holofade 30s ease forwards; }
+#overlay .whiteout .holo-field img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#overlay .whiteout .holo-a { animation: holoA 30s ease-in forwards; }
+#overlay .whiteout .holo-b { mix-blend-mode: screen; opacity: .6; animation: holoB 30s ease-in forwards; }
+#overlay .whiteout .holo-glow { position: absolute; inset: -30%; background: conic-gradient(from 0deg, #ffd6f5, #c8f0ff, #fff3c4, #d4ffe0, #e8d4ff, #ffd6f5); filter: blur(70px); mix-blend-mode: soft-light; opacity: .9; animation: holospin 14s linear infinite; }
+#overlay .whiteout.holo p { color: #3a2e48; text-shadow: 0 0 14px rgba(255,255,255,1), 0 0 4px rgba(255,255,255,1); z-index: 1; }
+@keyframes holobg { 0%, 55% { background: rgba(255,253,246,0); } 100% { background: #fffdf6; } }
+@keyframes holofade { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes holoA { from { transform: scale(1); filter: hue-rotate(0deg) saturate(1); } to { transform: scale(1.35) rotate(-4deg); filter: hue-rotate(260deg) saturate(1.8) blur(5px) brightness(1.35); } }
+@keyframes holoB { from { transform: scale(1.15) rotate(0deg); filter: hue-rotate(120deg) blur(1px); } to { transform: scale(1.5) rotate(8deg); filter: hue-rotate(480deg) blur(8px) brightness(1.5); } }
+@keyframes holospin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #overlay .whiteout .holo-field, #overlay .whiteout .holo-field * { animation: none; } #overlay .whiteout.holo { background: #fffdf6; } }

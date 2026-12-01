@@ -341,10 +341,10 @@ function advance(n) {
   // Presence falls from hoarding: carrying too much as the days go by.
   if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
   if (S.tick >= frostTick() && !S.ended) {
-    if ((S.act || 1) >= 4) {
-      // Unfolder and beyond: the season clock no longer holds you.
+    if ((S.act || 1) >= 4 && !S.flags.outsideClock) {
+      // Unfolder and beyond: the season clock lets go of you, once. The next frost is the real one.
       S.tick = frostTick() - cfg().ticksPerPhase * 1.5;
-      say('<span class="phase">The frost comes, silver on everything... and then, somehow, it is late summer again, warm and slow.</span> The seasons have started to turn on their own, forward and back. You are not inside the clock anymore.');
+      say('<span class="phase">The frost comes, silver on everything... and then, somehow, it is late summer again, warm and slow.</span> The year has folded back on itself, once. It will not fold again. Whatever you came here to learn, learn it now.');
       S.flags.outsideClock = true;
     } else { S.ended = true; G.ui.overlay = { kind: 'end' }; }
   }
@@ -444,8 +444,37 @@ function awake(r = room()) {
   return false;
 }
 function earlyOk(list, id, r) { return awake(r) || !list || list.includes(id); }
+/* A place shows itself a little at a time: a few things at first, then one or two more with each
+   thing you do there. Things that appear because of the story (they have their own condition) show at once. */
+const PACE_START = 4;
+function paceOn() { return !navigator.webdriver || window.HG_PACE; }
+function paced(r, list) {
+  if (!paceOn() || r.micro || !G.S) return list;
+  const rev = (G.S.rev = G.S.rev || {});
+  if (!rev[r.id]) {
+    rev[r.id] = paceOrder(r, list.filter((h) => !h.if)).slice(0, PACE_START).map((h) => h.id);
+  }
+  return list.filter((h) => h.if || rev[r.id].includes(h.id));
+}
+// what's useful first: the place's own first things, then what you can take or work with, then scenery
+function paceOrder(r, list) {
+  const score = (h) => ((r.early || []).includes(h.id) ? 0 : 4) + (['take', 'make', 'use', 'open'].some((v) => h.actions && h.actions[v]) ? 0 : 2);
+  return list.map((h, i) => [h, i]).sort((a, b) => score(a[0]) - score(b[0]) || a[1] - b[1]).map((x) => x[0]);
+}
+function noticeMore() {
+  if (!paceOn() || !G.S || !G.S.started) return;
+  const r = room(); if (r.micro) return;
+  const all = (r.hotspots || []).filter((h) => !h.if && test(h.if) && earlyOk(r.early, h.id, r));
+  const rev = (G.S.rev = G.S.rev || {}); if (!rev[r.id]) return;
+  const next = paceOrder(r, all.filter((h) => !rev[r.id].includes(h.id))).slice(0, 2);
+  if (!next.length) return;
+  next.forEach((h) => rev[r.id].push(h.id));
+  const names = next.map((h) => ref(h.name));
+  say(`<span class="notice">You notice ${names.join(' and ')}.</span>`);
+  G.ui.noticed = next.map((h) => h.id);
+}
 function hotspots(r = room()) {
-  const list = (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r));
+  const list = paced(r, (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r)));
   if (r.id === G.S.room && pileItems(r.id).length) {
     list.push({ id: PILE_ID, name: 'Things you set down', rect: [1250, 880, 270, 130],
       art: [{ ellipse: [1385, 960, 120, 34], fill: '#8a6a48', opacity: 0.85 }, { ellipse: [1340, 935, 46, 30], fill: '#a8885a' }, { ellipse: [1420, 930, 40, 32], fill: '#7a5a3a' }] });
@@ -564,6 +593,8 @@ function checkEvents() {
   }
 }
 function finish() {
+  if (G.S && !G.ui.overlay && !G.ui.choice && G.paceTick) noticeMore();
+  G.paceTick = false;
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
@@ -572,6 +603,7 @@ function finish() {
 }
 
 function actHotspot(id) {
+  G.paceTick = true;
   const h = hotspots().find((x) => x.id === id);
   if (!h) return;
   if (G.ui.verb === 'go') return goVia(h);
@@ -613,7 +645,7 @@ function goVia(h) {
   finish();
 }
 function actItem(id) {
-  begin();
+  begin(); G.paceTick = true;
   if (G.ui.verb !== 'take' || (G.ui.confirmDrop && G.ui.confirmDrop !== id)) G.ui.confirmDrop = null;
   const verb = G.ui.verb;
   const it = item(id);
@@ -714,7 +746,7 @@ function actFriend() {
 }
 
 function actExit(to) {
-  begin();
+  begin(); G.paceTick = false;
   const e = exits().find((x) => x.to === to);
   if (!e) return finish();
   if (to === '_return') to = G.S.returnRoom || cfg().start;

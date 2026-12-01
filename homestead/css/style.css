@@ -696,3 +696,5 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .thread-past summary, .quest-more summary { cursor: pointer; font: 600 15px var(--font-display); color: var(--ink-soft); margin: 6px 0; }
 .thread-past ul, .thread-steps { list-style: none; padding: 0; margin: 4px 0 0; font-size: 15px; color: var(--ink-soft); }
 .quest-more { margin: 8px 0; }
+/* "You notice…": a place showing itself a little at a time */
+#text .notice { font-style: italic; color: var(--ochre, #b9832f); }

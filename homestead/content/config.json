@@ -29,8 +29,8 @@
     "Early October is near. The soil cools. Garlic weather, and time to bring everything in.",
     "The first hard frost. Whatever isn't in belongs to winter."
   ],
-  "ticksPerPhase": 14,
-  "daysPerTick": 2,
+  "ticksPerPhase": 10,
+  "daysPerTick": 3,
   "travelTime": 0.25,
   "inventorySlots": 20,
   "meters": {
@@ -61,9 +61,9 @@
   },
   "win": {
     "meters": {
-      "food": 7,
-      "water": 5,
-      "warmth": 5
+      "food": 6,
+      "water": 4,
+      "warmth": 4
     },
     "flags": [
       "winterFireLaid"
@@ -2000,6 +2000,97 @@
             ]
           },
           {
+            "any": [
+              {
+                "all": [
+                  {
+                    "evo": 18
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "flag": "winterFireLaid"
+                      }
+                    ]
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_potatoes"
+                      },
+                      {
+                        "flag": "st_onions"
+                      },
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "st_cheese"
+                      },
+                      {
+                        "flag": "st_eggs"
+                      },
+                      {
+                        "flag": "st_kraut"
+                      },
+                      {
+                        "flag": "st_butter"
+                      },
+                      {
+                        "flag": "st_apples"
+                      },
+                      {
+                        "flag": "st_berries"
+                      },
+                      {
+                        "flag": "st_meat"
+                      },
+                      {
+                        "flag": "st_sauce"
+                      },
+                      {
+                        "flag": "st_chile"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "not": {
+                      "before": "Early Summer"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "text": "<span class=\"phase\">At the far end of the north field</span>, a figure in a long coat stands very still. It raises one hand. You blink, and the field is only a field. {Friend} saw it too. Neither of you says so.",
+      "do": [
+        {
+          "act": 2
+        },
+        {
+          "evo": 2
+        }
+      ],
+      "ifCore": {
+        "all": [
+          {
+            "actIs": [
+              1
+            ]
+          },
+          {
             "evo": 18
           },
           {
@@ -2053,16 +2144,7 @@
             ]
           }
         ]
-      },
-      "text": "<span class=\"phase\">At the far end of the north field</span>, a figure in a long coat stands very still. It raises one hand. You blink, and the field is only a field. {Friend} saw it too. Neither of you says so.",
-      "do": [
-        {
-          "act": 2
-        },
-        {
-          "evo": 2
-        }
-      ]
+      }
     },
     {
       "id": "dream",
@@ -2152,10 +2234,30 @@
             ]
           },
           {
-            "evo": 38
-          },
-          {
-            "flag": "loopClosed"
+            "any": [
+              {
+                "all": [
+                  {
+                    "evo": 38
+                  },
+                  {
+                    "flag": "loopClosed"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "not": {
+                      "before": "High Summer"
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -2164,7 +2266,22 @@
         {
           "act": 3
         }
-      ]
+      ],
+      "ifCore": {
+        "all": [
+          {
+            "actIs": [
+              2
+            ]
+          },
+          {
+            "evo": 38
+          },
+          {
+            "flag": "loopClosed"
+          }
+        ]
+      }
     },
     {
       "id": "aphids",
@@ -2200,10 +2317,30 @@
             ]
           },
           {
-            "evo": 58
-          },
-          {
-            "flag": "nightVigil"
+            "any": [
+              {
+                "all": [
+                  {
+                    "evo": 58
+                  },
+                  {
+                    "flag": "nightVigil"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "not": {
+                      "before": "Late Summer"
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -2212,7 +2349,22 @@
         {
           "act": 4
         }
-      ]
+      ],
+      "ifCore": {
+        "all": [
+          {
+            "actIs": [
+              3
+            ]
+          },
+          {
+            "evo": 58
+          },
+          {
+            "flag": "nightVigil"
+          }
+        ]
+      }
     },
     {
       "id": "figureWalks",
@@ -2237,10 +2389,30 @@
             ]
           },
           {
-            "evo": 82
-          },
-          {
-            "flag": "noticedFine"
+            "any": [
+              {
+                "all": [
+                  {
+                    "evo": 82
+                  },
+                  {
+                    "flag": "noticedFine"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "not": {
+                      "before": "Early Fall"
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
@@ -2252,7 +2424,22 @@
         {
           "go": "circle"
         }
-      ]
+      ],
+      "ifCore": {
+        "all": [
+          {
+            "actIs": [
+              4
+            ]
+          },
+          {
+            "evo": 82
+          },
+          {
+            "flag": "noticedFine"
+          }
+        ]
+      }
     },
     {
       "id": "pg_f_rooftop",
@@ -7266,32 +7453,32 @@
       },
       "steps": [
         {
-          "t": "Food Stores: 7 ({food} now)",
+          "t": "Food Stores: 6 ({food} now)",
           "done": {
             "meter": [
               "food",
               ">=",
-              7
+              6
             ]
           }
         },
         {
-          "t": "Water: 5 ({water} now)",
+          "t": "Water: 4 ({water} now)",
           "done": {
             "meter": [
               "water",
               ">=",
-              5
+              4
             ]
           }
         },
         {
-          "t": "Warmth: 5 ({warmth} now)",
+          "t": "Warmth: 4 ({warmth} now)",
           "done": {
             "meter": [
               "warmth",
               ">=",
-              5
+              4
             ]
           }
         },

@@ -38,6 +38,42 @@ function mix(a, b, t) { const A = hexRgb(a), B = hexRgb(b); return rgbHex(A[0] +
 function jitterColor(h, r, amt = 0.08) { return shade(h, (r() - 0.5) * 2 * amt); }
 const f1 = (n) => Math.round(n * 10) / 10;
 
+/* ---------- one hand: the shared ink, light and shadow every scene is drawn with ----------
+   PEN_INK is the warm-dark line all solid things are outlined in (tinted toward each fill so it
+   reads as the same pen, not black wire). PEN_FORM is the cool shadow on the far side of things;
+   PEN_CAST is the warm-dark of shadows on the ground. PEN_LIGHTX is where the scene's key light sits
+   (the sun outdoors, the window indoors), set by the light pass before painting. */
+const PEN_INK = '#2b1a10', PEN_FORM = '#1a1426', PEN_CAST = '#1e1208';
+let PEN_ON = true, PEN_LIGHTX = 1100, PEN_INDOOR = false;
+function inkOf(fill) { return mix(shade(fill, -0.55), PEN_INK, 0.55); }
+// Outline a hand-built figure (people, animals) in the shared ink: an ink silhouette drawn
+// just under it, so only the outer edge shows and the joins between its parts stay clean.
+function inkify(svg, w) {
+  const under = svg.replace(/<defs>[\s\S]*?<\/defs>/g, '').replace(/<(path|ellipse|circle|rect|polygon|line)\b([^>]*?)\/>/g, (m, tag, at) => {
+    const f = /fill="(#[0-9a-fA-F]{3,6})"/.exec(at); if (!f || tag === 'line') return '';
+    const op = /\bopacity="([\d.]+)"/.exec(at); if (op && +op[1] < 0.7) return '';
+    const c = hexRgb(f[1]); if (c[0] * 0.3 + c[1] * 0.59 + c[2] * 0.11 < 60) return '';
+    if (tag === 'circle') { const rr = /\br="([\d.]+)"/.exec(at); if (rr && +rr[1] < 3) return ''; }
+    if (tag === 'ellipse') { const a = /rx="([\d.]+)"[^>]*ry="([\d.]+)"/.exec(at); if (a && Math.min(+a[1], +a[2]) < 2.5) return ''; }
+    if (tag === 'rect') { const a = /width="([\d.]+)"[^>]*height="([\d.]+)"/.exec(at); if (a && Math.min(+a[1], +a[2]) < 3) return ''; }
+    const bare = at.replace(/\s(stroke|stroke-opacity|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|opacity)="[^"]*"/g, '');
+    return `<${tag}${bare} stroke="${inkOf(f[1])}" stroke-width="${f1(w * 2)}" stroke-linejoin="round"/>`;
+  });
+  return `<g opacity=".7">${under}</g>` + svg;
+}
+const PEN_BRUSHES = { person: 1, goat: 1, hen: 1, pig: 1, cat: 1, muledeer: 1, duck: 1, heron: 1, crow: 1, digger: 1 };
+/* The grade: one gentle color matrix over the finished painting, so every room shares a
+   palette. Saturation is evened out, lights lean warm and shadows lean cool, a little more
+   amber as the year turns and a little cooler and quieter in the snow. */
+function gradeMatrix(p, indoor) {
+  let sat = [0.93, 0.93, 0.91, 0.9, 0.9, 0.86][p] || 0.92, a = [0.04, 0.045, 0.055, 0.065, 0.07, 0.03][p] || 0.05, c = [0.04, 0.035, 0.03, 0.035, 0.04, 0.06][p] || 0.04;
+  // indoors everything is lit by the same lamp-and-window warmth, so grey rooms and golden rooms meet
+  if (indoor) { a += 0.05; c *= 0.6; sat = Math.min(0.96, sat + 0.03); }
+  const L = [0.3, 0.59, 0.11], hw = [a, a * 0.45, -a * 0.6], sc = [-c * 0.5, 0, c];
+  const rows = [0, 1, 2].map((i) => [0, 1, 2].map((j) => (1 - sat) * L[j] + (i === j ? sat : 0) + (hw[i] - sc[i]) * L[j]).concat([0, sc[i]]));
+  return rows.map((row) => row.map((v) => Math.round(v * 1000) / 1000).join(' ')).join('  ') + '  0 0 0 1 0';
+}
+
 /* ---------- season palettes ---------- */
 function ph() { return (typeof G !== 'undefined' && G.S && G.S.started) ? phaseIndex() : 0; }
 const SEASON = {
@@ -57,8 +93,17 @@ function attrs(s, fill) {
   return `fill="${fill}"${st}${op}${cls}`;
 }
 function edge(s, fill) {
-  // pigment pooling at the rim of a wash
   if (s.noEdge || !fill || fill === 'none' || fill[0] !== '#' || s.stroke) return '';
+  const solid = PEN_ON && !(s.opacity !== undefined && s.opacity < 0.6);
+  const b = solid ? bbox(s) : null;
+  // a solid object: the shared ink line, heavier on bigger things
+  if (b && Math.min(b.w, b.h) >= 8 && b.w < 1200 && b.h < 650) {
+    const w = s.edge || Math.max(1.2, Math.min(3.4, 0.7 + Math.sqrt(Math.min(b.w, b.h)) * 0.16));
+    return ` stroke="${inkOf(fill)}" stroke-opacity=".62" stroke-width="${f1(w)}" stroke-linejoin="round"`;
+  }
+  // free-drawn paths: the same pen, lighter
+  if (solid && s.path) return ` stroke="${inkOf(fill)}" stroke-opacity=".45" stroke-width="${s.edge || 2}" stroke-linejoin="round"`;
+  // washes, grounds and walls: pigment pooling at the rim
   const w = s.edge || 3;
   return ` stroke="${shade(fill, -0.32)}" stroke-opacity=".42" stroke-width="${w}" stroke-linejoin="round"`;
 }
@@ -80,7 +125,12 @@ function shape(s) {
 
 /* ---------- brushes ---------- */
 const BR = {};
-function brush(s) { const f = BR[s.brush]; if (!f) { console.warn('Unknown brush', s.brush); return ''; } return f(s, rng(s.seed || Math.round((s.x || 0) * 7 + (s.y || 0) * 13 + ((s.area || [])[0] || 0) * 3 + ((s.area || [])[1] || 0) * 5 + 11))); }
+function brush(s) {
+  const f = BR[s.brush]; if (!f) { console.warn('Unknown brush', s.brush); return ''; }
+  const o = brushRaw(f, s);
+  return (PEN_ON && PEN_BRUSHES[s.brush]) ? inkify(o, f1(Math.max(0.9, Math.min(2.6, 1.6 * (s.s || 1))))) : o;
+}
+function brushRaw(f, s) { return f(s, rng(s.seed || Math.round((s.x || 0) * 7 + (s.y || 0) * 13 + ((s.area || [])[0] || 0) * 3 + ((s.area || [])[1] || 0) * 5 + 11))); }
 
 BR.sky = (s) => {
   const p = ph(); const [top, bot] = SEASON.sky[p];
@@ -322,7 +372,7 @@ BR.rays = (s) => {
     <polygon points="${s.x},${s.y} ${s.x + s.w},${s.y} ${s.x + s.w + (s.len || 600) * (s.dx || 0.3)},${s.y + (s.len || 600)} ${s.x + (s.len || 600) * (s.dx || 0.3) - 80},${s.y + (s.len || 600)}" fill="url(#${id})"/>`;
 };
 BR.motes = (s, r) => { let o = ''; for (let i = 0; i < (s.n || 30); i++) o += `<circle cx="${f1(s.x + r() * s.w)}" cy="${f1(s.y + r() * s.h)}" r="${f1(1 + r() * 2)}" fill="#fff8e0" opacity="${f1(0.3 + r() * 0.5)}"/>`; return o; };
-BR.shadow = (s) => { const [cx, cy, rx, ry] = s.ellipse; return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#2a1c10" opacity="${s.o || 0.22}"/>`; };
+BR.shadow = (s) => { const [cx, cy, rx, ry] = s.ellipse; return `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${PEN_CAST}" opacity="${s.o || 0.22}"/>`; };
 BR.speckle = (s, r) => { const [x, y, w, h] = s.area; const cols = s.colors || ['#6a5038', '#9a8058']; let o = ''; for (let i = 0; i < (s.n || 200); i++) o += `<circle cx="${f1(x + r() * w)}" cy="${f1(y + r() * h)}" r="${f1(0.8 + r() * (s.size || 2.4))}" fill="${cols[Math.floor(r() * cols.length)]}" opacity="${f1(0.3 + r() * 0.5)}"/>`; return o; };
 BR.hay = (s, r) => { const [x, y, w, h] = s.area; let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${s.color || '#d8b860'}"/>`; for (let i = 0; i < w * h / 120; i++) { const hx = x + r() * w, hy = y + r() * h; const a = (r() - 0.5) * 1.2; o += `<line x1="${f1(hx)}" y1="${f1(hy)}" x2="${f1(hx + Math.cos(a) * 18)}" y2="${f1(hy + Math.sin(a) * 18)}" stroke="${r() < 0.5 ? '#b89840' : '#f0d880'}" stroke-width="1.3" opacity=".7"/>`; } o += `<line x1="${x}" y1="${f1(y + h * 0.33)}" x2="${x + w}" y2="${f1(y + h * 0.33)}" stroke="#8a6a3a" stroke-width="3"/><line x1="${x}" y1="${f1(y + h * 0.66)}" x2="${x + w}" y2="${f1(y + h * 0.66)}" stroke="#8a6a3a" stroke-width="3"/>`; return o; };
 BR.soil = (s, r) => { const [x, y, w, h] = s.area; let o = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${s.color || '#4a3424'}"/>`; for (let i = 1; i < Math.max(2, Math.round(h / 16)); i++) { const yy = y + i * h / Math.max(2, Math.round(h / 16)); o += `<path d="M${x + 6} ${f1(yy)} q${f1(w / 2)} ${f1((r() - 0.5) * 4)} ${w - 12} 0" stroke="#2a1c12" stroke-width="2" opacity=".35" fill="none"/><path d="M${x + 6} ${f1(yy - 3)} q${f1(w / 2)} ${f1((r() - 0.5) * 4)} ${w - 12} 0" stroke="#8a6a48" stroke-width="1.2" opacity=".3" fill="none"/>`; } o += BR.speckle({ area: s.area, n: w * h / 60, colors: ['#2a1c12', '#6a5038', '#8a6a48'], size: 2 }, r); return o; };
@@ -331,11 +381,11 @@ BR.vignette = () => `<defs><radialGradient id="vig" cx=".5" cy=".5" r=".78"><sto
 /* ---------- buildings, fences, rocks, plants ---------- */
 BR.building = (s, r) => {
   const { x, y, w, h } = s; const kind = s.kind || 'barn'; const p = ph(); let o = '';
-  o += `<ellipse cx="${f1(x + w / 2 + 20)}" cy="${f1(y + h + 6)}" rx="${f1(w * 0.62)}" ry="${f1(h * 0.08 + 6)}" fill="#2a1c10" opacity=".22"/>`;
+  o += `<ellipse cx="${f1(x + w / 2 + 20)}" cy="${f1(y + h + 6)}" rx="${f1(w * 0.62)}" ry="${f1(h * 0.08 + 6)}" fill="${PEN_CAST}" opacity=".22"/>`;
   const roofH = h * (kind === 'cob' ? 0.45 : 0.6);
   if (kind === 'cob') {
     o += BR.plaster({ area: [x, y, w, h], color: s.color || '#c8925a' }, r);
-    o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f1(w * 0.06)}" fill="none" stroke="${shade(s.color || '#c8925a', -0.3)}" stroke-width="3" opacity=".5"/>`;
+    o += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f1(w * 0.06)}" fill="none" stroke="${inkOf(s.color || '#c8925a')}" stroke-width="3" opacity=".6"/>`;
     for (let i = 0; i < w * h / 60; i++) { const sx = x + r() * w, sy = y + r() * h, a = (r() - 0.5) * 3; o += `<line x1="${f1(sx)}" y1="${f1(sy)}" x2="${f1(sx + Math.cos(a) * 5)}" y2="${f1(sy + Math.sin(a) * 5)}" stroke="${r() < 0.6 ? '#e8c880' : shade(s.color || '#c8925a', -0.25)}" stroke-width="1" opacity=".55"/>`; }
     o += BR.stones({ area: [x, y + h * 0.86, w, h * 0.12], n: Math.round(w / 9), size: h * 0.07, color: '#8a8478' }, r);
     // living roof: rounded sod with grasses
@@ -359,7 +409,8 @@ BR.building = (s, r) => {
         o += `<path d="M${f1(sx)} ${f1(yy)} h${f1(tab - 1)} v${f1(rh * 0.7)} q${f1(-(tab - 1) / 2)} ${f1(rh * 0.6)} ${f1(-(tab - 1))} 0 Z" fill="${c2}" stroke="${shade(rc, -0.35)}" stroke-width=".9" stroke-opacity=".6"/>`;
       }
     }
-    o += `</g><path d="M${f1(x - w * 0.08)} ${f1(y + 4)} L${f1(x + w / 2)} ${f1(y - roofH)} L${f1(x + w * 1.08)} ${f1(y + 4)}" stroke="${shade(rc, -0.4)}" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+    o += `</g><path d="M${f1(x - w * 0.08)} ${f1(y + 4)} L${f1(x + w / 2)} ${f1(y - roofH)} L${f1(x + w * 1.08)} ${f1(y + 4)} Z" stroke="${inkOf(rc)}" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
+    o += `<path d="M${x} ${f1(y + 4)} V${y + h} H${x + w} V${f1(y + 4)}" stroke="${inkOf(wall)}" stroke-opacity=".62" stroke-width="3" fill="none" stroke-linejoin="round"/>`;
     o += `<rect x="${f1(x)}" y="${f1(y + 3)}" width="${f1(w)}" height="${f1(h * 0.08)}" fill="#1e1208" opacity=".25"/>`;
     if (kind === 'barn') o += `<path d="M${x} ${y + 2} V${y + h} M${x + w} ${y + 2} V${y + h}" stroke="#efe4d0" stroke-width="5" opacity=".85"/>`;
     o += `<polygon points="${f1(x + w / 2)},${f1(y - roofH)} ${f1(x + w * 1.08)},${f1(y + 4)} ${f1(x + w * 0.75)},${f1(y + 4)}" fill="#2a1c10" opacity=".15"/>`;
@@ -468,7 +519,8 @@ function filterDefs(id) {
   // A gentle hand-drawn wobble, no blur: edges stay crisp at any zoom.
   return `<filter id="${id}" x="-2%" y="-2%" width="104%" height="104%">
       <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G"/>${id === 'wcs' || id === 'wtl' ? `
+      <feColorMatrix type="matrix" color-interpolation-filters="sRGB" values="${gradeMatrix(ph(), id === 'wcs' && PEN_INDOOR)}"/>` : ''}
     </filter>
     <filter id="${id}p"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .24  0 0 0 .07 0"/></filter>
     <filter id="${id}g"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="11"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .38  0 0 0 0 .22  0 0 0 .05 0"/></filter>
@@ -510,11 +562,15 @@ function solidObject(s) {
 }
 function enrich(shapes) {
   const live = shapes.filter((s) => s && !(s.if && typeof test === 'function' && !test(s.if)));
-  if (live.some((s) => s.brush && ['rods', 'cocci', 'yeast', 'hyphae', 'globules', 'micelles', 'critter', 'cells'].includes(s.brush))) return shapes;
+  // the micro rooms are abstract: no outlines, no light pass
+  PEN_INDOOR = false;
+  PEN_ON = !live.some((s) => s.brush && ['rods', 'cocci', 'yeast', 'hyphae', 'globules', 'micelles', 'critter', 'cells'].includes(s.brush));
+  if (!PEN_ON) return shapes;
   const skyS = live.find((s) => s.brush === 'sky');
   const outdoor = !!skyS;
   const raysS = live.find((s) => s.brush === 'rays');
   const lightX = outdoor ? (skyS.sunX || 1240) : (raysS ? raysS.x + (raysS.w || 0) / 2 : 1100);
+  PEN_LIGHTX = lightX; PEN_INDOOR = !outdoor;
   const p = ph();
   const out = [];
   const objs = [];      // bboxes of solid things seen so far
@@ -522,12 +578,11 @@ function enrich(shapes) {
   let hazeAfter = -1;
   live.forEach((s, i) => { if (s.brush && ['range', 'flatirons', 'forest'].includes(s.brush)) hazeAfter = i; });
   const defs = `<defs>
-    <linearGradient id="volR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity=".26"/><stop offset=".45" stop-color="#fff4dc" stop-opacity="0"/><stop offset=".6" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".28"/></linearGradient>
-    <linearGradient id="volL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff4dc" stop-opacity=".26"/><stop offset=".45" stop-color="#fff4dc" stop-opacity="0"/><stop offset=".6" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".28"/></linearGradient>
-    <linearGradient id="volV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0" stop-opacity=".2"/><stop offset=".22" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".72" stop-color="#1e1208" stop-opacity="0"/><stop offset="1" stop-color="#1e1208" stop-opacity=".22"/></linearGradient>
-    <radialGradient id="volOR" cx=".64" cy=".32" r=".75"><stop offset="0" stop-color="#fffaf0" stop-opacity=".34"/><stop offset=".45" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".8" stop-color="#1e1208" stop-opacity=".08"/><stop offset="1" stop-color="#1e1208" stop-opacity=".3"/></radialGradient>
-    <radialGradient id="volOL" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fffaf0" stop-opacity=".34"/><stop offset=".45" stop-color="#fffaf0" stop-opacity="0"/><stop offset=".8" stop-color="#1e1208" stop-opacity=".08"/><stop offset="1" stop-color="#1e1208" stop-opacity=".3"/></radialGradient>
-    <radialGradient id="cshad"><stop offset="0" stop-color="#1e1208" stop-opacity=".42"/><stop offset=".55" stop-color="#1e1208" stop-opacity=".2"/><stop offset="1" stop-color="#1e1208" stop-opacity="0"/></radialGradient>
+    <linearGradient id="volR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0d0" stop-opacity=".26"/><stop offset=".38" stop-color="#fff0d0" stop-opacity="0"/><stop offset=".6" stop-color="${PEN_FORM}" stop-opacity="0"/><stop offset="1" stop-color="${PEN_FORM}" stop-opacity=".3"/></linearGradient>
+    <linearGradient id="volL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0d0" stop-opacity=".26"/><stop offset=".38" stop-color="#fff0d0" stop-opacity="0"/><stop offset=".6" stop-color="${PEN_FORM}" stop-opacity="0"/><stop offset="1" stop-color="${PEN_FORM}" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="volOR" cx=".64" cy=".3" r=".78"><stop offset="0" stop-color="#fff0d0" stop-opacity=".3"/><stop offset=".45" stop-color="#fff0d0" stop-opacity="0"/><stop offset=".78" stop-color="${PEN_FORM}" stop-opacity=".06"/><stop offset="1" stop-color="${PEN_FORM}" stop-opacity=".3"/></radialGradient>
+    <radialGradient id="volOL" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff0d0" stop-opacity=".3"/><stop offset=".45" stop-color="#fff0d0" stop-opacity="0"/><stop offset=".78" stop-color="${PEN_FORM}" stop-opacity=".06"/><stop offset="1" stop-color="${PEN_FORM}" stop-opacity=".3"/></radialGradient>
+    <radialGradient id="cshad"><stop offset="0" stop-color="${PEN_CAST}" stop-opacity=".4"/><stop offset=".55" stop-color="${PEN_CAST}" stop-opacity=".18"/><stop offset="1" stop-color="${PEN_CAST}" stop-opacity="0"/></radialGradient>
     <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity="0"/><stop offset=".7" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity=".2"/><stop offset="1" stop-color="${outdoor ? SEASON.sky[p][1] : '#fff'}" stop-opacity="0"/></linearGradient>
   </defs>`;
   out.push({ raw: defs });
@@ -569,7 +624,9 @@ function enrich(shapes) {
       if (s.rect) {
         const [x, y, w, h] = s.rect; const rr = s.r !== undefined ? s.r : 6;
         const ex = g === 'R' ? x + w - 1.5 : x + 1.5;
-        out.push({ raw: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="url(#vol${g})"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="url(#volV)"/><line x1="${ex}" y1="${y + Math.min(rr, h / 3)}" x2="${ex}" y2="${y + h - Math.min(rr, h / 3)}" stroke="#fff4d8" stroke-width="2" opacity="${outdoor ? 0.32 : 0.2}"/><line x1="${x + Math.min(rr, w / 3)}" y1="${y + 1.5}" x2="${x + w - Math.min(rr, w / 3)}" y2="${y + 1.5}" stroke="#fff8e8" stroke-width="1.6" opacity="${outdoor ? 0.3 : 0.18}"/>` });
+        const ci = Math.min(rr, w / 3, h / 3), ey = y + 1.5;
+        const rim = g === 'R' ? `M${x + ci} ${ey} H${f1(ex - ci * 0.4)} Q${ex} ${ey} ${ex} ${f1(y + ci)} V${f1(y + h - ci)}` : `M${x + w - ci} ${ey} H${f1(ex + ci * 0.4)} Q${ex} ${ey} ${ex} ${f1(y + ci)} V${f1(y + h - ci)}`;
+        out.push({ raw: `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rr}" fill="url(#vol${g})"/><path d="${rim}" stroke="#fff4d8" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="${outdoor ? 0.32 : 0.2}"/>` });
       } else if (s.ellipse || s.circle) {
         const [cx, cy, rx, ry] = s.ellipse || [s.circle[0], s.circle[1], s.circle[2], s.circle[2]];
         out.push({ raw: `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#volO${g})"/>` });
@@ -665,6 +722,8 @@ BR.goat = (s, r) => {
   for (let i = 0; i < 22; i++) { const fx = x + (r() - 0.5) * 80 * k, fy = y + (r() - 0.45) * 34 * k; o += `<path d="M${f1(fx)} ${f1(fy)} q${f1(3 * k)} ${f1(3 * k)} ${f1(1 * k)} ${f1(7 * k)}" stroke="${dk}" stroke-width="${f1(1 * k)}" fill="none" opacity=".55"/>`; }
   if (s.udder) o += `<ellipse cx="${f1(x - 8 * k)}" cy="${f1(y + 23 * k)}" rx="${f1(9 * k)}" ry="${f1(6 * k)}" fill="#e8b8a8"/><line x1="${f1(x - 12 * k)}" y1="${f1(y + 27 * k)}" x2="${f1(x - 12 * k)}" y2="${f1(y + 31 * k)}" stroke="#d89888" stroke-width="${f1(2 * k)}" stroke-linecap="round"/><line x1="${f1(x - 4 * k)}" y1="${f1(y + 27 * k)}" x2="${f1(x - 4 * k)}" y2="${f1(y + 31 * k)}" stroke="#d89888" stroke-width="${f1(2 * k)}" stroke-linecap="round"/>`;
   o += leg(x - 20 * k, c, -1 * k) + leg(x + 30 * k, c, 1 * k);
+  // neck and head, the head turned a little on the neck (each goat its own way)
+  const o0 = o; o = '';
   // neck and head
   o += `<path d="M${f1(x + 26 * k)} ${f1(y - 16 * k)} Q${f1(x + 42 * k)} ${f1(y - 34 * k)} ${f1(hx - 6 * k)} ${f1(hy - 4 * k)} L${f1(hx + 4 * k)} ${f1(hy + 10 * k)} Q${f1(x + 48 * k)} ${f1(y - 6 * k)} ${f1(x + 40 * k)} ${f1(y + 6 * k)} Z" fill="${c}"/>`;
   o += `<path d="M${f1(hx - 12 * k)} ${f1(hy - 6 * k)} q${f1(10 * k)} ${f1(-12 * k)} ${f1(22 * k)} ${f1(-4 * k)} l${f1(12 * k)} ${f1(14 * k)} q${f1(4 * k)} ${f1(8 * k)} ${f1(-4 * k)} ${f1(12 * k)} q${f1(-14 * k)} ${f1(4 * k)} ${f1(-24 * k)} ${f1(-4 * k)} Z" fill="${c}" stroke="${dd}" stroke-opacity=".35" stroke-width="${f1(1.2 * k)}"/>`;
@@ -677,6 +736,7 @@ BR.goat = (s, r) => {
   o += `<path d="M${f1(hx - 4 * k)} ${f1(hy - 9 * k)} C${f1(hx - 17 * k)} ${f1(hy - 5 * k)} ${f1(hx - 15 * k)} ${f1(hy + 18 * k)} ${f1(hx - 3 * k)} ${f1(hy + 27 * k)} C${f1(hx + 4 * k)} ${f1(hy + 20 * k)} ${f1(hx + 2 * k)} ${f1(hy + 2 * k)} ${f1(hx - 4 * k)} ${f1(hy - 9 * k)} Z" fill="${s.earColor || dk}" stroke="${dd}" stroke-opacity=".4" stroke-width="${f1(1 * k)}"/><path d="M${f1(hx - 6 * k)} ${f1(hy - 4 * k)} C${f1(hx - 12 * k)} ${f1(hy + 4 * k)} ${f1(hx - 10 * k)} ${f1(hy + 16 * k)} ${f1(hx - 4 * k)} ${f1(hy + 22 * k)}" stroke="${shade(s.earColor || dk, 0.2)}" stroke-width="${f1(1.4 * k)}" fill="none" opacity=".6"/>`;
   // eye: amber with the sideways pupil
   o += `<ellipse cx="${f1(hx + 6 * k)}" cy="${f1(hy + 1 * k)}" rx="${f1(3.6 * k)}" ry="${f1(2.8 * k)}" fill="#d8a838"/><rect x="${f1(hx + 3.6 * k)}" y="${f1(hy + 0.4 * k)}" width="${f1(4.8 * k)}" height="${f1(1.3 * k)}" rx="${f1(0.6 * k)}" fill="#1a1008"/><circle cx="${f1(hx + 7.2 * k)}" cy="${f1(hy - 0.6 * k)}" r="${f1(0.8 * k)}" fill="#fff"/><path d="M${f1(hx + 2 * k)} ${f1(hy - 2 * k)} q${f1(4 * k)} ${f1(-2.5 * k)} ${f1(8 * k)} 0" stroke="${dd}" stroke-width="${f1(0.9 * k)}" fill="none"/>`;
+  o = o0 + `<g transform="rotate(${f1((r() - 0.5) * 12)} ${f1(x + 32 * k)} ${f1(y - 12 * k)})">${o}</g>`;
   return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
 };
 // The hen: facing right unless flip.
@@ -777,39 +837,59 @@ BR.sunflowers = (s, r) => {
 // A person, front-facing. x is the middle, y is where the feet are; s scales (1 = about 300 tall).
 BR.person = (s, r) => {
   const k = s.s || 1, x = s.x, y = s.y; const skin = s.skin || '#e0b090', coat = s.coat || '#6a5a48', pants = s.pants || '#4a4038', hair = s.hair || '#5a3a22';
-  const H = 300 * k, hy = y - H + 30 * k, hr = 26 * k, sy = hy + hr + 4 * k, wy = y - 130 * k;
-  let o = `<ellipse cx="${f1(x + 6 * k)}" cy="${f1(y + 3 * k)}" rx="${f1(50 * k)}" ry="${f1(9 * k)}" fill="#1e1208" opacity=".25"/>`;
+  const H = 300 * k, hy = y - H + 30 * k, hr = 25 * k, sy = hy + 30 * k, wy = y - 130 * k;
+  // a little life: the weight on one leg, the shoulders swayed over it, the head tipped
+  const wt = r() < 0.5 ? -1 : 1, sway = wt * (1.5 + r() * 2.5) * k, tilt = (r() - 0.5) * 10, elb = [r(), r()];
+  const fx = s.flip ? -1 : 1, away = (x < PEN_LIGHTX ? -1 : 1) * fx; // the side turned from the light, in drawing space
+  const gid = 'psh' + (away > 0 ? 'R' : 'L');
+  let o = `<defs><linearGradient id="${gid}" x1="${away > 0 ? 0 : 1}" y1="0" x2="${away > 0 ? 1 : 0}" y2=".35"><stop offset="0" stop-color="#fff0d0" stop-opacity=".16"/><stop offset=".45" stop-color="#fff0d0" stop-opacity="0"/><stop offset=".6" stop-color="${PEN_FORM}" stop-opacity="0"/><stop offset="1" stop-color="${PEN_FORM}" stop-opacity=".34"/></linearGradient></defs>`;
+  o += `<ellipse cx="${f1(x - away * 8 * k)}" cy="${f1(y + 3 * k)}" rx="${f1(50 * k)}" ry="${f1(9 * k)}" fill="${PEN_CAST}" opacity=".25"/>`;
   if (s.prop === 'bow') o += `<path d="M${f1(x + 34 * k)} ${f1(sy - 20 * k)} Q${f1(x - 30 * k)} ${f1(wy - 40 * k)} ${f1(x + 30 * k)} ${f1(wy + 50 * k)}" stroke="#7a5030" stroke-width="${f1(5 * k)}" fill="none"/><line x1="${f1(x + 34 * k)}" y1="${f1(sy - 20 * k)}" x2="${f1(x + 30 * k)}" y2="${f1(wy + 50 * k)}" stroke="#e8e0d0" stroke-width="${f1(1.2 * k)}"/>`;
   if (s.hairStyle === 'long' || s.hairStyle === 'wild') o += `<path d="M${f1(x - hr * 1.1)} ${f1(hy)} Q${f1(x - hr * 1.5)} ${f1(sy + 40 * k)} ${f1(x - hr * 0.9)} ${f1(sy + 70 * k)} L${f1(x + hr * 0.9)} ${f1(sy + 70 * k)} Q${f1(x + hr * 1.5)} ${f1(sy + 40 * k)} ${f1(x + hr * 1.1)} ${f1(hy)} Z" fill="${hair}"/>`;
-  // legs and feet
+  // legs: the standing leg straight, the other eased out with a soft knee
+  const ky = (wy + y) / 2;
   for (const side of [-1, 1]) {
-    o += `<path d="M${f1(x + side * 4 * k)} ${f1(wy)} L${f1(x + side * 22 * k)} ${f1(wy)} L${f1(x + side * 20 * k)} ${f1(y - 8 * k)} L${f1(x + side * 6 * k)} ${f1(y - 8 * k)} Z" fill="${pants}"/>`;
-    o += s.barefoot ? `<ellipse cx="${f1(x + side * 14 * k)}" cy="${f1(y - 4 * k)}" rx="${f1(11 * k)}" ry="${f1(5 * k)}" fill="${skin}"/>` : `<path d="M${f1(x + side * 4 * k)} ${f1(y - 14 * k)} h${f1(side * 19 * k)} q${f1(side * 6 * k)} ${f1(10 * k)} ${f1(side * 2 * k)} ${f1(14 * k)} h${f1(-side * 23 * k)} Z" fill="#3a2a1c"/>`;
+    const free = side !== wt, out = free ? side * 5 * k : 0, bend = free ? side * 3 * k : 0;
+    o += `<path d="M${f1(x + side * 3 * k)} ${f1(wy)} L${f1(x + side * 23 * k)} ${f1(wy)} L${f1(x + side * 20 * k + bend)} ${f1(ky)} L${f1(x + side * 19 * k + out)} ${f1(y - 8 * k)} L${f1(x + side * 7 * k + out)} ${f1(y - 8 * k)} L${f1(x + side * 7.5 * k + bend)} ${f1(ky)} Z" fill="${side === away ? shade(pants, -0.12) : pants}"/>`;
+    o += s.barefoot ? `<ellipse cx="${f1(x + side * 14 * k + out)}" cy="${f1(y - 4 * k)}" rx="${f1(11 * k)}" ry="${f1(5 * k)}" fill="${skin}"/>` : `<path d="M${f1(x + side * 5 * k + out)} ${f1(y - 14 * k)} h${f1(side * 17 * k)} q${f1(side * 7 * k)} ${f1(9 * k)} ${f1(side * 3 * k)} ${f1(14 * k)} h${f1(-side * 22 * k)} Z" fill="#3a2a1c"/>`;
   }
-  // body
-  o += `<path d="M${f1(x - 30 * k)} ${f1(sy + 6 * k)} Q${f1(x)} ${f1(sy - 4 * k)} ${f1(x + 30 * k)} ${f1(sy + 6 * k)} L${f1(x + 34 * k)} ${f1(wy + 14 * k)} L${f1(x - 34 * k)} ${f1(wy + 14 * k)} Z" fill="${coat}" stroke="${shade(coat, -0.35)}" stroke-width="${f1(1.5 * k)}"/>`;
-  if (s.plaid) for (let i = 1; i < 5; i++) o += `<line x1="${f1(x - 32 * k)}" y1="${f1(sy + i * 22 * k)}" x2="${f1(x + 32 * k)}" y2="${f1(sy + i * 22 * k)}" stroke="${s.plaid}" stroke-width="${f1(3 * k)}" opacity=".6"/><line x1="${f1(x - 24 * k + i * 10 * k)}" y1="${f1(sy + 4 * k)}" x2="${f1(x - 24 * k + i * 10 * k)}" y2="${f1(wy + 12 * k)}" stroke="${s.plaid}" stroke-width="${f1(2 * k)}" opacity=".45"/>`;
-  if (s.apron) o += `<path d="M${f1(x - 20 * k)} ${f1(sy + 24 * k)} h${f1(40 * k)} l${f1(6 * k)} ${f1(wy - sy + 40 * k)} h${f1(-52 * k)} Z" fill="${s.apron}" opacity=".95"/><path d="M${f1(x - 20 * k)} ${f1(sy + 24 * k)} q${f1(20 * k)} ${f1(-26 * k)} ${f1(40 * k)} 0" stroke="${s.apron}" stroke-width="${f1(3 * k)}" fill="none"/>`;
-  if (s.vest) o += `<path d="M${f1(x - 30 * k)} ${f1(sy + 8 * k)} L${f1(x - 8 * k)} ${f1(sy + 10 * k)} L${f1(x - 12 * k)} ${f1(wy + 12 * k)} L${f1(x - 34 * k)} ${f1(wy + 12 * k)} Z M${f1(x + 30 * k)} ${f1(sy + 8 * k)} L${f1(x + 8 * k)} ${f1(sy + 10 * k)} L${f1(x + 12 * k)} ${f1(wy + 12 * k)} L${f1(x + 34 * k)} ${f1(wy + 12 * k)} Z" fill="${s.vest}"/><path d="M${f1(x - 34 * k)} ${f1(wy + 12 * k)} h${f1(22 * k)} M${f1(x + 12 * k)} ${f1(wy + 12 * k)} h${f1(22 * k)}" stroke="#d8c8a8" stroke-width="${f1(5 * k)}" stroke-dasharray="${f1(3 * k)} ${f1(2 * k)}"/>`;
-  // arms and hands
+  // body: rounded shoulders, a waist, the hem flaring a little
+  const tx = x + sway;
+  const torso = `M${f1(tx - 29 * k)} ${f1(sy + 8 * k)} Q${f1(tx)} ${f1(sy - 5 * k)} ${f1(tx + 29 * k)} ${f1(sy + 8 * k)} Q${f1(tx + 33 * k)} ${f1((sy + wy) / 2)} ${f1(x + 27 * k + sway * 0.4)} ${f1(wy - 8 * k)} L${f1(x + 34 * k)} ${f1(wy + 14 * k)} L${f1(x - 34 * k)} ${f1(wy + 14 * k)} L${f1(x - 27 * k + sway * 0.4)} ${f1(wy - 8 * k)} Q${f1(tx - 33 * k)} ${f1((sy + wy) / 2)} ${f1(tx - 29 * k)} ${f1(sy + 8 * k)} Z`;
+  o += `<path d="${torso}" fill="${coat}" stroke="${shade(coat, -0.35)}" stroke-width="${f1(1.5 * k)}"/>`;
+  if (s.plaid) for (let i = 1; i < 5; i++) o += `<line x1="${f1(x - 30 * k)}" y1="${f1(sy + i * 22 * k)}" x2="${f1(x + 30 * k)}" y2="${f1(sy + i * 22 * k)}" stroke="${s.plaid}" stroke-width="${f1(3 * k)}" opacity=".6"/><line x1="${f1(x - 24 * k + i * 10 * k)}" y1="${f1(sy + 4 * k)}" x2="${f1(x - 24 * k + i * 10 * k)}" y2="${f1(wy + 12 * k)}" stroke="${s.plaid}" stroke-width="${f1(2 * k)}" opacity=".45"/>`;
+  if (s.apron) o += `<path d="M${f1(tx - 18 * k)} ${f1(sy + 24 * k)} h${f1(36 * k)} l${f1(8 * k - sway)} ${f1(wy - sy + 40 * k)} h${f1(-52 * k)} Z" fill="${s.apron}" opacity=".95"/><path d="M${f1(tx - 18 * k)} ${f1(sy + 24 * k)} q${f1(18 * k)} ${f1(-26 * k)} ${f1(36 * k)} 0" stroke="${s.apron}" stroke-width="${f1(3 * k)}" fill="none"/>`;
+  if (s.vest) o += `<path d="M${f1(tx - 29 * k)} ${f1(sy + 8 * k)} L${f1(tx - 8 * k)} ${f1(sy + 10 * k)} L${f1(x - 12 * k)} ${f1(wy + 12 * k)} L${f1(x - 34 * k)} ${f1(wy + 12 * k)} Z M${f1(tx + 29 * k)} ${f1(sy + 8 * k)} L${f1(tx + 8 * k)} ${f1(sy + 10 * k)} L${f1(x + 12 * k)} ${f1(wy + 12 * k)} L${f1(x + 34 * k)} ${f1(wy + 12 * k)} Z" fill="${s.vest}"/><path d="M${f1(x - 34 * k)} ${f1(wy + 12 * k)} h${f1(22 * k)} M${f1(x + 12 * k)} ${f1(wy + 12 * k)} h${f1(22 * k)}" stroke="#d8c8a8" stroke-width="${f1(5 * k)}" stroke-dasharray="${f1(3 * k)} ${f1(2 * k)}"/>`;
+  o += `<path d="${torso}" fill="url(#${gid})"/>`;
+  // arms: an elbow in each, hands where they always were (props hang from them)
   for (const side of [-1, 1]) {
-    o += `<path d="M${f1(x + side * 28 * k)} ${f1(sy + 10 * k)} Q${f1(x + side * 44 * k)} ${f1(sy + 60 * k)} ${f1(x + side * 40 * k)} ${f1(wy)}" stroke="${coat}" stroke-width="${f1(15 * k)}" fill="none" stroke-linecap="round"/>`;
-    o += `<circle cx="${f1(x + side * 40 * k)}" cy="${f1(wy + 8 * k)}" r="${f1(8 * k)}" fill="${skin}"/>`;
+    const e = elb[side < 0 ? 0 : 1], ex = x + side * (40 + e * 9) * k + sway * 0.5, ey = sy + (52 + e * 14) * k;
+    const arm = `M${f1(tx + side * 27 * k)} ${f1(sy + 10 * k)} Q${f1(ex)} ${f1(ey)} ${f1(x + side * 40 * k)} ${f1(wy)}`;
+    o += `<path d="${arm}" stroke="${inkOf(coat)}" stroke-opacity=".6" stroke-width="${f1(15 * k + 2.4)}" fill="none" stroke-linecap="round"/><path d="${arm}" stroke="${side === away ? shade(coat, -0.14) : coat}" stroke-width="${f1(15 * k)}" fill="none" stroke-linecap="round"/>`;
+    o += `<path d="M${f1(x + side * 33.5 * k)} ${f1(wy - 3 * k)} l${f1(13 * k)} ${f1(1.5 * k)}" stroke="${shade(coat, -0.3)}" stroke-width="${f1(2.2 * k)}" stroke-linecap="round" opacity=".7"/>`;
+    o += `<ellipse cx="${f1(x + side * 40 * k)}" cy="${f1(wy + 8.5 * k)}" rx="${f1(6.8 * k)}" ry="${f1(8.6 * k)}" fill="${skin}" transform="rotate(${f1(side * -8)} ${f1(x + side * 40 * k)} ${f1(wy + 8.5 * k)})"/>`;
   }
   if (s.prop === 'knife') o += `<path d="M${f1(x + 40 * k)} ${f1(wy + 4 * k)} l${f1(4 * k)} ${f1(40 * k)} l${f1(5 * k)} ${f1(-2 * k)} Z" fill="#c8ccd0"/><rect x="${f1(x + 36 * k)}" y="${f1(wy - 8 * k)}" width="${f1(8 * k)}" height="${f1(14 * k)}" fill="#3a2a1a"/><line x1="${f1(x - 40 * k)}" y1="${f1(wy + 2 * k)}" x2="${f1(x - 44 * k)}" y2="${f1(wy + 50 * k)}" stroke="#8a8a90" stroke-width="${f1(4 * k)}"/>`;
   if (s.prop === 'bucket') o += `<path d="M${f1(x + 26 * k)} ${f1(wy + 20 * k)} h${f1(30 * k)} l${f1(-4 * k)} ${f1(34 * k)} h${f1(-22 * k)} Z" fill="#a8acb0"/><path d="M${f1(x + 26 * k)} ${f1(wy + 20 * k)} q${f1(15 * k)} ${f1(-22 * k)} ${f1(30 * k)} 0" stroke="#6a6a70" stroke-width="${f1(2 * k)}" fill="none"/><ellipse cx="${f1(x + 41 * k)}" cy="${f1(wy + 21 * k)}" rx="${f1(14 * k)}" ry="${f1(3 * k)}" fill="#f4f0e4"/>`;
   if (s.prop === 'herbs') o += `<path d="M${f1(x - 40 * k)} ${f1(wy + 4 * k)} l${f1(-8 * k)} ${f1(-36 * k)} M${f1(x - 40 * k)} ${f1(wy + 4 * k)} l${f1(2 * k)} ${f1(-40 * k)} M${f1(x - 40 * k)} ${f1(wy + 4 * k)} l${f1(10 * k)} ${f1(-34 * k)}" stroke="#6a8a4a" stroke-width="${f1(4 * k)}" stroke-linecap="round"/><circle cx="${f1(x - 38 * k)}" cy="${f1(wy - 34 * k)}" r="${f1(4 * k)}" fill="#b89ad8"/>`;
-  // neck, head, face
-  o += `<rect x="${f1(x - 7 * k)}" y="${f1(hy + hr - 4 * k)}" width="${f1(14 * k)}" height="${f1(12 * k)}" fill="${shade(skin, -0.1)}"/>`;
-  o += `<ellipse cx="${x}" cy="${f1(hy)}" rx="${f1(hr * 0.9)}" ry="${f1(hr)}" fill="${skin}"/>`;
-  if (s.beard) o += `<path d="M${f1(x - hr * 0.85)} ${f1(hy)} Q${f1(x - hr * 0.8)} ${f1(hy + hr * 1.5)} ${f1(x)} ${f1(hy + hr * 1.55)} Q${f1(x + hr * 0.8)} ${f1(hy + hr * 1.5)} ${f1(x + hr * 0.85)} ${f1(hy)} Q${f1(x)} ${f1(hy + hr * 0.6)} ${f1(x - hr * 0.85)} ${f1(hy)} Z" fill="${s.beard}"/>`;
-  o += `<circle cx="${f1(x - hr * 0.35)}" cy="${f1(hy - hr * 0.05)}" r="${f1(2.6 * k)}" fill="#2a1a10"/><circle cx="${f1(x + hr * 0.35)}" cy="${f1(hy - hr * 0.05)}" r="${f1(2.6 * k)}" fill="#2a1a10"/>`;
-  o += `<path d="M${f1(x - hr * 0.3)} ${f1(hy + hr * 0.4)} q${f1(hr * 0.3)} ${f1(hr * 0.22)} ${f1(hr * 0.6)} 0" stroke="#7a3a2a" stroke-width="${f1(2 * k)}" fill="none"/><circle cx="${f1(x - hr * 0.55)}" cy="${f1(hy + hr * 0.25)}" r="${f1(4 * k)}" fill="#e88a7a" opacity=".35"/><circle cx="${f1(x + hr * 0.55)}" cy="${f1(hy + hr * 0.25)}" r="${f1(4 * k)}" fill="#e88a7a" opacity=".35"/>`;
+  // neck, then the head, tipped a little on it
+  const nx = tx * 0.6 + x * 0.4;
+  o += `<path d="M${f1(nx - 7 * k)} ${f1(hy + hr - 4 * k)} h${f1(14 * k)} l${f1(1 * k)} ${f1(12 * k)} h${f1(-16 * k)} Z" fill="${shade(skin, -0.12)}"/>`;
+  const hx = nx; let hd = '';
+  for (const side of [-1, 1]) hd += `<ellipse cx="${f1(hx + side * hr * 0.88)}" cy="${f1(hy + 2 * k)}" rx="${f1(4.2 * k)}" ry="${f1(6.4 * k)}" fill="${shade(skin, -0.06)}"/>`;
+  hd += `<path d="M${f1(hx - hr * 0.9)} ${f1(hy - hr * 0.1)} Q${f1(hx - hr * 0.92)} ${f1(hy - hr)} ${f1(hx)} ${f1(hy - hr)} Q${f1(hx + hr * 0.92)} ${f1(hy - hr)} ${f1(hx + hr * 0.9)} ${f1(hy - hr * 0.1)} Q${f1(hx + hr * 0.86)} ${f1(hy + hr * 0.78)} ${f1(hx)} ${f1(hy + hr * 1.02)} Q${f1(hx - hr * 0.86)} ${f1(hy + hr * 0.78)} ${f1(hx - hr * 0.9)} ${f1(hy - hr * 0.1)} Z" fill="${skin}"/>`;
+  if (s.beard) hd += `<path d="M${f1(hx - hr * 0.85)} ${f1(hy)} Q${f1(hx - hr * 0.8)} ${f1(hy + hr * 1.5)} ${f1(hx)} ${f1(hy + hr * 1.55)} Q${f1(hx + hr * 0.8)} ${f1(hy + hr * 1.5)} ${f1(hx + hr * 0.85)} ${f1(hy)} Q${f1(hx)} ${f1(hy + hr * 0.6)} ${f1(hx - hr * 0.85)} ${f1(hy)} Z" fill="${s.beard}"/>`;
+  hd += `<ellipse cx="${f1(hx - hr * 0.34)}" cy="${f1(hy - hr * 0.04)}" rx="${f1(2.4 * k)}" ry="${f1(3 * k)}" fill="#2a1a10"/><ellipse cx="${f1(hx + hr * 0.34)}" cy="${f1(hy - hr * 0.04)}" rx="${f1(2.4 * k)}" ry="${f1(3 * k)}" fill="#2a1a10"/>`;
+  hd += `<path d="M${f1(hx - hr * 0.5)} ${f1(hy - hr * 0.3)} q${f1(hr * 0.16)} ${f1(-hr * 0.1)} ${f1(hr * 0.32)} ${f1(-hr * 0.02)} M${f1(hx + hr * 0.18)} ${f1(hy - hr * 0.32)} q${f1(hr * 0.16)} ${f1(-hr * 0.08)} ${f1(hr * 0.32)} ${f1(hr * 0.02)}" stroke="${shade(hair, -0.1)}" stroke-width="${f1(1.8 * k)}" fill="none" stroke-linecap="round" opacity=".8"/>`;
+  hd += `<path d="M${f1(hx + away * -1 * k)} ${f1(hy + hr * 0.02)} q${f1(-away * 3 * k)} ${f1(hr * 0.28)} ${f1(away * 1.5 * k)} ${f1(hr * 0.34)}" stroke="${shade(skin, -0.32)}" stroke-width="${f1(1.5 * k)}" fill="none" stroke-linecap="round"/>`;
+  hd += `<path d="M${f1(hx - hr * 0.28)} ${f1(hy + hr * 0.5)} q${f1(hr * 0.28)} ${f1(hr * 0.18)} ${f1(hr * 0.56)} ${f1(-hr * 0.02)}" stroke="#7a3a2a" stroke-width="${f1(1.8 * k)}" fill="none" stroke-linecap="round"/><circle cx="${f1(hx - hr * 0.55)}" cy="${f1(hy + hr * 0.3)}" r="${f1(4 * k)}" fill="#e88a7a" opacity=".3"/><circle cx="${f1(hx + hr * 0.55)}" cy="${f1(hy + hr * 0.3)}" r="${f1(4 * k)}" fill="#e88a7a" opacity=".3"/>`;
+  hd += `<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${f1(hr * 0.9)}" ry="${f1(hr)}" fill="url(#${gid})"/>`;
   const st = s.hairStyle || 'short';
-  if (st === 'short' || st === 'long') o += `<path d="M${f1(x - hr * 0.95)} ${f1(hy)} Q${f1(x - hr)} ${f1(hy - hr * 1.2)} ${f1(x)} ${f1(hy - hr * 1.05)} Q${f1(x + hr)} ${f1(hy - hr * 1.2)} ${f1(x + hr * 0.95)} ${f1(hy)} Q${f1(x + hr * 0.5)} ${f1(hy - hr * 0.6)} ${f1(x)} ${f1(hy - hr * 0.55)} Q${f1(x - hr * 0.5)} ${f1(hy - hr * 0.6)} ${f1(x - hr * 0.95)} ${f1(hy)} Z" fill="${hair}"/>`;
-  if (st === 'wild') { for (let i = 0; i < 14; i++) { const a = Math.PI + (i / 13) * Math.PI; o += `<path d="M${f1(x + Math.cos(a) * hr * 0.6)} ${f1(hy + Math.sin(a) * hr * 0.6)} q${f1(Math.cos(a) * hr * 0.5 + (r() - 0.5) * 8 * k)} ${f1(Math.sin(a) * hr * 0.4)} ${f1(Math.cos(a) * hr * 0.9)} ${f1(Math.sin(a) * hr * 0.9 + (r() - 0.3) * 10 * k)}" stroke="${hair}" stroke-width="${f1(7 * k)}" stroke-linecap="round" fill="none"/>`; } o += `<circle cx="${f1(x + hr * 0.7)}" cy="${f1(hy - hr * 0.9)}" r="${f1(4 * k)}" fill="#c8a040"/><path d="M${f1(x + hr * 0.8)} ${f1(hy - hr * 0.8)} l${f1(10 * k)} ${f1(-18 * k)}" stroke="#8a6a8a" stroke-width="${f1(2.5 * k)}"/>`; }
-  if (s.hat === 'cap') o += `<path d="M${f1(x - hr * 0.95)} ${f1(hy - hr * 0.2)} Q${f1(x)} ${f1(hy - hr * 1.5)} ${f1(x + hr * 0.95)} ${f1(hy - hr * 0.2)} Z" fill="${s.hatColor || '#3a5a3a'}"/><path d="M${f1(x - hr * 0.2)} ${f1(hy - hr * 0.25)} q${f1(hr * 0.8)} ${f1(-hr * 0.1)} ${f1(hr * 1.3)} ${f1(hr * 0.15)}" stroke="${s.hatColor || '#3a5a3a'}" stroke-width="${f1(6 * k)}" fill="none" stroke-linecap="round"/>`;
-  if (s.hat === 'brim') o += `<ellipse cx="${x}" cy="${f1(hy - hr * 0.55)}" rx="${f1(hr * 1.9)}" ry="${f1(hr * 0.3)}" fill="${s.hatColor || '#a88a58'}"/><path d="M${f1(x - hr * 0.8)} ${f1(hy - hr * 0.55)} Q${f1(x)} ${f1(hy - hr * 1.7)} ${f1(x + hr * 0.8)} ${f1(hy - hr * 0.55)} Z" fill="${s.hatColor || '#a88a58'}"/><rect x="${f1(x - hr * 0.8)}" y="${f1(hy - hr * 0.8)}" width="${f1(hr * 1.6)}" height="${f1(hr * 0.18)}" fill="${shade(s.hatColor || '#a88a58', -0.4)}"/>`;
+  if (st === 'short' || st === 'long') hd += `<path d="M${f1(hx - hr * 0.96)} ${f1(hy + hr * 0.05)} Q${f1(hx - hr * 1.02)} ${f1(hy - hr * 1.22)} ${f1(hx + hr * 0.1)} ${f1(hy - hr * 1.08)} Q${f1(hx + hr * 1.02)} ${f1(hy - hr * 1.16)} ${f1(hx + hr * 0.96)} ${f1(hy + hr * 0.05)} Q${f1(hx + hr * 0.62)} ${f1(hy - hr * 0.62)} ${f1(hx + hr * 0.1)} ${f1(hy - hr * 0.6)} Q${f1(hx - hr * 0.3)} ${f1(hy - hr * 0.52)} ${f1(hx - hr * 0.6)} ${f1(hy - hr * 0.34)} Q${f1(hx - hr * 0.8)} ${f1(hy - hr * 0.2)} ${f1(hx - hr * 0.96)} ${f1(hy + hr * 0.05)} Z" fill="${hair}"/><path d="M${f1(hx - hr * 0.5)} ${f1(hy - hr * 0.9)} q${f1(hr * 0.4)} ${f1(-hr * 0.15)} ${f1(hr * 0.8)} ${f1(hr * 0.05)}" stroke="${shade(hair, 0.25)}" stroke-width="${f1(2 * k)}" fill="none" opacity=".5" stroke-linecap="round"/>`;
+  if (st === 'wild') { for (let i = 0; i < 14; i++) { const a = Math.PI + (i / 13) * Math.PI; hd += `<path d="M${f1(hx + Math.cos(a) * hr * 0.6)} ${f1(hy + Math.sin(a) * hr * 0.6)} q${f1(Math.cos(a) * hr * 0.5 + (r() - 0.5) * 8 * k)} ${f1(Math.sin(a) * hr * 0.4)} ${f1(Math.cos(a) * hr * 0.9)} ${f1(Math.sin(a) * hr * 0.9 + (r() - 0.3) * 10 * k)}" stroke="${hair}" stroke-width="${f1(7 * k)}" stroke-linecap="round" fill="none"/>`; } hd += `<circle cx="${f1(hx + hr * 0.7)}" cy="${f1(hy - hr * 0.9)}" r="${f1(4 * k)}" fill="#c8a040"/><path d="M${f1(hx + hr * 0.8)} ${f1(hy - hr * 0.8)} l${f1(10 * k)} ${f1(-18 * k)}" stroke="#8a6a8a" stroke-width="${f1(2.5 * k)}"/>`; }
+  if (s.hat === 'cap') hd += `<path d="M${f1(hx - hr * 0.95)} ${f1(hy - hr * 0.2)} Q${f1(hx)} ${f1(hy - hr * 1.5)} ${f1(hx + hr * 0.95)} ${f1(hy - hr * 0.2)} Z" fill="${s.hatColor || '#3a5a3a'}"/><path d="M${f1(hx - hr * 0.2)} ${f1(hy - hr * 0.25)} q${f1(hr * 0.8)} ${f1(-hr * 0.1)} ${f1(hr * 1.3)} ${f1(hr * 0.15)}" stroke="${s.hatColor || '#3a5a3a'}" stroke-width="${f1(6 * k)}" fill="none" stroke-linecap="round"/>`;
+  if (s.hat === 'brim') hd += `<ellipse cx="${f1(hx)}" cy="${f1(hy - hr * 0.55)}" rx="${f1(hr * 1.9)}" ry="${f1(hr * 0.3)}" fill="${s.hatColor || '#a88a58'}"/><path d="M${f1(hx - hr * 0.8)} ${f1(hy - hr * 0.55)} Q${f1(hx)} ${f1(hy - hr * 1.7)} ${f1(hx + hr * 0.8)} ${f1(hy - hr * 0.55)} Z" fill="${s.hatColor || '#a88a58'}"/><rect x="${f1(hx - hr * 0.8)}" y="${f1(hy - hr * 0.8)}" width="${f1(hr * 1.6)}" height="${f1(hr * 0.18)}" fill="${shade(s.hatColor || '#a88a58', -0.4)}"/>`;
+  o += `<g transform="rotate(${f1(tilt)} ${f1(hx)} ${f1(hy + hr)})">${hd}</g>`;
   return s.flip ? `<g transform="translate(${f1(2 * x)} 0) scale(-1 1)">${o}</g>` : o;
 };
 // A river: a band of water along a centerline [[x,y],...] of width w, with muddy banks, stones and glints.

@@ -5193,6 +5193,256 @@
           "set": "hasNotebook"
         }
       ]
+    },
+    {
+      "id": "th1",
+      "tag": "thread",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "marked": "milkedAt"
+          },
+          {
+            "notFlag": "th1"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In the bottom of the empty feed tray, weighted with a stone, a scrap of paper, in Yoshua's tall, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
+      "do": [
+        {
+          "set": "th1"
+        },
+        {
+          "skill": "th1"
+        }
+      ]
+    },
+    {
+      "id": "th2",
+      "tag": "thread",
+      "room": "dairy",
+      "if": {
+        "all": [
+          {
+            "flag": "th1"
+          },
+          {
+            "flag": "milkChilling"
+          },
+          {
+            "notFlag": "th2"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> On the cooler's stone ledge, folded into a jar lid, a note, in Aja's small, quick hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
+      "do": [
+        {
+          "set": "th2"
+        },
+        {
+          "skill": "th2"
+        }
+      ]
+    },
+    {
+      "id": "th3",
+      "tag": "thread",
+      "room": "compost",
+      "if": {
+        "all": [
+          {
+            "flag": "th2"
+          },
+          {
+            "skill": "compost_ratio"
+          },
+          {
+            "notFlag": "th3"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Tucked into the split handle of the old fork, a note, in Yoshua's tall, slanting hand: <b>GOOD. LET IT COOK, AND TURN IT WHEN IT'S HOT. AND DIG IN THE OLD FINISHED HEAP. SOMETHING OF OURS IS WAITING IN THERE.</b>",
+      "do": [
+        {
+          "set": "th3"
+        },
+        {
+          "skill": "th3"
+        }
+      ]
+    },
+    {
+      "id": "th4",
+      "tag": "thread",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "flag": "th3"
+          },
+          {
+            "flag": "cellarKey"
+          },
+          {
+            "notFlag": "th4"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pinned to the underside of the trapdoor, where only someone coming down would see it, a note, in Aja's small, quick hand: <b>THE CELLAR IS A PROMISE. FILL IT. BUT THE BEDS COME FIRST. THEY'RE HUNGRY, AND THE SEEDLINGS HAVE BEEN WAITING ALL SPRING.</b>",
+      "do": [
+        {
+          "set": "th4"
+        },
+        {
+          "skill": "th4"
+        }
+      ]
+    },
+    {
+      "id": "th5",
+      "tag": "thread",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "th4"
+          },
+          {
+            "flag": "bedsAmended"
+          },
+          {
+            "notFlag": "th5"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pinned over the seed shelf in the potting shed, a sheet of drawing paper with a fish on it, in Amiya's careful crayon capitals: <b>WHEN THE BEDS ARE FED FOLLOW THE WATER DOWN. SOMEONE AT THE RIVER HAS BEEN WAITING ALL SUMMER TO MEET YOU.</b>",
+      "do": [
+        {
+          "set": "th5"
+        },
+        {
+          "skill": "th5"
+        }
+      ]
+    },
+    {
+      "id": "th6",
+      "tag": "thread",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "flag": "th5"
+          },
+          {
+            "flag": "tracksRead"
+          },
+          {
+            "notFlag": "th6"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under a flat stone at the water's edge, in a jar with a tight lid, a note, in Aja's small, quick hand: <b>FRUIT IS COMING ON THE OLD TREES. PICK WHAT YOU'LL KEEP. THE REST ISN'T ONLY YOURS.</b>",
+      "do": [
+        {
+          "set": "th6"
+        },
+        {
+          "skill": "th6"
+        }
+      ]
+    },
+    {
+      "id": "th7",
+      "tag": "thread",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "flag": "th6"
+          },
+          {
+            "any": [
+              {
+                "flag": "berriesDrying"
+              },
+              {
+                "flag": "gotBerries"
+              },
+              {
+                "flag": "gotApples"
+              }
+            ]
+          },
+          {
+            "notFlag": "th7"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under a corner of the cheesecloth on the drying screen, a note, in Yoshua's tall, slanting hand: <b>BEFORE THE DEER COME DOWN FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
+      "do": [
+        {
+          "set": "th7"
+        },
+        {
+          "skill": "th7"
+        }
+      ]
+    },
+    {
+      "id": "th8",
+      "tag": "thread",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "flag": "th7"
+          },
+          {
+            "flag": "readRules"
+          },
+          {
+            "notFlag": "th8"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's tall, slanting hand: <b>THE COLD COMES WHETHER YOU'RE READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
+      "do": [
+        {
+          "set": "th8"
+        },
+        {
+          "skill": "th8"
+        }
+      ]
+    },
+    {
+      "id": "th9",
+      "tag": "thread",
+      "room": "build",
+      "if": {
+        "all": [
+          {
+            "flag": "th8"
+          },
+          {
+            "flag": "jarTested"
+          },
+          {
+            "notFlag": "th9"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Scratched into the inside of the jar's lid with a nail, in Aja's small, quick hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
+      "do": [
+        {
+          "set": "th9"
+        },
+        {
+          "skill": "th9"
+        }
+      ]
     }
   ],
   "verbs": [
@@ -5527,6 +5777,101 @@
   ],
   "friendAwayText": "{Friend} is in town, gone to find their sister. The place feels twice as big without them.",
   "quests": [
+    {
+      "title": "The Thread",
+      "tag": "thread",
+      "text": "The family left a trail for whoever came next. Each note points to the next thing.",
+      "show": {
+        "flag": "th1"
+      },
+      "done": {
+        "flag": "th9"
+      },
+      "doneText": "You've followed their trail all the way through the year. The rest is yours to find.",
+      "steps": [
+        {
+          "t": "\"Warm milk turns. The spring never stops running.\"",
+          "show": {
+            "flag": "th1"
+          },
+          "done": {
+            "flag": "th2"
+          }
+        },
+        {
+          "t": "\"What the goats don't eat, the pile does. Feed the land first.\"",
+          "show": {
+            "flag": "th2"
+          },
+          "done": {
+            "flag": "th3"
+          }
+        },
+        {
+          "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
+          "show": {
+            "flag": "th3"
+          },
+          "done": {
+            "flag": "th4"
+          }
+        },
+        {
+          "t": "\"The beds come first. They're hungry.\"",
+          "show": {
+            "flag": "th4"
+          },
+          "done": {
+            "flag": "th5"
+          }
+        },
+        {
+          "t": "\"Follow the water down. Someone at the river has been waiting.\"",
+          "show": {
+            "flag": "th5"
+          },
+          "done": {
+            "flag": "th6"
+          }
+        },
+        {
+          "t": "\"Fruit is coming on the old trees. The rest isn't only yours.\"",
+          "show": {
+            "flag": "th6"
+          },
+          "done": {
+            "flag": "th7"
+          }
+        },
+        {
+          "t": "\"Learn the bow. Read the board first.\"",
+          "show": {
+            "flag": "th7"
+          },
+          "done": {
+            "flag": "th8"
+          }
+        },
+        {
+          "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
+          "show": {
+            "flag": "th8"
+          },
+          "done": {
+            "flag": "th9"
+          }
+        },
+        {
+          "t": "\"When you're ready, light a candle and go to the back of the cellar.\"",
+          "show": {
+            "flag": "th9"
+          },
+          "done": {
+            "flag": "deepOpen"
+          }
+        }
+      ]
+    },
     {
       "title": "Prologue. The Silent Town",
       "text": "Where did everyone go?",

@@ -1707,7 +1707,17 @@
         "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here."
       },
       "show": {
-        "flag": "barnAwake"
+        "any": [
+          {
+            "flag": "th4"
+          },
+          {
+            "flag": "cellarKey"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       },
       "via": [
         "headgate"
@@ -1725,7 +1735,14 @@
         "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming."
       },
       "show": {
-        "flag": "barnAwake"
+        "any": [
+          {
+            "flag": "th2"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       },
       "via": [
         "seasoned"
@@ -1744,10 +1761,7 @@
       "show": {
         "any": [
           {
-            "flag": "bedsAmended"
-          },
-          {
-            "flag": "hotPile"
+            "flag": "th6"
           },
           {
             "phase": "Early Summer"
@@ -1784,7 +1798,7 @@
       "show": {
         "any": [
           {
-            "flag": "jarTested"
+            "flag": "th8"
           },
           {
             "seen": "river"
@@ -1823,13 +1837,10 @@
       "show": {
         "any": [
           {
-            "flag": "emmaGift"
+            "flag": "th7"
           },
           {
-            "seen": "orchard"
-          },
-          {
-            "phase": "Early Summer"
+            "phase": "High Summer"
           }
         ]
       },
@@ -1851,13 +1862,10 @@
       "show": {
         "any": [
           {
-            "flag": "hotPile"
+            "flag": "th5"
           },
           {
-            "seen": "orchard"
-          },
-          {
-            "phase": "Early Summer"
+            "phase": "High Summer"
           }
         ]
       },

@@ -689,3 +689,10 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 #text.typing { cursor: pointer; }
 #text.typing p.t-cur::after { content: '▍'; opacity: .55; animation: tcaret 1s steps(2) infinite; margin-left: 1px; }
 @keyframes tcaret { 50% { opacity: 0; } }
+
+/* the thread leads the Quest screen */
+.thread-card { margin: 10px 0 16px; padding: 16px 20px; border-radius: 10px; background: #fbf3dc; border: 1px solid #e0c890; box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .5); }
+.thread-note { font: 26px/1.3 'Patrick Hand', 'Comic Sans MS', cursive; color: #3a2a1a; margin: 6px 0 6px; }
+.thread-past summary, .quest-more summary { cursor: pointer; font: 600 15px var(--font-display); color: var(--ink-soft); margin: 6px 0; }
+.thread-past ul, .thread-steps { list-style: none; padding: 0; margin: 4px 0 0; font-size: 15px; color: var(--ink-soft); }
+.quest-more { margin: 8px 0; }

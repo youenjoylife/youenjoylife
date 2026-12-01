@@ -68,6 +68,18 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 
 **Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
 
+## The Thread: what to do next
+
+The family left a trail for whoever came next (`tools/content-generator/thread.py`). Each lesson you finish turns up a short note in one of their hands, pointing at the next place. It's a clue, not an instruction, and a little eerie, as if they knew what you'd need and in what order:
+1. Milk the goats. The note says warm milk turns and the spring never stops: go to the dairy.
+2. Chill the milk. "Feed the land first": the compost yard.
+3. Build the pile. Dig in the old finished heap: the cellar key.
+4. Open the cellar. The beds come first: the garden.
+5. Feed the beds. Follow the water down: the river.
+6. The river leads to the orchard, the orchard to the range, the range to the build site, and the build site to the back of the cellar.
+
+The land's paths open in that order, with the season as a fallback so the year never stalls. The Quest screen leads with the newest note in handwriting; everything else sits under "Also on the homestead".
+
 ## Locks, the mystery spine, and the key
 
 **Every place teaches one thing before it opens up** (`tools/content-generator/locks.py`). The land's paths appear in order: the barn at dawn; the compost and garden once the barn wakes; then the orchard, river, build site and range as your work and the season bring them in. The kitchen's side doors work the same way. Each place arrives asleep, with a few things in color and one thing to figure out:
@@ -110,7 +122,7 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `unfold.py`, `yeartwo.py`, `locks.py`, then `spine.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, then `thread.py`.
 
 ## Who were they?
 

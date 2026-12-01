@@ -806,9 +806,25 @@ function renderOverlay() {
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));
-    const chap = qs.filter((q) => !test(q.done));
-    ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>
-      <ol class="quest">${qs.map((q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; }).join('')}</ol>
+    const thread = qs.find((q) => q.title === 'The Thread');
+    const others = qs.filter((q) => q !== thread);
+    const open = others.filter((q) => !test(q.done)), done = others.filter((q) => test(q.done));
+    const item = (q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; };
+    let hero = '';
+    if (thread) {
+      const steps = thread.steps.filter((st) => test(st.show));
+      const cur = steps.filter((st) => !test(st.done)).pop() || steps[steps.length - 1];
+      hero = `<section class="thread-card"><div class="eyebrow">The thread they left</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
+        <p class="dim">${test(thread.done) ? fill(thread.doneText) : 'The newest note they left. Where does it point?'}</p>
+        ${steps.length > 1 ? `<details class="thread-past"><summary>Earlier notes (${steps.length - 1})</summary><ul>${steps.filter((st) => st !== cur).map((st) => `<li>✓ ${fill(st.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
+    } else {
+      const first = open[0];
+      hero = first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
+    }
+    const rest = thread ? open : open.slice(1);
+    ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
+      ${rest.length ? `<details class="quest-more"><summary>Also on the homestead (${rest.length})</summary><ol class="quest">${rest.map(item).join('')}</ol></details>` : ''}
+      ${done.length ? `<details class="quest-more"><summary>Done (${done.length})</summary><ol class="quest">${done.map(item).join('')}</ol></details>` : ''}
       <div class="row"><button class="big" data-close>Back to the land</button></div></div>`;
   } else if (o.kind === 'log') {
     ov.innerHTML = `<div class="sheet"><h2>What's happened</h2>${beliefsHtml(false)}${ripplesHtml('Ripples so far')}<h3>Day by day</h3><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;

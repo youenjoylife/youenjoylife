@@ -1704,7 +1704,10 @@
           "ditchbank",
           "headgate"
         ],
-        "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here."
+        "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here.",
+        "if": {
+          "flag": "th4"
+        }
       },
       "show": {
         "any": [
@@ -1732,7 +1735,10 @@
           "kindlingbox",
           "fresh"
         ],
-        "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming."
+        "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming.",
+        "if": {
+          "flag": "th2"
+        }
       },
       "show": {
         "any": [
@@ -1756,7 +1762,10 @@
           "pasture",
           "northfield"
         ],
-        "text": "Beyond the pasture fence, crooked old trees in rows, and berry canes run wild between them."
+        "text": "Beyond the pasture fence, crooked old trees in rows, and berry canes run wild between them.",
+        "if": {
+          "flag": "th6"
+        }
       },
       "show": {
         "any": [
@@ -1793,7 +1802,10 @@
           "cistern",
           "ditchbank"
         ],
-        "text": "Down by the ditch: a tarp weighted with stones, a pile of sand, a wall half built and left. A build site."
+        "text": "Down by the ditch: a tarp weighted with stones, a pile of sand, a wall half built and left. A build site.",
+        "if": {
+          "flag": "th8"
+        }
       },
       "show": {
         "any": [
@@ -1832,7 +1844,10 @@
         "by": [
           "northfield"
         ],
-        "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range."
+        "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range.",
+        "if": {
+          "flag": "th7"
+        }
       },
       "show": {
         "any": [
@@ -1857,7 +1872,10 @@
           "pond",
           "ditchbank"
         ],
-        "text": "The ditch water comes from somewhere. Follow it down past the headgate and you hear it before you see it: a river along the bottom of the property."
+        "text": "The ditch water comes from somewhere. Follow it down past the headgate and you hear it before you see it: a river along the bottom of the property.",
+        "if": {
+          "flag": "th5"
+        }
       },
       "show": {
         "any": [

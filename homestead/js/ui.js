@@ -950,7 +950,7 @@ function wire() {
       G.ui.verb = t.dataset.verb; G.ui.sel = null; return render();
     }
     if (t.dataset.item) return actItem(t.dataset.item);
-    if (t.dataset.hiddenHint) { begin(); say('<span class="dim">Somewhere here, a way you haven\'t noticed yet. Look closely at things. Touch them. Some places only show themselves to people who pay attention.</span>'); return finish(); }
+    if (t.dataset.hiddenHint) { begin(); say(`<span class="dim">${esc(pathClue())}</span>`); return finish(); }
     if (t.dataset.to) return actExit(t.dataset.to);
     if (id === 'friend') return actFriend();
     if (t.classList.contains('hs')) return sceneTap(e, t.dataset.id);
@@ -973,9 +973,22 @@ function wire() {
   });
 }
 
+/* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */
+function undraft(C) {
+  const cut = (t) => typeof t === 'string' ? t.replace(/\s*\(Draft fragment[^)]*\)/g, '').replace(/\s*A draft awaiting the family's own words\./g, '').trim() : t;
+  Object.values(C.skills || {}).forEach((sk) => { sk.hand = cut(sk.hand); if (Array.isArray(sk.text)) sk.text = sk.text.map(cut); });
+}
+/* the "paths not yet found" chip: a soft nudge toward one thing that would show the way */
+function pathClue() {
+  const r = room(); const hs = hotspots(r);
+  const e = exits(r).find((x) => !exitKnown(x, r) && x.hidden && (x.hidden.by || []).some((id) => hs.some((h) => h.id === id)));
+  if (!e) return 'Somewhere here, a way you haven\'t noticed yet. Look closely at things. Some places only show themselves to people who pay attention.';
+  const h = hs.find((x) => e.hidden.by.includes(x.id));
+  return `Somewhere here, a way you haven't noticed yet. Your eye keeps going back to the ${h.name.toLowerCase()}.`;
+}
 async function boot() {
   wire();
-  try { G.C = await loadContent(); }
+  try { G.C = await loadContent(); undraft(G.C); }
   catch (err) {
     $('#title').innerHTML = '<h1>Homestead Gate</h1><p class="sub">The content folder couldn\'t be loaded.</p><p class="fine">Browsers block reading JSON files straight from disk. From the game folder, run <code>python3 -m http.server</code> and open http://localhost:8000, or open the bundled single-file build.</p>';
     return;

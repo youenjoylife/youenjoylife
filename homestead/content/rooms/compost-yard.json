@@ -1227,6 +1227,43 @@
         ],
         "use": [
           {
+            "with": "straw",
+            "if": {
+              "flag": "tooGreen"
+            },
+            "text": "You tuck dry straw down between the layers along the edge. The sharp smell softens. Turn it with the fork next time and work the rest in.",
+            "do": [
+              {
+                "unset": "tooGreen"
+              },
+              {
+                "take": "straw"
+              },
+              {
+                "skill": "compost_ratio"
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "flag": "hotPile"
+            },
+            "text": "You tuck the straw over the top like a blanket. It'll hold the heat and keep the rain off.",
+            "do": [
+              {
+                "take": "straw"
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "with": "straw",
+            "text": "The hot bay's empty. Straw goes into a new pile in the building bay, with the greens.",
+            "tag": "fixes"
+          },
+          {
             "with": "pig_manure",
             "text": "You fork the pig bedding into the hot pile as you turn it. The heat-lovers will make short work of it.",
             "do": [

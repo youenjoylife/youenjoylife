@@ -1306,6 +1306,26 @@
         "make": [
           {
             "if": {
+              "all": [
+                {
+                  "has": "flour"
+                },
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "You fed the starter not long ago. It's only starting to stir. Give it a few hours to bubble up, then come back.",
+            "tag": "fixes"
+          },
+          {
+            "if": {
               "not": {
                 "has": "flour"
               }

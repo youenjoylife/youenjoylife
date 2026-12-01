@@ -2660,6 +2660,32 @@
         "look": "A rain barrel under the shed's downspout. In this dry country, every drop gets decided on.",
         "use": [
           {
+            "with": "water_bucket",
+            "text": "Your bucket's already full. You pour it back into the barrel; nothing wasted.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "with": "spring_water",
+            "text": "You top the barrel up with spring water. It'll be here when the beds need it.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
             "with": "bucket",
             "text": "You fill the bucket from the barrel. Heavy.",
             "do": [
@@ -2673,7 +2699,7 @@
           },
           {
             "with": "*",
-            "text": "You'll want a bucket."
+            "text": "The barrel wants something to carry water in. An empty bucket."
           }
         ],
         "open": "You lift the lid. Water, dark and still, with a mosquito larva or two doing laps."

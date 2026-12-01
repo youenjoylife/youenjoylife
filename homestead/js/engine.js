@@ -335,7 +335,7 @@ function advance(n) {
     }
   }
   // Presence falls from hoarding: carrying too much as the days go by.
-  if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">Your arms are full and your mind is fuller.</span>'); meter('spirit', -1); }
+  if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
   if (S.tick >= frostTick() && !S.ended) {
     if ((S.act || 1) >= 4) {
       // Unfolder and beyond: the season clock no longer holds you.

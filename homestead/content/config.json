@@ -5559,8 +5559,8 @@
       "Nothing about the {name} asks for your attention right now."
     ],
     "take": [
-      "The {name} stays where it is.",
-      "You can't carry the {name}."
+      "That stays where it is.",
+      "That's not something you can carry."
     ],
     "use": [
       "You're not sure how to use the {name} on its own."
@@ -5573,16 +5573,16 @@
       "The {item} and the {name} don't go together."
     ],
     "open": [
-      "The {name} doesn't open."
+      "That doesn't open."
     ],
     "close": [
-      "There's nothing to close on the {name}."
+      "There's nothing there to close."
     ],
     "speak": [
       "You say a few words to the {name}. It listens the way things on a homestead listen: patiently, without comment."
     ],
     "eat": [
-      "You consider eating the {name}. You reconsider.",
+      "That's not food. You reconsider.",
       "Not even in a hard winter."
     ],
     "make": [
@@ -5759,7 +5759,7 @@
     }
   ],
   "help": [
-    "<b>You begin in town</b>, the morning after the lights went out. Explore, find out where everyone went, and follow the cairns up into the foothills.",
+    "<b>You begin at the gate</b>, at the end of a long walk up from the empty town. Look, touch, and listen. The homestead shows itself to people who pay attention.",
     "<b>Pick a verb, then a thing.</b> Look, Take, Use, Open, Close, Speak, Eat, Make. Tap a verb, then tap something in the scene or in your pack.",
     "<b>Zoom in</b> by pinching on a phone or tablet, or with the + and − buttons. Drag to look around while zoomed in. Double-tap or double-click to jump in or back out.",
     "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on. Use an item on your friend to share it.",
@@ -5926,7 +5926,7 @@
     },
     {
       "title": "The Way",
-      "text": "Five hollows over a door. Five lessons, learned the slow way.",
+      "text": "Five hollows over a low door under the hill. Five lessons, learned the slow way. (Not the narrow door in the kitchen: that one has three.)",
       "steps": [
         {
           "t": "✋ Ask. Don't take.",
@@ -6333,7 +6333,7 @@
     },
     {
       "title": "III. Fire and Bread",
-      "text": "No matches. A starter older than Yoshua.",
+      "text": "No matches. A starter older than Amiya.",
       "done": {
         "flag": "winterFireLaid"
       },

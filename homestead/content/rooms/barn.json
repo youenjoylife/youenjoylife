@@ -1635,7 +1635,10 @@
           "pailhook",
           "stanchion"
         ],
-        "text": "Beyond the milking stand, a cool whitewashed room with a churn and a press. The dairy."
+        "text": "Beyond the milking stand, a cool whitewashed room with a churn and a press. The dairy.",
+        "if": {
+          "marked": "milkedAt"
+        }
       }
     },
     {

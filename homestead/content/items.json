@@ -96,7 +96,7 @@
     },
     "manure_bucket": {
       "name": "Bucket of Fresh Manure",
-      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile.",
+      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -104,7 +104,18 @@
       },
       "size": 2,
       "actions": {
-        "eat": "No. The goats would be embarrassed for you."
+        "eat": "No. The goats would be embarrassed for you.",
+        "open": {
+          "text": "You tip the manure out at the edge of the yard. The pile can have it later. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "manure_bucket",
+                "bucket"
+              ]
+            }
+          ]
+        }
       }
     },
     "pitchfork": {
@@ -129,7 +140,7 @@
     },
     "compost_bucket": {
       "name": "Bucket of Compost",
-      "look": "Finished compost: dark, crumbly, earthy. Garden gold.",
+      "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -137,18 +148,42 @@
       },
       "size": 2,
       "actions": {
-        "eat": "It smells like the forest floor. That's a compliment, not an invitation."
+        "eat": "It smells like the forest floor. That's a compliment, not an invitation.",
+        "open": {
+          "text": "You scatter the compost along a bed. Nothing is wasted. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "compost_bucket",
+                "bucket"
+              ]
+            }
+          ]
+        }
       }
     },
     "water_bucket": {
       "name": "Bucket of Water",
-      "look": "A full bucket. Heavy. Every drop counts out here.",
+      "look": "A full bucket. Heavy. Every drop counts out here. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#5a8aa8"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "open": {
+          "text": "You tip the water out onto the thirstiest plant you can see. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "water_bucket",
+                "bucket"
+              ]
+            }
+          ]
+        }
+      }
     },
     "seedlings": {
       "name": "Tomato Seedlings",
@@ -645,13 +680,26 @@
     },
     "clay_soil": {
       "name": "Bucket of Subsoil",
-      "look": "Heavy subsoil from the build site, sticky when wet.",
+      "look": "Heavy subsoil from the build site, sticky when wet. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#a8603a"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "open": {
+          "text": "You tip the subsoil out in a heap. The hill can have it back. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "clay_soil",
+                "bucket"
+              ]
+            }
+          ]
+        }
+      }
     },
     "herbs": {
       "name": "Fresh Herbs",
@@ -834,13 +882,26 @@
     },
     "spring_water": {
       "name": "Bucket of Spring Water",
-      "look": "Cold, clear water from the cleaned spring box. Drinking water.",
+      "look": "Cold, clear water from the cleaned spring box. Drinking water. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#8ac8e8"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "open": {
+          "text": "You pour the spring water out. It runs downhill, the way it wanted to. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "spring_water",
+                "bucket"
+              ]
+            }
+          ]
+        }
+      }
     },
     "vinegar": {
       "name": "Jug of Vinegar",
@@ -1005,11 +1066,24 @@
     "pig_manure": {
       "name": "Bucket of Pig Bedding",
       "size": 2,
-      "look": "Straw and manure from the pig pen. Nitrogen and carbon together, steaming. It belongs in the compost bay.",
+      "look": "Straw and manure from the pig pen. Nitrogen and carbon together, steaming. It belongs in the compost bay. (Open it to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
         "fill": "#6a5030"
+      },
+      "actions": {
+        "open": {
+          "text": "You tip the pig bedding out by the compost bays. The bucket's empty again.",
+          "do": [
+            {
+              "swap": [
+                "pig_manure",
+                "bucket"
+              ]
+            }
+          ]
+        }
       }
     },
     "whistle": {
@@ -1408,6 +1482,25 @@
         "dried_herbs"
       ],
       "text": "You stir a spoon of honey into the dried herbs, ready for the kettle. Small luxuries matter in a hard year."
+    },
+    {
+      "tag": "fixes",
+      "items": [
+        "starter",
+        "flour"
+      ],
+      "text": "You stir a handful of flour and a splash of water into the crock and tie the cloth back over it. Give it a few hours to wake up and bubble.",
+      "do": [
+        {
+          "set": "starterFed"
+        },
+        {
+          "mark": "fedAt"
+        },
+        {
+          "skill": "sourdough"
+        }
+      ]
     }
   ]
 }

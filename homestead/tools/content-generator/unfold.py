@@ -167,8 +167,14 @@ k['first'] = "The house is cold and dim, gray with dusk: thick earth walls, a de
 m = next(h for h in k['hotspots'] if h['id'] == 'matches')
 m['actions']['look'] = [{"text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
 m['actions']['open'] = [{"text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
+# stove_wood_hint: say where the dry wood is
+for _h in k['hotspots']:
+    if _h['id'] == 'stove':
+        for _r in _h['actions'].get('use', []):
+            if isinstance(_r, dict) and 'needs dry wood' in _r.get('text', ''):
+                _r['text'] = "The firebox needs dry split wood to catch from those embers. The woodbox only has kindling. Take an armload from the seasoned woodpile outside, on the land."
 hint_first(k, [
-  {"text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry, split wood, and the woodbox only has kindling.", "if": {"all": [{"has": "ember_pot"}, {"notHas": "dry_wood"}, {"notFlag": "stoveLit"}]}},
+  {"text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry split wood, and the woodbox only has kindling. The seasoned woodpile is outside, on the land, by the pond.", "if": {"all": [{"has": "ember_pot"}, {"notHas": "dry_wood"}, {"notFlag": "stoveLit"}]}},
   {"text": "Embers and dry wood. The stove is waiting.", "if": {"all": [{"has": "ember_pot"}, {"notFlag": "stoveLit"}]}},
   {"text": "A cold stove. A matchbox on the shelf, empty except for a note.", "if": {"notFlag": "stoveLit"}},
 ])

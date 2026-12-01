@@ -898,7 +898,7 @@
             "if": {
               "notHas": "dry_wood"
             },
-            "text": "The firebox needs dry wood to catch from those embers."
+            "text": "The firebox needs dry split wood to catch from those embers. The woodbox only has kindling. Take an armload from the seasoned woodpile outside, on the land."
           },
           {
             "with": "ember_pot",
@@ -3271,7 +3271,7 @@
   "onLeave": [],
   "hint": [
     {
-      "text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry, split wood, and the woodbox only has kindling.",
+      "text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry split wood, and the woodbox only has kindling. The seasoned woodpile is outside, on the land, by the pond.",
       "if": {
         "all": [
           {

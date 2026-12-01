@@ -1021,13 +1021,38 @@
           },
           {
             "with": "potatoes",
-            "text": "Fresh-dug potatoes, straight into the bins.",
+            "text": "Fresh-dug potatoes, the skins still thin enough to rub off with a thumb. {Friend} frowns at them.",
             "do": [
               {
-                "take": "potatoes"
-              },
-              {
-                "die": "potato_mush"
+                "choice": {
+                  "prompt": "Into the bins as they are?",
+                  "options": [
+                    {
+                      "text": "Yes. In they go.",
+                      "then": [
+                        {
+                          "text": "",
+                          "do": [
+                            {
+                              "take": "potatoes"
+                            },
+                            {
+                              "die": "potato_mush"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Not yet. Let the skins toughen first.",
+                      "then": [
+                        {
+                          "text": "You set them aside. Skins that thin bruise and rot. They want curing somewhere dark and airy first."
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ]
           }

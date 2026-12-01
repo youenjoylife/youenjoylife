@@ -275,7 +275,7 @@ function render() {
   let hs = '<svg viewBox="0 0 1536 1024" class="hot" preserveAspectRatio="xMidYMid slice">';
   hotspots(r).forEach((h) => {
     const [x, y, w, hh] = h.rect;
-    hs += `<rect class="hs" data-id="${h.id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" tabindex="0" role="button" aria-label="${esc(h.name)}"><title>${esc(h.name)}</title></rect>`;
+    hs += `<rect class="hs" data-id="${h.id}" x="${x}" y="${y}" width="${w}" height="${hh}" rx="18" tabindex="0" role="button" aria-label="${esc(fill(h.name))}"><title>${esc(fill(h.name))}</title></rect>`;
   });
   hs += '</svg>';
   let img = $('#paintimg');
@@ -287,7 +287,7 @@ function render() {
   const url = r.image ? r.image : sceneImage(shapes, asleep ? (r.colorHoles || hotspots(r).map((h) => h.rect)) : null, over);
   if (url) img.src = url;
   img.alt = r.name;
-  const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(h.name)}</span></button>`; }).join('') : '';
+  const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(fill(h.name))}</span></button>`; }).join('') : '';
   $('#hotlayer').innerHTML = hs + marks;
   lifeLayer(r);
   sceneCard(r);
@@ -815,16 +815,17 @@ function renderOverlay() {
     const others = qs.filter((q) => q !== thread);
     const open = others.filter((q) => !test(q.done)), done = others.filter((q) => test(q.done));
     const item = (q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; };
-    let hero = '';
+    const ask = (c.seasonAsks || [])[phaseIndex()];
+    let hero = ask ? `<section class="season-ask"><div class="eyebrow">${esc(phaseIndex() === phases().length - 1 ? 'First frost' : phaseName())} asks</div><p>${fill(ask)}</p></section>` : '';
     if (thread) {
       const steps = thread.steps.filter((st) => test(st.show));
       const cur = steps.filter((st) => !test(st.done)).pop() || steps[steps.length - 1];
-      hero = `<section class="thread-card"><div class="eyebrow">The thread they left</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
-        <p class="dim">${test(thread.done) ? fill(thread.doneText) : 'The newest note they left. Where does it point?'}</p>
+      hero += `<section class="thread-card"><div class="eyebrow">The thread they left</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
+        <p class="dim">${test(thread.done) ? fill(thread.doneText) : (threadWaiting() ? `You did what it asked. Something else is waiting, back in the ${esc(threadWaiting())}.` : 'The newest note they left. Where does it point?')}</p>
         ${steps.length > 1 ? `<details class="thread-past"><summary>Earlier notes (${steps.length - 1})</summary><ul>${steps.filter((st) => st !== cur).map((st) => `<li>✓ ${fill(st.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
     } else {
       const first = open[0];
-      hero = first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
+      hero += first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
     }
     const rest = thread ? open : open.slice(1);
     ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
@@ -929,9 +930,10 @@ function wire() {
     if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
-    if (id === 'b-retry' && G.undo) {
+    let undo = G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); } catch (err) { /* storage blocked */ }
+    if (id === 'b-retry' && undo) {
       // a death is a lesson, not a reset: back to the moment before
-      G.S = JSON.parse(G.undo); G.undo = null; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
+      G.S = JSON.parse(undo); G.undo = null; try { localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ } G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       G.out = ['<i>A moment earlier. The lesson stays with you.</i>'];
       return render();
     }
@@ -987,6 +989,10 @@ function wire() {
   });
 }
 
+function threadWaiting() {
+  const ev = (cfg().events || []).find((e) => /^th\d+$/.test(e.id) && !(G.S.fired || {})[e.id] && e.room && test(e.if));
+  return ev ? plainName(room(ev.room).name).replace(/^The /, '').toLowerCase() : '';
+}
 function handsPref() { try { return localStorage.getItem('hg_hands') !== '0'; } catch (e) { return true; } }
 /* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */
 function undraft(C) {

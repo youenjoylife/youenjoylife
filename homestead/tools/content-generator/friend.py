@@ -62,6 +62,8 @@ NUDGE = {  # [a clue, then plainer if you ask again]
     "\"Scraps, water, a crock, time.\"",
     "\"Chiles in brine.\""],
 }
+WHERE = ['dairy', 'compost', 'compost', 'garden', 'river', 'orchard', 'range', 'build', 'cellar']
+for st, w in zip(Q['The Thread']['steps'], WHERE): st['where'] = w
 for title, lines in NUDGE.items():
     q = Q[title]
     for st, n in zip(q['steps'], lines): st['nudge'] = n
@@ -92,23 +94,17 @@ E = [
   ev('gh_prints', [{"phase": "Early Summer"}, {"flag": "gh_bowlSeen"}],
      "Dew on the grass. You came from the barn side by side, but there's one line of footprints. Yours. \"I walk light,\" says {friend}, and laughs.",
      [G(), {"ripple": {"text": "You noticed only one set of footprints in the dew, and laughed it off.", "thread": "friend"}}], 'land'),
-  ev('gh_moth', [{"phase": "High Summer"}],
-     "Moth follows {friend} everywhere now, staring at the air beside their shoulder. When they leave a chair, Moth climbs in as if it's warm. It isn't.",
-     [G()], 'kitchen'),
-  ev('gh_delia', [{"phase": "Late Summer"}, {"flag": "barnAwake"}],
-     "A postcard: <i>\"Saw you from the road this week, working the garden on your own. Wave sometime. D.\"</i> {Friend} was beside you all week. You read it twice.",
-     [G()], 'gate'),
   ev('gh_breath', [{"phase": "Early Fall"}],
      "The first cold morning. Your breath smokes. {Friend}'s doesn't. The light's strange this early, you decide.",
      [G()], 'land'),
   ev('gh_drawing', [{"flag": "sawYourself"}],
      "Beside Amiya's drawing of you, one more figure, holding your hand. Everything on the wall is colored in. That one never was.",
      [G()], 'underhill'),
-  {"id": "gh_ask", "tag": TAG, "if": {"all": [F, {"count": ["ghost", ">=", 4]}, {"phase": "Early Fall"}]},
+  {"id": "gh_ask", "tag": TAG, "if": {"all": [F, {"count": ["ghost", ">=", 3]}, {"phase": "Early Fall"}]},
    "text": "{Friend} laughs at something Moth did, and you watch them the way you'd watch a deer at the edge of a field: very still, so it won't go.",
    "do": [{"choice": {"prompt": "Who is {friend}, really?", "options": [
      {"text": "My best friend. That's all, and that's everything.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "trust", "you": "My best friend. That's all, and that's everything."}}]}]},
-     {"text": "Someone who was here before me. Maybe someone they left behind.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "open", "you": "Someone who was here before me. Maybe someone they left behind."}}]}]},
+     {"text": "I'm not sure. I'm not sure it matters.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "open", "you": "I'm not sure. I'm not sure it matters."}}]}]},
      {"text": "I don't want to know. I want them to stay.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "doubt", "you": "I don't want to know. I want them to stay."}}]}]}]}}]},
   # light stakes, from the book's pages
   {"id": "rk_chinook", "tag": TAG, "room": "fire", "if": {"all": [{"flag": "fireMade"}, {"any": [{"phase": "Late Summer"}, {"phase": "Early Fall"}]}]},
@@ -121,9 +117,12 @@ E = [
    "do": [{"choice": {"prompt": "Bramble's in the beans.", "options": [
      {"text": "Rattle the grain can at the barn and let her come to you. Then close the gate behind you.", "then": [{"text": "One rattle and she trots off to the barn as if it were her idea. You close the gate behind you, and check it twice.", "do": [{"skill": "goats"}]}]},
      {"text": "Chase her out.", "then": [{"text": "She goes everywhere except out. By the time {friend} heads her off, a row is trampled.", "do": [{"meter": {"food": -1}}, {"ripple": {"text": "A gate left on the latch, and a goat in the beans.", "thread": "goats"}}]}]}]}}]},
-  {"id": "rk_bear", "tag": TAG, "room": "orchard", "if": {"all": [{"phase": "Late Summer"}, {"notFlag": "berriesDrying"}]},
-   "text": "Something big came through the orchard overnight. A limb torn from the oldest tree, the windfalls gone, claw marks above your head. A bear, after the ripe fruit.",
-   "do": [{"meter": {"food": -1}}, {"skill": "bears_fruit"}, {"ripple": {"text": "The fruit stayed on the trees too long, and a bear broke the old limb.", "thread": "orchard"}}]},
+  {"id": "rk_bearsign", "tag": TAG, "room": "orchard", "if": {"phase": "Late Summer"},
+   "text": "Claw marks on the oldest apple tree, higher than your head, and the grass flattened underneath. Something big has been checking on the fruit. The apples aren't ripe yet. When they are, pick them quickly.",
+   "do": [{"skill": "bears_fruit"}, {"set": "bearSign"}]},
+  {"id": "rk_bear", "tag": TAG, "room": "orchard", "if": {"all": [{"flag": "bearSign"}, {"phase": "Early Fall"}, {"notFlag": "gotApples"}, {"elapsed": ["season4", 2]}]},
+   "text": "Something big came through the orchard overnight. A limb torn from the oldest tree, the windfalls gone. The bear got to the ripe fruit first.",
+   "do": [{"meter": {"food": -1}}, {"ripple": {"text": "The apples stayed on the trees too long, and a bear broke the old limb.", "thread": "orchard"}}]},
   {"id": "rk_winter", "tag": TAG, "if": {"all": [{"flag": "barnAwake"}, {"phase": "Early Fall"}, {"elapsed": ["fallBegan", 2]}]},
    "text": "Cold nights. The garden's mostly done, and you eat from the cellar now. Winter has started drawing on what you put by.",
    "do": [{"meter": {"food": -1}}]},

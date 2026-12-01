@@ -2193,19 +2193,44 @@
             "if": {
               "before": "Early Fall"
             },
-            "text": "Planted warm, the cloves sprout, sulk and wither. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
+            "text": "You kneel with the braid. The soil is warm under your hand, still summer-warm.",
             "do": [
               {
-                "take": "garlic"
-              },
-              {
-                "set": "garlicLost"
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "garlic"
+                "choice": {
+                  "prompt": "Plant the garlic now?",
+                  "options": [
+                    {
+                      "text": "Plant it now.",
+                      "then": [
+                        {
+                          "text": "Planted warm, the cloves sprout, sulk and wither. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
+                          "do": [
+                            {
+                              "take": "garlic"
+                            },
+                            {
+                              "set": "garlicLost"
+                            },
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "skill": "garlic"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Wait until the soil cools.",
+                      "then": [
+                        {
+                          "text": "You hang the braid back up. Garlic waits for cold ground."
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
             ]
           },

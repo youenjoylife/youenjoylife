@@ -11,7 +11,7 @@ that opens the next season's work:
   Early Summer -> High Summer: the tomatoes planted (after the last frost).
   High Summer -> Late Summer: the hail weathered, and you've met the river.
   Late Summer -> Early Fall: the tomatoes picked.
-  Early Fall -> First Frost: the winter fire laid and the stores in (6 food, 4 water, 4 warmth).
+  Early Fall -> First Frost: the apples picked or the garlic in, the winter fire laid and the stores in.
 First Frost is the end of the year: the light on the hill, and the circle.
 Safe to re-run. Run last.
 """
@@ -44,7 +44,17 @@ cfg['seasonGates'] = [
   {"flag": "tomatoesPlanted"},
   {"all": [{"flag": "hailDone"}, {"flag": "tracksRead"}]},
   {"flag": "tomatoesPicked"},
-  {"all": [{"flag": "winterFireLaid"}, {"meter": ["food", ">=", 6]}, {"meter": ["water", ">=", 4]}, {"meter": ["warmth", ">=", 4]}]},
+  {"all": [{"flag": "winterFireLaid"}, {"meter": ["food", ">=", 6]}, {"meter": ["water", ">=", 4]}, {"meter": ["warmth", ">=", 4]},
+           {"any": [{"flag": "gotApples"}, {"flag": "garlicPlanted"}]}, {"elapsed": ["season4", 2]}]},
+]
+# what each season is waiting for, as a clue (Quest panel, and your friend when nothing else is pressing)
+cfg['seasonAsks'] = [
+  "Fire in the house, the goats tended, and the land fed before you ask anything of it.",
+  "Late spring nights still freeze. When they're done, the seedlings want the ground.",
+  "Summer storms come over the peaks. And someone has been waiting by the river: go and sit with the tracks.",
+  "Everything ripening is racing to finish. The garden's harvest is the one that turns the year.",
+  "The apples are ripe and the soil is cooling. Winter is coming whether the house is ready or not: a fire laid, walls that hold the heat, the stores in.",
+  "The light on the hill. The circle.",
 ]
 # the frost is the finale: the light on the hill, the circle open
 E = [{"id": "frostFinale", "tag": "pacing", "if": {"phase": "First Frost"},
@@ -54,6 +64,17 @@ ids = {e['id'] for e in E}
 cfg['events'] = [e for e in cfg['events'] if e.get('tag') != 'pacing' and e['id'] not in ids] + E
 save('config.json', cfg)
 print('pacing: acts follow the seasons; 10 steps a season')
+
+# the circle opens at the first frost, not before (the final choice is the year's last moment)
+la = json.load(open(os.path.join(C, 'rooms', 'land.json')))
+for e in la['exits']:
+    if e['to'] == 'circle': e['show'] = {"flag": "frostCame"}
+json.dump(la, open(os.path.join(C, 'rooms', 'land.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'rooms', 'land.json'), 'a').write('\n')
+cfg = load('config.json')
+ch = next(q for q in cfg['quests'] if q['title'] == 'The Cold House')
+for st in ch['steps']:
+    if st.get('t') == 'Find out why there are no matches': st['done'] = {"any": [{"flag": "readMatches"}, {"flag": "stoveLit"}]}
+save('config.json', cfg)
 
 # ---------------------------------------------------------------- the end: white light, and no answers
 ci = json.load(open(os.path.join(C, 'rooms', 'circle.json')))
@@ -75,7 +96,7 @@ cfg = load('config.json')
 th = next(e for e in cfg['endingList'] if e.get('id') == 'through')
 th['title'] = ''
 th['white'] = True
-th['text'] = ["You step into the light.", "White. Warm. No sound at all, and then every sound at once.", "And then nothing you have words for."]
+th['text'] = ["You step into the light.", "White. Warm. No sound at all, and then every sound at once.", "A hand in yours, or the memory of one.", "And then nothing you have words for."]
 th.pop('final', None)
 save('config.json', cfg)
 print('pacing: the white-light ending')

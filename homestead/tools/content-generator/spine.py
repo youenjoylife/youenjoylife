@@ -58,25 +58,25 @@ sk = load('skills.json')
 sk = {k: v for k, v in sk.items() if v.get('tag') != TAG}
 sk['v_delia2'] = {"tag": TAG, "part": "Voices", "source": "voice", "title": "Delia's last Tuesday", "hand": "One person's account of the family. Not the truth; theirs.", "text": [
   "I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.",
-  "Three of them walked up into it, the little one in the middle holding both their hands, the gray cat trotting behind. The cat came back down. They didn't.",
-  "My truck radio had been dead since the outage. It said one word, clear as church: <i>everywhere</i>. Then it was dusk again. I didn't tell my husband. Make of it what you want. I've been making something of it for a year."]}
+  "I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes. The next morning the gray cat was sitting on their porch, alone.",
+  "My truck radio had been dead since the outage. It said one word, clear as church: <i>everywhere</i>. Then it was dusk again. I didn't tell my husband. Make of it what you want. I've been making something of it ever since."]}
 # 9. the calendar's last page, rewritten toward the door (a draft, like every family page)
 sk['page_last']['text'] = [
   "\"This was never a hideout. It's a school. We built it so we could learn to leave.",
-  "The lessons are on the wall, and in the soil, the goats, the weather and each other. When you have learned the year, you'll understand that the lessons are the door. We're not gone. We're through.",
+  "The lessons are on the wall, and in the soil, the goats, the weather and each other. When you have learned the year, you'll understand that the lessons are the door.",
   "Leave it unlocked for whoever comes next.\""]
 sk['page_last']['hand'] = "The last page, in the cedar drawer. A draft awaiting the family's own words."
 save('skills.json', sk)
 
 cfg = load('config.json')
-HELD = "She saw three of them walk up into a light at dusk, and her dead radio said one word."
+HELD = "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word."
 def ask(who, prompt, opts):
     return {"choice": {"prompt": prompt, "options": [{"text": t, "then": [{"text": "", "do": [{"believe": {"who": who, "held": HELD, "stance": st, "you": t}}]}]} for st, t in opts]}}
 E = [
-  {"id": "vo_delia2", "tag": TAG, "if": {"all": [{"flag": "barnAwake"}, {"friend": True}, {"act": 2}, {"phase": "High Summer"}]},
+  {"id": "vo_delia2", "tag": TAG, "if": {"all": [{"flag": "barnAwake"}, {"friend": True}, {"phase": "Early Fall"}]},
    "text": "{Friend} comes up from the gate slowly, reading, and hands you a second letter from Delia without a word. <span class=\"found\">✦ A voice: Delia, again.</span>",
-   "do": [{"skill": "v_delia2"}, {"inc": "voices"}, ask("Delia, about the light", "\"They didn't come back down.\" What do you make of it?", [
-     ("trust", "They found a way through. She saw it."),
+   "do": [{"skill": "v_delia2"}, {"inc": "voices"}, ask("Delia, about the light", "\"Three, maybe. Maybe it was the dusk.\" What do you make of it?", [
+     ("trust", "They found a way through. She saw something real."),
      ("doubt", "Tired eyes at dusk, and a dead radio. Grief tells stories."),
      ("open", "She saw something. What it was is the whole question.")])]},
   # late summer: the household counts what's put by

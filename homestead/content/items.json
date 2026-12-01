@@ -1425,6 +1425,17 @@
   "recipes": [],
   "combos": [
     {
+      "tag": "fixes",
+      "items": [
+        "starter",
+        "flour"
+      ],
+      "if": {
+        "flag": "starterFed"
+      },
+      "text": "It's already fed and working. Feeding it again just starts it over. Leave it be."
+    },
+    {
       "items": [
         "dry_grass",
         "cattail"

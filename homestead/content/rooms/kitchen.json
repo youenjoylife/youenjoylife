@@ -1256,6 +1256,14 @@
         ],
         "use": [
           {
+            "with": "flour",
+            "if": {
+              "flag": "starterFed"
+            },
+            "text": "It's already fed and working. Feeding it again just starts it over. Leave it be.",
+            "tag": "fixes"
+          },
+          {
             "with": "loupe",
             "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
             "do": [

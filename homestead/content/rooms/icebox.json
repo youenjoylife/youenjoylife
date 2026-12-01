@@ -1,7 +1,7 @@
 {
   "id": "icebox",
   "name": "The Old Refrigerator",
-  "first": "The seal lets go with a sigh, and a summer's worth of smell. Milk from before. A crisper best not considered. A crayon GRANPA + GOATS on the door.",
+  "first": "The seal lets go with a sigh, and weeks of smell. Milk from before. A crisper best not considered. A crayon PAPA + GOATS on the door.",
   "desc": [
     {
       "if": {
@@ -1725,7 +1725,7 @@
         170
       ],
       "actions": {
-        "look": "A crayon drawing: a bearded stick figure, two big-eared goats, a sun in sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM AMIYA, AGE 6.\" Something is taped behind it.",
+        "look": "A crayon drawing: a bearded stick figure, two big-eared goats, a sun in sunglasses. PAPA + GOATS. On the back: \"TO PAPA FROM AMIYA, AGE 6.\" Something is taped behind it.",
         "take": [
           {
             "if": {

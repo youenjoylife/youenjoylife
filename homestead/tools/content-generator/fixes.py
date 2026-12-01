@@ -190,6 +190,8 @@ rv = room('river'); tr = hs(rv, 'tracks')
 stay = acts(tr, 'stay')
 look = [x for x in acts(tr, 'look')]
 base_look = [r for r in look if not r.get('tag')]
+for r in base_look:
+    if not r.get('text', '').endswith('If you crouched here and waited, something would come.'): r['text'] = r.get('text', '') + ' If you crouched here and waited, something would come.'
 for r in base_look: r.setdefault('do', []); (r['do'].append({"set": "tracksLooked"}) if {"set": "tracksLooked"} not in r['do'] else None)
 tr['actions']['look'] = [dict(tag=TAG, **{"if": {"all": [{"flag": "tracksLooked"}, {"notFlag": "tracksRead"}]}, "text": "You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}, {"set": "tracksRead"}]})] + base_look
 for h in rv.get('hint', []):
@@ -298,3 +300,70 @@ if isinstance(u, dict) and '{friend}' in u.get('text', ''):
     bn['actions']['use'] = [{"if": {"friend": True}, **u}, {"if": {"flag": "fireMade"}, "text": "You sit by the fire and watch the stars come out over the Flatirons. The quiet doesn't feel empty.", "do": [{"meter": {"spirit": 1}}, {"clock": 0.5}]}]
 put(f)
 print('fixes: round 5')
+
+# ---------------------------------------------------------------- round 6 (deep playtests)
+# the river: sitting with the tracks works the first time
+rv = room('river'); tr = hs(rv, 'tracks')
+base = [r for r in acts(tr, 'look') if not r.get('tag')]
+tr['actions']['look'] = [dict(tag=TAG, **{"if": {"notFlag": "tracksRead"}, "text": "Split hearts: deer. Small five-fingered hands: raccoon. You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}, {"set": ["tracksRead", "tracksLooked"]}]})] + base
+put(rv)
+# garlic too early: a warning and a choice first
+g = room('garden'); gb = hs(g, 'garlicbed')
+for u in gb['actions']['use']:
+    if u.get('with') == 'garlic' and u.get('if') == {"before": "Early Fall"} and 'choice' not in json.dumps(u.get('do', [])):
+        lost = {"text": u['text'], "do": u['do']}
+        u['text'] = "You kneel with the braid. The soil is warm under your hand, still summer-warm."
+        u['do'] = [{"choice": {"prompt": "Plant the garlic now?", "options": [
+            {"text": "Plant it now.", "then": [lost]},
+            {"text": "Wait until the soil cools.", "then": [{"text": "You hang the braid back up. Garlic waits for cold ground."}]}]}}]
+put(g)
+# feeding a starter that's already fed doesn't restart it
+k = room('kitchen'); st = hs(k, 'starter')
+prepend(st, 'use', [{"with": "flour", "if": {"flag": "starterFed"}, "text": "It's already fed and working. Feeding it again just starts it over. Leave it be."}])
+put(k)
+it = load('items.json')
+it['combos'] = [c for c in it['combos'] if not (c.get('tag') == TAG and c.get('if'))]
+it['combos'].insert(0, {"tag": TAG, "items": ["starter", "flour"], "if": {"flag": "starterFed"}, "text": "It's already fed and working. Feeding it again just starts it over. Leave it be."})
+save('items.json', it)
+print('fixes: round 6')
+
+# fresh potatoes into the bins: a warning and a choice first
+ce = room('cellar'); bi = hs(ce, 'bins')
+for u in bi['actions']['use']:
+    if u.get('with') == 'potatoes' and u.get('do') == [{"take": "potatoes"}, {"die": "potato_mush"}]:
+        u['text'] = "Fresh-dug potatoes, the skins still thin enough to rub off with a thumb. {Friend} frowns at them."
+        u['do'] = [{"choice": {"prompt": "Into the bins as they are?", "options": [
+            {"text": "Yes. In they go.", "then": [{"text": "", "do": [{"take": "potatoes"}, {"die": "potato_mush"}]}]},
+            {"text": "Not yet. Let the skins toughen first.", "then": [{"text": "You set them aside. Skins that thin bruise and rot. They want curing somewhere dark and airy first."}]}]}}]
+put(ce)
+gt = room('gate')
+for e in gt['exits']:
+    if e['to'] == 'land': e['blocked'] = "The gate's shut."
+put(gt)
+
+# ---------------------------------------------------------------- round 7: the story holds together
+ic = room('icebox')
+ic['first'] = ic['first'].replace("a summer's worth of smell", "weeks of smell").replace("GRANPA + GOATS", "PAPA + GOATS")
+for h in ic['hotspots']:
+    for v, a in h['actions'].items():
+        if isinstance(a, str): h['actions'][v] = a.replace('GRANPA + GOATS', 'PAPA + GOATS').replace('TO GRANPA FROM AMIYA', 'TO PAPA FROM AMIYA')
+for a in ic['art']:
+    if 'raw' in a: a['raw'] = a['raw'].replace('GRANPA', 'PAPA')
+put(ic)
+ca = room('calendar')
+s_ca = json.dumps(ca, ensure_ascii=False).replace("her small, precise hand", "her round, looping hand")
+put(json.loads(s_ca))
+# the doubt comes early: a clipping in the mailbox, late spring
+cfg = load('config.json')
+HELD = "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'"
+E = [{"id": "vo_clipping", "tag": TAG, "room": "gate", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Late Spring"}, {"flag": "hasNotebook"}]},
+      "text": "Caught in the mailbox hinge, a newspaper clipping from before the lights went out. LETTERS: <i>\"The family up Gate Road keeps that girl out of school. You can hear them chanting at their fire at night. People pay to go up there and 'learn'. Call it what you like. I know what I'd call it.\"</i> Unsigned.",
+      "do": [{"inc": "voices"}, {"choice": {"prompt": "\"I know what I'd call it.\" What would you call it?", "options": [
+        {"text": "A cult. That's what it sounds like.", "then": [{"text": "", "do": [{"believe": {"who": "A neighbor, in the paper", "held": HELD, "stance": "doubt", "you": "A cult. That's what it sounds like."}}]}]},
+        {"text": "A family doing things differently. Neighbors talk.", "then": [{"text": "", "do": [{"believe": {"who": "A neighbor, in the paper", "held": HELD, "stance": "trust", "you": "A family doing things differently. Neighbors talk."}}]}]},
+        {"text": "I don't know yet. I'll keep reading.", "then": [{"text": "", "do": [{"believe": {"who": "A neighbor, in the paper", "held": HELD, "stance": "open", "you": "I don't know yet. I'll keep reading."}}]}]}]}}]}]
+ids = {e['id'] for e in E}
+cfg['events'] = [e for e in cfg['events'] if e['id'] not in ids] + E
+th = next(e for e in cfg['endingList'] if e.get('id') == 'through')
+save('config.json', cfg)
+print('fixes: round 7')

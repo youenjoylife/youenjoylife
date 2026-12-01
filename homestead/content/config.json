@@ -3223,7 +3223,7 @@
                 ]
               },
               {
-                "text": "He has a point. \"The answer is in you\" can be a way to dodge responsibility.",
+                "text": "They have a point. \"The answer is in you\" can be a way to dodge responsibility.",
                 "echo": true,
                 "then": [
                   {
@@ -3234,7 +3234,7 @@
                           "who": "The unsigned letter",
                           "held": "Quietly dangerous: telling people the answer is in them.",
                           "stance": "doubt",
-                          "you": "He has a point. \"The answer is in you\" can be a way to dodge responsibility."
+                          "you": "They have a point. \"The answer is in you\" can be a way to dodge responsibility."
                         }
                       }
                     ]
@@ -5234,10 +5234,7 @@
             "friend": true
           },
           {
-            "act": 2
-          },
-          {
-            "phase": "High Summer"
+            "phase": "Early Fall"
           }
         ]
       },
@@ -5251,10 +5248,10 @@
         },
         {
           "choice": {
-            "prompt": "\"They didn't come back down.\" What do you make of it?",
+            "prompt": "\"Three, maybe. Maybe it was the dusk.\" What do you make of it?",
             "options": [
               {
-                "text": "They found a way through. She saw it.",
+                "text": "They found a way through. She saw something real.",
                 "then": [
                   {
                     "text": "",
@@ -5262,9 +5259,9 @@
                       {
                         "believe": {
                           "who": "Delia, about the light",
-                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                           "stance": "trust",
-                          "you": "They found a way through. She saw it."
+                          "you": "They found a way through. She saw something real."
                         }
                       }
                     ]
@@ -5280,7 +5277,7 @@
                       {
                         "believe": {
                           "who": "Delia, about the light",
-                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                           "stance": "doubt",
                           "you": "Tired eyes at dusk, and a dead radio. Grief tells stories."
                         }
@@ -5298,7 +5295,7 @@
                       {
                         "believe": {
                           "who": "Delia, about the light",
-                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                           "stance": "open",
                           "you": "She saw something. What it was is the whole question."
                         }
@@ -5645,6 +5642,91 @@
       ]
     },
     {
+      "id": "vo_clipping",
+      "tag": "fixes",
+      "room": "gate",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "Late Spring"
+          },
+          {
+            "flag": "hasNotebook"
+          }
+        ]
+      },
+      "text": "Caught in the mailbox hinge, a newspaper clipping from before the lights went out. LETTERS: <i>\"The family up Gate Road keeps that girl out of school. You can hear them chanting at their fire at night. People pay to go up there and 'learn'. Call it what you like. I know what I'd call it.\"</i> Unsigned.",
+      "do": [
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"I know what I'd call it.\" What would you call it?",
+            "options": [
+              {
+                "text": "A cult. That's what it sounds like.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "A neighbor, in the paper",
+                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
+                          "stance": "doubt",
+                          "you": "A cult. That's what it sounds like."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "A family doing things differently. Neighbors talk.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "A neighbor, in the paper",
+                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
+                          "stance": "trust",
+                          "you": "A family doing things differently. Neighbors talk."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "I don't know yet. I'll keep reading.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "A neighbor, in the paper",
+                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
+                          "stance": "open",
+                          "you": "I don't know yet. I'll keep reading."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "fr_straw",
       "tag": "friend",
       "if": {
@@ -5791,57 +5873,6 @@
       "room": "land"
     },
     {
-      "id": "gh_moth",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "text": "Moth follows {friend} everywhere now, staring at the air beside their shoulder. When they leave a chair, Moth climbs in as if it's warm. It isn't.",
-      "do": [
-        {
-          "inc": "ghost"
-        }
-      ],
-      "room": "kitchen"
-    },
-    {
-      "id": "gh_delia",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "flag": "barnAwake"
-          }
-        ]
-      },
-      "text": "A postcard: <i>\"Saw you from the road this week, working the garden on your own. Wave sometime. D.\"</i> {Friend} was beside you all week. You read it twice.",
-      "do": [
-        {
-          "inc": "ghost"
-        }
-      ],
-      "room": "gate"
-    },
-    {
       "id": "gh_breath",
       "tag": "friend",
       "if": {
@@ -5901,7 +5932,7 @@
             "count": [
               "ghost",
               ">=",
-              4
+              3
             ]
           },
           {
@@ -5934,7 +5965,7 @@
                 ]
               },
               {
-                "text": "Someone who was here before me. Maybe someone they left behind.",
+                "text": "I'm not sure. I'm not sure it matters.",
                 "then": [
                   {
                     "text": "",
@@ -5944,7 +5975,7 @@
                           "who": "{Friend}",
                           "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.",
                           "stance": "open",
-                          "you": "Someone who was here before me. Maybe someone they left behind."
+                          "you": "I'm not sure. I'm not sure it matters."
                         }
                       }
                     ]
@@ -6115,20 +6146,46 @@
       ]
     },
     {
+      "id": "rk_bearsign",
+      "tag": "friend",
+      "room": "orchard",
+      "if": {
+        "phase": "Late Summer"
+      },
+      "text": "Claw marks on the oldest apple tree, higher than your head, and the grass flattened underneath. Something big has been checking on the fruit. The apples aren't ripe yet. When they are, pick them quickly.",
+      "do": [
+        {
+          "skill": "bears_fruit"
+        },
+        {
+          "set": "bearSign"
+        }
+      ]
+    },
+    {
       "id": "rk_bear",
       "tag": "friend",
       "room": "orchard",
       "if": {
         "all": [
           {
-            "phase": "Late Summer"
+            "flag": "bearSign"
           },
           {
-            "notFlag": "berriesDrying"
+            "phase": "Early Fall"
+          },
+          {
+            "notFlag": "gotApples"
+          },
+          {
+            "elapsed": [
+              "season4",
+              2
+            ]
           }
         ]
       },
-      "text": "Something big came through the orchard overnight. A limb torn from the oldest tree, the windfalls gone, claw marks above your head. A bear, after the ripe fruit.",
+      "text": "Something big came through the orchard overnight. A limb torn from the oldest tree, the windfalls gone. The bear got to the ripe fruit first.",
       "do": [
         {
           "meter": {
@@ -6136,11 +6193,8 @@
           }
         },
         {
-          "skill": "bears_fruit"
-        },
-        {
           "ripple": {
-            "text": "The fruit stayed on the trees too long, and a bear broke the old limb.",
+            "text": "The apples stayed on the trees too long, and a bear broke the old limb.",
             "thread": "orchard"
           }
         }
@@ -6556,6 +6610,7 @@
           "done": {
             "flag": "th2"
           },
+          "where": "dairy",
           "nudge": [
             "\"Warm milk, cold water. Where is the water always cold here?\"",
             "\"There's a spring-fed room off the barn.\""
@@ -6569,6 +6624,7 @@
           "done": {
             "flag": "th3"
           },
+          "where": "compost",
           "nudge": [
             "\"Feed the land first. What does land eat?\"",
             "\"The compost yard. Uphill of the garden.\""
@@ -6582,6 +6638,7 @@
           "done": {
             "flag": "th4"
           },
+          "where": "compost",
           "nudge": [
             "\"Something of theirs, waiting inside something finished.\"",
             "\"The old heap in the compost yard. Bring a bucket.\""
@@ -6595,6 +6652,7 @@
           "done": {
             "flag": "th5"
           },
+          "where": "garden",
           "nudge": [
             "\"Hungry beds. You've got something dark and crumbly.\"",
             "\"Finished compost, on the garden beds.\""
@@ -6608,6 +6666,7 @@
           "done": {
             "flag": "th6"
           },
+          "where": "river",
           "nudge": [
             "\"All that ditch water is going somewhere.\"",
             "\"Follow it down past the headgate.\""
@@ -6621,6 +6680,7 @@
           "done": {
             "flag": "th7"
           },
+          "where": "orchard",
           "nudge": [
             "\"Who else is watching that fruit ripen?\"",
             "\"Pick the orchard as it ripens.\""
@@ -6634,6 +6694,7 @@
           "done": {
             "flag": "th8"
           },
+          "where": "range",
           "nudge": [
             "\"Before you pick up a bow, read what they carved.\"",
             "\"The range, past the north field. The board first.\""
@@ -6647,6 +6708,7 @@
           "done": {
             "flag": "th9"
           },
+          "where": "build",
           "nudge": [
             "\"Cold is coming. What keeps it out?\"",
             "\"Walls at the build site, and dry wood in.\""
@@ -6660,6 +6722,7 @@
           "done": {
             "flag": "deepOpen"
           },
+          "where": "cellar",
           "nudge": [
             "\"Where the light doesn't go.\"",
             "\"A candle, and the back of the cellar.\""
@@ -6826,7 +6889,14 @@
         {
           "t": "Find out why there are no matches",
           "done": {
-            "flag": "readMatches"
+            "any": [
+              {
+                "flag": "readMatches"
+              },
+              {
+                "flag": "stoveLit"
+              }
+            ]
           },
           "nudge": [
             "\"A cold stove. What would they have lit it with?\"",
@@ -7542,6 +7612,7 @@
       "text": [
         "You step into the light.",
         "White. Warm. No sound at all, and then every sound at once.",
+        "A hand in yours, or the memory of one.",
         "And then nothing you have words for."
       ],
       "white": true
@@ -12245,8 +12316,32 @@
             ">=",
             4
           ]
+        },
+        {
+          "any": [
+            {
+              "flag": "gotApples"
+            },
+            {
+              "flag": "garlicPlanted"
+            }
+          ]
+        },
+        {
+          "elapsed": [
+            "season4",
+            2
+          ]
         }
       ]
     }
+  ],
+  "seasonAsks": [
+    "Fire in the house, the goats tended, and the land fed before you ask anything of it.",
+    "Late spring nights still freeze. When they're done, the seedlings want the ground.",
+    "Summer storms come over the peaks. And someone has been waiting by the river: go and sit with the tracks.",
+    "Everything ripening is racing to finish. The garden's harvest is the one that turns the year.",
+    "The apples are ripe and the soil is cooling. Winter is coming whether the house is ready or not: a fire laid, walls that hold the heat, the stores in.",
+    "The light on the hill. The circle."
   ]
 }

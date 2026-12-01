@@ -285,7 +285,7 @@ function apply(k, v) {
     case 'clock': advance(v); break;
     case 'meter': Object.entries(v).forEach(([m, d]) => meter(m, d)); break;
     case 'skill': arr(v).forEach(learn); break;
-    case 'die': { const dd = G.C.deaths[v]; if (dd && dd.skill) learn(dd.skill); G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break; }
+    case 'die': { try { if (G.undo) localStorage.setItem('homestead_undo', G.undo); } catch (e) { /* storage blocked */ } const dd = G.C.deaths[v]; if (dd && dd.skill) learn(dd.skill); G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break; }
     case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;
@@ -296,7 +296,7 @@ function apply(k, v) {
     case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
-    case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else G.ui.overlay = { kind: 'name' }; break;
+    case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else { G.S.flags.askName = true; G.ui.overlay = { kind: 'name' }; } break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;
     case 'revealPlaces': { const n = revealAllPlaces(v); if (!n) say('<span class="dim">Nothing new answers. You know every path from here.</span>'); break; }
@@ -369,18 +369,19 @@ function rememberCycle() {
 function innerVerb(verb, h) {
   const S = G.S; const act = S.act || 1; const key = `${verb}_${S.room}_${h.id}`;
   const first = !S.flags[key]; S.flags[key] = true;
-  const name = h.name.toLowerCase();
+  const name = ref(h.name).replace(/^the /, '');
+  const the = ref(h.name);
   if (verb === 'listen') {
-    say(act >= 4 ? `You listen to the ${name}, and it is listening back.` : act >= 3 ? `You listen to the ${name}. Under the ordinary sounds, something slow and patient, like breathing.` : `You listen. Wind, birds, the tick of your own heart.`);
+    say(act >= 4 ? `You listen to ${the}, and it is listening back.` : act >= 3 ? `You listen to ${the}. Under the ordinary sounds, something slow and patient, like breathing.` : `You listen. Wind, birds, the tick of your own heart.`);
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
-    say(act >= 4 ? `You stay with the ${name} until there's no line between you and it. Time does something soft.` : `You stay with the ${name} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
+    say(act >= 4 ? `You stay with ${the} until there's no line between you and it. Time does something soft.` : `You stay with ${the} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
-    say(`You loosen your grip on how the ${name} should be. It doesn't change. You do, a little.`);
+    say(`You loosen your grip on how ${the} should be. It doesn't change. You do, a little.`);
     if (first) evolve(0.5);
   } else if (verb === 'release') {
-    say(`You let go of whatever you wanted from the ${name}. It goes on being exactly itself.`);
+    say(`You let go of whatever you wanted from ${the}. It goes on being exactly itself.`);
     if (first) evolve(0.5);
   }
 }
@@ -396,7 +397,7 @@ function releaseItem(id) {
 // A rule list: the first rule whose `if` passes (and whose `with` matches) fires.
 function fire(rules, withItem) {
   if (!rules) return false;
-  const list = typeof rules === 'string' ? [{ text: rules }] : arr(rules);
+  const list = (typeof rules === 'string' ? [{ text: rules }] : arr(rules)).map((r) => (typeof r === 'string' ? { text: r } : r));
   for (const r of list) {
     if (withItem ? r.with !== withItem && r.with !== '*' : r.with) continue;
     if (!test(r.if)) continue;
@@ -462,7 +463,7 @@ function noticeMore() {
   const r = room(); if (r.micro) return;
   const all = (r.hotspots || []).filter((h) => !h.if && test(h.if) && earlyOk(r.early, h.id, r));
   const rev = (G.S.rev = G.S.rev || {}); if (!rev[r.id]) return;
-  const next = paceOrder(r, all.filter((h) => !rev[r.id].includes(h.id))).slice(0, 2);
+  const next = paceOrder(r, all.filter((h) => !rev[r.id].includes(h.id))).slice(0, 1);
   if (!next.length) return;
   next.forEach((h) => rev[r.id].push(h.id));
   const names = next.map((h) => ref(h.name));
@@ -533,7 +534,9 @@ function sceneHint(r = room()) {
 /* "the bucket", but "Yoshua's letter", "the Keeper's notes" not "the the keeper's notes" */
 function plainName(n) { return String(n).replace(/\s*\([^)]*\)/g, '').trim(); }
 function ref(n) {
-  n = plainName(n);
+  n = plainName(typeof fill === 'function' ? fill(n) : n);
+  if (G.S && G.S.friend && n.startsWith(G.S.friend)) return n;
+  if (/^(Every|Your|My|Our|Their|His|Her)\b/.test(n)) return n.toLowerCase();
   if (/^The /.test(n)) return 'the ' + n.slice(4);
   if (/^(Inside|Juniper|Bramble|Moth|Delia|Hal|Yoshua|Aja|Amiya)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
   return 'the ' + n.toLowerCase();
@@ -552,7 +555,7 @@ function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.s
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
   const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
-  if (!rule || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
+  if (!rule || !['water_bucket', 'spring_water'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
   fire(o); return true;
 }
 /* signature skills done with your hands (js/minigame.js); tests and the Menu toggle keep the plain choice */
@@ -582,13 +585,16 @@ function checkEvents() {
     G.S.fired = G.S.fired || {};
     if (G.S.fired[ev.id]) continue;
     if (ev.room && ev.room !== G.S.room) continue;
+    if (G.S.flags.friendAway && /\{friend\}/i.test(ev.text || '') && !JSON.stringify(ev.if || '').includes('friendAway')) continue; // they're in town; it waits
     if (!test(ev.if)) continue;
     G.S.fired[ev.id] = true;
     if (ev.text) say(ev.text);
     run(ev.do);
+    if (ev.text && !ev.room && !ev.quiet) break; // letters and visitors come one at a time; things found in a place show at once
   }
 }
 function finish() {
+  if (G.S && G.S.flags.askName && !G.S.friend && !G.ui.overlay) G.ui.overlay = { kind: 'name' }; // someone is still at the gate, waiting to be named
   if (G.S && !G.ui.overlay && !G.ui.choice && G.paceTick) noticeMore();
   G.paceTick = false;
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
@@ -664,7 +670,7 @@ function actItem(id) {
   } else if (verb === 'take') {
     // Taking something you already carry asks first, so nothing vanishes by accident.
     if (G.ui.confirmDrop === id) { G.ui.confirmDrop = null; setDown(id); }
-    else { G.ui.confirmDrop = id; say(`The ${it.name.toLowerCase()} is already in your pack. <span class="dim">Tap it again with Take to set it down here.</span>`); }
+    else { G.ui.confirmDrop = id; say(`You're already carrying ${ref(it.name)}. <span class="dim">Tap it again with Take to set it down here.</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));
@@ -694,6 +700,7 @@ function make(id) {
 
 /* what your friend would say is next: the newest Thread note, or the first open step, in their voice */
 function friendNudge() {
+  if (G.S.flags.frostCame) return '"The circle. It\'s time."';
   const qs = cfg().quests || [];
   for (const t of cfg().nudgeOrder || []) {
     const q = qs.find((x) => x.title === t);
@@ -704,13 +711,17 @@ function friendNudge() {
       if (waiting) return `"You did what the note asked. Didn't they leave something else, back in the ${plainName(room(waiting.room).name).replace(/^The /, '').toLowerCase()}?"`;
     }
     const st = t === 'The Thread' ? steps.pop() : steps[0];
+    if (st && G.S.counts.talk_all % 6 === 5 && (cfg().seasonAsks || [])[phaseIndex()]) return '"' + cfg().seasonAsks[phaseIndex()] + '"';
     if (st) {
+      if (st.where && st.where === G.S.room) return '"It\'s here. Somewhere right here. Look closely."';
       if (!Array.isArray(st.nudge)) return st.nudge;
       const key = 'nudge_' + t + ':' + st.t; const n = G.S.counts[key] || 0; G.S.counts[key] = n + 1;
+      G.nudgeFresh = n < 2; // the riddle, then the plainer answer, before any small talk
       return st.nudge[Math.min(n, st.nudge.length - 1)];
     }
   }
-  return null;
+  const ask = (cfg().seasonAsks || [])[phaseIndex()];
+  return ask ? '"' + ask + '"' : null;
 }
 function actFriend() {
   begin();
@@ -721,8 +732,9 @@ function actFriend() {
   if (G.S.flags.friendAway) { say(fill(cfg().friendAwayText || '{Friend} is away in town.')); return finish(); }
   if (verb === 'speak') {
     const lines = (r.friend || []).filter((l) => test(l.if));
+    G.nudgeFresh = false;
     const nudge = friendNudge(); const tn = G.S.counts.talk_all || 0; G.S.counts.talk_all = tn + 1;
-    if (nudge && (tn % 2 === 0 || !lines.length)) {
+    if (nudge && (G.nudgeFresh || tn % 2 === 0 || !lines.length)) {
       say(`<b>${G.S.friend}</b> thinks about it. ${fill(nudge)}`);
     } else if (lines.length) {
       const key = `talk_${r.id}`;

@@ -1075,16 +1075,9 @@
           {
             "tag": "fixes",
             "if": {
-              "all": [
-                {
-                  "flag": "tracksLooked"
-                },
-                {
-                  "notFlag": "tracksRead"
-                }
-              ]
+              "notFlag": "tracksRead"
             },
-            "text": "You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
+            "text": "Split hearts: deer. Small five-fingered hands: raccoon. You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
             "do": [
               {
                 "meter": {
@@ -1095,12 +1088,15 @@
                 "evo": 1
               },
               {
-                "set": "tracksRead"
+                "set": [
+                  "tracksRead",
+                  "tracksLooked"
+                ]
               }
             ]
           },
           {
-            "text": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night.",
+            "text": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night. If you crouched here and waited, something would come.",
             "do": [
               {
                 "set": "tracksLooked"

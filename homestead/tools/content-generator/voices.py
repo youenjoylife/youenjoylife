@@ -173,7 +173,7 @@ E += [
    "text": LET('') + "No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span>",
    "do": [{"skill": "v_martin"}, {"inc": "voices"}, ask("The unsigned letter", "\"What if the answer isn't in you?\" What do you make of it?", [
      ("trust", "They were honest that they didn't have his answers. That's rare."),
-     ("doubt", "He has a point. \"The answer is in you\" can be a way to dodge responsibility."),
+     ("doubt", "They have a point. \"The answer is in you\" can be a way to dodge responsibility."),
      ("open", "Some people need a shovel. Some need a map. Both are fair.")])]},
   {"id": "vo_walt", "tag": TAG, "room": "kitchen", "if": {"all": [{"flag": "barnAwake"}, {"phase": "Early Fall"}]},
    "text": "Late at night, a man at the long table: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a 1955 calendar. Then not. <span class=\"found\">✦ A voice: Walt.</span>",

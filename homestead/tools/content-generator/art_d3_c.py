@@ -116,7 +116,7 @@ def underhill():
         s += f'<path d="{d}" stroke="#3a2a1a" stroke-width="1.6" fill="none" opacity=".6"/>'
     for k, word in enumerate(["WE ARE NOT LEAVING", "WE ARE ARRIVING"]):
         s += f'<text x="{150 + k * 40}" y="{720 + k * 34}" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="28" fill="{C[k + 1]}" opacity=".8" transform="rotate({rnd.uniform(-4, 3):.1f} 200 720)">{word}</text>'
-    s += f'<text x="1180" y="730" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="24" fill="#8a3a8a" opacity=".75" transform="rotate(3 1180 730)">THE LESSONS ARE THE DOOR</text>'
+    s += f'<text x="1090" y="760" font-family="Patrick Hand, Comic Sans MS, cursive" font-size="24" fill="#8a3a8a" opacity=".75" transform="rotate(3 1090 760)">THE LESSONS ARE THE DOOR</text>'
     out.append(raw(s))
     # the five hollows over the low door (the lintel), with crayon symbols beside each
     s = '<path d="M640 72 Q768 30 896 72 L896 150 L640 150 Z" fill="#8a5a32" opacity=".55"/><path d="M640 72 Q768 30 896 72" stroke="#4a2a14" stroke-width="6" fill="none"/>'

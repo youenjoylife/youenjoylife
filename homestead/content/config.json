@@ -32,7 +32,7 @@
   "ticksPerPhase": 14,
   "daysPerTick": 2,
   "travelTime": 0.25,
-  "inventorySlots": 16,
+  "inventorySlots": 20,
   "meters": {
     "food": {
       "label": "Food Stores",
@@ -3188,6 +3188,19 @@
           },
           {
             "notFlag": "hailDone"
+          },
+          {
+            "any": [
+              {
+                "notFlag": "tomatoesPlanted"
+              },
+              {
+                "elapsed": [
+                  "plantedAt",
+                  1
+                ]
+              }
+            ]
           }
         ]
       },
@@ -5208,7 +5221,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's tall, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
+      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's quick, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
       "do": [
         {
           "set": "th1"
@@ -5235,7 +5248,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Folded into a jar lid on the cooler's ledge, a note, in Aja's small, quick hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
+      "text": "<span class=\"found\">✦</span> Folded into a jar lid on the cooler's ledge, a note, in Aja's round, looping hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
       "do": [
         {
           "set": "th2"
@@ -5262,7 +5275,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In the split handle of the old fork, a note, in Yoshua's tall, slanting hand: <b>GOOD. LET IT COOK. TURN IT WHEN IT'S HOT. DIG IN THE OLD FINISHED HEAP: SOMETHING OF OURS IS WAITING.</b>",
+      "text": "<span class=\"found\">✦</span> In the split handle of the old fork, a note, in Yoshua's quick, slanting hand: <b>GOOD. LET IT COOK. TURN IT WHEN IT'S HOT. DIG IN THE OLD FINISHED HEAP: SOMETHING OF OURS IS WAITING.</b>",
       "do": [
         {
           "set": "th3"
@@ -5289,7 +5302,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> On the underside of the trapdoor, where only someone coming down would see it, a note, in Aja's small, quick hand: <b>THE CELLAR IS A PROMISE. FILL IT. BUT THE BEDS COME FIRST. THE SEEDLINGS HAVE WAITED ALL SPRING.</b>",
+      "text": "<span class=\"found\">✦</span> On the underside of the trapdoor, where only someone coming down would see it, a note, in Aja's round, looping hand: <b>THE CELLAR IS A PROMISE. FILL IT. BUT THE BEDS COME FIRST. THE SEEDLINGS HAVE WAITED ALL SPRING.</b>",
       "do": [
         {
           "set": "th4"
@@ -5343,7 +5356,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a flat stone at the water's edge, a jar with a note, in Aja's small, quick hand: <b>FRUIT IS COMING ON THE OLD TREES. PICK WHAT YOU'LL KEEP. THE REST ISN'T ONLY YOURS.</b>",
+      "text": "<span class=\"found\">✦</span> Under a flat stone at the water's edge, a jar with a note, in Aja's round, looping hand: <b>FRUIT IS COMING ON THE OLD TREES. PICK WHAT YOU'LL KEEP. THE REST ISN'T ONLY YOURS.</b>",
       "do": [
         {
           "set": "th6"
@@ -5380,7 +5393,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under the cheesecloth on the drying screen, a note, in Yoshua's tall, slanting hand: <b>BEFORE THE DEER COME FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
+      "text": "<span class=\"found\">✦</span> Under the cheesecloth on the drying screen, a note, in Yoshua's quick, slanting hand: <b>BEFORE THE DEER COME FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
       "do": [
         {
           "set": "th7"
@@ -5407,7 +5420,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's tall, slanting hand: <b>THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
+      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's quick, slanting hand: <b>THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
       "do": [
         {
           "set": "th8"
@@ -5434,7 +5447,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Scratched inside the jar's lid with a nail, in Aja's small, quick hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
+      "text": "<span class=\"found\">✦</span> Scratched inside the jar's lid with a nail, in Aja's round, looping hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
       "do": [
         {
           "set": "th9"
@@ -6122,7 +6135,7 @@
       "There's nothing there to close."
     ],
     "speak": [
-      "The {name} listens the way homestead things do: patiently, without comment."
+      "You say a few words out loud. Nothing answers, but the place seems to listen."
     ],
     "eat": [
       "That's not food. You reconsider.",
@@ -6827,7 +6840,7 @@
           }
         },
         {
-          "t": "Open the padlocked cellar",
+          "t": "Find the key to the padlocked cellar",
           "done": {
             "flag": "cellarKey"
           }
@@ -7035,7 +7048,7 @@
       "doneText": "Raw milk to butter and wild cheese, cabbage to kraut, scraps to vinegar.",
       "steps": [
         {
-          "t": "Milk clean and chill it fast",
+          "t": "Milk the goats",
           "done": {
             "skill": "milking"
           },

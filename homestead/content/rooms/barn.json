@@ -549,7 +549,14 @@
         ]
       },
       "if": {
-        "notFlag": "brambleGone"
+        "all": [
+          {
+            "notFlag": "brambleGone"
+          },
+          {
+            "notFlag": "goatsOut"
+          }
+        ]
       }
     },
     {

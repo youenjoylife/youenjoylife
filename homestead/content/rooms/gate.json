@@ -10,6 +10,18 @@
       "text": "The gate stands open. The path climbs to the barn."
     },
     {
+      "if": {
+        "flag": "unlocked"
+      },
+      "text": "The gate, shut behind you, its chain hanging loose. The note. The long road back to town."
+    },
+    {
+      "if": {
+        "flag": "bucketLifted"
+      },
+      "text": "The gate, chained and padlocked. The note on the post. The road back to town."
+    },
+    {
       "text": "The gate, the note, the bucket, the long road back to town."
     }
   ],
@@ -1139,7 +1151,25 @@
         120
       ],
       "actions": {
-        "look": "A dented mailbox, flag up. Someone left something for whoever came next.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotLetter"
+                },
+                {
+                  "flag": "hasNotebook"
+                }
+              ]
+            },
+            "text": "The dented mailbox, empty now, its flag down.",
+            "tag": "fixes"
+          },
+          {
+            "text": "A dented mailbox, flag up. Someone left something for whoever came next."
+          }
+        ],
         "open": [
           {
             "if": {

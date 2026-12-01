@@ -154,7 +154,7 @@ save('rooms/gate.json', g)
 # Cellar: padlocked; the key is buried in the finished compost (feed the land first).
 k = room('kitchen.json')
 for e in k['exits']:
-    if e['to'] == 'cellar': e['if'] = F("cellarKey"); e['blocked'] = "The cellar trapdoor is padlocked. A tag hangs from the lock, in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST."
+    if e['to'] == 'cellar': e['if'] = F("cellarKey"); e['blocked'] = "The cellar trapdoor is padlocked. A tag hangs from the lock, in Yoshua's quick, slanting hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST."
     if e['to'] == 'calendar': e['if'] = F("calendarOpen"); e['blocked'] = "The narrow door won't open. There's no keyhole. Carved into the wood at eye height: three small hollows, a wavy line, a seed, a wing. And under them: BRING WHAT THE LAND IS MADE OF."
 k['hotspots'].append(hs("carveddoor", "Carved Door", [1360, 120, 150, 180], {
   "look": [R("The carved door stands open on the calendar room.", i=F("calendarOpen")),
@@ -179,7 +179,7 @@ for r_ in fin['actions']['use']:
     if r_.get('with') == 'bucket':
         r_['text'] = "You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page."
         r_['do'] = [swap("bucket", "compost_bucket"), skill("compost_finished")]
-fin['actions']['use'].insert(0, R("You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page in the neat hand.", swap("bucket", "compost_bucket"), skill("compost_finished", "page_compost"), sset("cellarKey"), clock(0.5), w="bucket", i=NF("cellarKey")))
+fin['actions']['use'].insert(0, R("You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page in Yoshua's quick, slanting hand.", swap("bucket", "compost_bucket"), skill("compost_finished", "page_compost"), sset("cellarKey"), clock(0.5), w="bucket", i=NF("cellarKey")))
 fin['actions']['look'] = {"text": "A low, dark heap. You take a handful: crumbly, cool, smelling like the forest floor after rain. Nothing in it you could name. This is finished compost. Near the base, something pale shows through the dark: a corner of oilcloth, buried deep.", "do": [skill("compost_finished")]}
 save('rooms/compost-yard.json', c)
 

@@ -969,6 +969,19 @@
               }
             ]
           }
+        ],
+        "eat": [
+          {
+            "text": "You pick a few leaves and eat them standing up. Bitter and bright.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "fixes"
+          }
         ]
       }
     },
@@ -1163,7 +1176,26 @@
             ]
           }
         ],
-        "take": "You'll need a bucket for this."
+        "take": [
+          {
+            "if": {
+              "has": "bucket"
+            },
+            "text": "A heavy bucket of subsoil.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "clay_soil"
+                ]
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "text": "You'll need a bucket for this."
+          }
+        ]
       }
     },
     {

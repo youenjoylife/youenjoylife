@@ -135,7 +135,7 @@ function give(id) {
   if (has(id) && !item(id).stack) return true;
   const need = item(id).size || 1;
   if (slotsUsed() + need > cfg().inventorySlots) {
-    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down first.</span>`);
+    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry.</span>`);
     return false;
   }
   G.S.inv.push(id);
@@ -404,10 +404,25 @@ function fire(rules, withItem) {
   for (const r of list) {
     if (withItem ? r.with !== withItem && r.with !== '*' : r.with) continue;
     if (!test(r.if)) continue;
+    if (!roomFor(r.do)) return true;
     if (r.text) say(r.text);
     run(r.do);
     return true;
   }
+  return false;
+}
+/* A rule that would hand you more than you can carry doesn't happen at all, so nothing is
+   half-done: no "you take it" followed by "your arms are full", no flag set for a thing left behind. */
+function roomFor(effects) {
+  let need = 0; const sz = (id) => (G.C.items.items[id] ? item(id).size || 1 : 0);
+  for (const e of arr(effects || [])) {
+    if (!e || typeof e !== 'object') continue;
+    if (e.give) arr(e.give).forEach((id) => { if (!has(id) || item(id).stack) need += sz(id); });
+    if (e.take) arr(e.take).forEach((id) => { if (has(id)) need -= sz(id); });
+    if (e.swap && has(e.swap[0])) need += sz(e.swap[1]) - sz(e.swap[0]);
+  }
+  if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
+  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: choose Take, then tap something you carry.</span>`);
   return false;
 }
 function runAll(rules) {
@@ -490,13 +505,31 @@ function sceneHint(r = room()) {
 }
 
 /* ---------------- defaults ---------------- */
+/* "the bucket", but "Yoshua's letter", "the Keeper's notes" not "the the keeper's notes" */
+function plainName(n) { return String(n).replace(/\s*\([^)]*\)/g, '').trim(); }
+function ref(n) {
+  n = plainName(n);
+  if (/^The /.test(n)) return 'the ' + n.slice(4);
+  if (/^(Inside|Juniper|Bramble|Moth|Delia|Hal|Yoshua|Aja|Amiya)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
+  return 'the ' + n.toLowerCase();
+}
+function refIn(t, key, n) {
+  return t.replace(new RegExp('(T|t)he \\{' + key + '\\}', 'g'), (m, T) => { const r = ref(n); return T === 'T' ? r[0].toUpperCase() + r.slice(1) : r; })
+    .replace(new RegExp('\\{' + key + '\\}', 'g'), plainName(n).toLowerCase());
+}
 function dflt(verb, name) {
   const d = (cfg().defaults || {})[verb] || ['Nothing happens.'];
-  return d[Math.floor(Math.random() * d.length)].replace(/\{name\}/g, name.toLowerCase());
+  return refIn(d[Math.floor(Math.random() * d.length)], 'name', name);
 }
 
 /* ---------------- actions ---------------- */
-function begin() { G.out = []; }
+function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
+// a full bucket used on something that doesn't want it: tip it out (its Open action)
+function pour(id) {
+  const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
+  if (!rule || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
+  fire(o); return true;
+}
 /* signature skills done with your hands (js/minigame.js); tests and the Menu toggle keep the plain choice */
 function handsOn() {
   try { if (localStorage.getItem('hg_hands') === '0') return false; } catch (e) { /* storage blocked */ }
@@ -553,8 +586,9 @@ function actHotspot(id) {
   const acts = h.actions || {};
   let done;
   if (verb === 'use' && sel) {
-    done = fire(acts.use, sel) || fire((item(sel).on || {})[id]);
-    if (!done) say(dflt('useOn', h.name).replace('{item}', item(sel).name.toLowerCase()));
+    const uses = arr(acts.use || []);
+    done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
+    if (!done) say(refIn(dflt('useOn', h.name), 'item', item(sel).name));
   } else {
     done = fire(acts[verb]);
     if (!done && ['listen', 'stay', 'soften', 'release'].includes(verb)) { innerVerb(verb, h); done = true; }
@@ -587,7 +621,7 @@ function actItem(id) {
   if (verb === 'use' && G.ui.sel && G.ui.sel !== id) {
     const a = G.ui.sel;
     G.ui.sel = null;
-    if (!combine(a, id)) say(dflt('combine', it.name).replace('{item}', item(a).name.toLowerCase()));
+    if (!combine(a, id)) say(refIn(dflt('combine', it.name), 'item', item(a).name));
   } else if (verb === 'use' && G.ui.sel === id) {
     G.ui.sel = null;
     if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
@@ -636,6 +670,10 @@ function friendNudge() {
     const q = qs.find((x) => x.title === t);
     if (!q || !test(q.show) || (q.done && test(q.done) && t !== 'The Thread')) continue;
     const steps = (q.steps || []).filter((st) => test(st.show) && !test(st.done) && st.nudge);
+    if (t === 'The Thread') {
+      const waiting = (cfg().events || []).find((ev) => /^th\d+$/.test(ev.id) && !(G.S.fired || {})[ev.id] && ev.room && ev.room !== G.S.room && test(ev.if));
+      if (waiting) return `"You did what the note asked. Didn't they leave something else, back in the ${plainName(room(waiting.room).name).replace(/^The /, '').toLowerCase()}?"`;
+    }
     const st = t === 'The Thread' ? steps.pop() : steps[0];
     if (st) {
       if (!Array.isArray(st.nudge)) return st.nudge;
@@ -696,7 +734,7 @@ function choose(i) {
   const o = ch.options.filter((x) => test(x.if))[i];
   G.ui.choice = null;
   begin();
-  if (o.text && o.echo !== false) say(`<i>${o.text}</i>`);
+  if (o.text && o.echo !== false && o.text.length <= 70) say(`<i>${fill(o.text)}</i>`); // long answers aren't read twice
   fire(o.then);
   finish();
 }

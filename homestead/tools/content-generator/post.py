@@ -248,7 +248,7 @@ icebox = {
       "take": "You coil the cord neatly. Respect for the dead."},
       art=[{"path": "M140 960 q40 -40 80 0 t40 -10", "stroke": "#3a3a3a", "width": 6}]),
     hs("doordrawing", "Crayon Drawing", [1180, 60, 150, 170], {
-      "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" So that's where the goat got her name."},
+      "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM AMIYA, AGE 6.\" So that's where the goat got her name."},
       art=[{"rect": [1190, 70, 130, 150], "fill": "#fbf6e8"}, {"circle": [1250, 100, 14], "fill": "#e8a030"}, {"rect": [1210, 140, 20, 50], "fill": "#3a6aa8"}, {"ellipse": [1280, 180, 26, 14], "fill": "#efe6d8"}]),
   ],
   "exits": [{"to": "kitchen", "label": "Close it and step back"}],

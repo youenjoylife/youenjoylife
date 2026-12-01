@@ -345,7 +345,27 @@
         "color2": "#b8a080"
       },
       "actions": {
-        "eat": "Raw? {Friend} cracks one into the pan instead."
+        "eat": [
+          {
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "{Friend} cracks two into the hot pan. Breakfast, the first in a long while that tastes like anything.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Raw? Not without a fire going."
+          }
+        ]
       }
     },
     "washed_eggs": {

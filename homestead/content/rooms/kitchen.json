@@ -4,7 +4,13 @@
   "first": "The house is cold and gray with dusk. A few things catch the last light: a cold black cookstove, a woodbox, a tin matchbox on the shelf, and a gray cat who opens one eye at you and closes it.",
   "desc": [
     {
+      "if": {
+        "flag": "stoveLit"
+      },
       "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."
+    },
+    {
+      "text": "A cold cookstove, a long table, the woodbox, a cat who isn't sure about you."
     }
   ],
   "art": [
@@ -351,7 +357,11 @@
         285.0,
         28.6,
         6.6000000000000005
-      ]
+      ],
+      "if": {
+        "notHas": "starter"
+      },
+      "tag": "pickups2"
     },
     {
       "path": "M1128.0 230 Q1122.5 268.5 1133.5 285.0 L1166.5 285.0 Q1177.5 268.5 1172.0 230 Z",
@@ -376,7 +386,11 @@
         23.1,
         5.5
       ],
-      "fill": "#8a7a5a"
+      "fill": "#8a7a5a",
+      "if": {
+        "notHas": "starter"
+      },
+      "tag": "pickups2"
     },
     {
       "ellipse": [
@@ -385,7 +399,11 @@
         19.8,
         3.8500000000000005
       ],
-      "fill": "#6a5a42"
+      "fill": "#6a5a42",
+      "if": {
+        "notHas": "starter"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -396,7 +414,11 @@
       ],
       "fill": "#4a5a7a",
       "opacity": 0.55,
-      "noEdge": true
+      "noEdge": true,
+      "if": {
+        "notHas": "starter"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -407,7 +429,11 @@
       ],
       "fill": "#4a5a7a",
       "opacity": 0.4,
-      "noEdge": true
+      "noEdge": true,
+      "if": {
+        "notHas": "starter"
+      },
+      "tag": "pickups2"
     },
     {
       "brush": "shadow",
@@ -882,6 +908,22 @@
         ],
         "use": [
           {
+            "with": "nettles",
+            "text": "Nettles simmered in a little water until they wilt, then strained: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd, softer than animal rennet.",
+            "do": [
+              {
+                "swap": [
+                  "nettles",
+                  "nettle_rennet"
+                ]
+              },
+              {
+                "skill": "rennet"
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
             "with": "wet_wood",
             "text": "You coax the green rounds with your embers.",
             "do": [
@@ -1261,6 +1303,9 @@
         "skill": "page_worm",
         "evo": 1,
         "text": "Behind the starter, a page on a clothes peg."
+      },
+      "if": {
+        "notHas": "starter"
       }
     },
     {
@@ -1754,6 +1799,9 @@
                           "do": [
                             {
                               "take": "dough"
+                            },
+                            {
+                              "give": "bread"
                             },
                             {
                               "unset": "ovenHot"
@@ -2564,7 +2612,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
+            "text": "A tin matchbox. Empty. A note inside, in a quick, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -3169,7 +3217,7 @@
       "if": {
         "flag": "cellarKey"
       },
-      "blocked": "The cellar trapdoor is padlocked. A tag in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
+      "blocked": "The cellar trapdoor is padlocked. A tag in Yoshua's quick, slanting hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
       "hidden": {
         "by": [
           "broom",

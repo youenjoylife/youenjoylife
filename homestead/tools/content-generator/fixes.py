@@ -122,3 +122,148 @@ for u in hs(dy, 'cooler')['actions']['use']:
         u['if'] = {"elapsed": ["milkedAt", 2]}
         u['text'] = "It sat warm too long, and it's turned. Milk wants the cold right after milking."
 put(dy)
+
+# ---------------------------------------------------------------- playtest round 2
+cy = room('compost')
+FULLB = {"hasAny": ["water_bucket", "spring_water", "manure_bucket", "clay_soil", "pig_manure"]}
+for hid in ('finished', 'barrow'):
+    h = next((x for x in cy['hotspots'] if x['id'] == hid), None)
+    if h: prepend(h, 'take', [{"if": FULLB, "text": "Your bucket's full. Tip it out first (Open it)."}])
+# poor mixes show a sign right away, not only later
+bb = hs(cy, 'buildbay')
+def sign(o):
+    c = o.get('choice') if isinstance(o, dict) else None
+    if isinstance(c, dict) and c.get('prompt') == 'How much of each?':
+        for opt in c['options'][1:]:
+            for t in opt['then']:
+                base = t['text'].split(' It packs down')[0]
+                t['text'] = base + ' It packs down wet and heavy, and it already smells a little sharp.'
+    if isinstance(o, dict):
+        for v in o.values(): sign(v)
+    elif isinstance(o, list):
+        for v in o: sign(v)
+sign(bb); put(cy)
+
+k = room('kitchen')
+ov = hs(k, 'oven')
+def coolbread(o):
+    if isinstance(o, dict):
+        if isinstance(o.get('text'), str) and o['text'].startswith('Too cool.') and {"give": "bread"} not in o.get('do', []):
+            o['do'].insert(1, {"give": "bread"})
+        for v in o.values(): coolbread(v)
+    elif isinstance(o, list):
+        for v in o: coolbread(v)
+coolbread(ov)
+hs(k, 'starter')['if'] = {"notHas": "starter"}
+k['desc'] = [{"if": {"flag": "stoveLit"}, "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."},
+             {"text": "A cold cookstove, a long table, the woodbox, a cat who isn't sure about you."}]
+put(k)
+
+f = room('fire')
+hs(f, 'plough')['if'] = {"notHas": "fire_plough"}
+put(f)
+
+bn = room('barn')
+hs(bn, 'goats')['if'] = {"all": [{"notFlag": "brambleGone"}, {"notFlag": "goatsOut"}]}
+put(bn)
+
+gt = room('gate')
+gt['desc'] = [{"if": {"flag": "gateOpen"}, "text": "The gate stands open. The path climbs to the barn."},
+              {"if": {"flag": "unlocked"}, "text": "The gate, shut behind you, its chain hanging loose. The note. The long road back to town."},
+              {"if": {"flag": "bucketLifted"}, "text": "The gate, chained and padlocked. The note on the post. The road back to town."},
+              {"text": "The gate, the note, the bucket, the long road back to town."}]
+put(gt)
+
+hi = room('hills')
+gr = next((x for x in hi['hotspots'] if x['id'] == 'greens'), None)
+if gr: prepend(gr, 'eat', [{"text": "You pick a few leaves and eat them standing up. Bitter and bright.", "do": [{"meter": {"spirit": 1}}]}])
+put(hi)
+
+cfg = load('config.json')
+q = next(x for x in cfg['quests'] if x['title'] == 'The Way')
+save('config.json', cfg)
+print('fixes: round 2')
+
+# ---------------------------------------------------------------- playtest round 3
+# the river: "wait by the tracks" works by looking again (Stay comes much later in the year)
+rv = room('river'); tr = hs(rv, 'tracks')
+stay = acts(tr, 'stay')
+look = [x for x in acts(tr, 'look')]
+base_look = [r for r in look if not r.get('tag')]
+for r in base_look: r.setdefault('do', []); (r['do'].append({"set": "tracksLooked"}) if {"set": "tracksLooked"} not in r['do'] else None)
+tr['actions']['look'] = [dict(tag=TAG, **{"if": {"all": [{"flag": "tracksLooked"}, {"notFlag": "tracksRead"}]}, "text": "You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}, {"set": "tracksRead"}]})] + base_look
+for h in rv.get('hint', []):
+    if isinstance(h, dict) and 'Wait long enough by the tracks' in h.get('text', ''):
+        h['text'] = h['text'].replace('Wait long enough by the tracks', 'Crouch by the tracks long enough')
+put(rv)
+
+# the frost: a warning and a choice before the fatal step
+g = room('garden'); bd = hs(g, 'beds')
+for u in bd['actions']['use']:
+    if u.get('with') == 'hardened' and u.get('if') == {"before": "Early Summer"}:
+        u['text'] = "You kneel at the bed with the first tomato in your hand. {Friend} looks up at the hills, where there's still snow on the north faces. \"Is it time?\""
+        u['do'] = [{"choice": {"prompt": "Plant the tomatoes now?", "options": [
+            {"text": "Plant them now. They're ready.", "then": [{"text": "", "do": [{"die": "frost_tomatoes"}]}]},
+            {"text": "Wait until the last frost has passed.", "then": [{"text": "You set them back in their pots. Late spring nights here can still freeze. A few more weeks."}]}]}}]
+    if u.get('with') == 'hardened' and u.get('if') == {"flag": "bedsAmended"} and {"mark": "plantedAt"} not in u['do']:
+        u['do'].append({"mark": "plantedAt"})
+    if u.get('with') == 'hardened' and not u.get('if') and {"mark": "plantedAt"} not in u.get('do', []):
+        u['do'].append({"mark": "plantedAt"})
+tb = hs(g, 'table')
+for r in tb['actions']['look']:
+    if r.get('text', '').endswith("They've learned wind and sun. Ready."):
+        r['text'] = "Darker leaves, sturdier stems. They've learned wind and sun. Ready, when the weather is."
+put(g)
+dz = load('deaths.json')
+dz['frost_tomatoes']['lesson'] = "In zone 5b, 5,000 to 6,000 feet, the last frost comes around May 10 to 20, and it can sneak into June. Tender plants go out after it. June 1 is a safe bet."
+save('deaths.json', dz)
+
+# the compost layer question is asked once; after you know the mix, you just build
+cy = room('compost'); bb = hs(cy, 'buildbay')
+mk = acts(bb, 'make')
+qi = next(i for i, r in enumerate(mk) if 'choice' in json.dumps(r.get('do', [])) and 'How much of each?' in json.dumps(r.get('do', [])))
+good = mk[qi]['do'][0]['choice']['options'][0]['then']
+known = [dict(tag=TAG, **{"if": {"skill": "compost_ratio"}, "text": "", "do": [{"rules": good}]})]
+bb['actions']['make'] = mk[:qi] + known + mk[qi:]
+# the finished heap gives up its secret once
+fh = hs(cy, 'finished')
+uses = fh['actions']['use']
+for u in uses:
+    if u.get('with') == 'bucket' and not u.get('if') and 'oilcloth' in u.get('text', ''):
+        u['text'] = "Dark, crumbly compost fills the bucket. It smells like the forest floor."
+put(cy)
+
+# the clay bank takes the bucket you're carrying
+hl = room('hills'); cl = hs(hl, 'clay')
+prepend(cl, 'take', [{"if": {"has": "bucket"}, "text": "A heavy bucket of subsoil.", "do": [{"swap": ["bucket", "clay_soil"]}]}])
+put(hl)
+
+# the cheese press says how to get nettle rennet; the stove simmers nettles too
+dy = room('dairy'); pr = hs(dy, 'press')
+for r in pr['actions']['make']:
+    if r.get('text', '').startswith('You need chilled milk and rennet'):
+        r['text'] = "You need chilled milk and rennet: from the buckling's fourth stomach, or nettles simmered on a stove and strained."
+put(dy)
+k = room('kitchen'); sv = hs(k, 'stove')
+prepend(sv, 'use', [{"with": "nettles", "text": "Nettles simmered in a little water until they wilt, then strained: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd, softer than animal rennet.", "do": [{"swap": ["nettles", "nettle_rennet"]}, {"skill": "rennet"}]}])
+put(k)
+
+cfg = load('config.json')
+cfg['defaults']['speak'] = ["You say a few words out loud. Nothing answers, but the place seems to listen."]
+for q in cfg['quests']:
+    for st in q.get('steps', []):
+        if st.get('t') == 'Open the padlocked cellar': st['t'] = 'Find the key to the padlocked cellar'
+        if st.get('t') == 'Milk clean and chill it fast': st['t'] = 'Milk the goats'
+save('config.json', cfg)
+print('fixes: round 3')
+
+# ---------------------------------------------------------------- playtest round 4
+it = load('items.json')
+it['items']['eggs'].setdefault('actions', {})['eat'] = [
+    {"if": {"flag": "stoveLit"}, "text": "{Friend} cracks two into the hot pan. Breakfast, the first in a long while that tastes like anything.", "do": [{"take": "eggs"}, {"meter": {"spirit": 1}}]},
+    {"text": "Raw? Not without a fire going."}]
+save('items.json', it)
+gt = room('gate'); mb = hs(gt, 'mailbox')
+prepend(mb, 'look', [{"if": {"all": [{"flag": "gotLetter"}, {"flag": "hasNotebook"}]}, "text": "The dented mailbox, empty now, its flag down."}])
+put(gt)
+print('fixes: round 4')

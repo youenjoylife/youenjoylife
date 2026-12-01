@@ -12,7 +12,7 @@ def load(p): return json.load(open(os.path.join(C, p)))
 def save(p, d):
     with open(os.path.join(C, p), 'w') as f: json.dump(d, f, indent=2, ensure_ascii=False); f.write('\n')
 TAG = 'thread'
-HAND = {"Y": "Yoshua's tall, slanting hand", "A": "Aja's small, quick hand", "AM": "Amiya's careful crayon capitals"}
+HAND = {"Y": "Yoshua's quick, slanting hand", "A": "Aja's round, looping hand", "AM": "Amiya's careful crayon capitals"}
 # id, room, when it turns up, where you find it, who wrote it, the note, short clue for the Quest screen
 NOTES = [
   ("th1", "barn", {"marked": "milkedAt"}, "Under a stone in the empty feed tray, a scrap of paper", "Y",

@@ -36,7 +36,7 @@ def opt(text, then, cond=None):
 E = []  # events
 
 # ---------------------------------------------------------------- 1. hail, in July
-E.append({"id": "hail", "room": "garden", "if": {"all": [{"phase": "High Summer"}, {"notFlag": "hailDone"}]},
+E.append({"id": "hail", "room": "garden", "if": {"all": [{"phase": "High Summer"}, {"notFlag": "hailDone"}, {"any": [{"notFlag": "tomatoesPlanted"}, {"elapsed": ["plantedAt", 1]}]}]},
   "text": "<span class=\"down\">A green-black sky, then hail: ten minutes of white marbles. Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
   "do": [{"set": "hailDone"}, {"mark": "hailDay"},
     {"if": {"flag": "hailCover"}, "text": "Under the hail cloth, the tomatoes stand untouched."},

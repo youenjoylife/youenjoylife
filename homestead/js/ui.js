@@ -755,7 +755,7 @@ function glyph(it) {
 }
 function bookRef(ref) {
   // "Part Three: ..." is Book 1; "Book 2: ..." is the fermenting book.
-  return String(ref).replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
+  return String(ref).replace(/,?\s*PDF p\.\s*[\d\-–, ]+/g, '').replace(/\s*\("[^)]*"\)/g, '').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
 }
 function meterIcon(k) {
   return { food: '<svg viewBox="0 0 24 24"><path d="M5 9h14l-2 11H7z" fill="currentColor"/><path d="M8 9c0-3 8-3 8 0" stroke="currentColor" fill="none" stroke-width="2"/></svg>',
@@ -782,7 +782,7 @@ function renderOverlay() {
     setTimeout(() => { const i = $('#friend-name'); if (i) i.focus(); }, 30);
   } else if (o.kind === 'death') {
     const d = G.C.deaths[o.id] || { title: 'The end', joke: 'Something went wrong.', lesson: '' };
-    ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div>${(G.S.act || 1) >= 3 && c.deathTeaching ? `<p class="teaching">${c.deathTeaching}</p>` : ''}<div class="row"><button class="big" id="b-retry">Try again from your last save</button></div></div>`;
+    ov.innerHTML = `<div class="sheet death"><div class="sheet-art">${paint(d.art || [], 800, 420, 'wcd')}</div><h2>${esc(d.title)}</h2><p class="joke">${fill(d.joke)}</p><div class="lesson"><b>The land's lesson</b><p>${fill(d.lesson)}</p></div>${(G.S.act || 1) >= 3 && c.deathTeaching ? `<p class="teaching">${c.deathTeaching}</p>` : ''}<div class="row"><button class="big" id="b-retry">Go back a moment</button></div></div>`;
   } else if (o.kind === 'end') {
     const e = evaluateEnd();
     const end = (o.ending && (c.endingList || []).find((x) => x.id === o.ending)) || (c.endingList || []).find((x) => !x.id && test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
@@ -827,7 +827,7 @@ function renderOverlay() {
     ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
       ${rest.length ? `<details class="quest-more"><summary>Also on the homestead (${rest.length})</summary><ol class="quest">${rest.map(item).join('')}</ol></details>` : ''}
       ${done.length ? `<details class="quest-more"><summary>Done (${done.length})</summary><ol class="quest">${done.map(item).join('')}</ol></details>` : ''}
-      <div class="row"><button class="big" data-close>Back to the land</button></div></div>`;
+      <div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'log') {
     ov.innerHTML = `<div class="sheet"><h2>What's happened</h2>${beliefsHtml(false)}${ripplesHtml('Ripples so far')}<h3>Day by day</h3><div class="log">${G.S.log.slice().reverse().map((l) => `<p>${l}</p>`).join('')}</div><div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'menu') {
@@ -926,6 +926,12 @@ function wire() {
     if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
+    if (id === 'b-retry' && G.undo) {
+      // a death is a lesson, not a reset: back to the moment before
+      G.S = JSON.parse(G.undo); G.undo = null; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
+      G.out = ['<i>A moment earlier. The lesson stays with you.</i>'];
+      return render();
+    }
     if (id === 'b-continue' || id === 'b-load' || id === 'b-retry') {
       const s = loadSave();
       if (!s) { G.ui.overlay = null; return startNew(); }
@@ -981,7 +987,7 @@ function wire() {
 function handsPref() { try { return localStorage.getItem('hg_hands') !== '0'; } catch (e) { return true; } }
 /* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */
 function undraft(C) {
-  const cut = (t) => typeof t === 'string' ? t.replace(/\s*\(Draft fragment[^)]*\)/g, '').replace(/\s*A draft awaiting the family's own words\./g, '').trim() : t;
+  const cut = (t) => typeof t === 'string' ? t.replace(/\s*\(Draft fragment[^)]*\)/g, '').replace(/\s*A draft,? awaiting the family's own words\.?/g, '').trim() : t;
   Object.values(C.skills || {}).forEach((sk) => { sk.hand = cut(sk.hand); if (Array.isArray(sk.text)) sk.text = sk.text.map(cut); });
 }
 /* the "paths not yet found" chip: a soft nudge toward one thing that would show the way */

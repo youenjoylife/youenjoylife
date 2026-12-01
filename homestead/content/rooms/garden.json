@@ -1616,7 +1616,7 @@
                 }
               ]
             },
-            "text": "Darker leaves, sturdier stems. They've learned wind and sun. Ready."
+            "text": "Darker leaves, sturdier stems. They've learned wind and sun. Ready, when the weather is."
           },
           {
             "if": {
@@ -1870,9 +1870,35 @@
             },
             "do": [
               {
-                "die": "frost_tomatoes"
+                "choice": {
+                  "prompt": "Plant the tomatoes now?",
+                  "options": [
+                    {
+                      "text": "Plant them now. They're ready.",
+                      "then": [
+                        {
+                          "text": "",
+                          "do": [
+                            {
+                              "die": "frost_tomatoes"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Wait until the last frost has passed.",
+                      "then": [
+                        {
+                          "text": "You set them back in their pots. Late spring nights here can still freeze. A few more weeks."
+                        }
+                      ]
+                    }
+                  ]
+                }
               }
-            ]
+            ],
+            "text": "You kneel at the bed with the first tomato in your hand. {Friend} looks up at the hills, where there's still snow on the north faces. \"Is it time?\""
           },
           {
             "with": "hardened",
@@ -1900,6 +1926,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "mark": "plantedAt"
               }
             ]
           },
@@ -1921,6 +1950,9 @@
               },
               {
                 "skill": "seed_sequence"
+              },
+              {
+                "mark": "plantedAt"
               }
             ]
           },

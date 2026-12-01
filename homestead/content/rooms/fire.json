@@ -349,7 +349,11 @@
       "poly": "292,628 512,622 520,648 296,652",
       "fill": "#4a5a3a",
       "opacity": 0.9,
-      "detail2": 1
+      "detail2": 1,
+      "if": {
+        "notHas": "fire_plough"
+      },
+      "tag": "pickups2"
     },
     {
       "path": "M300 640 q40 6 80 0 t80 2 t60 -2",
@@ -722,6 +726,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "notHas": "fire_plough"
       }
     },
     {

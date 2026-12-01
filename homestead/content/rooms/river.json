@@ -1071,7 +1071,43 @@
         90
       ],
       "actions": {
-        "look": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night.",
+        "look": [
+          {
+            "tag": "fixes",
+            "if": {
+              "all": [
+                {
+                  "flag": "tracksLooked"
+                },
+                {
+                  "notFlag": "tracksRead"
+                }
+              ]
+            },
+            "text": "You crouch by the tracks and wait, as still as you can. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "tracksRead"
+              }
+            ]
+          },
+          {
+            "text": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night.",
+            "do": [
+              {
+                "set": "tracksLooked"
+              }
+            ]
+          }
+        ],
         "stay": [
           {
             "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
@@ -1352,7 +1388,7 @@
   ],
   "hint": [
     {
-      "text": "Mud at the edge, printed all over. Wait long enough by the tracks and you'll meet one.",
+      "text": "Mud at the edge, printed all over. Crouch by the tracks long enough and you'll meet one.",
       "if": {
         "not": {
           "any": [

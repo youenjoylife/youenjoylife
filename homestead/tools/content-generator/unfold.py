@@ -166,7 +166,7 @@ k['colorHoles'] = rects(k, k['early'])
 if not k.get('firstAwake'): k['firstAwake'] = k['first']
 k['first'] = "The house is cold and gray with dusk. A few things catch the last light: a cold black cookstove, a woodbox, a tin matchbox on the shelf, and a gray cat who opens one eye at you and closes it."
 m = next(h for h in k['hotspots'] if h['id'] == 'matches')
-m['actions']['look'] = [{"text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
+m['actions']['look'] = [{"text": "A tin matchbox. Empty. A note inside, in a quick, slanting hand: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
 m['actions']['open'] = [{"text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
 # stove_wood_hint: say where the dry wood is
 for _h in k['hotspots']:

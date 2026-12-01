@@ -307,7 +307,7 @@ herbs = {
                R("You warm the tallow gently with dried calendula, strain it, and pour it into the tin to set. {Friend} rubs some into their knuckles and sighs.", take("dried_herbs"), meter(spirit=1), clock(0.25), skill("herbs"))]},
       art=[{"ellipse": [1210, 640, 80, 30], "fill": "#b8b8b0"}]),
     hs("book", "The Keeper's Notes", [1100, 140, 220, 200], {
-      "look": "A note pinned by the window: \"The rest of this cabinet belongs to the Health, Medicine and the Body part of the book.\" A blank page waits for it."}),
+      "look": "A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare."}),
   ],
   "exits": [{"to": "kitchen", "label": "Back to the kitchen"}],
   "friend": [R("\"Dry them in the shade with moving air. Sun takes the good out.\""), R("\"Comfort and small hurts. For anything big, we get help.\"")]}

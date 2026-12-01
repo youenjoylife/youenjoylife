@@ -841,6 +841,77 @@
             "text": "A layer needs carbon (browns: leaves, straw) and nitrogen (greens: scraps, fresh manure). Gather some of each."
           },
           {
+            "tag": "fixes",
+            "if": {
+              "skill": "compost_ratio"
+            },
+            "text": "",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "text": "You have browns and greens. How do you build this layer?",
             "do": [
               {
@@ -921,7 +992,7 @@
                               2
                             ]
                           },
-                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands. It packs down wet and heavy, and it already smells a little sharp.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -951,7 +1022,7 @@
                           ]
                         },
                         {
-                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
+                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building. It packs down wet and heavy, and it already smells a little sharp.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -990,7 +1061,7 @@
                               2
                             ]
                           },
-                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands. It packs down wet and heavy, and it already smells a little sharp.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -1020,7 +1091,7 @@
                           ]
                         },
                         {
-                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
+                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building. It packs down wet and heavy, and it already smells a little sharp.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -1668,7 +1739,7 @@
             "if": {
               "notFlag": "cellarKey"
             },
-            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in the neat hand.",
+            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand.",
             "do": [
               {
                 "swap": [
@@ -1692,7 +1763,7 @@
           },
           {
             "with": "bucket",
-            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page.",
+            "text": "Dark, crumbly compost fills the bucket. It smells like the forest floor.",
             "do": [
               {
                 "swap": [
@@ -1710,7 +1781,24 @@
             "text": "Your bucket's already full."
           }
         ],
-        "take": "Bare-handed? Bring the bucket.",
+        "take": [
+          {
+            "if": {
+              "hasAny": [
+                "water_bucket",
+                "spring_water",
+                "manure_bucket",
+                "clay_soil",
+                "pig_manure"
+              ]
+            },
+            "text": "Your bucket's full. Tip it out first (Open it).",
+            "tag": "fixes"
+          },
+          {
+            "text": "Bare-handed? Bring the bucket."
+          }
+        ],
         "eat": "It smells good enough to eat. It is not."
       }
     },
@@ -1874,7 +1962,24 @@
       ],
       "actions": {
         "look": "Fresh goat manure, a gift from the neighbor's goats before the quiet came. Greens. Too rich for the beds until it's been through a hot pile.",
-        "take": "With your hands? Bold. Bring a bucket.",
+        "take": [
+          {
+            "if": {
+              "hasAny": [
+                "water_bucket",
+                "spring_water",
+                "manure_bucket",
+                "clay_soil",
+                "pig_manure"
+              ]
+            },
+            "text": "Your bucket's full. Tip it out first (Open it).",
+            "tag": "fixes"
+          },
+          {
+            "text": "With your hands? Bold. Bring a bucket."
+          }
+        ],
         "use": [
           {
             "with": "bucket",

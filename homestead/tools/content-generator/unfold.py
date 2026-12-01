@@ -60,6 +60,7 @@ cold = {"title": "The Cold House", "text": "A cold stove, an empty matchbox, and
     {"t": "Find out why there are no matches", "done": {"flag": "readMatches"}},
     {"t": "Find the hand drill", "done": {"any": [{"has": "fire_plough"}, {"flag": "fireMade"}]}, "show": {"flag": "readMatches"}},
     {"t": "Make a tinder bundle that will catch a coal", "done": {"any": [{"has": "tinder_bundle"}, {"flag": "fireMade"}]}, "show": {"any": [{"has": "fire_plough"}, {"flag": "fireMade"}]}},
+    {"t": "Bring kindling to feed it", "done": {"any": [{"has": "kindling"}, {"flag": "fireMade"}]}, "show": {"any": [{"has": "tinder_bundle"}, {"has": "dry_grass"}, {"flag": "fireMade"}]}},
     {"t": "Make fire", "done": {"flag": "fireMade"}, "show": {"any": [{"has": "tinder_bundle"}, {"flag": "fireMade"}]}},
     {"t": "Carry the fire home to the cookstove", "done": {"flag": "stoveLit"}, "show": {"flag": "fireMade"}}]}
 milk = {"title": "The Goats Are Calling", "text": "Two does with full udders, and they won't wait all day.", "tag": TAG,

@@ -38,7 +38,8 @@ for rule in ring['actions']['make']:
         ch['prompt'] = "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?"
         opts = ch['options']
         opts[0]['text'] = "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently."
-        opts[0]['then'][0]['text'] = "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands."
+        opts[0]['then'][0]['text'] = "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring and lean the kindling over it, a little tent of sticks, and feed it as it takes. Fire, from wood and your own two hands."
+        if {"take": "kindling"} not in opts[0]['then'][0]['do']: opts[0]['then'][0]['do'].insert(1, {"take": "kindling"})
         opts[1]['text'] = "Spin it fast and light, to save your hands."
         opts[1]['then'][0]['text'] = "Warm dust, no coal. Speed isn't enough. The spindle has to bite: it wants downward pressure, all the way down."
         if len(opts) > 2:
@@ -49,6 +50,8 @@ make = [r for r in ring['actions']['make'] if r.get('tag') != TAG]
 choice_rule = next(r for r in make if any(isinstance(d, dict) and 'choice' in d for d in r.get('do', [])))
 choice = next(d for d in choice_rule['do'] if 'choice' in d)
 pre = [
+  {"tag": TAG, "if": {"all": [{"has": "fire_plough"}, {"notHas": "kindling"}, {"notFlag": "fireMade"}]},
+   "text": "A coal in a tinder nest will flare for a few seconds and then it's gone, unless there's something to feed it. Kindling: thin, dry sticks, pencil- to thumb-thick. There's a kindling box beside the woodpile on the land, and a little in the kitchen woodbox."},
   {"tag": TAG, "if": {"all": [{"has": "dry_grass"}, {"has": "cattail"}, {"notHas": "tinder_bundle"}, {"has": "fire_plough"}, {"notFlag": "fireMade"}]},
    "text": "First the nest: you fold the dry grass into a loose bird's nest and tuck the cattail fluff in its heart. A tinder bundle, ready to catch a coal.",
    "do": [{"take": ["dry_grass", "cattail"]}, {"give": "tinder_bundle"}, choice]},
@@ -69,7 +72,7 @@ ring['actions']['make'] = out
 # using the drill on the ring does the same as Make
 ring['actions']['use'] = [dict(r, **{"with": "fire_plough"}) for r in out if r.get('if') != {"notHas": "fire_plough"}] + [r for r in (ring['actions'].get('use') or []) if isinstance(r, dict) and r.get('with') not in (None, 'fire_plough')]
 ring['actions']['look'] = [{"if": {"flag": "fireMade"}, "text": "A small, bright fire crackles in the ring."},
-  {"text": "A ring of blackened stones, cold ash in the middle. A fire here needs three things: the hand drill to make a coal, a tinder bundle to catch it, and your own two hands. Then choose Make, and the ring."}]
+  {"text": "A ring of blackened stones, cold ash in the middle. A fire here needs four things: the hand drill to make a coal, a tinder bundle to catch it, kindling to feed it, and your own two hands. Then choose Make, and the ring."}]
 # a notch and blackened sockets on the board; the stick becomes a pale mullein spindle
 for a in f['art']:
     if a.get('line') == [320, 590, 480, 580]: a['stroke'] = '#d8c49a'; a['width'] = 7

@@ -36,3 +36,22 @@ cfg['verbs'] = [v for v in cfg['verbs'] if v['id'] != 'go']
 cfg['verbs'].insert(1, {"id": "go", "label": "Go", "tag": TAG})
 json.dump(cfg, open(os.path.join(C, 'config.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'config.json'), 'a').write('\n')
 print('move: Go verb, doorways in', len(VIA), 'rooms')
+
+# goats: in the barn until the first milking, then turned out to pasture (land painting and text agree)
+p = path('land'); r = json.load(open(p))
+for a in r['art']:
+    if a.get('brush') == 'goat':
+        a['if'] = {"flag": "goatsOut"} if a.get('color') != '#c8a880' else {"all": [{"flag": "goatsOut"}, {"notFlag": "brambleGone"}]}
+for h in r['hotspots']:
+    if h['id'] == 'barnhouse':
+        h['actions']['look'] = [{"if": {"flag": "goatsOut"}, "text": "The red barn, its big doors open to the pasture. The hens are scratching in the doorway."},
+                                {"text": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."}]
+json.dump(r, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n')
+cfg = json.load(open(os.path.join(C, 'config.json')))
+for e in cfg['events']:
+    if e['id'] == 'barnWakes':
+        if 'turn them out' not in e['text']:
+            e['text'] = e['text'] + " When the pail is full, you swing open the pasture gate and turn the does out to graze. They go at a trot, complaining about it the whole way."
+        if {"set": "goatsOut"} not in e['do']: e['do'].append({"set": "goatsOut"})
+json.dump(cfg, open(os.path.join(C, 'config.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'config.json'), 'a').write('\n')
+print('goats: in the barn until milked, then out to pasture')

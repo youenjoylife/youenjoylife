@@ -742,7 +742,7 @@
             "text": "A small, bright fire crackles in the ring."
           },
           {
-            "text": "A ring of blackened stones, cold ash in the middle. A fire here needs three things: the hand drill to make a coal, a tinder bundle to catch it, and your own two hands. Then choose Make, and the ring."
+            "text": "A ring of blackened stones, cold ash in the middle. A fire here needs four things: the hand drill to make a coal, a tinder bundle to catch it, kindling to feed it, and your own two hands. Then choose Make, and the ring."
           }
         ],
         "make": [
@@ -784,6 +784,23 @@
             "if": {
               "all": [
                 {
+                  "has": "fire_plough"
+                },
+                {
+                  "notHas": "kindling"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "A coal in a tinder nest will flare for a few seconds and then it's gone, unless there's something to feed it. Kindling: thin, dry sticks, pencil- to thumb-thick. There's a kindling box beside the woodpile on the land, and a little in the kitchen woodbox."
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
                   "has": "dry_grass"
                 },
                 {
@@ -819,10 +836,13 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring and lean the kindling over it, a little tent of sticks, and feed it as it takes. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
                             },
                             {
                               "set": "fireMade"
@@ -928,10 +948,13 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring and lean the kindling over it, a little tent of sticks, and feed it as it takes. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
                             },
                             {
                               "set": "fireMade"
@@ -1064,6 +1087,24 @@
             "if": {
               "all": [
                 {
+                  "has": "fire_plough"
+                },
+                {
+                  "notHas": "kindling"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "A coal in a tinder nest will flare for a few seconds and then it's gone, unless there's something to feed it. Kindling: thin, dry sticks, pencil- to thumb-thick. There's a kindling box beside the woodpile on the land, and a little in the kitchen woodbox.",
+            "with": "fire_plough"
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
                   "has": "dry_grass"
                 },
                 {
@@ -1099,10 +1140,13 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring and lean the kindling over it, a little tent of sticks, and feed it as it takes. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
                             },
                             {
                               "set": "fireMade"
@@ -1212,10 +1256,13 @@
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring and lean the kindling over it, a little tent of sticks, and feed it as it takes. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
                             },
                             {
                               "set": "fireMade"

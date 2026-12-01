@@ -4902,10 +4902,13 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it.",
+      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it. When the pail is full, you swing open the pasture gate and turn the does out to graze. They go at a trot, complaining about it the whole way.",
       "do": [
         {
           "set": "barnAwake"
+        },
+        {
+          "set": "goatsOut"
         }
       ]
     },
@@ -5718,6 +5721,32 @@
             "any": [
               {
                 "has": "fire_plough"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Bring kindling to feed it",
+          "done": {
+            "any": [
+              {
+                "has": "kindling"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          },
+          "show": {
+            "any": [
+              {
+                "has": "tinder_bundle"
+              },
+              {
+                "has": "dry_grass"
               },
               {
                 "flag": "fireMade"

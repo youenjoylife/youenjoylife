@@ -321,7 +321,10 @@
       "udder": true,
       "seed": 4,
       "nubian": true,
-      "earColor": "#d8ccbc"
+      "earColor": "#d8ccbc",
+      "if": {
+        "flag": "goatsOut"
+      }
     },
     {
       "brush": "goat",
@@ -332,7 +335,17 @@
       "patch": "#8a6a48",
       "seed": 9,
       "nubian": true,
-      "earColor": "#8a6a48"
+      "earColor": "#8a6a48",
+      "if": {
+        "all": [
+          {
+            "flag": "goatsOut"
+          },
+          {
+            "notFlag": "brambleGone"
+          }
+        ]
+      }
     },
     {
       "brush": "pine",
@@ -1649,7 +1662,17 @@
         "flag": "dawnDone"
       },
       "actions": {
-        "look": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."
+        "look": [
+          {
+            "if": {
+              "flag": "goatsOut"
+            },
+            "text": "The red barn, its big doors open to the pasture. The hens are scratching in the doorway."
+          },
+          {
+            "text": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."
+          }
+        ]
       },
       "tag": "move"
     }

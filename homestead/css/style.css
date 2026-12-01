@@ -640,3 +640,36 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
   background: radial-gradient(ellipse 55% 34% at 70% 40%, rgba(255, 160, 70, .55), rgba(255, 120, 60, .18) 55%, transparent 75%), radial-gradient(ellipse 120% 30% at 50% 44%, rgba(255, 190, 120, .22), transparent 70%), linear-gradient(180deg, rgba(90, 60, 140, .25), transparent 40%);
   animation: tsun 9s ease-in-out infinite alternate; }
 @keyframes tsun { from { opacity: .85; } to { opacity: 1; } }
+
+/* ---------- performance: everything that moves glides on the graphics chip ----------
+   (moving things by left/top, blurring behind panels and blending modes forced a full
+   repaint every frame; slower laptops stuttered) */
+#game.immersive .verb, #game.immersive #textbox, #game.immersive .exit, #game.immersive #side { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+#game.immersive .verb, #game.immersive .exit { background: rgba(251, 246, 234, .94); }
+#game.immersive #textbox { background: rgba(251, 246, 234, .95); }
+.cloud { filter: none; will-change: transform; }
+#zoom .cloud { animation-name: driftx; left: 0; }
+@keyframes driftx { from { transform: translateX(-40vw); } to { transform: translateX(110vw); } }
+.bird { left: 0; animation-name: flyx; will-change: transform; }
+@keyframes flyx { from { transform: translate(-8vw, 0); } 50% { transform: translate(50vw, -14px); } to { transform: translate(108vw, 6px); } }
+.deer { left: 0; animation-name: deerx; will-change: transform; }
+@keyframes deerx { 0% { transform: translateX(-8vw); } 45% { transform: translateX(38vw); } 55% { transform: translateX(38vw); } 100% { transform: translateX(104vw); } }
+.fireglow { mix-blend-mode: normal; }
+.mote, .dust, .ember, .puff, .ripple, .bub { will-change: transform, opacity; }
+.blade { position: absolute; width: 1.6%; transform-origin: 50% 100%; animation: sway var(--d) ease-in-out infinite alternate; animation-delay: var(--dl); will-change: transform; }
+.blade svg { width: 100%; height: 100%; overflow: visible; display: block; }
+#title .t-bg { will-change: transform; }
+#title .t-ink { -webkit-mask-image: none !important; mask-image: none !important; animation: tinkfade 4.5s ease-in-out 1.2s both; will-change: opacity; }
+@keyframes tinkfade { from { opacity: 0; } to { opacity: 1; } }
+#title .t-sun { mix-blend-mode: normal; opacity: .55; animation: none; }
+@keyframes ttitle { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* a lighter mode for slower machines: chosen automatically if frames come slowly */
+#game.lowfx #life .cloud, #game.lowfx #life .mote:nth-child(2n), #game.lowfx #life .dust:nth-child(2n), #game.lowfx #life .blade, #game.lowfx #life .flow:nth-child(2n), #game.lowfx .hs.mk i { animation: none !important; }
+#game.lowfx #life .cloud, #game.lowfx #life .blade { display: none; }
+#game.lowfx #paintimg { animation: none !important; }
+/* the pencil-to-color reveal as a crossfade (an animated mask over the whole painting was too heavy) */
+#zoom img.inkold { -webkit-mask-image: none !important; mask-image: none !important; animation: inkfade 2.6s ease-in-out .3s both !important; will-change: opacity; }
+@keyframes inkfade { from { opacity: 1; } to { opacity: 0; } }
+span.skill[data-skill] { cursor: pointer; }
+span.skill[data-skill]:hover { background: #f8ecc8; }
+span.skill[data-skill]::after { content: ' ›'; opacity: .6; }

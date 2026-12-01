@@ -334,6 +334,7 @@ function render() {
   const hm = $('#hudmeters'); if (hm) hm.innerHTML = hudMeters();
   hudClasses();
   if (!HUD.full && !HUD.left) setTimeout(autoLandscape, 0);
+  fxApply(); fxCheck();
 
   // text window
   let html = G.out.map((t) => `<p>${t}</p>`).join('');
@@ -677,9 +678,9 @@ function motion(r, rnd, sky, amb) {
     if (p >= 1 && p <= 3) for (let i = 0; i < 3; i++) o += `<i class="lf fly" style="left:${(10 + rnd() * 80).toFixed(1)}%;top:${(55 + rnd() * 30).toFixed(1)}%;--d:${(9 + rnd() * 8).toFixed(1)}s;--dl:-${(rnd() * 12).toFixed(1)}s"><svg viewBox="0 0 20 14"><g class="w"><path d="M10 7 Q2 -2 1 6 Q3 11 10 8Z" fill="${['#f0c040', '#f4f0e8', '#e88a3a'][i % 3]}"/><path d="M10 7 Q18 -2 19 6 Q17 11 10 8Z" fill="${['#e8b030', '#e8e4dc', '#d87a2a'][i % 3]}"/></g></svg></i>`;
     // swaying grass along the bottom edge
     const gc = ['#6a8a3a', '#7a8a3a', '#8a8a3a', '#9a8a42', '#9a7a42', '#9a9a8a'][p];
-    let blades = '';
-    for (let i = 0; i < 26; i++) { const x = rnd() * 1536, h = 28 + rnd() * 40, y = 1024 - rnd() * 30; blades += `<path class="sway" style="--d:${(2.6 + rnd() * 2).toFixed(1)}s;--dl:-${(rnd() * 4).toFixed(1)}s" d="M${x.toFixed(0)} ${y.toFixed(0)} q${(rnd() * 10 - 5).toFixed(0)} ${(-h / 2).toFixed(0)} ${(rnd() * 16 - 8).toFixed(0)} ${(-h).toFixed(0)}" stroke="${gc}" stroke-width="${(2.5 + rnd() * 2).toFixed(1)}" fill="none" stroke-linecap="round"/>`; }
-    o += `<svg class="lf grassfg" viewBox="0 0 1536 1024" preserveAspectRatio="none">${blades}</svg>`;
+    // each blade is its own small layer, swaying on the graphics chip (one big swaying SVG made slower machines stutter)
+    for (let i = 0; i < 14; i++) { const x = rnd() * 1536, h = 28 + rnd() * 40, y = 1024 - rnd() * 30, bend = (rnd() * 16 - 8).toFixed(0);
+      o += `<i class="lf blade" style="left:${(x / 15.36).toFixed(2)}%;top:${((y - h) / 10.24).toFixed(2)}%;height:${(h / 10.24).toFixed(2)}%;--d:${(2.6 + rnd() * 2).toFixed(1)}s;--dl:-${(rnd() * 4).toFixed(1)}s"><svg viewBox="-12 0 24 ${h.toFixed(0)}" preserveAspectRatio="none"><path d="M0 ${h.toFixed(0)} q${(rnd() * 10 - 5).toFixed(0)} ${(-h / 2).toFixed(0)} ${bend} ${(-h + 2).toFixed(0)}" stroke="${gc}" stroke-width="${(2.5 + rnd() * 2).toFixed(1)}" fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></i>`; }
   }
   (r.art || []).forEach((a) => {
     if (a.brush === 'water' && a.ellipse) { const [cx, cy, rx, ry] = a.ellipse; for (let i = 0; i < 2; i++) o += `<i class="lf ripple" style="${pct(cx + (rnd() - 0.5) * rx, cy + (rnd() - 0.3) * ry * 0.6)};--d:${(4 + rnd() * 3).toFixed(1)}s;--dl:-${(rnd() * 6).toFixed(1)}s"></i>`; }
@@ -799,7 +800,7 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${(() => { const pg = G.S.skills.filter((id) => G.C.skills[id] && ['story', 'voice'].includes(G.C.skills[id].source)); return pg.length ? `</ul><h3>Pages you've found</h3><ul>${pg.slice().reverse().map((id) => `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(G.C.skills[id].title)} <small class="pg">${G.C.skills[id].source === 'voice' ? '❝' : '✎'}</small></button></li>`).join('')}` : ''; })()}${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
       <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : notebookView(o.view || 'map')}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
@@ -851,7 +852,7 @@ function renderTitle() {
   const art = titleArt();
   const flies = Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${45 + ((i * 53) % 50)}%;--d:${6 + (i % 7)}s;--dl:${-(i % 9)}s;--dx:${((i * 29) % 60) - 30}px;--dy:${-20 - (i % 5) * 12}px"></i>`).join('');
   const lines = years ? ['A year has gone around.', 'The town is still quiet.', 'Someone has added stones to the cairns.'] : String(c.subtitle).split(/(?<=\.)\s+/);
-  $('#title').innerHTML = `<div class="t-bg" aria-hidden="true">${art.pencil ? `<img src="${art.pencil}" alt=""><img class="t-ink" src="${art.color}" alt="">` : ''}</div>
+  $('#title').innerHTML = `<div class="t-bg" aria-hidden="true">${art.pencil ? `<img src="${art.pencil}" alt="" decoding="async"><img class="t-ink" src="${art.color}" alt="" decoding="async">` : ''}</div>
     <div class="t-sun" aria-hidden="true"></div><div class="t-flies" aria-hidden="true">${flies}</div><div class="t-shade" aria-hidden="true"></div>
     <div class="t-top"><p class="t-kicker">${years ? `Year ${years + 1}` : 'A story in six seasons'}</p><h1>${esc(c.title)}</h1>
       <p class="t-lines">${lines.map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join(' ')}</p></div>
@@ -968,7 +969,12 @@ window.HG = G;
 
 function shrinkFlash() { const d = document.createElement('div'); d.className = 'shrink-flash'; document.body.appendChild(d); setTimeout(() => d.remove(), 1500); if (typeof sfx === 'function') sfx('shrink'); }
 // Tap the place name under the scene to see its card again.
-document.addEventListener('click', (e) => { if (e.target.closest('#room-name') && G.S && G.S.started) sceneCard(room(), true); });
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#room-name') && G.S && G.S.started) sceneCard(room(), true);
+  // tap a "Learned:" line to read that page in the Notebook
+  const sk = e.target.closest('span.skill[data-skill]');
+  if (sk && G.S && G.S.started && G.S.skills.includes(sk.dataset.skill)) { G.ui.overlay = { kind: 'notebook', open: sk.dataset.skill }; renderOverlay(); }
+});
 
 /* ---------- things move: doors swing, lids lift, what you take flies to your pack ----------
    The moving piece is cut from the painting itself (the scene image as a background,
@@ -1039,4 +1045,21 @@ function actAnimate(pre) {
     setTimeout(() => piece.remove(), 1100);
     if (slot) { slot.classList.add('caught'); setTimeout(() => slot.classList.remove('caught'), 900); }
   }
+}
+
+/* ---------- a lighter mode for slower machines ----------
+   A few seconds into play, count frames. If they come slowly, quiet the decorative motion
+   (clouds, swaying grass, half the motes) and remember the choice on this device. */
+const FX = { checked: false };
+try { if (localStorage.getItem('hg_lowfx') === '1') document.documentElement.classList.add('lowfx-pref'); } catch (e) { /* private mode */ }
+function fxApply() { const g = $('#game'); if (g && document.documentElement.classList.contains('lowfx-pref')) g.classList.add('lowfx'); }
+function fxCheck() {
+  if (FX.checked || !G.S || !G.S.started) return;
+  FX.checked = true;
+  if (document.documentElement.classList.contains('lowfx-pref')) return fxApply();
+  setTimeout(() => {
+    let n = 0, slow = 0, last = performance.now();
+    const f = () => { const now = performance.now(); if (now - last > 30) slow++; last = now; if (++n < 90) requestAnimationFrame(f); else if (slow > 30) { document.documentElement.classList.add('lowfx-pref'); fxApply(); try { localStorage.setItem('hg_lowfx', '1'); } catch (e) { /* private mode */ } } };
+    requestAnimationFrame(f);
+  }, 2500);
 }

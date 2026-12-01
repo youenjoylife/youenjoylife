@@ -629,6 +629,10 @@ function pencilWrap(svg, holes, over) {
   return svg.slice(0, open) + '<g id="pcscene">' + svg.slice(open, close) + '</g>' + veil + (over || '') + svg.slice(close);
 }
 function sceneImage(shapes, holes, overShapes) {
+  // nothing in the picture changed: skip repainting it (painting a scene is the costliest step of a click)
+  const sig = JSON.stringify([shapes, holes, overShapes]);
+  if (sig === PAINT.sig && PAINT.url) return null;
+  PAINT.sig = sig;
   // Intrinsic size is the design size; the browser rasterizes the vector image at whatever
   // size it's laid out, so the zoom code lays it out bigger when you zoom in (sharp, not stretched).
   const svg = pencilWrap(paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wcs', ' width="1536" height="1024"'), holes, overlayMarkup(overShapes));

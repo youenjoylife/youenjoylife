@@ -97,3 +97,8 @@ way = next(q for q in cfg['quests'] if q['title'] == 'The Way')
 way['text'] = "Five hollows over a low door under the hill. Five lessons, learned the slow way. (Not the narrow door in the kitchen: that one has three.)"
 save('config.json', cfg)
 print('fixes: thread paths, dairy, buckets, barrel, starter, straw, words')
+
+# the Foothills hotspot covered the bucket and the barn: keep it to the skyline
+gt = room('gate')
+hs(gt, 'hills')['rect'] = [0, 160, 1536, 140]
+put(gt)

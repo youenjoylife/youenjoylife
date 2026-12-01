@@ -1,10 +1,10 @@
 {
   "id": "pantry",
   "name": "The Pantry",
-  "first": "A narrow room behind the calico curtain, shelves floor to ceiling, cool and dim. Jars with Yoshua's labels. Sacks slumped on the floor: oats, beans. A honey crock. A vinegar jug. Strings of red chiles hanging to dry. A slate on the door with a column of chalk numbers. And somewhere, very faintly, the sound of a mouse having the time of its life.",
+  "first": "Behind the calico curtain, shelves to the ceiling, cool and dim. Oats, beans, honey, vinegar, red chiles on strings, a chalk slate. Somewhere, a mouse having the time of its life.",
   "desc": [
     {
-      "text": "Shelves of jars, sacks on the floor, the honey crock, the vinegar jug, the chile strings, the slate."
+      "text": "Jars, sacks, honey, vinegar, chiles, the slate."
     }
   ],
   "ambient": [
@@ -1887,10 +1887,10 @@
             "if": {
               "flag": "oatsTinned"
             },
-            "text": "The oats are in tight-lidded tins now. Moth has been informed that she is off duty, and is unbothered."
+            "text": "The oats are in lidded tins. Moth, told she's off duty, is unbothered."
           },
           {
-            "text": "Two sacks of rolled oats. One has a neat little hole chewed in the corner, and a trail of oats leading behind the shelf. Mice."
+            "text": "Two sacks of rolled oats. One has a neat chewed hole, and a trail of oats behind the shelf. Mice."
           }
         ],
         "make": [
@@ -1898,7 +1898,7 @@
             "if": {
               "flag": "oatsTinned"
             },
-            "text": "Already tinned and safe."
+            "text": "Tinned and safe."
           },
           {
             "text": "",
@@ -1965,7 +1965,7 @@
         160
       ],
       "actions": {
-        "look": "A sack of dry pinto beans. A few pebbles from the threshing floor, guaranteed.",
+        "look": "Dry pinto beans, and a few pebbles, guaranteed.",
         "take": [
           {
             "if": {
@@ -1974,7 +1974,7 @@
             "text": "You have beans."
           },
           {
-            "text": "You scoop out a sack of beans.",
+            "text": "A sack of beans.",
             "do": [
               {
                 "give": "beans"
@@ -1994,7 +1994,7 @@
         170
       ],
       "actions": {
-        "look": "A crock of a neighbor's honey, crystallized pale and thick. Honey keeps practically forever. Warm the crock gently in a pan of water to make it pour again.",
+        "look": "A neighbor's honey, crystallized pale. It keeps practically forever. Warm the crock gently in a pan of water to make it pour.",
         "take": [
           {
             "if": {
@@ -2012,7 +2012,7 @@
           }
         ],
         "eat": {
-          "text": "A spoonful, straight from the crock, while nobody's looking. Except {friend}. Who wants one too.",
+          "text": "A spoonful straight from the crock. Of course {friend} wants one too.",
           "do": [
             {
               "meter": {
@@ -2033,7 +2033,7 @@
         170
       ],
       "actions": {
-        "look": "A stoneware jug of Yoshua's house vinegar, cloudy and alive, a rubbery \"mother\" floating at the top. Made from apple scraps, water and time.",
+        "look": "Yoshua's vinegar, cloudy and alive, a rubbery \"mother\" floating on top. Apple scraps, water and time.",
         "take": [
           {
             "if": {
@@ -2042,7 +2042,7 @@
             "text": "You have vinegar."
           },
           {
-            "text": "You pour off a jug of vinegar.",
+            "text": "A jug of vinegar.",
             "do": [
               {
                 "give": "vinegar"
@@ -2062,9 +2062,9 @@
         170
       ],
       "actions": {
-        "look": "Strings of red chiles, a ristra, hung to dry in the dry air. Fire for winter soups.",
+        "look": "A ristra of red chiles drying. Fire for winter soups.",
         "eat": {
-          "text": "You bite the tip off one. For a moment, nothing. Then everything. {Friend} hands you a crust of bread without a word.",
+          "text": "You bite the tip off one. Nothing. Then everything. {Friend} hands you bread without a word.",
           "do": [
             {
               "meter": {
@@ -2088,7 +2088,7 @@
                 }
               ]
             },
-            "text": "The chile mash is sour, deep and fierce. Fermented. You jar it.",
+            "text": "Sour, deep and fierce. Fermented. You jar it.",
             "do": [
               {
                 "unset": "chileStarted"
@@ -2108,7 +2108,7 @@
             "text": "Still fermenting. Give it days."
           },
           {
-            "text": "They're drying. Use Make to ferment some with salt."
+            "text": "Drying. Use Make to ferment some with salt."
           }
         ],
         "make": [
@@ -2157,8 +2157,8 @@
         210
       ],
       "actions": {
-        "look": "Last year's jars: tomatoes, peaches, pickles. And a box of new canning lids, each in its paper. On the box, in Yoshua's hand: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK. That's underlined three times.",
-        "take": "These are last year's. Save them for when the fresh food runs out."
+        "look": "Last year's tomatoes, peaches, pickles. A box of canning lids, underlined three times: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK.",
+        "take": "Last year's. Save them for when fresh food runs out."
       }
     },
     {
@@ -2171,9 +2171,9 @@
         120
       ],
       "actions": {
-        "look": "Salt, cinnamon, dried mint, rose hips, cumin, wild oregano from the hills, and a jar labeled only \"DO NOT\". You do not. Nothing in here came from a factory.",
+        "look": "Salt, cinnamon, mint, rose hips, cumin, wild oregano, and a jar labeled \"DO NOT\". You do not.",
         "open": {
-          "text": "You unscrew the jar labeled \"DO NOT.\" It's full of small buttons, every color. Under them, folded small, a note.",
+          "text": "\"DO NOT\" is full of buttons. Under them, folded small, a note.",
           "do": [
             {
               "meter": {
@@ -2245,7 +2245,7 @@
       "actions": {
         "look": [
           {
-            "text": "Yoshua's tally slate, chalked over in your hand now: FOOD STORES {food}. WATER {water}. WARMTH {warmth}. And at the bottom, in someone else's handwriting, maybe {friend}'s: SPIRIT {spirit}, with a little heart.",
+            "text": "Yoshua's slate, in your chalk now: FOOD STORES {food}. WATER {water}. WARMTH {warmth}. Below, in another hand, maybe {friend}'s: SPIRIT {spirit}, with a heart.",
             "do": [
               {
                 "set": "tallyRead"
@@ -2316,16 +2316,16 @@
                 }
               ]
             },
-            "text": "The vinegar is sharp, clear and alive, a new mother floating on top. Ready."
+            "text": "Sharp, clear and alive, a new mother on top. Ready."
           },
           {
             "if": {
               "flag": "vinegarStarted"
             },
-            "text": "Apple scraps steeping under a cloth, fizzing faintly. Wild yeast first, then the vinegar bacteria. Weeks."
+            "text": "Apple scraps under a cloth, fizzing. Wild yeast first, then vinegar bacteria. Weeks."
           },
           {
-            "text": "An empty crock with a cloth cover and a note in the keeper's hand: SCRAPS + WATER + TIME = VINEGAR. A SPLASH OF THE OLD MOTHER HELPS."
+            "text": "An empty crock under a cloth: SCRAPS + WATER + TIME = VINEGAR. A SPLASH OF THE OLD MOTHER HELPS."
           }
         ],
         "use": [
@@ -2355,7 +2355,7 @@
             "if": {
               "notFlag": "vinegarStarted"
             },
-            "text": "You add the apples to the crock as scraps, chopped.",
+            "text": "You chop the apples in as scraps.",
             "do": [
               {
                 "take": "apples"
@@ -2387,7 +2387,7 @@
                 }
               ]
             },
-            "text": "You strain off a jug of new vinegar and save the mother for next time.",
+            "text": "New vinegar strained off, the mother saved.",
             "do": [
               {
                 "unset": "vinegarStarted"
@@ -2409,10 +2409,10 @@
             "if": {
               "flag": "vinegarStarted"
             },
-            "text": "Not yet. Weeks, not days."
+            "text": "Weeks, not days."
           },
           {
-            "text": "The crock is empty. Bring apple scraps."
+            "text": "Empty. Bring apple scraps."
           }
         ]
       },
@@ -2496,16 +2496,16 @@
       "text": "\"Tins, not sacks. Mice can't chew tins.\""
     },
     {
-      "text": "\"Lids are single-use. Whoever wrote that box really meant it.\""
+      "text": "\"Lids are single-use. Whoever wrote that meant it.\""
     },
     {
-      "text": "\"Beans need soaking. Saves half the firewood.\""
+      "text": "\"Soak the beans. Saves half the firewood.\""
     },
     {
-      "text": "\"Do you think 'DO NOT' is buttons in every pantry? Or just this one?\""
+      "text": "\"Is 'DO NOT' buttons in every pantry?\""
     },
     {
-      "text": "\"Scraps into vinegar. Chiles into fire. It's all just letting the wild things do their work.\""
+      "text": "\"Scraps into vinegar, chiles into fire. Letting the wild things work.\""
     }
   ],
   "hint": [

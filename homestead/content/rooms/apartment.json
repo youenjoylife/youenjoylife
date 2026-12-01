@@ -5,7 +5,7 @@
   "ambient": [
     "room"
   ],
-  "first": "You wake to a silence so complete you can hear your own pulse. No hum from the fridge. No traffic. The clock on the microwave is dark. Gray light leans through the window across an unmade bed. Somewhere, very far off, a dog barks once and stops, as if it thought better of it.",
+  "first": "Silence so complete you hear your pulse. Far off a dog barks once and stops, as if it thought better of it.",
   "desc": [
     {
       "text": "Your apartment, still and gray. Nothing hums."
@@ -2095,8 +2095,8 @@
         300
       ],
       "actions": {
-        "look": "Main Street below. No cars moving. No people. A traffic light hangs dark over the intersection. On the far hills, the morning sun is turning the foothills gold, exactly as if nothing happened.",
-        "open": "You push up the sash. Cool air, birdsong, and under it nothing at all. No engines anywhere. The whole town is holding its breath."
+        "look": "Main Street below: no cars, no people, a dead traffic light. The foothills glow gold, as if nothing happened.",
+        "open": "Cool air, birdsong, and under it nothing. No engines. The town is holding its breath."
       },
       "anim": {
         "type": "door",
@@ -2114,8 +2114,8 @@
         220
       ],
       "actions": {
-        "look": "Your bed. You slept, apparently, through whatever happened.",
-        "use": "You lie back down for a moment. The silence presses on you. You get up."
+        "look": "Your bed. You slept through whatever happened.",
+        "use": "You lie back down. The silence presses on you. You get up."
       }
     },
     {
@@ -2128,8 +2128,8 @@
         55
       ],
       "actions": {
-        "look": "Black screen. You hold the button down. Nothing. Not even the empty-battery icon.",
-        "use": "You press every button. Nothing. Whatever happened took the phone with it."
+        "look": "Black screen. You hold the button. Not even the empty-battery icon.",
+        "use": "Every button, nothing. Whatever happened took the phone too."
       }
     },
     {
@@ -2142,9 +2142,9 @@
         60
       ],
       "actions": {
-        "look": "A battery radio. You turn the dial. Static, all the way up and all the way down. Then, faintly, one station, a looping recorded voice: \"...shelter in the valley... buses from the Grange at noon...\" and then nothing.",
+        "look": "A battery radio. Static, then one faint looping voice: \"...shelter in the valley... buses from the Grange at noon...\" Then nothing.",
         "use": {
-          "text": "Static. Then the looping voice, fading: \"...valley shelter... buses at noon... bring water...\" It's well past noon. You check the window again. Long past.",
+          "text": "Static, then the voice, fading: \"...valley shelter... buses at noon... bring water...\" Noon is long gone.",
           "do": [
             {
               "set": "heardRadio"
@@ -2164,7 +2164,7 @@
       ],
       "actions": {
         "look": "Silent. A flyer under a magnet on the door.",
-        "open": "Lukewarm inside. The milk smells fine, for now. You close it quickly, for no reason you could name.",
+        "open": "Lukewarm. The milk smells fine, for now. You shut it fast.",
         "take": [
           {
             "if": {
@@ -2173,7 +2173,7 @@
             "text": "You've got the flyer."
           },
           {
-            "text": "You slide the flyer out from under its magnet: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. You bought eggs there once, years ago. You remember a tall man with a quiet laugh, a woman who counted the change twice, and a small girl selling crayon drawings for a penny.",
+            "text": "FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. You bought eggs there once, from a tall man with a quiet laugh and a small girl selling crayon drawings.",
             "do": [
               {
                 "give": "flyer"
@@ -2202,7 +2202,7 @@
       ],
       "actions": {
         "look": "A light switch.",
-        "use": "Click. Click. Click. Nothing. Of course nothing."
+        "use": "Click. Click. Nothing. Of course."
       },
       "art": [
         {
@@ -2227,9 +2227,9 @@
         460
       ],
       "actions": {
-        "look": "Your front door. Beyond it: the stairwell, the street, the quiet.",
+        "look": "Your front door. Beyond: stairwell, street, quiet.",
         "open": {
-          "text": "You open the door. The stairwell is dark and still. Down you go.",
+          "text": "The stairwell is dark and still. Down you go.",
           "do": [
             {
               "go": "street"

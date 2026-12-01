@@ -9,10 +9,10 @@
   "wildlife": {
     "y": 47
   },
-  "first": "Downhill past the headgate, the ground gets soft and the air gets cool. A river runs along the bottom of the property, shallow and fast over stones, under big cottonwoods and a tangle of willow. Everything comes here to drink.",
+  "first": "Past the headgate the ground goes soft and cool. A river runs fast over stones, under cottonwoods and willow. Everything comes here to drink.",
   "desc": [
     {
-      "text": "Cottonwoods and willow on the far bank, nettles at your feet, wild plum and chokecherry thickets, and tracks in the mud."
+      "text": "Cottonwoods, willow, nettles, plum and chokecherry, tracks in the mud."
     }
   ],
   "art": [
@@ -808,10 +808,10 @@
         120
       ],
       "actions": {
-        "look": "Clear and fast over stones, knee deep in the middle. This is where the ditch water starts, and where everything on the land comes to drink.",
+        "look": "Clear and fast, knee deep in the middle. The ditch water starts here.",
         "use": [
           {
-            "text": "You cup your hands, then stop. River water isn't drinking water until you've made it safe: filter it first, then a rolling boil for one minute, three above 6,500 feet. Heat wins.",
+            "text": "You cup your hands, then stop. Filter river water first, then a rolling boil for one minute, three above 6,500 feet. Heat wins.",
             "do": [
               {
                 "skill": "water_store"
@@ -819,10 +819,10 @@
             ]
           }
         ],
-        "eat": "Not until you've boiled it.",
+        "eat": "Not until it's boiled.",
         "listen": [
           {
-            "text": "Water over stones, a hundred small voices at once. Under it, something bigger: the whole valley draining toward the plains, the way it has for ten thousand years.",
+            "text": "A hundred small voices over the stones, the valley draining toward the plains as it has for ten thousand years.",
             "do": [
               {
                 "evo": 1
@@ -843,13 +843,13 @@
         440
       ],
       "actions": {
-        "look": "A huge cottonwood, its roots gripping the bank. In late winter and early spring its buds are sticky and resinous and smell of balsam. Aja's medicine.",
+        "look": "A huge cottonwood. In late winter and early spring its buds are sticky and smell of balsam. Aja's medicine.",
         "take": [
           {
             "if": {
               "phaseIs": "Late Spring"
             },
-            "text": "You pick a pocketful of the last sticky buds. Infused in oil for several weeks, they make a traditional salve base: Balm of Gilead. There's a jar of it in Aja's cabinet already.",
+            "text": "The last sticky buds. Infused in oil for several weeks: a traditional salve base, Balm of Gilead. Aja's cabinet has a jar.",
             "do": [
               {
                 "skill": "riparian"
@@ -862,7 +862,7 @@
             ]
           },
           {
-            "text": "The buds are past for this year; they're picked in late winter and early spring. At the base of the trunk, though, dead branches gone soft and dry: the hearth-board wood Yoshua used for his first hand-drill fire, right by this river.",
+            "text": "The buds are picked in late winter and early spring. At the trunk, soft dry deadwood: the hearth-board wood of Yoshua's first hand-drill fire.",
             "do": [
               {
                 "skill": "riparian"
@@ -870,7 +870,7 @@
             ]
           }
         ],
-        "listen": "The leaves never stop moving. Even on a still day, the cottonwood is talking."
+        "listen": "Even on a still day, the cottonwood leaves keep talking."
       }
     },
     {
@@ -883,10 +883,10 @@
         200
       ],
       "actions": {
-        "look": "A willow stand along the water, long flexible whips, narrow leaves. Its roots hold the wet bank better than almost anything.",
+        "look": "Willow along the water. Its roots hold a wet bank better than almost anything.",
         "take": [
           {
-            "text": "You cut a few green tips. Crushed and steeped in water a day or two, they make willow water: soak cuttings in it before you plant them. The book calls it free rooting hormone.",
+            "text": "Green tips, crushed and steeped a day or two: willow water, for soaking cuttings before planting. Free rooting hormone, the book says.",
             "do": [
               {
                 "skill": "riparian"
@@ -894,7 +894,7 @@
             ]
           }
         ],
-        "use": "Willow whips for baskets are cut in late winter or early spring, before the leaves come. Now they're too leafy to weave."
+        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now."
       }
     },
     {
@@ -907,16 +907,16 @@
         140
       ],
       "actions": {
-        "look": "A dark green stand of stinging nettles, waist high. Every leaf is armed. Every leaf is also food, and something more.",
+        "look": "Stinging nettles, waist high. Every leaf is armed, and every leaf is food.",
         "take": [
           {
             "if": {
               "has": "nettles"
             },
-            "text": "You have an armful already. Your wrists are still tingling."
+            "text": "You have an armful. Your wrists still tingle."
           },
           {
-            "text": "You grip the stems from below, the way Aja showed in her notes, and cut a big bunch. It stings anyway. Mostly.",
+            "text": "You grip the stems from below, as Aja's notes say, and cut a big bunch. It stings anyway. Mostly.",
             "do": [
               {
                 "give": "nettles"
@@ -941,10 +941,10 @@
             "if": {
               "phase": "Late Summer"
             },
-            "text": "The wild plum thicket is hung with small red-orange fruit. Tart, seedy, complex. Worth the effort."
+            "text": "Small red-orange plums: tart, seedy, worth it."
           },
           {
-            "text": "A thicket of native wild plum, thorny and dense, full of birds. White flowers in April, before the leaves; small red-orange fruit in August."
+            "text": "Native wild plum, thorny, full of birds. White flowers in April; small red-orange fruit in August."
           }
         ],
         "take": [
@@ -959,7 +959,7 @@
                 }
               ]
             },
-            "text": "You and {friend} fill your shirts with wild plums: jam, drying, fermenting. Spit the pits.",
+            "text": "You and {friend} fill your shirts. Jam, drying, fermenting.",
             "do": [
               {
                 "set": "plumsPicked"
@@ -978,10 +978,10 @@
             "if": {
               "flag": "plumsPicked"
             },
-            "text": "You've picked what's ripe. The birds can have the rest."
+            "text": "You've picked what's ripe. The birds get the rest."
           },
           {
-            "text": "No fruit yet. It comes in August.",
+            "text": "No fruit until August.",
             "do": [
               {
                 "skill": "wild_fruit"
@@ -1006,7 +1006,7 @@
             "if": {
               "phase": "Late Summer"
             },
-            "text": "Drooping clusters of dark red-purple chokecherries. One taste and your mouth puckers: that's where the name comes from."
+            "text": "Dark red-purple chokecherries. One taste and your mouth puckers. Hence the name."
           },
           {
             "text": "Chokecherry: white flowers in May, dark berries in August and September."
@@ -1024,7 +1024,7 @@
                 }
               ]
             },
-            "text": "You strip clusters into the pail. Syrup, jelly, wine: the astringency mostly cooks out. Use the fruit only. Never eat the seeds or crack the pits.",
+            "text": "Clusters into the pail. Syrup, jelly, wine: cooking takes most of the pucker. Fruit only. Never eat the seeds or crack the pits.",
             "do": [
               {
                 "set": "chokesPicked"
@@ -1053,7 +1053,7 @@
             "if": {
               "phase": "Late Summer"
             },
-            "text": "You eat one, carefully, spitting the pit. Your whole mouth turns inside out. Cook these."
+            "text": "You eat one, spitting the pit. Your mouth turns inside out. Cook these."
           },
           {
             "text": "Nothing ripe."
@@ -1071,10 +1071,10 @@
         90
       ],
       "actions": {
-        "look": "Split hearts in pairs: deer, coming to drink. And small hand-shaped prints with five long fingers: raccoon. Something to know when you shut the coop at night.",
+        "look": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night.",
         "stay": [
           {
-            "text": "You crouch by the tracks and wait. A long time later a doe steps out of the willows, drinks, looks right at you, and goes. Your legs are numb. You're grinning.",
+            "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
             "do": [
               {
                 "meter": {
@@ -1102,8 +1102,8 @@
         90
       ],
       "actions": {
-        "look": "A sapling chewed to a pencil point, pale chips all around, peeled sticks laid along the bank. Beaver. They live along drainages and creeks.",
-        "use": "The book's rule if you ever trap here: legal species, legal places, the right size of trap, and check every trap every 24 hours. Colorado requires it. The ethic is the same as every harvest: as little suffering as possible."
+        "look": "A sapling chewed to a point, peeled sticks. Beaver. They live along drainages and creeks.",
+        "use": "The book's rule if you trap: legal species, legal places, the right size of trap, and check every trap every 24 hours. Colorado requires it. As little suffering as possible."
       }
     },
     {
@@ -1134,10 +1134,10 @@
         }
       ],
       "actions": {
-        "look": "A great blue heron standing in the shallows, absolutely still, neck folded, watching the water. It has been standing there longer than you've been alive, probably.",
+        "look": "A great blue heron in the shallows, utterly still. Older than patience.",
         "stay": [
           {
-            "text": "You stand as still as the heron. Minutes. The river talks. Then its neck uncoils like a spring and it comes up with a fish, flips it, swallows. It doesn't look at you at all.",
+            "text": "You stand as still as the heron. Its neck uncoils like a spring: a fish, flipped, gone. It never looks at you.",
             "do": [
               {
                 "meter": {
@@ -1151,7 +1151,7 @@
           }
         ],
         "speak": "It ignores you with total commitment.",
-        "take": "It lifts off on huge slow wings, complaining, and lands twenty yards downstream."
+        "take": "It lifts off on huge slow wings, complaining, and lands downstream."
       }
     },
     {
@@ -1168,11 +1168,11 @@
         "times": 2,
         "skill": "page_river",
         "evo": 1,
-        "text": "Under the flattest stone, in a glass jar with a tight lid: a drawing."
+        "text": "Under the flattest stone, in a lidded jar: a drawing."
       },
       "actions": {
-        "look": "Smooth river stones, every color the mountains are made of.",
-        "take": "You pick one up, warm on top and cold underneath, and put it back where the river left it."
+        "look": "River stones, every color the mountains are made of.",
+        "take": "Warm on top, cold beneath. You put it back."
       }
     },
     {
@@ -1341,10 +1341,10 @@
   ],
   "friend": [
     {
-      "text": "\"Everything on the land comes down here to drink. Us too, once we've boiled it.\""
+      "text": "\"Everything drinks here. Us too, once it's boiled.\""
     },
     {
-      "text": "\"Nettle sap sets milk, did you know that? Simmer it, strain it, two tablespoons a gallon.\""
+      "text": "\"Nettle sap sets milk. Simmer, strain, two tablespoons a gallon.\""
     },
     {
       "text": "\"Shh. Heron.\""

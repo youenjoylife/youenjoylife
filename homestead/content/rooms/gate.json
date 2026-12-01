@@ -1,16 +1,16 @@
 {
   "id": "gate",
   "name": "The Gate and Dirt Road",
-  "first": "The cairns end at a gate. Past it, the road climbs to a cluster of roofs: a barn, a sod-roofed house, sheds, all of it still and sun-struck and waiting. A five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket upside down on the other. And a feeling, very strong, that someone meant for you to find this place.",
+  "first": "The cairns end at a five-bar gate, chained and padlocked. Beyond, a barn and a sod-roofed house wait in the sun. A note on one post, a rusty bucket upturned on the other.",
   "desc": [
     {
       "if": {
         "flag": "gateOpen"
       },
-      "text": "The gate stands open. The path climbs toward the barn and the compost yard."
+      "text": "The gate stands open. The path climbs to the barn."
     },
     {
-      "text": "The gate, the note, the bucket on its post, and the long dirt road back down to town."
+      "text": "The gate, the note, the bucket, the long road back to town."
     }
   ],
   "art": [
@@ -752,16 +752,16 @@
             "if": {
               "flag": "gateOpen"
             },
-            "text": "The gate hangs open on its hinges. The way up is clear."
+            "text": "The gate hangs open. The way up is clear."
           },
           {
             "if": {
               "flag": "unlocked"
             },
-            "text": "Unlocked, but shut. Weathered pine, five bars, a sag it's had for years."
+            "text": "Unlocked, but shut. Weathered pine, five bars, an old sag."
           },
           {
-            "text": "A five-bar gate of weathered pine. A chain loops through the top bar, held by a heavy padlock. It looks old. It also looks like it works."
+            "text": "Weathered pine, chained shut with a heavy padlock. Old. Still works."
           }
         ],
         "open": [
@@ -775,7 +775,7 @@
             "if": {
               "flag": "unlocked"
             },
-            "text": "You swing the gate open.",
+            "text": "You swing it open.",
             "do": [
               {
                 "set": "gateOpen"
@@ -793,7 +793,7 @@
                 }
               ]
             },
-            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "text": "The key turns stiffly, then all at once. You leave it on its chain. The gate swings wide with a long, dry creak.",
             "do": [
               {
                 "take": "key"
@@ -815,7 +815,7 @@
             "if": {
               "flag": "gateOpen"
             },
-            "text": "You swing the gate shut behind you. Habit. A good one, on a place with goats.",
+            "text": "You shut it behind you. A good habit, with goats about.",
             "do": [
               {
                 "unset": "gateOpen"
@@ -832,7 +832,7 @@
             "if": {
               "notFlag": "unlocked"
             },
-            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "text": "The key turns stiffly, then all at once. You leave it on its chain. The gate swings wide with a long, dry creak.",
             "do": [
               {
                 "take": "key"
@@ -856,7 +856,7 @@
                 }
               ]
             },
-            "text": "The key turns stiffly, then all at once. The padlock drops open; you leave the key in it, hanging on the chain where it belongs. You unhook the chain and the gate swings wide with a long, dry creak.",
+            "text": "The key turns stiffly, then all at once. You leave it on its chain. The gate swings wide with a long, dry creak.",
             "do": [
               {
                 "take": "key"
@@ -874,7 +874,7 @@
             "text": "That won't open a padlock."
           }
         ],
-        "take": "It's a gate. It belongs where it is, doing what it does.",
+        "take": "It's a gate. It belongs where it is.",
         "speak": [
           {
             "if": {
@@ -883,10 +883,10 @@
             "text": "\"Open sesame.\" The gate, being a gate, does nothing."
           },
           {
-            "text": "\"Thank you,\" you tell the gate. It creaks. You'll take that as \"you're welcome.\""
+            "text": "\"Thank you,\" you tell the gate. It creaks. Close enough."
           }
         ],
-        "eat": "You've been hungrier, but not hungry enough to eat a gate."
+        "eat": "You're not hungry enough to eat a gate."
       },
       "anim": {
         "type": "door",
@@ -954,11 +954,11 @@
             "tag": "spine"
           },
           {
-            "text": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\""
+            "text": "A note nailed to the post, soft from weather: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\""
           }
         ],
         "take": {
-          "text": "You work the note off its nail and fold it into your pocket.",
+          "text": "You pocket the note.",
           "do": [
             {
               "set": "tookNote"
@@ -968,7 +968,7 @@
             }
           ]
         },
-        "eat": "Paper is mostly carbon. That's a compost thought, not a supper thought."
+        "eat": "Paper is mostly carbon. A compost thought, not a supper thought."
       }
     },
     {
@@ -1000,9 +1000,9 @@
         }
       ],
       "actions": {
-        "look": "A galvanized bucket, rust at the rim, turned upside down on the gatepost. Upside down, it catches nothing. Where the rain would go, if it ever rained enough...",
+        "look": "A rusty bucket upside down on the gatepost, catching nothing. Where the rain would go, if it ever rained enough...",
         "take": {
-          "text": "You lift the bucket off the post. Underneath, sitting in a little ring of dust, is an iron key.",
+          "text": "You lift the bucket. Underneath, in a ring of dust: an iron key.",
           "do": [
             {
               "set": "bucketLifted"
@@ -1012,8 +1012,8 @@
             }
           ]
         },
-        "open": "It's a bucket. It's as open as it gets, just upside down.",
-        "speak": "You knock on it. It answers with a hollow bong."
+        "open": "A bucket. As open as it gets, just upside down.",
+        "speak": "You knock. It answers with a hollow bong."
       }
     },
     {
@@ -1057,7 +1057,7 @@
         }
       ],
       "actions": {
-        "look": "An iron key, dry as a bone. Kept out of the weather by a bucket that never caught a drop.",
+        "look": "An iron key, bone-dry under a bucket that never caught a drop.",
         "take": {
           "text": "You pocket the key.",
           "do": [
@@ -1081,9 +1081,9 @@
         204
       ],
       "actions": {
-        "look": "The road runs down toward town. No engines, no hum. A crow working the ditch. Nobody is coming, and the quiet is starting to sound less like an ending and more like room to breathe.",
-        "speak": "You call down the road. Your voice goes a long way and comes back alone.",
-        "take": "You scoop a handful of road dust. It's mostly decomposed granite. It's not going anywhere, and neither are you."
+        "look": "The road runs down to town. A crow works the ditch. Nobody is coming, and the quiet sounds like room to breathe.",
+        "speak": "You call down the road. Your voice comes back alone.",
+        "take": "Road dust, mostly decomposed granite. It isn't going anywhere. Neither are you."
       }
     },
     {
@@ -1093,7 +1093,7 @@
         0,
         160,
         1536,
-        300
+        140
       ],
       "actions": {
         "look": {
@@ -1121,10 +1121,10 @@
             "if": {
               "flag": "gateOpen"
             },
-            "text": "Up the path: a barn, a couple of sheds and, by the smell drifting down, a compost yard."
+            "text": "Up the path: a barn, sheds and, by the smell, compost."
           },
           {
-            "text": "A barn roof and a couple of sheds up the slope, past the gate."
+            "text": "A barn roof and sheds, past the gate."
           }
         ]
       }
@@ -1139,7 +1139,7 @@
         120
       ],
       "actions": {
-        "look": "A dented mailbox on a cedar post, the flag up. Someone left something for whoever came next.",
+        "look": "A dented mailbox, flag up. Something left for whoever came next.",
         "open": [
           {
             "if": {
@@ -1231,7 +1231,7 @@
       "if": {
         "flag": "gateOpen"
       },
-      "blocked": "The gate is shut. It's locked, too, unless you've already dealt with that.",
+      "blocked": "Shut. Locked, too, unless you've dealt with that.",
       "via": [
         "gate"
       ]
@@ -1249,13 +1249,13 @@
   ],
   "friend": [
     {
-      "text": "\"Funny how fast you stop missing the hum once it's gone.\""
+      "text": "\"Funny how fast you stop missing the hum.\""
     },
     {
-      "text": "\"The note said start with the compost. I like whoever wrote that already.\""
+      "text": "\"Start with the compost. I like whoever wrote that already.\""
     },
     {
-      "text": "\"Close the gate behind us when there are animals around. Always. Trust me on this one.\""
+      "text": "\"Close the gate behind us around animals. Always.\""
     }
   ],
   "ambient": [

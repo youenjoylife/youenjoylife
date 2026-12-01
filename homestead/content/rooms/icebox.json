@@ -1,7 +1,7 @@
 {
   "id": "icebox",
   "name": "The Old Refrigerator",
-  "first": "You pull the door and the seal lets go with a sigh. The smell arrives first, a summer's worth of it. Inside: a carton of milk from before, a crisper drawer you don't want to think about, condiments in the door like old soldiers, and a freezer compartment that hasn't been cold since spring. Somebody drew GRANPA + GOATS in crayon and stuck it to the door with a magnet shaped like a tomato.",
+  "first": "The seal lets go with a sigh, and a summer's worth of smell. Milk from before. A crisper best not considered. A crayon GRANPA + GOATS on the door.",
   "desc": [
     {
       "if": {
@@ -1444,7 +1444,7 @@
         160
       ],
       "actions": {
-        "look": "A carton of milk from before the lights went out. It is no longer a liquid in any meaningful sense. The carton is bulging slightly.",
+        "look": "Milk from before the lights went out. No longer a liquid, really.",
         "eat": {
           "do": [
             {
@@ -1453,7 +1453,7 @@
           ]
         },
         "take": {
-          "text": "You carry it out at arm's length and bury it in the compost pile, deep. When in doubt, throw it out.",
+          "text": "At arm's length, out to the compost, buried deep. When in doubt, throw it out.",
           "do": [
             {
               "set": "milkGone"
@@ -1468,7 +1468,7 @@
             }
           ]
         },
-        "open": "You decide, wisely, that some doors should stay closed."
+        "open": "Some doors should stay closed."
       },
       "if": {
         "notFlag": "milkGone"
@@ -1503,7 +1503,7 @@
             "text": "Clean and empty."
           },
           {
-            "text": "You slide it open. A green-brown liquid. A smell with a personality. You slide it shut.",
+            "text": "A green-brown liquid. A smell with a personality. You slide it shut.",
             "do": [
               {
                 "meter": {
@@ -1529,7 +1529,7 @@
         560
       ],
       "actions": {
-        "look": "Ketchup, mustard, a jar of pickles, half a lemon fossilized into something archaeological.",
+        "look": "Ketchup, mustard, pickles, half a lemon gone archaeological.",
         "take": [
           {
             "if": {
@@ -1558,9 +1558,9 @@
         260
       ],
       "actions": {
-        "look": "The freezer compartment. An ice cube tray, dry. A box of popsicles turned to a sticky rainbow puddle.",
-        "open": "You open the freezer. It's room temperature in there, which is somehow the saddest thing in the house.",
-        "eat": "The popsicle puddle is tempting in a way you're not proud of."
+        "look": "A dry ice tray. Popsicles melted to a sticky rainbow puddle.",
+        "open": "Room temperature in there, somehow the saddest thing in the house.",
+        "eat": "The popsicle puddle tempts you in a way you're not proud of."
       },
       "anim": {
         "type": "flap",
@@ -1582,16 +1582,16 @@
             "if": {
               "flag": "iceCold"
             },
-            "text": "Clean, lined with straw, jugs of cold spring water in a row. Not a refrigerator anymore: a cold box. It keeps butter and milk cool for a day or two."
+            "text": "Straw and jugs of cold spring water. A cold box: butter and milk keep cool a day or two."
           },
           {
             "if": {
               "flag": "iceClean"
             },
-            "text": "Scrubbed and airing out. It's a well-insulated box with nothing cold in it."
+            "text": "Scrubbed and airing. A well-insulated box with nothing cold in it."
           },
           {
-            "text": "Shelves sticky with spills. Smells like August."
+            "text": "Sticky shelves. Smells like August."
           }
         ],
         "make": [
@@ -1614,7 +1614,7 @@
             "text": "To make it a cold box, bring cold spring water."
           },
           {
-            "text": "You line the bottom with straw and set in jugs of cold spring water. Tomorrow you'll swap them for fresh. An insulated box with cold put into it stays cool, as long as you open it as little as you can.",
+            "text": "Straw, then jugs of cold spring water, swapped fresh daily. An insulated box with cold put in stays cool if you open it as little as you can.",
             "do": [
               {
                 "set": "iceCold"
@@ -1649,7 +1649,7 @@
             "if": {
               "notFlag": "iceCold"
             },
-            "text": "You line the bottom with straw and set in jugs of cold spring water. Tomorrow you'll swap them for fresh. An insulated box with cold put into it stays cool, as long as you open it as little as you can.",
+            "text": "Straw, then jugs of cold spring water, swapped fresh daily. An insulated box with cold put in stays cool if you open it as little as you can.",
             "do": [
               {
                 "set": "iceCold"
@@ -1675,7 +1675,7 @@
             "if": {
               "notFlag": "iceClean"
             },
-            "text": "You empty everything out, scrub every shelf with vinegar and water, wipe it dry, and prop the door open to air out. By evening it smells like nothing at all, which is the best thing a refrigerator can smell like.",
+            "text": "Vinegar and water on every shelf, door propped to air. By evening it smells of nothing: the best a refrigerator can do.",
             "do": [
               {
                 "set": "iceClean"
@@ -1703,8 +1703,8 @@
         80
       ],
       "actions": {
-        "look": "The plug, lying on the floor.",
-        "use": "You plug it into the wall. Nothing. You knew that. You still had to try.",
+        "look": "The plug, on the floor.",
+        "use": "You plug it in. Nothing. You still had to try.",
         "take": "You coil the cord neatly. Respect for the dead."
       },
       "art": [
@@ -1725,7 +1725,7 @@
         170
       ],
       "actions": {
-        "look": "A crayon drawing on the door, held by a tomato magnet: a tall stick figure with a beard, two goats with enormous ears, and a sun with sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" So that's where the goat got her name. Something is taped to the back of it.",
+        "look": "A crayon drawing: a bearded stick figure, two big-eared goats, a sun in sunglasses. GRANPA + GOATS. On the back: \"TO GRANPA FROM JUNIPER, AGE 6.\" Something is taped behind it.",
         "take": [
           {
             "if": {
@@ -1734,7 +1734,7 @@
             "text": "You've looked behind it already."
           },
           {
-            "text": "You slide the drawing out from under the tomato magnet. Taped to the back: a folded page.",
+            "text": "You slide the drawing free. Taped to the back: a folded page.",
             "do": [
               {
                 "set": "juniperPage"
@@ -1962,7 +1962,7 @@
       "if": {
         "flag": "iceCold"
       },
-      "text": "You close the door firmly. Habit: a cold box stays cold if you keep it shut."
+      "text": "You shut the door firmly. A cold box stays cold if you keep it shut."
     }
   ],
   "friend": [
@@ -1973,10 +1973,10 @@
       "text": "\"Oh no. Oh no no no. Who's opening the milk? Not me.\""
     },
     {
-      "text": "\"Vinegar and elbow grease. Then it's just a really well-insulated box.\""
+      "text": "\"Vinegar and elbow grease. Then it's just a well-insulated box.\""
     },
     {
-      "text": "\"Cold spring water jugs, swapped every day. Poor-person's refrigerator. Works, though.\""
+      "text": "\"Cold spring water, swapped every day. Poor-person's refrigerator. Works, though.\""
     }
   ],
   "hint": [

@@ -1,10 +1,10 @@
 {
   "id": "land",
   "name": "The Land",
-  "first": "Inside the gate, the homestead opens out across the slope. A pond at the low end, fringed with cattails. A ditch threading down from a wooden headgate. Goat pasture, gone gold in places. A small cob house with a sod roof, a red barn, a scatter of sheds. Above it all, the hillside, the pines, and the tilted red slabs of the Flatirons.",
+  "first": "The homestead spreads across the slope: a cattail pond, a ditch and headgate, gold pasture, a cob house, a red barn. Above it all, the red slabs of the Flatirons.",
   "desc": [
     {
-      "text": "The land: pond, ditch and headgate, the pasture, the cistern, the woodpile, and paths to everything."
+      "text": "Pond, headgate, pasture, cistern, woodpile, paths to everything."
     }
   ],
   "art": [
@@ -940,7 +940,7 @@
       ],
       "actions": {
         "look": {
-          "text": "You stand still and read it. The pond sits where the slope flattens and the water gathers. The garden faces south, catching the early sun. The house is tucked into the slope, so the hill holds it. The compost yard sits above the garden so gravity helps the wheelbarrow. Somebody thought about this. Now you're learning to.",
+          "text": "You read the land. The pond sits where the water gathers. The garden faces south. The house tucks into the hill. The compost sits above the garden, so gravity helps the wheelbarrow. Somebody thought about this.",
           "do": [
             {
               "skill": [
@@ -962,11 +962,11 @@
         180
       ],
       "actions": {
-        "look": "A stock pond, cattails around the edge, a heron's footprints in the mud. Water for the goats and the garden. Not for drinking, unless it's been treated first.",
+        "look": "A stock pond, heron tracks in the mud. For goats and garden. Not for drinking unless treated.",
         "use": [
           {
             "with": "bucket",
-            "text": "You fill the bucket from the pond. Garden water, goat water.",
+            "text": "Garden water, goat water.",
             "do": [
               {
                 "swap": [
@@ -982,7 +982,7 @@
           }
         ],
         "speak": "The frogs answer, then think better of it.",
-        "eat": "There's a whole ecosystem in there that would object."
+        "eat": "A whole ecosystem in there would object."
       }
     },
     {
@@ -1000,10 +1000,10 @@
             "if": {
               "flag": "headgateOpen"
             },
-            "text": "Open. The ditch water fans out across the pasture, soaking in deep."
+            "text": "Open. Ditch water fans across the pasture, soaking deep."
           },
           {
-            "text": "A wooden headgate where the ditch comes onto the place. Yoshua's note, nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
+            "text": "A wooden headgate where the ditch comes in. Nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
             "do": [
               {
                 "skill": "ditch"
@@ -1029,10 +1029,10 @@
                 }
               ]
             },
-            "text": "The ditch is nearly dry. It isn't your turn for water."
+            "text": "The ditch is nearly dry. Not your turn."
           },
           {
-            "text": "It's your turn. You crank the headgate up, and water slides out of the ditch and spreads across the pasture in a bright sheet. Deep soaking, the old way.",
+            "text": "Your turn. You crank the headgate up and water spreads across the pasture in a bright sheet. Deep soaking, the old way.",
             "do": [
               {
                 "set": "headgateOpen"
@@ -1058,7 +1058,7 @@
                 }
               ]
             },
-            "text": "You crank the headgate shut. The next place downstream gets its turn. The pasture drinks deep and the pond is topped up for the goats.",
+            "text": "You crank it shut; downstream gets its turn. The pasture has drunk deep.",
             "do": [
               {
                 "unset": "headgateOpen"
@@ -1108,10 +1108,10 @@
             "if": {
               "flag": "cisternClean"
             },
-            "text": "Clean, covered and tight. A good store of water for winter."
+            "text": "Clean, covered, tight. Water stored for winter."
           },
           {
-            "text": "A concrete cistern fed by a pipe from up the hill. The lid's cracked, and leaves and a drowned mouse have found their way in. As it is, nobody should drink from it."
+            "text": "A concrete cistern, its lid cracked. Leaves and a drowned mouse got in. Nobody should drink this."
           }
         ],
         "open": [
@@ -1122,7 +1122,7 @@
             "text": "Clean and covered."
           },
           {
-            "text": "You heave the lid aside. Leaf muck on the bottom. A smell."
+            "text": "You heave the lid aside. Leaf muck. A smell."
           }
         ],
         "make": [
@@ -1136,10 +1136,10 @@
             "if": {
               "friend": false
             },
-            "text": "Bailing and scrubbing a cistern is a two-person job: one down the ladder, one hauling up."
+            "text": "A cistern takes two: one down the ladder, one hauling up."
           },
           {
-            "text": "You and {friend} bail it out, scrub the walls, and patch the lid with a fresh board and a tight seal. Then you let it refill clean from the hill pipe.",
+            "text": "You and {friend} bail it, scrub it and patch the lid tight. It refills clean from the hill pipe.",
             "do": [
               {
                 "set": "cisternClean"
@@ -1176,7 +1176,7 @@
       "actions": {
         "look": [
           {
-            "text": "Split, stacked off the ground on rails, covered on top, open to the wind. A plank nailed over the woodpile reads: THE MOST PRODUCTIVE THING YOU CAN DO IN WINTER IS REST.",
+            "text": "Split, stacked on rails, covered, open to the wind. A plank: THE MOST PRODUCTIVE THING YOU CAN DO IN WINTER IS REST.",
             "do": [
               {
                 "skill": [
@@ -1192,10 +1192,10 @@
             "if": {
               "has": "dry_wood"
             },
-            "text": "Your arms are already full of wood."
+            "text": "Your arms are full already."
           },
           {
-            "text": "You pick up an armload. The pieces knock together with a clean, hollow ring. Dry.",
+            "text": "An armload. The pieces knock with a clean, hollow ring.",
             "do": [
               {
                 "give": "dry_wood"
@@ -1208,13 +1208,13 @@
             "if": {
               "flag": "woodStacked"
             },
-            "text": "The winter wood is split and stacked: two rows, off the ground, covered on top."
+            "text": "Split and stacked: two rows, off the ground, covered."
           },
           {
             "if": {
               "friend": false
             },
-            "text": "Splitting and stacking a winter's wood goes twice as fast with two."
+            "text": "A winter's wood goes twice as fast with two."
           },
           {
             "text": "You and {friend} spend long days on it: bucking the deadfall scrub oak, splitting, stacking on rails off the ground, bark side up on top, open to the wind so it can season. Two full rows.",
@@ -1237,7 +1237,7 @@
           }
         ],
         "stay": {
-          "text": "You sit on the woodpile in the low autumn sun and rest. Actually rest. Not planning, not counting. Just resting. It turns out to be the hardest chore on the place.",
+          "text": "You sit in the low autumn sun and rest. Not planning, not counting. The hardest chore on the place.",
           "do": [
             {
               "evo": 2
@@ -1264,7 +1264,7 @@
         70
       ],
       "actions": {
-        "look": "A box of split kindling by the woodpile, pencil- to thumb-thick, dry as paper.",
+        "look": "Split kindling, pencil- to thumb-thick, dry as paper.",
         "take": [
           {
             "if": {
@@ -1273,7 +1273,7 @@
             "text": "You have kindling."
           },
           {
-            "text": "You grab a bundle of dry kindling.",
+            "text": "A bundle of dry kindling.",
             "do": [
               {
                 "give": "kindling"
@@ -1313,7 +1313,7 @@
         70
       ],
       "actions": {
-        "look": "Rounds of a pine that came down in the spring wind. Heavy, wet, sap still weeping. Not ready to burn this year.",
+        "look": "Pine rounds downed in the spring wind, weeping sap. Not ready to burn this year.",
         "take": [
           {
             "if": {
@@ -1322,7 +1322,7 @@
             "text": "You've got some."
           },
           {
-            "text": "You heft a few heavy, damp rounds. They thud when knocked together.",
+            "text": "A few heavy, damp rounds. They thud.",
             "do": [
               {
                 "give": "wet_wood"
@@ -1376,13 +1376,13 @@
             "if": {
               "flag": "goatsOut"
             },
-            "text": "The goats are out on pasture, browsing the edges more than the grass. Goats are browsers."
+            "text": "The goats are out, browsing the edges more than the grass."
           },
           {
-            "text": "The pasture, gold in patches. The goats are in the barn."
+            "text": "Gold in patches. The goats are in the barn."
           }
         ],
-        "speak": "You call to the goats. Juniper looks up, chewing, and decides you're not interesting enough."
+        "speak": "Juniper looks up, chewing, and finds you uninteresting."
       }
     },
     {
@@ -1395,7 +1395,7 @@
         90
       ],
       "actions": {
-        "look": "Green grass along the ditch bank, always a little damp.",
+        "look": "Green grass on the damp ditch bank.",
         "take": [
           {
             "if": {
@@ -1404,7 +1404,7 @@
             "text": "You have some."
           },
           {
-            "text": "You pull a handful of the ditch-bank grass. It's damp and cool.",
+            "text": "A handful of ditch-bank grass, damp and cool.",
             "do": [
               {
                 "give": "wet_grass"
@@ -1418,7 +1418,7 @@
         "times": 2,
         "skill": "page_ants",
         "evo": 1,
-        "text": "Weighted with a pebble on the ditch bank: a crayon drawing."
+        "text": "Under a pebble on the ditch bank: a crayon drawing."
       }
     },
     {
@@ -1431,7 +1431,7 @@
         170
       ],
       "actions": {
-        "look": "A small cob house, earth walls the color of the hillside, a living roof gone shaggy. The kitchen's in there, the cellar under it."
+        "look": "A small cob house, the color of the hillside, under a shaggy living roof."
       }
     },
     {
@@ -1449,13 +1449,13 @@
             "if": {
               "act": 4
             },
-            "text": "Three shapes at the edge of the trees, a tall one, a middle one, a small one, like heat over a road. They don't move. They don't need to."
+            "text": "Three shapes at the tree line, tall, middle, small, like heat over a road."
           },
           {
             "if": {
               "act": 2
             },
-            "text": "The north field, where the grass meets the pines. Sometimes, out of the corner of your eye, there's someone standing there."
+            "text": "The north field, grass meeting pines. From the corner of your eye, sometimes, someone stands there."
           },
           {
             "text": "The north field, running up to the pines."
@@ -1466,7 +1466,7 @@
             "if": {
               "act": 4
             },
-            "text": "You lift your hand to the shapes at the edge of the trees. The small one lifts hers back.",
+            "text": "You lift your hand to the shapes in the trees. The small one waves back.",
             "do": [
               {
                 "evo": 2
@@ -1474,14 +1474,14 @@
             ]
           },
           {
-            "text": "You call hello toward the trees. The wind answers. Probably the wind."
+            "text": "You call hello toward the trees. The wind answers. Probably."
           }
         ],
         "listen": {
           "if": {
             "act": 3
           },
-          "text": "From the north field: wind in the grass, and under it, for a moment, a child laughing.",
+          "text": "Wind in the grass, and under it, a moment of a child laughing.",
           "do": [
             {
               "evo": 1
@@ -1522,13 +1522,13 @@
         }
       ],
       "actions": {
-        "look": "Khaki Campbells, the breed bred in England for eggs: a drake with a dark bronze-green head and two khaki ducks. They dunk their whole bills, then sling mud over everything. Water deep enough to dunk a bill in, and it's muddy a minute later.",
+        "look": "Khaki Campbells, bred in England for eggs: a bronze-green drake and two khaki ducks. They dunk their whole bills, and any water they find is mud a minute later.",
         "take": [
           {
             "if": {
               "notFlag": "duckEggs"
             },
-            "text": "You find their eggs in the reeds where they laid them before you let them out: four, big and pale, a little larger than a hen's. More fat and protein; better for baking. Collect them early next time, or they hide them.",
+            "text": "Four eggs in the reeds, a little larger than a hen's. More fat and protein; better for baking. Collect early, or they hide them.",
             "do": [
               {
                 "set": "duckEggs"
@@ -1541,13 +1541,13 @@
             ]
           },
           {
-            "text": "You've already found today's eggs. A Khaki Campbell lays close to one a day, 280 to 340 a year."
+            "text": "Today's are found. A Khaki Campbell lays close to one a day, 280 to 340 a year."
           }
         ],
-        "listen": "A drake's soft raspy quack, and the ducks' louder one, laughing at something.",
+        "listen": "A drake's soft raspy quack; the ducks' louder one, laughing.",
         "stay": [
           {
-            "text": "You watch them work along the pond edge and into the garden margin in a line, nibbling slugs off the leaves. The ducks get the slugs the chickens miss. Their manure is richer than chicken manure, too: compost it first.",
+            "text": "In a line along the pond and garden edge, they pick off the slugs the chickens miss. Their manure is richer than chicken manure. Compost it first.",
             "do": [
               {
                 "meter": {
@@ -1557,7 +1557,7 @@
             ]
           }
         ],
-        "speak": "They answer all at once, then go back to their business."
+        "speak": "They answer all at once, then get back to business."
       }
     },
     {
@@ -1704,7 +1704,7 @@
           "ditchbank",
           "headgate"
         ],
-        "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here.",
+        "text": "A stick-and-wire fence around beds gone to weeds. Somebody grew food here.",
         "if": {
           "flag": "th4"
         }
@@ -1735,7 +1735,7 @@
           "kindlingbox",
           "fresh"
         ],
-        "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming.",
+        "text": "A smell of warm earth. Compost bays, one faintly steaming.",
         "if": {
           "flag": "th2"
         }
@@ -1762,7 +1762,7 @@
           "pasture",
           "northfield"
         ],
-        "text": "Beyond the pasture fence, crooked old trees in rows, and berry canes run wild between them.",
+        "text": "Crooked old trees in rows, berry canes run wild between.",
         "if": {
           "flag": "th6"
         }
@@ -1788,7 +1788,7 @@
         "by": [
           "hillside"
         ],
-        "text": "A deer trail you hadn't noticed climbs the hillside, up into the foraging hills."
+        "text": "A deer trail climbs into the foraging hills."
       },
       "via": [
         "hillside"
@@ -1802,7 +1802,7 @@
           "cistern",
           "ditchbank"
         ],
-        "text": "Down by the ditch: a tarp weighted with stones, a pile of sand, a wall half built and left. A build site.",
+        "text": "A weighted tarp, a sand pile, a half-built wall. A build site.",
         "if": {
           "flag": "th8"
         }
@@ -1831,7 +1831,7 @@
         "by": [
           "pond"
         ],
-        "text": "Across the pond, through the cattails, a ring of stones and three log benches. A fire circle."
+        "text": "Across the pond: a ring of stones, three log benches. A fire circle."
       },
       "via": [
         "pond"
@@ -1844,7 +1844,7 @@
         "by": [
           "northfield"
         ],
-        "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range.",
+        "text": "Sun-faded straw targets in a line. An archery range.",
         "if": {
           "flag": "th7"
         }
@@ -1872,7 +1872,7 @@
           "pond",
           "ditchbank"
         ],
-        "text": "The ditch water comes from somewhere. Follow it down past the headgate and you hear it before you see it: a river along the bottom of the property.",
+        "text": "Follow the ditch and you hear it first: a river.",
         "if": {
           "flag": "th5"
         }
@@ -1908,7 +1908,7 @@
       "if": {
         "flag": "headgateOpen"
       },
-      "text": "<span class=\"down\">You walk away with the headgate still open. By evening the lane is a creek, and the neighbor downstream gets no water on their turn.</span> Close it when your turn is done.",
+      "text": "<span class=\"down\">You left the headgate open. By evening the lane is a creek, and the neighbor downstream gets no water.</span> Close it when your turn is done.",
       "do": [
         {
           "unset": "headgateOpen"
@@ -1926,22 +1926,22 @@
   ],
   "friend": [
     {
-      "text": "\"Whoever built this knew what they were doing. And they wanted someone to find it. All those cairns, the notes... it's like a treasure hunt that teaches you how to live.\""
+      "text": "\"Whoever built this wanted it found. Cairns, notes... a treasure hunt that teaches you how to live.\""
     },
     {
-      "text": "\"Look at how it's laid out. The pond's where the water wants to be. The garden's where the sun is. Someone listened to this place.\""
+      "text": "\"Pond where the water wants to be, garden where the sun is. Someone listened to this place.\""
     },
     {
-      "text": "\"Ditch water comes in turns. When it's ours, we use it. When it's done, we close the gate. The neighbors downstream are counting on that.\""
+      "text": "\"Ditch water comes in turns. When ours is done, we close the gate.\""
     },
     {
-      "text": "\"Wood for winter: dry wood from the seasoned pile. Those fresh rounds won't be ready until next year.\""
+      "text": "\"Burn the seasoned pile. Those fresh rounds won't be ready until next year.\""
     },
     {
       "if": {
         "notFlag": "cisternClean"
       },
-      "text": "\"Let's get that cistern clean before we need it. Two of us, one afternoon.\""
+      "text": "\"Let's clean that cistern before we need it. One afternoon.\""
     }
   ],
   "ambient": [

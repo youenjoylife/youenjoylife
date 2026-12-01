@@ -6,10 +6,10 @@
   "ambient": [
     "micro"
   ],
-  "first": "Inside the raw milk, cold and blue-white, an ocean of drifting spheres. Fat globules, small and countless, float slowly upward like lanterns. Fuzzy clusters of protein tumble by. Wild bacteria drift between them, sleepy in the cold",
+  "first": "Inside the raw milk, cold and blue-white. Fat globules rise like slow lanterns. Protein clusters tumble by. Wild bacteria drift, sleepy in the cold",
   "desc": [
     {
-      "text": "Inside the raw milk, cold and blue-white, an ocean of drifting spheres."
+      "text": "Inside the raw milk: a cold, blue-white ocean of drifting spheres."
     }
   ],
   "art": [
@@ -137,7 +137,7 @@
         300
       ],
       "actions": {
-        "look": "Fat globules, tiny ones, rising so slowly you can barely see them move.",
+        "look": "Tiny fat globules, rising almost too slowly to see.",
         "speak": {
           "text": "\"Goat milk holds us,\" they say. \"We stay mixed all through it. Leave us cold for days and only a few of us drift up. Spin us in a separator and we'll all come out together.\"",
           "do": [
@@ -161,9 +161,9 @@
         400
       ],
       "actions": {
-        "look": "Casein micelles, round clusters of milk protein with a hairy outer layer that keeps them from sticking together.",
+        "look": "Casein micelles: milk protein in round clusters, their hairy coats keeping them apart.",
         "speak": {
-          "text": "\"Our hairy coats keep us apart,\" they say. \"But rennet carries an enzyme that snips them right off. Then we clump, and clump, and that's your curd. That's your cheese.\"",
+          "text": "\"Our hairy coats keep us apart,\" they say. \"Rennet's enzyme snips them off. Then we clump, and that's your curd. Your cheese.\"",
           "do": [
             {
               "skill": "micro_milk"
@@ -182,9 +182,9 @@
         500
       ],
       "actions": {
-        "look": "Wild lactic bacteria from the goats, the barn and the hands that milked: raw milk's own.",
+        "look": "Wild lactic bacteria from the goats, the barn, the milking hands.",
         "speak": {
-          "text": "\"It's cold, so we rest,\" they yawn. \"Warm us up and we'll turn the milk sugar into lactic acid, thicken it, sour it. Clabber. Your cultured butter and your wild cheese start with us. Raw milk is never empty, friend.\"",
+          "text": "\"It's cold, so we rest,\" they yawn. \"Warm us and we turn milk sugar into lactic acid: sour clabber. Cultured butter and wild cheese start with us. Raw milk is never empty.\"",
           "do": [
             {
               "skill": [
@@ -211,10 +211,10 @@
             "if": {
               "flag": "microMilkDone"
             },
-            "text": "The cold holds. Everything here is calm and sweet."
+            "text": "The cold holds. All calm and sweet."
           },
           {
-            "text": "A thread of warmth is creeping in from the edge of the crock. Where it touches, the sleepy bacteria are waking up too early."
+            "text": "Warmth creeps in from the crock's edge, waking the bacteria too early."
           }
         ],
         "make": [
@@ -222,10 +222,10 @@
             "if": {
               "flag": "microMilkDone"
             },
-            "text": "It's cold and steady."
+            "text": "Cold and steady."
           },
           {
-            "text": "You and {friend} swim to the crock's wall and wave up through it, and somehow the message gets through: more cold water. The spring runs faster through the trough, the warmth fades, the milk stays sweet. Your cheese will be a good one.",
+            "text": "You and {friend} swim to the crock wall and wave up through it. Somehow the message gets through: more cold water. The milk stays sweet. Your cheese will be a good one.",
             "do": [
               {
                 "set": "microMilkDone"
@@ -250,7 +250,7 @@
   ],
   "friend": [
     {
-      "text": "\"It's like swimming in a snow globe.\""
+      "text": "\"Like swimming in a snow globe.\""
     },
     {
       "text": "\"Small fat, slow cream. The book was right, and now I've SEEN it.\""
@@ -260,7 +260,7 @@
     {
       "to": "_return",
       "label": "Grow back to your own size",
-      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+      "text": "You breathe out, and the world shrinks back around you like a coat pulled on. You see everything differently."
     }
   ],
   "hint": [

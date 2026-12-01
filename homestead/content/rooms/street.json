@@ -5,10 +5,10 @@
   "ambient": [
     "wind"
   ],
-  "first": "Main Street is empty. Not abandoned: empty. A car sits in the middle of the road with its driver's door hanging open, keys still in it. Bread is still on the racks in the bakery window. The traffic light is dark. Notices flutter on the board outside the Grange hall. Above the rooftops the foothills shine in the sun, close enough to touch.",
+  "first": "Main Street is empty. Not abandoned: empty. A car mid-road, door open. Bread in the bakery.",
   "desc": [
     {
-      "text": "Main Street, empty in the sun. The bakery, the hardware store, the Grange hall, the post office, the abandoned car, the notice board."
+      "text": "Bakery, hardware store, Grange hall, post office, an abandoned car, the notice board."
     }
   ],
   "art": [
@@ -526,14 +526,14 @@
       ],
       "actions": {
         "look": {
-          "text": "Notices, layered over each other. On top, fresh, in marker: \"POWER OUT ALL REGION. BUSES TO VALLEY SHELTER FROM GRANGE, NOON. BRING WATER, MEDS, BLANKETS.\" Under it, older: \"LOST CAT (GRAY, ANSWERS TO MOTH).\" Under that, faded: \"FARM EGGS SATURDAYS, JUNIPER RISE, UP GATE ROAD.\" Someone has drawn a small stack of stones beside that one.",
+          "text": "Fresh marker on top: \"POWER OUT ALL REGION. BUSES TO VALLEY SHELTER FROM GRANGE, NOON. BRING WATER, MEDS, BLANKETS.\" Under it: \"LOST CAT (GRAY, ANSWERS TO MOTH).\" Under that, faded: \"FARM EGGS SATURDAYS, JUNIPER RISE, UP GATE ROAD.\" And a drawn stack of stones.",
           "do": [
             {
               "set": "readBoard"
             }
           ]
         },
-        "take": "You leave the notices. Someone might come back for them."
+        "take": "You leave them. Someone might come back."
       }
     },
     {
@@ -546,9 +546,9 @@
         210
       ],
       "actions": {
-        "look": "A blue sedan stopped dead in the road, driver's door open, keys in the ignition. The dashboard is dark. A child's car seat in the back, empty. Whoever was driving got out and walked.",
-        "use": "You turn the key. Not a click. Whatever took the lights took this too.",
-        "open": "You look inside. A paper map of the county is folded on the passenger seat. Gate Road is circled in pen, going up into the foothills."
+        "look": "A blue sedan dead in the road, keys in it, an empty child's seat. Whoever drove it walked.",
+        "use": "You turn the key. Not even a click. Whatever took the lights took this too.",
+        "open": "On the passenger seat, a county map. Gate Road is circled in pen."
       },
       "anim": {
         "type": "door",
@@ -566,12 +566,12 @@
         290
       ],
       "actions": {
-        "look": "Loaves still on the racks behind the glass. The door is unlocked. A sign: TAKE WHAT YOU NEED. — R.",
+        "look": "Loaves on the racks behind the glass. The door is unlocked. A sign: TAKE WHAT YOU NEED. — R.",
         "open": {
           "if": {
             "notFlag": "bakeryBread"
           },
-          "text": "Inside it smells of yesterday's bread. You take one loaf and leave a note: THANK YOU. You'll pay them back. Somehow.",
+          "text": "Yesterday's bread. You take one loaf and leave a note: THANK YOU.",
           "do": [
             {
               "set": "bakeryBread"
@@ -583,7 +583,7 @@
             }
           ]
         },
-        "eat": "You tear off the heel of the loaf. Bread tastes like the old world, briefly."
+        "eat": "You tear off the heel. Bread tastes like the old world, briefly."
       }
     },
     {
@@ -596,7 +596,7 @@
         290
       ],
       "actions": {
-        "look": "The Grange hall's doors are chained, with a sign: GONE TO THE VALLEY SHELTER. BACK WHEN THE LIGHTS ARE. The windows are dark. Folding chairs inside, set out for a meeting nobody held.",
+        "look": "The Grange hall, chained: GONE TO THE VALLEY SHELTER. BACK WHEN THE LIGHTS ARE. Inside, chairs set out for a meeting nobody held.",
         "open": "Chained. Everyone's gone down the valley."
       }
     },
@@ -610,7 +610,7 @@
         290
       ],
       "actions": {
-        "look": "The hardware store's window: rope, buckets, seed packets, a hand-cranked radio display. The door is locked, and a sign reads CLOSED UNTIL. Until what, it doesn't say."
+        "look": "Rope, buckets, seed packets. Locked: CLOSED UNTIL. Until what, it doesn't say."
       }
     },
     {
@@ -623,8 +623,8 @@
         290
       ],
       "actions": {
-        "look": "The post office, dark. A mail cart in the doorway, half-sorted. On top, a letter addressed in a quick, slanting hand to WHOEVER COMES UP THE HILL. It's stamped but never mailed.",
-        "take": "It isn't yours. You leave it. But you remember the name."
+        "look": "The post office, dark. On a half-sorted mail cart, a letter in a quick, slanting hand to WHOEVER COMES UP THE HILL. Stamped, never mailed.",
+        "take": "Not yours. You leave it, but you remember the name."
       }
     },
     {
@@ -637,7 +637,7 @@
         400
       ],
       "actions": {
-        "look": "Dark. All of them are dark. Every light in the valley, as far as you can see."
+        "look": "Dark. Every light in the valley, as far as you can see."
       }
     },
     {
@@ -650,7 +650,7 @@
         160
       ],
       "actions": {
-        "look": "The foothills rise right behind the town, gold and green, with the tilted red slabs of the Flatirons to the south. Up there somewhere is Gate Road. Up there, maybe, is somebody who knew this was coming."
+        "look": "The red Flatirons tilt above town. Up there is Gate Road, and maybe somebody who knew this was coming."
       }
     }
   ],
@@ -668,7 +668,7 @@
           "board",
           "post"
         ],
-        "text": "At the end of the street the pavement gives out, and a path heads toward the foothills."
+        "text": "The pavement gives out, and a path heads for the foothills."
       },
       "via": [
         "hills"

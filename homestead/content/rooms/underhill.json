@@ -6,10 +6,10 @@
     "drip"
   ],
   "music": false,
-  "first": "Beyond the low door the earth opens into a round room, warm as bread, lit by nothing you can see. Roots come down through the ceiling like the ribs of a basket. The walls are covered, every inch, with crayon drawings and handwriting: Aja's, Yoshua's, Amiya's. It smells like the compost, the cellar and the cob oven all at once. In the middle there's nothing at all, just a soft floor, worn smooth, as if people sat here often.",
+  "first": "A round room under the hill, warm as bread, lit by nothing you can see. Roots ribbon the ceiling. The walls are drawings and handwriting: Aja's, Yoshua's, Amiya's. The floor is worn smooth, as if people sat here often.",
   "desc": [
     {
-      "text": "The round room under the hill, its walls covered in drawings and handwriting."
+      "text": "The round room under the hill, walls covered in drawings and handwriting."
     }
   ],
   "art": [
@@ -926,7 +926,7 @@
             "tag": "spine"
           },
           {
-            "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them in his hand, a line, and in another place, another. You read them all.",
+            "text": "Goats, the pile with a door, the fire circle, the tall man in the long coat. Between them, lines in his hand. You read them all.",
             "do": [
               {
                 "skill": "page_noone"
@@ -935,7 +935,7 @@
           }
         ],
         "listen": {
-          "text": "If you hold still, the walls murmur: three voices, laughing at something, far away and very close.",
+          "text": "Hold still, and the walls murmur: three voices laughing, far away and very close.",
           "do": [
             {
               "evo": 2
@@ -968,7 +968,7 @@
             "tag": "spine"
           },
           {
-            "text": "On the underside of the lintel, scratched with a nail, his hand again.",
+            "text": "Under the lintel, scratched with a nail, his hand again.",
             "do": [
               {
                 "skill": "page_wave"
@@ -988,7 +988,7 @@
         160
       ],
       "actions": {
-        "look": "The floor in the middle of the room, worn smooth and soft by people sitting.",
+        "look": "The middle of the floor, worn smooth by people sitting.",
         "stay": [
           {
             "if": {
@@ -997,7 +997,7 @@
             "text": "You've already noticed."
           },
           {
-            "text": "You sit down in the middle of the room, and you stay. For a long time you think about the winter, and the cellar, and whether there's enough. Then, slowly, you stop. Nothing is wrong. Nothing has ever been wrong, really, under all the worrying. You are breathing. {Friend} is breathing. The roots are breathing. You stop trying to survive, and notice you are fine.",
+            "text": "You sit and stay. You think about winter, the cellar, whether there's enough. Then you stop. Nothing is wrong. Nothing has been, under the worrying. You breathe. {Friend} breathes. The roots breathe. You stop trying to survive, and notice you are fine.",
             "do": [
               {
                 "set": "noticedFine"
@@ -1014,7 +1014,7 @@
           }
         ],
         "release": {
-          "text": "You let go of the last thing you didn't know you were carrying: the idea that you had to earn being here. The room gets a little brighter.",
+          "text": "You set down something you didn't know you carried: the idea that you had to earn being here. The room brightens.",
           "do": [
             {
               "evo": 2
@@ -1032,10 +1032,10 @@
   ],
   "friend": [
     {
-      "text": "\"I don't feel like I'm underground. I feel like I'm inside something that's glad we came.\""
+      "text": "\"It doesn't feel underground. It feels like the inside of something glad we came.\""
     },
     {
-      "text": "\"Look. That's us. At the gate. In the drawing.\""
+      "text": "\"Look. That's us, at the gate. In the drawing.\""
     }
   ],
   "hint": [

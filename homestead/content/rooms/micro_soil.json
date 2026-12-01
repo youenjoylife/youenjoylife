@@ -6,7 +6,7 @@
   "ambient": [
     "micro"
   ],
-  "first": "Inside the garden soil, dark and humming. A tomato root plunges past like a tree trunk, furred with root hairs. Golden fungal threads wrap it and run off in every direction, farther than you can see. Bacteria crowd crumbs of compost. Glittering mineral grains lie everywhere, and a pale chalky crust lines the old ground",
+  "first": "Inside the garden soil, dark and humming. A tomato root plunges past like a furred trunk, wrapped in golden fungal threads. Bacteria crowd crumbs of compost. A pale chalky crust lines the old ground",
   "desc": [
     {
       "text": "Inside the garden soil, dark and humming."
@@ -205,7 +205,7 @@
         500
       ],
       "actions": {
-        "look": "Mycorrhizal fungi: golden threads wrapped around the root and stretching away through the dark.",
+        "look": "Mycorrhizal fungi: golden threads wrapping the root, running off into the dark.",
         "speak": {
           "text": "\"We trade,\" the threads whisper, their voices coming from a hundred meters away at once. \"We reach where the root can't, and bring back water and minerals. The plant pays us in sugar, up to forty percent of what it makes it makes from sunlight. Fair trade, for four hundred million years.\"",
           "do": [
@@ -228,7 +228,7 @@
       "actions": {
         "look": "Bacteria by the billion on crumbs of your compost.",
         "speak": {
-          "text": "\"The compost you spread? We're eating it,\" they say happily. \"And we let go of nitrogen the plants can drink. Feed the soil, and the soil feeds the plant. Raw manure? Too hot for us, too much at once. Finished compost is perfect.\"",
+          "text": "\"Your compost? We're eating it,\" they say, \"and letting go of nitrogen the plants can drink. Feed the soil, it feeds the plant. Raw manure is too hot for us. Finished compost is perfect.\"",
           "do": [
             {
               "skill": "micro_soil"
@@ -247,8 +247,8 @@
         124
       ],
       "actions": {
-        "look": "A pale crust in the old ground: alkaline soil, the way it is in these foothills. Some minerals lock up in it. Where your compost lies, the dark humus softens it, and life comes back.",
-        "speak": "The chalky crust speaks very slowly, the way stone does. \"Alkaline. Old. Some minerals stay locked in me. Bring compost, bring humus, bring life, and I soften.\""
+        "look": "A pale crust: alkaline foothill soil, minerals locked up in it. Where your compost lies, dark humus softens it, and life comes back.",
+        "speak": "The crust speaks slowly, as stone does. \"Alkaline. Old. Minerals stay locked in me. Bring compost, humus, life, and I soften.\""
       }
     },
     {
@@ -266,10 +266,10 @@
             "if": {
               "flag": "microSoilDone"
             },
-            "text": "The root hairs are drinking deep. The fungi have found it."
+            "text": "The root hairs drink deep. The fungi have found it."
           },
           {
-            "text": "The tomato root, furred with hairs. In one spot the golden threads haven't found it yet. It's alone."
+            "text": "The tomato root. One stretch the golden threads haven't found. It's alone."
           }
         ],
         "make": [
@@ -280,7 +280,7 @@
             "text": "They've met."
           },
           {
-            "text": "You and {friend} take a golden thread in your hands, like a rope, and walk it across the dark to the lonely stretch of root. The thread touches, and wraps, and holds. Somewhere above, a tomato plant drinks a little deeper. Your harvest will be heavier for it.",
+            "text": "You and {friend} walk a golden thread like a rope to the lonely root. It touches, wraps, holds. Above, a tomato plant drinks deeper.",
             "do": [
               {
                 "set": "microSoilDone"
@@ -302,7 +302,7 @@
   ],
   "friend": [
     {
-      "text": "\"The whole garden is connected down here. Every plant.\""
+      "text": "\"Every plant in the garden is connected down here.\""
     },
     {
       "text": "\"So compost isn't fertilizer. It's food for THEM.\""
@@ -312,7 +312,7 @@
     {
       "to": "_return",
       "label": "Grow back to your own size",
-      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+      "text": "You breathe out, and the world shrinks back around you like a coat pulled on. You see everything differently."
     }
   ],
   "hint": [

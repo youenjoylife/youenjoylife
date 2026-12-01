@@ -6,7 +6,7 @@
   "ambient": [
     "micro"
   ],
-  "first": "Inside the kraut crock, salt-green and glowing. Cabbage cell walls rise like cliffs. Chains of round bacteria drift by, trailing silver bubbles. Rod-shaped ones crowd the shallows. Salt crystals tumble down like slow snow. Far above, the brine's surface shimmers, and one leaf has floated up through it into the air",
+  "first": "Inside the kraut crock, salt-green and glowing. Cabbage walls rise like cliffs. Bacteria drift by trailing silver bubbles. Far above, one leaf has floated up into the air",
   "desc": [
     {
       "text": "Inside the kraut crock, salt-green and glowing."
@@ -193,7 +193,7 @@
       "actions": {
         "look": "Chains of round bacteria: Leuconostoc, the openers.",
         "speak": {
-          "text": "\"We start it!\" they sing, trailing bubbles. \"We eat the cabbage sugars and make acid and gas, those bubbles you see. In a few days it gets too sour for us, and we hand the crock to the rods. That's the plan. It's always been the plan.\"",
+          "text": "\"We start it!\" they sing. \"We eat the cabbage sugars and make acid and gas: these bubbles. When it's too sour for us, we hand the crock to the rods.\"",
           "do": [
             {
               "skill": "micro_brine"
@@ -212,9 +212,9 @@
         380
       ],
       "actions": {
-        "look": "Rod-shaped Lactobacillus, thriving in the sourness.",
+        "look": "Rod-shaped Lactobacillus, thriving in the sour.",
         "speak": {
-          "text": "\"Lactic acid. That's our whole art,\" says the oldest rod. \"The sourer it gets, the happier we are, and the fewer spoilers can live here. Keep everything under the brine and we'll keep it all winter. No vinegar, no preservatives. Just us.\"",
+          "text": "\"Lactic acid is our art,\" says the oldest rod. \"The sourer, the happier, and the fewer spoilers. Keep everything under the brine and we'll keep it all winter. No vinegar, no preservatives.\"",
           "do": [
             {
               "skill": "micro_brine"
@@ -233,9 +233,9 @@
         300
       ],
       "actions": {
-        "look": "Salt crystals tumbling slowly down.",
+        "look": "Salt crystals, tumbling slowly down.",
         "speak": {
-          "text": "\"We pull the water out of the cabbage to make the brine,\" the crystals chime. \"And we slow the spoilers just long enough for the good ones to take over.\"",
+          "text": "\"We pull water from the cabbage to make the brine,\" the crystals chime, \"and slow the spoilers until the good ones win.\"",
           "do": [
             {
               "skill": "micro_brine"
@@ -259,10 +259,10 @@
             "if": {
               "flag": "microBrineDone"
             },
-            "text": "Pushed back under. The brine closes over it."
+            "text": "Under. The brine closes over it."
           },
           {
-            "text": "One cabbage leaf has floated up through the surface into the air. Up there, gray fuzz is blooming: mold. It can only grow where there's air."
+            "text": "One leaf has floated up into the air, blooming gray mold. Mold only grows where there's air."
           }
         ],
         "make": [
@@ -291,14 +291,14 @@
           }
         ],
         "use": {
-          "text": "Use Make to push the leaf back under."
+          "text": "Use Make to push the leaf under."
         }
       }
     }
   ],
   "friend": [
     {
-      "text": "\"It's like a coral reef in here. A sour coral reef.\""
+      "text": "\"A coral reef in here. A sour coral reef.\""
     },
     {
       "text": "\"Everything under the brine. Now I get WHY.\""
@@ -308,7 +308,7 @@
     {
       "to": "_return",
       "label": "Grow back to your own size",
-      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+      "text": "You breathe out, and the world shrinks back around you like a coat pulled on. You see everything differently."
     }
   ],
   "hint": [

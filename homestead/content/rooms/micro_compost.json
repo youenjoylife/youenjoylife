@@ -6,10 +6,10 @@
   "ambient": [
     "micro"
   ],
-  "first": "The inside of the hot pile, 150 degrees and roaring. Straw fibers like fallen timbers, glistening. Swarms of rod-shaped bacteria pour over every surface, so many it hums. White threads lace through the gaps. Air pockets shrink as you watch, and the light is the color of embers",
+  "first": "Inside the hot pile, 150 degrees and roaring. Straw fibers lie like fallen timbers, humming with bacteria. The light is the color of embers",
   "desc": [
     {
-      "text": "The inside of the hot pile, 150 degrees and roaring."
+      "text": "Inside the hot pile, 150 degrees and roaring."
     }
   ],
   "art": [
@@ -155,9 +155,9 @@
         360
       ],
       "actions": {
-        "look": "Bacteria, millions of them, rod-shaped and frantic, eating so fast they make the heat around you.",
+        "look": "Millions of rod-shaped bacteria, frantic, eating so fast they make the heat.",
         "speak": {
-          "text": "A chorus, all at once: \"We love it hot! At this heat we eat faster than anything alive. The heat we make kills the weed seeds and the germs that make you sick. Feed us carbon, feed us nitrogen, and give us AIR!\"",
+          "text": "A chorus: \"We love it hot! Our heat kills the weed seeds and the germs that make you sick. Feed us carbon, nitrogen, and AIR!\"",
           "do": [
             {
               "skill": "micro_compost"
@@ -202,10 +202,10 @@
             "if": {
               "flag": "microCompostDone"
             },
-            "text": "Fresh air streams through the channel you opened. The heat-lovers swarm toward it."
+            "text": "Fresh air streams through your channel. The heat-lovers swarm toward it."
           },
           {
-            "text": "An air pocket, shrinking as you watch. Around its edges the heat-lovers slow down, and something slimier creeps in from the dark: the anaerobes, the rotten-egg crowd."
+            "text": "An air pocket, shrinking. At its edges the heat-lovers slow, and the anaerobes creep in from the dark: the rotten-egg crowd."
           }
         ],
         "make": [
@@ -216,7 +216,7 @@
             "text": "The channel is open. It'll hold until the next turn."
           },
           {
-            "text": "You and {friend} brace your shoulders against a straw fiber the size of a log and heave. It rolls, and a tunnel of fresh air bursts through. The heat-lovers roar. When you're back to your own size, this pile will cook faster.",
+            "text": "You and {friend} shoulder a log-sized straw fiber and heave. It rolls; fresh air bursts through. The heat-lovers roar.",
             "do": [
               {
                 "set": "microCompostDone"
@@ -236,7 +236,7 @@
           }
         ],
         "use": {
-          "text": "Use Make to open a channel for the air."
+          "text": "Use Make to open a channel for air."
         }
       }
     },
@@ -250,24 +250,24 @@
         200
       ],
       "actions": {
-        "look": "A straw fiber, a log of carbon. Tough stuff, lignin and cellulose. The fungi and the patient ones will finish it after the heat has gone.",
-        "speak": "The straw fiber creaks like a ship's timber. \"Lignin,\" it rumbles. \"The toughest thing in the pile. The heat-lovers will soften me, and the fungi will finish me, slowly, after the fire goes out.\""
+        "look": "A straw fiber, a log of carbon: lignin and cellulose. The fungi finish it after the heat has gone.",
+        "speak": "The fiber creaks like a ship's timber. \"Lignin. Toughest thing in the pile. The fungi finish me, slowly, after the fire goes out.\""
       }
     }
   ],
   "friend": [
     {
-      "text": "\"I can't believe we're IN the compost. I can't believe I'm not grossed out.\""
+      "text": "\"We're IN the compost. And I'm not even grossed out.\""
     },
     {
-      "text": "\"They need air. That's why we turn it. That's literally it.\""
+      "text": "\"They need air. That's why we turn it. That's it.\""
     }
   ],
   "exits": [
     {
       "to": "_return",
       "label": "Grow back to your own size",
-      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+      "text": "You breathe out, and the world shrinks back around you like a coat pulled on. You see everything differently."
     }
   ],
   "hint": [

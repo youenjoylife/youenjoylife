@@ -1,10 +1,10 @@
 {
   "id": "range",
   "name": "Trapping and Archery Range",
-  "first": "A long mown lane ending in straw bales with a painted target, a steep earthen backstop behind them. A rack for bows. A board of Yoshua's rules, carved: KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE.",
+  "first": "A mown lane to straw bales and an earthen backstop. Carved rules: KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE.",
   "desc": [
     {
-      "text": "The bow rack, the lane, the target bales, and the rules board."
+      "text": "Bow rack, lane, target bales, rules board."
     }
   ],
   "art": [
@@ -664,7 +664,7 @@
         380
       ],
       "actions": {
-        "look": "A recurve bow, a quiver of arrows, an arm guard.",
+        "look": "A recurve bow, a quiver, an arm guard.",
         "take": [
           {
             "if": {
@@ -698,10 +698,10 @@
             "if": {
               "flag": "archeryReady"
             },
-            "text": "Your arrows land in a tight group, a hand's width. Practice has made it boring. Good."
+            "text": "A tight group, a hand's width. Boring now. Good."
           },
           {
-            "text": "Straw bales, a painted target, the earthen backstop behind. A safe place for a miss."
+            "text": "Straw bales, a painted target, the backstop. A safe place to miss."
           }
         ],
         "use": [
@@ -710,7 +710,7 @@
             "if": {
               "flag": "archeryReady"
             },
-            "text": "Your groups are tight. You're ready, and you keep practicing anyway."
+            "text": "Your groups are tight. You're ready, and you practice anyway."
           },
           {
             "with": "bow",
@@ -721,7 +721,7 @@
                 2
               ]
             },
-            "text": "Your third session. The arrows land in a group you could cover with a hand. It's become boring. Good. You're ready for a clean shot.",
+            "text": "Third session. A group a hand could cover. Boring. Good. You're ready for a clean shot.",
             "do": [
               {
                 "inc": "practice"
@@ -744,7 +744,7 @@
           },
           {
             "with": "bow",
-            "text": "You shoot until your fingers ache. The group is tightening, but some arrows still wander. More practice.",
+            "text": "You shoot until your fingers ache. Some arrows still wander. More practice.",
             "do": [
               {
                 "inc": "practice"
@@ -830,7 +830,7 @@
       "actions": {
         "look": [
           {
-            "text": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. And at the bottom, newer: \"Trapping: check the law where you are, check traps daily, kill clean.\"",
+            "text": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. Newer, below: \"Trapping: check the law where you are, check traps daily, kill clean.\"",
             "do": [
               {
                 "set": "readRules"
@@ -866,13 +866,13 @@
   ],
   "friend": [
     {
-      "text": "\"Nobody goes downrange till every bow is down. I mean it.\""
+      "text": "\"Nobody goes downrange till every bow is down.\""
     },
     {
-      "text": "\"Practice until it's boring. A clean shot is the whole point.\""
+      "text": "\"Practice until it's boring. A clean shot is the point.\""
     },
     {
-      "text": "\"Early fall, at dawn on the deer trail, if we're ready.\""
+      "text": "\"Early fall, dawn, the deer trail. If we're ready.\""
     }
   ],
   "ambient": [

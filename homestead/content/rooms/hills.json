@@ -1,10 +1,10 @@
 {
   "id": "hills",
   "name": "The Foraging Hills",
-  "first": "Up the slope behind the homestead, the land goes wild: grass and yucca, scattered pines, a creek tumbling down a draw from a spring in the rocks. Cattails at the creek bend. A red clay bank. Deer trails crossing everything.",
+  "first": "Behind the homestead the land goes wild: yucca, pines, a creek tumbling from a spring. Cattails, a red clay bank, deer trails.",
   "desc": [
     {
-      "text": "Wild greens, dry grass, the creek and its spring box, cattails, the clay bank, and the deer trails."
+      "text": "Wild greens, dry grass, the spring box, cattails, clay bank, deer trails."
     }
   ],
   "art": [
@@ -934,10 +934,10 @@
             "if": {
               "phase": "High Summer"
             },
-            "text": "The spring greens have bolted, tough and bitter now."
+            "text": "The spring greens have bolted, tough and bitter."
           },
           {
-            "text": "Young wild greens in the moist ground by the draw. You know these ones: Yoshua's notebook has pressed specimens of each.",
+            "text": "Young wild greens in the damp draw. Yoshua's notebook has each one pressed.",
             "do": [
               {
                 "skill": "forage_greens"
@@ -950,7 +950,7 @@
             "if": {
               "phase": "High Summer"
             },
-            "text": "Too old and bitter now. Next spring."
+            "text": "Too bitter now. Next spring."
           },
           {
             "if": {
@@ -959,7 +959,7 @@
             "text": "You have a handful."
           },
           {
-            "text": "You pick the tender tops, a few from each plant, leaving plenty.",
+            "text": "The tender tops, a few from each plant. Plenty left.",
             "do": [
               {
                 "give": "greens"
@@ -982,7 +982,7 @@
         80
       ],
       "actions": {
-        "look": "Last year's grass, bleached and bone-dry, with shreddy bark from a dead juniper. Tinder.",
+        "look": "Bleached, bone-dry grass and shreddy bark from a dead juniper. Tinder.",
         "take": [
           {
             "if": {
@@ -991,7 +991,7 @@
             "text": "You have dry grass."
           },
           {
-            "text": "You gather a fat handful of bone-dry grass and shredded juniper bark, and tuck it inside your shirt to keep it dry.",
+            "text": "Dry grass and juniper bark, tucked in your shirt to stay dry.",
             "do": [
               {
                 "give": "dry_grass"
@@ -1011,7 +1011,7 @@
         140
       ],
       "actions": {
-        "look": "Cattails at the creek bend. Last year's brown heads are bursting into fluff.",
+        "look": "Cattails, last year's brown heads bursting into fluff.",
         "take": [
           {
             "if": {
@@ -1020,7 +1020,7 @@
             "text": "You have fluff."
           },
           {
-            "text": "You pull apart a couple of old heads. The fluff billows out like smoke, and you stuff it in a dry pocket.",
+            "text": "You pull apart two old heads. Fluff billows like smoke, into a dry pocket.",
             "do": [
               {
                 "give": "cattail"
@@ -1048,10 +1048,10 @@
             "if": {
               "flag": "springClean"
             },
-            "text": "Clear water wells up through the clean gravel into the covered box. Cold, sweet and protected. One stone at the edge has a wavy white vein."
+            "text": "Clear water wells up through clean gravel. Cold, sweet. One stone has a wavy white vein."
           },
           {
-            "text": "A concrete spring box at the head of the draw, where the spring comes out of the rocks. The cover has slipped. Leaves, silt and deer tracks are all over it. One stone at its edge has a wavy white vein through it, like running water."
+            "text": "The spring box, cover slipped, choked with leaves and silt. One stone at its edge is veined white, like running water."
           }
         ],
         "make": [
@@ -1065,10 +1065,10 @@
             "if": {
               "friend": false
             },
-            "text": "Clearing and resetting the spring box is a job for two."
+            "text": "Clearing the spring box is a job for two."
           },
           {
-            "text": "You and {friend} dig out the silt, rinse the gravel, reset the heavy cover tight, and lay brush around it to keep the deer's hooves off. By evening the water runs clear.",
+            "text": "You and {friend} dig out the silt, rinse the gravel, reset the cover and brush it against the deer. By evening it runs clear.",
             "do": [
               {
                 "set": "springClean"
@@ -1093,7 +1093,7 @@
             "if": {
               "flag": "springClean"
             },
-            "text": "You fill the bucket with cold, clear spring water. Drinking water.",
+            "text": "Cold, clear spring water. Drinking water.",
             "do": [
               {
                 "swap": [
@@ -1116,7 +1116,7 @@
             "text": "You've taken a stone already."
           },
           {
-            "text": "Among the spring-box stones, one is smoother than the rest, gray with a wavy white vein like running water. Under it, sealed in a jar, a folded page.",
+            "text": "One stone is smoother than the rest. Under it, sealed in a jar, a folded page.",
             "do": [
               {
                 "set": "gotStone"
@@ -1135,7 +1135,7 @@
         "verb": "look",
         "times": 2,
         "give": "warmstone",
-        "text": "The stone with the wavy white vein. You pick it out of the cold water and it isn't cold. It's warm."
+        "text": "You lift the veined stone from the cold water. It's warm."
       }
     },
     {
@@ -1148,11 +1148,11 @@
         200
       ],
       "actions": {
-        "look": "A cut bank of red-brown subsoil, sticky when wet. Building earth.",
+        "look": "Red-brown subsoil, sticky when wet. Building earth.",
         "use": [
           {
             "with": "bucket",
-            "text": "You dig a heavy bucket of subsoil.",
+            "text": "A heavy bucket of subsoil.",
             "do": [
               {
                 "swap": [
@@ -1176,7 +1176,7 @@
         90
       ],
       "actions": {
-        "look": "A cluster of pale, pretty mushrooms in the damp by the creek, after last night's storm. They look like the picture in your head of a good mushroom. You don't actually know what they are.",
+        "look": "Pale, pretty mushrooms by the creek after the storm. You don't actually know what they are.",
         "take": [
           {
             "if": {
@@ -1185,7 +1185,7 @@
             "text": "You've got one."
           },
           {
-            "text": "You pick one carefully.",
+            "text": "You pick one, carefully.",
             "do": [
               {
                 "give": "mushroom"
@@ -1247,10 +1247,10 @@
                 }
               ]
             },
-            "text": "A mule deer buck at the edge of the trees at dawn, big ears turned your way. Broadside. Calm. Close."
+            "text": "A mule deer buck at the tree line, ears turned your way. Broadside. Close."
           },
           {
-            "text": "Tracks, droppings, rubbed saplings. Deer use this trail every evening and morning."
+            "text": "Tracks, droppings, rubbed saplings. Deer pass here every dusk and dawn."
           }
         ],
         "use": [
@@ -1259,21 +1259,21 @@
             "if": {
               "notFlag": "archeryReady"
             },
-            "text": "You haven't practiced enough to make a clean shot. Practice until your arrows group tightly first."
+            "text": "You can't shoot clean yet. Practice until your arrows group tightly."
           },
           {
             "with": "bow",
             "if": {
               "before": "Early Fall"
             },
-            "text": "Hunting season's for early fall, when the deer are fat and the cold will keep the meat."
+            "text": "Hunting is for early fall: fat deer, and cold to keep the meat."
           },
           {
             "with": "bow",
             "if": {
               "friend": false
             },
-            "text": "You need {friend} with you: to watch, and to help carry."
+            "text": "You need {friend} along, to watch and help carry."
           },
           {
             "with": "bow",
@@ -1326,7 +1326,7 @@
         ],
         "stay": [
           {
-            "text": "You sit still at the edge of the trees until dusk. A small group of mule deer drifts down the draw, big ears swiveling, stopping to nibble here, a bite there, never taking much from one plant. They come through every night. Leave one gap in the garden fence and they'll find it the first night.",
+            "text": "You wait at the tree line until dusk. Mule deer drift down the draw, a bite here, a bite there, every night. Leave one gap in the garden fence and they'll find it the first night.",
             "do": [
               {
                 "meter": {
@@ -1341,7 +1341,7 @@
         ],
         "listen": [
           {
-            "text": "Wind in the grass. Then, far up the hill, coyotes: a few yips, then the whole band at once, then nothing. They were here first."
+            "text": "Wind in the grass. Far up the hill, coyotes, then nothing."
           }
         ]
       },
@@ -1391,16 +1391,16 @@
   ],
   "friend": [
     {
-      "text": "\"The book's rule about mushrooms: never eat one you can't positively identify. Learn with a local guide. We don't have one, so we don't eat them.\""
+      "text": "\"Never eat a mushroom you can't positively identify. Learn with a local guide. We have none, so we don't eat them.\""
     },
     {
-      "text": "\"Cattail fluff and dry grass make a tinder bundle that'll take a coal.\""
+      "text": "\"Cattail fluff and dry grass. That'll take a coal.\""
     },
     {
       "if": {
         "notFlag": "springClean"
       },
-      "text": "\"That spring box could be our drinking water all winter if we clean it up.\""
+      "text": "\"Clean that spring box and it's our water all winter.\""
     },
     {
       "text": "\"Only pick what you know, and leave plenty.\""

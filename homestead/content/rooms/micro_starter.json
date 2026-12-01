@@ -6,10 +6,10 @@
   "ambient": [
     "micro"
   ],
-  "first": "Inside the sourdough starter: a cathedral of bubbles, golden and glossy, held up by stretching strands of gluten. Round yeasts bud and split, breathing out bubbles that rise like slow balloons. Slender bacteria line every wall. Far below, a dark layer of liquid pools",
+  "first": "Inside the sourdough starter: a cathedral of golden bubbles. Yeasts bud and split, breathing out bubbles like slow balloons. Bacteria line every wall. Far below, dark liquid pools",
   "desc": [
     {
-      "text": "Inside the sourdough starter: a cathedral of bubbles, golden and glossy, held up by stretching strands of gluten."
+      "text": "Inside the starter: a cathedral of golden bubbles on strands of gluten."
     }
   ],
   "art": [
@@ -147,7 +147,7 @@
       "actions": {
         "look": "Round wild yeasts, budding daughters off their sides.",
         "speak": {
-          "text": "\"We eat the sugars from your flour,\" the yeasts say, \"and breathe out these bubbles, carbon dioxide, which raise your bread. And a little alcohol, which you can smell when we're hungry.\"",
+          "text": "\"We eat your flour's sugars,\" the yeasts say, \"and breathe out carbon dioxide to raise your bread. And a little alcohol: you smell it when we're hungry.\"",
           "do": [
             {
               "skill": "micro_starter"
@@ -168,7 +168,7 @@
       "actions": {
         "look": "Lactic acid bacteria, lining every wall.",
         "speak": {
-          "text": "\"We make the sour,\" they say. \"Lactic acid, a little acetic. It keeps strangers out of the crock and gives your bread its tang. The yeasts and us? Old friends. We eat what they can't. They live in the sourness we make.\"",
+          "text": "\"We make the sour,\" they say. \"Lactic acid, a little acetic. It keeps strangers out and gives your bread its tang. We eat what the yeasts can't; they live in our sourness.\"",
           "do": [
             {
               "skill": "micro_starter"
@@ -192,10 +192,10 @@
             "if": {
               "flag": "microStarterDone"
             },
-            "text": "Fresh flour drifts down like snow. The whole cathedral is rising."
+            "text": "Fresh flour drifts down like snow. The cathedral rises."
           },
           {
-            "text": "A pool of grayish liquid at the bottom: hooch. Alcohol. The starter is hungry."
+            "text": "Gray liquid at the bottom: hooch. The starter is hungry."
           }
         ],
         "make": [
@@ -240,14 +240,14 @@
         200
       ],
       "actions": {
-        "look": "Stretchy strands of wheat protein, gluten, webbing between the bubbles, trapping them. That's what will hold your loaf up.",
-        "speak": "The gluten strands hum as they stretch. \"Knead us and we line up, long and strong. We hold the bubbles in, and that's what makes your loaf rise instead of puddle.\""
+        "look": "Gluten, stretchy wheat protein, webbing between the bubbles. It holds your loaf up.",
+        "speak": "The strands hum. \"Knead us and we line up, long and strong, holding the bubbles in. That's why your loaf rises.\""
       }
     }
   ],
   "friend": [
     {
-      "text": "\"It smells like the best bread in the world in here.\""
+      "text": "\"Smells like the best bread in the world in here.\""
     },
     {
       "text": "\"So the sour IS the protection. Huh.\""
@@ -257,7 +257,7 @@
     {
       "to": "_return",
       "label": "Grow back to your own size",
-      "text": "You close your eyes and breathe out. The world shrinks back around you like a coat pulled on. You're standing where you were, loupe in hand, a little dizzy, seeing everything differently."
+      "text": "You breathe out, and the world shrinks back around you like a coat pulled on. You see everything differently."
     }
   ],
   "hint": [

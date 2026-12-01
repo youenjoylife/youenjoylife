@@ -1,10 +1,10 @@
 {
   "id": "kitchen",
   "name": "The Kitchen",
-  "first": "The house is cold and dim, gray with dusk: thick earth walls, a deep window, shelves, a long table. Only a few things catch the last of the light. A black cookstove, cold to the touch. A woodbox. A little tin matchbox on the shelf. And a gray cat, asleep on the woodbox, who opens one eye at you and closes it again.",
+  "first": "Cold and dim with dusk: earth walls, a long table, a black cookstove gone cold. A tin matchbox. On the woodbox, a gray cat opens one eye, and closes it.",
   "desc": [
     {
-      "text": "Cookstove, starter, table, fiddle, the cob oven out back, the cellar trapdoor and the calendar room."
+      "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."
     }
   ],
   "art": [
@@ -874,16 +874,16 @@
             "if": {
               "flag": "stoveLit"
             },
-            "text": "Lit and ticking, the firebox glowing. You can cook on it now."
+            "text": "Lit and ticking, the firebox glowing. You can cook."
           },
           {
-            "text": "A black cast-iron cookstove, cold. A firebox, an oven, a warming shelf, an ash drawer."
+            "text": "A black cast-iron cookstove, cold."
           }
         ],
         "use": [
           {
             "with": "wet_wood",
-            "text": "You load the green rounds into the firebox and coax them with your embers.",
+            "text": "You coax the green rounds with your embers.",
             "do": [
               {
                 "take": "wet_wood"
@@ -898,14 +898,14 @@
             "if": {
               "notHas": "dry_wood"
             },
-            "text": "The firebox needs dry split wood to catch from those embers. The woodbox only has kindling. Take an armload from the seasoned woodpile outside, on the land."
+            "text": "Those embers need dry split wood, and the woodbox has only kindling. Fetch an armload from the seasoned woodpile on the land."
           },
           {
             "with": "ember_pot",
             "if": {
               "notFlag": "stoveLit"
             },
-            "text": "You tip the embers into the firebox, feed them dry kindling and split wood, and open the damper. Within minutes the stove ticks and roars. You can cook.",
+            "text": "Embers, kindling, split wood, damper open. In minutes the stove ticks and roars.",
             "do": [
               {
                 "take": "ember_pot"
@@ -930,14 +930,14 @@
             "if": {
               "notFlag": "stoveLit"
             },
-            "text": "Needs fire first: carry embers from the fire circle."
+            "text": "Needs fire first: embers from the fire circle."
           },
           {
             "with": "corn",
             "if": {
               "has": "lye_water"
             },
-            "text": "You simmer the corn in the lye water, stirring, until the hulls loosen and slip. Then you rinse it well. Nixtamal.",
+            "text": "You simmer the corn in the lye water, stirring, until the hulls slip. Rinse well. Nixtamal.",
             "do": [
               {
                 "take": [
@@ -958,11 +958,11 @@
           },
           {
             "with": "corn",
-            "text": "Corn for nixtamal needs lye water first. Make it in the lye crock from wood ash and water."
+            "text": "Nixtamal needs lye water first: wood ash and water, in the lye crock."
           },
           {
             "with": "dried_herbs",
-            "text": "You steep the dried herbs in a pot on the stove.",
+            "text": "You steep the dried herbs on the stove.",
             "do": [
               {
                 "take": "dried_herbs"
@@ -974,7 +974,7 @@
           },
           {
             "with": "cold_milk",
-            "text": "You set the jar of raw milk on the warming shelf with a spoonful of the last batch stirred in, a culture handed down batch to batch. By morning its own wild bacteria have thickened it, tangy and alive.",
+            "text": "Raw milk on the warming shelf, a spoonful of the last batch stirred in, a culture handed down. By morning it's thick, tangy and alive.",
             "do": [
               {
                 "swap": [
@@ -989,7 +989,7 @@
           },
           {
             "with": "eggs",
-            "text": "{Friend} cracks a few eggs into the skillet. Breakfast at the long table, with the door open to the morning.",
+            "text": "{Friend} cracks eggs into the skillet. Breakfast, door open to the morning.",
             "do": [
               {
                 "take": "eggs"
@@ -1006,7 +1006,7 @@
             "if": {
               "has": "skillet"
             },
-            "text": "{Friend} cracks eggs into the cast-iron skillet. They slide around like they're on ice. Breakfast at the long table, the door open to the morning.",
+            "text": "{Friend} cracks eggs into the cast iron. They slide like they're on ice. Breakfast.",
             "do": [
               {
                 "take": "eggs"
@@ -1084,7 +1084,7 @@
             "if": {
               "has": "tallow"
             },
-            "text": "You rub a thin coat of tallow into the skillet and let it bake on the back of the stove until it smokes and goes glossy. Seasoning that'll outlast you.",
+            "text": "Thin tallow, baked on the back of the stove until it smokes and goes glossy. Seasoning that'll outlast you.",
             "do": [
               {
                 "take": "tallow"
@@ -1105,13 +1105,13 @@
             "if": {
               "before": "Late Summer"
             },
-            "text": "Lay the winter fire once the nights turn, from Late Summer on."
+            "text": "Lay the winter fire from Late Summer on, once the nights turn."
           },
           {
             "if": {
               "flag": "winterFireLaid"
             },
-            "text": "It's laid: tinder bundle, kindling, dry wood, ready for a match, or an ember, on the first cold night."
+            "text": "Laid, waiting for the first cold night."
           },
           {
             "if": {
@@ -1123,10 +1123,10 @@
                 ]
               }
             },
-            "text": "To lay the winter fire you need a tinder bundle, kindling and dry wood."
+            "text": "The winter fire needs a tinder bundle, kindling and dry wood."
           },
           {
-            "text": "You clear the ash and lay the winter fire: tinder bundle at the bottom, kindling crossed over it, dry split wood above, the damper set. A fire you could light in the dark with cold hands.",
+            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
             "do": [
               {
                 "take": [
@@ -1166,7 +1166,7 @@
         70
       ],
       "actions": {
-        "look": "The stove's ash drawer: clean white hardwood ash.",
+        "look": "The ash drawer: clean white hardwood ash.",
         "take": [
           {
             "if": {
@@ -1178,10 +1178,10 @@
             "if": {
               "notFlag": "stoveLit"
             },
-            "text": "It's cold and empty. Light the stove first, or bring ash from the fire circle."
+            "text": "Cold and empty. Light the stove, or bring ash from the fire circle."
           },
           {
-            "text": "You scoop out a bucket of clean wood ash.",
+            "text": "A bucket of clean wood ash.",
             "do": [
               {
                 "give": "ash"
@@ -1206,16 +1206,16 @@
             "if": {
               "flag": "starterFed"
             },
-            "text": "Bubbly and domed, smelling of yogurt and green apples. Fed and active."
+            "text": "Bubbly and domed, smelling of yogurt and green apples."
           },
           {
-            "text": "Yoshua's sourdough starter, in a crock with a cloth over it. Flat and hungry. Feed it, and it feeds you."
+            "text": "Yoshua's sourdough starter, flat and hungry. Feed it, and it feeds you."
           }
         ],
         "use": [
           {
             "with": "loupe",
-            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
             "do": [
               {
                 "shrink": "micro_starter"
@@ -1224,7 +1224,7 @@
           },
           {
             "with": "flour",
-            "text": "You stir in fresh flour and water. By afternoon it's bubbling and doubled.",
+            "text": "Fresh flour and water. By afternoon it's bubbling and doubled.",
             "do": [
               {
                 "set": "starterFed"
@@ -1260,7 +1260,7 @@
         "times": 2,
         "skill": "page_worm",
         "evo": 1,
-        "text": "Behind the starter, a page pinned with a clothes peg."
+        "text": "Behind the starter, a page on a clothes peg."
       }
     },
     {
@@ -1273,7 +1273,7 @@
         110
       ],
       "actions": {
-        "look": "A tin-lined bin of flour, about a winter's worth if you're careful.",
+        "look": "A tin-lined flour bin. A winter's worth, if you're careful.",
         "take": [
           {
             "if": {
@@ -1282,7 +1282,7 @@
             "text": "You have flour."
           },
           {
-            "text": "You scoop out a sack of flour.",
+            "text": "A sack of flour.",
             "do": [
               {
                 "give": "flour"
@@ -1302,7 +1302,7 @@
         220
       ],
       "actions": {
-        "look": "A long table scarred by years of bread, cheese and conversation.",
+        "look": "A long table scarred by years of bread and talk.",
         "make": [
           {
             "if": {
@@ -1330,7 +1330,7 @@
                 "has": "flour"
               }
             },
-            "text": "To mix dough you need the starter and flour."
+            "text": "Dough needs the starter and flour."
           },
           {
             "if": {
@@ -1351,7 +1351,7 @@
             "text": "The starter's flat. Feed it first and give it time to bubble up."
           },
           {
-            "text": "You and {friend} mix the bubbly starter with flour, water and salt, fold it every half hour, shape it and leave it to rise slow. Tomorrow: the cob oven.",
+            "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. Tomorrow: the oven.",
             "do": [
               {
                 "take": "flour"
@@ -1382,7 +1382,7 @@
         "use": [
           {
             "with": "masa",
-            "text": "You and {friend} pat out tortillas from the fresh masa and cook them on the stovetop. Warm, soft, smelling of corn. Some for now, the rest dried for the pantry.",
+            "text": "You and {friend} pat tortillas from the masa and cook them on the stovetop. The rest dry for the pantry.",
             "do": [
               {
                 "take": "masa"
@@ -1408,11 +1408,11 @@
         140
       ],
       "actions": {
-        "look": "A cast-iron hand mill clamped to the table edge.",
+        "look": "A cast-iron hand mill clamped to the table.",
         "use": [
           {
             "with": "nixtamal",
-            "text": "You crank the nixtamal through the mill into soft, fragrant masa.",
+            "text": "You crank the nixtamal into soft, fragrant masa.",
             "do": [
               {
                 "swap": [
@@ -1604,7 +1604,7 @@
         220
       ],
       "actions": {
-        "look": "Yoshua's fiddle, hanging on a peg by the window. One string slightly out, as is tradition.",
+        "look": "Yoshua's fiddle. One string slightly out, as is tradition.",
         "use": [
           {
             "if": {
@@ -1616,7 +1616,7 @@
             "text": "You've played already. Your fingers are sore and happy."
           },
           {
-            "text": "You take down the fiddle and saw out the three tunes you half-know. {Friend} keeps time on the table with a spoon. The goats complain from the barn. It's the best night in weeks.",
+            "text": "You saw out three half-known tunes. {Friend} keeps time with a spoon. The goats complain. Best night in weeks.",
             "do": [
               {
                 "mark": "fiddleAt"
@@ -1653,10 +1653,10 @@
             "if": {
               "flag": "ovenHot"
             },
-            "text": "The cob oven is fired and hot. Time to test it."
+            "text": "The oven is hot. Time to test it."
           },
           {
-            "text": "Out the back door: a domed cob oven, built from the land itself. Fire it with dry wood until the dome is hot through."
+            "text": "Out back, a domed cob oven. Fire it with dry wood until the dome is hot through."
           }
         ],
         "use": [
@@ -1665,11 +1665,11 @@
             "if": {
               "notHas": "dry_wood"
             },
-            "text": "Firing the oven takes embers and a lot of dry wood."
+            "text": "Firing the oven takes embers and plenty of dry wood."
           },
           {
             "with": "ember_pot",
-            "text": "You build a fire in the oven's mouth and feed it dry wood for hours until the dome glows. Then you rake out the coals and swab the floor.",
+            "text": "Dry wood in the oven's mouth for hours, until the dome glows. Rake out the coals, swab the floor.",
             "do": [
               {
                 "take": [
@@ -1690,7 +1690,7 @@
             "if": {
               "notFlag": "ovenHot"
             },
-            "text": "Fire the oven first: embers from the fire circle, and plenty of dry wood."
+            "text": "Fire the oven first: embers and plenty of dry wood."
           },
           {
             "with": "dough",
@@ -1788,16 +1788,16 @@
             "if": {
               "flag": "pumpPrimed"
             },
-            "text": "The cast-iron pitcher pump drips steadily into the stone sink. Water from the cistern."
+            "text": "The pump drips into the stone sink. Cistern water."
           },
           {
-            "text": "A stone sink under the window, and a red cast-iron pitcher pump drawing from the cistern. The handle swings dry and loose."
+            "text": "A stone sink and a red cast-iron pitcher pump. The handle swings dry and loose."
           }
         ],
         "use": [
           {
             "with": "water_bucket",
-            "text": "You pour a cup of water down the top of the pump and work the handle. Gurgle, cough, and then a cold, steady gush. Primed.",
+            "text": "A cup of water down the top, and pump. Gurgle, cough, then a cold, steady gush.",
             "do": [
               {
                 "set": "pumpPrimed"
@@ -1812,7 +1812,7 @@
           },
           {
             "with": "spring_water",
-            "text": "You pour a little down the top and pump. It catches.",
+            "text": "A little down the top, and pump. It catches.",
             "do": [
               {
                 "set": "pumpPrimed"
@@ -1827,7 +1827,7 @@
           },
           {
             "with": "water_bucket",
-            "text": "It's primed already. Save that water."
+            "text": "Primed already. Save that water."
           },
           {
             "with": "bucket",
@@ -1841,7 +1841,7 @@
                 }
               ]
             },
-            "text": "You fill the bucket from the pump. Cistern water.",
+            "text": "You fill the bucket. Cistern water.",
             "do": [
               {
                 "swap": [
@@ -1856,17 +1856,17 @@
             "if": {
               "flag": "pumpPrimed"
             },
-            "text": "The pump coughs up a cloudy, leafy trickle. The cistern needs cleaning before this is worth drinking."
+            "text": "A cloudy, leafy trickle. Clean the cistern before you drink this."
           },
           {
             "with": "*",
-            "text": "The handle swings, but nothing comes. It needs priming: a little water poured down the top."
+            "text": "Nothing. It needs priming: a little water down the top."
           },
           {
             "if": {
               "notFlag": "pumpPrimed"
             },
-            "text": "Pump, pump, pump. Nothing but air. It needs priming first: a little water poured down the top."
+            "text": "Air. It needs priming: a little water down the top."
           },
           {
             "if": {
@@ -1879,7 +1879,7 @@
                 }
               ]
             },
-            "text": "Cold water gushes into the sink. You wash your face, then your hands, then {friend}'s hands, which turn out to need it.",
+            "text": "Cold water gushes. You wash up, and so does {friend}.",
             "do": [
               {
                 "meter": {
@@ -1937,10 +1937,10 @@
             "if": {
               "flag": "stoveLit"
             },
-            "text": "The kettle rumbles on the hot stovetop."
+            "text": "The kettle rumbles on the hot stove."
           },
           {
-            "text": "A dented copper kettle on the cold stovetop."
+            "text": "A dented copper kettle on the cold stove."
           }
         ],
         "use": [
@@ -1953,7 +1953,7 @@
           },
           {
             "with": "dried_herbs",
-            "text": "You brew a pot of herb tea in the kettle.",
+            "text": "You brew herb tea in the kettle.",
             "do": [
               {
                 "take": "dried_herbs"
@@ -1970,7 +1970,7 @@
             "text": "Light the stove first."
           },
           {
-            "text": "The kettle sings. You make two mugs of hot water with a little honey if there is any, and sit with {friend} for five minutes that feel like an hour.",
+            "text": "The kettle sings. Hot water, honey if there is any, five minutes with {friend} that feel like an hour.",
             "do": [
               {
                 "meter": {
@@ -2008,7 +2008,7 @@
         110
       ],
       "actions": {
-        "look": "A black cast-iron skillet hanging from a hook in the beam, glassy-smooth from decades of use.",
+        "look": "A cast-iron skillet, glassy from decades of use.",
         "take": [
           {
             "if": {
@@ -2017,7 +2017,7 @@
             "text": "You have it."
           },
           {
-            "text": "You lift down the skillet. Heavy, honest.",
+            "text": "You lift it down. Heavy, honest.",
             "do": [
               {
                 "give": "skillet"
@@ -2080,7 +2080,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "A gray tabby curled on the woodbox, one ear tracking you. The mouser of record. Her name, according to the collar, is Moth. She's out all day hunting the field edges and home before dark. Almost always."
+            "text": "A gray tabby, one ear tracking you. Her collar says Moth. She hunts the field edges and is home before dark. Almost always."
           }
         ],
         "speak": [
@@ -2088,7 +2088,7 @@
             "if": {
               "notFlag": "mothHello"
             },
-            "text": "\"Morning, Moth.\" One eye opens. Closes. You have been acknowledged.",
+            "text": "\"Morning, Moth.\" One eye opens. Closes. Acknowledged.",
             "do": [
               {
                 "meter": {
@@ -2109,16 +2109,16 @@
         "use": [
           {
             "with": "cheese",
-            "text": "Moth sniffs the cheese, looks at you with something like respect, and goes back to sleep."
+            "text": "Moth sniffs the cheese, regards you with new respect, and sleeps."
           },
           {
             "with": "*",
-            "text": "Moth considers the offering, finds it beneath her, and resumes sleeping."
+            "text": "Moth finds the offering beneath her and resumes sleeping."
           }
         ],
         "stay": [
           {
-            "text": "You sit with Moth a while. At some point she stretches out into the one patch of sun on the floor, tail twitching at a sound only she can hear. By evening she'll go out, and come back right on time with something that used to be a mouse.",
+            "text": "You sit with Moth in the one patch of sun. Tonight she'll come home on time with something that used to be a mouse.",
             "do": [
               {
                 "meter": {
@@ -2130,7 +2130,7 @@
         ],
         "listen": [
           {
-            "text": "A purr like a small engine idling. Then it stops: she's heard a mouse in the woodbox."
+            "text": "A purr like an idling engine. It stops: a mouse in the woodbox."
           }
         ]
       },
@@ -2159,10 +2159,10 @@
             "if": {
               "flag": "woodStacked"
             },
-            "text": "The woodbox is stocked with dry split wood and kindling from the stacked pile."
+            "text": "Stocked with dry split wood and kindling."
           },
           {
-            "text": "A wooden box beside the stove for wood and kindling. Nearly empty. The woodpile outside is where the real supply is."
+            "text": "Nearly empty. The real supply is the woodpile outside."
           }
         ],
         "take": [
@@ -2170,13 +2170,13 @@
             "if": {
               "has": "dry_wood"
             },
-            "text": "Your arms are full of wood already."
+            "text": "Your arms are full already."
           },
           {
             "if": {
               "flag": "woodStacked"
             },
-            "text": "You take an armload from the woodbox.",
+            "text": "An armload from the woodbox.",
             "do": [
               {
                 "give": "dry_wood"
@@ -2203,7 +2203,7 @@
             "if": {
               "act": 3
             },
-            "text": "You dig under the kindling. A page, folded small.",
+            "text": "Under the kindling, a page folded small.",
             "do": [
               {
                 "skill": "page_quiet"
@@ -2250,7 +2250,7 @@
         60
       ],
       "actions": {
-        "look": "A tin recipe box, dented, full of index cards in Yoshua's hand.",
+        "look": "A dented recipe box, cards in Yoshua's hand.",
         "open": {
           "text": "",
           "do": [
@@ -2339,16 +2339,16 @@
         65
       ],
       "actions": {
-        "look": "Three good knives and a whetstone. Yoshua's motto is scratched into the block: A SHARP KNIFE IS A SAFE KNIFE.",
+        "look": "Knives and a whetstone. Scratched in the block: A SHARP KNIFE IS A SAFE KNIFE.",
         "make": [
           {
             "if": {
               "flag": "knivesSharp"
             },
-            "text": "You've sharpened them. They'd split a hair."
+            "text": "Sharpened. They'd split a hair."
           },
           {
-            "text": "You wet the whetstone and draw each blade across it at a low, steady angle until the edge catches your thumbnail. A sharp knife slips less, and slips are what cut you.",
+            "text": "Each blade across the wet stone, low and steady, until it catches your thumbnail. A sharp knife slips less, and slips are what cut you.",
             "do": [
               {
                 "set": "knivesSharp"
@@ -2419,16 +2419,16 @@
             "if": {
               "flag": "breadKept"
             },
-            "text": "A loaf of your own sourdough, wrapped in a cloth, keeping in the bread box."
+            "text": "Your own sourdough, wrapped in cloth."
           },
           {
-            "text": "An enameled bread box, empty except for crumbs."
+            "text": "An enameled bread box. Crumbs."
           }
         ],
         "use": [
           {
             "with": "bread",
-            "text": "You wrap the loaf in a cloth and tuck it in the bread box. It'll keep for days in the dry air.",
+            "text": "Wrapped in cloth, it'll keep for days in the dry air.",
             "do": [
               {
                 "take": "bread"
@@ -2444,7 +2444,7 @@
             "if": {
               "flag": "breadKept"
             },
-            "text": "You cut a slice for each of you. It's still good.",
+            "text": "A slice each. Still good.",
             "do": [
               {
                 "meter": {
@@ -2493,7 +2493,7 @@
         320
       ],
       "actions": {
-        "look": "A straw broom leaning by the back door.",
+        "look": "A straw broom by the back door.",
         "use": [
           {
             "if": {
@@ -2502,10 +2502,10 @@
                 4
               ]
             },
-            "text": "You've swept recently. It's fine. Moth disagrees, but Moth disagrees with everything."
+            "text": "Swept recently. Moth disagrees, but Moth disagrees with everything."
           },
           {
-            "text": "You sweep the earthen floor and knock the cobwebs out of the corners. Mice like crumbs and clutter. This kitchen gives them neither.",
+            "text": "You sweep the floor and the cobwebs. Mice like crumbs and clutter. Not here.",
             "do": [
               {
                 "mark": "sweptAt"
@@ -2564,7 +2564,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
+            "text": "A tin matchbox, empty but for a note in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -2586,7 +2586,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the drill.\"",
+            "text": "Not even a spent match. Just: \"Last match, April 3rd. Learn the drill.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -2594,7 +2594,7 @@
             ]
           }
         ],
-        "eat": "There aren't even any matches in it to make this a bad idea."
+        "eat": "Not even a match in it to make this a bad idea."
       },
       "art": [
         {
@@ -2628,22 +2628,22 @@
             "if": {
               "phase": "First Frost"
             },
-            "text": "Through the window: frost on the garden, the hills gone bronze."
+            "text": "Frost on the garden, the hills gone bronze."
           },
           {
             "if": {
               "phase": "Late Summer"
             },
-            "text": "Through the window: the hills going gold, the cottonwoods along the ditch."
+            "text": "The hills going gold, cottonwoods along the ditch."
           },
           {
             "if": {
               "phase": "High Summer"
             },
-            "text": "Through the window: the garden in full sun, thunderheads stacking over the peaks."
+            "text": "Full sun, thunderheads stacking over the peaks."
           },
           {
-            "text": "A pot of basil on the sill, and through the glass, the whole valley, green and new."
+            "text": "Basil on the sill; beyond it, the valley, green and new."
           }
         ],
         "take": [
@@ -2651,7 +2651,7 @@
             "if": {
               "notFlag": "basil"
             },
-            "text": "You pinch a few basil leaves. They make the kitchen smell like summer.",
+            "text": "A few basil leaves. The kitchen smells like summer.",
             "do": [
               {
                 "meter": {
@@ -2698,16 +2698,16 @@
         340
       ],
       "actions": {
-        "look": "The refrigerator, white and silent in the corner, dead since the lights went out. Kid drawings on the door. You haven't opened it. You've been avoiding it.",
+        "look": "The refrigerator, silent since the lights went out. You've been avoiding it.",
         "open": {
-          "text": "You take a breath and pull the handle.",
+          "text": "You take a breath and pull.",
           "do": [
             {
               "go": "icebox"
             }
           ]
         },
-        "speak": "\"Hum,\" you say to it, encouragingly. It does not hum."
+        "speak": "\"Hum,\" you tell it, encouragingly. It does not hum."
       },
       "art": [
         {
@@ -2783,7 +2783,7 @@
       "actions": {
         "look": "A faded calico curtain over the pantry doorway.",
         "open": {
-          "text": "You sweep the curtain aside.",
+          "text": "You sweep it aside.",
           "do": [
             {
               "go": "pantry"
@@ -2845,13 +2845,13 @@
             "text": "The carved door stands open on the calendar room."
           },
           {
-            "text": "A narrow door with no keyhole. Three hollows carved at eye height: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF. Each hollow is about the size of something you could hold in two fingers."
+            "text": "A narrow door, no keyhole. Three small hollows: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF."
           }
         ],
         "use": [
           {
             "with": "stone",
-            "text": "It fits the wavy hollow perfectly, vein and all. Something inside the door clicks.",
+            "text": "It fits the wavy hollow, vein and all. Click.",
             "do": [
               {
                 "take": "stone"
@@ -2863,7 +2863,7 @@
           },
           {
             "with": "oldseed",
-            "text": "The bean fits the seed hollow like it was carved for it. Which it was. Click.",
+            "text": "The bean fits the seed hollow as if carved for it. Click.",
             "do": [
               {
                 "take": "oldseed"
@@ -2875,7 +2875,7 @@
           },
           {
             "with": "feather",
-            "text": "The feather lies along the wing carving, quill to tip. Click.",
+            "text": "The feather lies along the wing, quill to tip. Click.",
             "do": [
               {
                 "take": "feather"
@@ -2898,7 +2898,7 @@
             "text": "It's open."
           },
           {
-            "text": "No keyhole, no handle. Just the three hollows and the words."
+            "text": "No keyhole, no handle. Three hollows and the words."
           }
         ]
       },
@@ -2953,14 +2953,14 @@
             "if": {
               "act": 4
             },
-            "text": "The lamp glows on its own, very softly, with no oil in it. You've stopped asking."
+            "text": "The lamp glows on its own, no oil in it. You've stopped asking."
           },
           {
-            "text": "An oil lamp on the shelf by the window. You touch the glass chimney: it's warm. Still warm. Nobody has lit it, and there's no oil in the reservoir. You take your hand back."
+            "text": "An oil lamp, its chimney warm. Nobody lit it. The reservoir is dry."
           }
         ],
         "listen": {
-          "text": "A sound like someone humming in the next room, just below hearing.",
+          "text": "Humming in the next room, just below hearing.",
           "do": [
             {
               "evo": 1
@@ -3009,7 +3009,7 @@
         70
       ],
       "actions": {
-        "look": "A wooden battery radio on the counter. The batteries are long dead. It's not plugged into anything.",
+        "look": "A wooden battery radio, batteries long dead, plugged into nothing.",
         "use": [
           {
             "if": {
@@ -3019,7 +3019,7 @@
                 3
               ]
             },
-            "text": "Static. Then, out of nothing, very far away, a voice like a woman reading slowly: \"...we... are... not...\" And then static again. The radio has no batteries.",
+            "text": "Static. Then, far away, a woman reading slowly: \"...we... are... not...\" There are no batteries.",
             "do": [
               {
                 "set": "radio3"
@@ -3032,7 +3032,7 @@
                 4
               ]
             },
-            "text": "Static. Then the voice, closer: \"...we... are... not... leaving.\" The fourth word. You've been waiting all summer for the fourth word.",
+            "text": "Closer: \"...we... are... not... leaving.\" The fourth word. You've waited all summer for it.",
             "do": [
               {
                 "set": "radio4"
@@ -3046,7 +3046,7 @@
             "if": {
               "act": 5
             },
-            "text": "No static at all. Just her voice, warm, close, as if she were leaning over your shoulder: \"We are not leaving. We are arriving.\"",
+            "text": "No static. Her voice, warm, at your shoulder: \"We are not leaving. We are arriving.\"",
             "do": [
               {
                 "evo": 1
@@ -3063,7 +3063,7 @@
                 3
               ]
             },
-            "text": "You put your ear to the speaker. \"...we... are... not...\" Then breathing, maybe, or wind."
+            "text": "\"...we... are... not...\" Then breathing, maybe, or wind."
           },
           {
             "if": {
@@ -3141,7 +3141,7 @@
         "by": [
           "pantrydoor"
         ],
-        "text": "The painted door opens on shelves going back into the dark. A pantry."
+        "text": "The painted door opens on shelves running into the dark. A pantry."
       },
       "show": {
         "flag": "barnAwake"
@@ -3157,7 +3157,7 @@
         "by": [
           "fridge"
         ],
-        "text": "The old refrigerator. Dead, and still full. You'll have to face it sometime."
+        "text": "The old refrigerator. Dead, still full. Someday you'll face it."
       },
       "via": [
         "fridge"
@@ -3169,14 +3169,14 @@
       "if": {
         "flag": "cellarKey"
       },
-      "blocked": "The cellar trapdoor is padlocked. A tag hangs from the lock, in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
+      "blocked": "The cellar trapdoor is padlocked. A tag in the neat hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
       "hidden": {
         "by": [
           "broom",
           "table",
           "woodbox"
         ],
-        "text": "Under the rug, swept clean along one edge: the outline of a trapdoor with an iron ring. The root cellar.",
+        "text": "Under the rug: a trapdoor, an iron ring. The root cellar.",
         "if": {
           "flag": "cellarKey"
         }
@@ -3191,7 +3191,7 @@
           "lamp",
           "kettle"
         ],
-        "text": "Beside the window, a narrow cabinet door you took for a panel. It smells of dried sage."
+        "text": "A narrow cabinet door you took for a panel. It smells of sage."
       },
       "show": {
         "any": [
@@ -3212,7 +3212,7 @@
           "cat",
           "woodbox"
         ],
-        "text": "Moth uncurls, stretches, and slips through a door left ajar. You follow her eyes: looms, candles, a dye vat. A craft room."
+        "text": "Moth slips through a door ajar: looms, candles, a dye vat. A craft room."
       },
       "show": {
         "any": [
@@ -3237,12 +3237,12 @@
       "if": {
         "flag": "calendarOpen"
       },
-      "blocked": "The narrow door won't open. There's no keyhole. Carved into the wood at eye height: three small hollows, a wavy line, a seed, a wing. And under them: BRING WHAT THE LAND IS MADE OF.",
+      "blocked": "It won't open. Three hollows, a wavy line, a seed, a wing, over BRING WHAT THE LAND IS MADE OF.",
       "hidden": {
         "by": [
           "carveddoor"
         ],
-        "text": "The carved door is a real door, narrow, with no keyhole. Something is kept behind it.",
+        "text": "A real door, narrow, no keyhole. Something is kept behind it.",
         "if": {
           "flag": "calendarOpen"
         }
@@ -3257,19 +3257,19 @@
       "if": {
         "notFlag": "calendarOpen"
       },
-      "text": "\"That narrow door with the carvings. Water, seed, wing. Bring what the land is made of. I bet the keeper hid those all over.\""
+      "text": "\"Water, seed, wing. I bet the keeper hid those all over.\""
     },
     {
-      "text": "\"Feed the starter, and it feeds you. Give it a few hours to wake up after feeding.\""
+      "text": "\"Feed the starter and it feeds you. Give it a few hours.\""
     },
     {
-      "text": "\"Oven's ready when you can hold your hand six inches off the floor for three or four seconds. Count it out loud. I always do.\""
+      "text": "\"Oven's ready when you can hold your hand six inches off the floor for three or four seconds. Count out loud.\""
     },
     {
-      "text": "\"Only dry wood goes in that cookstove. Green wood is all smoke.\""
+      "text": "\"Only dry wood in the stove. Green wood is all smoke.\""
     },
     {
-      "text": "\"Nixtamal: ash and water, let it settle, pour off just the clear. Leave the ash behind.\""
+      "text": "\"Nixtamal: ash and water, let it settle, pour off just the clear.\""
     },
     {
       "if": {

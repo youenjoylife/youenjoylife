@@ -1,10 +1,10 @@
 {
   "id": "orchard",
   "name": "Orchard and Berry Rows",
-  "first": "Old apple trees on the slope below the house, gnarled and generous, their trunks whitewashed against the winter sun. Serviceberry bushes along the draw. A drying screen on sawhorses. The trees have been here longer than anyone alive.",
+  "first": "Old apple trees below the house, gnarled and generous, trunks whitewashed against the winter sun. Serviceberries along the draw.",
   "desc": [
     {
-      "text": "Apple trees, serviceberry rows, and the drying screen."
+      "text": "Apple trees, serviceberries, the drying screen."
     }
   ],
   "art": [
@@ -1173,7 +1173,7 @@
             "if": {
               "act": 5
             },
-            "text": "The apples are ripe, every one, at once, glowing. Tucked into the crook of the oldest tree, a folded page.",
+            "text": "Every apple ripe at once, glowing. In the oldest tree's crook, a folded page.",
             "do": [
               {
                 "skill": "page_turn"
@@ -1194,13 +1194,13 @@
                 }
               ]
             },
-            "text": "Up close, the apples look painted: each one a perfect stroke of red over gold, as if an unseen hand finished them in the night. You touch one. It's an apple."
+            "text": "Up close the apples look painted, red over gold, as if finished in the night. You touch one. It's an apple."
           },
           {
             "if": {
               "flag": "gotApples"
             },
-            "text": "Picked clean but for the high ones. Those are for the birds."
+            "text": "Picked clean but the high ones. Those are the birds'."
           },
           {
             "if": {
@@ -1209,7 +1209,7 @@
             "text": "Heavy with late apples, red-streaked and firm. Keepers."
           },
           {
-            "text": "Green apples, small and hard. They'll be ready in early fall."
+            "text": "Green apples, small and hard. Ready in early fall."
           }
         ],
         "take": [
@@ -1223,10 +1223,10 @@
             "if": {
               "before": "Early Fall"
             },
-            "text": "Not ripe. They'll be ready in early fall."
+            "text": "Not ripe. Early fall."
           },
           {
-            "text": "You and {friend} pick by hand, gently, cupping each apple and lifting with a twist so the stem stays on. Bruised ones go in a separate pile for eating now. Only sound fruit goes to the cellar.",
+            "text": "You and {friend} lift each apple with a twist so the stem stays on. Bruised ones for eating now. Only sound fruit goes to the cellar.",
             "do": [
               {
                 "set": "gotApples"
@@ -1243,13 +1243,13 @@
             ]
           }
         ],
-        "speak": "You thank the old trees. One drops an apple at your feet, which you choose to interpret generously.",
+        "speak": "You thank the old trees. One drops an apple at your feet.",
         "stay": [
           {
             "if": {
               "act": 3
             },
-            "text": "You stay in the orchard as the light goes. The bees slow. The shadows slow. Then time itself slows, until a single falling leaf takes as long as a whole thought. When it touches the grass, it's dark, and you've been here an hour.",
+            "text": "You stay as the light goes. The bees slow. Time slows, until one falling leaf takes a whole thought. When it lands, an hour has gone.",
             "do": [
               {
                 "evo": 2
@@ -1279,7 +1279,7 @@
             "if": {
               "flag": "gotBerries"
             },
-            "text": "Picked over. The birds are getting the rest."
+            "text": "Picked over. The birds get the rest."
           },
           {
             "if": {
@@ -1292,10 +1292,10 @@
                 }
               ]
             },
-            "text": "Bushes heavy with purple-blue serviceberries."
+            "text": "Heavy with purple-blue serviceberries."
           },
           {
-            "text": "Serviceberry bushes. They fruit in early summer."
+            "text": "Serviceberries. They fruit in early summer."
           }
         ],
         "take": [
@@ -1319,7 +1319,7 @@
             "text": "No berries now."
           },
           {
-            "text": "Purple fingers, purple mouths. You pick a big basket.",
+            "text": "Purple fingers, purple mouths, a big basket.",
             "do": [
               {
                 "set": "gotBerries"
@@ -1363,22 +1363,22 @@
                 }
               ]
             },
-            "text": "The berries have shriveled to sweet, leathery nuggets. Dry."
+            "text": "Shriveled to sweet, leathery nuggets. Dry."
           },
           {
             "if": {
               "flag": "berriesDrying"
             },
-            "text": "Your berries are drying in the sun and the dry air. Not yet."
+            "text": "Drying in the sun. Not yet."
           },
           {
-            "text": "A window screen on sawhorses, for drying fruit in the dry foothill air."
+            "text": "A screen on sawhorses, for drying fruit in the dry air."
           }
         ],
         "use": [
           {
             "with": "berries",
-            "text": "You spread the berries one layer deep on the screen, with a cheesecloth over the top against the flies. In this dry air they'll be done in days.",
+            "text": "One layer deep on the screen, cheesecloth against the flies. In this air, days.",
             "do": [
               {
                 "take": "berries"
@@ -1442,7 +1442,7 @@
         120
       ],
       "actions": {
-        "look": "Windfall apples in the grass, bruised and buzzing with wasps. Compost, or goat treats.",
+        "look": "Bruised windfalls buzzing with wasps. Compost, or goat treats.",
         "take": [
           {
             "if": {
@@ -1451,7 +1451,7 @@
             "text": "You have scraps already."
           },
           {
-            "text": "You gather windfalls for the compost.",
+            "text": "Windfalls for the compost.",
             "do": [
               {
                 "give": "scraps"
@@ -1464,7 +1464,7 @@
         "verb": "look",
         "times": 2,
         "give": "humseed",
-        "text": "Under the windfalls, half buried, a seed far too big for any apple. You hold it to your ear without meaning to."
+        "text": "Under the windfalls, a seed far too big for any apple. Somehow it's at your ear."
       }
     }
   ],
@@ -1476,13 +1476,13 @@
   ],
   "friend": [
     {
-      "text": "\"Only sound fruit goes in the cellar. One bruised apple turns the whole shelf.\""
+      "text": "\"Only sound fruit in the cellar. One bruised apple turns the shelf.\""
     },
     {
-      "text": "\"Serviceberries in early summer. The birds know when before we do.\""
+      "text": "\"Serviceberries in early summer. The birds know before we do.\""
     },
     {
-      "text": "\"This air is a dehydrator. Berries on a screen dry in days up here.\""
+      "text": "\"This air is a dehydrator. Berries dry in days.\""
     }
   ],
   "ambient": [

@@ -6,10 +6,10 @@
     "wind",
     "birds"
   ],
-  "first": "The pavement ends and Gate Road begins: a dirt track climbing into the gold grass of the foothills. Beside it, every hundred steps or so, someone has stacked a little cairn of flat stones, each one balanced with care. They lead up, and up, out of sight. A weathered sign on a post says JUNIPER RISE, with an arrow.",
+  "first": "The pavement ends. Gate Road climbs into gold grass, and every hundred steps or so stands a careful cairn, leading up out of sight. A sign: JUNIPER RISE, with an arrow.",
   "desc": [
     {
-      "text": "The end of the pavement. Gate Road climbs into the foothills, marked by little stacks of stones."
+      "text": "The pavement's end. Gate Road climbs into the foothills, marked by stacked stones."
     }
   ],
   "art": [
@@ -828,10 +828,10 @@
             "if": {
               "flag": "foundCairnPage"
             },
-            "text": "The cairn, restacked. You put the stones back exactly as you found them."
+            "text": "Restacked, exactly as you found it."
           },
           {
-            "text": "A little tower of flat stones, carefully balanced. The bottom stone isn't quite flat. Something is wedged beneath it: a corner of oilcloth."
+            "text": "Balanced flat stones. Under the bottom one, a corner of oilcloth."
           }
         ],
         "take": [
@@ -842,7 +842,7 @@
             "text": "You've already looked under it."
           },
           {
-            "text": "You lift the stones away, one by one. Under the bottom one, wrapped in oilcloth, a folded page in a quick, slanting hand.",
+            "text": "You lift the stones one by one. Under the last, in oilcloth, a page in a quick, slanting hand.",
             "do": [
               {
                 "set": "foundCairnPage"
@@ -861,7 +861,7 @@
             "text": "Already opened."
           },
           {
-            "text": "You lift the stones away, one by one. Under the bottom one, wrapped in oilcloth, a folded page in a quick, slanting hand.",
+            "text": "You lift the stones one by one. Under the last, in oilcloth, a page in a quick, slanting hand.",
             "do": [
               {
                 "set": "foundCairnPage"
@@ -884,7 +884,7 @@
         220
       ],
       "actions": {
-        "look": "More cairns, up and up, each smaller with distance. Someone spent a long time making these. A year, maybe. A path that only someone paying attention would follow."
+        "look": "Cairns up and up, smaller with distance. A path only someone paying attention would follow."
       }
     },
     {
@@ -897,7 +897,7 @@
         220
       ],
       "actions": {
-        "look": "A weathered sign: JUNIPER RISE →. Under it, smaller, carved into the wood: FEED THE LAND FIRST."
+        "look": "JUNIPER RISE →. Carved smaller underneath: FEED THE LAND FIRST."
       }
     },
     {
@@ -910,7 +910,7 @@
         280
       ],
       "actions": {
-        "look": "Behind you the town sits silent in the sun. No smoke. No sound. Whatever comes next, it isn't down there."
+        "look": "The town sits silent behind you. Whatever comes next, it isn't down there."
       }
     }
   ],
@@ -926,7 +926,7 @@
       "to": "gate",
       "label": "Follow the cairns up Gate Road",
       "time": 1,
-      "text": "You follow the cairns for an hour, up through grass and yucca and the smell of sage, the town shrinking behind you, until the road levels out at a gate.",
+      "text": "An hour of cairns through yucca and sage, the town shrinking behind, until the road levels at a gate.",
       "via": [
         "cairns"
       ]

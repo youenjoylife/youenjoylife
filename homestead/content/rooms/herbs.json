@@ -1,10 +1,10 @@
 {
   "id": "herbs",
   "name": "Herb and Medicine Cabinet",
-  "first": "A narrow room off the kitchen, all shelves and drying lines. Jars with faded labels in Yoshua's hand: calendula, mint, yarrow. Bundles hang head-down from a cord, papery and fragrant. A stub of a note on the cabinet door: \"For comfort and small hurts. For anything big, get help.\"",
+  "first": "Shelves and drying lines. Jars in Yoshua's faded hand. On the cabinet door: \"For comfort and small hurts. For anything big, get help.\"",
   "desc": [
     {
-      "text": "The drying line, the jars, and the cabinet."
+      "text": "The drying line, the jars, the cabinet."
     }
   ],
   "art": [
@@ -1237,7 +1237,7 @@
                 }
               ]
             },
-            "text": "Your bundle hangs head-down in the dim, airy room. Not crisp yet."
+            "text": "Your bundle hangs head-down in the dim air. Not crisp yet."
           },
           {
             "if": {
@@ -1256,13 +1256,13 @@
             "text": "Your herbs are dry, crumbling at a touch."
           },
           {
-            "text": "A cord strung across the room, out of the sun, where herbs dry slowly in the shade and moving air."
+            "text": "A cord strung out of the sun, where herbs dry slowly in shade and moving air."
           }
         ],
         "use": [
           {
             "with": "herbs",
-            "text": "You tie the herbs in small bunches and hang them head-down. Dark, dry, airy. Never in the sun, which bleaches them.",
+            "text": "Small bunches, head-down. Dark, dry, airy. Never in the sun: it bleaches them.",
             "do": [
               {
                 "take": "herbs"
@@ -1326,14 +1326,14 @@
         580
       ],
       "actions": {
-        "look": "Rows of jars: calendula petals, mint, yarrow, rose hips, chamomile. Labels in Yoshua's hand.",
+        "look": "Calendula petals, mint, yarrow, rose hips, chamomile. Labels in Yoshua's hand.",
         "use": [
           {
             "with": "dried_herbs",
             "if": {
               "notFlag": "herbsJarred"
             },
-            "text": "You jar the dried herbs, label them, and shelve them. Tea for the winter evenings, and calendula for chapped milking hands.",
+            "text": "Jarred, labeled, shelved. Tea for winter, calendula for milking hands.",
             "do": [
               {
                 "take": "dried_herbs"
@@ -1380,7 +1380,7 @@
         200
       ],
       "actions": {
-        "look": "An empty tin and a double boiler. A salve of calendula in tallow soothes cracked hands after a winter of milking and wood-splitting.",
+        "look": "A tin and a double boiler. Calendula in tallow soothes hands cracked by winter work.",
         "make": [
           {
             "if": {
@@ -1394,7 +1394,7 @@
             "text": "You need dried herbs and tallow."
           },
           {
-            "text": "You warm the tallow gently with dried calendula, strain it, and pour it into the tin to set. {Friend} rubs some into their knuckles and sighs.",
+            "text": "You warm tallow gently with dried calendula, strain it, pour it to set. {Friend} rubs some into their knuckles.",
             "do": [
               {
                 "take": "dried_herbs"
@@ -1436,7 +1436,7 @@
         200
       ],
       "actions": {
-        "look": "A note pinned by the window: \"The rest of this cabinet belongs to the Health, Medicine and the Body part of the book.\" A blank page waits for it."
+        "look": "A note: \"The rest of this cabinet belongs to the Health, Medicine and the Body part of the book.\" A blank page waits."
       }
     },
     {
@@ -1454,7 +1454,7 @@
             "if": {
               "act": 3
             },
-            "text": "The little drawer. At the back, under the seed packets, a crayon drawing you didn't notice before."
+            "text": "At the back, under the seed packets, a crayon drawing."
           },
           "A little drawer under the window, its knob worn smooth."
         ],
@@ -1466,7 +1466,7 @@
             "text": "Empty now."
           },
           {
-            "text": "Inside, on a nest of old seed packets: a brass loupe on a faded ribbon. Engraved around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm, as if someone set it down a moment ago.",
+            "text": "A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
             "do": [
               {
                 "set": "gotLoupe"
@@ -1482,7 +1482,7 @@
             "if": {
               "act": 3
             },
-            "text": "You slide the drawing out from under the seed packets.",
+            "text": "You slide the drawing out.",
             "do": [
               {
                 "skill": "page_drawfigure"
@@ -1527,7 +1527,7 @@
   ],
   "friend": [
     {
-      "text": "\"Dry them in the shade with moving air. Sun takes the good out.\""
+      "text": "\"Dry them in shade and moving air. Sun takes the good out.\""
     },
     {
       "text": "\"Comfort and small hurts. For anything big, we get help.\""
@@ -1536,7 +1536,7 @@
       "if": {
         "notFlag": "gotLoupe"
       },
-      "text": "\"That little drawer. Yoshua wrote something about it in the letter: 'look closer.'\""
+      "text": "\"That little drawer. Yoshua's letter said: 'look closer.'\""
     }
   ],
   "ambient": [

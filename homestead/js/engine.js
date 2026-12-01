@@ -803,10 +803,12 @@ function evaluateEnd() {
 
 /* ---------------- save / load ---------------- */
 function save() {
-  try { localStorage.setItem(cfg().saveKey, JSON.stringify(G.S)); G.savedAt = Date.now(); } catch (e) { /* storage blocked */ }
+  try { localStorage.setItem(saveKeyName(), JSON.stringify(G.S)); G.savedAt = Date.now(); } catch (e) { /* storage blocked */ }
 }
+// the midway copy keeps its own save, apart from the full game's
+function saveKeyName() { return cfg().saveKey + (typeof window !== 'undefined' && window.HG_MIDSAVE ? '_midway' : ''); }
 function loadSave() {
-  try { const t = localStorage.getItem(cfg().saveKey); if (t) return JSON.parse(t); } catch (e) { /* storage blocked */ }
+  try { const t = localStorage.getItem(saveKeyName()); if (t) return JSON.parse(t); } catch (e) { /* storage blocked */ }
   return midwaySave();
 }
 // A build can carry a prepared mid-year save (window.HG_MIDSAVE), for playing from the middle of the year.

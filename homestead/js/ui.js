@@ -879,11 +879,11 @@ function renderTitle() {
   const lines = years ? ['A year has gone around.', 'The town is still quiet.', 'Someone has added stones to the cairns.'] : String(c.subtitle).split(/(?<=\.)\s+/);
   $('#title').innerHTML = `<div class="t-bg" aria-hidden="true">${art.pencil ? `<img src="${art.pencil}" alt="" decoding="async"><img class="t-ink" src="${art.color}" alt="" decoding="async">` : ''}</div>
     <div class="t-sun" aria-hidden="true"></div><div class="t-flies" aria-hidden="true">${flies}</div><div class="t-shade" aria-hidden="true"></div>
-    <div class="t-top"><p class="t-kicker">${years ? `Year ${years + 1}` : 'A story in six seasons'}</p><h1>${esc(c.title)}</h1>
+    <div class="t-top"><p class="t-kicker">A story in one year</p><h1>${esc(c.title)}</h1>
       <p class="t-lines">${lines.map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join(' ')}</p></div>
     <div class="t-bottom">
-      <button class="big t-go" id="b-start">${saved && saved.started ? 'Start again at the gate' : 'Walk up to the gate'}</button>
-      <div class="t-row">${saved && saved.started ? `<button class="t-link" id="b-continue">Continue · ${esc(phases()[Math.min(phases().length - 1, saved.season !== undefined ? saved.season : Math.floor(saved.tick / cfg().ticksPerPhase))])}</button>` : ''}<button class="t-link" id="b-help">How to play</button></div>
+      ${window.HG_MIDSAVE ? `<button class="big t-go" id="b-continue">Play from ${esc(phases()[Math.min(phases().length - 1, saved && saved.season !== undefined ? saved.season : 3)]).toLowerCase()}</button>` : `<button class="big t-go" id="b-start">${saved && saved.started ? 'Start again at the gate' : 'Walk up to the gate'}</button>`}
+      <div class="t-row">${window.HG_MIDSAVE ? '<button class="t-link" id="b-start">Start at the gate instead</button>' : ''}${saved && saved.started && !window.HG_MIDSAVE ? `<button class="t-link" id="b-continue">Continue · ${esc(phases()[Math.min(phases().length - 1, saved.season !== undefined ? saved.season : Math.floor(saved.tick / cfg().ticksPerPhase))])}</button>` : ''}<button class="t-link" id="b-help">How to play</button></div>
       <p class="t-fine">${esc(c.credit)}</p>
     </div>`;
   if (!TITLE.wired) {

@@ -56,7 +56,7 @@ note = "A tin matchbox. Empty. A note inside, in handwriting you almost recogniz
 prepend(m, 'look', {"if": {"flag": "yearTwo"}, "text": note, "do": [{"set": "readMatches"}]})
 prepend(m, 'open', {"if": {"flag": "yearTwo"}, "text": note, "do": [{"set": "readMatches"}]})
 cat = next(h for h in k['hotspots'] if h['id'] == 'cat')
-prepend(cat, 'look', {"if": {"all": [{"flag": "yearTwo"}, {"notFlag": "y2Cat"}]}, "text": "Moth opens one eye and looks at you a long moment, the way you'd look at someone who's been gone a while.", "do": [{"set": "y2Cat"}]})
+prepend(cat, 'look', {"if": {"all": [{"flag": "yearTwo"}, {"notFlag": "y2Cat"}]}, "text": "Bigu opens one eye and looks at you a long moment, the way you'd look at someone who's been gone a while.", "do": [{"set": "y2Cat"}]})
 put(k)
 
 g = room('gate')

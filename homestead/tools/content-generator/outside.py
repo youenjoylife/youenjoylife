@@ -1,7 +1,7 @@
 """Put the phone down: try it for real.
 
-The game exists to get you outside. When you learn one of the signature skills, a quiet
-card offers one small, safe, real thing to try (config `outside`). "I'll go try it" saves
+The game exists to get you outside. After about 25 minutes of play, or when you choose
+"Stop for now", a quiet card offers the newest skill you learned as one small, safe, real thing to try (config `outside`). "I'll go try it" saves
 and shows a calm screen until you're back; "Not now" is always there. Listen and Stay
 arriving (Act 3) invite the real practice: five minutes outside, no phone. After about
 25 minutes of play, the game suggests a break outside (`outsideBreak`).
@@ -36,5 +36,7 @@ cfg['outside'] = [
 ]
 cfg['outsideBreak'] = {"minutes": 25, "title": "The real one is outside",
   "text": "You've been on the homestead a while. The real ground, the real weather and the real light are just outside. Go stand in them for a minute. The homestead will be right here."}
+cfg['outsideStop'] = {"title": "The homestead will keep",
+  "text": "Your place is saved. Everything you started will be right here: the pile still working, the goats still chewing. Go and have your day."}
 save('config.json', cfg)
 print('outside:', len(cfg['outside']), 'tries')

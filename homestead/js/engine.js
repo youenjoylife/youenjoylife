@@ -183,9 +183,19 @@ function wallYou() {
   Object.keys(D).forEach((k) => { if (seen.has(k)) out.push(D[k]); });
   return out.slice(0, 5).join('; ');
 }
+/* Before anyone has come to the homestead, lines about a companion fall away: "You and {friend}
+   turn it" becomes "You turn it", and a sentence that only {Friend} is in is left out. */
+function alone(t) {
+  if (!/\{friend\}/i.test(t) || (G.S && G.S.friend)) return t;
+  t = t.replace(/\bYou and \{friend\}/g, 'You').replace(/\byou and \{friend\}/g, 'you').replace(/\{Friend\} and you\b/g, 'You').replace(/ with \{friend\}/g, '').replace(/,? \{friend\} on the harmony/g, '');
+  if (!/\{friend\}/i.test(t)) return t;
+  const parts = t.split(/(?<=[.!?]["”]?)\s+/);
+  const kept = parts.filter((p) => !/\{friend\}/i.test(p));
+  return kept.join(' ');
+}
 function fill(t) {
   if (!t) return t;
-  return String(t)
+  return alone(String(t))
     .replace(/\{wallYou\}/g, () => wallYou())
     .replace(/\{lastFriend\}/g, () => lastYear('friend'))
     .replace(/\{lastDeed\}/g, () => lastYear('deed'))
@@ -232,6 +242,7 @@ function test(c) {
       case 'friend': ok = ((!!S.friend && !S.flags.friendAway) || !!S.flags.helpers) === !!v; break;
       case 'phase': ok = phaseIndex() >= phaseIdx(v); break;
       case 'before': ok = phaseIndex() < phaseIdx(v); break;
+      case 'landSkills': ok = G.S.skills.filter((k) => ['book', 'general', 'teaching'].includes((G.C.skills[k] || {}).source)).length >= v; break;
       case 'phaseIs': ok = arr(v).some((p) => phaseIndex() === phaseIdx(p)); break;
       case 'count': ok = OPS[v[1]](S.counts[v[0]] || 0, v[2]); break;
       case 'meter': ok = OPS[v[1]](S.meters[v[0]] || 0, v[2]); break;
@@ -296,6 +307,7 @@ function apply(k, v) {
     case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
+    case 'companion': if (!G.S.friend) G.S.friend = v; break;
     case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else { G.S.flags.askName = true; G.ui.overlay = { kind: 'name' }; } break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;
@@ -344,6 +356,12 @@ function checkSeason() {
   const t = (cfg().phaseText || [])[S.season];
   say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
   if (typeof sfx === 'function') sfx('phase');
+  // the people who came keep the place running while you learn
+  const help = (cfg().community || []).filter((h) => test(h.if));
+  if (help.length && S.season < phases().length - 1) {
+    say(`<span class="dim">While you were learning, the others kept the place running.</span> ${help.map((h) => h.text).join(' ')}`);
+    help.forEach((h) => Object.entries(h.meters || {}).forEach(([m, d]) => meter(m, d)));
+  }
 }
 
 /* ---------------- evolution: the five Acts ---------------- */
@@ -538,7 +556,7 @@ function ref(n) {
   if (G.S && G.S.friend && n.startsWith(G.S.friend)) return n;
   if (/^(Every|Your|My|Our|Their|His|Her)\b/.test(n)) return n.toLowerCase();
   if (/^The /.test(n)) return 'the ' + n.slice(4);
-  if (/^(Inside|Juniper|Bramble|Moth|Delia|Hal|Yoshua|Aja|Amiya)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
+  if (/^(Inside|Juniper|Bramble|Bigu|Delia|Hal|Yoshua|Aja|Amiya)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
   return 'the ' + n.toLowerCase();
 }
 function refIn(t, key, n) {
@@ -557,15 +575,21 @@ function outsideOn() {
   try { if (localStorage.getItem('hg_outside') === '0') return false; } catch (e) { /* storage blocked */ }
   return !navigator.webdriver || window.HG_OUTSIDE;
 }
-function offerOutside() {
-  if (!outsideOn()) return;
-  const S = G.S; const seen = (S.outside = S.outside || {});
-  const due = (cfg().outside || []).find((o) => !seen[o.id] && ((o.skill && S.skills.includes(o.skill)) || (o.flag && S.flags[o.flag]) || (o.act && (S.act || 1) >= o.act)));
-  if (due) { seen[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id }; return; }
+function outsidePending() {
+  const S = G.S; const seen = S.outside || {};
+  return (cfg().outside || []).filter((o) => !seen[o.id] && ((o.skill && S.skills.includes(o.skill)) || (o.flag && S.flags[o.flag]) || (o.act && (S.act || 1) >= o.act)));
+}
+// only after a good long stretch of play (or when you stop for now): the newest thing you learned, to try for real
+function offerOutside(stopping) {
+  if (!outsideOn() && !stopping) return;
   const br = cfg().outsideBreak; if (!br) return;
   G.sessionStart = G.sessionStart || Date.now();
   const since = Date.now() - Math.max(G.sessionStart, G.lastOutside || 0);
-  if (since >= br.minutes * 60000) { G.lastOutside = Date.now(); G.ui.overlay = { kind: 'outside', id: 'break' }; }
+  if (!stopping && since < br.minutes * 60000) return;
+  G.lastOutside = Date.now();
+  const due = outsidePending().pop();
+  if (due) { (G.S.outside = G.S.outside || {})[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id, stopping: !!stopping }; }
+  else G.ui.overlay = { kind: 'outside', id: 'break', stopping: !!stopping };
 }
 function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)

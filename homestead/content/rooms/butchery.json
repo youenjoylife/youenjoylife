@@ -466,7 +466,7 @@
             "if": {
               "friend": false
             },
-            "text": "You need {friend}. Hoisting takes two."
+            "text": "Hoisting takes two. Not alone."
           }
         ],
         "take": {
@@ -528,7 +528,7 @@
             "if": {
               "friend": false
             },
-            "text": "Hanging a carcass takes two."
+            "text": "Hanging a carcass takes two. Not alone."
           },
           {
             "text": "",

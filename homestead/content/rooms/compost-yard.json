@@ -1177,13 +1177,6 @@
           },
           {
             "with": "pitchfork",
-            "if": {
-              "friend": false
-            },
-            "text": "Moving a whole pile takes two."
-          },
-          {
-            "with": "pitchfork",
             "text": "You and {friend} fork the pile into the hot bay, fluffing as you go. It settles with a sigh. Soon it'll steam.",
             "do": [
               {
@@ -1413,13 +1406,6 @@
               "notFlag": "hotPile"
             },
             "text": "Nothing in the hot bay to turn.",
-            "with": "pitchfork"
-          },
-          {
-            "if": {
-              "friend": false
-            },
-            "text": "Heavy, steaming, stubborn. Turning takes two.",
             "with": "pitchfork"
           },
           {

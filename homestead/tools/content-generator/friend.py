@@ -85,27 +85,6 @@ E = [
      "{Friend} puts a hot cup in your hands and sits with you on the step until it's empty. Some days are like that.",
      [{"meter": {"spirit": 2}}]),
   # the quiet clues
-  ev('gh_names', [{"marked": "milkedAt"}],
-     "\"Good girl, Juniper. Don't be like that, Bramble.\" Later, carrying the pail, you wonder who told {friend} their names.",
-     [G()], 'barn'),
-  ev('gh_bowl', [{"flag": "stoveLit"}, {"marked": "milkedAt"}],
-     "Two bowls. {Friend} ate on the road, they say. In the morning the second bowl is still full. Even Moth hasn't touched it.",
-     [G()], 'kitchen'),
-  ev('gh_prints', [{"phase": "Early Summer"}, {"flag": "gh_bowlSeen"}],
-     "Dew on the grass. You came from the barn side by side, but there's one line of footprints. Yours. \"I walk light,\" says {friend}, and laughs.",
-     [G(), {"ripple": {"text": "You noticed only one set of footprints in the dew, and laughed it off.", "thread": "friend"}}], 'land'),
-  ev('gh_breath', [{"phase": "Early Fall"}],
-     "The first cold morning. Your breath smokes. {Friend}'s doesn't. The light's strange this early, you decide.",
-     [G()], 'land'),
-  ev('gh_drawing', [{"flag": "sawYourself"}],
-     "Beside Amiya's drawing of you, one more figure, holding your hand. Everything on the wall is colored in. That one never was.",
-     [G()], 'underhill'),
-  {"id": "gh_ask", "tag": TAG, "if": {"all": [F, {"count": ["ghost", ">=", 3]}, {"phase": "Early Fall"}]},
-   "text": "{Friend} laughs at something Moth did, and you watch them the way you'd watch a deer at the edge of a field: very still, so it won't go.",
-   "do": [{"choice": {"prompt": "Who is {friend}, really?", "options": [
-     {"text": "My best friend. That's all, and that's everything.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "trust", "you": "My best friend. That's all, and that's everything."}}]}]},
-     {"text": "I'm not sure. I'm not sure it matters.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "open", "you": "I'm not sure. I'm not sure it matters."}}]}]},
-     {"text": "I don't want to know. I want them to stay.", "then": [{"text": "", "do": [{"believe": {"who": "{Friend}", "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.", "stance": "doubt", "you": "I don't want to know. I want them to stay."}}]}]}]}}]},
   # light stakes, from the book's pages
   {"id": "rk_chinook", "tag": TAG, "room": "fire", "if": {"all": [{"flag": "fireMade"}, {"any": [{"phase": "Late Summer"}, {"phase": "Early Fall"}]}]},
    "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, toward the woodpile.",
@@ -131,7 +110,5 @@ E = [
 ids = {e['id'] for e in E}
 cfg['events'] = [e for e in cfg['events'] if e.get('tag') != TAG and e['id'] not in ids] + E
 # the prints clue waits for the bowl clue
-for e in cfg['events']:
-    if e['id'] == 'gh_bowl': e['do'] = [d for d in e['do'] if d != {"set": "gh_bowlSeen"}] + [{"set": "gh_bowlSeen"}]
 save('config.json', cfg)
 print('friend: nudges for', sum(len(v) for v in NUDGE.values()), 'steps;', len(E), 'events')

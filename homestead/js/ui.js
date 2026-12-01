@@ -326,7 +326,7 @@ function render() {
 
   // friend
   $('#friend').hidden = !S.friend;
-  if (S.friend) $('#friend').innerHTML = `${friendFace()}<span><b>${esc(S.friend)}</b><em>${S.flags.friendAway ? 'Away in town' : 'Your best friend'}</em></span>`;
+  if (S.friend) $('#friend').innerHTML = `${friendFace()}<span><b>${esc(S.friend)}</b><em>${S.flags.friendAway ? 'Away in town' : 'Working beside you'}</em></span>`;
   $('#friend').classList.toggle('away', !!S.flags.friendAway);
 
   // meters + season clock
@@ -841,6 +841,7 @@ function renderOverlay() {
       <button class="big" id="b-load">Load last save</button>
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
+      <button class="big" id="b-stop">Stop for now</button>
       <button class="big ghost" id="b-outside">Go-outside prompts: ${outsideOn() ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
       <button class="big ghost" id="b-typed">Text pace: ${PACE_NAMES[TYPE.pace] || 'gentle'}</button>
@@ -848,9 +849,9 @@ function renderOverlay() {
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
   } else if (o.kind === 'outside') {
-    const t = o.id === 'break' ? c.outsideBreak : (c.outside || []).find((x) => x.id === o.id);
-    ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">Try it for real</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
-      <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">I'll go try it</button><button class="big ghost" data-close>Not now</button></div></div>`;
+    const t = o.id === 'break' ? (o.stopping ? c.outsideStop : c.outsideBreak) : (c.outside || []).find((x) => x.id === o.id);
+    ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
+      <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">${o.id === 'break' ? 'Go outside' : "I'll go try it"}</button>${o.stopping ? '<button class="big ghost" id="b-go-out" data-oid="break">Just stop for now</button>' : '<button class="big ghost" data-close>Not now</button>'}</div></div>`;
   } else if (o.kind === 'away') {
     ov.innerHTML = `<div class="away"><p class="away-1">Go on.</p><p class="away-2">The homestead will be right here.</p><button class="w-again" id="b-back" data-oid="${esc(o.id)}">I'm back</button></div>`;
   } else if (o.kind === 'help') {
@@ -932,6 +933,7 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-stop') { save(); G.ui.overlay = null; offerOutside(true); return renderOverlay(); }
     if (id === 'b-go-out') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = 'going'; save(); G.ui.overlay = { kind: 'away', id: t.dataset.oid }; return renderOverlay(); }
     if (id === 'b-back') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = new Date().toISOString().slice(0, 10); G.lastOutside = Date.now(); G.ui.overlay = null; begin(); say('<i>Welcome back. How was it out there?</i>'); save(); return finish(); }
     if (id === 'b-outside') { try { localStorage.setItem('hg_outside', outsideOn() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }

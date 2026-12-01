@@ -926,6 +926,106 @@
     {
       "tag": "unfold",
       "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
+    },
+    {
+      "tag": "community",
+      "if": {
+        "flag": "wendallHere"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 1330,
+          "y": 985,
+          "s": 0.95,
+          "seed": 11,
+          "coat": "#6a5a44",
+          "hat": "cap",
+          "beard": true,
+          "hair": "#d8d0c0"
+        }
+      ]
+    },
+    {
+      "tag": "community",
+      "if": {
+        "flag": "riverasStay"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 1010,
+          "y": 990,
+          "s": 0.92,
+          "seed": 21,
+          "coat": "#8a4a3a",
+          "hairStyle": "long",
+          "hair": "#3a2418"
+        }
+      ]
+    },
+    {
+      "tag": "community",
+      "if": {
+        "flag": "riverasStay"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 1110,
+          "y": 995,
+          "s": 0.62,
+          "seed": 33,
+          "coat": "#3a6a8a",
+          "hair": "#2a1a10"
+        }
+      ]
+    },
+    {
+      "tag": "community",
+      "if": {
+        "flag": "berryHere"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 760,
+          "y": 985,
+          "s": 0.9,
+          "seed": 44,
+          "coat": "#7a8a4a",
+          "hat": "brim",
+          "hairStyle": "long",
+          "hair": "#8a5a2a"
+        }
+      ]
+    },
+    {
+      "tag": "community",
+      "if": {
+        "phaseIs": [
+          "Early Summer"
+        ]
+      },
+      "brush": "cat",
+      "x": 620,
+      "y": 965,
+      "s": 0.8,
+      "color": "#8a8a90"
+    },
+    {
+      "tag": "community",
+      "if": {
+        "phaseIs": [
+          "High Summer",
+          "Late Summer"
+        ]
+      },
+      "brush": "cat",
+      "x": 215,
+      "y": 470,
+      "s": 0.8,
+      "color": "#8a8a90"
     }
   ],
   "hotspots": [
@@ -1136,7 +1236,7 @@
             "if": {
               "friend": false
             },
-            "text": "A cistern takes two: one down the ladder, one hauling up."
+            "text": "A cistern takes two: one down the ladder, one hauling up. Not alone."
           },
           {
             "text": "You and {friend} bail it, scrub it and patch the lid tight. It refills clean from the hill pipe.",
@@ -1675,6 +1775,255 @@
         ]
       },
       "tag": "move"
+    },
+    {
+      "tag": "community",
+      "id": "wendall",
+      "name": "Wendall",
+      "rect": [
+        1269,
+        770,
+        123,
+        220
+      ],
+      "if": {
+        "flag": "wendallHere"
+      },
+      "actions": {
+        "look": "Wendall, white in his beard, sawdust in the white. His van sits by the woodpile, and beside it a little cabin of scrap boards and cob is growing a wall a week.",
+        "speak": [
+          {
+            "text": "\"Built houses for forty years,\" Wendall says. \"Took me thirty-nine to learn a house is mostly the people in it.\"",
+            "if": {
+              "before": "High Summer"
+            }
+          },
+          {
+            "text": "\"Your walls are good. Cob remembers the hands that made it.\" He knocks on yours, gently. \"So do you, if you let it.\"",
+            "if": {
+              "before": "Early Fall"
+            }
+          },
+          {
+            "text": "\"Every house I ever built, I thought I was keeping the weather out,\" Wendall says. \"Turns out I was making a place to sit still in it.\""
+          }
+        ],
+        "take": "Wendall laughs. \"I'm not something you carry.\""
+      }
+    },
+    {
+      "tag": "community",
+      "id": "jeda",
+      "name": "Jeda",
+      "rect": [
+        951,
+        770,
+        119,
+        220
+      ],
+      "if": {
+        "flag": "riverasStay"
+      },
+      "actions": {
+        "look": "Jeda, sleeves rolled, flour to the elbows. She runs the kitchen now as if she always has, and the long table is full every night.",
+        "speak": [
+          {
+            "text": "\"Oli hasn't laughed like that since the lights went out,\" Jeda says, watching him chase a hen. \"Maybe since before.\"",
+            "if": {
+              "before": "High Summer"
+            }
+          },
+          {
+            "text": "\"I used to be afraid of running out. Of everything,\" Jeda says. \"Now I make bread, and it's gone by supper, and I make more.\"",
+            "if": {
+              "before": "Early Fall"
+            }
+          },
+          {
+            "text": "\"Strange thing,\" Jeda says. \"The end of the world was the first time I stopped waiting for my life to start.\""
+          }
+        ],
+        "take": "Jeda laughs. \"I'm not something you carry.\""
+      }
+    },
+    {
+      "tag": "community",
+      "id": "oli",
+      "name": "Oli",
+      "rect": [
+        1070,
+        790,
+        80,
+        204
+      ],
+      "if": {
+        "flag": "riverasStay"
+      },
+      "actions": {
+        "look": "Oli, nine, all knees and questions, with a hen tucked under one arm like a football.",
+        "speak": [
+          {
+            "text": "\"Juniper likes me better than you,\" Oli says. He's right.",
+            "if": {
+              "before": "High Summer"
+            }
+          },
+          {
+            "text": "\"Bigu talks to me,\" Oli says. \"Not with words. She mostly says sit down.\"",
+            "if": {
+              "before": "Early Fall"
+            }
+          },
+          {
+            "text": "\"Do you think the family can see us?\" Oli doesn't wait for an answer. \"I think they're right here. Just sideways.\""
+          }
+        ],
+        "take": "Oli laughs. \"I'm not something you carry.\""
+      }
+    },
+    {
+      "tag": "community",
+      "id": "berry",
+      "name": "Berry",
+      "rect": [
+        702,
+        770,
+        117,
+        220
+      ],
+      "if": {
+        "flag": "berryHere"
+      },
+      "actions": {
+        "look": "Berry, a seed bag on one hip, dirt in the lines of both hands, humming something you almost know.",
+        "speak": [
+          {
+            "text": "\"Every seed is a whole plant, folded up and waiting,\" Berry says. \"So is everybody.\"",
+            "if": {
+              "before": "Late Summer"
+            }
+          },
+          {
+            "text": "Berry bumps your shoulder with theirs. \"You don't have to hold it all. That's the whole trick.\"",
+            "if": {
+              "before": "Early Fall"
+            }
+          },
+          {
+            "text": "Berry presses a paper packet into your hand: seed from your own tomatoes. \"For whoever comes next,\" they say. \"Maybe that's us.\""
+          }
+        ],
+        "take": "Berry laughs. \"I'm not something you carry.\""
+      }
+    },
+    {
+      "tag": "community",
+      "id": "bigu_sun",
+      "name": "Bigu",
+      "rect": [
+        560,
+        925,
+        120,
+        70
+      ],
+      "if": {
+        "phaseIs": [
+          "Early Summer"
+        ]
+      },
+      "actions": {
+        "look": "Bigu, the family's gray cat, sitting in a patch of sun in the middle of the path, as if the sun had been put there for her.",
+        "speak": [
+          {
+            "if": {
+              "notFlag": "biguAsked"
+            },
+            "text": "\"What do you know, Bigu?\" She closes her eyes, slowly. It feels like an answer.",
+            "do": [
+              {
+                "set": "biguAsked"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Bigu looks at you as if you've said something obvious, and goes back to the sun."
+          }
+        ],
+        "stay": {
+          "text": "You sit down beside Bigu. Neither of you does anything at all. It's the best ten minutes of the week.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            },
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "take": "Bigu becomes liquid and pours out of your arms. Some things aren't for holding."
+      }
+    },
+    {
+      "tag": "community",
+      "id": "bigu_wood",
+      "name": "Bigu",
+      "rect": [
+        155,
+        430,
+        120,
+        70
+      ],
+      "if": {
+        "phaseIs": [
+          "High Summer",
+          "Late Summer"
+        ]
+      },
+      "actions": {
+        "look": "Bigu on top of the woodpile, eyes half closed, watching everything and holding none of it.",
+        "speak": [
+          {
+            "if": {
+              "notFlag": "biguAsked"
+            },
+            "text": "\"What do you know, Bigu?\" She closes her eyes, slowly. It feels like an answer.",
+            "do": [
+              {
+                "set": "biguAsked"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Bigu looks at you as if you've said something obvious, and goes back to the sun."
+          }
+        ],
+        "stay": {
+          "text": "You sit down beside Bigu. Neither of you does anything at all. It's the best ten minutes of the week.",
+          "do": [
+            {
+              "meter": {
+                "spirit": 1
+              }
+            },
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "take": "Bigu becomes liquid and pours out of your arms. Some things aren't for holding."
+      }
     }
   ],
   "exits": [

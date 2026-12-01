@@ -71,7 +71,7 @@
     "flagLabels": {
       "winterFireLaid": "A winter fire laid in the cookstove"
     },
-    "friend": true
+    "friend": false
   },
   "bonusEndings": [
     {
@@ -1680,7 +1680,10 @@
       "if": {
         "all": [
           {
-            "phase": "High Summer"
+            "landSkills": 12
+          },
+          {
+            "flag": "barnAwake"
           },
           {
             "notFlag": "riverasDone"
@@ -1688,7 +1691,7 @@
         ]
       },
       "room": "land",
-      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Ana Rivera and her son Mateo, walking out of town. \"Water,\" Ana says. \"Directions. Maybe work.\" Mateo looks at the goats like they're the first good thing in weeks.",
+      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Jeda and her son Oli, walking out of town. \"Water,\" Jeda says. \"Directions. Maybe work.\" Oli looks at the goats like they're the first good thing in weeks.",
       "do": [
         {
           "set": "riverasArrived"
@@ -1701,7 +1704,7 @@
                 "text": "\"There's work here and there's room. Stay.\"",
                 "then": [
                   {
-                    "text": "Ana's face does something complicated, then settles. Four at the long table that night; Moth chooses Mateo's lap. Two more hands. Two more mouths.",
+                    "text": "Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
                     "do": [
                       {
                         "set": [
@@ -1718,6 +1721,9 @@
                       },
                       {
                         "skill": "hospitality"
+                      },
+                      {
+                        "companion": "Jeda"
                       }
                     ]
                   }
@@ -1727,7 +1733,7 @@
                 "text": "\"Let us fill your pack. Food, water, and a good map.\"",
                 "then": [
                   {
-                    "text": "Beans, a loaf, dried berries, and a map to the valley farms. Ana squeezes your hand. \"We'll remember this place.\"",
+                    "text": "Beans, a loaf, dried berries, and a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
                     "do": [
                       {
                         "set": [
@@ -1752,7 +1758,7 @@
                 "text": "\"I'm sorry. We can't feed anyone else this year.\"",
                 "then": [
                   {
-                    "text": "Ana nods like she expected it. Mateo looks back at the goats once. The quiet afterward is a different kind of quiet.",
+                    "text": "Jeda nods like she expected it. Oli looks back at the goats once. The quiet afterward is a different kind of quiet.",
                     "do": [
                       {
                         "set": [
@@ -1786,7 +1792,7 @@
           }
         ]
       },
-      "text": "Ana knows potatoes; Mateo runs the hens. The harvest goes twice as fast.",
+      "text": "Jeda knows potatoes; Oli runs the hens. The harvest goes twice as fast.",
       "do": [
         {
           "meter": {
@@ -1809,7 +1815,7 @@
           }
         ]
       },
-      "text": "A wagon: Ana and Mateo, sunburned and grinning, with salt and onions. \"We said we'd remember.\"",
+      "text": "A wagon: Jeda and Oli, sunburned and grinning, with salt and onions. \"We said we'd remember.\"",
       "do": [
         {
           "give": "salt"
@@ -2161,7 +2167,7 @@
           }
         ]
       },
-      "text": "You dream of a child on the hill, drawing you in crayon. In the morning there's crayon dust on the sill. Moth sits in it.",
+      "text": "You dream of a child on the hill, drawing you in crayon. In the morning there's crayon dust on the sill. Bigu sits in it.",
       "do": [
         {
           "evo": 1
@@ -5067,7 +5073,7 @@
           }
         ]
       },
-      "text": "The stove ticks and settles. You sleep in its warmth, Moth against your leg.<br><br><span class=\"found\">✦</span> You wake to color: red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, orange. Outside, the barn has gone red. The goats are calling. And on Gate Road, someone is walking up.",
+      "text": "The stove ticks and settles. You sleep in its warmth, Bigu against your leg.<br><br><span class=\"found\">✦</span> You wake to color: red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, orange. Outside, the barn has gone red. The goats are calling.",
       "do": [
         {
           "set": "dawnDone"
@@ -5082,9 +5088,6 @@
           "meter": {
             "spirit": 1
           }
-        },
-        {
-          "nameFriend": true
         }
       ]
     },
@@ -5786,226 +5789,6 @@
       ]
     },
     {
-      "id": "gh_names",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "marked": "milkedAt"
-          }
-        ]
-      },
-      "text": "\"Good girl, Juniper. Don't be like that, Bramble.\" Later, carrying the pail, you wonder who told {friend} their names.",
-      "do": [
-        {
-          "inc": "ghost"
-        }
-      ],
-      "room": "barn"
-    },
-    {
-      "id": "gh_bowl",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "flag": "stoveLit"
-          },
-          {
-            "marked": "milkedAt"
-          }
-        ]
-      },
-      "text": "Two bowls. {Friend} ate on the road, they say. In the morning the second bowl is still full. Even Moth hasn't touched it.",
-      "do": [
-        {
-          "inc": "ghost"
-        },
-        {
-          "set": "gh_bowlSeen"
-        }
-      ],
-      "room": "kitchen"
-    },
-    {
-      "id": "gh_prints",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "phase": "Early Summer"
-          },
-          {
-            "flag": "gh_bowlSeen"
-          }
-        ]
-      },
-      "text": "Dew on the grass. You came from the barn side by side, but there's one line of footprints. Yours. \"I walk light,\" says {friend}, and laughs.",
-      "do": [
-        {
-          "inc": "ghost"
-        },
-        {
-          "ripple": {
-            "text": "You noticed only one set of footprints in the dew, and laughed it off.",
-            "thread": "friend"
-          }
-        }
-      ],
-      "room": "land"
-    },
-    {
-      "id": "gh_breath",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "phase": "Early Fall"
-          }
-        ]
-      },
-      "text": "The first cold morning. Your breath smokes. {Friend}'s doesn't. The light's strange this early, you decide.",
-      "do": [
-        {
-          "inc": "ghost"
-        }
-      ],
-      "room": "land"
-    },
-    {
-      "id": "gh_drawing",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "flag": "sawYourself"
-          }
-        ]
-      },
-      "text": "Beside Amiya's drawing of you, one more figure, holding your hand. Everything on the wall is colored in. That one never was.",
-      "do": [
-        {
-          "inc": "ghost"
-        }
-      ],
-      "room": "underhill"
-    },
-    {
-      "id": "gh_ask",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "count": [
-              "ghost",
-              ">=",
-              3
-            ]
-          },
-          {
-            "phase": "Early Fall"
-          }
-        ]
-      },
-      "text": "{Friend} laughs at something Moth did, and you watch them the way you'd watch a deer at the edge of a field: very still, so it won't go.",
-      "do": [
-        {
-          "choice": {
-            "prompt": "Who is {friend}, really?",
-            "options": [
-              {
-                "text": "My best friend. That's all, and that's everything.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "{Friend}",
-                          "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.",
-                          "stance": "trust",
-                          "you": "My best friend. That's all, and that's everything."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "I'm not sure. I'm not sure it matters.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "{Friend}",
-                          "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.",
-                          "stance": "open",
-                          "you": "I'm not sure. I'm not sure it matters."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "I don't want to know. I want them to stay.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "{Friend}",
-                          "held": "One set of footprints. Breath that didn't fog. A figure Amiya never colored in.",
-                          "stance": "doubt",
-                          "you": "I don't want to know. I want them to stay."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
       "id": "rk_chinook",
       "tag": "friend",
       "room": "fire",
@@ -6254,6 +6037,240 @@
         },
         {
           "set": "frostCame"
+        }
+      ]
+    },
+    {
+      "id": "wendallArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 7
+          },
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "notFlag": "wendallHere"
+          }
+        ]
+      },
+      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Wendall waits, cap in his hands.",
+            "options": [
+              {
+                "text": "\"Stay as long as you like.\"",
+                "then": [
+                  {
+                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"One night. Then we'll see.\"",
+                "then": [
+                  {
+                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jedaReturns",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "riverasHelped"
+              },
+              {
+                "flag": "riverasTurned"
+              }
+            ]
+          },
+          {
+            "notFlag": "riverasStay"
+          },
+          {
+            "landSkills": 18
+          }
+        ]
+      },
+      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
+            "options": [
+              {
+                "text": "\"Stay. There's room now.\"",
+                "then": [
+                  {
+                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+                    "do": [
+                      {
+                        "set": [
+                          "riverasStay",
+                          "helpers"
+                        ]
+                      },
+                      {
+                        "companion": "Jeda"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"I'm sorry. Not this year either.\"",
+                "then": [
+                  {
+                    "text": "Jeda nods. This time she doesn't look back.",
+                    "do": [
+                      {
+                        "meter": {
+                          "spirit": -2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "berryArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 17
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "berryHere"
+          }
+        ]
+      },
+      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
+      "do": [
+        {
+          "set": "berryHere"
+        },
+        {
+          "companion": "Berry"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "aja1",
+      "tag": "community",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
+      "do": [
+        {
+          "set": "ajaClue1"
+        }
+      ]
+    },
+    {
+      "id": "aja2",
+      "tag": "community",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue1"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "Tucked in the seed shelf, a note in Aja's round, looping hand: <i>\"Squash by the gate next year, where the baby can watch them climb.\"</i>",
+      "do": [
+        {
+          "set": "ajaClue2"
+        }
+      ]
+    },
+    {
+      "id": "aja3",
+      "tag": "community",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue2"
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "text": "Scratched into a log bench in Amiya's capitals: <b>PAPA MAMA ME AND BABY</b>. Four stick figures holding hands. The smallest is drawn inside Mama's circle.",
+      "do": [
+        {
+          "set": "ajaClue3"
         }
       ]
     }
@@ -6575,13 +6592,13 @@
     "<b>You begin at the gate</b>, at the end of a long walk up from the empty town. Look, touch, and listen. The homestead shows itself to people who pay attention.",
     "<b>Pick a verb, then a thing.</b> Tap a verb, then something in the scene or your pack.",
     "<b>Zoom</b> by pinching, or with + and −. Drag to look around. Double-tap or double-click to jump in or out.",
-    "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on your friend to share it.",
+    "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on someone to share it.",
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
-    "<b>Your pack holds 16 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
-    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with Food Stores, Water and Warmth put by, a winter fire laid, and your best friend.",
-    "<b>The Quest</b> button shows your chapters. People will arrive, and what you decide changes the ending. There are seven endings.",
+    "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
+    "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
+    "<b>The Quest</b> button shows what the season asks and the notes the family left. What you decide changes what happens.",
     "<b>The Keeper's Loupe</b> is hidden in the house. Use it on something alive (hot compost, kraut, starter, raw milk, garden soil) to shrink down inside.",
-    "<b>Speak to your best friend</b> anywhere. They know things, hand you things, and some jobs take two.",
+    "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Speak to whoever's working beside you; they notice things.",
     "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
     "The game saves when you enter a new place, or from the Menu. If you die, you return to your last save.",
     "<b>Sound:</b> soft strings and the sounds of each place. Toggle music and sounds from the Menu.",
@@ -7025,24 +7042,14 @@
       "done": {
         "marked": "milkedAt"
       },
-      "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color.",
+      "doneText": "Warm milk in the pail, Juniper's flank warm against your cheek, and the barn came into color.",
       "steps": [
-        {
-          "t": "Someone is coming up the road",
-          "done": {
-            "friend": true
-          },
-          "nudge": "\"Someone's on the road.\""
-        },
         {
           "t": "Go to the barn",
           "done": {
             "seen": "barn"
           },
-          "nudge": [
-            "\"Hear that?\"",
-            "\"The goats. The barn.\""
-          ]
+          "nudge": "\"Someone's on the road.\""
         },
         {
           "t": "Take the pail from its hook",
@@ -7060,12 +7067,12 @@
             "seen": "barn"
           },
           "nudge": [
-            "\"You'll want something to carry it in.\"",
-            "\"The pail, on its hook.\""
+            "\"Hear that?\"",
+            "\"The goats. The barn.\""
           ]
         },
         {
-          "t": "Milk at the stand, two of you together",
+          "t": "Milk at the stand",
           "done": {
             "marked": "milkedAt"
           },
@@ -7080,8 +7087,8 @@
             ]
           },
           "nudge": [
-            "\"She's done this a thousand times. You haven't.\"",
-            "\"Up on the stand with a little grain, and just start.\""
+            "\"You'll want something to carry it in.\"",
+            "\"The pail, on its hook.\""
           ]
         }
       ]
@@ -7433,7 +7440,7 @@
     },
     {
       "title": "VI. Strangers at the Gate",
-      "text": "Ana and Mateo Rivera, walking out of town.",
+      "text": "Jeda and her son Oli, walking out of town.",
       "show": {
         "flag": "riverasArrived"
       },
@@ -7613,7 +7620,7 @@
         "The circle turns inside out.",
         "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
         "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
-        "A hand in yours, or the memory of one.",
+        "Every hand that ever helped, or the memory of them.",
         "And then nothing you have words for."
       ],
       "white": true,
@@ -9888,7 +9895,7 @@
         }
       ],
       "text": [
-        "First snow, and smoke from two chimneys. Ana has claimed the craft room. Mateo has named every hen, twice. The long table is full.",
+        "First snow, and smoke from two chimneys. Jeda has claimed the craft room. Oli has named every hen, twice. The long table is full.",
         "You put by more than you could alone. Down the valley they say there's a place up the hill where nobody gets turned away."
       ]
     },
@@ -12181,19 +12188,19 @@
       "if": {
         "flag": "riverasStay"
       },
-      "text": "<b>Ana and Mateo</b> stayed. By spring Mateo milks faster than you, and Ana has opinions about the compost."
+      "text": "<b>Jeda and Oli</b> stayed. By spring Oli milks faster than you, and Jeda has opinions about the compost."
     },
     {
       "if": {
         "flag": "riverasHelped"
       },
-      "text": "<b>Ana and Mateo</b> found work at a valley farm. Mateo always asks after the goats."
+      "text": "<b>Jeda and Oli</b> found work at a valley farm. Oli always asks after the goats."
     },
     {
       "if": {
         "flag": "riverasTurned"
       },
-      "text": "<b>Ana and Mateo</b> went on down the road. You never learned where."
+      "text": "<b>Jeda and Oli</b> went on down the road. You never learned where."
     },
     {
       "if": {
@@ -12215,7 +12222,7 @@
     },
     {
       "if": {},
-      "text": "<b>Juniper and Bramble</b> are unimpressed by snow. <b>Moth</b> takes personal credit for the year."
+      "text": "<b>Juniper and Bramble</b> are unimpressed by snow. <b>Bigu</b> takes personal credit for the year."
     }
   ],
   "acts": [
@@ -12406,5 +12413,47 @@
     "minutes": 25,
     "title": "The real one is outside",
     "text": "You've been on the homestead a while. The real ground, the real weather and the real light are just outside. Go stand in them for a minute. The homestead will be right here."
+  },
+  "community": [
+    {
+      "if": {
+        "flag": "wendallHere"
+      },
+      "meters": {
+        "warmth": 1
+      },
+      "text": "Wendall kept the woodpile growing and patched the walls."
+    },
+    {
+      "if": {
+        "flag": "riverasStay"
+      },
+      "meters": {
+        "food": 1
+      },
+      "text": "Jeda kept the kitchen going: bread, beans, something in a crock."
+    },
+    {
+      "if": {
+        "flag": "riverasStay"
+      },
+      "meters": {
+        "water": 1
+      },
+      "text": "Oli hauled water every morning without being asked."
+    },
+    {
+      "if": {
+        "flag": "berryHere"
+      },
+      "meters": {
+        "food": 1
+      },
+      "text": "Berry's beds are heavy with things you didn't plant."
+    }
+  ],
+  "outsideStop": {
+    "title": "The homestead will keep",
+    "text": "Your place is saved. Everything you started will be right here: the pile still working, the goats still chewing. Go and have your day."
   }
 }

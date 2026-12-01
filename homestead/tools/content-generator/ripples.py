@@ -216,18 +216,18 @@ sk.update({
  "crows": {"part": "The Animals", "title": "Crows remember", "source": "general", "text": [
    "Crows pull up sprouting seed, but they also eat enormous numbers of grasshoppers, grubs and cutworms.",
    "Researchers have shown crows recognize individual human faces, remember people who threatened them for years, and teach other crows to scold those people.",
-   "Crows are a regulated species. Check the law before you ever shoot one. Netting or covering seed rows until the sprouts are a few inches tall works better than any scarecrow."]},
+   "Don't shoot at them; they'll remember, and so will their grandchildren. Netting or covering seed rows until the sprouts are a few inches tall works better than any scarecrow."]},
  "old_fish": {"part": "Trapping, Archery and Hunting", "title": "The old fish", "source": "general", "text": [
    "Big old female fish produce far more eggs, and bigger, healthier ones, than small fish do. Taking the largest fish out of a small stream can thin it for years.",
    "Brown trout spawn in fall, scrubbing nests called redds into clean gravel at the tail of a pool. Don't wade across redds.",
-   "Fishing takes a license in Colorado, and many waters have size limits or catch-and-release rules for exactly this reason. Take what you'll eat from a pool, and stop before it goes quiet."]},
+   "Leave the old ones and the small ones. Take what you'll eat from a pool, and stop before it goes quiet."]},
  "hay_math": {"part": "The Animals", "title": "Winter hay math", "source": "general", "text": [
    "A goat eats roughly 2 to 4 percent of her body weight in feed every day, and a doe in milk is at the top of that range. Through a long foothills winter, one milking doe can go through around half a ton of hay.",
    "Drying a doe off (milking her less and less until she stops) lowers what she needs. Most does are dried off for a couple of months before they kid again anyway.",
    "Count your hay before the snow, not after. Deciding which animal you can feed through the winter, and which you can't, is one of the oldest and hardest parts of keeping animals."]},
  "bears_fruit": {"part": "Fruit", "title": "Fruit, bears and deer", "source": "general", "text": [
    "In bear country, ripe fruit and windfalls near the house draw black bears, and a bear climbing a fruit tree breaks its limbs. Pick fruit as it ripens and clean up windfalls.",
-   "Colorado law prohibits feeding deer, elk and other big game. Feeding crowds animals together, spreads disease such as chronic wasting disease, and draws predators to the crowd.",
+   "Don't feed deer and elk. Feeding crowds animals together, spreads disease such as chronic wasting disease, and draws predators to the crowd.",
    "Leaving nothing at all has its own cost: hungry deer turn to bark on young trees. Wrap young trunks in hardware cloth before winter."]},
 })
 save('skills.json', sk)

@@ -689,12 +689,6 @@
           },
           {
             "if": {
-              "friend": false
-            },
-            "text": "Milking takes two."
-          },
-          {
-            "if": {
               "notHas": "pail"
             },
             "text": "You need the milk pail. It hangs by the stand."
@@ -749,10 +743,10 @@
                       ]
                     },
                     {
-                      "text": "The careful way most books give: a warm damp cloth on the udder, a few squirts into a strip cup to check for clots, then milk.",
+                      "text": "The careful way: a warm damp cloth on the udder, a few squirts into a strip cup to check for clots, then milk.",
                       "then": [
                         {
-                          "text": "The warm cloth brings her milk down. The strip cup shows clean milk, no clots. You milk her out until the udder is soft. Bramble next. (Most books recommend this; the family did it for years before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
+                          "text": "The warm cloth brings her milk down. The strip cup shows clean milk, no clots. You milk her out until the udder is soft. Bramble next. (The family did it this way for years, before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
                           "do": [
                             {
                               "swap": [
@@ -1173,7 +1167,7 @@
             "if": {
               "friend": false
             },
-            "text": "A two-person job, done with care."
+            "text": "A two-person job, done with care. Not alone."
           },
           {
             "if": {

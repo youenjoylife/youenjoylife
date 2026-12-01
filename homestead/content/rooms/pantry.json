@@ -1887,7 +1887,7 @@
             "if": {
               "flag": "oatsTinned"
             },
-            "text": "The oats are in lidded tins. Moth, told she's off duty, is unbothered."
+            "text": "The oats are in lidded tins. Bigu, told she's off duty, is unbothered."
           },
           {
             "text": "Two sacks of rolled oats. One has a neat chewed hole, and a trail of oats behind the shelf. Mice."
@@ -1911,7 +1911,7 @@
                       "text": "Sift out anything they've touched, decant the good oats into the empty tins on the shelf with tight lids, and sweep the corners.",
                       "then": [
                         {
-                          "text": "You and {friend} sift, decant and sweep. Three tight tins of clean oats. The mouse, deprived of its buffet, relocates to the barn, where it is Moth's problem.",
+                          "text": "You and {friend} sift, decant and sweep. Three tight tins of clean oats. The mouse, deprived of its buffet, relocates to the barn, where it is Bigu's problem.",
                           "do": [
                             {
                               "set": "oatsTinned"

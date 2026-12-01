@@ -378,3 +378,54 @@ for e in cfg['events']:
     if e['id'] in FELT: e['text'] = FELT[e['id']]
 save('config.json', cfg)
 print('fixes: round 8')
+
+# ---------------------------------------------------------------- round 9: you learn it yourself first
+SOLO = [('barn', 'stanchion'), ('compost', 'buildbay'), ('compost', 'hotbay'), ('hills', 'spring')]
+def drop_two(o):
+    if isinstance(o, dict):
+        for k, v in list(o.items()):
+            if isinstance(v, list): o[k] = [x for x in v if not (isinstance(x, dict) and x.get('if') == {"friend": False})]
+            drop_two(o[k])
+    elif isinstance(o, list):
+        for v in o: drop_two(v)
+for rid, hid in SOLO:
+    r = room(rid); drop_two(hs(r, hid)['actions']); put(r)
+# the heavy jobs wait for people: say so, gently
+WAIT = {('build', 'tarp'): "Treading cob takes two, rolling it across the tarp between you. Someone will come who's good at this.",
+        ('build', 'shed'): "Roofing takes more hands than you have. Not yet.",
+        ('land', 'cistern'): "A cistern takes two: one down the ladder, one hauling up. Not alone.",
+        ('butchery', 'carcass'): "Hoisting takes two. Not alone.",
+        ('butchery', 'gambrel'): "Hanging a carcass takes two. Not alone.",
+        ('barn', 'buckling'): "A two-person job, done with care. Not alone.",
+        ('hills', 'deer'): "You'd want someone along, to watch and help carry."}
+def retext(o, new):
+    if isinstance(o, dict):
+        if o.get('if') == {"friend": False}: o['text'] = new
+        for v in o.values(): retext(v, new)
+    elif isinstance(o, list):
+        for v in o: retext(v, new)
+for (rid, hid), t in WAIT.items():
+    r = room(rid); h = next((x for x in r['hotspots'] if x['id'] == hid), None)
+    if h: retext(h['actions'], t); put(r)
+print('fixes: round 9')
+
+# ---------------------------------------------------------------- round 10: no law talk, the old ways instead
+sk = load('skills.json')
+sk['hunt']['text'] = [t.replace("Hunt legally. Colorado Parks and Wildlife issues licenses and tags for every species, and \"hunting without a license is poaching.\" Archery season for deer typically opens September 1 and runs through September; a deer gives 50-80 lbs of lean meat.",
+                                "Take only what you'll use, and only a clean shot. Deer season, by the old calendar, was September; a deer gives 50-80 lbs of lean meat.") for t in sk['hunt']['text']]
+save('skills.json', sk)
+fr = room('fire'); em = hs(fr, 'emma')
+for r in em['actions']['speak']:
+    if isinstance(r, dict) and r.get('text', '').startswith('"Deer and elk killed on the road can be salvaged'):
+        r['text'] = "\"A deer the cars hit used to be a waste and a phone call,\" Emma says. \"Now it's a gift nobody else is coming for. Take it the same day, before the heat does.\""
+put(fr)
+ra = room('range')
+s_ra = json.dumps(ra, ensure_ascii=False).replace('Newer, below: \\"Trapping: check the law where you are, check traps daily, kill clean.\\"', 'Newer, below: \\"Trapping: check every trap every day. Kill clean. Waste nothing.\\"')
+put(json.loads(s_ra))
+rv = room('river')
+s_rv = json.dumps(rv, ensure_ascii=False).replace("The book's rule if you trap: legal species, legal places, the right size of trap, and check every trap every 24 hours.", "The old rule if you trap: the right size of trap, and check every trap every 24 hours.")
+put(json.loads(s_rv))
+bn = room('barn')
+s_bn = json.dumps(bn, ensure_ascii=False).replace("The careful way most books give: ", "The careful way: ").replace(" (Most books recommend this; the family did it for years before they stopped.)", " (The family did it this way for years, before they stopped.)")
+put(json.loads(s_bn))
+print('fixes: round 10')

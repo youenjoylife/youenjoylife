@@ -65,12 +65,11 @@ cold = {"title": "The Cold House", "text": "A cold stove, an empty matchbox, and
     {"t": "Carry the fire home to the cookstove", "done": {"flag": "stoveLit"}, "show": {"flag": "fireMade"}}]}
 milk = {"title": "The Goats Are Calling", "text": "Two does with full udders, calling.", "tag": TAG,
   "show": {"flag": "dawnDone"}, "done": {"marked": "milkedAt"},
-  "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color.",
+  "doneText": "Warm milk in the pail, Juniper's flank warm against your cheek, and the barn came into color.",
   "steps": [
-    {"t": "Someone is coming up the road", "done": {"friend": True}},
     {"t": "Go to the barn", "done": {"seen": "barn"}},
     {"t": "Take the pail from its hook", "done": {"any": [{"has": "pail"}, {"marked": "milkedAt"}]}, "show": {"seen": "barn"}},
-    {"t": "Milk at the stand, two of you together", "done": {"marked": "milkedAt"}, "show": {"any": [{"has": "pail"}, {"marked": "milkedAt"}]}}]}
+    {"t": "Milk at the stand", "done": {"marked": "milkedAt"}, "show": {"any": [{"has": "pail"}, {"marked": "milkedAt"}]}}]}
 qs = [q for q in cfg['quests'] if q.get('tag') != TAG]
 i = next(n for n, q in enumerate(qs) if q['title'] == 'I. The Gate') + 1
 cfg['quests'] = qs[:i] + [cold, milk] + qs[i:]
@@ -81,8 +80,8 @@ WAKE = [
    "text": "<span class=\"found\">✦</span> As the flames take, color runs across the clearing like spilled ink. The fire circle is awake.",
    "do": [{"set": "fireInked"}]},
   {"id": "dawn", "tag": TAG, "if": {"all": [{"flag": "stoveLit"}, {"notFlag": "dawnDone"}]},
-   "text": "The stove ticks and settles. You sleep in its warmth, Moth against your leg.<br><br><span class=\"found\">✦</span> You wake to color: red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, orange. Outside, the barn has gone red. The goats are calling. And on Gate Road, someone is walking up.",
-   "do": [{"set": "dawnDone"}, {"skill": "page_pencil"}, {"dayOne": True}, {"meter": {"spirit": 1}}, {"nameFriend": True}]},
+   "text": "The stove ticks and settles. You sleep in its warmth, Bigu against your leg.<br><br><span class=\"found\">✦</span> You wake to color: red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, orange. Outside, the barn has gone red. The goats are calling.",
+   "do": [{"set": "dawnDone"}, {"skill": "page_pencil"}, {"dayOne": True}, {"meter": {"spirit": 1}}]},
   {"id": "barnWakes", "tag": TAG, "room": "barn", "if": {"all": [{"marked": "milkedAt"}, {"notFlag": "barnAwake"}]},
    "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The road to town is open again. The land will show you more as you learn it.",
    "do": [{"set": "barnAwake"}]},

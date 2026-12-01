@@ -38,6 +38,7 @@ for st in q['steps']:
             st['done']['meter'][2] = n; st['t'] = f"{m.capitalize() if m != 'food' else 'Food Stores'}: {n} ({{{m}}} now)"
 cfg['ticksPerPhase'] = 10
 cfg['daysPerTick'] = 3
+cfg['win']['friend'] = False
 cfg['phaseText'][5] = "Everything you needed is in."
 cfg['seasonGates'] = [
   {"all": [{"flag": "stoveLit"}, {"flag": "barnAwake"}, {"flag": "bedsAmended"}]},
@@ -101,7 +102,7 @@ th['holo'] = True
 th['text'] = ["The circle turns inside out.",
               "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
               "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
-              "A hand in yours, or the memory of one.",
+              "Every hand that ever helped, or the memory of them.",
               "And then nothing you have words for."]
 th.pop('final', None)
 save('config.json', cfg)

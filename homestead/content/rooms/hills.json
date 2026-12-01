@@ -1075,12 +1075,6 @@
             "text": "It's in good shape."
           },
           {
-            "if": {
-              "friend": false
-            },
-            "text": "Clearing the spring box is a job for two."
-          },
-          {
             "text": "You and {friend} dig out the silt, rinse the gravel, reset the cover and brush it against the deer. By evening it runs clear.",
             "do": [
               {
@@ -1305,7 +1299,7 @@
             "if": {
               "friend": false
             },
-            "text": "You need {friend} along, to watch and help carry."
+            "text": "You'd want someone along, to watch and help carry."
           },
           {
             "with": "bow",

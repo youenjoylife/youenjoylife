@@ -2107,7 +2107,7 @@
     },
     {
       "id": "cat",
-      "name": "Gray Cat",
+      "name": "Bigu",
       "rect": [
         430,
         600,
@@ -2127,7 +2127,7 @@
                 }
               ]
             },
-            "text": "Moth opens one eye and looks at you a long moment, the way you'd look at someone who's been gone a while.",
+            "text": "Bigu opens one eye and looks at you a long moment, the way you'd look at someone who's been gone a while.",
             "do": [
               {
                 "set": "y2Cat"
@@ -2136,15 +2136,15 @@
             "tag": "yeartwo"
           },
           {
-            "text": "A gray tabby, one ear tracking you. Her collar says Moth. She hunts the field edges and is home before dark. Almost always."
+            "text": "A gray tabby, one ear tracking you. Her collar says Bigu. She sits the way only cats and monks sit, and she seems to have been expecting you."
           }
         ],
         "speak": [
           {
             "if": {
-              "notFlag": "mothHello"
+              "notFlag": "biguHello"
             },
-            "text": "\"Morning, Moth.\" One eye opens. Closes. Acknowledged.",
+            "text": "\"Morning, Bigu.\" One eye opens. Closes. Acknowledged.",
             "do": [
               {
                 "meter": {
@@ -2152,29 +2152,29 @@
                 }
               },
               {
-                "set": "mothHello"
+                "set": "biguHello"
               }
             ]
           },
           {
-            "text": "Moth does not take questions at this time."
+            "text": "Bigu does not take questions at this time."
           }
         ],
-        "take": "You pick up Moth. Moth becomes liquid and pours back onto the woodbox.",
-        "eat": "No. Absolutely not. Moth heard that.",
+        "take": "You pick up Bigu. Bigu becomes liquid and pours back onto the woodbox.",
+        "eat": "No. Absolutely not. Bigu heard that.",
         "use": [
           {
             "with": "cheese",
-            "text": "Moth sniffs the cheese, regards you with new respect, and sleeps."
+            "text": "Bigu sniffs the cheese, regards you with new respect, and sleeps."
           },
           {
             "with": "*",
-            "text": "Moth finds the offering beneath her and resumes sleeping."
+            "text": "Bigu finds the offering beneath her and resumes sleeping."
           }
         ],
         "stay": [
           {
-            "text": "You sit with Moth in the one patch of sun. Tonight she'll come home on time with something that used to be a mouse.",
+            "text": "You sit with Bigu in the one patch of sun. Tonight she'll come home on time with something that used to be a mouse.",
             "do": [
               {
                 "meter": {
@@ -2558,7 +2558,7 @@
                 4
               ]
             },
-            "text": "Swept recently. Moth disagrees, but Moth disagrees with everything."
+            "text": "Swept recently. Bigu disagrees, but Bigu disagrees with everything."
           },
           {
             "text": "You sweep the floor and the cobwebs. Mice like crumbs and clutter. Not here.",
@@ -3268,7 +3268,7 @@
           "cat",
           "woodbox"
         ],
-        "text": "Moth slips through a door ajar: looms, candles, a dye vat. A craft room."
+        "text": "Bigu slips through a door ajar: looms, candles, a dye vat. A craft room."
       },
       "show": {
         "any": [

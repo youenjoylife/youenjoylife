@@ -1123,7 +1123,7 @@ function nbBadge() {
    stops. Tap the text (or do anything) to show it all at once. Choices appear when the
    text is done. Long passages type faster. Off for reduced motion, and in the Menu. */
 /* text types out at a reading pace, Shadowgate-style: letters per second, with a breath at each stop */
-const PACES = { slow: 20, gentle: 28, quick: 45 };
+const PACES = { slow: 14, gentle: 19, quick: 32 };
 const TYPE = { pace: (() => { try { const v = localStorage.getItem('hg_pace'); if (v) return v; if (localStorage.getItem('hg_typed') === '0') return 'off'; } catch (e) { /* private mode */ } return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'gentle'; })(), last: null, raf: null, nodes: null, el: null,
   get on() { return this.pace !== 'off'; } };
 const PACE_NAMES = { gentle: 'gentle (the default)', slow: 'slow', quick: 'quick', off: 'all at once' };
@@ -1164,10 +1164,10 @@ function typeOut(el, html) {
     while (budget >= 1 && i < nodes.length) {
       const cur = nodes[i]; if (cur.p.classList.contains('t-wait')) { el.querySelectorAll('.t-cur').forEach((x) => x.classList.remove('t-cur')); cur.p.classList.remove('t-wait'); cur.p.classList.add('t-cur'); }
       const c = cur.full[pos++]; cur.node.textContent = cur.full.slice(0, pos); budget -= 1;
-      if (pos >= cur.full.length) { i++; pos = 0; if (i < nodes.length && nodes[i].p !== cur.p) { holdUntil = now + 520; budget = 0; break; } }
+      if (pos >= cur.full.length) { i++; pos = 0; if (i < nodes.length && nodes[i].p !== cur.p) { holdUntil = now + 750; budget = 0; break; } }
       const next = cur.full[pos] || ' ';
-      if ((c === '.' || c === '!' || c === '?') && next === ' ') { holdUntil = now + 420; budget = 0; break; }
-      if ((c === ',' || c === ';' || c === ':') && next === ' ') { holdUntil = now + 170; budget = 0; break; }
+      if ((c === '.' || c === '!' || c === '?') && next === ' ') { holdUntil = now + 600; budget = 0; break; }
+      if ((c === ',' || c === ';' || c === ':') && next === ' ') { holdUntil = now + 260; budget = 0; break; }
     }
     const cp = (nodes[i] || nodes[nodes.length - 1]).p;
     if (el.scrollHeight > el.clientHeight) { const d = cp.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom; if (d > 0) el.scrollTop += d; }

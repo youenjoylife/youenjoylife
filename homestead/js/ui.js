@@ -345,6 +345,7 @@ function render() {
   }
   typeOut($('#text'), html || '<p class="dim">…</p>');
   textFold(!!ch);
+  if (ch) setTimeout(() => { if (!TYPE.nodes) revealChoices(); }, 40);
   game.classList.toggle('asking', !!ch);
   renderOverlay();
 }
@@ -1120,12 +1121,18 @@ function nbBadge() {
    stops. Tap the text (or do anything) to show it all at once. Choices appear when the
    text is done. Long passages type faster. Off for reduced motion, and in the Menu. */
 const TYPE = { on: (() => { try { const v = localStorage.getItem('hg_typed'); if (v) return v === '1'; } catch (e) { /* private mode */ } return !matchMedia('(prefers-reduced-motion: reduce)').matches; })(), last: null, raf: null, nodes: null, el: null };
+/* a question shouldn't sit below the fold: bring the choices into view once they're written */
+function revealChoices() {
+  const c = document.querySelector('#text .choices'); if (!c) return;
+  try { c.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { c.scrollIntoView(false); }
+}
 function typeFinish() {
   if (TYPE.raf) cancelAnimationFrame(TYPE.raf);
   TYPE.raf = null;
   if (TYPE.nodes) TYPE.nodes.forEach((n) => { n.node.textContent = n.full; });
   if (TYPE.el) { TYPE.el.classList.remove('typing'); TYPE.el.querySelectorAll('.t-wait, .t-cur').forEach((x) => x.classList.remove('t-wait', 't-cur')); }
   TYPE.nodes = null;
+  if (G.ui && G.ui.choice) revealChoices();
 }
 function typeOut(el, html) {
   const same = html === TYPE.last;

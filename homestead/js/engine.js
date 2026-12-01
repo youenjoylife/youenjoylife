@@ -290,7 +290,7 @@ function apply(k, v) {
     case 'rules': fire(v); break;
     case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
-    case 'dayOne': G.S.tick = 0; break; // the season clock starts at the first dawn
+    case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
     case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;

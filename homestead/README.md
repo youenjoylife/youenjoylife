@@ -122,7 +122,19 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, then `thread.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py` and `hands.py`.
+
+## Hands-on skills
+
+The four signature skills are done with your hands (`js/minigame.js`, wired by `tools/content-generator/hands.py`): the hand drill at the fire ring, milking at the stand, mixing a compost layer, and folding the dough. Each starts with a few ways to go about it, in shuffled order. A poor way plays out and gently explains why (fast and light makes dust but no coal; pulling on a teat upsets the goat; mostly greens smells of ammonia), and you try again. Nothing fails you. The game remembers how well you did, and later tries say when it's starting to live in your hands. "Do it the quick way" always works, and the Menu can switch hands-on skills off.
+
+## Your friend
+
+Your friend arrives on the first morning and is the game's hint system, in their own voice: Speak to them and, every other time, they think out loud about the newest Thread note or the next open step (`friend.py`, `nudge` on quest steps). They help unprompted now and then: straw for a too-green pile, a hot cup on a hard day. And a few quiet things don't add up: one set of footprints in the dew, breath that doesn't fog, knowing the goats' names before anyone said them, Delia only ever seeing one of you from the road, an uncolored figure in Amiya's drawing. It's never confirmed. Late in the year the game asks what you think they are.
+
+## Light stakes
+
+A few risks, each from the book's own pages, each with a right answer, none able to end the year: a chinook carrying sparks from the ring toward the woodpile, a goat in the beans through a gate left on the latch, a bear in the orchard if the fruit isn't picked as it ripens, and winter beginning to draw on the cellar in Early Fall.
 
 ## Who were they?
 

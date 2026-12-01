@@ -4,7 +4,7 @@
   "first": "Down six stone steps into the hillside. The air drops ten degrees and smells of earth and apples. Bins along one wall. Shelves for squash and jars. Hooks in the beams. Crocks on the floor. Most of it is empty. That's what the summer is for.",
   "desc": [
     {
-      "text": "Bins, shelves, hooks and crocks. Every full space is a winter day you won't go hungry."
+      "text": "Bins, shelves, hooks and crocks. Every full space is a winter day fed."
     }
   ],
   "art": [
@@ -989,7 +989,7 @@
                 }
               ]
             },
-            "text": "Cured potatoes, dormant in the dark. A few have tiny white sprouts. You rub them off and close the lid. Dark keeps them sleeping."
+            "text": "Cured potatoes, dormant. You rub off a few white sprouts. Dark keeps them sleeping."
           },
           {
             "if": {
@@ -998,13 +998,13 @@
             "text": "Cured potatoes, dark and dormant in their bins."
           },
           {
-            "text": "Slatted wooden bins, dark and cool. For potatoes, cured first."
+            "text": "Slatted bins, dark and cool. For cured potatoes."
           }
         ],
         "use": [
           {
             "with": "cured_potatoes",
-            "text": "You lay the cured potatoes into the bins, in the dark and cool. They'll keep the winter.",
+            "text": "The cured potatoes go into the dark bins. They'll keep the winter.",
             "do": [
               {
                 "take": "cured_potatoes"
@@ -1021,7 +1021,7 @@
           },
           {
             "with": "potatoes",
-            "text": "You pour the fresh-dug potatoes straight into the bins.",
+            "text": "Fresh-dug potatoes, straight into the bins.",
             "do": [
               {
                 "take": "potatoes"
@@ -1044,11 +1044,11 @@
         310
       ],
       "actions": {
-        "look": "Plank shelves for winter squash, jars, cheese and butter.",
+        "look": "Plank shelves for squash, jars, cheese and butter.",
         "use": [
           {
             "with": "squash",
-            "text": "You set the winter squash along the top shelf, not touching. They'll keep for months.",
+            "text": "Squash on the top shelf, not touching. They'll keep for months.",
             "do": [
               {
                 "take": "squash"
@@ -1065,7 +1065,7 @@
           },
           {
             "with": "cheese",
-            "text": "You set the cheese wheel on its board to age. In the cool and the damp it'll grow a rind and a deep flavor: wild cheese for winter.",
+            "text": "The cheese goes on its board. In the cool damp it'll grow a rind: wild cheese for winter.",
             "do": [
               {
                 "take": "cheese"
@@ -1082,7 +1082,7 @@
           },
           {
             "with": "butter",
-            "text": "You pack the butter into a small crock, salt the top, and shelve it. Cultured butter keeps longer than you'd think.",
+            "text": "Butter in a crock, top salted. Cultured butter keeps longer than you'd think.",
             "do": [
               {
                 "take": "butter"
@@ -1099,7 +1099,7 @@
           },
           {
             "with": "tomatoes",
-            "text": "You line up jars of the tomato sauce you put by.",
+            "text": "You line up your jars of tomato sauce.",
             "do": [
               {
                 "take": "tomatoes"
@@ -1116,7 +1116,7 @@
           },
           {
             "with": "hot_sauce",
-            "text": "You shelve the jar of chile ferment. Fierce enough to wake up any winter soup.",
+            "text": "Chile ferment, fierce enough to wake any winter soup.",
             "do": [
               {
                 "take": "hot_sauce"
@@ -1144,11 +1144,11 @@
         320
       ],
       "actions": {
-        "look": "Iron hooks in the beams: for onion braids, cured meat, herbs.",
+        "look": "Iron hooks for onion braids, cured meat, herbs.",
         "use": [
           {
             "with": "cured_onions",
-            "text": "You hang the onion braids from the hooks. Cured and dry, they'll keep.",
+            "text": "Onion braids, cured and dry. They'll keep.",
             "do": [
               {
                 "take": "cured_onions"
@@ -1165,11 +1165,11 @@
           },
           {
             "with": "onions",
-            "text": "They're still green-necked and damp. Onions need drying and curing before storage, or they'll rot."
+            "text": "Green-necked and damp. Onions need curing first, or they rot."
           },
           {
             "with": "meat",
-            "text": "You hang the wrapped venison in the coldest corner.",
+            "text": "The wrapped venison goes in the coldest corner.",
             "do": [
               {
                 "take": "meat"
@@ -1186,7 +1186,7 @@
           },
           {
             "with": "charcuterie",
-            "text": "You hang the cured haunch from a beam hook. Weeks of salt and patience, hard and fragrant.",
+            "text": "The cured haunch hangs from a hook. Weeks of salt and patience.",
             "do": [
               {
                 "take": "charcuterie"
@@ -1219,7 +1219,7 @@
             "if": {
               "flag": "st_eggs"
             },
-            "text": "Eggs resting under the cloudy lime water. They'll keep for many months."
+            "text": "Eggs under cloudy lime water. They'll keep for many months."
           },
           {
             "text": "An empty crock for water-glassing eggs."
@@ -1228,7 +1228,7 @@
         "use": [
           {
             "with": "washed_eggs",
-            "text": "You start to settle the washed eggs into the crock... and stop. Washing took off the bloom that seals the shell. Unwashed eggs only. These are for eating now.",
+            "text": "You start to settle the washed eggs in, and stop. Washing took off the bloom that seals the shell. Unwashed only. Eat these now.",
             "do": [
               {
                 "swap": [
@@ -1266,7 +1266,7 @@
                       "text": "About 1 oz of pickling lime per quart of water.",
                       "then": [
                         {
-                          "text": "You stir the lime into the water at about 1 oz per quart, settle the unwashed eggs in, pointy end down, and cover the crock. They'll keep for months.",
+                          "text": "Lime at about 1 oz per quart, unwashed eggs pointy end down, crock covered. They'll keep for months.",
                           "do": [
                             {
                               "take": "eggs"
@@ -1290,7 +1290,7 @@
                       "text": "A whole tin into a little water: stronger is safer.",
                       "then": [
                         {
-                          "text": "A sludgy paste. That's not water glass, that's plaster. About 1 oz per quart of water."
+                          "text": "A sludgy paste: plaster, not water glass. About 1 oz per quart of water."
                         }
                       ]
                     }
@@ -1321,7 +1321,7 @@
             "if": {
               "flag": "st_kraut"
             },
-            "text": "Bubbling quietly under its weight. Sour, alive, good all winter."
+            "text": "Bubbling under its weight. Sour, alive, good all winter."
           },
           {
             "text": "A crock waiting for cabbage."
@@ -1335,11 +1335,11 @@
                 "flag": "st_kraut"
               }
             },
-            "text": "The crock is empty. Make kraut first."
+            "text": "Empty. Make kraut first."
           },
           {
             "with": "loupe",
-            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, laughing, and you tumble past the edge of seeing, into...",
             "do": [
               {
                 "shrink": "micro_brine"
@@ -1365,7 +1365,7 @@
                       "text": "Shred the cabbage, salt it, pound and pack it down until its own brine rises over the top, then weight it under the brine.",
                       "then": [
                         {
-                          "text": "You shred, salt, and pound until the cabbage weeps its own brine. Packed and weighted under the liquid, it'll ferment into kraut: one of the long-lasting winter stores.",
+                          "text": "You shred, salt and pound until the cabbage weeps its own brine. Weighted under the liquid, it becomes kraut, a long winter store.",
                           "do": [
                             {
                               "take": "cabbage"
@@ -1392,7 +1392,7 @@
                       "text": "Pack it loose and dry, with the lid tight.",
                       "then": [
                         {
-                          "text": "Above the brine, it molds. Vegetables have to stay under the brine."
+                          "text": "Above the brine, it molds. Keep it under."
                         }
                       ]
                     }
@@ -1414,7 +1414,7 @@
         200
       ],
       "actions": {
-        "look": "Pantry goods: a tin of pickling lime, a sack of salt, flour, and space for apples and dried fruit.",
+        "look": "Pickling lime, salt, flour, and room for apples and dried fruit.",
         "take": [
           {
             "text": "",
@@ -1479,7 +1479,7 @@
         "use": [
           {
             "with": "apples",
-            "text": "You set the apples on the shelf, one layer deep, not touching, away from the potato bins. Keepers.",
+            "text": "Apples one layer deep, not touching, away from the potatoes. Keepers.",
             "do": [
               {
                 "take": "apples"
@@ -1499,7 +1499,7 @@
           },
           {
             "with": "dried_berries",
-            "text": "You jar the dried berries and shelve them. Summer, saved.",
+            "text": "Dried berries, jarred and shelved. Summer, saved.",
             "do": [
               {
                 "take": "dried_berries"
@@ -1535,13 +1535,13 @@
             "text": "Full and covered. Clean water, kept cool."
           },
           {
-            "text": "Two big crocks for drinking water, covered against dust."
+            "text": "Two big drinking-water crocks, covered against dust."
           }
         ],
         "use": [
           {
             "with": "water_bucket",
-            "text": "Garden water from the pond or the barrel isn't drinking water. Fill these from a clean spring."
+            "text": "Pond or barrel water isn't for drinking. Fill these from a clean spring."
           },
           {
             "with": "spring_water",
@@ -1574,7 +1574,7 @@
             "if": {
               "notFlag": "st_water2"
             },
-            "text": "You fill the first crock with clean spring water and cover it.",
+            "text": "You fill the first crock with spring water and cover it.",
             "do": [
               {
                 "swap": [
@@ -1608,7 +1608,7 @@
         90
       ],
       "actions": {
-        "look": "A row of last year's home-canned jars. Most have flat, tight lids. One jar of green beans has a lid domed up like a little hill.",
+        "look": "Last year's canned jars, lids flat and tight. One jar of green beans has a lid domed like a little hill.",
         "take": [
           {
             "if": {
@@ -1617,7 +1617,7 @@
             "text": "You've dealt with it."
           },
           {
-            "text": "You lift out the jar with the bulging lid, carefully, without opening it, and take it outside to dispose of it where nothing can get into it. Never taste to check.",
+            "text": "Unopened, you carry the bulging jar out and dispose of it where nothing can get into it. Never taste to check.",
             "do": [
               {
                 "set": "badJarGone"
@@ -1638,7 +1638,7 @@
             "if": {
               "flag": "badJarGone"
             },
-            "text": "You've already gotten rid of it. The rest are sound."
+            "text": "Already gone. The rest are sound."
           },
           {
             "do": [
@@ -1653,7 +1653,7 @@
             "if": {
               "flag": "badJarGone"
             },
-            "text": "You open a sound jar of peaches with a flat, tight lid. You and {friend} eat them with your fingers on the cellar steps.",
+            "text": "Peaches, lid flat and tight. You and {friend} eat them with your fingers on the steps.",
             "do": [
               {
                 "meter": {
@@ -1663,7 +1663,7 @@
             ]
           },
           {
-            "text": "You reach for the bulging one first... and stop. A domed lid is a warning. Leave it shut.",
+            "text": "A domed lid is a warning. Leave it shut.",
             "do": [
               {
                 "skill": "food_safety"
@@ -1688,16 +1688,16 @@
             "if": {
               "flag": "lanternLit"
             },
-            "text": "A candle burns in the tin lantern, throwing warm light over the shelves."
+            "text": "Lantern light, warm over the shelves."
           },
           {
-            "text": "An empty tin lantern on a hook. It's dim down here."
+            "text": "An empty tin lantern. It's dim down here."
           }
         ],
         "use": [
           {
             "with": "candles",
-            "text": "You set a tallow candle in the lantern. The cellar glows.",
+            "text": "A tallow candle in the lantern. The cellar glows.",
             "do": [
               {
                 "set": "lanternLit"
@@ -1756,7 +1756,7 @@
         120
       ],
       "actions": {
-        "look": "You stand still and feel it: cool, still and a little damp, the hillside holding the temperature steady while the world outside swings hot and cold. Cool, dark and damp is exactly what potatoes, apples and roots want."
+        "look": "Cool, still, a little damp. The hillside holds steady while the world swings hot and cold. Just what potatoes, apples and roots want."
       }
     },
     {
@@ -1774,13 +1774,13 @@
             "if": {
               "flag": "deepOpen"
             },
-            "text": "The low door stands open. Earth-warm light comes from beyond it."
+            "text": "The low door stands open. Earth-warm light beyond."
           },
           {
             "if": {
               "act": 4
             },
-            "text": "Behind the potato bins, set into the bare earth of the hillside, a low wooden door with no handle and no lock. Carved on the lintel stone: MAY WE BE MALLEABLE. You push it. It doesn't move. You push harder. Nothing.",
+            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. On the lintel: MAY WE BE MALLEABLE. You push. Nothing.",
             "do": [
               {
                 "skill": "t_malleable"
@@ -1788,7 +1788,7 @@
             ]
           },
           {
-            "text": "Behind the potato bins, the back wall is bare earth. Once, in the lantern light, you thought you saw the outline of a low door in it. Probably roots."
+            "text": "Bare earth behind the bins. Once, in lantern light, you thought you saw a door. Probably roots."
           }
         ],
         "open": [
@@ -1802,14 +1802,14 @@
             "if": {
               "act": 4
             },
-            "text": "You push. Pull. Brace your feet and heave. It's like pushing the hill. The harder you push, the more solid it gets."
+            "text": "You push, pull, heave. The harder you push, the more solid it gets."
           },
           {
             "text": "Just earth."
           }
         ],
         "use": {
-          "text": "Nothing you're holding will open it. Your hands are too full, maybe."
+          "text": "Nothing you hold will open it."
         },
         "soften": [
           {
@@ -1829,13 +1829,13 @@
                 }
               ]
             },
-            "text": "You soften toward the door. But your hands are full of things: tools, jars, plans. The door waits, patient as a goat. (Set down what you carry, or release it. Some doors only open to an empty hand.)"
+            "text": "Your hands are full: tools, jars, plans. The door waits, patient as a goat. (Some doors open only to an empty hand.)"
           },
           {
             "if": {
               "act": 4
             },
-            "text": "You set down everything. Your hands are empty. You stop pushing, and stop wanting it to open, and just rest your open palm against the wood. It's warm. The door swings inward on its own, without a sound. The key was the hand you stopped clenching.",
+            "text": "You set everything down, stop pushing, stop wanting, and rest an open palm on the wood. It's warm. The door swings inward, silent. The key was the hand you stopped clenching.",
             "do": [
               {
                 "set": "deepOpen"
@@ -1846,7 +1846,7 @@
             ]
           },
           {
-            "text": "You lean against the earth wall. It's cool and solid. Just a wall."
+            "text": "Cool, solid earth. Just a wall."
           }
         ],
         "stay": [
@@ -1864,7 +1864,7 @@
                 }
               ]
             },
-            "text": "You stay with the door, empty-handed, until it opens on its own. It does.",
+            "text": "Empty-handed, you wait. It opens on its own.",
             "do": [
               {
                 "set": "deepOpen"
@@ -1885,7 +1885,7 @@
                 }
               ]
             },
-            "text": "You stand before the door. Your hands are full. You can feel how full."
+            "text": "Your hands are full. You feel how full."
           }
         ]
       },
@@ -1968,7 +1968,7 @@
   ],
   "friend": [
     {
-      "text": "\"Cool, dark, a little damp. A cellar wants to stay that way.\""
+      "text": "\"Cool, dark, a little damp.\""
     },
     {
       "text": "\"Apples away from the potatoes. They gas each other.\""
@@ -1977,7 +1977,7 @@
       "text": "\"Eggs in lime water, about an ounce a quart. Unwashed only.\""
     },
     {
-      "text": "\"Every full bin is a winter day we don't have to worry about.\""
+      "text": "\"Every full bin is a winter day.\""
     }
   ],
   "ambient": [

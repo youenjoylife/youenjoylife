@@ -1,10 +1,10 @@
 {
   "id": "craft",
   "name": "The Craft Room",
-  "first": "A bright room off the kitchen that smells of wax, wool and wood smoke. A stretching frame for hides. A dye vat on a little stove. A candle rack. A basket of spun wool. A soap mold. Everything here turns something left over into something you need.",
+  "first": "A bright room smelling of wax, wool and wood smoke. A hide frame, a dye vat, a candle rack, spun wool, a soap mold. Here, leftovers become things you need.",
   "desc": [
     {
-      "text": "The hide frame, the dye vat, the candle rack, the soap mold and the wool basket."
+      "text": "The hide frame, dye vat, candle rack, soap mold and wool."
     }
   ],
   "art": [
@@ -2171,11 +2171,11 @@
         480
       ],
       "actions": {
-        "look": "A sturdy wooden frame for stretching a hide, and a dull fleshing blade.",
+        "look": "A frame for stretching a hide, and a dull fleshing blade.",
         "use": [
           {
             "with": "hide",
-            "text": "You lace the hide into the frame and flesh it clean, every scrap of fat and membrane, a long, slow, two-handed job, with {friend} spelling you. Then it dries tight as a drum. A hide rug for the cold cob floor.",
+            "text": "You lace the hide in and flesh it clean of every scrap of fat and membrane, {friend} spelling you. It dries tight as a drum. A rug for the cold floor.",
             "do": [
               {
                 "take": "hide"
@@ -2208,7 +2208,7 @@
         "use": [
           {
             "with": "rug",
-            "text": "You lay the hide rug by the cookstove. The floor stops stealing your warmth.",
+            "text": "The rug goes by the cookstove. The floor stops stealing your warmth.",
             "do": [
               {
                 "take": "rug"
@@ -2245,7 +2245,7 @@
             "text": "You need tallow."
           },
           {
-            "text": "You melt the tallow and dip the wicks again and again, cooling each layer, until the candles are thick and even. Light for the long nights.",
+            "text": "You dip the wicks in melted tallow again and again, cooling each layer, until the candles are thick and even.",
             "do": [
               {
                 "take": "tallow"
@@ -2265,7 +2265,7 @@
         "use": [
           {
             "with": "candles",
-            "text": "You set the candles on the kitchen table and the windowsill. Light, and a little warmth, for the long dark evenings.",
+            "text": "Candles on the table and windowsill. Light for the long dark evenings.",
             "do": [
               {
                 "take": "candles"
@@ -2291,7 +2291,7 @@
         200
       ],
       "actions": {
-        "look": "A dye pot over a little stove. A skein of pale wool waits beside it.",
+        "look": "A dye pot on a little stove, pale wool beside it.",
         "use": [
           {
             "with": "cured_onions",
@@ -2369,11 +2369,11 @@
         80
       ],
       "actions": {
-        "look": "Spun wool from a neighbor's sheep, traded for eggs in better years.",
+        "look": "Spun wool, traded for eggs in better years.",
         "use": [
           {
             "with": "*",
-            "text": "You and {friend} sit by the window knitting badly and talking well.",
+            "text": "You and {friend} knit badly and talk well.",
             "do": [
               {
                 "meter": {
@@ -2387,7 +2387,7 @@
           }
         ],
         "take": {
-          "text": "You and {friend} sit by the window and knit, badly, talking about everything.",
+          "text": "You and {friend} knit by the window, badly, talking.",
           "do": [
             {
               "meter": {
@@ -2410,10 +2410,10 @@
   ],
   "friend": [
     {
-      "text": "\"Nothing on a homestead is waste. It's just something waiting for the right room.\""
+      "text": "\"Nothing here is waste. Just waiting for the right room.\""
     },
     {
-      "text": "\"Lye is caustic. Gloves, slow pours, and water close by.\""
+      "text": "\"Lye is caustic. Gloves, slow pours, water close by.\""
     },
     {
       "text": "\"Tallow candles. Light you made yourself.\""

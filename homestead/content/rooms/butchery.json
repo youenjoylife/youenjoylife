@@ -1,10 +1,10 @@
 {
   "id": "butchery",
   "name": "The Butchery Shed",
-  "first": "A cool, screened shed behind the barn. A heavy beam overhead with a steel gambrel hanging from a pulley. A hanging rail. A scrubbed table. At the back, a curing chamber: a slatted cabinet where air moves and the temperature stays low. A barrel of salt. This is where the year's meat begins, and where you're most careful.",
+  "first": "A cool, screened shed. A steel gambrel on a pulley from a heavy beam. A rail, a scrubbed table, a slatted curing chamber, a barrel of salt. The year's meat begins here.",
   "desc": [
     {
-      "text": "The gambrel and beam, the hanging rail, the table, the curing chamber and the salt barrel."
+      "text": "The gambrel, the rail, the table, the curing chamber and the salt."
     }
   ],
   "art": [
@@ -459,18 +459,18 @@
         120
       ],
       "actions": {
-        "look": "The animal you took, waiting to be hung. Treat it with care and work quickly while it's cool.",
+        "look": "The animal you took, waiting to be hung. Work quickly while it's cool.",
         "use": [
           {
             "with": "*",
             "if": {
               "friend": false
             },
-            "text": "You need {friend}. Hoisting a carcass takes two people."
+            "text": "You need {friend}. Hoisting takes two."
           }
         ],
         "take": {
-          "text": "Too heavy to manhandle alone, and it shouldn't touch the floor. Use the gambrel."
+          "text": "Too heavy for one, and it mustn't touch the floor. Use the gambrel."
         }
       },
       "if": {
@@ -501,7 +501,7 @@
         200
       ],
       "actions": {
-        "look": "A steel gambrel, a spreader bar with hooks at each end, on a pulley from the heavy overhead beam. Built to hold weight.",
+        "look": "A steel spreader bar, hooked at each end, on a pulley from the beam.",
         "make": [
           {
             "if": {
@@ -516,7 +516,7 @@
                 ]
               }
             },
-            "text": "There's nothing to hang."
+            "text": "Nothing to hang."
           },
           {
             "if": {
@@ -528,7 +528,7 @@
             "if": {
               "friend": false
             },
-            "text": "Hanging a carcass takes two people."
+            "text": "Hanging a carcass takes two."
           },
           {
             "text": "",
@@ -541,7 +541,7 @@
                       "text": "By the hind legs, on the gambrel, hoisted from the strong overhead beam, clear of the ground.",
                       "then": [
                         {
-                          "text": "You and {friend} set the gambrel through the hind legs and haul on the pulley together. It rises clear of the floor and hangs straight. Cool air moves around it.",
+                          "text": "You and {friend} set the gambrel through the hind legs and haul together. It hangs straight, clear of the floor, in the cool air.",
                           "do": [
                             {
                               "set": "hung"
@@ -560,7 +560,7 @@
                       "text": "Lay it on the floor and work there.",
                       "then": [
                         {
-                          "text": "On the floor, it picks up grit and can't cool properly. Hang it by the hind legs, clear of the ground."
+                          "text": "On the floor it gathers grit and can't cool. Hang it by the hind legs."
                         }
                       ]
                     },
@@ -568,7 +568,7 @@
                       "text": "Hang it by the neck from the low rail.",
                       "then": [
                         {
-                          "text": "The low rail sags and the carcass touches the floor. Wrong end, wrong support. Hind legs, gambrel, strong overhead beam, clear of the ground."
+                          "text": "The rail sags; the carcass touches the floor. Hind legs, gambrel, strong beam, clear of the ground."
                         }
                       ]
                     }
@@ -590,7 +590,7 @@
         190
       ],
       "actions": {
-        "look": "A scrubbed table, sharp knives in a block, clean cloths, butcher paper.",
+        "look": "Sharp knives, clean cloths, butcher paper.",
         "make": [
           {
             "if": {
@@ -602,7 +602,7 @@
             "if": {
               "flag": "carcassBuckling"
             },
-            "text": "You work slowly together. The meat is wrapped for the cellar. Everything is used: the fourth stomach, the abomasum, is cleaned, salted and dried for rennet. Nothing wasted.",
+            "text": "You work slowly together and wrap the meat. The fourth stomach, the abomasum, is cleaned, salted and dried for rennet. Nothing wasted.",
             "do": [
               {
                 "unset": [
@@ -678,16 +678,16 @@
                 }
               ]
             },
-            "text": "The haunch is hard and deeply colored, fragrant with salt and time. Cured."
+            "text": "Hard, deep-colored, fragrant with salt and time. Cured."
           },
           {
             "if": {
               "flag": "curingStarted"
             },
-            "text": "The haunch hangs in the moving air, slowly drying and curing."
+            "text": "The haunch hangs in moving air, curing."
           },
           {
-            "text": "A slatted cabinet where cool air moves. Dry curing here is no-nitrite, wild-culture, slow. Charcuterie takes weeks.",
+            "text": "A slatted cabinet of cool, moving air. No-nitrite, wild-culture curing. Charcuterie takes weeks.",
             "do": [
               {
                 "skill": "dry_cure"
@@ -705,7 +705,7 @@
           },
           {
             "with": "haunch",
-            "text": "You rub the haunch all over with salt, pack it, and later hang it in the chamber to cure: no nitrite, just salt, air, time and the wild cultures of this place. It'll take weeks.",
+            "text": "Salt rubbed in, haunch packed and hung: no nitrite, just salt, air, time and wild cultures. Weeks.",
             "do": [
               {
                 "take": "haunch"
@@ -807,7 +807,7 @@
             "if": {
               "flag": "fatReady"
             },
-            "text": "You render the fat low and slow until it's clear, strain it, and let it set white and hard. Tallow, for candles and soap and salve.",
+            "text": "Fat rendered low and slow until clear, strained, set white and hard. Tallow, for candles, soap and salve.",
             "do": [
               {
                 "give": "tallow"
@@ -824,7 +824,7 @@
             ]
           },
           {
-            "text": "There's no fat to render."
+            "text": "No fat to render."
           }
         ]
       }
@@ -868,7 +868,7 @@
       "actions": {
         "look": [
           {
-            "text": "Burned into the inside of the butchery door, in careful letters: DEATH IS NOT AVOIDABLE AT ANY SCALE... LIFE AND DEATH ARE NOT OPPOSITES, ONE ISN'T GOOD AND ONE ISN'T BAD, THEY ARE PART OF A CIRCLE, AND FEED ONE ANOTHER. A butcher's apron hangs beside it.",
+            "text": "Burned inside the door: DEATH IS NOT AVOIDABLE AT ANY SCALE... LIFE AND DEATH ARE NOT OPPOSITES, ONE ISN'T GOOD AND ONE ISN'T BAD, THEY ARE PART OF A CIRCLE, AND FEED ONE ANOTHER. An apron hangs beside it.",
             "do": [
               {
                 "skill": "t_death"
@@ -892,7 +892,7 @@
             ]
           },
           {
-            "text": "An apron, clean and folded. Nothing in the pockets that you can find. Yet."
+            "text": "A clean apron. Empty pockets. Yet."
           }
         ]
       },
@@ -1028,13 +1028,13 @@
   ],
   "friend": [
     {
-      "text": "\"Hind legs, gambrel, strong beam, clear of the ground. And it's a two-person lift, no heroics.\""
+      "text": "\"Hind legs, gambrel, beam, clear of the ground. Two to lift.\""
     },
     {
-      "text": "\"Dry curing takes weeks. If we want charcuterie by winter, we start early.\""
+      "text": "\"Curing takes weeks. Start early.\""
     },
     {
-      "text": "\"We use everything. That's the deal we made with the animal.\""
+      "text": "\"We use everything. That's our deal with the animal.\""
     }
   ],
   "ambient": [

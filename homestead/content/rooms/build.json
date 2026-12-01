@@ -1,10 +1,10 @@
 {
   "id": "build",
   "name": "Cob and Timber Build Site",
-  "first": "Behind the house, a half-finished cob room, its earth walls only shoulder high, waiting to be raised to the roof line. Beside it, a little timber-framed shed with bare rafters, sketched in pencil on a board as \"LIVING ROOF?\" A tarp for mixing. A sand pile. An empty glass jar on a post.",
+  "first": "A half-built cob room, earth walls shoulder high. A timber shed with bare rafters, its plan on a board: \"LIVING ROOF?\" A mixing tarp, a sand pile, an empty jar on a post.",
   "desc": [
     {
-      "text": "The half-built cob wall, the timber shed awaiting its roof, the mixing tarp, the sand pile and the test jar."
+      "text": "The cob wall, the shed, the tarp, the sand and the test jar."
     }
   ],
   "art": [
@@ -693,10 +693,10 @@
             "if": {
               "flag": "jarTested"
             },
-            "text": "Settled layers in the jar: sand at the bottom, then silt, then a good band of clay on top. Enough clay to bind; plenty of sand for strength."
+            "text": "Sand at the bottom, then silt, then a good band of clay. Enough to bind, sand for strength."
           },
           {
-            "text": "A tall glass jar on a post. Yoshua's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
+            "text": "A glass jar on a post. Yoshua's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
           }
         ],
         "use": [
@@ -705,7 +705,7 @@
             "if": {
               "notFlag": "jarTested"
             },
-            "text": "You fill the jar a third full of subsoil, top it up from the water trough, shake it hard, and leave it on the post. By evening it has settled into layers: sand at the bottom, silt, then a good band of clay. This earth can be built with. Plenty of subsoil left in the bucket for mixing.",
+            "text": "Jar a third full of subsoil, topped with water, shaken hard. By evening: sand, silt, then a good band of clay. This earth will build.",
             "do": [
               {
                 "set": "jarTested"
@@ -720,7 +720,7 @@
           },
           {
             "with": "clay_soil",
-            "text": "It's tested. The layers tell you what you need to know."
+            "text": "Tested. The layers have spoken."
           }
         ]
       }
@@ -735,7 +735,7 @@
         90
       ],
       "actions": {
-        "look": "A galvanized stock trough, kept full from the ditch, for mixing cob and plaster.",
+        "look": "A stock trough, kept full from the ditch.",
         "use": [
           {
             "with": "bucket",
@@ -783,7 +783,7 @@
         140
       ],
       "actions": {
-        "look": "A big tarp for mixing cob with your feet.",
+        "look": "A big tarp for treading cob.",
         "make": [
           {
             "if": {
@@ -795,7 +795,7 @@
             "if": {
               "notFlag": "jarTested"
             },
-            "text": "Test your soil before you build with it. Use the jar."
+            "text": "Test your soil first. Use the jar."
           },
           {
             "if": {
@@ -806,13 +806,13 @@
                 ]
               }
             },
-            "text": "Cob needs a bucket of clay subsoil and a flake of straw. Sand is on the pile, water in the trough."
+            "text": "Cob needs a bucket of clay subsoil and a flake of straw. Sand's here, water's in the trough."
           },
           {
             "if": {
               "friend": false
             },
-            "text": "Treading cob takes two: one on each side of the tarp, rolling it over between you."
+            "text": "Treading cob takes two, rolling it across the tarp between you."
           },
           {
             "text": "",
@@ -859,7 +859,7 @@
                       "text": "Just clay and water, no sand or straw. Clay is the glue, after all.",
                       "then": [
                         {
-                          "text": "It cracks as it dries, great spidering cracks. Clay alone shrinks too much. Cob needs the right mix of clay, sand and straw.",
+                          "text": "It dries into spidering cracks. Clay alone shrinks too much. Cob needs clay, sand and straw.",
                           "do": [
                             {
                               "clock": 1
@@ -872,7 +872,7 @@
                       "text": "Mix it with a shovel, one person, to save time.",
                       "then": [
                         {
-                          "text": "An hour of shoveling and the mix is still lumpy and dry in pockets. Cob wants feet, and a friend to tread it with.",
+                          "text": "An hour of shoveling, still lumpy and dry. Cob wants feet, and a friend to tread with.",
                           "do": [
                             {
                               "clock": 0.5
@@ -899,8 +899,8 @@
         120
       ],
       "actions": {
-        "look": "A pile of coarse sand for cob and plaster.",
-        "take": "You'll bring it straight to the tarp when you mix."
+        "look": "Coarse sand for cob and plaster.",
+        "take": "It goes straight to the tarp when you mix."
       }
     },
     {
@@ -918,10 +918,10 @@
             "if": {
               "flag": "cobDone"
             },
-            "text": "The cob room's walls rise to the roof line now, thick and rounded, cool in summer and holding warmth in winter."
+            "text": "Cob walls to the roof line, thick and rounded: cool in summer, warm in winter."
           },
           {
-            "text": "Earth walls, shoulder high, curved at the corners. Unfinished. A room that would hold warmth all winter, if it were closed in."
+            "text": "Earth walls, shoulder high, curved at the corners. Unfinished."
           }
         ],
         "open": [
@@ -929,7 +929,7 @@
             "if": {
               "flag": "cobDone"
             },
-            "text": "In a niche in the cob, packed with straw, a page.",
+            "text": "In a niche in the cob, packed with straw: a page.",
             "do": [
               {
                 "skill": "page_wall"
@@ -937,7 +937,7 @@
             ]
           },
           {
-            "text": "Solid cob. There's a little niche near the top, but it's out of reach until the wall is built up."
+            "text": "Solid cob. A niche near the top, out of reach for now."
           }
         ]
       }
@@ -957,10 +957,10 @@
             "if": {
               "flag": "roofDone"
             },
-            "text": "A living roof of sedum and native grasses on stout rafters, over a sealed membrane. It insulates in winter and cools in summer."
+            "text": "Sedum and native grasses over a sealed membrane. Insulates in winter, cools in summer."
           },
           {
-            "text": "A small timber-framed shed with bare rafters. The plan on the board: LIVING ROOF?"
+            "text": "A timber shed, bare rafters. The plan: LIVING ROOF?"
           }
         ],
         "make": [
@@ -974,7 +974,7 @@
             "if": {
               "friend": false
             },
-            "text": "Roofing is a two-person job."
+            "text": "Roofing takes two."
           },
           {
             "text": "",
@@ -1025,7 +1025,7 @@
                       "text": "Skip the membrane. Soil straight onto the boards; the plants will drink the water.",
                       "then": [
                         {
-                          "text": "By the first long rain, water is dripping through and the decking is going soft. The membrane is the most critical layer. You strip it all back off.",
+                          "text": "The first long rain drips through and the decking goes soft. The membrane is the most critical layer. You strip it all off.",
                           "do": [
                             {
                               "clock": 1.5
@@ -1056,13 +1056,13 @@
   ],
   "friend": [
     {
-      "text": "\"Test the soil before we build with it. Jar, water, shake, wait.\""
+      "text": "\"Test the soil first. Jar, water, shake, wait.\""
     },
     {
-      "text": "\"Cob's the right mix of clay, sand and straw, and two people treading. Take off your boots.\""
+      "text": "\"Clay, sand, straw, and two people treading. Boots off.\""
     },
     {
-      "text": "\"A wet living roof is heavy: 25 to 40 pounds a square foot. And the membrane is everything.\""
+      "text": "\"A wet living roof weighs 25 to 40 pounds a square foot. The membrane is everything.\""
     }
   ],
   "ambient": [

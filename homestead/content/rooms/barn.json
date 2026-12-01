@@ -4,7 +4,7 @@
   "first": "The barn smells of hay, goat and the sweet dust of old wood. Two does look up from the manger: Juniper, white and dignified, and Bramble, tan and suspicious. A wooden milking stand with a stanchion to hold a goat's head while she eats. The hens' coop in one corner. A corn crib. A ladder to the hay loft. And the big gate out to the pasture.",
   "desc": [
     {
-      "text": "Juniper and Bramble, the milking stand, the coop, the corn crib, the loft ladder, and the gate to the pasture."
+      "text": "The goats, the milking stand, the coop, the corn crib, the loft and the pasture gate."
     }
   ],
   "art": [
@@ -486,13 +486,13 @@
                 1
               ]
             },
-            "text": "Juniper watches you with a patience that is almost unsettling, as if she knows exactly how this all turns out and has decided to let you find out for yourself."
+            "text": "Juniper watches you, patient, as if she knows how this ends."
           },
           {
             "if": {
               "act": 2
             },
-            "text": "Juniper and Bramble, chewing, watching. Lately when you look at them, they look back."
+            "text": "Chewing, watching. Lately they look back."
           },
           "Two Nubian does in milk, horns on, long ears hanging past their jaws: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late."
         ],
@@ -517,9 +517,9 @@
             "text": "They talk back. Goats always talk back."
           }
         ],
-        "take": "You'd need two slots and a lot of patience. Goats go where goats decide.",
+        "take": "Goats go where goats decide.",
         "listen": {
-          "text": "You listen to the goats: chewing, the small creak of the barn, Bramble's stomach. Underneath it all, a hum, like the whole barn is purring.",
+          "text": "Chewing, creaking, Bramble's stomach. Underneath, a hum, as if the barn purrs.",
           "do": [
             {
               "evo": 1
@@ -598,7 +598,7 @@
         380
       ],
       "actions": {
-        "look": "A raised wooden stand with a stanchion: a slotted headpiece that closes gently around a goat's neck while she eats from a little feed tray. Milking goes best with one person holding the stanchion and the goat, the other milking.",
+        "look": "A raised stand with a stanchion that closes gently around a goat's neck while she eats. One holds, one milks.",
         "make": [
           {
             "tag": "pickups2",
@@ -639,7 +639,7 @@
                       "text": "Take her collar and pull her up. She's done it a hundred times.",
                       "then": [
                         {
-                          "text": "You pull. She pulls back, harder. She's stronger than she looks, and she has all day. The land doesn't respond to control. Try something else.",
+                          "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
                           "do": [
                             {
                               "meter": {
@@ -654,7 +654,7 @@
                       "text": "Stand beside her. Offer the grain. Wait. Ask.",
                       "then": [
                         {
-                          "text": "You stand next to her, grain in your open hand, and wait. You say, out loud, \"Would you?\" After a long minute she steps up onto the stand as if it were her idea. It was. You learn something you'll be learning for years.",
+                          "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
                           "do": [
                             {
                               "set": "goatAsked"
@@ -678,13 +678,13 @@
             "if": {
               "friend": false
             },
-            "text": "Milking goes best with two: one to hold the stanchion, one to milk."
+            "text": "Milking takes two."
           },
           {
             "if": {
               "notHas": "pail"
             },
-            "text": "You need the milk pail. It hangs on its hook by the stand."
+            "text": "You need the milk pail. It hangs by the stand."
           },
           {
             "if": {
@@ -693,7 +693,7 @@
                 0.5
               ]
             },
-            "text": "The does were just milked. Morning and evening, not every hour."
+            "text": "Just milked. Morning and evening, not every hour."
           },
           {
             "text": "",
@@ -772,7 +772,7 @@
                       "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
                       "then": [
                         {
-                          "text": "You thank Juniper before you begin, out loud, and mean it. You milk slowly, humming, {friend} humming the harmony. The milk rings into the pail. It is the same chore it always was. It feels entirely different.",
+                          "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
                           "do": [
                             {
                               "swap": [
@@ -845,7 +845,7 @@
           },
           {
             "with": "soap",
-            "text": "You wash your hands and the pail with your own soap before milking. Clean hands, clean milk.",
+            "text": "You wash hands and pail with your own soap. Clean hands, clean milk.",
             "do": [
               {
                 "set": "soapClean"
@@ -870,7 +870,7 @@
         90
       ],
       "actions": {
-        "look": "A scrubbed stainless milk pail on a hook by the stand.",
+        "look": "A scrubbed stainless pail on a hook.",
         "take": [
           {
             "if": {
@@ -918,13 +918,13 @@
       ],
       "actions": {
         "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. A fifth-generation cross Yoshua bred for this land, plus one barred hen from the old hatchery stock. Eggs in the straw, and always one hidden under it.",
-        "open": "You open the little door. The hens file out like a committee leaving a long meeting.",
+        "open": "The hens file out like a committee after a long meeting.",
         "take": [
           {
             "if": {
               "has": "eggs"
             },
-            "text": "You've got a basket of eggs already."
+            "text": "You already have a basket of eggs."
           },
           {
             "if": {
@@ -933,10 +933,10 @@
                 4
               ]
             },
-            "text": "The hens are between clutches. Give them a week."
+            "text": "Between clutches. Give them a week."
           },
           {
-            "text": "You gather a basket of eggs, dusty and still faintly warm. Unwashed.",
+            "text": "Eggs, dusty and faintly warm. Unwashed.",
             "do": [
               {
                 "give": "eggs"
@@ -981,7 +981,7 @@
         240
       ],
       "actions": {
-        "look": "A slatted crib of dried flint corn from last year, hard as river stones. Nixtamal corn.",
+        "look": "Last year's flint corn, hard as river stones. Nixtamal corn.",
         "take": [
           {
             "if": {
@@ -1010,7 +1010,7 @@
         220
       ],
       "actions": {
-        "look": "The hay loft, stacked with the goats' winter hay. Behind the bales, the corner of a wooden chest.",
+        "look": "Winter hay. Behind the bales, the corner of a wooden chest.",
         "open": [
           {
             "if": {
@@ -1019,7 +1019,7 @@
             "text": "The chest is empty now."
           },
           {
-            "text": "You climb up and pry open the chest. Inside, wrapped in an old blanket: a hand-cranked cream separator. Under it, a long barred hawk feather laid on a folded page. The book says to use a separator if you find one. You found one. You carry it down to the dairy.",
+            "text": "Wrapped in a blanket: a hand-cranked cream separator. Under it, a barred hawk feather on a folded page. You carry the separator down to the dairy.",
             "do": [
               {
                 "set": "gotSeparator"
@@ -1038,7 +1038,7 @@
         ],
         "take": [
           {
-            "text": "You'd break your back carrying hay you don't need yet."
+            "text": "Hay you don't need yet. Leave it."
           }
         ]
       },
@@ -1057,7 +1057,7 @@
         160
       ],
       "actions": {
-        "look": "Soiled straw bedding and manure. Compost gold, after it's been through a hot pile.",
+        "look": "Soiled straw and manure. Compost gold, after a hot pile.",
         "use": [
           {
             "with": "bucket",
@@ -1093,10 +1093,10 @@
             "if": {
               "flag": "barnGateOpen"
             },
-            "text": "Open. The goats have wandered out to the pasture."
+            "text": "Open. The goats are out on pasture."
           },
           {
-            "text": "The big gate out to the pasture. Beyond it, past a sagging fence, is the garden."
+            "text": "The pasture gate. Past a sagging fence, the garden."
           }
         ],
         "open": [
@@ -1107,7 +1107,7 @@
             "text": "It's already open."
           },
           {
-            "text": "You swing the gate open. Juniper and Bramble trot out to browse the pasture.",
+            "text": "The gate swings open. The goats trot out to browse.",
             "do": [
               {
                 "set": [
@@ -1123,7 +1123,7 @@
             "if": {
               "flag": "barnGateOpen"
             },
-            "text": "You latch the gate. The goats are out on pasture, and the gate is shut behind them.",
+            "text": "You latch the gate behind the goats.",
             "do": [
               {
                 "unset": "barnGateOpen"
@@ -1154,19 +1154,19 @@
         130
       ],
       "actions": {
-        "look": "The young buckling, born to Bramble this spring, raised for the table. On a homestead, nothing is pretend.",
+        "look": "Bramble's buckling, raised for the table. On a homestead, nothing is pretend.",
         "take": [
           {
             "if": {
               "friend": false
             },
-            "text": "This is a two-person job, done with care."
+            "text": "A two-person job, done with care."
           },
           {
             "if": {
               "before": "High Summer"
             },
-            "text": "Not yet. Let him grow through the summer."
+            "text": "Not yet. Let him grow through summer."
           },
           {
             "text": "",
@@ -1179,7 +1179,7 @@
                       "text": "Yes. Quietly, gratefully, the two of you.",
                       "then": [
                         {
-                          "text": "You do it the way it should be done: calm, quick, grateful, with {friend} beside you. You carry him to the butchery shed. You'll use all of him, including the fourth stomach, for rennet.",
+                          "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
                           "do": [
                             {
                               "set": [
@@ -1238,9 +1238,9 @@
         120
       ],
       "actions": {
-        "look": "A small brass bell on a bracket by the door.",
+        "look": "A small brass bell by the door.",
         "use": {
-          "text": "You ring the bell. Juniper and Bramble look up from wherever they are and come trotting, convinced it means grain. It always means grain, as far as they're concerned.",
+          "text": "The goats come trotting, sure it means grain. It always means grain.",
           "do": [
             {
               "meter": {
@@ -1249,7 +1249,7 @@
             }
           ]
         },
-        "speak": "You whisper to the bell. It is unmoved, as bells are."
+        "speak": "You whisper to the bell. It is unmoved."
       },
       "art": [
         {
@@ -1288,7 +1288,7 @@
             "if": {
               "flag": "pigsFed"
             },
-            "text": "Two pigs, Turnip and Fig, deeply asleep in clean straw, full of whey and windfalls. A board on the pen is chalked with a diagram: goat, pile, garden, kitchen, pigs, arrows in a circle."
+            "text": "Turnip and Fig, asleep in clean straw. Chalked on the pen: goat, pile, garden, kitchen, pigs, arrows in a circle."
           },
           {
             "text": "Two pigs, Turnip and Fig: Turnip a red-gold Tamworth, the bacon pig, and Fig a black Berkshire with white feet and a white snout. Very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Under it, a line in chalk.",
@@ -1302,7 +1302,7 @@
         "use": [
           {
             "with": "scraps",
-            "text": "You tip the scraps over the fence. Turnip and Fig fall on them like it's a holiday. Kitchen waste, turned into pigs. And pigs, turned into compost.",
+            "text": "They fall on the scraps like it's a holiday. Waste into pigs. Pigs into compost.",
             "do": [
               {
                 "take": "scraps"
@@ -1317,7 +1317,7 @@
           },
           {
             "with": "cold_milk",
-            "text": "You pour the whey from the cheese into their trough. They drink it like it's the best thing that ever happened. Maybe it is.",
+            "text": "They drink the whey like it's the best thing that ever happened. Maybe it is.",
             "do": [
               {
                 "set": "pigsFed"
@@ -1329,7 +1329,7 @@
           },
           {
             "with": "apples",
-            "text": "You toss in the windfall apples. Joy, in pig form.",
+            "text": "Windfall apples. Joy, in pig form.",
             "do": [
               {
                 "take": "apples"
@@ -1344,7 +1344,7 @@
           },
           {
             "with": "bucket",
-            "text": "You fork a bucket of the pigs' straw bedding and manure. It's steaming, rich: the pigs' output, about to be the pile's input.",
+            "text": "Pig straw and manure, steaming. Their output, the pile's input.",
             "do": [
               {
                 "swap": [
@@ -1355,9 +1355,9 @@
             ]
           }
         ],
-        "speak": "You tell the pigs about your day. They are extremely supportive.",
+        "speak": "You tell the pigs about your day. They are very supportive.",
         "listen": {
-          "text": "Grunting, snuffling, a happy sigh. The sound of something with no worries at all.",
+          "text": "Grunting, snuffling, a happy sigh.",
           "do": [
             {
               "evo": 1
@@ -1470,7 +1470,7 @@
       ],
       "actions": {
         "look": {
-          "text": "Painted along the beam over the stalls, in faded green letters: THE LAND DOESN'T RESPOND TO CONTROL. IT RESPONDS TO RELATIONSHIP. Pinned behind it, a folded page.",
+          "text": "On the beam, in faded green: THE LAND DOESN'T RESPOND TO CONTROL. IT RESPONDS TO RELATIONSHIP. Pinned behind it, a folded page.",
           "do": [
             {
               "skill": [
@@ -1657,16 +1657,16 @@
   ],
   "friend": [
     {
-      "text": "\"I'll hold the stanchion, you milk. Morning and evening, every day. They're counting on us.\""
+      "text": "\"I'll hold, you milk. Morning and evening, every day.\""
     },
     {
-      "text": "\"Clean udder, clean pail, cold milk, fast. That's the whole secret.\""
+      "text": "\"Clean udder, clean pail, cold milk, fast.\""
     },
     {
-      "text": "\"Whatever we do, we close that pasture gate behind us. Every time.\""
+      "text": "\"We always close the pasture gate.\""
     },
     {
-      "text": "\"Eggs for winter go in the crock unwashed. That bloom on the shell is what seals it.\""
+      "text": "\"Winter eggs go in the crock unwashed. The bloom seals the shell.\""
     }
   ],
   "ambient": [

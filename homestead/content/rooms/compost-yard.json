@@ -1,10 +1,10 @@
 {
   "id": "compost",
   "name": "Compost Yard",
-  "first": "The compost yard sits just above the garden, where gravity can do some of the hauling. Three wooden bays in a row: one for building a pile, one for the hot pile, one for aging. Off to the side, a low dark heap. A cottonwood has dropped a drift of last fall's leaves against the fence. Straw bales. A scrap pail. A wheelbarrow of fresh goat manure.",
+  "first": "Just above the garden, so gravity helps haul. Three wooden bays: building, hot, aging. A low dark heap. Cottonwood leaves against the fence. Straw bales, a scrap pail, a barrow of fresh goat manure.",
   "desc": [
     {
-      "text": "Three bays (building, hot, aging), the finished pile, leaves, straw, scraps, manure, and a bench in the sun."
+      "text": "Three bays, the finished pile, leaves, straw, scraps, manure and a sunny bench."
     }
   ],
   "art": [
@@ -792,7 +792,7 @@
                 3
               ]
             },
-            "text": "Your pile stands about 3 by 3 by 3 feet. Big enough to heat. It's ready for the hot bay."
+            "text": "About 3 by 3 by 3 feet. Ready for the hot bay."
           },
           {
             "if": {
@@ -802,10 +802,10 @@
                 1
               ]
             },
-            "text": "Your pile has started, but it's small, well under 3 by 3 by 3 feet. A small pile can't hold its heat."
+            "text": "Well under 3 by 3 by 3 feet. Too small to hold heat."
           },
           {
-            "text": "The building bay, empty. A pile starts here, layer by layer: browns and greens."
+            "text": "Empty. A pile starts here, layer by layer: browns and greens."
           }
         ],
         "make": [
@@ -817,7 +817,7 @@
                 3
               ]
             },
-            "text": "It's big enough. Any bigger and you'll be building a mountain. Move it to the hot bay."
+            "text": "Big enough. Move it to the hot bay."
           },
           {
             "if": {
@@ -838,7 +838,7 @@
                 ]
               }
             },
-            "text": "A layer needs both kinds of material: carbon (browns, like dry leaves and straw) and nitrogen (greens, like kitchen scraps and fresh manure). Gather some of each."
+            "text": "A layer needs carbon (browns: leaves, straw) and nitrogen (greens: scraps, fresh manure). Gather some of each."
           },
           {
             "text": "You have browns and greens. How do you build this layer?",
@@ -858,7 +858,7 @@
                               2
                             ]
                           },
-                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
                           "do": [
                             {
                               "inc": "layers"
@@ -885,7 +885,7 @@
                           ]
                         },
                         {
-                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
                           "do": [
                             {
                               "inc": "layers"
@@ -921,7 +921,7 @@
                               2
                             ]
                           },
-                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -951,7 +951,7 @@
                           ]
                         },
                         {
-                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -990,7 +990,7 @@
                               2
                             ]
                           },
-                          "text": "The pile now stands about 3 by 3 by 3 feet. That's big enough to hold its heat. Time to move it to the hot bay, with a pitchfork and a second pair of hands.",
+                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -1020,7 +1020,7 @@
                           ]
                         },
                         {
-                          "text": "Another layer down. It's still well short of 3 by 3 by 3 feet, too small to hold its own heat. Keep building.",
+                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
                           "do": [
                             {
                               "set": "tooGreen"
@@ -1059,7 +1059,7 @@
         "use": [
           {
             "with": "pig_manure",
-            "text": "You fork the pig bedding onto the pile in a good thick layer. The pigs' output, the pile's input.",
+            "text": "Pig bedding onto the pile. Their output, its input.",
             "do": [
               {
                 "swap": [
@@ -1080,7 +1080,7 @@
             "if": {
               "flag": "hotPile"
             },
-            "text": "The hot bay is already full. One hot pile at a time."
+            "text": "The hot bay is full. One at a time."
           },
           {
             "with": "pitchfork",
@@ -1091,7 +1091,7 @@
                 1
               ]
             },
-            "text": "There's nothing here to move."
+            "text": "Nothing here to move."
           },
           {
             "with": "pitchfork",
@@ -1102,18 +1102,18 @@
                 3
               ]
             },
-            "text": "{Friend} puts a hand on the fork. \"Too small. Under 3 by 3 by 3 feet, a pile can't hold its heat. Build it up first.\""
+            "text": "{Friend} stops the fork. \"Too small. Under 3 by 3 by 3 feet it can't hold heat.\""
           },
           {
             "with": "pitchfork",
             "if": {
               "friend": false
             },
-            "text": "Moving a whole pile is a two-person job."
+            "text": "Moving a whole pile takes two."
           },
           {
             "with": "pitchfork",
-            "text": "You and {friend} fork the whole pile into the hot bay, fluffing it as you go. It settles with a sigh. In a day or two it'll be steaming.",
+            "text": "You and {friend} fork the pile into the hot bay, fluffing as you go. It settles with a sigh. Soon it'll steam.",
             "do": [
               {
                 "set": "hotPile"
@@ -1137,11 +1137,11 @@
           },
           {
             "with": "leaves",
-            "text": "Use Make on the bay to build a layer. You'll want greens with your browns."
+            "text": "Use Make on the bay. Greens with your browns."
           },
           {
             "with": "scraps",
-            "text": "Use Make on the bay to build a layer. You'll want browns with your greens."
+            "text": "Use Make on the bay. Browns with your greens."
           }
         ]
       }
@@ -1161,7 +1161,7 @@
             "if": {
               "act": 4
             },
-            "text": "In the middle bay, the pile breathes. Where the steam rises, for half a second, you see the shape of a small arched door, lit from inside. Then it's steam."
+            "text": "The pile breathes. In the steam, for half a second, a small arched door, lit from inside. Then just steam."
           },
           {
             "if": {
@@ -1180,25 +1180,25 @@
                 }
               ]
             },
-            "text": "At night you can hear it from here: the pile hums, a low, contented sound, like a hive."
+            "text": "At night it hums, low and contented, like a hive."
           },
           {
             "if": {
               "notFlag": "hotPile"
             },
-            "text": "The hot bay, empty, waiting for a pile big enough to cook."
+            "text": "Empty, waiting for a pile big enough to cook."
           },
           {
             "if": {
               "flag": "hotDone"
             },
-            "text": "Cooling and settling, darker and finer every day. Almost ready for the aging bay."
+            "text": "Cooling, darker and finer each day. Almost ready to age."
           },
           {
             "if": {
               "flag": "tooGreen"
             },
-            "text": "An eye-watering smell of ammonia rolls off the pile. Too much nitrogen. It needs dry straw between the layers and a good turn."
+            "text": "Eye-watering ammonia. Too much nitrogen. It needs dry straw between layers and a turn."
           },
           {
             "if": {
@@ -1207,7 +1207,7 @@
                 4
               ]
             },
-            "text": "Even from here: rotten eggs. The pile has gone anaerobic, starved of air. Turn it immediately.",
+            "text": "Rotten eggs, even from here. Anaerobic. Turn it now.",
             "do": [
               {
                 "set": "anaerobic"
@@ -1221,10 +1221,10 @@
                 1
               ]
             },
-            "text": "Freshly built. Give it a day or two to heat up."
+            "text": "Freshly built. Give it a day or two."
           },
           {
-            "text": "Steam curls off the top in the cool air. You can feel the warmth from a step away. The pile is working."
+            "text": "Steam curls off the top. Warmth a step away. It's working."
           }
         ],
         "use": [
@@ -1267,7 +1267,7 @@
           },
           {
             "with": "pig_manure",
-            "text": "You fork the pig bedding into the hot pile as you turn it. The heat-lovers will make short work of it.",
+            "text": "Pig bedding into the hot pile as you turn. The heat-lovers will make short work of it.",
             "do": [
               {
                 "swap": [
@@ -1290,11 +1290,11 @@
                 "flag": "hotPile"
               }
             },
-            "text": "The hot bay's empty. Build a pile and get it cooking first."
+            "text": "Empty. Build a pile first."
           },
           {
             "with": "loupe",
-            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, laughing, and you tumble past the edge of seeing, into...",
             "do": [
               {
                 "shrink": "micro_compost"
@@ -1306,7 +1306,7 @@
             "if": {
               "notFlag": "hotPile"
             },
-            "text": "There's nothing in the bay to measure."
+            "text": "Nothing in the bay to measure."
           },
           {
             "with": "thermometer",
@@ -1316,18 +1316,18 @@
                 1
               ]
             },
-            "text": "You push the probe in. The needle barely moves. It hasn't had time to heat yet."
+            "text": "The needle barely moves. Not hot yet."
           },
           {
             "with": "thermometer",
             "if": {
               "flag": "hotDone"
             },
-            "text": "The needle settles lower than before. The hot phase is winding down."
+            "text": "Lower than before. The hot phase is winding down."
           },
           {
             "with": "thermometer",
-            "text": "You push the probe deep into the middle. The needle swings up and settles at 148°F. Between 130 and 160°F, hot enough to kill weed seeds and pathogens.",
+            "text": "Deep in the middle, the needle settles at 148°F. Between 130 and 160°F: hot enough to kill weed seeds and pathogens.",
             "do": [
               {
                 "skill": "compost_heat"
@@ -1341,14 +1341,14 @@
             "if": {
               "notFlag": "hotPile"
             },
-            "text": "There's nothing in the hot bay to turn.",
+            "text": "Nothing in the hot bay to turn.",
             "with": "pitchfork"
           },
           {
             "if": {
               "friend": false
             },
-            "text": "You try to turn the hot pile alone. It's heavy, steaming and stubborn. This is a two-person job.",
+            "text": "Heavy, steaming, stubborn. Turning takes two.",
             "with": "pitchfork"
           },
           {
@@ -1365,7 +1365,7 @@
                 }
               ]
             },
-            "text": "The pile has done its hot work: cooler now, settled, darker. You and {friend} fork it over into the aging bay to finish slowly.",
+            "text": "Its hot work done, the pile is cooler and darker. You and {friend} fork it into the aging bay.",
             "do": [
               {
                 "unset": [
@@ -1389,7 +1389,7 @@
             "if": {
               "flag": "hotDone"
             },
-            "text": "It's still cooling down after its last turn. Give it a little longer before it goes to the aging bay.",
+            "text": "Still cooling from its last turn. Wait a little.",
             "with": "pitchfork"
           },
           {
@@ -1403,7 +1403,7 @@
                 }
               ]
             },
-            "text": "You and {friend} turn the pile, tucking dry straw between the layers as you go. The sharp ammonia smell fades to something earthy. Too much nitrogen, balanced with carbon.",
+            "text": "You and {friend} turn it, tucking dry straw between layers. The ammonia fades to earth. Nitrogen, balanced with carbon.",
             "do": [
               {
                 "unset": "tooGreen"
@@ -1433,7 +1433,7 @@
             "if": {
               "flag": "tooGreen"
             },
-            "text": "You turn it, eyes watering. The ammonia smell is still there. Turning alone won't fix it. It needs dry straw tucked between the layers.",
+            "text": "Eyes watering, you turn it. Still ammonia. It needs dry straw between the layers.",
             "do": [
               {
                 "mark": "lastTurn"
@@ -1458,7 +1458,7 @@
                 }
               ]
             },
-            "text": "The first forkful releases a smell like rotten eggs. The pile sat too long without air and went anaerobic. You and {friend} turn it immediately, fluffing every forkful. Within a day the smell is gone and the heat comes back.",
+            "text": "Rotten eggs: it sat too long without air and went anaerobic. You and {friend} turn it at once, fluffing every forkful. In a day the smell is gone and the heat is back.",
             "do": [
               {
                 "unset": "anaerobic"
@@ -1488,7 +1488,7 @@
                 2.5
               ]
             },
-            "text": "{Friend} leans on the fork. \"We just turned it. Give it a few more days to heat back up. Every 5 to 7 days while it's hot.\"",
+            "text": "{Friend} leans on the fork. \"We just turned it. Every 5 to 7 days while it's hot.\"",
             "with": "pitchfork"
           },
           {
@@ -1499,7 +1499,7 @@
                 2
               ]
             },
-            "text": "You turn it a third time, outside to the middle, middle to the outside. The pile steams one last time and slumps, darker and finer. It's past its hottest. Soon it can go to the aging bay.",
+            "text": "A third turn, outside to middle. It steams one last time and slumps, darker and finer. Soon, the aging bay.",
             "do": [
               {
                 "inc": "turns"
@@ -1525,7 +1525,7 @@
             "with": "pitchfork"
           },
           {
-            "text": "You and {friend} turn the pile, outside to the middle and middle to the outside, steam rising around you. The heat comes back within a day.",
+            "text": "You and {friend} turn it, outside to middle, middle to outside. The heat is back within a day.",
             "do": [
               {
                 "inc": "turns"
@@ -1543,9 +1543,9 @@
             "with": "pitchfork"
           }
         ],
-        "make": "Use the pitchfork on the hot pile to turn it.",
+        "make": "Use the pitchfork on the hot pile.",
         "listen": {
-          "text": "You put your ear close to the hot pile. It's working: a crackle, a seethe, billions of small appetites, a sound like distant applause. The pile is alive and it knows you're there.",
+          "text": "A crackle, a seethe, billions of small appetites, like distant applause. It's alive, and it knows you're there.",
           "do": [
             {
               "evo": 2
@@ -1578,7 +1578,7 @@
                 }
               ]
             },
-            "text": "Between the slats of the aging bay, the corner of a folded piece of paper."
+            "text": "Between the slats, the corner of a folded paper."
           },
           {
             "if": {
@@ -1594,7 +1594,7 @@
                 }
               ]
             },
-            "text": "Your own pile has gone dark, crumbly and earthy. Nothing in it you could name. You made this, the two of you.",
+            "text": "Your pile: dark, crumbly, earthy. You two made this.",
             "do": [
               {
                 "set": "ownCompost"
@@ -1613,25 +1613,25 @@
             "if": {
               "flag": "aging"
             },
-            "text": "Yoshua's batch, with yours beside it, aging slowly. Yours still shows bits of straw and eggshell. Not finished."
+            "text": "Yoshua's batch and yours, aging. Yours still shows straw and eggshell."
           },
           {
-            "text": "Yoshua's batch, half broken down. Still warm. You can still see eggshells, corn husks and the ghost of a cabbage. It's on its way, but not finished."
+            "text": "Yoshua's batch, half broken down, still warm. Eggshells, husks, the ghost of a cabbage. Not finished."
           }
         ],
         "use": [
           {
             "with": "bucket",
-            "text": "You lift a forkful. Eggshells. A corn husk. This isn't finished. The test for finished compost is dark, crumbly, earthy, with no recognizable original material. Look elsewhere."
+            "text": "Eggshells, a husk. Finished compost is dark, crumbly, earthy, with no recognizable original material. Look elsewhere."
           }
         ],
-        "take": "It isn't finished. You can still see what it used to be.",
+        "take": "Not finished. You can still see what it was.",
         "open": [
           {
             "if": {
               "act": 2
             },
-            "text": "Between the slats of the bay, a folded crayon drawing.",
+            "text": "Between the slats, a folded crayon drawing.",
             "do": [
               {
                 "skill": "page_drawdoor"
@@ -1655,7 +1655,7 @@
       ],
       "actions": {
         "look": {
-          "text": "A low, dark heap. You take a handful: crumbly, cool, smelling like the forest floor after rain. Nothing in it you could name. This is finished compost. Near the base, something pale shows through the dark: a corner of oilcloth, buried deep.",
+          "text": "A low, dark heap: crumbly, cool, smelling of forest floor after rain. Finished compost. Near the base, a corner of oilcloth, buried deep.",
           "do": [
             {
               "skill": "compost_finished"
@@ -1668,7 +1668,7 @@
             "if": {
               "notFlag": "cellarKey"
             },
-            "text": "You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page in the neat hand.",
+            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in the neat hand.",
             "do": [
               {
                 "swap": [
@@ -1692,7 +1692,7 @@
           },
           {
             "with": "bucket",
-            "text": "You fill the bucket with finished compost, dark and crumbly. Your fingers close on something hard near the bottom: a bundle of oilcloth. Inside, a small brass key on a tag that reads CELLAR, and a folded page.",
+            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page.",
             "do": [
               {
                 "swap": [
@@ -1710,8 +1710,8 @@
             "text": "Your bucket's already full."
           }
         ],
-        "take": "With your bare hands? You'd want the bucket for this.",
-        "eat": "It smells good enough to eat. It is not good enough to eat."
+        "take": "Bare-handed? Bring the bucket.",
+        "eat": "It smells good enough to eat. It is not."
       }
     },
     {
@@ -1724,16 +1724,16 @@
         120
       ],
       "actions": {
-        "look": "Last fall's cottonwood leaves, brown and dry, drifted against the fence. Carbon. The browns.",
+        "look": "Last fall's cottonwood leaves, dry. Carbon. Browns.",
         "take": [
           {
             "if": {
               "has": "leaves"
             },
-            "text": "You've already got an armful."
+            "text": "You already have an armful."
           },
           {
-            "text": "You gather a big crackling armful.",
+            "text": "A big crackling armful.",
             "do": [
               {
                 "give": "leaves"
@@ -1753,16 +1753,16 @@
         150
       ],
       "actions": {
-        "look": "Bales of dry straw. Carbon, the browns, and the fix for a pile that smells of ammonia.",
+        "look": "Dry straw. Carbon, and the fix for an ammonia pile.",
         "take": [
           {
             "if": {
               "has": "straw"
             },
-            "text": "You've got a flake already."
+            "text": "You already have a flake."
           },
           {
-            "text": "You pull a flake of straw off the open bale.",
+            "text": "You pull a flake off the open bale.",
             "do": [
               {
                 "give": "straw"
@@ -1770,7 +1770,7 @@
             ]
           }
         ],
-        "speak": "You tell the straw it has a very important job ahead of it. The straw rustles in the wind, possibly in agreement."
+        "speak": "You tell the straw it has an important job. It rustles, possibly in agreement."
       }
     },
     {
@@ -1805,17 +1805,17 @@
         }
       ],
       "actions": {
-        "look": "A lidded pail of kitchen scraps: peels, cores, coffee grounds. Nitrogen. The greens.",
-        "open": "You lift the lid. Peels, cores, coffee grounds, a heel of bread. Nitrogen.",
+        "look": "Peels, cores, coffee grounds. Nitrogen. Greens.",
+        "open": "Peels, cores, grounds, a heel of bread.",
         "take": [
           {
             "if": {
               "has": "scraps"
             },
-            "text": "You've got scraps already."
+            "text": "You already have scraps."
           },
           {
-            "text": "You scoop out an armload of kitchen scraps.",
+            "text": "An armload of kitchen scraps.",
             "do": [
               {
                 "give": "scraps"
@@ -1823,7 +1823,7 @@
             ]
           }
         ],
-        "eat": "There's half an apple on top. {Friend} catches your eye. You leave it for the pile."
+        "eat": "Half an apple on top. {Friend} catches your eye. You leave it."
       },
       "anim": {
         "type": "lid",
@@ -1873,12 +1873,12 @@
         }
       ],
       "actions": {
-        "look": "A wheelbarrow of fresh goat manure, still warm. The neighbor's goats left you a gift before the quiet came. Nitrogen. The greens. Rich, and not for the beds until it's been through a hot pile.",
+        "look": "Fresh goat manure, a gift from the neighbor's goats before the quiet came. Greens. Too rich for the beds until it's been through a hot pile.",
         "take": "With your hands? Bold. Bring a bucket.",
         "use": [
           {
             "with": "bucket",
-            "text": "You shovel a bucketful of fresh manure. It's heavy.",
+            "text": "A heavy bucketful of fresh manure.",
             "do": [
               {
                 "swap": [
@@ -1894,7 +1894,7 @@
           }
         ],
         "eat": "No. The goats would be embarrassed for you.",
-        "speak": "You thank the absent goats. Somewhere, a goat is not listening."
+        "speak": "You thank the absent goats. Somewhere, a goat ignores you."
       }
     },
     {
@@ -1927,9 +1927,9 @@
         }
       ],
       "actions": {
-        "look": "A long-handled pitchfork leaning against the hot bay, the tines worn bright.",
+        "look": "A long pitchfork, tines worn bright.",
         "take": {
-          "text": "You take the pitchfork. It's an awkward thing to carry: two slots' worth.",
+          "text": "The pitchfork. Awkward: two slots' worth.",
           "do": [
             {
               "set": "tookFork"
@@ -1958,7 +1958,7 @@
         110
       ],
       "actions": {
-        "look": "A weathered bench in the sun, facing the hills. A good place to let time do some of the work.",
+        "look": "A weathered bench facing the hills. Let time do some of the work.",
         "use": {
           "text": "",
           "do": [
@@ -1973,7 +1973,7 @@
                         "if": {
                           "friend": true
                         },
-                        "text": "You and {friend} sit and talk about nothing much. The days slip by easy.",
+                        "text": "You and {friend} talk about nothing much. The days slip by.",
                         "do": [
                           {
                             "clock": 1
@@ -1999,7 +1999,7 @@
                     "text": "Let a week go by. Weed, mend, rest, wait.",
                     "then": [
                       {
-                        "text": "A week of small chores and long evenings. The season moves on.",
+                        "text": "A week of small chores and long evenings.",
                         "do": [
                           {
                             "clock": 3.5
@@ -2021,7 +2021,7 @@
             }
           ]
         },
-        "speak": "You tell the bench it's doing great work. It's a bench. It is."
+        "speak": "You tell the bench it's doing great work. It is."
       }
     }
   ],
@@ -2040,13 +2040,13 @@
       "if": {
         "notFlag": "cellarKey"
       },
-      "text": "\"Something's buried in that finished pile. I saw the corner of a cloth. Feed the land first, the tag said.\""
+      "text": "\"Something's buried in that finished pile. A corner of cloth. Feed the land first, the tag said.\""
     },
     {
       "if": {
         "notFlag": "gotThermo"
       },
-      "text": "\"Here, I brought this from my place.\" {Friend} hands you a compost thermometer. \"You can't see what a pile's doing inside. This can.\"",
+      "text": "{Friend} hands you a compost thermometer. \"You can't see inside a pile. This can.\"",
       "do": [
         {
           "set": "gotThermo"
@@ -2057,16 +2057,16 @@
       ]
     },
     {
-      "text": "\"Browns and greens. Two or three parts carbon to one of nitrogen. Leaves and straw to scraps and manure.\""
+      "text": "\"Two or three parts carbon to one of nitrogen: leaves and straw to scraps and manure.\""
     },
     {
-      "text": "\"It's got to be at least 3 by 3 by 3 feet before it'll really cook. And then it gets hot, 130 to 160. Hot enough to kill weed seeds.\""
+      "text": "\"At least 3 by 3 by 3 feet before it cooks. Then 130 to 160. Hot enough to kill weed seeds.\""
     },
     {
-      "text": "\"If it smells like ammonia, it wants straw. If it smells like rotten eggs, it wants air, right now.\""
+      "text": "\"Ammonia wants straw. Rotten eggs wants air, now.\""
     },
     {
-      "text": "\"Turning a hot pile is the best workout I know. Also the best conversation.\""
+      "text": "\"Turning a hot pile: best workout, best conversation.\""
     }
   ],
   "ambient": [

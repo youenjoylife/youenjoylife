@@ -1,16 +1,16 @@
 {
   "id": "garden",
   "name": "The Garden",
-  "first": "The garden steps down the slope in raised beds, framed with old timbers. A glass-lidded cold frame. A table in the open for hardening off. A potting shed with a seed shelf and a dark corner. A rain barrel. Beyond the fence, the Flatirons lean against the sky like books on a shelf.",
+  "first": "Raised beds step down the slope. A cold frame, a hardening-off table, a potting shed, a rain barrel. Past the fence, the Flatirons lean on the sky like books on a shelf.",
   "desc": [
     {
       "if": {
         "phase": "First Frost"
       },
-      "text": "Frost on everything. The garden is done for the year."
+      "text": "Frost on everything. The garden is done."
     },
     {
-      "text": "Raised beds, the cold frame, the hardening-off table, the potting shed, the potato patch, the onion bed and the squash vines."
+      "text": "Beds, cold frame, hardening table, shed, potatoes, onions and squash."
     }
   ],
   "art": [
@@ -1371,10 +1371,10 @@
             "if": {
               "notFlag": "gotSeedlings"
             },
-            "text": "A wooden box with an old window for a lid, trapping the sun. Inside, a flat of tomato seedlings Yoshua started. They're crowded and a little leggy, roots pressing at the cells."
+            "text": "An old window for a lid, trapping the sun. Inside, Yoshua's tomato seedlings, crowded and leggy, roots pressing at the cells."
           },
           {
-            "text": "The cold frame, empty now. Its glass lid catches the sun."
+            "text": "The cold frame, empty, its glass catching the sun."
           }
         ],
         "open": [
@@ -1382,10 +1382,10 @@
             "if": {
               "flag": "cfOpen"
             },
-            "text": "It's already propped open."
+            "text": "Already propped open."
           },
           {
-            "text": "You prop the glass lid open. Warm, green-smelling air spills out.",
+            "text": "Warm, green-smelling air spills out.",
             "do": [
               {
                 "set": "cfOpen"
@@ -1398,7 +1398,7 @@
             "if": {
               "flag": "cfOpen"
             },
-            "text": "You lower the lid. The cold frame holds the day's warmth for the night ahead.",
+            "text": "The frame holds the day's warmth for the night.",
             "do": [
               {
                 "unset": "cfOpen"
@@ -1414,7 +1414,7 @@
             "if": {
               "flag": "gotSeedlings"
             },
-            "text": "There's nothing left inside."
+            "text": "Nothing left inside."
           },
           {
             "if": {
@@ -1423,7 +1423,7 @@
             "text": "The lid's closed. Open it first."
           },
           {
-            "text": "You lift out the flat of tomato seedlings. Crowded. They need more room before anything else.",
+            "text": "The tomato seedlings. Crowded. They need room first.",
             "do": [
               {
                 "set": "gotSeedlings"
@@ -1450,7 +1450,7 @@
         120
       ],
       "actions": {
-        "look": "Shelves in the potting shed: a nested stack of bigger pots, jars of saved seed in Yoshua's handwriting, braids of seed garlic. One jar sits behind the others, its label browned with age.",
+        "look": "Nested pots, saved seed in Yoshua's hand, braids of seed garlic. One jar hides behind the others, its label browned.",
         "take": [
           {
             "if": {
@@ -1466,7 +1466,7 @@
                 }
               ]
             },
-            "text": "Behind the jars, the oldest one, its paper label browned: THE OLDEST BEANS. PLANT SOME, SAVE SOME.. You take a single fat speckled bean, and find a folded page tucked behind the jar.",
+            "text": "THE OLDEST BEANS. PLANT SOME, SAVE SOME. You take one fat speckled bean, and find a folded page behind the jar.",
             "do": [
               {
                 "set": "gotOldSeed"
@@ -1497,7 +1497,7 @@
             "if": {
               "notFlag": "gotGarlic"
             },
-            "text": "You take a braid of seed garlic. Fat bulbs from last year's best. These are for planting.",
+            "text": "Seed garlic, fat bulbs from last year's best. For planting.",
             "do": [
               {
                 "set": "gotGarlic"
@@ -1518,7 +1518,7 @@
                 }
               ]
             },
-            "text": "You take the last braid of seed garlic. Better make these count.",
+            "text": "The last braid of seed garlic. Make it count.",
             "do": [
               {
                 "set": "gotGarlic2"
@@ -1529,7 +1529,7 @@
             ]
           },
           {
-            "text": "Jars of saved seed for next year. You leave them be."
+            "text": "Saved seed for next year. You leave it."
           }
         ]
       }
@@ -1544,7 +1544,7 @@
         120
       ],
       "actions": {
-        "look": "A potting bench under the shed roof, dark with old soil.",
+        "look": "A potting bench, dark with old soil.",
         "make": [
           {
             "if": {
@@ -1554,7 +1554,7 @@
                 "compost_bucket"
               ]
             },
-            "text": "You tip each seedling out of its cramped cell, set it deeper in a bigger pot with a handful of finished compost, and firm it in. Bumping up: more room for roots, a sturdier stem.",
+            "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
             "do": [
               {
                 "take": [
@@ -1577,16 +1577,16 @@
                 "pots"
               ]
             },
-            "text": "Seedlings, pots... and something good to pot them into. Finished compost, from the compost yard."
+            "text": "Seedlings, pots... and something good to pot into. Finished compost."
           },
           {
             "if": {
               "has": "seedlings"
             },
-            "text": "The seedlings need bigger pots. There are some on the seed shelf."
+            "text": "They need bigger pots. Try the seed shelf."
           },
           {
-            "text": "Bring seedlings, pots and compost here to bump them up."
+            "text": "Bring seedlings, pots and compost here."
           }
         ]
       }
@@ -1616,16 +1616,16 @@
                 }
               ]
             },
-            "text": "The tomatoes have thickened up: darker leaves, sturdier stems. They've learned the wind and the sun. Ready to come off the table."
+            "text": "Darker leaves, sturdier stems. They've learned wind and sun. Ready."
           },
           {
             "if": {
               "flag": "hardening"
             },
-            "text": "Your tomatoes, learning the outdoors a little at a time. Not yet."
+            "text": "Learning the outdoors a little at a time. Not yet."
           },
           {
-            "text": "A table in the open, where sheltered seedlings learn the wind and sun before they go into the ground."
+            "text": "A table in the open, where seedlings learn wind and sun before the ground."
           }
         ],
         "use": [
@@ -1641,7 +1641,7 @@
                       "text": "A little longer outside each day, and back under cover at night.",
                       "then": [
                         {
-                          "text": "You set them out for a short while and bring them in again. Each day a little longer. It's patient work.",
+                          "text": "Out for a while, then in. Each day a little longer.",
                           "do": [
                             {
                               "take": "bumped"
@@ -1663,7 +1663,7 @@
                       "text": "Just leave them out day and night from the start. Tough love.",
                       "then": [
                         {
-                          "text": "By evening the leaves are pale and scorched, and the stems are limp. Plants that have only known shelter can't take the full sun and wind all at once. They pull through, barely, but you've lost days. Start again: a little at a time.",
+                          "text": "By evening, scorched leaves and limp stems. Plants that have only known shelter can't take full sun and wind at once. Days lost. Start again, a little at a time.",
                           "do": [
                             {
                               "clock": 2
@@ -1684,7 +1684,7 @@
           },
           {
             "with": "seedlings",
-            "text": "They're still crowded in their cells. Bump them up into bigger pots first."
+            "text": "Still crowded. Bump them up into bigger pots first."
           }
         ],
         "take": [
@@ -1702,7 +1702,7 @@
                 }
               ]
             },
-            "text": "You gather up the hardened tomatoes.",
+            "text": "You gather the hardened tomatoes.",
             "do": [
               {
                 "unset": "hardening"
@@ -1719,7 +1719,7 @@
             "if": {
               "flag": "hardening"
             },
-            "text": "Not yet. They need more days of getting used to the world."
+            "text": "Not yet. More days getting used to the world."
           },
           {
             "text": "Nothing on the table."
@@ -1752,7 +1752,7 @@
                 }
               ]
             },
-            "text": "The tomatoes are heavy with fruit, red and splitting at the shoulders. Time to pick."
+            "text": "Heavy with fruit, red and splitting. Time to pick."
           },
           {
             "if": {
@@ -1764,7 +1764,7 @@
             "if": {
               "flag": "bedsAmended"
             },
-            "text": "Beds dressed with dark compost, ready for planting.",
+            "text": "Beds dressed with dark compost, ready to plant.",
             "do": [
               {
                 "skill": "site"
@@ -1772,7 +1772,7 @@
             ]
           },
           {
-            "text": "Raised beds of pale, tight soil. The ground here is alkaline, and it's hungry for organic matter.",
+            "text": "Pale, tight, alkaline soil, hungry for organic matter.",
             "do": [
               {
                 "skill": "site"
@@ -1783,7 +1783,7 @@
         "use": [
           {
             "with": "loupe",
-            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, laughing, and you tumble past the edge of seeing, into...",
             "do": [
               {
                 "shrink": "micro_soil"
@@ -1795,7 +1795,7 @@
             "if": {
               "flag": "tomatoesPlanted"
             },
-            "text": "You bend the hoops over the tomato bed and stretch the hail cloth across, pinning the edges with rocks. Light and rain get through. Stones won't.",
+            "text": "Hoops over the tomatoes, hail cloth across, edges pinned with rocks. Light and rain get through. Stones won't.",
             "do": [
               {
                 "take": "hailcloth"
@@ -1820,7 +1820,7 @@
             "if": {
               "flag": "bedsAmended"
             },
-            "text": "The beds have their compost already."
+            "text": "The beds already have their compost."
           },
           {
             "with": "compost_bucket",
@@ -1842,7 +1842,7 @@
           },
           {
             "with": "manure_bucket",
-            "text": "You start to fling raw manure across the beds... and {friend} catches your arm. Too late for one bed: it'll need weeks before anything tender can go in there, and every weed seed that goat ate is now your problem. Raw manure goes through the hot pile first.",
+            "text": "You start flinging raw manure... and {friend} catches your arm. One bed is ruined for weeks, and every weed seed that goat ate is now your problem. Raw manure goes through the hot pile first.",
             "do": [
               {
                 "swap": [
@@ -1879,7 +1879,7 @@
             "if": {
               "flag": "bedsAmended"
             },
-            "text": "You set each tomato deep in the composted bed and firm the soil around it. Seed starting, bumping up, hardening off, transplanting: done, and in the right order. The late frost is behind you.",
+            "text": "Each tomato set deep in composted soil. Seed starting, bumping up, hardening off, transplanting: done, in order. The late frost is behind you.",
             "do": [
               {
                 "take": "hardened"
@@ -1905,7 +1905,7 @@
           },
           {
             "with": "hardened",
-            "text": "You plant them into the bare, pale soil. They'll grow, but this ground is hungry. Finished compost would have given them a better start.",
+            "text": "Into bare, pale soil. They'll grow, but hungry. Compost would have given them a better start.",
             "do": [
               {
                 "take": "hardened"
@@ -1926,22 +1926,22 @@
           },
           {
             "with": "bumped",
-            "text": "They've only known shelter. Straight into the ground, they'd sulk and stall. Harden them off first, on the table in the open."
+            "text": "Straight from shelter, they'd sulk and stall. Harden them off on the table first."
           },
           {
             "with": "seedlings",
-            "text": "Straight from a crowded flat? Bump them up into bigger pots first, then harden them off."
+            "text": "From a crowded flat? Bump them up, then harden them off."
           },
           {
             "with": "garlic",
-            "text": "The garlic bed is the cleared corner below, by the onions."
+            "text": "The garlic bed is the cleared corner below."
           },
           {
             "with": "water_bucket",
             "if": {
               "flag": "tomatoesPlanted"
             },
-            "text": "You water in the transplants slowly, at the base.",
+            "text": "You water the transplants slowly, at the base.",
             "do": [
               {
                 "swap": [
@@ -1973,7 +1973,7 @@
                 }
               ]
             },
-            "text": "You pick what there is. A modest harvest from hungry soil.",
+            "text": "A modest harvest from hungry soil.",
             "do": [
               {
                 "set": "tomatoesPicked"
@@ -2005,7 +2005,7 @@
                 }
               ]
             },
-            "text": "You pick what the hail left. A thin harvest.",
+            "text": "What the hail left. A thin harvest.",
             "do": [
               {
                 "set": "tomatoesPicked"
@@ -2034,7 +2034,7 @@
                 }
               ]
             },
-            "text": "Basket after basket. You eat your fill, and simmer the rest down into sauce for the cellar shelves. The compost paid you back.",
+            "text": "Basket after basket. You eat your fill and simmer the rest into sauce for the cellar. The compost paid you back.",
             "do": [
               {
                 "set": "tomatoesPicked"
@@ -2053,7 +2053,7 @@
             "if": {
               "flag": "tomatoesPlanted"
             },
-            "text": "Nothing ready to pick yet."
+            "text": "Nothing ready to pick."
           },
           {
             "text": "Nothing growing here yet."
@@ -2074,7 +2074,7 @@
                 }
               ]
             },
-            "text": "You sing to the tomatoes. Badly. {Friend} joins in, worse. You'd swear the plants lean toward you a little. Over the next week they put on growth you can't explain.",
+            "text": "You sing to the tomatoes, badly. {Friend} joins in, worse. Over the next week they put on growth you can't explain.",
             "do": [
               {
                 "set": "sangToTomatoes"
@@ -2097,7 +2097,7 @@
           }
         ],
         "listen": {
-          "text": "You kneel and listen to the soil. Under the quiet, a faint crackle and seethe: the root market, open for business. In the low sun you could swear the dirt is faintly colored, gold where the fungi run.",
+          "text": "Under the quiet, a faint crackle and seethe: the root market, open for business. In the low sun the dirt glints gold where the fungi run.",
           "do": [
             {
               "evo": 2
@@ -2128,10 +2128,10 @@
             "if": {
               "flag": "garlicPlanted"
             },
-            "text": "Garlic tucked in for the winter. Next summer's harvest is already underground."
+            "text": "Garlic tucked in. Next summer is already underground."
           },
           {
-            "text": "A cleared bed, waiting. Yoshua's stake reads: GARLIC."
+            "text": "A cleared bed. Yoshua's stake reads: GARLIC."
           }
         ],
         "use": [
@@ -2140,7 +2140,7 @@
             "if": {
               "phase": "Early Fall"
             },
-            "text": "You push the probe into the soil: 57°F. Below 60. The soil has cooled enough for garlic.",
+            "text": "57°F. Below 60. Cool enough for garlic.",
             "do": [
               {
                 "set": "soilCool"
@@ -2149,7 +2149,7 @@
           },
           {
             "with": "thermometer",
-            "text": "You push the probe into the soil: 71°F. Much too warm for garlic.",
+            "text": "71°F. Much too warm for garlic.",
             "do": [
               {
                 "set": "soilWarmSeen"
@@ -2161,7 +2161,7 @@
             "if": {
               "before": "Early Fall"
             },
-            "text": "You plant the cloves into warm summer soil. Within weeks they sprout, sulk and wither in the heat. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
+            "text": "Planted warm, the cloves sprout, sulk and wither. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
             "do": [
               {
                 "take": "garlic"
@@ -2182,7 +2182,7 @@
             "if": {
               "notFlag": "soilCool"
             },
-            "text": "{Friend}: \"Check the soil first. It needs to be below 60°F.\" The compost thermometer will do."
+            "text": "{Friend}: \"Check the soil first. Below 60°F.\" The compost thermometer will do."
           },
           {
             "with": "garlic",
@@ -2196,7 +2196,7 @@
                       "text": "Two to three inches deep, about six inches apart, pointy end up.",
                       "then": [
                         {
-                          "text": "You and {friend} work down the bed, clove after clove. Two to three inches deep, about six inches apart. The soil closes over them. Next summer is in the ground.",
+                          "text": "You and {friend} plant clove by clove, two to three inches deep, about six inches apart. Next summer is in the ground.",
                           "do": [
                             {
                               "take": "garlic"
@@ -2224,7 +2224,7 @@
                       "text": "Just under the surface, cloves touching. Save space.",
                       "then": [
                         {
-                          "text": "{Friend} frowns. \"Too shallow, too crowded. Frost will heave them right out and they'll choke each other.\" You pull them back up."
+                          "text": "{Friend} frowns. \"Too shallow, too crowded. Frost will heave them.\" You pull them back up."
                         }
                       ]
                     },
@@ -2232,7 +2232,7 @@
                       "text": "A foot deep, so they stay warm.",
                       "then": [
                         {
-                          "text": "\"They'll never make it up,\" says {friend}. \"Two to three inches, about six apart.\""
+                          "text": "\"They'll never come up,\" says {friend}. \"Two to three inches, about six apart.\""
                         }
                       ]
                     }
@@ -2242,7 +2242,7 @@
             ]
           }
         ],
-        "make": "Bring seed garlic here in mid-October, once the soil is below 60°F."
+        "make": "Bring seed garlic in mid-October, once the soil is below 60°F."
       }
     },
     {
@@ -2269,7 +2269,7 @@
             "text": "Potato plants, green and growing. Not yet."
           },
           {
-            "text": "The potato vines have yellowed and died back. Under them, the harvest is waiting."
+            "text": "The vines have died back. The harvest waits underneath."
           }
         ],
         "take": [
@@ -2277,16 +2277,16 @@
             "if": {
               "flag": "dugPotatoes"
             },
-            "text": "You've dug them all."
+            "text": "All dug."
           },
           {
             "if": {
               "before": "Late Summer"
             },
-            "text": "The plants are still green and growing. Let them finish."
+            "text": "Still green and growing. Let them finish."
           },
           {
-            "text": "You and {friend} fork them up carefully, a heap of potatoes still wearing the garden.",
+            "text": "You and {friend} fork up a heap of potatoes still wearing the garden.",
             "do": [
               {
                 "set": "dugPotatoes"
@@ -2326,7 +2326,7 @@
             "text": "Onions, tops green and upright."
           },
           {
-            "text": "The onion tops have flopped over. Harvest time."
+            "text": "The onion tops have flopped. Harvest time."
           }
         ],
         "take": [
@@ -2371,7 +2371,7 @@
             "if": {
               "flag": "squashIn"
             },
-            "text": "Just the frost-blackened vines now."
+            "text": "Frost-blackened vines."
           },
           {
             "if": {
@@ -2380,7 +2380,7 @@
             "text": "Big leaves, sprawling vines, little squash forming."
           },
           {
-            "text": "Winter squash, hard-skinned and heavy. They need to come in before a hard freeze."
+            "text": "Hard-skinned winter squash. In before a hard freeze."
           }
         ],
         "take": [
@@ -2388,16 +2388,16 @@
             "if": {
               "flag": "squashIn"
             },
-            "text": "You've brought them in."
+            "text": "Already in."
           },
           {
             "if": {
               "before": "Early Fall"
             },
-            "text": "Not yet. They'll keep ripening on the vine."
+            "text": "Not yet. Let them ripen on the vine."
           },
           {
-            "text": "You and {friend} cut the winter squash from the vines, leaving a short stem on each, before the hard freeze can touch them. They're heavy. They'll keep on a cellar shelf.",
+            "text": "You and {friend} cut the squash, a short stem on each, before the hard freeze. They'll keep on a cellar shelf.",
             "do": [
               {
                 "set": "squashIn"
@@ -2441,13 +2441,13 @@
                 }
               ]
             },
-            "text": "The potatoes' skins have toughened and set. They're cured, ready to store cool."
+            "text": "Skins set. Cured, ready to store cool."
           },
           {
             "if": {
               "flag": "curing"
             },
-            "text": "Potatoes in a single layer, curing in the warm, humid dark."
+            "text": "One layer deep, curing in the warm, humid dark."
           },
           {
             "if": {
@@ -2463,10 +2463,10 @@
                 }
               ]
             },
-            "text": "The onions' necks are dry and papery. Cured."
+            "text": "Necks dry and papery. Cured."
           },
           {
-            "text": "A dark, warm corner of the potting shed, out of the sun. Humid when the door's shut."
+            "text": "A dark, warm corner of the shed, humid with the door shut."
           }
         ],
         "use": [
@@ -2482,7 +2482,7 @@
                       "text": "Wash them clean in the rain barrel first, so they store nicely.",
                       "then": [
                         {
-                          "text": "You scrub every one until it shines, and store them away.",
+                          "text": "You scrub each one shiny and store them away.",
                           "do": [
                             {
                               "take": "potatoes"
@@ -2498,7 +2498,7 @@
                       "text": "Brush off the loose soil (don't wash), and spread them in a single layer here in the warm, humid dark.",
                       "then": [
                         {
-                          "text": "You brush them gently and lay them out one deep. Now: 10 to 14 days in the warm dark, 65 to 75°F, before they go somewhere cool.",
+                          "text": "Brushed, not washed, one layer deep. Now 10 to 14 days in the warm dark, 65 to 75°F, before somewhere cool.",
                           "do": [
                             {
                               "take": "potatoes"
@@ -2549,7 +2549,7 @@
                 }
               ]
             },
-            "text": "Ten to fourteen days in the warm dark, and the skins have set. You gather the cured potatoes. They belong in a cool cellar bin now.",
+            "text": "Ten to fourteen days, and the skins have set. Cured, bound for a cool cellar bin.",
             "do": [
               {
                 "unset": "curing"
@@ -2576,7 +2576,7 @@
                 }
               ]
             },
-            "text": "The necks are dry and papery. You braid the cured onions. They'll hang in the cellar.",
+            "text": "Dry, papery necks. You braid the onions for the cellar.",
             "do": [
               {
                 "unset": "onionsDrying"
@@ -2596,7 +2596,7 @@
             "text": "Not yet. 10 to 14 days."
           },
           {
-            "text": "Nothing here to take."
+            "text": "Nothing to take."
           }
         ],
         "make": {
@@ -2610,7 +2610,7 @@
                     "text": "A day or two.",
                     "then": [
                       {
-                        "text": "You sit on the step, shelling beans and talking. The days move.",
+                        "text": "Shelling beans on the step, talking.",
                         "do": [
                           {
                             "clock": 1
@@ -2623,7 +2623,7 @@
                     "text": "A week.",
                     "then": [
                       {
-                        "text": "A week of weeding and watering. The garden grows around you.",
+                        "text": "A week of weeding and watering.",
                         "do": [
                           {
                             "clock": 3.5
@@ -2657,7 +2657,7 @@
         130
       ],
       "actions": {
-        "look": "A rain barrel under the shed's downspout. In this dry country, every drop gets decided on.",
+        "look": "A rain barrel. In this dry country, every drop gets decided on.",
         "use": [
           {
             "with": "water_bucket",
@@ -2687,7 +2687,7 @@
           },
           {
             "with": "bucket",
-            "text": "You fill the bucket from the barrel. Heavy.",
+            "text": "A heavy bucket from the barrel.",
             "do": [
               {
                 "swap": [
@@ -2702,7 +2702,7 @@
             "text": "The barrel wants something to carry water in. An empty bucket."
           }
         ],
-        "open": "You lift the lid. Water, dark and still, with a mosquito larva or two doing laps."
+        "open": "Dark water, a mosquito larva or two doing laps."
       },
       "anim": {
         "type": "lid",
@@ -2724,7 +2724,7 @@
             "if": {
               "phase": "High Summer"
             },
-            "text": "Thunderheads stacking over the peaks in the afternoon. This is hail country. You glance at your tomatoes."
+            "text": "Afternoon thunderheads over the peaks. Hail country. You glance at your tomatoes."
           },
           {
             "text": "Big sky over the foothills. Zone 5b, 5,000 to 6,000 feet: last frost around May 10 to 20 (it can sneak into June), first frost October 5 to 15, hail in summer, chinook winds in spring and fall.",
@@ -2747,7 +2747,7 @@
         60
       ],
       "actions": {
-        "look": "A roll of tough mesh and a bundle of wire hoops, hanging on the shed wall. Yoshua's note pinned to it: HAIL COUNTRY.",
+        "look": "Mesh and wire hoops on the shed wall. Yoshua's note: HAIL COUNTRY.",
         "take": {
           "text": "You take the hail cloth and hoops.",
           "do": [
@@ -2785,10 +2785,10 @@
             "if": {
               "before": "Late Summer"
             },
-            "text": "Cabbages, still loosening their outer leaves."
+            "text": "Cabbages, outer leaves still loose."
           },
           {
-            "text": "Dense, squeaky heads of cabbage. Kraut waiting to happen."
+            "text": "Dense, squeaky heads. Kraut waiting to happen."
           }
         ],
         "take": [
@@ -2877,16 +2877,16 @@
         80
       ],
       "actions": {
-        "look": "Calendula, mint and yarrow along the cold frame's sunny side.",
+        "look": "Calendula, mint and yarrow by the cold frame.",
         "take": [
           {
             "if": {
               "has": "herbs"
             },
-            "text": "You've got a bundle already."
+            "text": "You already have a bundle."
           },
           {
-            "text": "You cut a bundle of calendula, mint and yarrow.",
+            "text": "A bundle of calendula, mint and yarrow.",
             "do": [
               {
                 "give": "herbs"
@@ -2946,16 +2946,16 @@
             "if": {
               "flag": "aphidsGone"
             },
-            "text": "Gone. Ladybugs on every leaf, fat and slow. The kale is unharmed."
+            "text": "Gone. Ladybugs on every leaf, fat and slow."
           },
           {
-            "text": "Aphids, gray-green and thick under the kale and cabbage leaves. Some leaves are curling. Your hands itch to do something about it."
+            "text": "Aphids, thick under the kale and cabbage. Leaves curling. Your hands itch to act."
           }
         ],
         "use": [
           {
             "with": "*",
-            "text": "You spray the leaves with soapy water. It knocks some aphids off. Tomorrow there are more. Fixing it is making you busy, not making it better.",
+            "text": "Soapy water knocks some off. Tomorrow, more. You're busy, not better.",
             "do": [
               {
                 "meter": {
@@ -2966,7 +2966,7 @@
           }
         ],
         "take": {
-          "text": "You pick them off by hand for an hour. Your fingers are green and sticky. Tomorrow there are more. Something here wants a different kind of attention."
+          "text": "An hour of picking. Sticky green fingers. Tomorrow, more. This wants a different kind of attention."
         },
         "stay": [
           {
@@ -2976,7 +2976,7 @@
             "text": "Already gone."
           },
           {
-            "text": "You resist the urge. You sit on the edge of the bed with {friend} and watch. Just watch, every morning, for three days. On the second day, a ladybug. On the third, dozens, and lacewing eggs on their little stalks, and a wren working the rows. By the end of the week the aphids are gone, and you did nothing at all. Observation, not reaction.",
+            "text": "You resist. You and {friend} just watch, every morning, for three days. Day two, a ladybug. Day three, dozens, lacewing eggs on their stalks, a wren working the rows. By week's end the aphids are gone. Observation, not reaction.",
             "do": [
               {
                 "set": "aphidsGone"
@@ -3002,7 +3002,7 @@
           }
         ],
         "listen": {
-          "text": "A faint, busy sound from the leaves. Then, from the hedge, a lighter one: wings. Something is coming. Maybe you just need to let it."
+          "text": "A busy sound in the leaves. Then, from the hedge, wings. Maybe let it come."
         }
       },
       "if": {
@@ -3044,7 +3044,7 @@
       ],
       "actions": {
         "look": {
-          "text": "The garlic bed's stake. Carved down its length: OBSERVATION IS THE HIGHEST SKILL ON A HOMESTEAD.",
+          "text": "Carved down the garlic stake: OBSERVATION IS THE HIGHEST SKILL ON A HOMESTEAD.",
           "do": [
             {
               "skill": "t_observation"
@@ -3056,7 +3056,7 @@
             "if": {
               "act": 3
             },
-            "text": "You sit with the garlic bed in the early light, every morning for a week, doing nothing but looking. Under the stake, wedged in the soil, a page in a tin.",
+            "text": "Every morning for a week you sit with the garlic bed, only looking. Under the stake, wedged in the soil, a page in a tin.",
             "do": [
               {
                 "skill": "page_garlic"
@@ -3070,7 +3070,7 @@
             ]
           },
           {
-            "text": "You look at the stake. It looks back, in its way."
+            "text": "It looks back, in its way."
           }
         ]
       },
@@ -3117,25 +3117,25 @@
   ],
   "friend": [
     {
-      "text": "\"Seed starting, bumping up, hardening off, transplanting. In that order. And nothing tender goes out before late May. Not up here.\""
+      "text": "\"Seed starting, bumping up, hardening off, transplanting. Nothing tender out before late May.\""
     },
     {
-      "text": "\"Hail cloth on the tomatoes before High Summer. Afternoon storms up here come out of nowhere.\""
+      "text": "\"Hail cloth on before High Summer. Storms come from nowhere.\""
     },
     {
-      "text": "\"Soil here is alkaline. Compost is how we argue with it.\""
+      "text": "\"Alkaline soil. Compost is how we argue with it.\""
     },
     {
       "if": {
         "phase": "Early Fall"
       },
-      "text": "\"Garlic goes in mid-October, once the soil's below 60. Two to three inches deep, about six apart.\""
+      "text": "\"Garlic mid-October, soil below 60. Two to three inches deep, about six apart.\""
     },
     {
       "if": {
         "phase": "Late Summer"
       },
-      "text": "\"Potatoes need curing before they go anywhere. Brush, don't wash. Warm, humid, dark. Ten to fourteen days.\""
+      "text": "\"Cure potatoes first. Brush, don't wash. Warm, humid, dark. Ten to fourteen days.\""
     },
     {
       "text": "\"The squash has to come in before the hard freeze, then cure somewhere warm. The onions come up from August, when the tops flop, and cure in the shade.\""

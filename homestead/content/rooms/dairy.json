@@ -1,10 +1,10 @@
 {
   "id": "dairy",
   "name": "Dairy Room",
-  "first": "A cool stone room on the north side of the barn. A spring-fed stone cooler where cold water runs through a trough all year. A wooden butter churn. A cheese press with a screw and a weighted lever. Crocks along the wall. It smells of whey and wet stone.",
+  "first": "A cool stone room. Spring water runs cold through a stone trough all year. A churn, a cheese press, crocks. Whey and wet stone.",
   "desc": [
     {
-      "text": "The cooler, the churn, the cheese press and the crocks."
+      "text": "The cooler, the churn, the press and the crocks."
     }
   ],
   "art": [
@@ -615,7 +615,7 @@
             "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has come up, not much. Goat milk keeps most of it. Skim what's there."
           },
           {
-            "text": "A stone trough with spring water running through it, cold as January. Milk goes in here the moment it's strained."
+            "text": "Spring water through a stone trough, cold as January. Milk goes in the moment it's strained."
           }
         ],
         "use": [
@@ -626,11 +626,11 @@
                 "flag": "milkChilling"
               }
             },
-            "text": "Nothing chilling in the cooler right now. Bring in raw milk."
+            "text": "Nothing chilling. Bring in raw milk."
           },
           {
             "with": "loupe",
-            "text": "You raise the loupe. The world tilts, swells, and falls toward you. {Friend} grabs your hand and comes too, laughing, and the two of you tumble down, down, past the edge of seeing, into...",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, laughing, and you tumble past the edge of seeing, into...",
             "do": [
               {
                 "shrink": "micro_milk"
@@ -642,7 +642,7 @@
             "if": {
               "flag": "dirtyMilk"
             },
-            "text": "You set the pail in the cold water... and lean down to sniff. The milk smells of the barn. Bits of hay, a sourness. Bad hygiene at milking has spoiled it. Into the compost pail it goes.",
+            "text": "The milk smells of barn, hay and sourness. Bad hygiene at milking spoiled it. Into the compost pail.",
             "do": [
               {
                 "swap": [
@@ -671,7 +671,7 @@
                 1
               ]
             },
-            "text": "You set it in the cold water... too late. It's been sitting warm too long, and it's turned. Milk has to be cooled right after milking.",
+            "text": "It sat warm too long and turned. Milk has to be cooled right after milking.",
             "do": [
               {
                 "swap": [
@@ -694,11 +694,11 @@
             "if": {
               "flag": "milkChilling"
             },
-            "text": "You've already got milk chilling. Skim that first."
+            "text": "Milk's already chilling. Skim that first."
           },
           {
             "with": "milk",
-            "text": "You pour the strained milk into a deep crock and set it in the cold running water. It's chilled within the hour.",
+            "text": "Strained milk in a deep crock, set in the cold running water. Chilled within the hour.",
             "do": [
               {
                 "swap": [
@@ -761,7 +761,7 @@
                       "text": "Skim off the cream, and keep the skimmed milk too.",
                       "then": [
                         {
-                          "text": "You skim the thin layer of cream with a flat ladle into its own crock. Patience was the whole trick.",
+                          "text": "You ladle off the thin cream into its own crock. Patience was the trick.",
                           "do": [
                             {
                               "unset": "milkChilling"
@@ -824,7 +824,7 @@
                 }
               ]
             },
-            "text": "You run the cold milk through the hand-cranked separator. Cream spins out one spout, skimmed milk the other. No waiting.",
+            "text": "Through the separator: cream from one spout, skimmed milk from the other. No waiting.",
             "do": [
               {
                 "unset": "milkChilling"
@@ -841,7 +841,7 @@
             ]
           },
           {
-            "text": "There's nothing chilling."
+            "text": "Nothing's chilling."
           }
         ]
       }
@@ -856,7 +856,7 @@
         430
       ],
       "actions": {
-        "look": "A tall wooden dasher churn. Up, down, up, down, until the cream breaks.",
+        "look": "A tall dasher churn. Up, down, until the cream breaks.",
         "use": [
           {
             "with": "cream",
@@ -954,7 +954,7 @@
           },
           {
             "with": "cold_milk",
-            "text": "Cream goes in a churn. Milk needs to give up its cream first, in the cooler."
+            "text": "Cream goes in a churn. Let the milk give up its cream in the cooler first."
           }
         ]
       }
@@ -969,7 +969,7 @@
         440
       ],
       "actions": {
-        "look": "A cheese press: a mold, a follower board, a long lever with a stone weight. Rennet turns milk to curd; the press turns curd to cheese.",
+        "look": "Mold, follower board, lever, stone weight. Rennet turns milk to curd; the press turns curd to cheese.",
         "make": [
           {
             "if": {
@@ -1033,7 +1033,7 @@
                       "text": "Boil the milk hard first, then add rennet.",
                       "then": [
                         {
-                          "text": "Boiled, the milk won't set properly. You get a soft, crumbly mess that won't hold a shape. Gentle warmth, not a boil.",
+                          "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
                           "do": [
                             {
                               "take": "cold_milk"
@@ -1051,7 +1051,7 @@
         "use": [
           {
             "with": "*",
-            "text": "Use Make on the press when you have chilled milk and rennet."
+            "text": "Use Make on the press with chilled milk and rennet."
           }
         ]
       }
@@ -1066,7 +1066,7 @@
         200
       ],
       "actions": {
-        "look": "Stoneware crocks, washed and waiting. One for eggs, one for kraut, one for butter.",
+        "look": "Washed stoneware crocks: eggs, kraut, butter.",
         "take": [
           {
             "if": {
@@ -1075,7 +1075,7 @@
             "text": "You have a crock already."
           },
           {
-            "text": "You heft a stoneware crock. It's heavy.",
+            "text": "You heft a stoneware crock. Heavy.",
             "do": [
               {
                 "give": "crock"
@@ -1100,13 +1100,13 @@
       "if": {
         "notFlag": "gotSeparator"
       },
-      "text": "\"If you ever find a cream separator, it saves days. I'd check the hay loft.\""
+      "text": "\"A cream separator saves days. I'd check the hay loft.\""
     },
     {
       "text": "\"Culture the cream warm, then chill it hard before you churn. Cold cream comes together.\""
     },
     {
-      "text": "\"Cheese needs rennet. Old way is the fourth stomach of a young ruminant.\""
+      "text": "\"Cheese needs rennet. The old way: the fourth stomach of a young ruminant.\""
     }
   ],
   "ambient": [

@@ -6,10 +6,10 @@
     "bells"
   ],
   "music": false,
-  "first": "Every place you have tended stands around you at once, in a ring: the pile, the barn, the beds, the cellar, the kitchen, the orchard, the hills, the cob wall. Old chores move around the circle on their own, like a dance: a fork turning, a pail ringing, dough folding, a goat stepping up onto the stand. In the middle, the light from Amiya's last drawing. {Friend}'s hand is in yours.",
+  "first": "Every place you tended stands around you in a ring. Old chores circle like a dance: a fork turning, a pail ringing, dough folding, a goat stepping up. In the middle, the light from Amiya's last drawing. {Friend}'s hand is in yours.",
   "desc": [
     {
-      "text": "The circle of every place you've tended, and the light in the middle."
+      "text": "Every place you've tended, and the light in the middle."
     }
   ],
   "art": [
@@ -815,9 +815,9 @@
         990
       ],
       "actions": {
-        "look": "The ring of every place you tended. Each one is still going: the pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you, and all of it is glad of you.",
+        "look": "The pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you. All of it is glad of you.",
         "listen": {
-          "text": "Every place hums its own note. Together they make a chord you've been hearing all year without knowing it.",
+          "text": "Each place hums a note. Together, a chord you've heard all year.",
           "do": [
             {
               "evo": 1
@@ -836,8 +836,8 @@
         120
       ],
       "actions": {
-        "look": "{Friend}'s hand in yours. Calloused now. Dirt in the creases. Warm.",
-        "speak": "\"Whatever you choose,\" {friend} says, \"I'm with you. That was always the point.\"",
+        "look": "{Friend}'s hand. Calloused, dirt in the creases. Warm.",
+        "speak": "\"Whatever you choose,\" {friend} says, \"I'm with you.\"",
         "release": "You loosen your grip on {friend}'s hand, and they don't let go. Neither do you. That's what this was about."
       }
     },
@@ -852,7 +852,7 @@
       ],
       "actions": {
         "look": {
-          "text": "The light in the middle of the circle. In it, three figures, a tall man, a woman, a small girl with a crayon behind her ear, turn toward you and wait. They aren't calling you. They're just glad you came.",
+          "text": "In the light, a tall man, a woman, a small girl with a crayon behind her ear. Not calling. Just glad you came.",
           "do": [
             {
               "skill": [
@@ -922,7 +922,7 @@
                     "text": "Not yet. Stand here a little longer.",
                     "then": [
                       {
-                        "text": "You stand in the circle a little longer. There's no hurry. There was never any hurry."
+                        "text": "No hurry. There never was."
                       }
                     ]
                   }
@@ -980,7 +980,7 @@
                     "text": "Not yet. Stand here a little longer.",
                     "then": [
                       {
-                        "text": "You stand in the circle a little longer. There's no hurry. There was never any hurry."
+                        "text": "You stand in the circle a little longer. There was never any hurry."
                       }
                     ]
                   }

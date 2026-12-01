@@ -2233,10 +2233,10 @@
             "if": {
               "flag": "calendarDone"
             },
-            "text": "Your year, pinned up card by card. You can read the whole thing at a glance now."
+            "text": "Your year, card by card, readable at a glance."
           },
           {
-            "text": "Six painted bands: Late Spring, Early Summer, High Summer, Late Summer, Early Fall, First Frost. Empty. Waiting for you to fill it with the year's work, in order."
+            "text": "Six painted bands, Late Spring to First Frost. Empty, waiting for the year's work."
           }
         ],
         "make": [
@@ -2244,7 +2244,7 @@
             "if": {
               "flag": "calendarDone"
             },
-            "text": "It's complete. You're the Keeper of the Calendar now."
+            "text": "Complete. You're the Keeper of the Calendar now."
           },
           {
             "if": {
@@ -2255,7 +2255,7 @@
                 ]
               }
             },
-            "text": "Read the year well before you pin it up. (The chart is best tried once you've learned some of the year's skills.)"
+            "text": "Read the year before you pin it up. (Best once you've learned some skills.)"
           },
           {
             "text": "",
@@ -2278,7 +2278,7 @@
                                     "text": "Mid-April",
                                     "then": [
                                       {
-                                        "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                        "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                         "do": [
                                           {
                                             "clock": 0.25
@@ -2311,7 +2311,7 @@
                                                                 "text": "Once a season",
                                                                 "then": [
                                                                   {
-                                                                    "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                    "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                     "do": [
                                                                       {
                                                                         "clock": 0.25
@@ -2344,7 +2344,7 @@
                                                                                             "text": "June, in warm soil",
                                                                                             "then": [
                                                                                               {
-                                                                                                "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                 "do": [
                                                                                                   {
                                                                                                     "clock": 0.25
@@ -2377,7 +2377,7 @@
                                                                                                                         "text": "Before the cold comes, from Late Summer on",
                                                                                                                         "then": [
                                                                                                                           {
-                                                                                                                            "text": "The last card goes up. You step back. The whole year is on the wall, every season leaning on the one before it. {Friend} lets out a long breath. \"So that's how it fits.\"",
+                                                                                                                            "text": "The last card goes up, each season leaning on the one before. {Friend} breathes out. \"So that's how it fits.\"",
                                                                                                                             "do": [
                                                                                                                               {
                                                                                                                                 "set": "calendarDone"
@@ -2398,7 +2398,7 @@
                                                                                                                         "text": "On the coldest night, in the dark",
                                                                                                                         "then": [
                                                                                                                           {
-                                                                                                                            "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                                            "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                                             "do": [
                                                                                                                               {
                                                                                                                                 "clock": 0.25
@@ -2411,7 +2411,7 @@
                                                                                                                         "text": "Never; it's bad luck",
                                                                                                                         "then": [
                                                                                                                           {
-                                                                                                                            "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                                            "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                                             "do": [
                                                                                                                               {
                                                                                                                                 "clock": 0.25
@@ -2431,7 +2431,7 @@
                                                                                                           "text": "After the first snow",
                                                                                                           "then": [
                                                                                                             {
-                                                                                                              "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                              "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                               "do": [
                                                                                                                 {
                                                                                                                   "clock": 0.25
@@ -2444,7 +2444,7 @@
                                                                                                           "text": "Whenever",
                                                                                                           "then": [
                                                                                                             {
-                                                                                                              "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                              "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                               "do": [
                                                                                                                 {
                                                                                                                   "clock": 0.25
@@ -2464,7 +2464,7 @@
                                                                                             "text": "In the cellar",
                                                                                             "then": [
                                                                                               {
-                                                                                                "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                                "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                                 "do": [
                                                                                                   {
                                                                                                     "clock": 0.25
@@ -2484,7 +2484,7 @@
                                                                               "text": "Not needed, just wash and store",
                                                                               "then": [
                                                                                 {
-                                                                                  "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                  "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                   "do": [
                                                                                     {
                                                                                       "clock": 0.25
@@ -2497,7 +2497,7 @@
                                                                               "text": "Next spring",
                                                                               "then": [
                                                                                 {
-                                                                                  "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                                  "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                                   "do": [
                                                                                     {
                                                                                       "clock": 0.25
@@ -2517,7 +2517,7 @@
                                                                 "text": "Every day",
                                                                 "then": [
                                                                   {
-                                                                    "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                                    "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                                     "do": [
                                                                       {
                                                                         "clock": 0.25
@@ -2537,7 +2537,7 @@
                                                   "text": "In the heat of High Summer, so it dries fast",
                                                   "then": [
                                                     {
-                                                      "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                      "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                       "do": [
                                                         {
                                                           "clock": 0.25
@@ -2550,7 +2550,7 @@
                                                   "text": "Any time, it's quick",
                                                   "then": [
                                                     {
-                                                      "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                                      "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                                       "do": [
                                                         {
                                                           "clock": 0.25
@@ -2570,7 +2570,7 @@
                                     "text": "Late Summer",
                                     "then": [
                                       {
-                                        "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                                        "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                                         "do": [
                                           {
                                             "clock": 0.25
@@ -2590,7 +2590,7 @@
                       "text": "High Summer",
                       "then": [
                         {
-                          "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                          "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                           "do": [
                             {
                               "clock": 0.25
@@ -2603,7 +2603,7 @@
                       "text": "Early Fall",
                       "then": [
                         {
-                          "text": "{Friend} shakes their head. \"Think about it. What happens if we do it then?\" The card comes back down. Start the chart again.",
+                          "text": "{Friend} shakes their head. \"What happens if we do it then?\" Start again.",
                           "do": [
                             {
                               "clock": 0.25
@@ -2619,7 +2619,7 @@
           }
         ],
         "use": {
-          "text": "Use Make on the chart to start pinning up the year."
+          "text": "Use Make on the chart."
         }
       }
     },
@@ -2652,10 +2652,10 @@
             "if": {
               "flag": "mysterySolved"
             },
-            "text": "The little drawer stands open. Empty but for the smell of cedar."
+            "text": "The drawer stands open. Empty but for cedar."
           },
           {
-            "text": "Where the chart's last card went up, a thin panel below it has slid open: a shallow cedar drawer."
+            "text": "Below the last card, a thin cedar drawer has slid open."
           }
         ],
         "open": [
@@ -2666,7 +2666,7 @@
             "text": "Empty now, but for the smell of cedar."
           },
           {
-            "text": "Inside the cedar drawer: a photograph of a tall man, a quiet woman and a small girl in front of a half-built cob wall, all three laughing at something outside the frame. A crayon drawing, the last one. And a note in her small, precise hand.",
+            "text": "A photograph: a tall man, a quiet woman and a small girl before a half-built cob wall, laughing at something out of frame. The last crayon drawing. A note in her small, precise hand.",
             "do": [
               {
                 "set": "mysterySolved"
@@ -2696,7 +2696,7 @@
             "text": "Empty now, but for the smell of cedar."
           },
           {
-            "text": "Inside the cedar drawer: a photograph of a tall man, a quiet woman and a small girl in front of a half-built cob wall, all three laughing at something outside the frame. A crayon drawing, the last one. And a note in her small, precise hand.",
+            "text": "A photograph: a tall man, a quiet woman and a small girl before a half-built cob wall, laughing at something out of frame. The last crayon drawing. A note in her small, precise hand.",
             "do": [
               {
                 "set": "mysterySolved"
@@ -2756,10 +2756,10 @@
   ],
   "friend": [
     {
-      "text": "\"Every job has its season. Get one wrong and the next one fails.\""
+      "text": "\"Every job has its season. Miss one, the next fails.\""
     },
     {
-      "text": "\"Start early with the slow things: seeds, cures, compost. Late with the cold things: garlic, the winter fire.\""
+      "text": "\"Slow things early: seeds, cures, compost. Cold things late: garlic, the winter fire.\""
     }
   ],
   "ambient": [

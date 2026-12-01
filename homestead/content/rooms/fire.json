@@ -1013,13 +1013,13 @@
             "if": {
               "notFlag": "fireMade"
             },
-            "text": "You sit by the fire, but it's broad day and the night is far off. Come back when the fire's lit and you're ready to sit through the dark."
+            "text": "It's broad day. Come back when the fire's lit and you're ready to sit through the dark."
           },
           {
             "if": {
               "act": 3
             },
-            "text": "You sit at the fire, and you stay. The sun goes. The stars come. {Friend} feeds the fire and doesn't speak. Your legs ache, then stop aching. Around the darkest hour the fire burns down to a red eye, and something answers: not a sound, exactly. A presence on the far side of the circle, attentive, warm, the way a field is attentive. It stays with you until the sky grays. When the sun comes up you are not the person who sat down.",
+            "text": "You sit, and stay. The sun goes; the stars come. {Friend} feeds the fire in silence. Your legs ache, then stop. In the darkest hour the fire sinks to a red eye, and something answers: a presence across the circle, attentive and warm, the way a field is attentive. It stays until the sky grays. The one who stands is not the one who sat.",
             "do": [
               {
                 "set": "nightVigil"
@@ -1038,7 +1038,7 @@
             ]
           },
           {
-            "text": "You sit by the fire a long while. It's good. Something in you isn't ready to stay all night yet.",
+            "text": "A long while by the fire. Something in you isn't ready to stay all night.",
             "do": [
               {
                 "meter": {
@@ -1049,7 +1049,7 @@
           }
         ],
         "listen": {
-          "text": "The fire talks: pops, sighs, the hiss of sap. If you listen long enough it sounds almost like a language.",
+          "text": "Pops, sighs, hissing sap. Almost a language.",
           "do": [
             {
               "evo": 1
@@ -1333,7 +1333,7 @@
         120
       ],
       "actions": {
-        "look": "A small clay pot with a wire bail, for carrying live coals bedded in ash. Fire you can take with you.",
+        "look": "A clay pot with a wire bail, for live coals bedded in ash. Fire to go.",
         "take": [
           {
             "if": {
@@ -1345,10 +1345,10 @@
             "if": {
               "notFlag": "fireMade"
             },
-            "text": "The pot is empty. Make a fire first."
+            "text": "Empty. Make a fire first."
           },
           {
-            "text": "You shovel live coals into the pot, bed them in ash, and hang it from its bail. Fire you can carry to the cookstove or the cob oven.",
+            "text": "Live coals, bedded in ash. Fire to carry to the cookstove or the cob oven.",
             "do": [
               {
                 "give": "ember_pot"
@@ -1377,7 +1377,7 @@
             "text": "You have ash."
           },
           {
-            "text": "You scoop out a bucket of clean ash.",
+            "text": "You scoop a bucket of clean ash.",
             "do": [
               {
                 "give": "ash"
@@ -1408,7 +1408,7 @@
           "if": {
             "flag": "fireMade"
           },
-          "text": "You and {friend} sit by the fire as the stars come out over the Flatirons. Nobody says much. Nobody needs to.",
+          "text": "You and {friend} watch the stars come out over the Flatirons. Nobody needs to speak.",
           "do": [
             {
               "meter": {
@@ -1440,7 +1440,7 @@
       ],
       "actions": {
         "look": {
-          "text": "A flat stone by the bench, words scratched into it: IT IS IN BEING WITH THE SEASONS, THE CYCLES, THE CHANGES, THAT WE FIND OUT WHO WE ACTUALLY ARE (WHICH IRONICALLY IS NO ONE).",
+          "text": "Scratched on a flat stone: IT IS IN BEING WITH THE SEASONS, THE CYCLES, THE CHANGES, THAT WE FIND OUT WHO WE ACTUALLY ARE (WHICH IRONICALLY IS NO ONE).",
           "do": [
             {
               "skill": "t_noone"
@@ -1617,13 +1617,13 @@
   ],
   "friend": [
     {
-      "text": "\"Wet tinder fails. Dry tinder bundle, every time. Keep it inside your shirt.\""
+      "text": "\"Wet tinder fails. Keep the bundle dry, inside your shirt.\""
     },
     {
-      "text": "\"Long, hard strokes. Commit to it. I'll hold the board.\""
+      "text": "\"Long, hard strokes. Commit. I'll hold the board.\""
     },
     {
-      "text": "\"Once we've got fire, we carry it. The ember pot goes to the stove and the oven.\""
+      "text": "\"Once we have fire, we carry it: ember pot to the stove and the oven.\""
     }
   ],
   "ambient": [

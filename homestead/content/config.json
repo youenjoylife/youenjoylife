@@ -4867,7 +4867,7 @@
           }
         ]
       },
-      "text": "The stove ticks and settles. You and {friend} eat what you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the pencil lines of the homestead are filling in, the barn first, red as a barn should be. And from the barn, loud and indignant, the goats are calling.",
+      "text": "The stove ticks and settles. You eat what little you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship, and you're not afraid.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the color is coming back into the homestead, the barn first, red as a barn should be. From the barn, loud and indignant, the goats are calling. And down on Gate Road, someone is walking up toward the gate.",
       "do": [
         {
           "set": "dawnDone"
@@ -4882,6 +4882,9 @@
           "meter": {
             "spirit": 1
           }
+        },
+        {
+          "nameFriend": true
         }
       ]
     },
@@ -5195,6 +5198,11 @@
       "label": "Look"
     },
     {
+      "id": "go",
+      "label": "Go",
+      "tag": "move"
+    },
+    {
       "id": "take",
       "label": "Take"
     },
@@ -5344,13 +5352,13 @@
   "friendPrompt": {
     "title": "Someone on the road",
     "text": [
-      "Footsteps on the dirt road behind you. You know the walk before you turn around.",
-      "It's the person you'd most want beside you for a year like this one. They've come the long way from town, a pack on their back and a grin that says they figured you'd be here."
+      "Footsteps on the dirt road at first light. You know the walk before you turn around.",
+      "It's the person you'd most want beside you for a year like this one. They followed the cairns up from town all night, a pack on their back and a grin that says they figured you'd be here."
     ]
   },
   "friendJoins": [
     {
-      "text": "\"Thought I'd find you at the gate,\" says {friend}. \"Some jobs on a place like this take two people. Most of the good ones, actually.\" They hoist their pack. \"Where do we start?\"",
+      "text": "\"Thought I'd find you up here,\" says {friend}, dusty to the knees. \"Followed your stones all night, then your smoke.\" They look at the barn, where the goats are hollering. \"Some jobs on a place like this take two people. Sounds like that's one of them.\" They drop their pack by the door. \"Where do we start?\"",
       "do": [
         {
           "set": "friendJoined"
@@ -5401,7 +5409,7 @@
   "intro": [
     "The lights went out in the spring, and they didn't come back on. One morning the town was simply empty: bread still on the bakery racks, a car in the road with its door hanging open, nobody anywhere.",
     "Above the town, someone had stacked little cairns of flat stones beside a dirt road into the foothills, one every hundred steps, each balanced with care. You followed them all day.",
-    "Now it's evening, and the cairns end at a gate. Past it, the whole homestead looks drawn in pencil, as if someone sketched it and never finished coloring it in. Only the gate looks real.",
+    "Now it's evening, and the cairns end at a gate. Past it, the homestead waits in the dusk: a house, a barn, a pond, all of it strangely faded, like a place remembered rather than seen.",
     "It's late spring. Tomorrow is the first day of your season, and the season is your clock now. Learn this place before the first frost."
   ],
   "introArt": [
@@ -5644,18 +5652,12 @@
           }
         ]
       },
-      "doneText": "You came through the gate, someone came with you, and Yoshua left you a letter.",
+      "doneText": "You came through the gate, and Yoshua left you a letter.",
       "steps": [
         {
           "t": "Open the gate",
           "done": {
             "flag": "unlocked"
-          }
-        },
-        {
-          "t": "Meet {friend} on the road",
-          "done": {
-            "friend": true
           }
         },
         {
@@ -5685,7 +5687,7 @@
           }
         },
         {
-          "t": "Find the fire plough",
+          "t": "Find the hand drill",
           "done": {
             "any": [
               {
@@ -5760,8 +5762,14 @@
       "done": {
         "marked": "milkedAt"
       },
-      "doneText": "Warm milk in the pail, and the barn came into color around you.",
+      "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color around you.",
       "steps": [
+        {
+          "t": "Someone is coming up the road",
+          "done": {
+            "friend": true
+          }
+        },
         {
           "t": "Go to the barn",
           "done": {
@@ -5958,7 +5966,7 @@
       "doneText": "You made fire with your hands, baked bread from wild yeast, and laid the winter fire.",
       "steps": [
         {
-          "t": "Make fire with the fire plough",
+          "t": "Make fire with the hand drill",
           "done": {
             "flag": "fireMade"
           }
@@ -10934,7 +10942,7 @@
   "introYearTwo": [
     "A year has gone around. The town below is still empty, and the cairns are still there beside Gate Road. Someone has added new ones since last spring, balanced with the same care.",
     "You follow them all day. You don't remember stacking any stones. You're almost sure you didn't.",
-    "Evening. The cairns end at a gate. Past it, the homestead is drawn in pencil again, every line of it, as if no one had ever colored it in.",
+    "Evening. The cairns end at a gate. Past it, the homestead has gone faded and quiet again, as if no one had ever lived it in.",
     "It's late spring. Tomorrow is the first day of your season. Whoever was here before you left things for whoever came next."
   ]
 }

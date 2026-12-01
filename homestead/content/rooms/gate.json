@@ -792,9 +792,6 @@
                   "unlocked",
                   "gateOpen"
                 ]
-              },
-              {
-                "nameFriend": true
               }
             ]
           },
@@ -834,9 +831,6 @@
                   "unlocked",
                   "gateOpen"
                 ]
-              },
-              {
-                "nameFriend": true
               }
             ]
           },
@@ -861,9 +855,6 @@
                   "unlocked",
                   "gateOpen"
                 ]
-              },
-              {
-                "nameFriend": true
               }
             ]
           },
@@ -1229,14 +1220,20 @@
       "if": {
         "flag": "gateOpen"
       },
-      "blocked": "The gate is shut. It's locked, too, unless you've already dealt with that."
+      "blocked": "The gate is shut. It's locked, too, unless you've already dealt with that.",
+      "via": [
+        "gate"
+      ]
     },
     {
       "to": "trailhead",
       "label": "Back down Gate Road, to town",
       "show": {
         "flag": "barnAwake"
-      }
+      },
+      "via": [
+        "road"
+      ]
     }
   ],
   "friend": [
@@ -1272,7 +1269,7 @@
       "tag": "yeartwo"
     },
     {
-      "text": "Past the gate, everything looks drawn in pencil. Only the gate, and the few things beside it, look real.",
+      "text": "The cairns end here, at a chained gate. A note on one post. A bucket upside down on the other.",
       "if": {
         "notFlag": "unlocked"
       },

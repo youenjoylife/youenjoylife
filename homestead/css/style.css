@@ -683,3 +683,9 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .nb-rest { font-size: 13px; margin: 10px 4px; }
 .nb-tell { display: block; margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: #f6ead0; border: 1px solid #e0c890; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) { #b-notebook.has-new { animation: none; } }
+
+/* typed text */
+#text p.t-wait, #text .choices.t-wait { visibility: hidden; }
+#text.typing { cursor: pointer; }
+#text.typing p.t-cur::after { content: '▍'; opacity: .55; animation: tcaret 1s steps(2) infinite; margin-left: 1px; }
+@keyframes tcaret { 50% { opacity: 0; } }

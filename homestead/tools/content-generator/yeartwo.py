@@ -20,7 +20,7 @@ cfg = load('config.json')
 cfg['introYearTwo'] = [
   "A year has gone around. The town below is still empty, and the cairns are still there beside Gate Road. Someone has added new ones since last spring, balanced with the same care.",
   "You follow them all day. You don't remember stacking any stones. You're almost sure you didn't.",
-  "Evening. The cairns end at a gate. Past it, the homestead is drawn in pencil again, every line of it, as if no one had ever colored it in.",
+  "Evening. The cairns end at a gate. Past it, the homestead has gone faded and quiet again, as if no one had ever lived it in.",
   "It's late spring. Tomorrow is the first day of your season. Whoever was here before you left things for whoever came next.",
 ]
 def ask(who, held, prompt, opts):
@@ -52,7 +52,7 @@ def prepend(h, verb, rule):
 
 k = room('kitchen')
 m = next(h for h in k['hotspots'] if h['id'] == 'matches')
-note = "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the plough. You'll be all right, the way we were. — {lastFriend} and me.\""
+note = "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the drill. You'll be all right, the way we were. — {lastFriend} and me.\""
 prepend(m, 'look', {"if": {"flag": "yearTwo"}, "text": note, "do": [{"set": "readMatches"}]})
 prepend(m, 'open', {"if": {"flag": "yearTwo"}, "text": note, "do": [{"set": "readMatches"}]})
 cat = next(h for h in k['hotspots'] if h['id'] == 'cat')

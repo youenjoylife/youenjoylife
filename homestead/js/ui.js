@@ -343,7 +343,7 @@ function render() {
     const opts = ch.options.filter((o) => test(o.if));
     html += `<p class="ask">${fill(ch.prompt)}</p><div class="choices">${opts.map((o, i) => `<button class="choice" data-choice="${i}">${fill(o.text)}</button>`).join('')}</div>`;
   }
-  $('#text').innerHTML = html || '<p class="dim">…</p>';
+  typeOut($('#text'), html || '<p class="dim">…</p>');
   textFold(!!ch);
   game.classList.toggle('asking', !!ch);
   renderOverlay();
@@ -467,7 +467,7 @@ function sceneTap(e, hsId) {
   if (!hsId) {
     litMarks(3500);
     const r = room();
-    if (!awake(r) && !r.micro && !TAP.pencilTold) { TAP.pencilTold = true; toast('This part is still pencil. The things in color are the ones you can learn about now. As you learn, the rest fills in.'); }
+    if (!awake(r) && !r.micro && !TAP.pencilTold) { TAP.pencilTold = true; toast('Nothing to reach there yet. The things in color are the ones you can touch now.'); }
   }
   const wasOpen = ringOpen();
   closeRing();
@@ -711,7 +711,7 @@ function textFold(asking) {
 }
 
 function hintFor(v) {
-  return { look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work', listen: 'Listen to what? Everything here makes a sound.', stay: 'Stay with what? Time passes. Things arrive.', soften: 'Soften toward what? Stop pushing.', release: 'Let go of what? Tap an item in your pack to release it.' }[v] || '';
+  return { go: 'Go where? Tap a door, a gate or a path in the picture.', look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work', listen: 'Listen to what? Everything here makes a sound.', stay: 'Stay with what? Time passes. Things arrive.', soften: 'Soften toward what? Stop pushing.', release: 'Let go of what? Tap an item in your pack to release it.' }[v] || '';
 }
 
 function seasonClock() {
@@ -819,6 +819,7 @@ function renderOverlay() {
       <button class="big" id="b-load">Load last save</button>
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
+      <button class="big ghost" id="b-typed">Text appears: ${TYPE.on ? 'typed, letter by letter' : 'all at once'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
@@ -900,6 +901,7 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-typed') { TYPE.on = !TYPE.on; try { localStorage.setItem('hg_typed', TYPE.on ? '1' : '0'); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
     if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
@@ -1079,9 +1081,53 @@ function nbBadge() {
   const n = nbUnread().length;
   b.innerHTML = 'Notebook' + (n ? ` <span class="nb-badge" aria-label="${n} unread">${n}</span>` : '');
   b.classList.toggle('has-new', n > 0);
-  if (G.S.skills.length && !G.S.flags.nbTold) {
-    G.S.flags.nbTold = true;
-    G.out.push('<span class="nb-tell">✎ That went into your <b>Notebook</b>. Everything you learn and every page you find is kept there. Tap the line above, or the Notebook button, to read it.</span>');
-    if (typeof toast === 'function') setTimeout(() => toast('New in your Notebook. Tap the Notebook button to read it.'), 60);
-  }
 }
+
+/* ---------- text that writes itself out, the way Shadowgate's does ----------
+   New story text types out letter by letter at a reading pace, pausing a beat at full
+   stops. Tap the text (or do anything) to show it all at once. Choices appear when the
+   text is done. Long passages type faster. Off for reduced motion, and in the Menu. */
+const TYPE = { on: (() => { try { const v = localStorage.getItem('hg_typed'); if (v) return v === '1'; } catch (e) { /* private mode */ } return !matchMedia('(prefers-reduced-motion: reduce)').matches; })(), last: null, raf: null, nodes: null, el: null };
+function typeFinish() {
+  if (TYPE.raf) cancelAnimationFrame(TYPE.raf);
+  TYPE.raf = null;
+  if (TYPE.nodes) TYPE.nodes.forEach((n) => { n.node.textContent = n.full; });
+  if (TYPE.el) { TYPE.el.classList.remove('typing'); TYPE.el.querySelectorAll('.t-wait, .t-cur').forEach((x) => x.classList.remove('t-wait', 't-cur')); }
+  TYPE.nodes = null;
+}
+function typeOut(el, html) {
+  const same = html === TYPE.last;
+  typeFinish();
+  el.innerHTML = html;
+  TYPE.last = html;
+  if (same || !TYPE.on || navigator.webdriver || !G.S || !G.S.started) return;
+  // walk the story paragraphs (not the choice buttons) and empty their text, keeping the markup
+  const nodes = [];
+  el.querySelectorAll(':scope > p').forEach((p) => {
+    p.classList.add('t-wait');
+    const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    let n; while ((n = w.nextNode())) { if (n.textContent.length) { nodes.push({ node: n, full: n.textContent, p }); n.textContent = ''; } }
+  });
+  el.querySelectorAll('.choices').forEach((c) => c.classList.add('t-wait'));
+  if (!nodes.length) return typeFinish();
+  const total = nodes.reduce((a, n) => a + n.full.length, 0);
+  const cps = Math.max(70, total / 6); // characters per second: a reading pace, never longer than ~6s
+  TYPE.nodes = nodes; TYPE.el = el; el.classList.add('typing');
+  let i = 0, pos = 0, budget = 0, last = performance.now(), hold = 0;
+  const step = (now) => {
+    budget += ((now - last) / 1000) * cps; last = now;
+    if (hold > 0) { hold -= 1; budget = 0; }
+    while (budget >= 1 && i < nodes.length) {
+      const cur = nodes[i]; if (cur.p.classList.contains('t-wait')) { el.querySelectorAll('.t-cur').forEach((x) => x.classList.remove('t-cur')); cur.p.classList.remove('t-wait'); cur.p.classList.add('t-cur'); }
+      const c = cur.full[pos++]; cur.node.textContent = cur.full.slice(0, pos); budget -= 1;
+      if (pos >= cur.full.length) { i++; pos = 0; }
+      if (c === '.' || c === '!' || c === '?') { hold = 7; break; }
+      if (c === ',' || c === ':') { hold = 3; break; }
+    }
+    if (i < nodes.length) TYPE.raf = requestAnimationFrame(step); else typeFinish();
+  };
+  TYPE.raf = requestAnimationFrame(step);
+}
+// tap the story text to show it all at once
+document.addEventListener('pointerdown', (e) => { if (TYPE.nodes && e.target.closest('#textbox') && !e.target.closest('button')) typeFinish(); });
+document.addEventListener('keydown', () => { if (TYPE.nodes) typeFinish(); });

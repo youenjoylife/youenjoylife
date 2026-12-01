@@ -630,7 +630,9 @@ function pencilWrap(svg, holes, over) {
 }
 function sceneImage(shapes, holes, overShapes) {
   // nothing in the picture changed: skip repainting it (painting a scene is the costliest step of a click)
-  const sig = JSON.stringify([shapes, holes, overShapes]);
+  // (conditional art is decided while painting, so the state it reads is part of the signature)
+  const st = (typeof G !== 'undefined' && G.S) ? [G.S.flags, G.S.inv, G.S.counts, G.S.marks, G.S.tick, G.S.act, G.S.friend, G.S.skills.length] : null;
+  const sig = JSON.stringify([shapes, holes, overShapes, st]);
   if (sig === PAINT.sig && PAINT.url) return null;
   PAINT.sig = sig;
   // Intrinsic size is the design size; the browser rasterizes the vector image at whatever

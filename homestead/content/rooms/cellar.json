@@ -1960,7 +1960,10 @@
       "label": "Through the low door",
       "show": {
         "flag": "deepOpen"
-      }
+      },
+      "via": [
+        "deepdoor"
+      ]
     }
   ],
   "friend": [

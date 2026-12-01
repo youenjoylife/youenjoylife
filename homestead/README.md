@@ -48,11 +48,15 @@ Some things hide secrets you only find by looking twice (hotspot `secret`), and 
 Like Shadowgate, it starts with very little: a gate, a note, an upturned bucket. Every new place offers a few things to touch and one question, and answering it opens the next.
 
 - **Pencil and color.** Past the gate, the homestead is drawn in pencil. A place stays pencil until you've learned what it first asks of you, and only what you can touch right now is in color. When you learn it, color floods across the scene. Amiya's drawing on the kitchen table explains the rule: WHEN YOU LEARN IT IT GETS COLORS.
+- **The first fire is a hand drill,** as in the book's "Learning the Hand Drill": a cottonwood hearth board with a notch, and a dry mullein stalk spun between flat palms while pressing down. The fire ring explains what a fire needs and names whatever's missing. Carrying dry grass and cattail fluff, making fire folds them into a tinder bundle for you. (`handdrill.py`; internal ids still say `fire_plough`.)
+- **You spend the first evening alone.** Your friend comes up Gate Road at first light, having followed the cairns all night, just as the goats start calling for two people to milk them.
+- **Go** (Shadowgate's MOVE): choose Go and tap the gate, a door or a path in the picture to walk through it (`move.py`; exits carry `via` hotspots).
+- **Typed text:** new story text writes itself out letter by letter at a reading pace, pausing at full stops. Tap the text to show it all. Switch it off in the Menu; it's off automatically with reduced motion.
 - **The first evening.**
   1. The key is under the bucket.
-  2. The house is cold, and the matchbox is empty except for a note: "Learn the plough."
+  2. The house is cold, and the matchbox is empty except for a note: "Learn the drill."
   3. Looking at the pond shows a path to the fire circle.
-  4. The fire plough needs a tinder bundle, so you go up to the hills for dry grass and cattail fluff.
+  4. The hand drill needs a tinder bundle, so you go up to the hills for dry grass and cattail fluff.
   5. You make fire, carry embers home in the clay pot and fetch dry wood from the woodpile.
   6. You light the stove.
 - **Dawn.** The season clock starts at your first dawn. The kitchen and the land fill in with color, and the goats are calling. The first milking wakes the barn, and from there the land opens by discovery.

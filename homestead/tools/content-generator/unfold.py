@@ -8,7 +8,7 @@ and a question. Answer it and the next room opens.
   hotspots and exits, and only those are in color (room `wake`, `early`, `earlyExits`,
   `colorHoles`). Amiya's drawing explains it: WHEN YOU LEARN IT IT GETS COLORS.
 - The opening chain: the key under the bucket opens the gate. The house is cold and
-  the matchbox empty ("Learn the plough"). The pond shows the fire circle. Tinder
+  the matchbox empty ("Learn the drill"). The pond shows the fire circle. Tinder
   comes from the hills. Make fire, carry embers home, light the stove. At dawn the
   kitchen and the land fill in, and the goats are calling. Milking wakes the barn.
   After that the land opens by discovery.
@@ -31,7 +31,7 @@ cfg['start'] = 'gate'
 cfg['intro'] = [
   "The lights went out in the spring, and they didn't come back on. One morning the town was simply empty: bread still on the bakery racks, a car in the road with its door hanging open, nobody anywhere.",
   "Above the town, someone had stacked little cairns of flat stones beside a dirt road into the foothills, one every hundred steps, each balanced with care. You followed them all day.",
-  "Now it's evening, and the cairns end at a gate. Past it, the whole homestead looks drawn in pencil, as if someone sketched it and never finished coloring it in. Only the gate looks real.",
+  "Now it's evening, and the cairns end at a gate. Past it, the homestead waits in the dusk: a house, a barn, a pond, all of it strangely faded, like a place remembered rather than seen.",
   "It's late spring. Tomorrow is the first day of your season, and the season is your clock now. Learn this place before the first frost.",
 ]
 LEARN = {
@@ -58,14 +58,15 @@ cold = {"title": "The Cold House", "text": "A cold stove, an empty matchbox, and
   "doneText": "You made fire with your own two arms and carried it home. The house is warm, and it's waking up.",
   "steps": [
     {"t": "Find out why there are no matches", "done": {"flag": "readMatches"}},
-    {"t": "Find the fire plough", "done": {"any": [{"has": "fire_plough"}, {"flag": "fireMade"}]}, "show": {"flag": "readMatches"}},
+    {"t": "Find the hand drill", "done": {"any": [{"has": "fire_plough"}, {"flag": "fireMade"}]}, "show": {"flag": "readMatches"}},
     {"t": "Make a tinder bundle that will catch a coal", "done": {"any": [{"has": "tinder_bundle"}, {"flag": "fireMade"}]}, "show": {"any": [{"has": "fire_plough"}, {"flag": "fireMade"}]}},
     {"t": "Make fire", "done": {"flag": "fireMade"}, "show": {"any": [{"has": "tinder_bundle"}, {"flag": "fireMade"}]}},
     {"t": "Carry the fire home to the cookstove", "done": {"flag": "stoveLit"}, "show": {"flag": "fireMade"}}]}
 milk = {"title": "The Goats Are Calling", "text": "Two does with full udders, and they won't wait all day.", "tag": TAG,
   "show": {"flag": "dawnDone"}, "done": {"marked": "milkedAt"},
-  "doneText": "Warm milk in the pail, and the barn came into color around you.",
+  "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color around you.",
   "steps": [
+    {"t": "Someone is coming up the road", "done": {"friend": True}},
     {"t": "Go to the barn", "done": {"seen": "barn"}},
     {"t": "Take the pail from its hook", "done": {"any": [{"has": "pail"}, {"marked": "milkedAt"}]}, "show": {"seen": "barn"}},
     {"t": "Milk at the stand, two of you together", "done": {"marked": "milkedAt"}, "show": {"any": [{"has": "pail"}, {"marked": "milkedAt"}]}}]}
@@ -79,15 +80,39 @@ WAKE = [
    "text": "<span class=\"found\">✦</span> As the flames take, color runs out across the clearing like spilled ink: gray stones, green moss on the log benches, the gold of the cottonwood leaves overhead. The fire circle is awake.",
    "do": [{"set": "fireInked"}]},
   {"id": "dawn", "tag": TAG, "if": {"all": [{"flag": "stoveLit"}, {"notFlag": "dawnDone"}]},
-   "text": "The stove ticks and settles. You and {friend} eat what you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the pencil lines of the homestead are filling in, the barn first, red as a barn should be. And from the barn, loud and indignant, the goats are calling.",
-   "do": [{"set": "dawnDone"}, {"skill": "page_pencil"}, {"dayOne": True}, {"meter": {"spirit": 1}}]},
+   "text": "The stove ticks and settles. You eat what little you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship, and you're not afraid.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the color is coming back into the homestead, the barn first, red as a barn should be. From the barn, loud and indignant, the goats are calling. And down on Gate Road, someone is walking up toward the gate.",
+   "do": [{"set": "dawnDone"}, {"skill": "page_pencil"}, {"dayOne": True}, {"meter": {"spirit": 1}}, {"nameFriend": True}]},
   {"id": "barnWakes", "tag": TAG, "room": "barn", "if": {"all": [{"marked": "milkedAt"}, {"notFlag": "barnAwake"}]},
    "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it.",
    "do": [{"set": "barnAwake"}]},
 ]
 ids = {e['id'] for e in WAKE}
 cfg['events'] = [e for e in cfg['events'] if e['id'] not in ids] + WAKE
+cfg['friendPrompt'] = {"title": "Someone on the road", "text": [
+  "Footsteps on the dirt road at first light. You know the walk before you turn around.",
+  "It's the person you'd most want beside you for a year like this one. They followed the cairns up from town all night, a pack on their back and a grin that says they figured you'd be here."]}
+cfg['friendJoins'] = [{"text": "\"Thought I'd find you up here,\" says {friend}, dusty to the knees. \"Followed your stones all night, then your smoke.\" They look at the barn, where the goats are hollering. \"Some jobs on a place like this take two people. Sounds like that's one of them.\" They drop their pack by the door. \"Where do we start?\"", "do": [{"set": "friendJoined"}, {"meter": {"spirit": 2}}, {"skill": "best_friend"}]}]
+gq = next(q for q in cfg['quests'] if q['title'] == 'I. The Gate')
+gq['steps'] = [st for st in gq['steps'] if 'friend' not in st['t'].lower()]
+gq['doneText'] = "You came through the gate, and Yoshua left you a letter."
 save('config.json', cfg)
+
+# the gate no longer brings your friend; they come at dawn
+_g = load('rooms/gate.json')
+for _h in _g['hotspots']:
+    for _verb, _rules in _h['actions'].items():
+        for _r in (_rules if isinstance(_rules, list) else [_rules]):
+            if isinstance(_r, dict) and 'do' in _r: _r['do'] = [d for d in _r['do'] if 'nameFriend' not in d]
+save('rooms/gate.json', _g)
+# at the fire circle you're alone the first night: no handing the drill to anyone
+_f = load('rooms/fire.json')
+for _h in _f['hotspots']:
+    for _verb, _rules in _h['actions'].items():
+        for _r in (_rules if isinstance(_rules, list) else [_rules]):
+            for _d in (_r.get('do', []) if isinstance(_r, dict) else []):
+                for _o in (_d.get('choice', {}).get('options', []) if isinstance(_d, dict) else []):
+                    if '{friend}' in _o.get('text', '') or '{Friend}' in _o.get('text', ''): _o['if'] = {"friend": True}
+save('rooms/fire.json', _f)
 
 # ------------------------------------------------------------------ Amiya's drawing explains the pencil
 sk = load('skills.json')
@@ -113,7 +138,7 @@ g.pop('early', None)
 g['colorHoles'] = rects(g, ['gate', 'note', 'bucket', 'key', 'mailbox'])
 for e in g['exits']:
     if e['to'] == 'trailhead': e['show'] = {"flag": "barnAwake"}; e['label'] = 'Back down Gate Road, to town'
-hint_first(g, [{"text": "Past the gate, everything looks drawn in pencil. Only the gate, and the few things beside it, look real.", "if": {"notFlag": "unlocked"}}])
+hint_first(g, [{"text": "The cairns end here, at a chained gate. A note on one post. A bucket upside down on the other.", "if": {"notFlag": "unlocked"}}])
 put(g)
 
 # the land: pencil until the stove is lit
@@ -124,9 +149,9 @@ l['earlyExits'] = ['kitchen', 'gate', 'fire', 'hills']
 l['colorHoles'] = rects(l, ['house', 'pond', 'seasoned', 'kindlingbox']) + [[1150, 250, 120, 150]]
 l['art'] = [a for a in l['art'] if a.get('tag') != TAG] + [{"tag": TAG, "raw": '<path d="M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262" stroke="#b89868" stroke-width="5" fill="none" stroke-dasharray="10 7" stroke-linecap="round" opacity=".8"/>'}]
 hint_first(l, [
-  {"text": "Everything here is pencil, except a little cob house with a sod roof. Its chimney is cold.", "if": {"all": [{"notFlag": "stoveLit"}, {"not": {"seen": "kitchen"}}]}},
-  {"text": "Down by the pond, the pencil lines go darker, as if someone kept going over them. Someone used to walk there.", "if": {"all": [{"notFlag": "stoveLit"}, {"unfound": "fire"}]}},
-  {"text": "High on the slope, one thin line is drawn in color: a deer trail, going up into the hills.", "if": {"all": [{"notFlag": "stoveLit"}, {"seen": "fire"}, {"notFlag": "fireMade"}, {"unfound": "hills"}]}},
+  {"text": "A little cob house with a sod roof. Its chimney is cold.", "if": {"all": [{"notFlag": "stoveLit"}, {"not": {"seen": "kitchen"}}]}},
+  {"text": "Down by the pond, the grass is worn into a path. Someone used to walk there, often.", "if": {"all": [{"notFlag": "stoveLit"}, {"unfound": "fire"}]}},
+  {"text": "High on the slope, a thin deer trail goes up into the hills.", "if": {"all": [{"notFlag": "stoveLit"}, {"seen": "fire"}, {"notFlag": "fireMade"}, {"unfound": "hills"}]}},
   {"text": "The chimney is still cold. The house is waiting for fire.", "if": {"notFlag": "stoveLit"}},
 ])
 put(l)
@@ -134,14 +159,14 @@ put(l)
 # the kitchen: dark and cold until you bring fire
 k = room('kitchen')
 k['wake'] = {"flag": "stoveLit"}
-k['early'] = ['stove', 'matches', 'woodbox', 'cat', 'table']
+k['early'] = ['stove', 'matches', 'woodbox', 'cat', 'table', 'door']
 k['earlyExits'] = ['land']
 k['colorHoles'] = rects(k, k['early'])
 if not k.get('firstAwake'): k['firstAwake'] = k['first']
-k['first'] = "The house is cold and dim, and all of it is pencil and shadow: thick earth walls, a deep window, shelves, a long table. Only a few things have any color. A black cookstove, cold to the touch. A woodbox. A little tin matchbox on the shelf. And a gray cat, asleep on the woodbox, who opens one eye at you and closes it again."
+k['first'] = "The house is cold and dim, gray with dusk: thick earth walls, a deep window, shelves, a long table. Only a few things catch the last of the light. A black cookstove, cold to the touch. A woodbox. A little tin matchbox on the shelf. And a gray cat, asleep on the woodbox, who opens one eye at you and closes it again."
 m = next(h for h in k['hotspots'] if h['id'] == 'matches')
-m['actions']['look'] = [{"text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the plough.\"", "do": [{"set": "readMatches"}]}]
-m['actions']['open'] = [{"text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the plough.\"", "do": [{"set": "readMatches"}]}]
+m['actions']['look'] = [{"text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
+m['actions']['open'] = [{"text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the drill.\"", "do": [{"set": "readMatches"}]}]
 hint_first(k, [
   {"text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry, split wood, and the woodbox only has kindling.", "if": {"all": [{"has": "ember_pot"}, {"notHas": "dry_wood"}, {"notFlag": "stoveLit"}]}},
   {"text": "Embers and dry wood. The stove is waiting.", "if": {"all": [{"has": "ember_pot"}, {"notFlag": "stoveLit"}]}},

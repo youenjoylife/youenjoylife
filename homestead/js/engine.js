@@ -290,7 +290,7 @@ function apply(k, v) {
     case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; break; // the season clock starts at the first dawn
-    case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
+    case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else G.ui.overlay = { kind: 'name' }; break;
     case 'pickup': pickUp(v); break;
     case 'reveal': arr(v).forEach(reveal); break;
     case 'revealPlaces': { const n = revealAllPlaces(v); if (!n) say('<span class="dim">Nothing new answers. You know every path from here.</span>'); break; }
@@ -316,7 +316,11 @@ function learn(id) {
   G.S.skills.push(id);
   if (typeof sfx === 'function') sfx('skill');
   evolve(sk.source === 'story' || sk.source === 'teaching' ? 2 : 1, true);
-  say(`<span class="skill" data-skill="${id}">Learned: ${sk.title}</span>`);
+  // pages say what they are and where they went; skills say what you learned
+  const whose = { "Yoshua's Journal": "a page from Yoshua's journal", "Aja's Notes": "a page of Aja's notes", "Amiya's Drawings": "one of Amiya's drawings", 'How It Began': "a page about how it all began", 'Their Mistakes': "a page about the family's mistakes", 'Voices': "someone's account of the family" }[sk.part];
+  if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.</span>`);
+  else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.</span>`);
+  else say(`<span class="skill" data-skill="${id}">Learned: ${sk.title} <small>(in your Notebook)</small></span>`);
 }
 function advance(n) {
   const S = G.S;
@@ -511,6 +515,7 @@ function finish() {
 function actHotspot(id) {
   const h = hotspots().find((x) => x.id === id);
   if (!h) return;
+  if (G.ui.verb === 'go') return goVia(h);
   begin();
   if (id === PILE_ID) {
     if (G.ui.verb === 'use' && G.ui.sel) { const it = G.ui.sel; G.ui.sel = null; setDown(it); } else pileAction(G.ui.verb);
@@ -534,6 +539,19 @@ function actHotspot(id) {
   finish();
 }
 
+/* Go: tap a door, a gate or a path to walk through it. */
+function goVia(h) {
+  const r = room();
+  const e = exits(r).find((x) => (x.via || []).includes(h.id) || (x.hidden && (x.hidden.by || []).length === 1 && x.hidden.by[0] === h.id));
+  if (e) {
+    if (!exitKnown(e, r)) { G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true; }
+    return actExit(e.to);
+  }
+  begin();
+  const ways = knownExits(r).map((x) => x.label.toLowerCase());
+  say(`You can't go through the ${h.name.toLowerCase()}. ${ways.length ? `<span class="dim">From here: ${ways.join(', ')}.</span>` : ''}`);
+  finish();
+}
 function actItem(id) {
   begin();
   if (G.ui.verb !== 'take' || (G.ui.confirmDrop && G.ui.confirmDrop !== id)) G.ui.confirmDrop = null;

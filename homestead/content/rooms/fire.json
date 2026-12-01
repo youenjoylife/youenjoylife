@@ -1,10 +1,10 @@
 {
   "id": "fire",
   "name": "The Fire Circle",
-  "first": "A ring of blackened stones in a clearing, log benches on two sides. Under a flat rock, wrapped in oilcloth: a soft cottonwood board with a groove worn down its length, and a hard stick. A fire plough. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. Start with the plough.\"",
+  "first": "A ring of blackened stones in a clearing, log benches on two sides. Under a flat rock, wrapped in oilcloth: a cottonwood hearth board with a little notch cut in its edge and a few blackened sockets beside it, and a straight, dry mullein stalk. A hand drill. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. Start with the hand drill. It's the oldest, and it's the one that teaches you the most.\"",
   "desc": [
     {
-      "text": "The fire ring, the benches, the fire plough under its rock, and a clay pot for carrying embers."
+      "text": "The fire ring, the benches, the hand drill under its rock, and a clay pot for carrying embers."
     }
   ],
   "art": [
@@ -340,7 +340,10 @@
         80
       ],
       "fill": "#b4683a",
-      "r": 30
+      "r": 30,
+      "if": {
+        "notHas": "ember_pot"
+      }
     },
     {
       "poly": "292,628 512,622 520,648 296,652",
@@ -363,7 +366,10 @@
         200,
         40
       ],
-      "fill": "#c8a070"
+      "fill": "#c8a070",
+      "if": {
+        "notHas": "fire_plough"
+      }
     },
     {
       "line": [
@@ -372,8 +378,11 @@
         480,
         580
       ],
-      "stroke": "#8a6040",
-      "width": 10
+      "stroke": "#d8c49a",
+      "width": 7,
+      "if": {
+        "notHas": "fire_plough"
+      }
     },
     {
       "brush": "grass",
@@ -520,11 +529,17 @@
     },
     {
       "raw": "<path d=\"M312 619 L486 616\" stroke=\"#7a5434\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M312 618 L486 615\" stroke=\"#5a3a22\" stroke-width=\"2\" stroke-linecap=\"round\"/><ellipse cx=\"490\" cy=\"619\" rx=\"9\" ry=\"5\" fill=\"#3a2418\"/><path d=\"M306 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M330 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M354 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M378 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M402 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M426 628 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><path d=\"M450 606 q30 3 60 0\" stroke=\"#a88050\" stroke-width=\"1.2\" fill=\"none\" opacity=\".6\"/><line x1=\"322\" y1=\"588\" x2=\"478\" y2=\"578\" stroke=\"#c89a68\" stroke-width=\"2.5\" opacity=\".6\" stroke-linecap=\"round\"/><circle cx=\"480\" cy=\"580\" r=\"6\" fill=\"#3a2418\"/><ellipse cx=\"548\" cy=\"650\" rx=\"48\" ry=\"9\" fill=\"#2a1c10\" opacity=\".22\"/><polygon points=\"506,646 520,602 568,592 592,618 584,648\" fill=\"#8a8478\"/><polygon points=\"520,602 568,592 592,618 552,616\" fill=\"#a8a296\"/><path d=\"M526 612 q18 -6 40 -4\" stroke=\"#fff\" stroke-width=\"2\" fill=\"none\" opacity=\".3\"/><circle cx=\"540\" cy=\"630\" r=\"4\" fill=\"#c8c060\" opacity=\".55\"/><circle cx=\"574\" cy=\"632\" r=\"3\" fill=\"#8a9a6a\" opacity=\".6\"/>",
-      "detail2": 1
+      "detail2": 1,
+      "if": {
+        "notHas": "fire_plough"
+      }
     },
     {
       "raw": "<ellipse cx=\"1162\" cy=\"690\" rx=\"70\" ry=\"12\" fill=\"#2a1c10\" opacity=\".25\"/><path d=\"M1098 640 C1096 600 1226 600 1224 640 C1222 690 1194 694 1161 694 C1128 694 1100 690 1098 640 Z\" fill=\"#b4683a\"/><path d=\"M1186 612 C1222 626 1222 672 1196 690 C1214 664 1212 632 1186 612 Z\" fill=\"#7a3a1a\" opacity=\".45\"/><ellipse cx=\"1132\" cy=\"636\" rx=\"14\" ry=\"22\" fill=\"#f0b080\" opacity=\".35\"/><path d=\"M1104 652 q57 14 114 0\" stroke=\"#8a4424\" stroke-width=\"3\" fill=\"none\" opacity=\".6\"/><path d=\"M1106 662 q55 12 110 0\" stroke=\"#e8a070\" stroke-width=\"1.5\" fill=\"none\" opacity=\".5\"/><ellipse cx=\"1161\" cy=\"608\" rx=\"48\" ry=\"12\" fill=\"#9a5430\"/><ellipse cx=\"1161\" cy=\"608\" rx=\"40\" ry=\"8\" fill=\"#3a2a22\"/><ellipse cx=\"1158\" cy=\"608\" rx=\"30\" ry=\"5\" fill=\"#8a8480\"/><path d=\"M1114 608 C1110 552 1212 552 1208 608\" stroke=\"#4a4a50\" stroke-width=\"3\" fill=\"none\"/><path d=\"M1116 604 C1114 560 1206 560 1204 604\" stroke=\"#9a9aa0\" stroke-width=\"1\" fill=\"none\" opacity=\".5\"/><circle cx=\"1114\" cy=\"610\" r=\"4\" fill=\"#4a4a50\"/><circle cx=\"1208\" cy=\"610\" r=\"4\" fill=\"#4a4a50\"/>",
-      "detail2": 1
+      "detail2": 1,
+      "if": {
+        "notHas": "ember_pot"
+      }
     },
     {
       "raw": "<ellipse cx=\"462\" cy=\"738\" rx=\"80\" ry=\"12\" fill=\"#2a1c10\" opacity=\".25\"/><path d=\"M392 726 C396 704 432 694 470 696 C510 698 536 708 532 726 C528 742 490 748 456 746 C420 746 390 740 392 726 Z\" fill=\"#8a8478\"/><path d=\"M398 720 C406 704 440 698 470 700 C504 702 526 710 526 720 C500 728 430 730 398 720 Z\" fill=\"#a8a296\"/><g stroke=\"#5a5650\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".85\"><path d=\"M418 712 h10 M432 712 h6 M442 712 h12 M458 712 h8 M470 712 h14 M488 712 h8 M500 712 h10\"/><path d=\"M424 720 h14 M442 720 h8 M454 720 h16 M474 720 h6 M484 720 h14\"/><path d=\"M470 730 m-8 0 a8 5 0 1 0 8 -5 a5 3 0 1 0 -5 3\"/></g>",
@@ -667,12 +682,19 @@
     {
       "raw": "<path d=\"M976.6 1024 q1.7 -31.2 5.5 -52.0\" stroke=\"#6a6a38\" stroke-width=\"1.9\" fill=\"none\" opacity=\".85\"/><path d=\"M1039.4 1024 q-3.7 -32.4 -12.3 -53.9\" stroke=\"#8a7a40\" stroke-width=\"2.8\" fill=\"none\" opacity=\".85\"/><path d=\"M244.0 1024 q-3.9 -31.7 -13.0 -52.8\" stroke=\"#a89a58\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M1193.0 1024 q1.4 -36.9 4.5 -61.5\" stroke=\"#6a6a38\" stroke-width=\"1.5\" fill=\"none\" opacity=\".85\"/><path d=\"M978.2 1024 q-2.1 -48.1 -7.2 -80.2\" stroke=\"#a89a58\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M1095.7 1024 q3.3 -45.4 11.1 -75.6\" stroke=\"#6a6a38\" stroke-width=\"2.8\" fill=\"none\" opacity=\".85\"/><path d=\"M1447.0 1024 q-0.8 -51.4 -2.8 -85.7\" stroke=\"#a89a58\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M1234.0 1024 q-4.9 -60.7 -16.4 -101.2\" stroke=\"#6a6a38\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M441.4 1024 q-3.5 -46.9 -11.6 -78.2\" stroke=\"#6a6a38\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M1393.6 1024 q3.9 -46.4 13.0 -77.3\" stroke=\"#8a7a40\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M670.4 1024 q-5.2 -34.9 -17.4 -58.2\" stroke=\"#6a6a38\" stroke-width=\"2.8\" fill=\"none\" opacity=\".85\"/><path d=\"M993.0 1024 q-5.4 -56.6 -17.9 -94.3\" stroke=\"#6a6a38\" stroke-width=\"3.0\" fill=\"none\" opacity=\".85\"/><path d=\"M590.4 1024 q-4.1 -58.0 -13.5 -96.7\" stroke=\"#6a6a38\" stroke-width=\"2.6\" fill=\"none\" opacity=\".85\"/><path d=\"M777.0 1024 q0.1 -33.5 0.2 -55.9\" stroke=\"#a89a58\" stroke-width=\"1.7\" fill=\"none\" opacity=\".85\"/><path d=\"M1388.6 1024 q4.9 -27.5 16.2 -45.9\" stroke=\"#6a6a38\" stroke-width=\"1.7\" fill=\"none\" opacity=\".85\"/><path d=\"M232.3 1024 q-0.8 -46.0 -2.8 -76.7\" stroke=\"#a89a58\" stroke-width=\"2.5\" fill=\"none\" opacity=\".85\"/><path d=\"M320.0 1024 q1.9 -49.9 6.4 -83.2\" stroke=\"#b8a868\" stroke-width=\"1.5\" fill=\"none\" opacity=\".85\"/><path d=\"M755.1 1024 q3.9 -61.6 12.9 -102.7\" stroke=\"#6a6a38\" stroke-width=\"2.8\" fill=\"none\" opacity=\".85\"/><path d=\"M617.2 1024 q2.9 -44.9 9.8 -74.8\" stroke=\"#6a6a38\" stroke-width=\"2.2\" fill=\"none\" opacity=\".85\"/><path d=\"M1414.1 1024 q-2.7 -62.3 -9.1 -103.9\" stroke=\"#8a7a40\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M668.1 1024 q0.4 -41.1 1.2 -68.4\" stroke=\"#a89a58\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M610.2 1024 q-3.2 -33.7 -10.6 -56.1\" stroke=\"#a89a58\" stroke-width=\"2.4\" fill=\"none\" opacity=\".85\"/><path d=\"M1269.8 1024 q1.5 -41.6 5.0 -69.4\" stroke=\"#6a6a38\" stroke-width=\"1.8\" fill=\"none\" opacity=\".85\"/><path d=\"M1049.2 1024 q-4.8 -60.8 -15.9 -101.4\" stroke=\"#6a6a38\" stroke-width=\"2.5\" fill=\"none\" opacity=\".85\"/><path d=\"M1307.7 1024 q-2.4 -51.1 -7.8 -85.1\" stroke=\"#6a6a38\" stroke-width=\"1.8\" fill=\"none\" opacity=\".85\"/><path d=\"M705.3 1024 q-3.5 -52.1 -11.8 -86.9\" stroke=\"#b8a868\" stroke-width=\"2.2\" fill=\"none\" opacity=\".85\"/><path d=\"M436.5 1024 q-3.0 -59.7 -10.0 -99.4\" stroke=\"#6a6a38\" stroke-width=\"2.2\" fill=\"none\" opacity=\".85\"/><path d=\"M668.9 1024 q-5.2 -60.9 -17.5 -101.5\" stroke=\"#b8a868\" stroke-width=\"2.8\" fill=\"none\" opacity=\".85\"/><path d=\"M466.9 1024 q3.5 -24.9 11.8 -41.5\" stroke=\"#6a6a38\" stroke-width=\"1.8\" fill=\"none\" opacity=\".85\"/><path d=\"M1445.2 1024 q3.0 -39.0 10.2 -64.9\" stroke=\"#8a7a40\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M919.2 1024 q-0.4 -48.1 -1.2 -80.2\" stroke=\"#a89a58\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M671.0 1024 q-2.3 -25.0 -7.5 -41.7\" stroke=\"#6a6a38\" stroke-width=\"1.7\" fill=\"none\" opacity=\".85\"/><path d=\"M911.7 1024 q-4.6 -29.7 -15.3 -49.5\" stroke=\"#b8a868\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M902.2 1024 q-4.2 -45.0 -13.8 -75.0\" stroke=\"#8a7a40\" stroke-width=\"1.7\" fill=\"none\" opacity=\".85\"/><path d=\"M1427.8 1024 q3.2 -27.4 10.8 -45.6\" stroke=\"#b8a868\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M138.5 1024 q-2.5 -65.0 -8.5 -108.3\" stroke=\"#6a6a38\" stroke-width=\"3.0\" fill=\"none\" opacity=\".85\"/><path d=\"M917.5 1024 q-2.6 -47.2 -8.7 -78.6\" stroke=\"#8a7a40\" stroke-width=\"2.5\" fill=\"none\" opacity=\".85\"/><path d=\"M470.3 1024 q-2.5 -64.5 -8.5 -107.5\" stroke=\"#8a7a40\" stroke-width=\"2.9\" fill=\"none\" opacity=\".85\"/><path d=\"M1240.9 1024 q4.8 -36.1 16.1 -60.1\" stroke=\"#8a7a40\" stroke-width=\"1.7\" fill=\"none\" opacity=\".85\"/><path d=\"M684.7 1024 q-0.7 -24.6 -2.2 -41.0\" stroke=\"#a89a58\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M352.1 1024 q1.7 -47.5 5.8 -79.2\" stroke=\"#6a6a38\" stroke-width=\"2.4\" fill=\"none\" opacity=\".85\"/><path d=\"M789.1 1024 q-0.7 -33.6 -2.4 -56.0\" stroke=\"#6a6a38\" stroke-width=\"2.0\" fill=\"none\" opacity=\".85\"/><path d=\"M252.1 1024 q2.0 -24.8 6.8 -41.3\" stroke=\"#8a7a40\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M1408.9 1024 q3.9 -49.0 12.9 -81.6\" stroke=\"#6a6a38\" stroke-width=\"2.9\" fill=\"none\" opacity=\".85\"/><path d=\"M417.1 1024 q4.2 -52.1 14.1 -86.8\" stroke=\"#b8a868\" stroke-width=\"1.9\" fill=\"none\" opacity=\".85\"/><path d=\"M486.7 1024 q4.0 -41.9 13.2 -69.8\" stroke=\"#6a6a38\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M308.9 1024 q-0.7 -49.2 -2.4 -82.0\" stroke=\"#6a6a38\" stroke-width=\"3.0\" fill=\"none\" opacity=\".85\"/><path d=\"M148.3 1024 q3.0 -61.7 10.1 -102.8\" stroke=\"#a89a58\" stroke-width=\"2.6\" fill=\"none\" opacity=\".85\"/><path d=\"M1430.9 1024 q5.1 -44.6 17.0 -74.4\" stroke=\"#8a7a40\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M1504.6 1024 q-1.1 -65.5 -3.6 -109.1\" stroke=\"#8a7a40\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M1398.2 1024 q-0.6 -65.6 -2.1 -109.4\" stroke=\"#a89a58\" stroke-width=\"1.5\" fill=\"none\" opacity=\".85\"/><path d=\"M984.1 1024 q3.6 -63.3 11.9 -105.4\" stroke=\"#8a7a40\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M651.2 1024 q-5.0 -54.3 -16.7 -90.5\" stroke=\"#b8a868\" stroke-width=\"2.5\" fill=\"none\" opacity=\".85\"/><path d=\"M1115.3 1024 q-2.8 -26.7 -9.2 -44.5\" stroke=\"#a89a58\" stroke-width=\"1.5\" fill=\"none\" opacity=\".85\"/><path d=\"M213.3 1024 q-1.5 -58.8 -4.9 -98.0\" stroke=\"#b8a868\" stroke-width=\"2.9\" fill=\"none\" opacity=\".85\"/><path d=\"M893.2 1024 q-0.9 -50.0 -3.1 -83.3\" stroke=\"#8a7a40\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M955.5 1024 q-2.9 -24.7 -9.7 -41.1\" stroke=\"#8a7a40\" stroke-width=\"1.6\" fill=\"none\" opacity=\".85\"/><path d=\"M1267.2 1024 q0.7 -28.6 2.2 -47.6\" stroke=\"#b8a868\" stroke-width=\"2.9\" fill=\"none\" opacity=\".85\"/><path d=\"M23.9 1024 q3.3 -60.3 10.9 -100.5\" stroke=\"#b8a868\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M441.7 1024 q-4.5 -54.7 -14.9 -91.1\" stroke=\"#a89a58\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M106.6 1024 q4.7 -31.1 15.6 -51.8\" stroke=\"#b8a868\" stroke-width=\"1.8\" fill=\"none\" opacity=\".85\"/><path d=\"M632.3 1024 q2.8 -39.8 9.5 -66.4\" stroke=\"#8a7a40\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M636.2 1024 q1.8 -49.6 5.9 -82.7\" stroke=\"#8a7a40\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M567.9 1024 q-3.0 -49.8 -10.1 -83.0\" stroke=\"#a89a58\" stroke-width=\"1.8\" fill=\"none\" opacity=\".85\"/><path d=\"M731.3 1024 q3.4 -41.0 11.5 -68.4\" stroke=\"#b8a868\" stroke-width=\"2.6\" fill=\"none\" opacity=\".85\"/><path d=\"M1088.4 1024 q-1.1 -55.2 -3.7 -92.0\" stroke=\"#b8a868\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/><path d=\"M209.4 1024 q-3.0 -62.0 -10.0 -103.4\" stroke=\"#6a6a38\" stroke-width=\"1.9\" fill=\"none\" opacity=\".85\"/><path d=\"M1160.8 1024 q4.4 -25.5 14.6 -42.4\" stroke=\"#b8a868\" stroke-width=\"2.3\" fill=\"none\" opacity=\".85\"/><path d=\"M1267.2 1024 q-2.0 -30.6 -6.6 -51.1\" stroke=\"#b8a868\" stroke-width=\"2.1\" fill=\"none\" opacity=\".85\"/><path d=\"M265.6 1024 q0.7 -28.6 2.3 -47.7\" stroke=\"#8a7a40\" stroke-width=\"2.7\" fill=\"none\" opacity=\".85\"/>",
       "detail4": 1
+    },
+    {
+      "tag": "handdrill",
+      "if": {
+        "notHas": "fire_plough"
+      },
+      "raw": "<path d=\"M300 612 l12 0 l-6 14 z\" fill=\"#5a3a22\"/><circle cx=\"318\" cy=\"618\" r=\"5\" fill=\"#3a2418\"/><circle cx=\"342\" cy=\"620\" r=\"5\" fill=\"#2a1a10\"/><circle cx=\"366\" cy=\"619\" r=\"4.5\" fill=\"#3a2418\"/><path d=\"M322 590 l0 -3 M352 588 l0 -3 M382 587 l0 -3 M412 585 l0 -3\" stroke=\"#a89068\" stroke-width=\"2\"/>"
     }
   ],
   "hotspots": [
     {
       "id": "plough",
-      "name": "Fire Plough",
+      "name": "Hand Drill",
       "rect": [
         290,
         570,
@@ -680,7 +702,7 @@
         80
       ],
       "actions": {
-        "look": "A soft, dry cottonwood board with a long groove, and a harder stick to rub up and down it. Push hard and fast, and the friction piles hot dust at the end of the groove until it smolders into a coal.",
+        "look": "A cottonwood hearth board with a notch cut in its edge and a few round, blackened sockets beside it, and a straight dry mullein stalk for a spindle. Spin it between flat palms, pressing down, and the friction grinds hot dust into the notch until it smolders into a coal.",
         "take": [
           {
             "if": {
@@ -689,7 +711,7 @@
             "text": "You have it."
           },
           {
-            "text": "You unwrap the fire plough. Under it, pressed flat beneath the rock, a folded page.",
+            "text": "You unwrap the hand drill: the hearth board, the mullein spindle. Under it, pressed flat beneath the rock, a folded page.",
             "do": [
               {
                 "give": "fire_plough"
@@ -720,7 +742,7 @@
             "text": "A small, bright fire crackles in the ring."
           },
           {
-            "text": "A ring of stones, cold ash in the middle."
+            "text": "A ring of blackened stones, cold ash in the middle. A fire here needs three things: the hand drill to make a coal, a tinder bundle to catch it, and your own two hands. Then choose Make, and the ring."
           }
         ],
         "make": [
@@ -734,7 +756,7 @@
             "if": {
               "notHas": "fire_plough"
             },
-            "text": "You need the fire plough."
+            "text": "You need something to make a coal with. Under the flat rock by the benches, wrapped in oilcloth: the hand drill."
           },
           {
             "if": {
@@ -747,7 +769,7 @@
                 }
               ]
             },
-            "text": "You plough and plough until your arms burn. A coal glows, and you drop it into the damp grass nest... and it hisses out. Wet tinder fails. You need a dry tinder bundle.",
+            "text": "You spin and spin until your palms burn. A coal glows in the notch, and you tip it into the damp grass nest... and it hisses out. Wet tinder fails. You need a dry tinder bundle.",
             "do": [
               {
                 "clock": 0.25
@@ -758,23 +780,46 @@
             ]
           },
           {
+            "tag": "handdrill",
             "if": {
-              "notHas": "tinder_bundle"
+              "all": [
+                {
+                  "has": "dry_grass"
+                },
+                {
+                  "has": "cattail"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "has": "fire_plough"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
             },
-            "text": "You'll need a tinder bundle to catch the coal: dry grass with cattail fluff at its heart."
-          },
-          {
-            "text": "",
+            "text": "First the nest: you fold the dry grass into a loose bird's nest and tuck the cattail fluff in its heart. A tinder bundle, ready to catch a coal.",
             "do": [
               {
+                "take": [
+                  "dry_grass",
+                  "cattail"
+                ]
+              },
+              {
+                "give": "tinder_bundle"
+              },
+              {
                 "choice": {
-                  "prompt": "Board braced under your knee, stick in both hands. How do you work it?",
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
                   "options": [
                     {
-                      "text": "Long, hard, steady strokes, faster and faster, until the dust at the end of the groove smokes on its own. Tip the coal into the tinder bundle and breathe on it gently.",
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
                       "then": [
                         {
-                          "text": "Stroke, stroke, stroke. Smoke curls up. A coal glows at the end of the groove. You tip it into the heart of the bundle and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two arms.",
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
                           "do": [
                             {
                               "take": "tinder_bundle"
@@ -798,10 +843,10 @@
                       ]
                     },
                     {
-                      "text": "Short, quick little scrubs to save energy.",
+                      "text": "Spin it fast and light, to save your hands.",
                       "then": [
                         {
-                          "text": "Warm dust, no coal. Fire wants long, hard, committed strokes.",
+                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: it wants downward pressure, all the way down.",
                           "do": [
                             {
                               "clock": 0.25
@@ -811,12 +856,124 @@
                       ]
                     },
                     {
-                      "text": "Hand it to {friend} and supervise.",
+                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
                       "then": [
                         {
-                          "text": "{Friend} hands it right back. \"Your turn. I'll hold the board.\" Try again, together."
+                          "text": "{Friend} kneels across from you. Their hands at the top, yours taking over halfway down, back and forth without a break, so the spindle never stops. That's how it's done with two. Try again, together."
+                        }
+                      ],
+                      "if": {
+                        "friend": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "has": "dry_grass"
+                },
+                {
+                  "notHas": "cattail"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "You have dry grass for the nest, but a coal needs something finer to catch in its heart. Cattail fluff: the old brown heads at the creek bend, up in the hills."
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "has": "cattail"
+                },
+                {
+                  "notHas": "dry_grass"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "You have cattail fluff for the heart of the nest, but nothing to build the nest from. Dry grass: it rattles all over the hills."
+          },
+          {
+            "if": {
+              "notHas": "tinder_bundle"
+            },
+            "text": "A coal is easy. Catching it is the hard part. You need a tinder bundle: a nest of dry grass with cattail fluff at its heart. Both grow up in the foraging hills, along the deer trail behind the land."
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "options": [
+                    {
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
                         }
                       ]
+                    },
+                    {
+                      "text": "Spin it fast and light, to save your hands.",
+                      "then": [
+                        {
+                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: it wants downward pressure, all the way down.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
+                      "then": [
+                        {
+                          "text": "{Friend} kneels across from you. Their hands at the top, yours taking over halfway down, back and forth without a break, so the spindle never stops. That's how it's done with two. Try again, together."
+                        }
+                      ],
+                      "if": {
+                        "friend": true
+                      }
                     }
                   ]
                 }
@@ -871,7 +1028,244 @@
               "evo": 1
             }
           ]
-        }
+        },
+        "use": [
+          {
+            "if": {
+              "flag": "fireMade"
+            },
+            "text": "The fire's going.",
+            "with": "fire_plough"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "wet_grass"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You spin and spin until your palms burn. A coal glows in the notch, and you tip it into the damp grass nest... and it hisses out. Wet tinder fails. You need a dry tinder bundle.",
+            "do": [
+              {
+                "clock": 0.25
+              },
+              {
+                "skill": "fire_plough"
+              }
+            ],
+            "with": "fire_plough"
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "has": "dry_grass"
+                },
+                {
+                  "has": "cattail"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "has": "fire_plough"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "First the nest: you fold the dry grass into a loose bird's nest and tuck the cattail fluff in its heart. A tinder bundle, ready to catch a coal.",
+            "do": [
+              {
+                "take": [
+                  "dry_grass",
+                  "cattail"
+                ]
+              },
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "choice": {
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "options": [
+                    {
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Spin it fast and light, to save your hands.",
+                      "then": [
+                        {
+                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: it wants downward pressure, all the way down.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
+                      "then": [
+                        {
+                          "text": "{Friend} kneels across from you. Their hands at the top, yours taking over halfway down, back and forth without a break, so the spindle never stops. That's how it's done with two. Try again, together."
+                        }
+                      ],
+                      "if": {
+                        "friend": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "with": "fire_plough"
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "has": "dry_grass"
+                },
+                {
+                  "notHas": "cattail"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "You have dry grass for the nest, but a coal needs something finer to catch in its heart. Cattail fluff: the old brown heads at the creek bend, up in the hills.",
+            "with": "fire_plough"
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "has": "cattail"
+                },
+                {
+                  "notHas": "dry_grass"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "You have cattail fluff for the heart of the nest, but nothing to build the nest from. Dry grass: it rattles all over the hills.",
+            "with": "fire_plough"
+          },
+          {
+            "if": {
+              "notHas": "tinder_bundle"
+            },
+            "text": "A coal is easy. Catching it is the hard part. You need a tinder bundle: a nest of dry grass with cattail fluff at its heart. Both grow up in the foraging hills, along the deer trail behind the land.",
+            "with": "fire_plough"
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "options": [
+                    {
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Down, down, down the shaft, back to the top, again. Your palms burn. The socket blackens, and dark dust piles into the notch, and then it's smoking without you. A coal. You tip it into the heart of the nest and blow, soft, then steady. The nest smokes, glows, and bursts into flame. You set it in the ring under kindling. Fire, from wood and your own two hands.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Spin it fast and light, to save your hands.",
+                      "then": [
+                        {
+                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: it wants downward pressure, all the way down.",
+                          "do": [
+                            {
+                              "clock": 0.25
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
+                      "then": [
+                        {
+                          "text": "{Friend} kneels across from you. Their hands at the top, yours taking over halfway down, back and forth without a break, so the spindle never stops. That's how it's done with two. Try again, together."
+                        }
+                      ],
+                      "if": {
+                        "friend": true
+                      }
+                    }
+                  ]
+                }
+              }
+            ],
+            "with": "fire_plough"
+          }
+        ]
       }
     },
     {

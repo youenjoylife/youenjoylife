@@ -917,13 +917,19 @@
   "exits": [
     {
       "to": "street",
-      "label": "Back to Main Street"
+      "label": "Back to Main Street",
+      "via": [
+        "town"
+      ]
     },
     {
       "to": "gate",
       "label": "Follow the cairns up Gate Road",
       "time": 1,
-      "text": "You follow the cairns for an hour, up through grass and yucca and the smell of sage, the town shrinking behind you, until the road levels out at a gate."
+      "text": "You follow the cairns for an hour, up through grass and yucca and the smell of sage, the town shrinking behind you, until the road levels out at a gate.",
+      "via": [
+        "cairns"
+      ]
     }
   ],
   "friend": [],

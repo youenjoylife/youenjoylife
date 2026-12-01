@@ -1003,7 +1003,7 @@
             "text": "Open. Ditch water fans across the pasture, soaking deep."
           },
           {
-            "text": "A wooden headgate where the ditch comes in. Nailed to it: OUR TURN: EARLY & HIGH SUMMER. CLOSE IT AFTER.",
+            "text": "A wooden headgate where the ditch comes in. Nailed to it, from before: OUR TURN: EARLY & HIGH SUMMER. Nobody upstream keeps the turns now. When the creek runs high, water still comes down on its own.",
             "do": [
               {
                 "skill": "ditch"
@@ -1029,10 +1029,10 @@
                 }
               ]
             },
-            "text": "The ditch is nearly dry. Not your turn."
+            "text": "The ditch is nearly dry. The creek's too low to feed it."
           },
           {
-            "text": "Your turn. You crank the headgate up and water spreads across the pasture in a bright sheet. Deep soaking, the old way.",
+            "text": "The creek's running high with snowmelt. You crank the headgate up and water spreads across the pasture in a bright sheet. Deep soaking, the old way, by gravity alone.",
             "do": [
               {
                 "set": "headgateOpen"
@@ -1058,7 +1058,7 @@
                 }
               ]
             },
-            "text": "You crank it shut; downstream gets its turn. The pasture has drunk deep.",
+            "text": "You crank it shut. Whoever's downstream, if anyone is, gets the rest. The pasture has drunk deep.",
             "do": [
               {
                 "unset": "headgateOpen"

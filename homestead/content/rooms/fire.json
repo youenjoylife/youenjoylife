@@ -1411,22 +1411,40 @@
       ],
       "actions": {
         "look": "Log benches worn smooth.",
-        "use": {
-          "if": {
-            "flag": "fireMade"
-          },
-          "text": "You and {friend} watch the stars come out over the Flatirons. Nobody needs to speak.",
-          "do": [
-            {
-              "meter": {
-                "spirit": 1
-              }
+        "use": [
+          {
+            "if": {
+              "flag": "fireMade"
             },
-            {
-              "clock": 0.5
-            }
-          ]
-        }
+            "text": "You and {friend} watch the stars come out over the Flatirons. Nobody needs to speak.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "fireMade"
+            },
+            "text": "You sit by the fire and watch the stars come out over the Flatirons. The quiet doesn't feel empty.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ]
       },
       "secret": {
         "verb": "look",

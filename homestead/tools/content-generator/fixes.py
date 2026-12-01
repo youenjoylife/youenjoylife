@@ -267,3 +267,34 @@ gt = room('gate'); mb = hs(gt, 'mailbox')
 prepend(mb, 'look', [{"if": {"all": [{"flag": "gotLetter"}, {"flag": "hasNotebook"}]}, "text": "The dented mailbox, empty now, its flag down."}])
 put(gt)
 print('fixes: round 4')
+
+# ---------------------------------------------------------------- round 5: the world after the lights
+# Ditch water runs by gravity from the creek, but there's no ditch company now and nobody upstream
+# keeps the turns: water only comes down when the creek runs high. The book's teaching stays.
+sk = load('skills.json')
+d = sk['ditch']
+d['title'] = "Ditch water, after"
+d['text'] = [
+  "If you have water rights and ditch access, ditch water is your most abundant and affordable source, typically rich in minerals and silt that benefit the garden. Learn your water rights before you count on it.",
+  "Yoshua's place had one ditch share, and some years it barely ran. Back then they rented extra ditch water when they needed it, and mixed in well, city water, drip, sprinklers and hand watering.",
+  "Now there's no ditch company and nobody upstream keeping the turns. A ditch needs no power, only gravity, so when the creek runs high with snowmelt a little still finds its way down. The rest is rain barrels, the cistern and the spring.",
+  "With only 16-20 inches of precipitation a year, about half what a vegetable garden needs, \"it's not the amount of inches you've got, it's how you use them.\""]
+pf = sk['page_fire']
+pf['text'] = [t.replace("You've got someone holding the board.", "Someone will come to hold the board.") for t in pf['text']]
+save('skills.json', sk)
+l = room('land'); hg = hs(l, 'headgate')
+for r in hg['actions']['look']:
+    if 'OUR TURN' in r.get('text', ''):
+        r['text'] = "A wooden headgate where the ditch comes in. Nailed to it, from before: OUR TURN: EARLY & HIGH SUMMER. Nobody upstream keeps the turns now. When the creek runs high, water still comes down on its own."
+for r in hg['actions']['open']:
+    if r.get('text') == "The ditch is nearly dry. Not your turn.": r['text'] = "The ditch is nearly dry. The creek's too low to feed it."
+    if r.get('text', '').startswith('Your turn.'): r['text'] = "The creek's running high with snowmelt. You crank the headgate up and water spreads across the pasture in a bright sheet. Deep soaking, the old way, by gravity alone."
+for r in hg['actions']['close']:
+    if r.get('text', '').startswith("You crank it shut; downstream"): r['text'] = "You crank it shut. Whoever's downstream, if anyone is, gets the rest. The pasture has drunk deep."
+put(l)
+f = room('fire'); bn = hs(f, 'benches')
+u = bn['actions'].get('use')
+if isinstance(u, dict) and '{friend}' in u.get('text', ''):
+    bn['actions']['use'] = [{"if": {"friend": True}, **u}, {"if": {"flag": "fireMade"}, "text": "You sit by the fire and watch the stars come out over the Flatirons. The quiet doesn't feel empty.", "do": [{"meter": {"spirit": 1}}, {"clock": 0.5}]}]
+put(f)
+print('fixes: round 5')

@@ -299,6 +299,7 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
+  const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
 
@@ -913,6 +914,7 @@ function wire() {
     if (t.classList.contains('mk')) { if (!G.S || !G.S.started || G.ui.overlay || G.ui.choice) return; return sceneTap(e, t.dataset.id); }
     if (['b-start', 'b-new', 'b-continue', 'b-begin', 'b-retry', 'b-load'].includes(id)) sndStart();
     if (id === 'b-sound' && SND.music && SND.ctx && SND.ctx.state !== 'running') { sndStart(); setTimeout(render, 300); return; }
+    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 : 0; render(); return; }
     if (id === 'b-music' || id === 'b-sound') { sndStart(); SND.music = !SND.music; sndSavePrefs(); if (SND.musicBus) SND.musicBus.gain.value = SND.music ? 0.9 : 0; render(); return; }
     if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 : 0; return renderOverlay(); }
     if (id === 'z-in') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1.4, b.left + b.width / 2, b.top + b.height / 2); }

@@ -1028,7 +1028,7 @@ async function boot() {
   wire();
   try { G.C = await loadContent(); undraft(G.C); }
   catch (err) {
-    $('#title').innerHTML = '<h1>Homestead Gate</h1><p class="sub">The content folder couldn\'t be loaded.</p><p class="fine">Browsers block reading JSON files straight from disk. From the game folder, run <code>python3 -m http.server</code> and open http://localhost:8000, or open the bundled single-file build.</p>';
+    $('#title').innerHTML = '<h1>The Gateless Homestead Gate</h1><p class="sub">The content folder couldn\'t be loaded.</p><p class="fine">Browsers block reading JSON files straight from disk. From the game folder, run <code>python3 -m http.server</code> and open http://localhost:8000, or open the bundled single-file build.</p>';
     return;
   }
   document.title = G.C.config.title;

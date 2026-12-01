@@ -259,7 +259,7 @@ function render() {
   if (tint && !r.micro) shapes.push({ rect: [0, 0, 1536, 1024], fill: tint, opacity: 0.1, r: 0, noEdge: true });
   const act = S.act || 1;
   if (!r.micro && act === 3) shapes.push({ rect: [0, 0, 1536, 1024], fill: '#ffd88a', opacity: 0.12, r: 0, noEdge: true });
-  if (!r.micro && act >= 4) shapes.push({ brush: 'glow', x: 768, y: 360, r: 900, color: act >= 5 ? '#fff6e0' : '#f0e4ff', o: act >= 5 ? 0.45 : 0.3, id: 'actglow' + act });
+  if (!r.micro && act >= 4) { const inner = ['underhill', 'circle', 'cellar'].includes(r.id); shapes.push({ brush: 'glow', x: 768, y: 360, r: 900, color: act >= 5 ? '#fff6e0' : '#f0e4ff', o: (act >= 5 ? 0.45 : 0.3) * (inner ? 0.35 : 1), id: 'actglow' + act }); }
   if (r.mood === 'mystery') shapes.push({ rect: [0, 0, 1536, 1024], fill: '#5a6488', opacity: 0.14, r: 0, noEdge: true });
   const night = nightLevel(r);
   const over = night > 0 ? nightShapes(r, night) : null;

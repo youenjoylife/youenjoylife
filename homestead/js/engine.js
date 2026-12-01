@@ -284,7 +284,8 @@ function apply(k, v) {
     case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;
-    case 'choice': G.ui.choice = v; break;
+    case 'choice': if (v.hands && handsOn()) G.ui.hands = { kind: v.hands, choice: v }; else G.ui.choice = v; break;
+    case 'hands': if (handsOn()) G.ui.hands = { kind: v }; break;
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
     case 'storesCheck': storesCheck(); break;
@@ -493,9 +494,30 @@ function dflt(verb, name) {
 
 /* ---------------- actions ---------------- */
 function begin() { G.out = []; }
+/* signature skills done with your hands (js/minigame.js); tests and the Menu toggle keep the plain choice */
+function handsOn() {
+  try { if (localStorage.getItem('hg_hands') === '0') return false; } catch (e) { /* storage blocked */ }
+  return typeof Minigame !== 'undefined' && !navigator.webdriver;
+}
+async function runHands() {
+  const h = G.ui.hands; if (!h || Minigame.open) return;
+  let res;
+  try { res = await Minigame.play(h.kind, { goat: 'Juniper' }); } catch (e) { res = { ok: true, quality: 0.5, tries: 1, skipped: true }; }
+  G.ui.hands = null; begin();
+  const rec = (G.S.hands = G.S.hands || {})[h.kind] = Object.assign({ times: 0, best: 0 }, (G.S.hands || {})[h.kind]);
+  rec.times++; const better = res.quality > rec.best + 0.05 && rec.times > 1; rec.best = Math.max(rec.best, res.quality || 0);
+  if (h.choice) { const opt = h.choice.options[h.choice.good || 0]; if (opt) fire(opt.then); }
+  if (!res.skipped) {
+    if (res.tries > 1 && rec.times === 1) say('<span class="dim">The ways that didn\'t work are part of it. Your hands will remember them.</span>');
+    else if (better) say('<span class="dim">Better than last time. It\'s starting to live in your hands.</span>');
+    else if (res.quality >= 0.85 && rec.times > 1) say('<span class="dim">You hardly have to think about it now.</span>');
+    if (res.quality >= 0.85) G.S.flags['handsGood_' + h.kind] = true;
+  }
+  finish();
+}
 function checkEvents() {
   for (const ev of cfg().events || []) {
-    if (G.ui.choice || G.ui.overlay) break; // one question at a time; the rest wait for the next step
+    if (G.ui.choice || G.ui.overlay || G.ui.hands) break; // one question at a time; the rest wait for the next step
     G.S.fired = G.S.fired || {};
     if (G.S.fired[ev.id]) continue;
     if (ev.room && ev.room !== G.S.room) continue;
@@ -510,6 +532,7 @@ function finish() {
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
   render();
+  if (G.ui.hands && typeof runHands === 'function') runHands();
 }
 
 function actHotspot(id) {

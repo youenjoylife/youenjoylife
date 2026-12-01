@@ -173,6 +173,8 @@
         ctx.stopLoop(); st.keys = st.keyup = null;
       }
 
+      // the book's way isn't always first: shuffled once per attempt
+      if (!st.order) { st.order = K.ways.slice(); for (let i = st.order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [st.order[i], st.order[j]] = [st.order[j], st.order[i]]; } }
       function showWays(firstTime) {
         resetStage();
         stage.appendChild(K.picture(ctx));
@@ -180,7 +182,7 @@
         const head = el('p', 'mg-keys', firstTime ? 'How will you go about it?' : 'Choose a way to try next.');
         box.appendChild(head);
         const btns = [];
-        K.ways.forEach((w, i) => {
+        st.order.forEach((w, i) => {
           const b = el('button', 'mg-way', `${i + 1}. ${w.label}`); b.type = 'button'; b.dataset.way = w.id;
           if (st.tried.has(w.id)) b.classList.add('mg-tried');
           b.onclick = () => pick(w);
@@ -189,7 +191,7 @@
         body.appendChild(box);
         ctx.onKey(e => {
           const n = parseInt(e.key, 10);
-          if (n >= 1 && n <= K.ways.length) { pick(K.ways[n - 1]); return true; }
+          if (n >= 1 && n <= st.order.length) { pick(st.order[n - 1]); return true; }
           return false;
         });
         if (firstTime) setTimeout(() => { if (!st.done && btns[0]) btns[0].focus({ preventScroll: true }); }, 30);

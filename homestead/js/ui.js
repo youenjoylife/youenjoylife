@@ -835,6 +835,7 @@ function renderOverlay() {
       <button class="big" id="b-load">Load last save</button>
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
+      <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
       <button class="big ghost" id="b-typed">Text appears: ${TYPE.on ? 'typed, letter by letter' : 'all at once'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
@@ -917,6 +918,7 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-hands') { try { localStorage.setItem('hg_hands', handsPref() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
     if (id === 'b-typed') { TYPE.on = !TYPE.on; try { localStorage.setItem('hg_typed', TYPE.on ? '1' : '0'); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
     if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
@@ -973,6 +975,7 @@ function wire() {
   });
 }
 
+function handsPref() { try { return localStorage.getItem('hg_hands') !== '0'; } catch (e) { return true; } }
 /* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */
 function undraft(C) {
   const cut = (t) => typeof t === 'string' ? t.replace(/\s*\(Draft fragment[^)]*\)/g, '').replace(/\s*A draft awaiting the family's own words\./g, '').trim() : t;

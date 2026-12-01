@@ -1072,12 +1072,16 @@ function nbIsUnread(id) { return !((G.S.nbRead || {})[id]); }
 function nbUnread() { return G.S && G.S.started ? G.S.skills.filter(nbIsUnread) : []; }
 function nbBadge() {
   const b = $('#b-notebook'); if (!b || !G.S) return;
+  // the Notebook is something you find (in the mailbox, or on the kitchen table)
+  const has = G.S.flags.hasNotebook || G.S.skills.length > 4;
+  b.hidden = !has;
+  if (!has) return;
   const n = nbUnread().length;
   b.innerHTML = 'Notebook' + (n ? ` <span class="nb-badge" aria-label="${n} unread">${n}</span>` : '');
   b.classList.toggle('has-new', n > 0);
   if (G.S.skills.length && !G.S.flags.nbTold) {
     G.S.flags.nbTold = true;
-    G.out.push('<span class="nb-tell">✎ This went into your <b>Notebook</b>: everything you learn and every page you find is kept there. Tap the line above, or the Notebook button, to read it.</span>');
+    G.out.push('<span class="nb-tell">✎ That went into your <b>Notebook</b>. Everything you learn and every page you find is kept there. Tap the line above, or the Notebook button, to read it.</span>');
     if (typeof toast === 'function') setTimeout(() => toast('New in your Notebook. Tap the Notebook button to read it.'), 60);
   }
 }

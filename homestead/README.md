@@ -56,6 +56,7 @@ Like Shadowgate, it starts with very little: a gate, a note, an upturned bucket.
   5. You make fire, carry embers home in the clay pot and fetch dry wood from the woodpile.
   6. You light the stove.
 - **Dawn.** The season clock starts at your first dawn. The kitchen and the land fill in with color, and the goats are calling. The first milking wakes the barn, and from there the land opens by discovery.
+- **The Notebook** is something you find: it's in the mailbox under Yoshua's letter, with a pencil tied to it by string and a first page in Amiya's capitals saying what it's for. If you walk past the mailbox, it's waiting on the kitchen table. The Notebook button appears only once you have it, shows a count of unread pages, and any "Learned:" line opens it at that page (`tools/content-generator/notebook.py`).
 - **Verbs** arrive as you need them: Use when you first carry something, Close when you open the gate, Speak when your friend arrives, Make at the fire circle, Eat once you can cook. The game says so when each one appears.
 - **Quests** appear when they become relevant, and the opening quests show their steps one at a time. Selecting an item asks, "What do you want to use the key on?"
 

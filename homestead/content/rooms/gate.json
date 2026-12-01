@@ -1146,13 +1146,38 @@
             "text": "Empty now. You put the flag down."
           },
           {
-            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT.",
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
             "do": [
               {
                 "set": "gotLetter"
               },
               {
                 "give": "letter"
+              },
+              {
+                "set": "hasNotebook"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "gotLetter"
+            },
+            "text": "Empty now. You put the flag down."
+          },
+          {
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
+            "do": [
+              {
+                "set": "gotLetter"
+              },
+              {
+                "give": "letter"
+              },
+              {
+                "set": "hasNotebook"
               }
             ]
           }

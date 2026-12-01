@@ -5173,6 +5173,20 @@
           "evo": 2
         }
       ]
+    },
+    {
+      "id": "notebookTable",
+      "tag": "notebook",
+      "room": "kitchen",
+      "if": {
+        "notFlag": "hasNotebook"
+      },
+      "text": "On the long table, squared to its edge as if someone wanted it found, a small notebook with a pencil tied to it by string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
+      "do": [
+        {
+          "set": "hasNotebook"
+        }
+      ]
     }
   ],
   "verbs": [

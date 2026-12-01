@@ -4,6 +4,8 @@ A Shadowgate-style point-and-click adventure set on a foothill homestead after t
 
 ## Play
 
+**As an app:** `python3 build.py --app` builds `app/www/`, an installable, offline web app. `app/` also holds the iPhone/iPad and Android projects (Capacitor). See `app/README.md` for adding it to a home screen, Google Play and the App Store.
+
 - From this folder: `python3 -m http.server`, then open http://localhost:8000.
 - Or `python3 build.py` and open `homestead-gate.html` directly.
 

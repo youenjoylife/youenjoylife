@@ -135,7 +135,7 @@ function hollowsHtml() {
 }
 
 /* ---------- the web of your year: every choice and what it set moving, drawn like threads in soil ---------- */
-const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', year: 'Other things' };
+const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', friend: 'Your friend', fire: 'The chinook', orchard: 'The bear', year: 'Other things' };
 function yearWeb(ripples) {
   const groups = {}; (ripples || []).forEach((r) => { (groups[r.thread || 'year'] = groups[r.thread || 'year'] || []).push(r); });
   const keys = Object.keys(groups);

@@ -626,6 +626,18 @@ function make(id) {
   return true;
 }
 
+/* what your friend would say is next: the newest Thread note, or the first open step, in their voice */
+function friendNudge() {
+  const qs = cfg().quests || [];
+  for (const t of cfg().nudgeOrder || []) {
+    const q = qs.find((x) => x.title === t);
+    if (!q || !test(q.show) || (q.done && test(q.done) && t !== 'The Thread')) continue;
+    const steps = (q.steps || []).filter((st) => test(st.show) && !test(st.done) && st.nudge);
+    const st = t === 'The Thread' ? steps.pop() : steps[0];
+    if (st) return st.nudge;
+  }
+  return null;
+}
 function actFriend() {
   begin();
   const verb = G.ui.verb;
@@ -635,7 +647,10 @@ function actFriend() {
   if (G.S.flags.friendAway) { say(fill(cfg().friendAwayText || '{Friend} is away in town.')); return finish(); }
   if (verb === 'speak') {
     const lines = (r.friend || []).filter((l) => test(l.if));
-    if (lines.length) {
+    const nudge = friendNudge(); const tn = G.S.counts.talk_all || 0; G.S.counts.talk_all = tn + 1;
+    if (nudge && (tn % 2 === 0 || !lines.length)) {
+      say(`<b>${G.S.friend}</b> thinks about it. ${fill(nudge)}`);
+    } else if (lines.length) {
       const key = `talk_${r.id}`;
       const n = G.S.counts[key] || 0;
       const l = lines[n % lines.length];

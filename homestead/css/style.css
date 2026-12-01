@@ -710,3 +710,7 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 #overlay .whiteout p { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: min(30ch, 86vw); }
 #overlay .whiteout .w-again { position: absolute; left: 50%; top: 58%; transform: translateX(-50%); margin: 0; }
 @media (prefers-reduced-motion: reduce) { #overlay .whiteout p { position: static; transform: none; } #overlay .whiteout .w-again { position: static; transform: none; } }
+/* the opening types itself out */
+.intro-text p.t-wait, .intro-text .t-after.t-wait { visibility: hidden; }
+.intro-text.typing { cursor: pointer; }
+.intro-text.typing p.t-cur::after { content: '▍'; opacity: .55; animation: tcaret 1s steps(2) infinite; margin-left: 1px; }

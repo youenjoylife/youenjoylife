@@ -771,7 +771,9 @@ function renderOverlay() {
   ov.hidden = false;
   const c = cfg();
   if (o.kind === 'intro') {
-    ov.innerHTML = `<div class="sheet"><div class="sheet-art">${paint(c.introArt || [], 1536, 640, 'wci')}</div><h2>${esc(c.title)}</h2>${(G.S.past && c.introYearTwo ? c.introYearTwo : c.intro).map((p) => `<p>${fill(p)}</p>`).join('')}<div class="row"><button class="big" id="b-begin">Begin</button></div></div>`;
+    ov.innerHTML = `<div class="sheet"><div class="sheet-art">${paint(c.introArt || [], 1536, 640, 'wci')}</div><h2>${esc(c.title)}</h2><div class="intro-text">${c.intro.map((p) => `<p>${fill(p)}</p>`).join('')}<div class="row t-after"><button class="big" id="b-begin">Begin</button></div></div></div>`;
+    // the opening types itself out, like everything else; tap to show it all
+    const it = ov.querySelector('.intro-text'); if (it && !G.ui.introTyped) { G.ui.introTyped = true; typeOut(it, it.innerHTML, true); }
   } else if (o.kind === 'name') {
     ov.innerHTML = `<div class="sheet"><h2>${esc(c.friendPrompt.title)}</h2>${c.friendPrompt.text.map((p) => `<p>${p}</p>`).join('')}
       <form id="f-name" class="name-form"><label for="friend-name">Your best friend's name</label><input id="friend-name" maxlength="24" autocomplete="off" placeholder="${esc(c.friendDefaultName)}"><button class="big" type="submit">That's them</button></form></div>`;
@@ -1147,12 +1149,12 @@ function typeFinish() {
   TYPE.nodes = null;
   if (G.ui && G.ui.choice) revealChoices();
 }
-function typeOut(el, html) {
-  const same = html === TYPE.last;
+function typeOut(el, html, force) {
+  const same = !force && html === TYPE.last;
   typeFinish();
   el.innerHTML = html;
   TYPE.last = html;
-  if (same || !TYPE.on || navigator.webdriver || !G.S || !G.S.started) return;
+  if (same || !TYPE.on || navigator.webdriver || !G.S || (!G.S.started && !force)) return;
   // walk the story paragraphs (not the choice buttons) and empty their text, keeping the markup
   const nodes = [];
   el.querySelectorAll(':scope > p').forEach((p) => {
@@ -1160,7 +1162,7 @@ function typeOut(el, html) {
     const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
     let n; while ((n = w.nextNode())) { if (n.textContent.length) { nodes.push({ node: n, full: n.textContent, p }); n.textContent = ''; } }
   });
-  el.querySelectorAll('.choices').forEach((c) => c.classList.add('t-wait'));
+  el.querySelectorAll('.choices, .t-after').forEach((c) => c.classList.add('t-wait'));
   if (!nodes.length) return typeFinish();
   const cps = PACES[TYPE.pace] || PACES.gentle;
   TYPE.nodes = nodes; TYPE.el = el; el.classList.add('typing');
@@ -1183,5 +1185,5 @@ function typeOut(el, html) {
   TYPE.raf = requestAnimationFrame(step);
 }
 // tap the story text to show it all at once
-document.addEventListener('pointerdown', (e) => { if (TYPE.nodes && e.target.closest('#textbox') && !e.target.closest('button')) typeFinish(); });
+document.addEventListener('pointerdown', (e) => { if (TYPE.nodes && e.target.closest('#textbox, .intro-text') && !e.target.closest('button')) typeFinish(); });
 document.addEventListener('keydown', () => { if (TYPE.nodes) typeFinish(); });

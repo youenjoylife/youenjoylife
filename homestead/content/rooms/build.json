@@ -146,6 +146,10 @@
       }
     },
     {
+      "raw": "<g fill=\"none\" stroke=\"#6a5038\" stroke-linecap=\"round\" opacity=\".3\"><path d=\"M915 1030 C900 920 870 840 828 778\" stroke-width=\"9\"/><path d=\"M968 1030 C950 920 920 840 876 778\" stroke-width=\"9\"/></g><ellipse cx=\"600\" cy=\"862\" rx=\"330\" ry=\"104\" fill=\"#8a6a48\" opacity=\".18\"/>",
+      "detail4": 1
+    },
+    {
       "path": "M0 570 Q400 530 800 580 T1536 560 L1536 630 L0 630 Z",
       "fill": "#9a8450",
       "opacity": 0.35,
@@ -564,6 +568,113 @@
     {
       "raw": "<ellipse cx=\"272\" cy=\"782\" rx=\"56\" ry=\"10\" fill=\"#2a1c10\" opacity=\".22\"/><path d=\"M218 782 q14 -34 54 -36 q40 2 56 36 Z\" fill=\"#a85e38\"/><path d=\"M232 770 q20 -18 40 -20\" stroke=\"#d08a60\" stroke-width=\"3\" fill=\"none\" opacity=\".6\"/>",
       "detail2": 1
+    },
+    {
+      "brush": "straw",
+      "area": [
+        180,
+        700,
+        700,
+        70
+      ],
+      "n": 90,
+      "seed": 31,
+      "detail4": 1
+    },
+    {
+      "brush": "straw",
+      "area": [
+        870,
+        690,
+        420,
+        60
+      ],
+      "n": 50,
+      "seed": 32,
+      "detail4": 1
+    },
+    {
+      "brush": "straw",
+      "area": [
+        330,
+        940,
+        560,
+        60
+      ],
+      "n": 50,
+      "seed": 33,
+      "detail4": 1
+    },
+    {
+      "raw": "<g transform=\"translate(371 990) rotate(20)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(389 964) rotate(20)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(891 980) rotate(-25)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(909 954) rotate(-25)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(631 780) rotate(70)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(649 754) rotate(70)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(291 840) rotate(-60)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g><g transform=\"translate(309 814) rotate(-60)\"><ellipse cx=\"0\" cy=\"0\" rx=\"6\" ry=\"11\" fill=\"#6a4a30\" opacity=\"0.45\"/><ellipse cx=\"0\" cy=\"-15\" rx=\"4.5\" ry=\"5\" fill=\"#6a4a30\" opacity=\"0.45\"/></g>",
+      "detail4": 1
+    },
+    {
+      "raw": "<path d=\"M340 792 Q320.0 782.0 300 760\" stroke=\"#d8c8a0\" stroke-width=\"2\" fill=\"none\"/><rect x=\"297\" y=\"750\" width=\"6\" height=\"16\" fill=\"#7a5a3a\"/><path d=\"M860 792 Q882.5 782.0 905 760\" stroke=\"#d8c8a0\" stroke-width=\"2\" fill=\"none\"/><rect x=\"902\" y=\"750\" width=\"6\" height=\"16\" fill=\"#7a5a3a\"/><path d=\"M340 930 Q318.0 955.0 296 968\" stroke=\"#d8c8a0\" stroke-width=\"2\" fill=\"none\"/><rect x=\"293\" y=\"958\" width=\"6\" height=\"16\" fill=\"#7a5a3a\"/><path d=\"M860 930 Q885.0 954.0 910 966\" stroke=\"#d8c8a0\" stroke-width=\"2\" fill=\"none\"/><rect x=\"907\" y=\"956\" width=\"6\" height=\"16\" fill=\"#7a5a3a\"/>",
+      "detail4": 1
+    },
+    {
+      "raw": "<ellipse cx=\"902\" cy=\"908\" rx=\"28\" ry=\"6\" fill=\"#2a1c10\" opacity=\".22\"/><path d=\"M880 878 h44 l-5 30 h-34 z\" fill=\"#8a8a90\" stroke=\"#5a5a60\" stroke-width=\"2\"/><ellipse cx=\"902\" cy=\"878\" rx=\"22\" ry=\"6\" fill=\"#5a7a9a\"/><path d=\"M880 878 q22 -26 44 0\" stroke=\"#5a5a60\" stroke-width=\"2\" fill=\"none\"/><ellipse cx=\"952\" cy=\"932\" rx=\"28\" ry=\"6\" fill=\"#2a1c10\" opacity=\".22\"/><path d=\"M930 902 h44 l-5 30 h-34 z\" fill=\"#8a8a90\" stroke=\"#5a5a60\" stroke-width=\"2\"/><ellipse cx=\"952\" cy=\"902\" rx=\"22\" ry=\"6\" fill=\"#9a5a3a\"/><path d=\"M930 902 q22 -26 44 0\" stroke=\"#5a5a60\" stroke-width=\"2\" fill=\"none\"/>",
+      "detail4": 1
+    },
+    {
+      "raw": "<rect x=\"440\" y=\"716\" width=\"270\" height=\"9\" fill=\"#8a6a48\"/><rect x=\"446\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#b8744a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M450 700 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"483\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#a8643a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M487 701 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"520\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#a8643a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M524 702 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"557\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#98583a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M561 700 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"594\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#b8744a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M598 701 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"631\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#b8744a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M635 702 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><rect x=\"668\" y=\"696\" width=\"30\" height=\"20\" rx=\"3\" fill=\"#b8744a\" stroke=\"#6a3a20\" stroke-width=\"1.5\"/><path d=\"M672 700 l18 6\" stroke=\"#e8d0a0\" stroke-width=\"1.2\" opacity=\".6\"/><text x=\"575\" y=\"738\" font-family=\"Patrick Hand, Comic Sans MS, cursive\" font-size=\"15\" fill=\"#5a3a20\" text-anchor=\"middle\">TEST: 1 clay : 2 sand : straw</text>",
+      "detail4": 1
+    },
+    {
+      "raw": "<ellipse cx=\"96\" cy=\"706\" rx=\"92\" ry=\"9\" fill=\"#2a1c10\" opacity=\".22\"/><rect x=\"18\" y=\"684\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#9a6a40\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"35\" cy=\"693\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"54\" y=\"684\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#b8885a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"71\" cy=\"693\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"90\" y=\"684\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#a87a4a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"107\" cy=\"693\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"126\" y=\"684\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#9a6a40\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"143\" cy=\"693\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"36\" y=\"666\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#a87a4a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"53\" cy=\"675\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"72\" y=\"666\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#b8885a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"89\" cy=\"675\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"108\" y=\"666\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#b8885a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"125\" cy=\"675\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"54\" y=\"648\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#a87a4a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"71\" cy=\"657\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"90\" y=\"648\" width=\"34\" height=\"18\" rx=\"2\" fill=\"#a87a4a\" stroke=\"#6a4a30\" stroke-width=\"1\"/><circle cx=\"107\" cy=\"657\" r=\"5\" fill=\"none\" stroke=\"#7a5a38\" stroke-width=\"1\"/><rect x=\"10\" y=\"640\" width=\"170\" height=\"6\" fill=\"#8a6a42\" transform=\"rotate(-4 95 643)\"/>",
+      "detail4": 1
+    },
+    {
+      "raw": "<g><ellipse cx=\"1080\" cy=\"926\" rx=\"90\" ry=\"10\" fill=\"#2a1c10\" opacity=\".22\"/><path d=\"M1010 920 l20 -60 l20 60 M1110 920 l20 -60 l20 60\" stroke=\"#7a5a3a\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"1010\" y=\"852\" width=\"150\" height=\"10\" fill=\"#8a6a42\"/><rect x=\"990\" y=\"838\" width=\"180\" height=\"16\" fill=\"#c8a070\" stroke=\"#8a6a42\" stroke-width=\"1.5\"/><path d=\"M1095 838 v16\" stroke=\"#3a2a1a\" stroke-width=\"2\"/><path d=\"M1098 846 l40 -36 l14 4 l-40 38 z\" fill=\"#b8b8c0\" stroke=\"#6a6a70\" stroke-width=\"1\"/><rect x=\"1136\" y=\"800\" width=\"20\" height=\"12\" rx=\"3\" fill=\"#6a3a20\" transform=\"rotate(-42 1146 806)\"/><rect x=\"1000\" y=\"828\" width=\"66\" height=\"8\" rx=\"2\" fill=\"#d8b030\"/><rect x=\"1028\" y=\"829\" width=\"10\" height=\"6\" rx=\"2\" fill=\"#8ac8a8\"/><circle cx=\"1176\" cy=\"900\" r=\"10\" fill=\"#e8c030\" stroke=\"#6a5a20\" stroke-width=\"2\"/><path d=\"M1176 900 l18 6\" stroke=\"#e8e0c0\" stroke-width=\"3\"/><path d=\"M1140 920 q10 -4 22 0\" stroke=\"#c8a878\" stroke-width=\"2\" fill=\"none\"/></g>",
+      "detail4": 1
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        0,
+        570,
+        170,
+        70
+      ],
+      "n": 14,
+      "seed": 34,
+      "detail4": 1
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        1300,
+        580,
+        236,
+        60
+      ],
+      "n": 14,
+      "seed": 35,
+      "detail4": 1
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        1440,
+        820,
+        90,
+        160
+      ],
+      "n": 10,
+      "seed": 36,
+      "detail4": 1
+    },
+    {
+      "brush": "grass",
+      "area": [
+        1180,
+        930,
+        356,
+        90
+      ],
+      "seed": 37,
+      "detail4": 1
     }
   ],
   "hotspots": [

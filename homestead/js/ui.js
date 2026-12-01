@@ -837,7 +837,7 @@ function renderOverlay() {
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
-      <button class="big ghost" id="b-typed">Text appears: ${TYPE.on ? 'typed, letter by letter' : 'all at once'}</button>
+      <button class="big ghost" id="b-typed">Text pace: ${PACE_NAMES[TYPE.pace] || 'gentle'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
@@ -920,7 +920,7 @@ function wire() {
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
     if (id === 'b-hands') { try { localStorage.setItem('hg_hands', handsPref() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
-    if (id === 'b-typed') { TYPE.on = !TYPE.on; try { localStorage.setItem('hg_typed', TYPE.on ? '1' : '0'); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
+    if (id === 'b-typed') { const order = ['gentle', 'slow', 'quick', 'off']; TYPE.pace = order[(order.indexOf(TYPE.pace) + 1) % order.length]; try { localStorage.setItem('hg_pace', TYPE.pace); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
     if (id === 'b-side') return setSide(!HUD.side);
     if (id === 'b-pack') { HUD.pack = !HUD.pack; return hudClasses(); }
     if (id === 'b-start' || id === 'b-new') return startNew();
@@ -1120,7 +1120,11 @@ function nbBadge() {
    New story text types out letter by letter at a reading pace, pausing a beat at full
    stops. Tap the text (or do anything) to show it all at once. Choices appear when the
    text is done. Long passages type faster. Off for reduced motion, and in the Menu. */
-const TYPE = { on: (() => { try { const v = localStorage.getItem('hg_typed'); if (v) return v === '1'; } catch (e) { /* private mode */ } return !matchMedia('(prefers-reduced-motion: reduce)').matches; })(), last: null, raf: null, nodes: null, el: null };
+/* text types out at a reading pace, Shadowgate-style: letters per second, with a breath at each stop */
+const PACES = { slow: 20, gentle: 28, quick: 45 };
+const TYPE = { pace: (() => { try { const v = localStorage.getItem('hg_pace'); if (v) return v; if (localStorage.getItem('hg_typed') === '0') return 'off'; } catch (e) { /* private mode */ } return matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'gentle'; })(), last: null, raf: null, nodes: null, el: null,
+  get on() { return this.pace !== 'off'; } };
+const PACE_NAMES = { gentle: 'gentle (the default)', slow: 'slow', quick: 'quick', off: 'all at once' };
 /* a question shouldn't sit below the fold: bring the choices into view once they're written */
 function revealChoices() {
   const c = document.querySelector('#text .choices'); if (!c) return;
@@ -1149,20 +1153,22 @@ function typeOut(el, html) {
   });
   el.querySelectorAll('.choices').forEach((c) => c.classList.add('t-wait'));
   if (!nodes.length) return typeFinish();
-  const total = nodes.reduce((a, n) => a + n.full.length, 0);
-  const cps = Math.max(70, total / 6); // characters per second: a reading pace, never longer than ~6s
+  const cps = PACES[TYPE.pace] || PACES.gentle;
   TYPE.nodes = nodes; TYPE.el = el; el.classList.add('typing');
-  let i = 0, pos = 0, budget = 0, last = performance.now(), hold = 0;
+  let i = 0, pos = 0, budget = 0, last = performance.now(), holdUntil = 0;
   const step = (now) => {
-    budget += ((now - last) / 1000) * cps; last = now;
-    if (hold > 0) { hold -= 1; budget = 0; }
+    if (now < holdUntil) { last = now; TYPE.raf = requestAnimationFrame(step); return; }
+    budget += Math.min(0.1, (now - last) / 1000) * cps; last = now;
     while (budget >= 1 && i < nodes.length) {
       const cur = nodes[i]; if (cur.p.classList.contains('t-wait')) { el.querySelectorAll('.t-cur').forEach((x) => x.classList.remove('t-cur')); cur.p.classList.remove('t-wait'); cur.p.classList.add('t-cur'); }
       const c = cur.full[pos++]; cur.node.textContent = cur.full.slice(0, pos); budget -= 1;
-      if (pos >= cur.full.length) { i++; pos = 0; }
-      if (c === '.' || c === '!' || c === '?') { hold = 7; break; }
-      if (c === ',' || c === ':') { hold = 3; break; }
+      if (pos >= cur.full.length) { i++; pos = 0; if (i < nodes.length && nodes[i].p !== cur.p) { holdUntil = now + 520; budget = 0; break; } }
+      const next = cur.full[pos] || ' ';
+      if ((c === '.' || c === '!' || c === '?') && next === ' ') { holdUntil = now + 420; budget = 0; break; }
+      if ((c === ',' || c === ';' || c === ':') && next === ' ') { holdUntil = now + 170; budget = 0; break; }
     }
+    const cp = (nodes[i] || nodes[nodes.length - 1]).p;
+    if (el.scrollHeight > el.clientHeight) { const d = cp.getBoundingClientRect().bottom - el.getBoundingClientRect().bottom; if (d > 0) el.scrollTop += d; }
     if (i < nodes.length) TYPE.raf = requestAnimationFrame(step); else typeFinish();
   };
   TYPE.raf = requestAnimationFrame(step);

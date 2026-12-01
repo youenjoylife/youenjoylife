@@ -319,9 +319,12 @@ function learn(id) {
   evolve(sk.source === 'story' || sk.source === 'teaching' ? 2 : 1, true);
   // pages say what they are and where they went; skills say what you learned
   const whose = { "Yoshua's Journal": "a page from Yoshua's journal", "Aja's Notes": "a page of Aja's notes", "Amiya's Drawings": "one of Amiya's drawings", 'How It Began': "a page about how it all began", 'Their Mistakes': "a page about the family's mistakes", 'Voices': "someone's account of the family" }[sk.part];
-  if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.</span>`);
-  else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.</span>`);
-  else say(`<span class="skill" data-skill="${id}">Learned: ${sk.title} <small>(in your Notebook)</small></span>`);
+  // the first few say where things go; after that, just the thing itself
+  const tip = (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
+  else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
+  else say(`<span class="skill" data-skill="${id}">✎ ${sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
 }
 function advance(n) {
   const S = G.S;
@@ -590,7 +593,7 @@ function actItem(id) {
     if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
   } else if (verb === 'use') {
     G.ui.sel = id;
-    say(`What do you want to use the ${it.name.toLowerCase()} on? <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} again.</span>`);
+    say(`Use the ${it.name.toLowerCase()} on what?${(G.S.counts.useTips = (G.S.counts.useTips || 0) + 1) <= 3 ? ` <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} again.</span>` : ''}`);
   } else if (verb === 'look') {
     if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {
@@ -634,7 +637,11 @@ function friendNudge() {
     if (!q || !test(q.show) || (q.done && test(q.done) && t !== 'The Thread')) continue;
     const steps = (q.steps || []).filter((st) => test(st.show) && !test(st.done) && st.nudge);
     const st = t === 'The Thread' ? steps.pop() : steps[0];
-    if (st) return st.nudge;
+    if (st) {
+      if (!Array.isArray(st.nudge)) return st.nudge;
+      const key = 'nudge_' + t + ':' + st.t; const n = G.S.counts[key] || 0; G.S.counts[key] = n + 1;
+      return st.nudge[Math.min(n, st.nudge.length - 1)];
+    }
   }
   return null;
 }

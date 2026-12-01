@@ -1204,7 +1204,7 @@
                 }
               ]
             },
-            "text": "Pale scrubbed patches in the gravel at the tail of the pool: redds. The old one is on one of them."
+            "text": "Pale scrubbed patches in the gravel: redds. The old one is on one."
           },
           {
             "if": {
@@ -1212,14 +1212,14 @@
             },
             "text": "The deep pool, green and still. Nothing rises. Nothing moves."
           },
-          "Deep green water under a cut bank, where the current slows. Trout hold here in the cool, facing upstream, waiting for whatever the river brings them."
+          "Deep green water under a cut bank. Trout hold here in the cool, facing upstream, waiting for what the river brings."
         ],
         "take": [
           {
             "if": {
               "flag": "poolQuiet"
             },
-            "text": "You fish the pool for an hour. Nothing. You've taken what it had to give this year."
+            "text": "An hour of fishing. Nothing. You've taken what it had to give this year."
           },
           {
             "if": {
@@ -1235,7 +1235,7 @@
                 3
               ]
             },
-            "text": "One more trout, small, after a long time. Then nothing, all afternoon. The pool has gone quiet.",
+            "text": "One more small trout, after a long time. Then nothing. The pool has gone quiet.",
             "do": [
               {
                 "inc": "fish"
@@ -1262,7 +1262,7 @@
                 1
               ]
             },
-            "text": "A grasshopper on the hook, drifted along the cut bank. A brown trout, a foot long, gold-bellied. You knock it on the head and thank it.",
+            "text": "A grasshopper drifted along the cut bank. A brown trout, a foot long, gold-bellied. You thank it.",
             "do": [
               {
                 "inc": "fish"
@@ -1278,7 +1278,7 @@
             ]
           },
           {
-            "text": "You cut a willow pole, tie on a line and a small hook from the craft room, and catch a grasshopper for bait. You drift it along the cut bank. A flash, a tug, and a brown trout, a foot long, gold-bellied and spotted, is flapping in the grass. Supper.",
+            "text": "A willow pole, a line, a small hook from the craft room, a grasshopper for bait. You drift it along the cut bank. A flash, a tug: a brown trout, a foot long, gold-bellied. Supper.",
             "do": [
               {
                 "inc": "fish"
@@ -1308,7 +1308,7 @@
             "if": {
               "flag": "oldOneFree"
             },
-            "text": "You sit by the pool. Somewhere under the cut bank the old one is holding, and the river runs through her gills the way time runs through you.",
+            "text": "Under the cut bank the old one holds, and the river runs through her gills the way time runs through you.",
             "do": [
               {
                 "meter": {
@@ -1321,7 +1321,7 @@
             ]
           },
           {
-            "text": "You watch the pool. A rise, then rings spreading. A caddis fly coming off the water. Trout eat what the river brings; they don't chase.",
+            "text": "A rise, rings spreading, a caddis fly lifting off. Trout eat what the river brings; they don't chase.",
             "do": [
               {
                 "evo": 1
@@ -1352,7 +1352,7 @@
   ],
   "hint": [
     {
-      "text": "Mud at the edge, printed all over. Everything that lives here was here last night. Wait long enough by the tracks and you'll meet one.",
+      "text": "Mud at the edge, printed all over. Wait long enough by the tracks and you'll meet one.",
       "if": {
         "not": {
           "any": [
@@ -1369,7 +1369,7 @@
       "urgent": 1
     },
     {
-      "text": "Some of the river stones are too smooth and too neatly set, as if someone placed them.",
+      "text": "Some river stones are too neatly set, as if placed.",
       "clue": 1,
       "if": {
         "secretLeft": "stones"
@@ -1381,7 +1381,7 @@
         "phaseIs": "High Summer"
       }
     },
-    "Fast water over stones, and tracks in the mud from last night's visitors."
+    "Fast water over stones, and tracks from last night's visitors."
   ],
   "wake": {
     "any": [

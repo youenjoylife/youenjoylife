@@ -1,7 +1,7 @@
 {
   "id": "kitchen",
   "name": "The Kitchen",
-  "first": "Cold and dim with dusk: earth walls, a long table, a black cookstove gone cold. A tin matchbox. On the woodbox, a gray cat opens one eye, and closes it.",
+  "first": "The house is cold and gray with dusk: earth walls, a deep window, a long table. A few things catch the last light. A cold black cookstove. A woodbox. A tin matchbox on the shelf. And a gray cat on the woodbox, who opens one eye at you and closes it.",
   "desc": [
     {
       "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."
@@ -2071,7 +2071,7 @@
                 }
               ]
             },
-            "text": "Moth opens one eye, looks at you for a long moment, and closes it again, the way you'd look at someone who's been gone a while.",
+            "text": "Moth opens one eye and looks at you a long moment, the way you'd look at someone who's been gone a while.",
             "do": [
               {
                 "set": "y2Cat"
@@ -2564,7 +2564,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "A tin matchbox, empty but for a note in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
+            "text": "A tin matchbox. Empty. A note inside, in a tall, slanting hand: \"Last match, April 3rd. Learn the drill.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -2586,7 +2586,7 @@
             "tag": "yeartwo"
           },
           {
-            "text": "Not even a spent match. Just: \"Last match, April 3rd. Learn the drill.\"",
+            "text": "Empty. Not even a spent match. Just a note: \"Last match, April 3rd. Learn the drill.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -3121,7 +3121,7 @@
         430
       ],
       "actions": {
-        "look": "The heavy plank door you came in by. Through the crack: the land, and the light."
+        "look": "The plank door you came in by. Through the crack: the land, and the light."
       },
       "tag": "move"
     }
@@ -3294,7 +3294,7 @@
   "onLeave": [],
   "hint": [
     {
-      "text": "You've brought fire, but embers alone won't catch in a cold firebox. It wants dry split wood, and the woodbox only has kindling. The seasoned woodpile is outside, on the land, by the pond.",
+      "text": "Embers alone won't catch in a cold firebox. It wants dry split wood, and the woodbox has only kindling. The seasoned woodpile is by the pond.",
       "if": {
         "all": [
           {
@@ -3349,28 +3349,28 @@
       }
     },
     {
-      "text": "A painted door, and behind it, something that smells of cumin and old oats.",
+      "text": "Behind a painted door, a smell of cumin and old oats.",
       "clue": 1,
       "if": {
         "unfound": "pantry"
       }
     },
     {
-      "text": "The rug has been swept clean along one edge, as if it's been lifted.",
+      "text": "One edge of the rug is swept clean, as if it's been lifted.",
       "clue": 1,
       "if": {
         "unfound": "cellar"
       }
     },
     {
-      "text": "Something in the starter crock is wriggling with life, if you look closely enough.",
+      "text": "The starter crock is wriggling with life, if you look closely.",
       "clue": 1,
       "if": {
         "secretLeft": "starter"
       }
     },
     "Warm earth walls. This room has fed a family for years.",
-    "Every jar and peg in here is where someone's hand expected it to be."
+    "Every jar and peg is where a hand expected it."
   ],
   "wake": {
     "flag": "stoveLit"

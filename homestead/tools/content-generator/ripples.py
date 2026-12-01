@@ -28,125 +28,125 @@ E = []  # events
 
 # ---------------------------------------------------------------- 1. hail, in July
 E.append({"id": "hail", "room": "garden", "if": {"all": [{"phase": "High Summer"}, {"notFlag": "hailDone"}]},
-  "text": "<span class=\"down\">A green-black sky over the peaks, a cold gust, then hail: white marbles hammering the beds for ten long minutes, then gone, as if it never happened. The sun comes back out on a ruin.</span> Chard and kale hang in ribbons. The squash leaves are shot through like old lace. The beans are stripped to stems.",
+  "text": "<span class=\"down\">A green-black sky, then hail: ten minutes of white marbles. Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
   "do": [{"set": "hailDone"}, {"mark": "hailDay"},
-    {"if": {"flag": "hailCover"}, "text": "Under the hail cloth, the tomatoes stand untouched, the only green thing that looks like itself."},
+    {"if": {"flag": "hailCover"}, "text": "Under the hail cloth, the tomatoes stand untouched."},
     {"if": {"notFlag": "hailCover"}, "text": "The tomatoes are shredded to the stalks.", "do": [{"set": "tomatoesHailed"}]},
     {"choice": {"prompt": "You stand in the wreck. What do you do?", "options": [
-      opt("Pull the ruined beds and sow again, right now, while there's summer left.", [{"text": "You and {friend} pull the shredded plants into the barrow and sow quick crops in the warm soil: bush beans, turnips, lettuce, radishes. There's maybe ten weeks to frost. It might be enough.", "do": [{"set": "hailPull"}, {"clock": 1}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you pulled the beds and sowed again."}]}]),
-      opt("Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.", [{"text": "Slow work, plant by plant. You leave every chard crown and squash vine that still has a living tip, and drop bean seeds into the bare patches between them.", "do": [{"set": "hailTrim"}, {"clock": 1.5}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you cut back the dead and kept the living."}]}]),
-      opt("Leave it. Do nothing yet. Wait and see what the garden does.", [{"text": "It's hard not to touch it. You sit on the bench by the beds a long time instead, and then you go do something else.", "do": [{"set": "hailSit"}, {"evo": 2}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you left the garden alone and waited."}]}]),
+      opt("Pull the ruined beds and sow again, right now, while there's summer left.", [{"text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.", "do": [{"set": "hailPull"}, {"clock": 1}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you sowed again."}]}]),
+      opt("Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.", [{"text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.", "do": [{"set": "hailTrim"}, {"clock": 1.5}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you kept the living."}]}]),
+      opt("Leave it. Do nothing yet. Wait and see what the garden does.", [{"text": "It's hard not to touch it. You sit by the beds a long time.", "do": [{"set": "hailSit"}, {"evo": 2}, {"skill": "hail_recovery"}, {"ripple": "After the hail, you waited."}]}]),
     ]}}]})
 E.append({"id": "hailSitBack", "room": "garden", "if": {"all": [{"flag": "hailSit"}, {"elapsed": ["hailDay", 6]}]},
-  "text": "Twelve days after the hail, the garden is talking back. The chard and kale have pushed out new leaves from the crown, thicker and darker than before. The squash has sent a fresh runner off the old vine. Under the soil the potatoes never noticed a thing. The beans are gone for good.",
-  "do": [{"meter": {"food": 1, "spirit": 1}}, {"ripple": "The chard, kale, squash and potatoes came back on their own. The beans didn't."},
-    {"if": {"roll": ["hailVolunteers", 55]}, "text": "And something you never planted: dill and cilantro sprouting everywhere, from seed heads the hail threshed and scattered.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The hail sowed dill and cilantro all through the beds."}]}]})
+  "text": "Twelve days on, the garden talks back: new chard and kale from the crown, a fresh squash runner. The potatoes never noticed. The beans are gone.",
+  "do": [{"meter": {"food": 1, "spirit": 1}}, {"ripple": "The garden came back on its own, all but the beans."},
+    {"if": {"roll": ["hailVolunteers", 55]}, "text": "And dill and cilantro everywhere, from seed heads the hail threshed.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The hail sowed dill and cilantro."}]}]})
 E.append({"id": "hailPullBack", "room": "garden", "if": {"all": [{"flag": "hailPull"}, {"elapsed": ["hailDay", 6]}]},
-  "text": "Your second sowing is up in neat rows: beans unfolding, radishes nearly ready. Then, at the compost pile, you stop. The chard you pulled after the hail has rooted in the heap and is growing out of it, fat and green.",
-  "do": [{"meter": {"food": 1}}, {"ripple": "The chard you pulled up grew back anyway, in the compost pile."}]})
+  "text": "Your second sowing is up. And on the compost pile, the chard you pulled has rooted, fat and green.",
+  "do": [{"meter": {"food": 1}}, {"ripple": "The pulled chard grew back in the compost."}]})
 E.append({"id": "hailTrimBack", "room": "garden", "if": {"all": [{"flag": "hailTrim"}, {"elapsed": ["hailDay", 6]}]},
-  "text": "Half the garden came back on its own and the other half you planted. It took twice the work of either, and it looks like a patchwork quilt. It's going to feed you.",
-  "do": [{"meter": {"food": 2}}, {"ripple": "The garden came back half wild, half replanted."}]})
+  "text": "Half wild, half replanted: a patchwork quilt. It will feed you.",
+  "do": [{"meter": {"food": 2}}, {"ripple": "The garden came back half wild."}]})
 E.append({"id": "frostBeans", "room": "garden", "if": {"all": [{"any": [{"flag": "hailPull"}, {"flag": "hailTrim"}]}, {"phase": "Early Fall"}]},
   "do": [
-    {"if": {"roll": ["earlyFrost", 35]}, "text": "<span class=\"down\">An early frost, the first night of October, a week before the beans you sowed after the hail were ready.</span> You pick what you can in the cold morning: a few handfuls.", "do": [{"ripple": "An early frost took the beans you sowed after the hail, a week too soon."}]},
-    {"text": "The beans you sowed after the hail come in thick, just ahead of the frost. You pick for two days.", "do": [{"meter": {"food": 1}}, {"ripple": "The beans sown after the hail beat the frost."}]}]})
+    {"if": {"roll": ["earlyFrost", 35]}, "text": "<span class=\"down\">Frost, the first night of October, a week before the late beans were ready.</span> A few cold handfuls.", "do": [{"ripple": "An early frost took the late beans."}]},
+    {"text": "The late beans beat the frost. You pick for two days.", "do": [{"meter": {"food": 1}}, {"ripple": "The late beans beat the frost."}]}]})
 
 # ---------------------------------------------------------------- 2. the night-digger
 E.append({"id": "digger", "room": "garden", "if": {"all": [{"phase": "Early Summer"}, {"notFlag": "diggerDone"}]},
-  "text": "Something has been in the beds overnight: dozens of small cone-shaped holes, each the size of a fist, the soil flicked neatly aside. In the gray before sunrise you see it. Low and round, the size of a cat, its back furred with something like moss, a stripe down it white as frost. Its eyes hold a little light of their own. It's nose-deep in the garlic bed and it hasn't noticed you.",
+  "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic.",
   "do": [{"set": ["diggerDone", "diggerHere"]}, {"mark": "diggerDay"}, {"choice": {"prompt": "The creature digs. What do you do?", "options": [
-    opt("Grab the shovel and run at it. Get it out of the beds for good.", [{"text": "It doesn't run. It turns its back to you, stamps twice, and lifts that frost-white plume of a tail. You know what's coming a half-second too late. You smell like it for three days, and so does the shovel. It leaves, in its own time, and doesn't come back.", "do": [{"unset": "diggerHere"}, {"set": "diggerGone"}, {"meter": {"spirit": -1}}, {"ripple": "You chased the night-digger out of the garden."}]}]),
-    opt("You have the bow. Shoot it.", [{"text": "It drops without a sound. Up close it's smaller than it looked, and the moss on its back is just fur, already dull. You bury it under the plum tree. When you lift it, its belly is round and heavy, and you understand why: it's full of cutworms, fat and gray, dozens of them.", "do": [{"unset": "diggerHere"}, {"set": "diggerGone"}, {"meter": {"spirit": -1}}, {"evo": 1}, {"skill": "night_digger"}, {"ripple": "You shot the night-digger. Its belly was full of cutworms."}]}], {"has": "bow"}),
-    opt("Stay still. Watch what it's actually doing.", [{"text": "You hold still so long your knees ache. It noses into a hole and comes up with a cutworm, fat and gray and curled like a letter C. Crunches it. Another hole, another one. Every one of those holes is a cutworm that won't chew through a seedling at the soil line tonight. When the sun clears the ridge it waddles off toward the compost yard, not hurrying, and looks back at you once.", "do": [{"unset": "diggerHere"}, {"set": "diggerWatched"}, {"evo": 3}, {"meter": {"spirit": 1}}, {"skill": "night_digger"}, {"ripple": "You watched the night-digger instead of chasing it."}]}]),
+    opt("Grab the shovel and run at it. Get it out of the beds for good.", [{"text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.", "do": [{"unset": "diggerHere"}, {"set": "diggerGone"}, {"meter": {"spirit": -1}}, {"ripple": "You chased off the night-digger."}]}]),
+    opt("You have the bow. Shoot it.", [{"text": "It drops without a sound. Up close, the moss is dull fur. Its belly is heavy with cutworms, dozens of them.", "do": [{"unset": "diggerHere"}, {"set": "diggerGone"}, {"meter": {"spirit": -1}}, {"evo": 1}, {"skill": "night_digger"}, {"ripple": "You shot the night-digger. It was full of cutworms."}]}], {"has": "bow"}),
+    opt("Stay still. Watch what it's actually doing.", [{"text": "You hold still. It noses up a fat gray cutworm, curled like a C. Crunch. Another. Every hole is a seedling saved. At sunrise it waddles off and looks back at you once.", "do": [{"unset": "diggerHere"}, {"set": "diggerWatched"}, {"evo": 3}, {"meter": {"spirit": 1}}, {"skill": "night_digger"}, {"ripple": "You watched the night-digger."}]}]),
   ]}}]})
 E.append({"id": "cutworms", "room": "garden", "if": {"all": [{"flag": "diggerGone"}, {"elapsed": ["diggerDay", 10]}]},
   "do": [
-    {"if": {"roll": ["cutwormWave", 70]}, "text": "<span class=\"down\">Cutworms.</span> One morning, a row of young cabbages lies flat, each stem clipped clean at the soil line as if with scissors. The next morning, more. Nothing is digging them out of the beds at night anymore.", "do": [{"meter": {"food": -1}}, {"skill": "night_digger"}, {"ripple": "Without the night-digger, cutworms took a row of young cabbages."}]},
-    {"text": "A few seedlings clipped off at the soil line, here and there. Cutworms. Nothing digs them out at night anymore. You start checking the beds with a flashlight.", "do": [{"skill": "night_digger"}, {"ripple": "Without the night-digger, you hunt cutworms by flashlight."}]}]})
+    {"if": {"roll": ["cutwormWave", 70]}, "text": "<span class=\"down\">Cutworms.</span> A row of young cabbages lies flat, clipped at the soil line. The next morning, more.", "do": [{"meter": {"food": -1}}, {"skill": "night_digger"}, {"ripple": "Cutworms took a row of cabbages."}]},
+    {"text": "A few seedlings clipped at the soil line. You hunt cutworms by flashlight.", "do": [{"skill": "night_digger"}, {"ripple": "You hunted cutworms by flashlight."}]}]})
 E.append({"id": "diggerGift", "room": "garden", "if": {"all": [{"flag": "diggerWatched"}, {"elapsed": ["diggerDay", 10]}]},
-  "text": "The cone-shaped holes still appear some mornings, fewer now. Your fall starts stand untouched, not one clipped stem in the whole garden. In the compost yard, the pile has been dug into and loosened all along one side, the way you'd turn it yourself if you had the time.",
-  "do": [{"meter": {"food": 1}}, {"ripple": "The night-digger kept the cutworms down, and turned your compost besides."}]})
+  "text": "Fresh cone-shaped holes some mornings, and not one clipped stem. The compost pile has been loosened along one side.",
+  "do": [{"meter": {"food": 1}}, {"ripple": "The night-digger kept the cutworms down."}]})
 
 # ---------------------------------------------------------------- 3. the crows and the one with the white feather
 E.append({"id": "crows", "room": "land", "if": {"all": [{"phase": "Early Summer"}, {"notFlag": "crowsDone"}]},
-  "text": "Crows, a dozen of them, walking the north field in their careful way and pulling up the sprouted seed. One of them sits apart on the fence post, a single white feather in its wing, and watches you with its head tilted. It makes a sound like a question.",
+  "text": "Crows pull up the sprouted seed in the north field. One sits apart, a white feather in its wing, and makes a sound like a question.",
   "do": [{"set": ["crowsDone", "crowsHere"]}, {"mark": "crowDay"}, {"choice": {"prompt": "The crows are taking your seed. What do you do?", "options": [
-    opt("Shoot one and hang it on the fence, the old farmers' way.", [{"text": "The flock explodes off the field, shouting. You hang the dead one on the wire. By evening there isn't a crow on the place. From the cottonwoods past the pond, the white-feathered one watches you hang it.", "do": [{"unset": "crowsHere"}, {"set": "crowsShot"}, {"meter": {"spirit": -1}}, {"skill": "crows"}, {"ripple": "You shot a crow and hung it on the fence."}]}], {"has": "bow"}),
-    opt("Build a scarecrow from your old city clothes.", [{"text": "Your old jacket, a broom handle and a sack of straw for a head. The crows keep off the field for nine days. On the tenth, the white-feathered one is sitting on its shoulder, and the others are back to work underneath.", "do": [{"unset": "crowsHere"}, {"set": "crowsScared"}, {"ripple": "You put up a scarecrow. The crows learned it in nine days."}]}]),
-    opt("Leave a sunflower head on the far post for them. Share.", [{"text": "You set an old sunflower head on the far fence post, away from the field, and step back. The white-feathered one drops onto it first, then the rest. They're louder about it than they need to be.", "do": [{"unset": "crowsHere"}, {"set": "crowsFed"}, {"meter": {"spirit": 1}}, {"skill": "crows"}, {"ripple": "You shared with the crows."}]}]),
+    opt("Shoot one and hang it on the fence, the old farmers' way.", [{"text": "The flock explodes, shouting. You hang the dead one on the wire. The white-feathered one watches.", "do": [{"unset": "crowsHere"}, {"set": "crowsShot"}, {"meter": {"spirit": -1}}, {"skill": "crows"}, {"ripple": "You hung a crow on the fence."}]}], {"has": "bow"}),
+    opt("Build a scarecrow from your old city clothes.", [{"text": "Your old jacket on a broom handle. Nine days it works. On the tenth, the white-feathered one sits on its shoulder.", "do": [{"unset": "crowsHere"}, {"set": "crowsScared"}, {"ripple": "The crows learned the scarecrow in nine days."}]}]),
+    opt("Leave a sunflower head on the far post for them. Share.", [{"text": "A sunflower head on the far post. The white-feathered one comes first, then the rest, loudly.", "do": [{"unset": "crowsHere"}, {"set": "crowsFed"}, {"meter": {"spirit": 1}}, {"skill": "crows"}, {"ripple": "You shared with the crows."}]}]),
   ]}}]})
 E.append({"id": "hoppers", "room": "garden", "if": {"all": [{"flag": "crowsDone"}, {"phase": "Late Summer"}]},
   "do": [
-    {"if": {"flag": "crowsShot"}, "text": "<span class=\"down\">Grasshoppers.</span> Late summer, and the dry grass hums with them. They come into the beds in waves and lace the bean leaves and the lettuce. No crows work the field anymore. And whenever you walk out, a crow somewhere starts scolding, and the others take it up. They remember your face.", "do": [{"meter": {"food": -1, "spirit": -1}}, {"ripple": "With the crows gone, grasshoppers chewed the garden. The crows remember your face."}]},
-    {"if": {"flag": "crowsFed"}, "text": "Grasshoppers rise out of the dry grass in late summer, and the crows walk the edges of the garden snapping them up, a dozen black shapes working like hired hands. On the far post one morning, the white-feathered crow has left something: a small blue glass bead, smooth as a seed.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The crows ate the grasshoppers, and the white-feathered one left you a blue bead."},
-      {"if": {"roll": ["crowsBold", 30]}, "text": "They're bold now, though. One afternoon they strip a whole row of ripening corn before you can wave them off.", "do": [{"meter": {"food": -1}}, {"ripple": "Fed crows got bold and took a row of corn."}]}]},
-    {"text": "Grasshoppers in late summer, and the crows come and go with them, eating some, ignoring the scarecrow entirely. It's about even.", "do": [{"ripple": "The crows and the grasshoppers came out about even."}]}]})
+    {"if": {"flag": "crowsShot"}, "text": "<span class=\"down\">Grasshoppers</span> lace the beans and lettuce. No crows work the field. When you walk out, a crow starts scolding. They remember your face.", "do": [{"meter": {"food": -1, "spirit": -1}}, {"ripple": "Grasshoppers chewed the garden. The crows remember your face."}]},
+    {"if": {"flag": "crowsFed"}, "text": "The crows work the garden edges like hired hands, eating grasshoppers. On the far post one morning: a small blue glass bead.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The crows ate the grasshoppers and left you a blue bead."},
+      {"if": {"roll": ["crowsBold", 30]}, "text": "Bold, though. One afternoon they strip a row of corn.", "do": [{"meter": {"food": -1}}, {"ripple": "Fed crows took a row of corn."}]}]},
+    {"text": "Grasshoppers, and crows ignoring the scarecrow. About even.", "do": [{"ripple": "Crows and grasshoppers, about even."}]}]})
 
 # ---------------------------------------------------------------- 4. the pale stag, at the archery range
 E.append({"id": "stag", "room": "range", "if": {"all": [{"phase": "Late Summer"}, {"any": [{"flag": "archeryReady"}, {"has": "bow"}]}, {"notFlag": "stagDone"}]},
-  "text": "The air at the range goes still. The insects stop. At the far end, beyond the bales, in a mist that wasn't there a moment ago, stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes out, the grass bows down the whole length of the lane. It looks straight at you, and it isn't afraid.",
+  "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows.",
   "do": [{"set": ["stagDone", "stagHere"]}, {"mark": "stagDay"}, {"choice": {"prompt": "The pale stag waits. What do you do?", "options": [
     opt("Nock an arrow and draw.", [
-      {"if": {"roll": ["stagArrow", 50]}, "text": "You loose. The stag simply isn't there. The arrow flies on through the mist, past the backstop, and thunks into the old hollow cottonwood beyond it. A deep hum. Then the bees come out of the trunk like smoke. You run, swatting, all the way to the pond. The board at the range was right: KNOW WHAT'S BEHIND IT.", "do": [{"unset": "stagHere"}, {"set": ["stagMissed", "wildHive"]}, {"meter": {"spirit": -1}}, {"ripple": "You shot at the pale stag. Your arrow hit a wild hive behind it."}]},
-      {"text": "The arrow strikes. The stag kneels, and as it kneels it changes: an old mule deer buck, gray in the muzzle, his teeth worn almost to the gums. He wouldn't have seen another winter. You sit with him a while. Then you and {friend} carry him down to the butchery, and there will be meat through the cold months.", "do": [{"unset": "stagHere"}, {"set": "stagTaken"}, {"meter": {"food": 3}}, {"ripple": "You took the pale stag. He was an old buck, and he fed you through the winter."}]}], {"has": "bow"}),
-    opt("Lower the bow. Just look at it.", [{"text": "You lower the bow and look. It looks back. Then it turns and walks up the draw toward the hills, unhurried, and at the top of the rise it stops and waits, the way a person waits for you to catch up. When you get there it's gone. Where it stood: a white salt lick, licked smooth, and a trail you've never seen running north along the ridge.", "do": [{"unset": "stagHere"}, {"set": "stagFollowed"}, {"evo": 3}, {"meter": {"spirit": 2}}, {"ripple": "You lowered the bow and followed the pale stag up the draw."}]}]),
-    opt("Shout and wave your arms. Drive it off the range.", [{"text": "You shout. It doesn't flinch. It finishes looking at you, then leaves in its own time, walking straight through the backstop as if the earth were fog.", "do": [{"unset": "stagHere"}, {"set": "stagShooed"}, {"ripple": "You drove the pale stag off. It left when it was ready."}]}]),
+      {"if": {"roll": ["stagArrow", 50]}, "text": "The stag isn't there. The arrow flies into the hollow cottonwood. A hum, then bees like smoke. You run. The board was right: KNOW WHAT'S BEHIND IT.", "do": [{"unset": "stagHere"}, {"set": ["stagMissed", "wildHive"]}, {"meter": {"spirit": -1}}, {"ripple": "Your arrow missed the stag and hit a wild hive."}]},
+      {"text": "The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down. Meat for the cold months.", "do": [{"unset": "stagHere"}, {"set": "stagTaken"}, {"meter": {"food": 3}}, {"ripple": "The pale stag was an old buck. He fed you all winter."}]}], {"has": "bow"}),
+    opt("Lower the bow. Just look at it.", [{"text": "You lower the bow. It walks up the draw and waits for you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.", "do": [{"unset": "stagHere"}, {"set": "stagFollowed"}, {"evo": 3}, {"meter": {"spirit": 2}}, {"ripple": "You followed the pale stag up the draw."}]}]),
+    opt("Shout and wave your arms. Drive it off the range.", [{"text": "It finishes looking at you, then walks through the backstop as if the earth were fog.", "do": [{"unset": "stagHere"}, {"set": "stagShooed"}, {"ripple": "The pale stag left when it was ready."}]}]),
   ]}}]})
 E.append({"id": "stagAfter", "room": "land", "if": {"all": [{"flag": "stagDone"}, {"elapsed": ["stagDay", 12]}]},
   "do": [
-    {"if": {"flag": "stagTaken"}, "text": "The deer don't come down the draw anymore. Not one, all fall. The grass in the draw stands tall and unbrowsed. Your garden is untouched, and the evenings feel emptier.", "do": [{"meter": {"food": 1}}, {"ripple": "After the stag, the deer stayed away. The garden was safe and the evenings were quiet."}]},
+    {"if": {"flag": "stagTaken"}, "text": "No deer all fall. The garden is safe; the evenings feel empty.", "do": [{"meter": {"food": 1}}, {"ripple": "After the stag, the deer stayed away."}]},
     {"if": {"flag": "stagFollowed"}, "do": [
-      {"if": {"roll": ["herdComes", 50]}, "text": "The herd comes down the draw at dusk now, more of them than before, and one night they find the garden. By morning the late cabbages are chewed to the stems. Behind them on the ridge, for a moment, something pale.", "do": [{"meter": {"food": -1}}, {"ripple": "The deer came back in numbers, and found the garden."}]},
-      {"text": "The deer come down the draw at dusk now, and keep to it, grazing along the trail the stag showed you. You find you look for them every evening.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The deer came back and kept to the draw."}]}]},
+      {"if": {"roll": ["herdComes", 50]}, "text": "The herd finds the garden one night. The late cabbages are chewed to stems. On the ridge, for a moment, something pale.", "do": [{"meter": {"food": -1}}, {"ripple": "The deer came back, and found the garden."}]},
+      {"text": "The deer come at dusk and keep to the stag's trail. You watch for them.", "do": [{"meter": {"spirit": 1}}, {"ripple": "The deer kept to the draw."}]}]},
     {"if": {"flag": "stagMissed"}, "do": [
-      {"if": {"roll": ["hiveLives", 60]}, "text": "You go back to the hollow cottonwood with a smoker and slow hands. The colony survived your arrow. Honeycomb is showing at the crack, and you take one small piece of it, leaving the rest for their winter.", "do": [{"meter": {"food": 1, "spirit": 1}}, {"ripple": "The wild hive you hit survived, and shared a little honey."}]},
-      {"text": "You go back to the hollow cottonwood. It's silent. Robber wasps got into the hive through the split your arrow made. It's empty.", "do": [{"ripple": "The wild hive you hit didn't survive the split your arrow made."}]}]},
-    {"text": "Some evenings at dusk, you think you see something pale in the draw. It's always gone when you look straight at it.", "do": [{"ripple": "Something pale still walks the draw at dusk."}]}]})
+      {"if": {"roll": ["hiveLives", 60]}, "text": "With a smoker and slow hands, you find the colony survived. You take one piece of comb and leave the rest.", "do": [{"meter": {"food": 1, "spirit": 1}}, {"ripple": "The wild hive survived, and shared a little honey."}]},
+      {"text": "The cottonwood is silent. Robber wasps got in through your arrow's split.", "do": [{"ripple": "The wild hive didn't survive your arrow."}]}]},
+    {"text": "Some evenings, something pale in the draw. Gone when you look.", "do": [{"ripple": "Something pale still walks the draw at dusk."}]}]})
 
 # ---------------------------------------------------------------- 5. the old one, in the deep pool
 E.append({"id": "oldOne", "room": "river", "if": {"all": [{"phase": "Late Summer"}, {"count": ["fish", "<=", 2]}, {"notFlag": "oldOneDone"}]},
-  "text": "Something moves in the deep pool, under the cut bank: a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars in it. She holds in the current without moving a fin. She's been here a long time. Your line is in your hand.",
+  "text": "Under the cut bank, a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars. Your line is in your hand.",
   "do": [{"set": ["oldOneDone", "oldOneHere"]}, {"mark": "oldOneDay"}, {"choice": {"prompt": "The old one holds in the pool. What do you do?", "options": [
-    opt("Take her. That's a week of meals.", [{"text": "It takes a long time. When she's finally in the grass she's heavier than you imagined, and her belly is full of orange eggs. That evening there's fish for everyone, and some to smoke.", "do": [{"unset": "oldOneHere"}, {"set": "oldOneTaken"}, {"meter": {"food": 2}}, {"skill": "old_fish"}, {"ripple": "You took the old trout from the deep pool. She was full of eggs."}]}]),
-    opt("Let her be. Watch her hold there.", [{"text": "You wind in your line and sit on the bank. She holds in the current, then drifts down to the tail of the pool where the gravel is clean, and turns, and turns again, sweeping it with her tail.", "do": [{"unset": "oldOneHere"}, {"set": "oldOneFree"}, {"evo": 2}, {"meter": {"spirit": 1}}, {"skill": "old_fish"}, {"ripple": "You let the old trout be."}]}]),
+    opt("Take her. That's a week of meals.", [{"text": "It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.", "do": [{"unset": "oldOneHere"}, {"set": "oldOneTaken"}, {"meter": {"food": 2}}, {"skill": "old_fish"}, {"ripple": "You took the old trout. She was full of eggs."}]}]),
+    opt("Let her be. Watch her hold there.", [{"text": "You wind in. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.", "do": [{"unset": "oldOneHere"}, {"set": "oldOneFree"}, {"evo": 2}, {"meter": {"spirit": 1}}, {"skill": "old_fish"}, {"ripple": "You let the old trout be."}]}]),
   ]}}]})
 E.append({"id": "redds", "room": "river", "if": {"all": [{"flag": "oldOneDone"}, {"phase": "Early Fall"}]},
   "do": [
-    {"if": {"flag": "oldOneFree"}, "text": "At the tail of the deep pool, the gravel has pale scrubbed patches in it: redds, trout nests. The old one is on one of them, with a smaller male shadowing her. Next spring this water will be thick with fry.", "do": [{"meter": {"spirit": 2}}, {"ripple": "The old trout spawned in the gravel. The river will be fuller next year."}]},
-    {"text": "The gravel at the tail of the deep pool is clean and empty. No redds this fall. The small trout are still there, but the pool feels younger.", "do": [{"ripple": "No trout spawned in the deep pool this fall."}]}]})
+    {"if": {"flag": "oldOneFree"}, "text": "Redds, trout nests, in the gravel. The old one is on one, a male shadowing her. Next spring, fry.", "do": [{"meter": {"spirit": 2}}, {"ripple": "The old trout spawned. The river will be fuller."}]},
+    {"text": "No redds this fall. The pool feels younger.", "do": [{"ripple": "No trout spawned in the deep pool."}]}]})
 
 # ---------------------------------------------------------------- 6. winter hay and the goats
 E.append({"id": "hayMath", "room": "barn", "if": {"all": [{"phase": "Early Fall"}, {"notFlag": "hayDone"}]},
-  "text": "You climb to the loft and count bales, then do the winter math on the back of your hand. A milking doe eats a lot of hay through a long foothills winter, and the loft isn't full. Juniper and Bramble watch you climb back down. Bramble is the older of the two, and her milk is already tapering.",
+  "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off.",
   "do": [{"set": "hayDone"}, {"choice": {"prompt": "There isn't hay enough for everything. What do you do?", "options": [
-    opt("Keep them both in milk. Trade food stores for hay.", [{"text": "You trade two sacks of beans and a crock of kraut down the valley for a wagonload of hay. Both does stay in milk, and every morning all winter there'll be a warm pail.", "do": [{"set": "keepBoth"}, {"meter": {"food": -1, "spirit": 1}}, {"skill": "hay_math"}, {"ripple": "You kept both goats in milk and traded stores for hay."}]}]),
-    opt("Dry Bramble off early, so she eats less. Milk only Juniper.", [{"text": "You stop milking Bramble, a little less each day, until her udder goes soft and slack. A dry doe needs less hay than one in milk. She'll rest, and come back into milk with the spring kids.", "do": [{"set": "brambleDry"}, {"skill": "hay_math"}, {"ripple": "You dried Bramble off early to stretch the hay."}]}]),
-    opt("Butcher Bramble for winter meat. Ask Farmer John to show you.", [{"text": "John comes up the road with his knives rolled in canvas. \"Clean and quick and grateful,\" he says, \"that's the whole of it.\" It is clean, and quick. Afterward you hang the meat in the cool shed and stand a long time at the barn door. Juniper calls for her for three days.", "do": [{"set": "brambleGone"}, {"meter": {"food": 3, "spirit": -2}}, {"skill": "hay_math"}, {"ripple": "You butchered Bramble for winter meat. Juniper called for her for three days."}]}]),
+    opt("Keep them both in milk. Trade food stores for hay.", [{"text": "Two sacks of beans and a crock of kraut buy a wagonload of hay. Warm pails all winter.", "do": [{"set": "keepBoth"}, {"meter": {"food": -1, "spirit": 1}}, {"skill": "hay_math"}, {"ripple": "You traded stores for hay."}]}]),
+    opt("Dry Bramble off early, so she eats less. Milk only Juniper.", [{"text": "You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll freshen with the spring kids.", "do": [{"set": "brambleDry"}, {"skill": "hay_math"}, {"ripple": "You dried Bramble off early."}]}]),
+    opt("Butcher Bramble for winter meat. Ask Farmer John to show you.", [{"text": "John comes with his knives. \"Clean and quick and grateful,\" he says. \"That's the whole of it.\" It is. Juniper calls for her for three days.", "do": [{"set": "brambleGone"}, {"meter": {"food": 3, "spirit": -2}}, {"skill": "hay_math"}, {"ripple": "You butchered Bramble. Juniper called for her three days."}]}]),
   ]}}]})
 E.append({"id": "hayAfter", "room": "barn", "if": {"all": [{"flag": "hayDone"}, {"phase": "First Frost"}]},
   "do": [
     {"if": {"flag": "keepBoth"}, "do": [
-      {"if": {"roll": ["longWinter", 40]}, "text": "The first hard frost comes early and the cold settles in for good. You go through the hay faster than your math said. By midwinter you'll be rationing it, but the pails keep coming.", "do": [{"ripple": "The cold came early, and the hay ran thin."}]},
-      {"text": "Two pails every morning now, steaming in the frost. Cheese on the cellar shelf, butter in the crock. The hay is holding.", "do": [{"meter": {"food": 1}}, {"ripple": "Both goats milked into the winter, and the hay held."}]}]},
-    {"if": {"flag": "brambleDry"}, "text": "Bramble is fat and sassy, dry and resting, testing the gate latch with her lips. One pail a morning is enough. The hay is holding.", "do": [{"ripple": "Dried off, Bramble rested, and the hay held."}]},
-    {"if": {"flag": "brambleGone"}, "text": "Juniper has stopped calling. She eats more slowly than she did, and she leans on you longer when you milk. The hay will easily last.", "do": [{"ripple": "Juniper is alone in the barn now. The hay will easily last."}]}]})
+      {"if": {"roll": ["longWinter", 40]}, "text": "The cold comes early. The hay goes faster than your math, but the pails keep coming.", "do": [{"ripple": "The hay ran thin."}]},
+      {"text": "Two pails steaming every morning. The hay holds.", "do": [{"meter": {"food": 1}}, {"ripple": "Both goats milked into winter."}]}]},
+    {"if": {"flag": "brambleDry"}, "text": "Bramble, dry and sassy, tests the gate latch with her lips. The hay holds.", "do": [{"ripple": "Bramble rested, and the hay held."}]},
+    {"if": {"flag": "brambleGone"}, "text": "Juniper has stopped calling. She leans on you longer at milking.", "do": [{"ripple": "Juniper is alone in the barn now."}]}]})
 
 # ---------------------------------------------------------------- 7. the apples, and who else wants them
 E.append({"id": "applesRest", "room": "orchard", "if": {"all": [{"flag": "gotApples"}, {"notFlag": "applesDone"}]},
-  "text": "Your baskets are full and the trees are still heavy. High up, the reddest apples. In the grass, windfalls, buzzing with wasps. Deer tracks under every tree. And in the soft dirt by the old tree's trunk, a track you don't know: broad, five toes, longer than your hand.",
+  "text": "Baskets full, trees still heavy, windfalls buzzing. By the old tree, a track you don't know: broad, five toes, longer than your hand.",
   "do": [{"set": "applesDone"}, {"mark": "applesDay"}, {"choice": {"prompt": "What about the rest of the fruit?", "options": [
-    opt("Pick every last apple and clean up every windfall.", [{"text": "Two more days on the ladder. Every apple, every windfall, the bruised ones to the goats and the cider crock. The orchard looks scrubbed. Nothing for anyone but you.", "do": [{"set": "applesStripped"}, {"meter": {"food": 2}}, {"clock": 1}, {"skill": "bears_fruit"}, {"ripple": "You stripped the orchard bare."}]}]),
-    opt("Leave the high fruit on the trees for the birds.", [{"text": "You leave the top of every tree hung with red. The birds will have a feast.", "do": [{"set": "applesLeft"}, {"meter": {"food": 1}}, {"skill": "bears_fruit"}, {"ripple": "You left the high apples on the trees."}]}]),
-    opt("Haul the bruised seconds up to the far draw for the deer.", [{"text": "You pile the seconds in a heap up the draw, well away from the house. That evening the deer find it, and you watch them from the porch until dark.", "do": [{"set": "applesFed"}, {"meter": {"food": 1, "spirit": 1}}, {"skill": "bears_fruit"}, {"ripple": "You fed the deer the bruised apples."}]}]),
+    opt("Pick every last apple and clean up every windfall.", [{"text": "Two more days on the ladder. The orchard looks scrubbed.", "do": [{"set": "applesStripped"}, {"meter": {"food": 2}}, {"clock": 1}, {"skill": "bears_fruit"}, {"ripple": "You stripped the orchard bare."}]}]),
+    opt("Leave the high fruit on the trees for the birds.", [{"text": "You leave the treetops red, for the birds.", "do": [{"set": "applesLeft"}, {"meter": {"food": 1}}, {"skill": "bears_fruit"}, {"ripple": "You left the high apples on the trees."}]}]),
+    opt("Haul the bruised seconds up to the far draw for the deer.", [{"text": "You heap the seconds up the draw. The deer find them at dusk.", "do": [{"set": "applesFed"}, {"meter": {"food": 1, "spirit": 1}}, {"skill": "bears_fruit"}, {"ripple": "You fed the deer the bruised apples."}]}]),
   ]}}]})
 E.append({"id": "bearNight", "room": "orchard", "if": {"all": [{"flag": "applesDone"}, {"elapsed": ["applesDay", 6]}]},
   "do": [
-    {"if": {"all": [{"flag": "applesLeft"}, {"roll": ["bear", 55]}]}, "text": "<span class=\"down\">A black bear came in the night.</span> It climbed the old tree for the high apples, and two big limbs split under it and hang to the ground, white wood showing. There's scat full of apple seeds by the fence. That tree will bear less for years. Apples on the tree near a house are an invitation, in bear country.", "do": [{"set": "bearCame"}, {"meter": {"food": -1}}, {"ripple": "The high apples called a bear down. It broke two limbs on the old tree."}]},
-    {"if": {"flag": "applesLeft"}, "text": "A cloud of cedar waxwings finds the high apples, sleek and masked and whistling thinly, and strips the tops of the trees in an afternoon. You watch the whole time.", "do": [{"meter": {"spirit": 2}}, {"ripple": "Waxwings came for the high apples."}]},
-    {"if": {"flag": "applesFed"}, "text": "The deer come every evening now, more each week, more than the draw can feed. They stand in the open, crowded together. And one frosty morning, beside the apple pile, a line of big round tracks with no claw marks: a mountain lion. Feeding brings them all together, the deer and what hunts them. (It's why Colorado doesn't allow people to feed deer.)", "do": [{"set": "lionTracks"}, {"ripple": "Feeding the deer drew them in crowds, and a mountain lion followed."}]},
-    {"if": {"all": [{"flag": "applesStripped"}, {"roll": ["barkDeer", 50]}]}, "text": "With not one apple left in the orchard, the deer turn to what's left: they strip bark from the young trees along the fence. You wrap the trunks in hardware cloth, too late for two of them.", "do": [{"ripple": "With no apples left, the deer stripped bark from the young trees."}]},
-    {"text": "The orchard is clean and quiet. Whatever came by in the night found nothing and moved on.", "do": [{"ripple": "The bare orchard gave nothing away. Whatever came by moved on."}]}]})
+    {"if": {"all": [{"flag": "applesLeft"}, {"roll": ["bear", 55]}]}, "text": "<span class=\"down\">A black bear came in the night.</span> Two limbs of the old tree split under it. In bear country, apples left near a house are an invitation.", "do": [{"set": "bearCame"}, {"meter": {"food": -1}}, {"ripple": "A bear broke two limbs on the old tree."}]},
+    {"if": {"flag": "applesLeft"}, "text": "Cedar waxwings, sleek and masked, strip the high apples in an afternoon.", "do": [{"meter": {"spirit": 2}}, {"ripple": "Waxwings came for the high apples."}]},
+    {"if": {"flag": "applesFed"}, "text": "More deer every evening, crowded. One morning, by the apple pile: big round tracks, no claws. A mountain lion. Feeding draws the deer and what hunts them. (It's why Colorado doesn't allow people to feed deer.)", "do": [{"set": "lionTracks"}, {"ripple": "Fed deer drew a mountain lion."}]},
+    {"if": {"all": [{"flag": "applesStripped"}, {"roll": ["barkDeer", 50]}]}, "text": "With no apples left, the deer strip bark from the young trees. Hardware cloth saves all but two.", "do": [{"ripple": "The deer stripped bark from the young trees."}]},
+    {"text": "The clean orchard gives nothing away.", "do": [{"ripple": "The bare orchard gave nothing away."}]}]})
 
 # ================================================================ write config
 cfg = load('config.json')
@@ -239,7 +239,7 @@ g['art'] += [
     {"ellipse": [420, 965, 14, 5], "fill": "#3a2818", "opacity": 0.7}, {"ellipse": [585, 975, 12, 4], "fill": "#3a2818", "opacity": 0.7}]},
 ]
 g['hotspots'].append({"tag": TAG, "id": "digger", "name": "The Night-Digger", "rect": [390, 880, 180, 100], "if": {"flag": "diggerHere"},
-  "actions": {"look": "Moss-backed, frost-striped, nose-deep in the bed, with eyes that hold a little light.", "stay": "You hold still and watch it work."}})
+  "actions": {"look": "Moss-backed, frost-striped, eyes holding a little light.", "stay": "You hold still and watch it work."}})
 save_room(g)
 
 l = room('land'); strip(l)
@@ -252,9 +252,9 @@ l['art'] += [{"tag": TAG, "if": {"flag": "crowsHere"}, "group": [
     {"raw": "<path d=\"M1228 500 L1280 500 L1274 560 L1234 560 Z\" fill=\"#4a5a7a\"/><circle cx=\"1254\" cy=\"486\" r=\"14\" fill=\"#d8b870\"/><path d=\"M1238 478 L1270 478 L1262 466 L1246 466 Z\" fill=\"#5a4030\"/>"},
     {"brush": "crow", "x": 1262, "y": 490, "s": 0.9, "white": True}]}]
 l['hotspots'].append({"tag": TAG, "id": "crowpost", "name": "The White-Feathered Crow", "rect": [990, 470, 100, 120], "if": {"any": [{"flag": "crowsHere"}, {"flag": "crowsFed"}]},
-  "actions": {"look": [{"if": {"flag": "crowsFed"}, "text": "The white-feathered crow, on its post, watching you with interest. It clicks its beak at you, which you decide is hello."}, "A crow with one white feather in its wing, watching you with its head tilted, the way someone watches to see what you'll do."],
-    "speak": [{"if": {"flag": "crowsFed"}, "text": "You say good morning. It says something back, low and gurgling, then something that sounds almost exactly like the barn door creaking.", "do": [{"meter": {"spirit": 1}}]}, "It tilts its head the other way. Not yet."],
-    "listen": "Crows have dozens of calls. This one is making a soft clicking, mostly to itself."}})
+  "actions": {"look": [{"if": {"flag": "crowsFed"}, "text": "The white-feathered crow clicks its beak at you, which you decide is hello."}, "One white feather, head tilted, waiting to see what you'll do."],
+    "speak": [{"if": {"flag": "crowsFed"}, "text": "You say good morning. It answers with a perfect barn-door creak.", "do": [{"meter": {"spirit": 1}}]}, "It tilts its head the other way. Not yet."],
+    "listen": "A soft clicking, mostly to itself."}})
 save_room(l)
 
 ra = room('range'); strip(ra)
@@ -265,7 +265,7 @@ ra['art'] += [{"tag": TAG, "if": {"flag": "stagHere"}, "group": [
   {"brush": "glow", "x": 880, "y": 330, "r": 170, "color": "#fffbe8", "o": 0.6, "id": "staghalo"},
   {"ellipse": [860, 520, 340, 26], "fill": "#ffffff", "opacity": 0.5}]}]
 ra['hotspots'].append({"tag": TAG, "id": "stag", "name": "The Pale Stag", "rect": [760, 280, 260, 230], "if": {"flag": "stagHere"},
-  "actions": {"look": "A stag the color of bone, in a mist that wasn't there a moment ago. It looks straight at you."}})
+  "actions": {"look": "A stag the color of bone, in a mist that wasn't there. It looks straight at you."}})
 save_room(ra)
 
 rv = room('river'); strip(rv)
@@ -277,17 +277,17 @@ rv['art'] += [
 ]
 rv['hotspots'].append({"tag": TAG, "id": "pool", "name": "The Deep Pool", "rect": [610, 640, 230, 80],
   "actions": {
-    "look": [{"if": {"flag": "oldOneHere"}, "text": "The old one, holding in the current under the cut bank. She hasn't moved a fin."},
-             {"if": {"all": [{"flag": "oldOneFree"}, {"phase": "Early Fall"}]}, "text": "Pale scrubbed patches in the gravel at the tail of the pool: redds. The old one is on one of them."},
+    "look": [{"if": {"flag": "oldOneHere"}, "text": "The old one, holding under the cut bank."},
+             {"if": {"all": [{"flag": "oldOneFree"}, {"phase": "Early Fall"}]}, "text": "Pale scrubbed patches in the gravel: redds. The old one is on one."},
              {"if": {"flag": "poolQuiet"}, "text": "The deep pool, green and still. Nothing rises. Nothing moves."},
-             "Deep green water under a cut bank, where the current slows. Trout hold here in the cool, facing upstream, waiting for whatever the river brings them."],
-    "take": [{"if": {"flag": "poolQuiet"}, "text": "You fish the pool for an hour. Nothing. You've taken what it had to give this year."},
+             "Deep green water under a cut bank. Trout hold here, facing upstream."],
+    "take": [{"if": {"flag": "poolQuiet"}, "text": "An hour. Nothing. You've taken what it had this year."},
              {"if": {"before": "Early Summer"}, "text": "The river's still high and brown with snowmelt. Wait for it to clear."},
-             {"if": {"count": ["fish", ">=", 3]}, "text": "One more trout, small, after a long time. Then nothing, all afternoon. The pool has gone quiet.", "do": [{"inc": "fish"}, {"set": "poolQuiet"}, {"clock": 0.5}, {"ripple": {"text": "You fished the deep pool until it went quiet.", "thread": "river"}}]},
-             {"if": {"count": ["fish", ">=", 1]}, "text": "A grasshopper on the hook, drifted along the cut bank. A brown trout, a foot long, gold-bellied. You knock it on the head and thank it.", "do": [{"inc": "fish"}, {"meter": {"food": 1}}, {"clock": 0.5}]},
-             {"text": "You cut a willow pole, tie on a line and a small hook from the craft room, and catch a grasshopper for bait. You drift it along the cut bank. A flash, a tug, and a brown trout, a foot long, gold-bellied and spotted, is flapping in the grass. Supper.", "do": [{"inc": "fish"}, {"meter": {"spirit": 1}}, {"clock": 0.5}, {"skill": "old_fish"}]}],
+             {"if": {"count": ["fish", ">=", 3]}, "text": "One more small trout. Then the pool goes quiet.", "do": [{"inc": "fish"}, {"set": "poolQuiet"}, {"clock": 0.5}, {"ripple": {"text": "You fished the deep pool until it went quiet.", "thread": "river"}}]},
+             {"if": {"count": ["fish", ">=", 1]}, "text": "A grasshopper drifted along the cut bank. A brown trout, a foot long, gold-bellied. You thank it.", "do": [{"inc": "fish"}, {"meter": {"food": 1}}, {"clock": 0.5}]},
+             {"text": "A willow pole, a small hook from the craft room, a grasshopper drifted along the cut bank. A flash, a tug: a brown trout, a foot long. Supper.", "do": [{"inc": "fish"}, {"meter": {"spirit": 1}}, {"clock": 0.5}, {"skill": "old_fish"}]}],
     "use": [{"with": "*", "text": "Just your hands and a willow pole will do. Try Take."}],
-    "stay": [{"if": {"flag": "oldOneFree"}, "text": "You sit by the pool. Somewhere under the cut bank the old one is holding, and the river runs through her gills the way time runs through you.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}]}, {"text": "You watch the pool. A rise, then rings spreading. A caddis fly coming off the water. Trout eat what the river brings; they don't chase.", "do": [{"evo": 1}]}],
+    "stay": [{"if": {"flag": "oldOneFree"}, "text": "The old one holds, and the river runs through her the way time runs through you.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}]}, {"text": "A rise, rings spreading. Trout eat what the river brings; they don't chase.", "do": [{"evo": 1}]}],
     "listen": "Under the riffle's hiss, the deep pool is almost silent."}})
 save_room(rv)
 
@@ -305,11 +305,11 @@ for a in b['art']:
 goats = next(h for h in b['hotspots'] if h['id'] == 'goats')
 goats['if'] = {"notFlag": "brambleGone"}
 juniper = {"tag": TAG, "id": "juniper", "name": "Juniper", "rect": goats['rect'], "if": {"flag": "brambleGone"},
-  "actions": {"look": "Juniper, white and dignified, alone in the barn now. She watches the gate more than she used to.",
+  "actions": {"look": "Juniper, white and dignified, alone now. She watches the gate.",
     "speak": "Juniper leans into your scratching, longer than she used to.",
-    "listen": "Just one goat chewing now. The barn is quieter than it should be.",
-    "stay": {"text": "You sit with Juniper a long time. She leans her whole weight on your leg and doesn't move.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}]},
-    "take": "Goats go where goats decide. Juniper decides to stay right here."}}
+    "listen": "One goat chewing. The barn is too quiet.",
+    "stay": {"text": "You sit with Juniper. She leans her whole weight on your leg.", "do": [{"meter": {"spirit": 1}}, {"evo": 1}]},
+    "take": "Juniper decides to stay right here."}}
 b['hotspots'].insert(b['hotspots'].index(goats) + 1, juniper)
 save_room(b)
 print('events', len(E), 'pages 6, rooms: garden land range river orchard barn')

@@ -2,7 +2,7 @@
   "frost_tomatoes": {
     "title": "Out Too Soon",
     "joke": "A single night in the low 20s. The plants had a good life, briefly.",
-    "lesson": "Up here in zone 5b, around 5,300 feet, the last frost comes in late May. Tender plants go out after that, not before.",
+    "lesson": "In zone 5b, around 5,300 feet, the last frost comes in late May. Tender plants go out after that.",
     "skill": "seed_sequence",
     "art": [
       {
@@ -54,7 +54,7 @@
   "potato_mush": {
     "title": "The Cellar Remembers",
     "joke": "Winter finds a pile of brown mush in the cellar.",
-    "lesson": "Cure potatoes before storing: brush off loose soil (don't wash), spread them in a single layer somewhere warm (65-75°F), humid and dark for 10-14 days, then store them cool.",
+    "lesson": "Cure potatoes before storing: brush off loose soil (don't wash), spread them in one layer somewhere warm (65-75°F), humid and dark for 10-14 days, then store cool.",
     "skill": "potato_curing",
     "art": [
       {
@@ -90,7 +90,7 @@
   "wet_wood": {
     "title": "All Smoke",
     "joke": "You have made a lot of smoke and very little heat.",
-    "lesson": "Green, wet wood spends its heat boiling off its own water, and it fills the stovepipe with smoke and creosote. Burn dry, seasoned wood in the cookstove.",
+    "lesson": "Green wood spends its heat boiling off its own water, and fills the stovepipe with smoke and creosote. Burn dry, seasoned wood.",
     "skill": "firewood",
     "art": [
       {
@@ -172,7 +172,7 @@
   "wrong_mushroom": {
     "title": "So Sure",
     "joke": "You were so sure. The forest was, too.",
-    "lesson": "Never eat a wild mushroom you can't positively identify. The book says to learn with a local guide.",
+    "lesson": "Never eat a wild mushroom you can't positively identify. The book says learn with a local guide.",
     "skill": "mushroom_rule",
     "art": [
       {
@@ -208,7 +208,7 @@
   "living_roof": {
     "title": "Green Roof, Briefly",
     "joke": "The roof was beautifully green. Then it was in the kitchen.",
-    "lesson": "A living roof adds 25-40 lbs per square foot when saturated. Build the structure for that load, and make the waterproofing (an EPDM membrane) your most careful layer.",
+    "lesson": "A saturated living roof adds 25-40 lbs per square foot. Build for that load, and make the waterproofing (an EPDM membrane) your most careful layer.",
     "skill": "living_roof",
     "art": [
       {
@@ -249,7 +249,7 @@
   "downrange": {
     "title": "Fetching Arrows",
     "joke": "You went to collect your arrows. So did one of {friend}'s.",
-    "lesson": "Never walk downrange until every bow is down and everyone has agreed it's clear. Know what's behind your target, every time.",
+    "lesson": "Never walk downrange until every bow is down and everyone agrees it's clear. Know what's behind your target, every time.",
     "skill": "archery",
     "art": [
       {
@@ -291,7 +291,7 @@
   "lye_eyes": {
     "title": "A Splash",
     "joke": "The lye water was clear, calm, and very much not water.",
-    "lesson": "Lye from wood ash is caustic. Pour slowly, away from your face, and keep clean water close by to rinse skin.",
+    "lesson": "Lye from wood ash is caustic. Pour slowly, away from your face, with clean water close by to rinse skin.",
     "skill": "nixtamal",
     "art": [
       {
@@ -358,8 +358,8 @@
   },
   "bulging_jar": {
     "title": "The Jar That Bulged",
-    "joke": "The lid was trying to tell you something. It was shouting, really.",
-    "lesson": "Never taste food from a jar with a bulging lid, a broken seal or an off smell. Dispose of it carefully without tasting.",
+    "joke": "The lid was trying to tell you something. Shouting, really.",
+    "lesson": "Never taste food from a jar with a bulging lid, a broken seal or an off smell. Dispose of it carefully.",
     "skill": "food_safety",
     "art": [
       {

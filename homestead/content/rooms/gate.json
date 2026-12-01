@@ -950,7 +950,7 @@
       "actions": {
         "look": [
           {
-            "text": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\" It's dated at the bottom, in the same tall hand: <b>April 3rd</b>. Next April. A day that hasn't happened yet.",
+            "text": "A weather-softened note on the post: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\" It's dated <b>April 3rd</b>. Next April. A day that hasn't happened yet.",
             "tag": "spine"
           },
           {
@@ -1139,7 +1139,7 @@
         120
       ],
       "actions": {
-        "look": "A dented mailbox, flag up. Something left for whoever came next.",
+        "look": "A dented mailbox, flag up. Someone left something for whoever came next.",
         "open": [
           {
             "if": {
@@ -1265,7 +1265,7 @@
   "mood": "mystery",
   "hint": [
     {
-      "text": "Someone has added new stones to the cairns since last year. You don't remember doing it.",
+      "text": "Someone has added stones to the cairns since last year. You don't remember doing it.",
       "if": {
         "all": [
           {

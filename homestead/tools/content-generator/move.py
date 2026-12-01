@@ -19,9 +19,9 @@ VIA = {
 }
 NEW = {
   'land': {"id": "barnhouse", "name": "The Red Barn", "rect": [985, 300, 175, 205], "if": {"flag": "dawnDone"},
-           "actions": {"look": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."}},
+           "actions": {"look": "The red barn, doors half open. The goats inside have opinions about breakfast."}},
   'kitchen': {"id": "door", "name": "Door Out to the Land", "rect": [1360, 340, 120, 430],
-              "actions": {"look": "The heavy plank door you came in by. Through the crack: the land, and the light."}},
+              "actions": {"look": "The plank door you came in by. Through the crack: the land, and the light."}},
 }
 for rid, via in VIA.items():
     p = path(rid); r = json.load(open(p))
@@ -44,14 +44,14 @@ for a in r['art']:
         a['if'] = {"flag": "goatsOut"} if a.get('color') != '#c8a880' else {"all": [{"flag": "goatsOut"}, {"notFlag": "brambleGone"}]}
 for h in r['hotspots']:
     if h['id'] == 'barnhouse':
-        h['actions']['look'] = [{"if": {"flag": "goatsOut"}, "text": "The red barn, its big doors open to the pasture. The hens are scratching in the doorway."},
-                                {"text": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."}]
+        h['actions']['look'] = [{"if": {"flag": "goatsOut"}, "text": "The red barn, open to the pasture. Hens scratch in the doorway."},
+                                {"text": "The red barn, doors half open. The goats inside have opinions about breakfast."}]
 json.dump(r, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n')
 cfg = json.load(open(os.path.join(C, 'config.json')))
 for e in cfg['events']:
     if e['id'] == 'barnWakes':
         if 'turn them out' not in e['text']:
-            e['text'] = e['text'] + " When the pail is full, you swing open the pasture gate and turn the does out to graze. They go at a trot, complaining about it the whole way."
+            e['text'] = e['text'] + " When the pail is full, you turn the does out to pasture. They trot off, complaining the whole way."
         if {"set": "goatsOut"} not in e['do']: e['do'].append({"set": "goatsOut"})
 json.dump(cfg, open(os.path.join(C, 'config.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'config.json'), 'a').write('\n')
 print('goats: in the barn until milked, then out to pasture')

@@ -202,7 +202,10 @@
       "dx": 0.35,
       "o": 0.26,
       "if": {
-        "notHas": "pail"
+        "notHas": [
+          "pail",
+          "milk"
+        ]
       },
       "tag": "pickups2"
     },
@@ -223,7 +226,10 @@
       "h": 420,
       "n": 30,
       "if": {
-        "notHas": "pail"
+        "notHas": [
+          "pail",
+          "milk"
+        ]
       },
       "tag": "pickups2"
     },
@@ -478,7 +484,7 @@
             "if": {
               "flag": "goatsOut"
             },
-            "text": "The pen is empty. The does are out on pasture. When it's milking time, rattle the grain can at the gate and they'll come."
+            "text": "The pen is empty; the does are on pasture. At milking time, rattle the grain can at the gate."
           },
           {
             "if": {
@@ -566,14 +572,14 @@
             "if": {
               "flag": "goatsOut"
             },
-            "text": "The pen is empty. The does are out on pasture. When it's milking time, rattle the grain can at the gate and they'll come."
+            "text": "The pen is empty; the does are on pasture. At milking time, rattle the grain can at the gate."
           },
-          "Juniper, white and dignified, alone in the barn now. She watches the gate more than she used to."
+          "Juniper, white and dignified, alone now. She watches the gate."
         ],
         "speak": "Juniper leans into your scratching, longer than she used to.",
         "listen": "Just one goat chewing now. The barn is quieter than it should be.",
         "stay": {
-          "text": "You sit with Juniper a long time. She leans her whole weight on your leg and doesn't move.",
+          "text": "You sit with Juniper. She leans her whole weight on your leg.",
           "do": [
             {
               "meter": {
@@ -605,7 +611,7 @@
             "if": {
               "flag": "goatsOut"
             },
-            "text": "You rattle the grain can at the pasture gate. Juniper and Bramble come at a run, shouldering each other through the gap, and Juniper hops up onto the stand like it was her idea. Now you can milk.",
+            "text": "You rattle the grain can. Juniper and Bramble come at a run, shouldering through the gap, and Juniper hops onto the stand like it was her idea.",
             "do": [
               {
                 "unset": [
@@ -706,7 +712,7 @@
                       "text": "Settle her on the stand with grain and just start milking: thumb and forefinger close off the top of the teat, then the other fingers squeeze in turn. Squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Juniper eats; you milk. Close, squeeze, release; close, squeeze, release. The first squirts ring on the bottom of the pail, then the sound softens as it fills and froths. (Some people strip those first squirts away. The family stopped: some say you want that bit of wild bacteria for kraut and cheese later.) Bramble next. You strain it through cloth. Warm milk turns fast. It needs to cool, now.",
+                          "text": "Juniper eats; you milk. Close, squeeze, release. The first squirts ring on the pail, then soften as it froths. (Some strip those first squirts away. The family stopped: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns fast. Get it cool.",
                           "do": [
                             {
                               "swap": [
@@ -739,7 +745,7 @@
                       "text": "The careful way most books give: a warm damp cloth on the udder, a few squirts into a strip cup to check for clots, then milk.",
                       "then": [
                         {
-                          "text": "The warm cloth brings her milk down. The strip cup shows clean, white milk, no clots. Then you milk her out until the udder is soft and the last squirts are foamy. Bramble next. (It's the routine most books recommend; the family did it for years before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
+                          "text": "The warm cloth brings her milk down. The strip cup shows clean milk, no clots. You milk her out until the udder is soft. Bramble next. (Most books recommend this; the family did it for years before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
                           "do": [
                             {
                               "swap": [
@@ -811,7 +817,7 @@
                       "text": "Grab the teats and pull down, hard, the way it looks in cartoons.",
                       "then": [
                         {
-                          "text": "Juniper's whole body says no. She shifts, sets a hoof down squarely in the pail, and looks at you. Pulling hurts the teat. You squeeze milk out; you don't pull it. Start again, gently.",
+                          "text": "Juniper's whole body says no. She sets a hoof squarely in the pail and looks at you. Pulling hurts the teat. You squeeze milk out; you don't pull it. Start again, gently.",
                           "do": [
                             {
                               "meter": {
@@ -1681,10 +1687,10 @@
       "if": {
         "has": "milk"
       },
-      "text": "Warm milk in the pail, and warm milk turns fast. Behind the milking stand, a door to a cool stone room: the dairy, where spring water runs through a trough."
+      "text": "Warm milk turns fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."
     },
     {
-      "text": "Two does with tight, full udders, calling. A pail hangs on its hook. They won't wait all day.",
+      "text": "Two does with tight, full udders, calling. A pail hangs on its hook.",
       "if": {
         "not": {
           "marked": "milkedAt"
@@ -1701,7 +1707,7 @@
       }
     },
     {
-      "text": "Beyond the pig pen, a swept path runs to a shed that keeps cool on purpose.",
+      "text": "Past the pig pen, a swept path runs to a shed kept cool on purpose.",
       "clue": 1,
       "if": {
         "unfound": "butchery"
@@ -1720,7 +1726,7 @@
         "phaseIs": "Late Spring"
       }
     },
-    "Hay dust in the light, and every animal watching to see what you'll do."
+    "Hay dust in the light, every animal watching you."
   ],
   "wake": {
     "marked": "milkedAt"

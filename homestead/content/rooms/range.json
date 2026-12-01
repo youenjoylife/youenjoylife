@@ -881,7 +881,7 @@
   ],
   "hint": [
     {
-      "text": "A rack of bows and a board of carved rules. Nobody should loose an arrow here before reading the board.",
+      "text": "A rack of bows and a board of carved rules. Read the board before you loose an arrow.",
       "if": {
         "not": {
           "any": [
@@ -898,7 +898,7 @@
       "urgent": 1
     },
     "A long quiet lane. Here, patience is the whole lesson.",
-    "Know what's behind it. The board says so, and it means everything."
+    "Know what's behind it. The board says so."
   ],
   "wake": {
     "any": [

@@ -1043,7 +1043,7 @@
   ],
   "hint": [
     {
-      "text": "A cool, clean shed. Something is burned into the inside of the door. Read it before anything else here.",
+      "text": "A cool, clean shed. Something is burned into the door. Read it first.",
       "if": {
         "not": {
           "any": [
@@ -1065,8 +1065,8 @@
       "tag": "locks",
       "urgent": 1
     },
-    "A quiet room for serious work. Respect lives in how clean it's kept.",
-    "Everything here has a reason, and the reason is: waste nothing."
+    "A quiet room for serious work, kept clean out of respect.",
+    "Everything here has one reason: waste nothing."
   ],
   "wake": {
     "any": [

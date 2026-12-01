@@ -68,43 +68,43 @@ put(k)
 LOCKS = {
   'compost': (["buildbay", "leaves", "straw", "pail", "fork"],
               {"any": [{"skill": "compost_ratio"}, ph("Early Summer")]},
-              "Three empty bays, a drift of dry leaves, straw, a pail of scraps. The family's note said start here. A pile wants the right mix: what's brown and dry, and what's green and wet."),
+              "Three empty bays, dry leaves, straw, a pail of scraps. The note said start here. A pile wants the right mix of brown and dry, green and wet."),
   'garden': (["coldframe", "shelf", "bench", "table", "beds", "hailroll"],
              {"any": [{"flag": "hardening"}, ph("Early Summer")]},
-             "Seedlings in the cold frame, pale and leggy, leaning at the glass. Plants raised indoors have to be toughened before they go into the open."),
+             "Pale, leggy seedlings lean at the cold frame's glass. Plants raised indoors must be toughened before they go out."),
   'dairy': (["cooler", "crocks"],
             {"any": [{"flag": "milkChilling"}, ph("High Summer")]},
-            "Cold water running through a stone trough. Fresh milk turns fast. What would it want, the moment it leaves the goat?"),
+            "Cold water runs through a stone trough. Fresh milk turns fast. What does it want, the moment it leaves the goat?"),
   'orchard': (["berries", "screen"],
               {"any": [{"flag": "berriesDrying"}, ph("Late Summer")]},
-              "Serviceberries along the draw and a screen on sawhorses in the dry air. What the birds don't take, the sun could keep."),
+              "Serviceberries along the draw, a screen on sawhorses. What the birds don't take, the sun could keep."),
   'river': (["water", "tracks", "stones", "nettles"],
             {"any": [{"flag": "tracksRead"}, ph("High Summer")]},
-            "Mud at the edge, printed all over. Everything that lives here was here last night. Wait long enough by the tracks and you'll meet one."),
+            "Mud at the edge, printed all over. Wait long enough by the tracks and you'll meet one."),
   'range': (["rules", "rack"],
             {"any": [{"flag": "readRules"}, ph("Late Summer")]},
-            "A rack of bows and a board of carved rules. Nobody should loose an arrow here before reading the board."),
+            "A rack of bows and a board of carved rules. Read the board before you loose an arrow."),
   'build': (["jar", "sand", "wall"],
             {"any": [{"flag": "jarTested"}, ph("High Summer")]},
-            "A half-built wall and a glass jar on a post. Before you build with earth, you have to know what's in it. The clay bank is up in the hills."),
+            "A half-built wall and a glass jar on a post. Before you build with earth, know what's in it. The clay bank is in the hills."),
   'butchery': (["teach", "salt", "john"],
                {"any": [{"flag": "butcheryTaught"}, {"flag": "carcassBuckling"}, {"flag": "carcassDeer"}, ph("Early Fall")]},
-               "A cool, clean shed. Something is burned into the inside of the door. Read it before anything else here."),
+               "A cool, clean shed. Something is burned into the door. Read it first."),
   'herbs': (["line", "book"],
             {"any": [{"flag": "herbsDrying"}, ph("High Summer")]},
-            "An empty drying line and an herb book. The jars are behind it all, out of reach until there's something to hang."),
+            "An empty drying line and an herb book. The jars stay out of reach until there's something to hang."),
   'craft': (["wool", "candles"],
             {"any": [{"has": "tallow"}, {"has": "hide"}, {"flag": "lanternLit"}, ph("Early Fall")]},
-            "A candle rack with no candles and a basket of wool. This room turns what's left over into what's needed. What's left over from the butchery?"),
+            "An empty candle rack and a basket of wool. This room turns leftovers into needs. What's left over from the butchery?"),
   'pantry': (["tally", "spices", "beansack"],
              {"any": [{"flag": "tallyRead"}, ph("Early Summer")]},
-             "Shelves going back into the dark, and a chalk slate on the door. Before you take anything from a pantry, you count."),
+             "Shelves into the dark, a chalk slate on the door. Before you take from a pantry, you count."),
   'cellar': (["lantern", "bins", "shelves", "hooks", "eggcrock", "krautcrock", "limeshelf", "watercrocks"],
              {"any": [{"flag": "lanternLit"}, ph("Early Fall")]},
-             "Bins, shelves, crocks: enough to work by. But the back of the cellar is black, and something back there is waiting. A tin lantern hangs on a hook, empty."),
+             "Bins, shelves, crocks. But the back of the cellar is black, and something there is waiting. An empty tin lantern hangs on a hook."),
   'icebox': (["interior", "doordrawing", "cord"],
              {"any": [{"flag": "iceClean"}, ph("Late Summer")]},
-             "The smell arrives first. Nobody can learn anything in here until it's been faced and cleaned out."),
+             "The smell arrives first. Nothing happens in here until it's faced and cleaned out."),
 }
 for rid, (early, wake, hint) in LOCKS.items():
     r = room(rid)
@@ -125,7 +125,7 @@ pa = room('pantry'); also_set(pa, 'tally', 'look', 'tallyRead'); put(pa)
 ce = room('cellar')
 lan = next(x for x in ce['hotspots'] if x['id'] == 'lantern')
 uses = [u for u in lan['actions'].get('use', []) if u.get('tag') != TAG]
-uses.append({"tag": TAG, "with": "ember_pot", "text": "You tip a live coal into the lantern's cup and feed it a twist of dry grass. It's a smoky, sullen light, but it's light. The cellar shows itself.", "do": [{"set": "lanternLit"}]})
+uses.append({"tag": TAG, "with": "ember_pot", "text": "A live coal and a twist of dry grass in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself.", "do": [{"set": "lanternLit"}]})
 lan['actions']['use'] = uses
 put(ce)
 

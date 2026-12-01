@@ -23,11 +23,11 @@
   ],
   "phaseText": [
     "",
-    "Late May is behind you. The last frost has passed, and tender plants can go out.",
-    "Long, hot days. Afternoon thunderheads build over the peaks. Hail weather.",
-    "The nights are cooling. Everything that's going to ripen is racing to do it.",
-    "Early October is near. The soil is cooling. It's garlic weather, and time to bring everything in.",
-    "The first hard frost. Whatever isn't in by now belongs to winter."
+    "Late May is behind you. The last frost has passed; tender plants can go out.",
+    "Long, hot days. Thunderheads over the peaks. Hail weather.",
+    "Cooling nights. Everything ripening is racing to finish.",
+    "Early October is near. The soil cools. Garlic weather, and time to bring everything in.",
+    "The first hard frost. Whatever isn't in belongs to winter."
   ],
   "ticksPerPhase": 14,
   "daysPerTick": 2,
@@ -1655,8 +1655,8 @@
         }
       ],
       "text": [
-        "The frost comes in the night, silver on everything. The cellar shelves are thin, and the woodpile is short.",
-        "The land isn't angry. It just keeps its own calendar. Next year you'll start earlier, and you'll start together."
+        "Frost in the night, silver on everything. The shelves are thin, the woodpile short.",
+        "The land isn't angry. It keeps its own calendar. Next year you'll start earlier, together."
       ]
     },
     "demo": {
@@ -1672,7 +1672,7 @@
       "if": {
         "phase": "Early Fall"
       },
-      "text": "A chinook roars down off the peaks overnight, warm and wild, rattling every loose board on the place. By morning it's gone. Anything not tied down is in the next county.",
+      "text": "A chinook roars off the peaks overnight, warm and wild, rattling every loose board. By morning it's gone, and so is anything not tied down.",
       "do": []
     },
     {
@@ -1688,7 +1688,7 @@
         ]
       },
       "room": "land",
-      "text": "Voices at the gate. A woman and a boy of nine or so stand at the fence with one shared pack and dust to the knees: Ana Rivera and her son, Mateo, walking out of town. \"We're not asking for much,\" Ana says. \"Water. Directions. Maybe work.\" Mateo is looking at the goats like they're the first good thing he's seen in weeks.",
+      "text": "Voices at the gate: a woman and a boy of nine, one shared pack, dust to the knees. Ana Rivera and her son Mateo, walking out of town. \"Water,\" Ana says. \"Directions. Maybe work.\" Mateo looks at the goats like they're the first good thing he's seen in weeks.",
       "do": [
         {
           "set": "riverasArrived"
@@ -1701,7 +1701,7 @@
                 "text": "\"There's work here and there's room. Stay.\"",
                 "then": [
                   {
-                    "text": "Ana's face does something complicated, then settles. Mateo is already at the pasture fence. That night there are four at the long table, and Moth chooses Mateo's lap. Two more pairs of hands. Two more mouths.",
+                    "text": "Ana's face does something complicated, then settles. That night there are four at the long table, and Moth chooses Mateo's lap. Two more pairs of hands. Two more mouths.",
                     "do": [
                       {
                         "set": [
@@ -1727,7 +1727,7 @@
                 "text": "\"Let us fill your pack. Food, water, and a good map.\"",
                 "then": [
                   {
-                    "text": "You fill their pack with beans, a loaf and dried berries, and draw the way to the valley farms. Ana squeezes your hand hard. \"We'll remember this place.\" They go on down the road.",
+                    "text": "Beans, a loaf, dried berries, and a map to the valley farms. Ana squeezes your hand. \"We'll remember this place.\"",
                     "do": [
                       {
                         "set": [
@@ -1752,7 +1752,7 @@
                 "text": "\"I'm sorry. We can't feed anyone else this year.\"",
                 "then": [
                   {
-                    "text": "Ana nods like she expected it. Mateo looks back at the goats once. They go on down the road. The quiet afterward is a different kind of quiet.",
+                    "text": "Ana nods like she expected it. Mateo looks back at the goats once. The quiet afterward is a different kind of quiet.",
                     "do": [
                       {
                         "set": [
@@ -1786,7 +1786,7 @@
           }
         ]
       },
-      "text": "Many hands: Ana knows potatoes and Mateo has decided he is in charge of the hens. The harvest goes twice as fast, and Ana hauls water from the spring every morning without being asked.",
+      "text": "Many hands: Ana knows potatoes, and Mateo has put himself in charge of the hens. The harvest goes twice as fast.",
       "do": [
         {
           "meter": {
@@ -1809,7 +1809,7 @@
           }
         ]
       },
-      "text": "A wagon creaks up the road: Ana and Mateo, sunburned and grinning, with a farm family from the valley. They've brought a sack of salt and a sack of onions. \"We said we'd remember,\" Ana says.",
+      "text": "A wagon creaks up the road: Ana and Mateo, sunburned and grinning, with a sack of salt and a sack of onions. \"We said we'd remember.\"",
       "do": [
         {
           "give": "salt"
@@ -1837,7 +1837,7 @@
           }
         ]
       },
-      "text": "A boy on a bicycle at the gate, out of breath, with a folded note for {friend}. They read it twice. \"It's my sister. Lena. She's in town, and she's sick, and there's nobody.\" They look at you. They don't ask. They don't have to.",
+      "text": "A boy on a bicycle brings a note for {friend}. They read it twice. \"My sister, Lena. She's sick in town, and there's nobody.\" They look at you. They don't ask.",
       "do": [
         {
           "set": "sisterNews"
@@ -1850,7 +1850,7 @@
                 "text": "\"We go together. Now.\"",
                 "then": [
                   {
-                    "text": "You close every gate, leave the goats extra water and hay, and walk the long road to town together. Three days there and back. Lena comes home with you, thin and feverish, riding in a borrowed cart. You'll be behind on everything. You don't care.",
+                    "text": "You close every gate, leave the goats extra hay, and walk to town together. Three days there and back. Lena rides home in a borrowed cart, thin and feverish. You'll be behind on everything. You don't care.",
                     "do": [
                       {
                         "set": [
@@ -1875,7 +1875,7 @@
                 "text": "\"Go. I'll hold the place until you're back.\"",
                 "then": [
                   {
-                    "text": "{Friend} hugs you hard and is gone down the road at a run. The homestead suddenly feels very big. Any two-person job will have to wait until they're back.",
+                    "text": "{Friend} hugs you hard and runs down the road. The homestead feels very big. Two-person jobs wait until they're back.",
                     "do": [
                       {
                         "set": [
@@ -1894,7 +1894,7 @@
                 "text": "\"We can't spare you right now. Not with the harvest coming.\"",
                 "then": [
                   {
-                    "text": "{Friend} stares at you for a long moment. Then they nod, fold the note very small, and go back to work. They don't say much for days.",
+                    "text": "{Friend} stares at you a long moment, then folds the note very small and goes back to work. They don't say much for days.",
                     "do": [
                       {
                         "set": [
@@ -1931,7 +1931,7 @@
           }
         ]
       },
-      "text": "Footsteps on the road at dusk. {Friend}, with a thin young woman leaning on their arm: Lena. \"She'll mend,\" {friend} says. \"She'd like to help, once she can stand up straight.\" Lena smiles at you, embarrassed and grateful.",
+      "text": "Footsteps at dusk: {Friend}, with Lena leaning on their arm. \"She'll mend,\" {friend} says. \"She'd like to help, once she can stand straight.\" Lena smiles, embarrassed and grateful.",
       "do": [
         {
           "unset": "friendAway"
@@ -1957,7 +1957,7 @@
           "microSoilDone"
         ]
       },
-      "text": "<span class=\"phase\">Something has changed in you.</span> You stand in the middle of the land and you can feel it: the compost breathing, the brine fizzing, the starter rising, the milk resting, the roots trading in the dark. Billions of lives, all working, all with you. {Friend} feels it too. Neither of you says anything for a long time.",
+      "text": "<span class=\"phase\">Something has changed in you.</span> You can feel it all: the compost breathing, the brine fizzing, the starter rising, the roots trading in the dark. Billions of lives, working with you. {Friend} feels it too. Neither of you speaks.",
       "do": [
         {
           "set": "microAll"
@@ -1982,7 +1982,7 @@
           "tokFeather"
         ]
       },
-      "text": "<span class=\"phase\">The three hollows are full.</span> Somewhere inside the narrow door, a wooden bolt slides back with a long, satisfied sound. The door swings open an inch, on its own, and cool air smells of paper and pine.",
+      "text": "<span class=\"phase\">The three hollows are full.</span> Inside the narrow door, a wooden bolt slides back with a long, satisfied sound. The door swings open an inch on its own. Cool air, paper and pine.",
       "do": [
         {
           "set": "calendarOpen"
@@ -2054,7 +2054,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">At the far end of the north field</span>, where the grass meets the pines, a figure in a long coat is standing very still. It raises one hand, once. You blink, and the field is only a field. {Friend} saw it too. Neither of you says so.",
+      "text": "<span class=\"phase\">At the far end of the north field</span>, where the grass meets the pines, a figure in a long coat stands very still. It raises one hand. You blink, and the field is only a field. {Friend} saw it too. Neither of you says so.",
       "do": [
         {
           "act": 2
@@ -2079,7 +2079,7 @@
           }
         ]
       },
-      "text": "That night you dream of a child on the hill above the orchard, sitting in the grass with a box of crayons, drawing you. When you wake there's crayon dust on the windowsill. Moth is sitting in it, unbothered.",
+      "text": "You dream of a child on the hill above the orchard, drawing you with crayons. In the morning there's crayon dust on the windowsill. Moth sits in it, unbothered.",
       "do": [
         {
           "evo": 1
@@ -2127,7 +2127,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">The loop closes.</span> Goat to compost to garden to kitchen to pigs and back to compost: every output has become someone else's input. You stand in the yard and feel it turning, like a slow wheel, and for the first time the homestead feels like it knows you.",
+      "text": "<span class=\"phase\">The loop closes.</span> Goat to compost to garden to kitchen to pigs and back: every output is someone else's input. You feel it turning like a slow wheel, and the homestead seems to know you.",
       "do": [
         {
           "set": "loopClosed"
@@ -2159,7 +2159,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">Something has slowed down.</span> Not the work. You. You notice you've stopped walking fast between chores. The pile hums at night now, and you can hear it from the kitchen.",
+      "text": "<span class=\"phase\">Something has slowed down.</span> Not the work. You. You've stopped walking fast between chores. At night you can hear the pile hum from the kitchen.",
       "do": [
         {
           "act": 3
@@ -2183,7 +2183,7 @@
           }
         ]
       },
-      "text": "The kale and the young cabbages are crawling with aphids, gray-green and clustered thick on the undersides of the leaves. Your hands itch to do something.",
+      "text": "Aphids, gray-green and thick under the kale and cabbage leaves. Your hands itch to do something.",
       "do": [
         {
           "set": "aphids"
@@ -2220,7 +2220,7 @@
       "if": {
         "act": 4
       },
-      "text": "The long-coated figure walks beside you along the ditch for a while. It doesn't speak. Up close it's hard to see, like heat over a road. When you turn to look, there's only the ditch, and the water, and {friend} smiling at you strangely.",
+      "text": "The long-coated figure walks beside you along the ditch, silent, hard to see, like heat over a road. When you turn, there's only the water, and {friend} smiling at you strangely.",
       "do": [
         {
           "evo": 1
@@ -2244,7 +2244,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">The map folds.</span> The land, the barn, the kitchen, the orchard, the pile, the cellar, the hills: you are standing in all of them at once, a circle of every place you've tended, and in the middle of it the light from Amiya's last drawing. {Friend} takes your hand.",
+      "text": "<span class=\"phase\">The map folds.</span> You stand in every place you've tended at once, a circle, and in its middle the light from Amiya's last drawing. {Friend} takes your hand.",
       "do": [
         {
           "act": 5
@@ -2273,7 +2273,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned inside the potting-shed door, a journal page, water-stained, about a garden on a Brooklyn roof.",
+      "text": "<span class=\"found\">✦</span> Inside the potting-shed door, a water-stained journal page about a Brooklyn roof.",
       "do": [
         {
           "skill": "f_rooftop"
@@ -2299,7 +2299,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Tucked in a coffee can of seed packets by the bench, a folded journal page: \"A quarter acre.\"",
+      "text": "<span class=\"found\">✦</span> In a coffee can of seed packets, a folded journal page: \"A quarter acre.\"",
       "do": [
         {
           "skill": "f_denver"
@@ -2325,7 +2325,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pressed between the pages of the herb book, like a flower, a journal page about Aja.",
+      "text": "<span class=\"found\">✦</span> Pressed in the herb book like a flower, a journal page about Aja.",
       "do": [
         {
           "skill": "f_aja"
@@ -2351,7 +2351,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> On a nail by the cooler, a journal page, curled from the damp: \"Goats in a snowstorm.\"",
+      "text": "<span class=\"found\">✦</span> On a nail by the cooler, a damp-curled page: \"Goats in a snowstorm.\"",
       "do": [
         {
           "skill": "f_goats"
@@ -2377,7 +2377,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Wrapped around a pencil stub in the jar of tools, a journal page: \"Five acres.\"",
+      "text": "<span class=\"found\">✦</span> Wrapped around a pencil stub, a journal page: \"Five acres.\"",
       "do": [
         {
           "skill": "f_five"
@@ -2403,7 +2403,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In the lantern's light, a journal page tucked behind the oldest jar: \"I wasn't afraid.\"",
+      "text": "<span class=\"found\">✦</span> Behind the oldest jar, a journal page: \"I wasn't afraid.\"",
       "do": [
         {
           "skill": "f_afraid"
@@ -2429,7 +2429,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Low on the wall, under all the crayon, the last page of How It Began, in Yoshua's tall slanting hand.",
+      "text": "<span class=\"found\">✦</span> Low on the wall, under the crayon, the last page of How It Began, in Yoshua's slanting hand.",
       "do": [
         {
           "skill": "f_question"
@@ -2458,7 +2458,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Rolled inside the hail cloth's hoops, a page in Yoshua's hand, a little sheepish.",
+      "text": "<span class=\"found\">✦</span> Rolled in the hail cloth's hoops, a sheepish page in Yoshua's hand.",
       "do": [
         {
           "skill": "m_hail"
@@ -2484,7 +2484,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> On the rules board, under one of the carved rules, a newer line scratched in a different hand.",
+      "text": "<span class=\"found\">✦</span> Under a carved rule, a newer line scratched in a different hand.",
       "do": [
         {
           "skill": "m_rule"
@@ -2510,7 +2510,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned over the wool basket, a crayon drawing that makes you laugh out loud.",
+      "text": "<span class=\"found\">✦</span> Over the wool basket, a crayon drawing that makes you laugh out loud.",
       "do": [
         {
           "skill": "m_talk"
@@ -2536,7 +2536,7 @@
           }
         ]
       },
-      "text": "{Friend} walks up from the gate with something from the mailbox. A postcard, a picture of the Flatirons on the front, the stamp paid in eggs, by the look of the crayon egg drawn next to it. It's from the mail carrier, written long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
+      "text": "{Friend} brings something up from the mailbox. A postcard of the Flatirons, a crayon egg drawn by the stamp. From the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
       "do": [
         {
           "skill": "v_delia"
@@ -2624,7 +2624,7 @@
           }
         ]
       },
-      "text": "Wedged in a crack of the barn wall, at a child's height, a folded sheet of paper covered in crayon. <span class=\"found\">✦ A voice: Sky.</span>",
+      "text": "In a crack of the barn wall, at a child's height, a folded sheet covered in crayon. <span class=\"found\">✦ A voice: Sky.</span>",
       "do": [
         {
           "skill": "v_sky"
@@ -2714,7 +2714,7 @@
           }
         ]
       },
-      "text": "{Friend} walks up from the gate with something from the mailbox. A long envelope with a county seal, three notices folded inside. The last one has pencil on it. <span class=\"found\">✦ A voice: the county office.</span>",
+      "text": "{Friend} brings something up from the mailbox. A county envelope, three notices inside. The last has pencil on it. <span class=\"found\">✦ A voice: the county office.</span>",
       "do": [
         {
           "skill": "v_county"
@@ -2802,7 +2802,7 @@
           }
         ]
       },
-      "text": "The wind drops. On the ridge above the spring, where nobody was a moment ago, an old man in a sweat-stained hat is leaning on a fence post that isn't there, looking down at the homestead. He doesn't seem surprised to see you. He talks as if you'd asked him something, and while he talks, the grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
+      "text": "The wind drops. On the ridge, where nobody was a moment ago, an old man in a sweat-stained hat leans on a fence post that isn't there. He talks as if you'd asked him something, and the grass shows through him. <span class=\"found\">✦ A voice: Hal.</span>",
       "do": [
         {
           "set": "echo_hal"
@@ -2902,7 +2902,7 @@
           }
         ]
       },
-      "text": "Dusk at the fire circle. Across the ring, on the log bench, someone young is sitting with their knees pulled up, poking the coals with a stick. The coals don't move. They look up at you the way you look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+      "text": "Dusk at the fire circle. Someone young sits on the log bench, poking the coals with a stick. The coals don't move. They look at you the way you look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
       "do": [
         {
           "set": "echo_wren"
@@ -3004,7 +3004,7 @@
           }
         ]
       },
-      "text": "{Friend} walks up from the gate with something from the mailbox. A plain envelope, no return address, the letter inside written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span>",
+      "text": "{Friend} brings something up from the mailbox. No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span>",
       "do": [
         {
           "skill": "v_martin"
@@ -3092,7 +3092,7 @@
           }
         ]
       },
-      "text": "Late at night the stove ticks down, and there's a man at the long table who wasn't there when you came in: overalls, big hands folded, a cup of coffee he isn't drinking. The kitchen around him is a different kitchen, linoleum and a calendar from 1955, and then it isn't. <span class=\"found\">✦ A voice: Walt.</span>",
+      "text": "Late at night, a man at the long table who wasn't there before: overalls, big hands folded, coffee he isn't drinking. Around him, linoleum and a calendar from 1955. Then not. <span class=\"found\">✦ A voice: Walt.</span>",
       "do": [
         {
           "set": "echo_walt"
@@ -3191,7 +3191,7 @@
           }
         ]
       },
-      "text": "<span class=\"down\">A green-black sky over the peaks, a cold gust, then hail: white marbles hammering the beds for ten long minutes, then gone, as if it never happened. The sun comes back out on a ruin.</span> Chard and kale hang in ribbons. The squash leaves are shot through like old lace. The beans are stripped to stems.",
+      "text": "<span class=\"down\">A green-black sky, a cold gust, then hail: white marbles hammering the beds for ten minutes. Then sun, on a ruin.</span> Chard and kale in ribbons, squash leaves like old lace, beans stripped to stems.",
       "do": [
         {
           "set": "hailDone"
@@ -3205,7 +3205,7 @@
               "if": {
                 "flag": "hailCover"
               },
-              "text": "Under the hail cloth, the tomatoes stand untouched, the only green thing that looks like itself.",
+              "text": "Under the hail cloth, the tomatoes stand untouched.",
               "do": []
             },
             {
@@ -3229,7 +3229,7 @@
                 "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
                 "then": [
                   {
-                    "text": "You and {friend} pull the shredded plants into the barrow and sow quick crops in the warm soil: bush beans, turnips, lettuce, radishes. There's maybe ten weeks to frost. It might be enough.",
+                    "text": "You and {friend} clear the wreck and sow quick crops: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. It might be enough.",
                     "do": [
                       {
                         "set": "hailPull"
@@ -3254,7 +3254,7 @@
                 "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
                 "then": [
                   {
-                    "text": "Slow work, plant by plant. You leave every chard crown and squash vine that still has a living tip, and drop bean seeds into the bare patches between them.",
+                    "text": "Slow work, plant by plant. You keep every crown and vine with a living tip, and drop bean seeds in the gaps.",
                     "do": [
                       {
                         "set": "hailTrim"
@@ -3279,7 +3279,7 @@
                 "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
                 "then": [
                   {
-                    "text": "It's hard not to touch it. You sit on the bench by the beds a long time instead, and then you go do something else.",
+                    "text": "It's hard not to touch it. You sit by the beds a long time, then go do something else.",
                     "do": [
                       {
                         "set": "hailSit"
@@ -3322,7 +3322,7 @@
           }
         ]
       },
-      "text": "Twelve days after the hail, the garden is talking back. The chard and kale have pushed out new leaves from the crown, thicker and darker than before. The squash has sent a fresh runner off the old vine. Under the soil the potatoes never noticed a thing. The beans are gone for good.",
+      "text": "Twelve days after the hail, the garden talks back. Chard and kale push new leaves from the crown, darker than before. The squash sends a fresh runner. The potatoes never noticed. The beans are gone for good.",
       "do": [
         {
           "meter": {
@@ -3345,7 +3345,7 @@
                   55
                 ]
               },
-              "text": "And something you never planted: dill and cilantro sprouting everywhere, from seed heads the hail threshed and scattered.",
+              "text": "And something you never planted: dill and cilantro everywhere, from seed heads the hail threshed.",
               "do": [
                 {
                   "meter": {
@@ -3381,7 +3381,7 @@
           }
         ]
       },
-      "text": "Your second sowing is up in neat rows: beans unfolding, radishes nearly ready. Then, at the compost pile, you stop. The chard you pulled after the hail has rooted in the heap and is growing out of it, fat and green.",
+      "text": "Your second sowing is up in neat rows. Then, at the compost pile, you stop: the chard you pulled has rooted in the heap, fat and green.",
       "do": [
         {
           "meter": {
@@ -3413,7 +3413,7 @@
           }
         ]
       },
-      "text": "Half the garden came back on its own and the other half you planted. It took twice the work of either, and it looks like a patchwork quilt. It's going to feed you.",
+      "text": "Half the garden came back on its own, half you planted. Twice the work, a patchwork quilt. It will feed you.",
       "do": [
         {
           "meter": {
@@ -3459,7 +3459,7 @@
                   35
                 ]
               },
-              "text": "<span class=\"down\">An early frost, the first night of October, a week before the beans you sowed after the hail were ready.</span> You pick what you can in the cold morning: a few handfuls.",
+              "text": "<span class=\"down\">An early frost, the first night of October, a week before the late beans were ready.</span> You pick a few cold handfuls.",
               "do": [
                 {
                   "ripple": {
@@ -3470,7 +3470,7 @@
               ]
             },
             {
-              "text": "The beans you sowed after the hail come in thick, just ahead of the frost. You pick for two days.",
+              "text": "The late beans come in thick, just ahead of the frost. You pick for two days.",
               "do": [
                 {
                   "meter": {
@@ -3503,7 +3503,7 @@
           }
         ]
       },
-      "text": "Something has been in the beds overnight: dozens of small cone-shaped holes, each the size of a fist, the soil flicked neatly aside. In the gray before sunrise you see it. Low and round, the size of a cat, its back furred with something like moss, a stripe down it white as frost. Its eyes hold a little light of their own. It's nose-deep in the garlic bed and it hasn't noticed you.",
+      "text": "Dozens of fist-sized, cone-shaped holes in the beds overnight. In the gray before sunrise you see it: low and round, cat-sized, moss-backed, a stripe white as frost. Its eyes hold a little light. It's nose-deep in the garlic and hasn't noticed you.",
       "do": [
         {
           "set": [
@@ -3522,7 +3522,7 @@
                 "text": "Grab the shovel and run at it. Get it out of the beds for good.",
                 "then": [
                   {
-                    "text": "It doesn't run. It turns its back to you, stamps twice, and lifts that frost-white plume of a tail. You know what's coming a half-second too late. You smell like it for three days, and so does the shovel. It leaves, in its own time, and doesn't come back.",
+                    "text": "It doesn't run. It stamps twice and lifts that frost-white tail. You understand a half-second too late. You smell of it for three days. It leaves in its own time, and doesn't come back.",
                     "do": [
                       {
                         "unset": "diggerHere"
@@ -3549,7 +3549,7 @@
                 "text": "You have the bow. Shoot it.",
                 "then": [
                   {
-                    "text": "It drops without a sound. Up close it's smaller than it looked, and the moss on its back is just fur, already dull. You bury it under the plum tree. When you lift it, its belly is round and heavy, and you understand why: it's full of cutworms, fat and gray, dozens of them.",
+                    "text": "It drops without a sound. Up close it's small, the moss just dull fur. When you lift it to bury it, its belly is heavy: dozens of cutworms, fat and gray.",
                     "do": [
                       {
                         "unset": "diggerHere"
@@ -3585,7 +3585,7 @@
                 "text": "Stay still. Watch what it's actually doing.",
                 "then": [
                   {
-                    "text": "You hold still so long your knees ache. It noses into a hole and comes up with a cutworm, fat and gray and curled like a letter C. Crunches it. Another hole, another one. Every one of those holes is a cutworm that won't chew through a seedling at the soil line tonight. When the sun clears the ridge it waddles off toward the compost yard, not hurrying, and looks back at you once.",
+                    "text": "You hold still until your knees ache. It noses up a cutworm, fat and gray, curled like a C. Crunch. Another. Every hole is a cutworm that won't clip a seedling tonight. At sunrise it waddles toward the compost yard and looks back at you once.",
                     "do": [
                       {
                         "unset": "diggerHere"
@@ -3646,7 +3646,7 @@
                   70
                 ]
               },
-              "text": "<span class=\"down\">Cutworms.</span> One morning, a row of young cabbages lies flat, each stem clipped clean at the soil line as if with scissors. The next morning, more. Nothing is digging them out of the beds at night anymore.",
+              "text": "<span class=\"down\">Cutworms.</span> A row of young cabbages lies flat, each stem clipped at the soil line. The next morning, more. Nothing digs them out at night anymore.",
               "do": [
                 {
                   "meter": {
@@ -3665,7 +3665,7 @@
               ]
             },
             {
-              "text": "A few seedlings clipped off at the soil line, here and there. Cutworms. Nothing digs them out at night anymore. You start checking the beds with a flashlight.",
+              "text": "A few seedlings clipped at the soil line. Cutworms. You start checking the beds by flashlight.",
               "do": [
                 {
                   "skill": "night_digger"
@@ -3699,7 +3699,7 @@
           }
         ]
       },
-      "text": "The cone-shaped holes still appear some mornings, fewer now. Your fall starts stand untouched, not one clipped stem in the whole garden. In the compost yard, the pile has been dug into and loosened all along one side, the way you'd turn it yourself if you had the time.",
+      "text": "The cone-shaped holes still appear some mornings. Not one clipped stem in the garden. And the compost pile has been loosened along one side, the way you'd turn it yourself.",
       "do": [
         {
           "meter": {
@@ -3728,7 +3728,7 @@
           }
         ]
       },
-      "text": "Crows, a dozen of them, walking the north field in their careful way and pulling up the sprouted seed. One of them sits apart on the fence post, a single white feather in its wing, and watches you with its head tilted. It makes a sound like a question.",
+      "text": "A dozen crows walk the north field, pulling up the sprouted seed. One sits apart on a post, a white feather in its wing, head tilted. It makes a sound like a question.",
       "do": [
         {
           "set": [
@@ -3747,7 +3747,7 @@
                 "text": "Shoot one and hang it on the fence, the old farmers' way.",
                 "then": [
                   {
-                    "text": "The flock explodes off the field, shouting. You hang the dead one on the wire. By evening there isn't a crow on the place. From the cottonwoods past the pond, the white-feathered one watches you hang it.",
+                    "text": "The flock explodes off the field, shouting. You hang the dead one on the wire. From the cottonwoods, the white-feathered one watches.",
                     "do": [
                       {
                         "unset": "crowsHere"
@@ -3780,7 +3780,7 @@
                 "text": "Build a scarecrow from your old city clothes.",
                 "then": [
                   {
-                    "text": "Your old jacket, a broom handle and a sack of straw for a head. The crows keep off the field for nine days. On the tenth, the white-feathered one is sitting on its shoulder, and the others are back to work underneath.",
+                    "text": "Your old jacket, a broom handle, a straw head. The crows keep off for nine days. On the tenth, the white-feathered one sits on its shoulder.",
                     "do": [
                       {
                         "unset": "crowsHere"
@@ -3802,7 +3802,7 @@
                 "text": "Leave a sunflower head on the far post for them. Share.",
                 "then": [
                   {
-                    "text": "You set an old sunflower head on the far fence post, away from the field, and step back. The white-feathered one drops onto it first, then the rest. They're louder about it than they need to be.",
+                    "text": "You set a sunflower head on the far post. The white-feathered one drops onto it first, then the rest, louder than they need to be.",
                     "do": [
                       {
                         "unset": "crowsHere"
@@ -3854,7 +3854,7 @@
               "if": {
                 "flag": "crowsShot"
               },
-              "text": "<span class=\"down\">Grasshoppers.</span> Late summer, and the dry grass hums with them. They come into the beds in waves and lace the bean leaves and the lettuce. No crows work the field anymore. And whenever you walk out, a crow somewhere starts scolding, and the others take it up. They remember your face.",
+              "text": "<span class=\"down\">Grasshoppers.</span> They come into the beds in waves and lace the beans and lettuce. No crows work the field. When you walk out, a crow somewhere starts scolding. They remember your face.",
               "do": [
                 {
                   "meter": {
@@ -3874,7 +3874,7 @@
               "if": {
                 "flag": "crowsFed"
               },
-              "text": "Grasshoppers rise out of the dry grass in late summer, and the crows walk the edges of the garden snapping them up, a dozen black shapes working like hired hands. On the far post one morning, the white-feathered crow has left something: a small blue glass bead, smooth as a seed.",
+              "text": "Grasshoppers rise from the dry grass, and the crows work the garden edges like hired hands. One morning, on the far post: a small blue glass bead, smooth as a seed.",
               "do": [
                 {
                   "meter": {
@@ -3896,7 +3896,7 @@
                           30
                         ]
                       },
-                      "text": "They're bold now, though. One afternoon they strip a whole row of ripening corn before you can wave them off.",
+                      "text": "They're bold now, though. One afternoon they strip a row of ripening corn.",
                       "do": [
                         {
                           "meter": {
@@ -3916,7 +3916,7 @@
               ]
             },
             {
-              "text": "Grasshoppers in late summer, and the crows come and go with them, eating some, ignoring the scarecrow entirely. It's about even.",
+              "text": "Grasshoppers, and crows eating some of them, ignoring the scarecrow. About even.",
               "do": [
                 {
                   "ripple": {
@@ -3954,7 +3954,7 @@
           }
         ]
       },
-      "text": "The air at the range goes still. The insects stop. At the far end, beyond the bales, in a mist that wasn't there a moment ago, stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes out, the grass bows down the whole length of the lane. It looks straight at you, and it isn't afraid.",
+      "text": "The range goes still. Beyond the bales, in a mist that wasn't there, stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes out, the grass bows. It looks straight at you, unafraid.",
       "do": [
         {
           "set": [
@@ -3979,7 +3979,7 @@
                         50
                       ]
                     },
-                    "text": "You loose. The stag simply isn't there. The arrow flies on through the mist, past the backstop, and thunks into the old hollow cottonwood beyond it. A deep hum. Then the bees come out of the trunk like smoke. You run, swatting, all the way to the pond. The board at the range was right: KNOW WHAT'S BEHIND IT.",
+                    "text": "You loose. The stag isn't there. The arrow flies past the backstop into the hollow cottonwood. A deep hum, then bees like smoke. You run to the pond. The board was right: KNOW WHAT'S BEHIND IT.",
                     "do": [
                       {
                         "unset": "stagHere"
@@ -4004,7 +4004,7 @@
                     ]
                   },
                   {
-                    "text": "The arrow strikes. The stag kneels, and as it kneels it changes: an old mule deer buck, gray in the muzzle, his teeth worn almost to the gums. He wouldn't have seen another winter. You sit with him a while. Then you and {friend} carry him down to the butchery, and there will be meat through the cold months.",
+                    "text": "The stag kneels, and changes: an old mule deer buck, gray-muzzled, teeth worn to the gums. He wouldn't have seen another winter. You sit with him, then you and {friend} carry him down. Meat for the cold months.",
                     "do": [
                       {
                         "unset": "stagHere"
@@ -4034,7 +4034,7 @@
                 "text": "Lower the bow. Just look at it.",
                 "then": [
                   {
-                    "text": "You lower the bow and look. It looks back. Then it turns and walks up the draw toward the hills, unhurried, and at the top of the rise it stops and waits, the way a person waits for you to catch up. When you get there it's gone. Where it stood: a white salt lick, licked smooth, and a trail you've never seen running north along the ridge.",
+                    "text": "You lower the bow. It walks up the draw and waits at the top, the way a person waits for you to catch up. When you get there it's gone. Where it stood: a salt lick, licked smooth, and a trail you've never seen running north.",
                     "do": [
                       {
                         "unset": "stagHere"
@@ -4064,7 +4064,7 @@
                 "text": "Shout and wave your arms. Drive it off the range.",
                 "then": [
                   {
-                    "text": "You shout. It doesn't flinch. It finishes looking at you, then leaves in its own time, walking straight through the backstop as if the earth were fog.",
+                    "text": "You shout. It finishes looking at you, then walks straight through the backstop as if the earth were fog.",
                     "do": [
                       {
                         "unset": "stagHere"
@@ -4111,7 +4111,7 @@
               "if": {
                 "flag": "stagTaken"
               },
-              "text": "The deer don't come down the draw anymore. Not one, all fall. The grass in the draw stands tall and unbrowsed. Your garden is untouched, and the evenings feel emptier.",
+              "text": "No deer come down the draw all fall. Your garden is untouched, and the evenings feel emptier.",
               "do": [
                 {
                   "meter": {
@@ -4140,7 +4140,7 @@
                           50
                         ]
                       },
-                      "text": "The herd comes down the draw at dusk now, more of them than before, and one night they find the garden. By morning the late cabbages are chewed to the stems. Behind them on the ridge, for a moment, something pale.",
+                      "text": "The herd comes down at dusk, more than before, and one night finds the garden. The late cabbages are chewed to stems. On the ridge, for a moment, something pale.",
                       "do": [
                         {
                           "meter": {
@@ -4156,7 +4156,7 @@
                       ]
                     },
                     {
-                      "text": "The deer come down the draw at dusk now, and keep to it, grazing along the trail the stag showed you. You find you look for them every evening.",
+                      "text": "The deer come down at dusk and keep to the stag's trail. You look for them every evening.",
                       "do": [
                         {
                           "meter": {
@@ -4189,7 +4189,7 @@
                           60
                         ]
                       },
-                      "text": "You go back to the hollow cottonwood with a smoker and slow hands. The colony survived your arrow. Honeycomb is showing at the crack, and you take one small piece of it, leaving the rest for their winter.",
+                      "text": "You go back to the cottonwood with a smoker and slow hands. The colony survived. You take one small piece of comb and leave the rest for their winter.",
                       "do": [
                         {
                           "meter": {
@@ -4206,7 +4206,7 @@
                       ]
                     },
                     {
-                      "text": "You go back to the hollow cottonwood. It's silent. Robber wasps got into the hive through the split your arrow made. It's empty.",
+                      "text": "The hollow cottonwood is silent. Robber wasps got in through the split your arrow made.",
                       "do": [
                         {
                           "ripple": {
@@ -4221,7 +4221,7 @@
               ]
             },
             {
-              "text": "Some evenings at dusk, you think you see something pale in the draw. It's always gone when you look straight at it.",
+              "text": "Some evenings, something pale in the draw. Gone when you look straight at it.",
               "do": [
                 {
                   "ripple": {
@@ -4256,7 +4256,7 @@
           }
         ]
       },
-      "text": "Something moves in the deep pool, under the cut bank: a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars in it. She holds in the current without moving a fin. She's been here a long time. Your line is in your hand.",
+      "text": "Under the cut bank: a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars. She holds without moving a fin. Your line is in your hand.",
       "do": [
         {
           "set": [
@@ -4275,7 +4275,7 @@
                 "text": "Take her. That's a week of meals.",
                 "then": [
                   {
-                    "text": "It takes a long time. When she's finally in the grass she's heavier than you imagined, and her belly is full of orange eggs. That evening there's fish for everyone, and some to smoke.",
+                    "text": "It takes a long time. In the grass she's heavier than you imagined, her belly full of orange eggs. Fish for everyone, and some to smoke.",
                     "do": [
                       {
                         "unset": "oldOneHere"
@@ -4305,7 +4305,7 @@
                 "text": "Let her be. Watch her hold there.",
                 "then": [
                   {
-                    "text": "You wind in your line and sit on the bank. She holds in the current, then drifts down to the tail of the pool where the gravel is clean, and turns, and turns again, sweeping it with her tail.",
+                    "text": "You wind in and sit. She drifts to the clean gravel at the tail of the pool and turns, and turns, sweeping it with her tail.",
                     "do": [
                       {
                         "unset": "oldOneHere"
@@ -4360,7 +4360,7 @@
               "if": {
                 "flag": "oldOneFree"
               },
-              "text": "At the tail of the deep pool, the gravel has pale scrubbed patches in it: redds, trout nests. The old one is on one of them, with a smaller male shadowing her. Next spring this water will be thick with fry.",
+              "text": "Pale scrubbed patches in the gravel: redds, trout nests. The old one is on one, a smaller male shadowing her. Next spring, fry.",
               "do": [
                 {
                   "meter": {
@@ -4376,7 +4376,7 @@
               ]
             },
             {
-              "text": "The gravel at the tail of the deep pool is clean and empty. No redds this fall. The small trout are still there, but the pool feels younger.",
+              "text": "No redds in the gravel this fall. The small trout remain, but the pool feels younger.",
               "do": [
                 {
                   "ripple": {
@@ -4404,7 +4404,7 @@
           }
         ]
       },
-      "text": "You climb to the loft and count bales, then do the winter math on the back of your hand. A milking doe eats a lot of hay through a long foothills winter, and the loft isn't full. Juniper and Bramble watch you climb back down. Bramble is the older of the two, and her milk is already tapering.",
+      "text": "You count bales in the loft and do the winter math on your hand. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off.",
       "do": [
         {
           "set": "hayDone"
@@ -4417,7 +4417,7 @@
                 "text": "Keep them both in milk. Trade food stores for hay.",
                 "then": [
                   {
-                    "text": "You trade two sacks of beans and a crock of kraut down the valley for a wagonload of hay. Both does stay in milk, and every morning all winter there'll be a warm pail.",
+                    "text": "Two sacks of beans and a crock of kraut buy a wagonload of hay. Both does stay in milk, and all winter there'll be a warm pail.",
                     "do": [
                       {
                         "set": "keepBoth"
@@ -4445,7 +4445,7 @@
                 "text": "Dry Bramble off early, so she eats less. Milk only Juniper.",
                 "then": [
                   {
-                    "text": "You stop milking Bramble, a little less each day, until her udder goes soft and slack. A dry doe needs less hay than one in milk. She'll rest, and come back into milk with the spring kids.",
+                    "text": "You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll come back into milk with the spring kids.",
                     "do": [
                       {
                         "set": "brambleDry"
@@ -4467,7 +4467,7 @@
                 "text": "Butcher Bramble for winter meat. Ask Farmer John to show you.",
                 "then": [
                   {
-                    "text": "John comes up the road with his knives rolled in canvas. \"Clean and quick and grateful,\" he says, \"that's the whole of it.\" It is clean, and quick. Afterward you hang the meat in the cool shed and stand a long time at the barn door. Juniper calls for her for three days.",
+                    "text": "John comes with his knives rolled in canvas. \"Clean and quick and grateful,\" he says. \"That's the whole of it.\" It is. Afterward you stand a long time at the barn door. Juniper calls for her for three days.",
                     "do": [
                       {
                         "set": "brambleGone"
@@ -4527,7 +4527,7 @@
                           40
                         ]
                       },
-                      "text": "The first hard frost comes early and the cold settles in for good. You go through the hay faster than your math said. By midwinter you'll be rationing it, but the pails keep coming.",
+                      "text": "The cold comes early and stays. The hay goes faster than your math said. You'll ration by midwinter, but the pails keep coming.",
                       "do": [
                         {
                           "ripple": {
@@ -4538,7 +4538,7 @@
                       ]
                     },
                     {
-                      "text": "Two pails every morning now, steaming in the frost. Cheese on the cellar shelf, butter in the crock. The hay is holding.",
+                      "text": "Two pails every morning, steaming in the frost. The hay is holding.",
                       "do": [
                         {
                           "meter": {
@@ -4561,7 +4561,7 @@
               "if": {
                 "flag": "brambleDry"
               },
-              "text": "Bramble is fat and sassy, dry and resting, testing the gate latch with her lips. One pail a morning is enough. The hay is holding.",
+              "text": "Bramble is fat and sassy, dry, testing the gate latch with her lips. The hay is holding.",
               "do": [
                 {
                   "ripple": {
@@ -4575,7 +4575,7 @@
               "if": {
                 "flag": "brambleGone"
               },
-              "text": "Juniper has stopped calling. She eats more slowly than she did, and she leans on you longer when you milk. The hay will easily last.",
+              "text": "Juniper has stopped calling. She leans on you longer when you milk. The hay will easily last.",
               "do": [
                 {
                   "ripple": {
@@ -4603,7 +4603,7 @@
           }
         ]
       },
-      "text": "Your baskets are full and the trees are still heavy. High up, the reddest apples. In the grass, windfalls, buzzing with wasps. Deer tracks under every tree. And in the soft dirt by the old tree's trunk, a track you don't know: broad, five toes, longer than your hand.",
+      "text": "Baskets full, trees still heavy. Windfalls buzzing with wasps, deer tracks everywhere. And by the old tree's trunk, a track you don't know: broad, five toes, longer than your hand.",
       "do": [
         {
           "set": "applesDone"
@@ -4619,7 +4619,7 @@
                 "text": "Pick every last apple and clean up every windfall.",
                 "then": [
                   {
-                    "text": "Two more days on the ladder. Every apple, every windfall, the bruised ones to the goats and the cider crock. The orchard looks scrubbed. Nothing for anyone but you.",
+                    "text": "Two more days on the ladder. Every apple, every windfall. The orchard looks scrubbed.",
                     "do": [
                       {
                         "set": "applesStripped"
@@ -4649,7 +4649,7 @@
                 "text": "Leave the high fruit on the trees for the birds.",
                 "then": [
                   {
-                    "text": "You leave the top of every tree hung with red. The birds will have a feast.",
+                    "text": "You leave the treetops hung with red, for the birds.",
                     "do": [
                       {
                         "set": "applesLeft"
@@ -4676,7 +4676,7 @@
                 "text": "Haul the bruised seconds up to the far draw for the deer.",
                 "then": [
                   {
-                    "text": "You pile the seconds in a heap up the draw, well away from the house. That evening the deer find it, and you watch them from the porch until dark.",
+                    "text": "You heap the seconds up the draw, away from the house. The deer find them at dusk, and you watch until dark.",
                     "do": [
                       {
                         "set": "applesFed"
@@ -4739,7 +4739,7 @@
                   }
                 ]
               },
-              "text": "<span class=\"down\">A black bear came in the night.</span> It climbed the old tree for the high apples, and two big limbs split under it and hang to the ground, white wood showing. There's scat full of apple seeds by the fence. That tree will bear less for years. Apples on the tree near a house are an invitation, in bear country.",
+              "text": "<span class=\"down\">A black bear came in the night.</span> Two big limbs of the old tree split under it, white wood showing. That tree will bear less for years. In bear country, apples left near a house are an invitation.",
               "do": [
                 {
                   "set": "bearCame"
@@ -4761,7 +4761,7 @@
               "if": {
                 "flag": "applesLeft"
               },
-              "text": "A cloud of cedar waxwings finds the high apples, sleek and masked and whistling thinly, and strips the tops of the trees in an afternoon. You watch the whole time.",
+              "text": "A cloud of cedar waxwings, sleek and masked, strips the high apples in an afternoon. You watch the whole time.",
               "do": [
                 {
                   "meter": {
@@ -4780,7 +4780,7 @@
               "if": {
                 "flag": "applesFed"
               },
-              "text": "The deer come every evening now, more each week, more than the draw can feed. They stand in the open, crowded together. And one frosty morning, beside the apple pile, a line of big round tracks with no claw marks: a mountain lion. Feeding brings them all together, the deer and what hunts them. (It's why Colorado doesn't allow people to feed deer.)",
+              "text": "More deer every evening, crowded in the open. One frosty morning, by the apple pile: big round tracks, no claw marks. A mountain lion. Feeding brings together the deer and what hunts them. (It's why Colorado doesn't allow people to feed deer.)",
               "do": [
                 {
                   "set": "lionTracks"
@@ -4807,7 +4807,7 @@
                   }
                 ]
               },
-              "text": "With not one apple left in the orchard, the deer turn to what's left: they strip bark from the young trees along the fence. You wrap the trunks in hardware cloth, too late for two of them.",
+              "text": "With no apples left, the deer strip bark from the young trees. You wrap the trunks in hardware cloth, too late for two.",
               "do": [
                 {
                   "ripple": {
@@ -4818,7 +4818,7 @@
               ]
             },
             {
-              "text": "The orchard is clean and quiet. Whatever came by in the night found nothing and moved on.",
+              "text": "The orchard is clean and quiet. Whatever came by found nothing and moved on.",
               "do": [
                 {
                   "ripple": {
@@ -4847,7 +4847,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> As the flames take, color runs out across the clearing like spilled ink: gray stones, green moss on the log benches, the gold of the cottonwood leaves overhead. The fire circle is awake.",
+      "text": "<span class=\"found\">✦</span> As the flames take, color runs across the clearing like spilled ink: green moss, gold cottonwood leaves. The fire circle is awake.",
       "do": [
         {
           "set": "fireInked"
@@ -4867,7 +4867,7 @@
           }
         ]
       },
-      "text": "The stove ticks and settles. You eat what little you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship, and you're not afraid.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the color is coming back into the homestead, the barn first, red as a barn should be. From the barn, loud and indignant, the goats are calling. And down on Gate Road, someone is walking up toward the gate.",
+      "text": "The stove ticks and settles. You eat on the floor in its warmth, Moth asleep against your leg. The house creaks like a ship, and you're not afraid.<br><br><span class=\"found\">✦</span> You wake to color. Red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, in orange crayon. Outside, the barn has gone red. The goats are calling, indignant. And on Gate Road, someone is walking up.",
       "do": [
         {
           "set": "dawnDone"
@@ -4902,7 +4902,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it. When the pail is full, you swing open the pasture gate and turn the does out to graze. They go at a trot, complaining about it the whole way.",
+      "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams: gold hay, brown beams, red combs. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The road to town is there again, if you need it. The land will show you more as you learn it. When the pail is full, you turn the does out to pasture. They trot off, complaining the whole way.",
       "do": [
         {
           "set": "barnAwake"
@@ -4928,7 +4928,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Beside Amiya's drawing on the table there's a newer notebook, its cover soft from handling. The handwriting inside is almost familiar. It's about last year, and the hail, and the goats, and someone called {lastFriend}. <span class=\"dim\">(Notebook: A journal from last year)</span>",
+      "text": "<span class=\"found\">✦</span> Beside Amiya's drawing, a newer notebook, soft from handling. The handwriting is almost familiar. It's about last year, the hail, the goats, and someone called {lastFriend}. <span class=\"dim\">(Notebook: A journal from last year)</span>",
       "do": [
         {
           "set": "y2Journal"
@@ -4954,7 +4954,7 @@
           }
         ]
       },
-      "text": "{Friend} brings up another postcard from the mailbox, the Flatirons on the front again. It's from Delia. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some folks in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",
+      "text": "{Friend} brings another Flatirons postcard from Delia. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",
       "do": [
         {
           "inc": "voices"
@@ -5041,7 +5041,7 @@
           }
         ]
       },
-      "text": "{Friend} comes up from the gate slowly, reading as they walk, and hands you a second letter from Delia without a word. It's longer than the first. <span class=\"found\">✦ A voice: Delia, again.</span>",
+      "text": "{Friend} comes up from the gate slowly, reading, and hands you a second letter from Delia without a word. <span class=\"found\">✦ A voice: Delia, again.</span>",
       "do": [
         {
           "skill": "v_delia2"
@@ -5173,7 +5173,7 @@
           }
         ]
       },
-      "text": "The wind drops, and old Hal is on the ridge again, leaning on a post that isn't there. \"Last fall,\" he says, without turning around, \"I saw two of 'em walk up into that light. Same as the family. You'd think I'd stop being surprised.\" He looks at you then, for a long time. \"Huh,\" he says. And he's gone.",
+      "text": "Old Hal is on the ridge again, leaning on a post that isn't there. \"Last fall,\" he says, not turning, \"I saw two of 'em walk up into that light. Same as the family.\" He looks at you a long time. \"Huh,\" he says. And he's gone.",
       "do": [
         {
           "evo": 2
@@ -5187,7 +5187,7 @@
       "if": {
         "notFlag": "hasNotebook"
       },
-      "text": "On the long table, squared to its edge as if someone wanted it found, a small notebook with a pencil tied to it by string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
+      "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
       "do": [
         {
           "set": "hasNotebook"
@@ -5208,7 +5208,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In the bottom of the empty feed tray, weighted with a stone, a scrap of paper, in Yoshua's tall, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
+      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's tall, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
       "do": [
         {
           "set": "th1"
@@ -5235,7 +5235,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> On the cooler's stone ledge, folded into a jar lid, a note, in Aja's small, quick hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
+      "text": "<span class=\"found\">✦</span> Folded into a jar lid on the cooler's ledge, a note, in Aja's small, quick hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
       "do": [
         {
           "set": "th2"
@@ -5262,7 +5262,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Tucked into the split handle of the old fork, a note, in Yoshua's tall, slanting hand: <b>GOOD. LET IT COOK, AND TURN IT WHEN IT'S HOT. AND DIG IN THE OLD FINISHED HEAP. SOMETHING OF OURS IS WAITING IN THERE.</b>",
+      "text": "<span class=\"found\">✦</span> In the split handle of the old fork, a note, in Yoshua's tall, slanting hand: <b>GOOD. LET IT COOK. TURN IT WHEN IT'S HOT. DIG IN THE OLD FINISHED HEAP: SOMETHING OF OURS IS WAITING.</b>",
       "do": [
         {
           "set": "th3"
@@ -5289,7 +5289,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned to the underside of the trapdoor, where only someone coming down would see it, a note, in Aja's small, quick hand: <b>THE CELLAR IS A PROMISE. FILL IT. BUT THE BEDS COME FIRST. THEY'RE HUNGRY, AND THE SEEDLINGS HAVE BEEN WAITING ALL SPRING.</b>",
+      "text": "<span class=\"found\">✦</span> On the underside of the trapdoor, where only someone coming down would see it, a note, in Aja's small, quick hand: <b>THE CELLAR IS A PROMISE. FILL IT. BUT THE BEDS COME FIRST. THE SEEDLINGS HAVE WAITED ALL SPRING.</b>",
       "do": [
         {
           "set": "th4"
@@ -5316,7 +5316,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned over the seed shelf in the potting shed, a sheet of drawing paper with a fish on it, in Amiya's careful crayon capitals: <b>WHEN THE BEDS ARE FED FOLLOW THE WATER DOWN. SOMEONE AT THE RIVER HAS BEEN WAITING ALL SUMMER TO MEET YOU.</b>",
+      "text": "<span class=\"found\">✦</span> Over the seed shelf, a drawing of a fish, in Amiya's careful crayon capitals: <b>WHEN THE BEDS ARE FED FOLLOW THE WATER DOWN. SOMEONE AT THE RIVER IS WAITING TO MEET YOU.</b>",
       "do": [
         {
           "set": "th5"
@@ -5343,7 +5343,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a flat stone at the water's edge, in a jar with a tight lid, a note, in Aja's small, quick hand: <b>FRUIT IS COMING ON THE OLD TREES. PICK WHAT YOU'LL KEEP. THE REST ISN'T ONLY YOURS.</b>",
+      "text": "<span class=\"found\">✦</span> Under a flat stone at the water's edge, a jar with a note, in Aja's small, quick hand: <b>FRUIT IS COMING ON THE OLD TREES. PICK WHAT YOU'LL KEEP. THE REST ISN'T ONLY YOURS.</b>",
       "do": [
         {
           "set": "th6"
@@ -5380,7 +5380,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a corner of the cheesecloth on the drying screen, a note, in Yoshua's tall, slanting hand: <b>BEFORE THE DEER COME DOWN FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
+      "text": "<span class=\"found\">✦</span> Under the cheesecloth on the drying screen, a note, in Yoshua's tall, slanting hand: <b>BEFORE THE DEER COME FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
       "do": [
         {
           "set": "th7"
@@ -5407,7 +5407,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's tall, slanting hand: <b>THE COLD COMES WHETHER YOU'RE READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
+      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's tall, slanting hand: <b>THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
       "do": [
         {
           "set": "th8"
@@ -5434,7 +5434,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Scratched into the inside of the jar's lid with a nail, in Aja's small, quick hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
+      "text": "<span class=\"found\">✦</span> Scratched inside the jar's lid with a nail, in Aja's small, quick hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
       "do": [
         {
           "set": "th9"
@@ -5463,7 +5463,7 @@
           }
         ]
       },
-      "text": "{Friend} comes back from the barn with a flake of straw under each arm and drops one at your feet. \"It smelled like that from the road. Browns. Tuck it between the layers.\"",
+      "text": "{Friend} drops a flake of straw at your feet. \"Smelled it from the road. Browns.\"",
       "do": [
         {
           "give": "straw"
@@ -5494,7 +5494,7 @@
           }
         ]
       },
-      "text": "{Friend} doesn't say anything. They just put a hot cup in your hands, sit down beside you on the step, and stay until it's empty. Some days are like that. Tomorrow will be a different one.",
+      "text": "{Friend} puts a hot cup in your hands and sits with you on the step until it's empty. Some days are like that.",
       "do": [
         {
           "meter": {
@@ -5519,7 +5519,7 @@
           }
         ]
       },
-      "text": "On the way out, {friend} rubs each doe behind the ears. \"Good girl, Juniper. Don't be like that, Bramble.\" It's only later, carrying the pail, that you wonder who told them the names.",
+      "text": "\"Good girl, Juniper. Don't be like that, Bramble.\" Later, carrying the pail, you wonder who told {friend} their names.",
       "do": [
         {
           "inc": "ghost"
@@ -5546,7 +5546,7 @@
           }
         ]
       },
-      "text": "You set out two bowls. {Friend} says they ate on the road, maybe later, and talks with you the whole meal. In the morning the second bowl is still full. Even Moth hasn't touched it.",
+      "text": "Two bowls. {Friend} ate on the road, they say. In the morning the second bowl is still full. Even Moth hasn't touched it.",
       "do": [
         {
           "inc": "ghost"
@@ -5576,7 +5576,7 @@
           }
         ]
       },
-      "text": "Dew on the grass this morning. You look back at the way the two of you came from the barn, side by side. One line of footprints. Yours. \"I walk light,\" says {friend}, when you point. They laugh, so you do too.",
+      "text": "Dew on the grass. You came from the barn side by side, but there's one line of footprints. Yours. \"I walk light,\" says {friend}, and laughs.",
       "do": [
         {
           "inc": "ghost"
@@ -5606,7 +5606,7 @@
           }
         ]
       },
-      "text": "Moth has taken to following {friend} from room to room, stopping a little way off, staring at the air just beside their shoulder. When {friend} gets up from a chair, Moth climbs straight into it, as if it's warm. You check. It isn't.",
+      "text": "Moth follows {friend} everywhere now, staring at the air beside their shoulder. When they leave a chair, Moth climbs in as if it's warm. It isn't.",
       "do": [
         {
           "inc": "ghost"
@@ -5633,7 +5633,7 @@
           }
         ]
       },
-      "text": "A postcard in the mailbox, the Flatirons again. <i>\"Saw you from the road this week, working the garden on your own. Looks good up there. Wave sometime. — D.\"</i> {Friend} was in the garden with you all that week. You read it twice.",
+      "text": "A postcard: <i>\"Saw you from the road this week, working the garden on your own. Wave sometime. D.\"</i> {Friend} was beside you all week. You read it twice.",
       "do": [
         {
           "inc": "ghost"
@@ -5657,7 +5657,7 @@
           }
         ]
       },
-      "text": "The first truly cold morning. Your breath smokes in the air. You talk the whole way to the barn, and only at the door do you notice that {friend}'s doesn't. The light's strange this early, you decide.",
+      "text": "The first cold morning. Your breath smokes. {Friend}'s doesn't. The light's strange this early, you decide.",
       "do": [
         {
           "inc": "ghost"
@@ -5681,7 +5681,7 @@
           }
         ]
       },
-      "text": "Under Amiya's drawing of you, there's one more figure you missed: standing beside you, holding your hand, drawn in plain pencil. Everything else on the wall is colored in. That one never was.",
+      "text": "Beside Amiya's drawing of you, one more figure, holding your hand. Everything on the wall is colored in. That one never was.",
       "do": [
         {
           "inc": "ghost"
@@ -5709,7 +5709,7 @@
           }
         ]
       },
-      "text": "That evening, {friend} is laughing at something Moth did, and you catch yourself watching them the way you'd watch a deer at the edge of a field: very still, so it won't go.",
+      "text": "{Friend} laughs at something Moth did, and you watch them the way you'd watch a deer at the edge of a field: very still, so it won't go.",
       "do": [
         {
           "choice": {
@@ -5795,7 +5795,7 @@
           }
         ]
       },
-      "text": "A chinook comes down off the mountains all at once, warm and roaring. Sparks lift out of the ring and skitter into the dry grass, and a line of little flames starts toward the woodpile.",
+      "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, toward the woodpile.",
       "do": [
         {
           "choice": {
@@ -5805,7 +5805,7 @@
                 "text": "Smother it: water if you have it, dirt and a wet sack if you don't, and kill the ring.",
                 "then": [
                   {
-                    "text": "You beat it out with the sack while {friend} throws dirt on the ring. In a minute it's black stubble and smoke. You both stand there breathing hard. On wind days, the fire stays cold.",
+                    "text": "You beat it out with the sack while {friend} throws dirt on the ring. Black stubble and smoke. On wind days, the fire stays cold.",
                     "do": [
                       {
                         "skill": "winter_fire"
@@ -5824,7 +5824,7 @@
                 "text": "Run for the bucket at the house.",
                 "then": [
                   {
-                    "text": "By the time you're back, the flames have reached the end of the woodpile. You save most of it. Not all. Wind-proof everything before the chinooks, the calendar said.",
+                    "text": "By the time you're back, the woodpile's burning. You save most of it. Wind-proof everything before the chinooks, the calendar said.",
                     "do": [
                       {
                         "meter": {
@@ -5869,7 +5869,7 @@
           }
         ]
       },
-      "text": "Bramble is in the garden. Somebody left the gate on the latch, not closed. She's standing in the beans with a mouthful of leaves, looking very pleased.",
+      "text": "The gate was left on the latch. Bramble is in the beans, very pleased with herself.",
       "do": [
         {
           "choice": {
@@ -5879,7 +5879,7 @@
                 "text": "Rattle the grain can at the barn and let her come to you. Then close the gate behind you.",
                 "then": [
                   {
-                    "text": "One rattle and she's gone, trotting off to the barn as if it were her idea. Only one bean plant is lost. You close the gate, and check it twice. Close every gate behind you.",
+                    "text": "One rattle and she trots off to the barn as if it were her idea. You close the gate behind you, and check it twice.",
                     "do": [
                       {
                         "skill": "goats"
@@ -5892,7 +5892,7 @@
                 "text": "Chase her out.",
                 "then": [
                   {
-                    "text": "She goes everywhere except out: through the beans, over the squash, around the beds twice. By the time {friend} heads her off, a whole row is trampled.",
+                    "text": "She goes everywhere except out. By the time {friend} heads her off, a row is trampled.",
                     "do": [
                       {
                         "meter": {
@@ -5928,7 +5928,7 @@
           }
         ]
       },
-      "text": "Overnight, something big came through the orchard. A limb is torn half off the oldest tree, the windfalls are gone, and there are claw marks in the bark higher than your head. A black bear, after the ripe fruit.",
+      "text": "Something big came through the orchard overnight. A limb torn from the oldest tree, the windfalls gone, claw marks above your head. A bear, after the ripe fruit.",
       "do": [
         {
           "meter": {
@@ -5965,7 +5965,7 @@
           }
         ]
       },
-      "text": "The nights are cold now, and the garden's mostly done. You eat from the cellar more than from the beds. You can see it on the shelves: winter has started drawing on what you put by.",
+      "text": "Cold nights. The garden's mostly done, and you eat from the cellar now. Winter has started drawing on what you put by.",
       "do": [
         {
           "meter": {
@@ -6099,17 +6099,17 @@
   ],
   "defaults": {
     "look": [
-      "Nothing about the {name} asks for your attention right now."
+      "Nothing about the {name} calls to you right now."
     ],
     "take": [
       "That stays where it is.",
       "That's not something you can carry."
     ],
     "use": [
-      "You're not sure how to use the {name} on its own."
+      "The {name} does nothing on its own."
     ],
     "useOn": [
-      "The {item} and the {name} don't have anything to say to each other.",
+      "The {item} and the {name} have nothing to say to each other.",
       "You try the {item} on the {name}. Nothing comes of it."
     ],
     "combine": [
@@ -6122,7 +6122,7 @@
       "There's nothing there to close."
     ],
     "speak": [
-      "You say a few words to the {name}. It listens the way things on a homestead listen: patiently, without comment."
+      "You speak to the {name}. It listens the way homestead things do: patiently, without comment."
     ],
     "eat": [
       "That's not food. You reconsider.",
@@ -6138,23 +6138,23 @@
     "open": "\"I'm an open book,\" says {friend}. \"Mostly about compost.\"",
     "close": "You don't close a friend out. Not this year.",
     "eat": "{Friend} steps back. \"It's been a long day, but not that long.\"",
-    "make": "\"Make something with me,\" says {friend}. \"Pick the job and I'm there.\"",
-    "listen": "You listen to {friend} breathing beside you. Neither of you needs to say anything.",
+    "make": "\"Pick a job,\" says {friend}. \"I'm there.\"",
+    "listen": "You listen to {friend} breathing beside you. Nothing needs saying.",
     "stay": "You stay with {friend} a while. The work can wait. This is the work.",
-    "soften": "You let go of something you were holding against {friend}. You hadn't even noticed you were holding it.",
+    "soften": "You let go of something you held against {friend}. You hadn't noticed you were holding it.",
     "release": "You can't release {friend}. You notice you don't want to. That's allowed."
   },
   "friendDefaultName": "Wren",
   "friendPrompt": {
     "title": "Someone on the road",
     "text": [
-      "Footsteps on the dirt road at first light. You know the walk before you turn around.",
-      "It's the person you'd most want beside you for a year like this one. They followed the cairns up from town all night, a pack on their back and a grin that says they figured you'd be here."
+      "Footsteps on the road at first light. You know the walk before you turn.",
+      "The person you'd most want beside you for a year like this. They followed the cairns all night, grinning like they knew you'd be here."
     ]
   },
   "friendJoins": [
     {
-      "text": "\"Thought I'd find you up here,\" says {friend}, dusty to the knees. \"Followed your stones all night, then your smoke.\" They look at the barn, where the goats are hollering. \"Some jobs on a place like this take two people. Sounds like that's one of them.\" They drop their pack by the door. \"Where do we start?\"",
+      "text": "\"Thought I'd find you here,\" says {friend}, dusty to the knees. \"Followed your stones, then your smoke.\" The goats are hollering. \"Some jobs take two. Sounds like that's one.\" They drop their pack. \"Where do we start?\"",
       "do": [
         {
           "set": "friendJoined"
@@ -6203,10 +6203,10 @@
     ]
   },
   "intro": [
-    "The lights went out in the spring, and they didn't come back on. One morning the town was simply empty: bread still on the bakery racks, a car in the road with its door hanging open, nobody anywhere.",
-    "Above the town, someone had stacked little cairns of flat stones beside a dirt road into the foothills, one every hundred steps, each balanced with care. You followed them all day.",
-    "Now it's evening, and the cairns end at a gate. Past it, the homestead waits in the dusk: a house, a barn, a pond, all of it strangely faded, like a place remembered rather than seen.",
-    "It's late spring. Tomorrow is the first day of your season, and the season is your clock now. Learn this place before the first frost."
+    "The lights went out in the spring and didn't come back. One morning the town was empty: bread on the bakery racks, a car door hanging open, nobody anywhere.",
+    "Above town, someone had stacked little cairns beside a dirt road into the foothills, one every hundred steps. You followed them all day.",
+    "At evening the cairns end at a gate. Past it, a homestead waits in the dusk, strangely faded, like a place remembered rather than seen.",
+    "It's late spring. The season is your clock now. Learn this place before the first frost."
   ],
   "introArt": [
     {
@@ -6303,34 +6303,34 @@
   ],
   "help": [
     "<b>You begin at the gate</b>, at the end of a long walk up from the empty town. Look, touch, and listen. The homestead shows itself to people who pay attention.",
-    "<b>Pick a verb, then a thing.</b> Look, Take, Use, Open, Close, Speak, Eat, Make. Tap a verb, then tap something in the scene or in your pack.",
-    "<b>Zoom in</b> by pinching on a phone or tablet, or with the + and − buttons. Drag to look around while zoomed in. Double-tap or double-click to jump in or back out.",
-    "<b>Use one thing on another.</b> Choose Use, tap an item in your pack, then tap what you want to use it on. Use an item on your friend to share it.",
+    "<b>Pick a verb, then a thing.</b> Tap a verb, then something in the scene or your pack.",
+    "<b>Zoom</b> by pinching, or with + and −. Drag to look around. Double-tap or double-click to jump in or out.",
+    "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on your friend to share it.",
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
-    "<b>Your pack holds 16 slots.</b> Heavy things take two. To set something down, choose Take and tap the item in your pack twice. It waits in a pile in that room until you come back for it.",
-    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with winter stores put by: Food Stores, Water and Warmth, a winter fire laid, and your best friend.",
-    "<b>The Quest</b> button shows your chapters. Some come from choices: people will arrive, and what you decide changes the ending. There are seven endings.",
-    "<b>The Keeper's Loupe</b> is hidden somewhere in the house. Use it on something alive (the hot compost, the kraut, the starter, the raw milk, the garden soil) to shrink down and see what's really happening.",
-    "<b>Speak to your best friend</b> in every room. They know things, they hand you things, and some jobs only work with two people.",
+    "<b>Your pack holds 16 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
+    "<b>The Season Clock</b> moves when you travel, wait, build and cook. Reach First Frost with Food Stores, Water and Warmth put by, a winter fire laid, and your best friend.",
+    "<b>The Quest</b> button shows your chapters. People will arrive, and what you decide changes the ending. There are seven endings.",
+    "<b>The Keeper's Loupe</b> is hidden in the house. Use it on something alive (hot compost, kraut, starter, raw milk, garden soil) to shrink down and see what's happening.",
+    "<b>Speak to your best friend</b> anywhere. They know things, hand you things, and some jobs take two.",
     "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
-    "The game saves whenever you enter a new place, and anytime from the Menu. If you die, you go back to your last save.",
-    "<b>Sound:</b> soft plucked strings while you explore, and the sounds of each place. The music steps back when you're reading a choice. Toggle music and sounds from the Menu.",
-    "<b>You will change.</b> As you learn, tend and pay attention, you'll find new ways of being: new verbs appear when you're ready for them. Your title is written quietly in the margin of your Notebook.",
-    "<b>Listen</b> and <b>Stay</b> let you hear and wait instead of fix. <b>Soften</b> and <b>Release</b> let you stop pushing. Release an item in your pack to let it go."
+    "The game saves when you enter a new place, or from the Menu. If you die, you return to your last save.",
+    "<b>Sound:</b> soft strings and the sounds of each place. Toggle music and sounds from the Menu.",
+    "<b>You will change.</b> As you learn and pay attention, new verbs appear when you're ready. Your title is written quietly in your Notebook's margin.",
+    "<b>Listen</b> and <b>Stay</b> let you hear and wait instead of fix. <b>Soften</b> and <b>Release</b> let you stop pushing. Release an item to let it go."
   ],
-  "friendAwayText": "{Friend} is in town, gone to find their sister. The place feels twice as big without them.",
+  "friendAwayText": "{Friend} is in town with their sister. The place feels twice as big.",
   "quests": [
     {
       "title": "The Thread",
       "tag": "thread",
-      "text": "The family left a trail for whoever came next. Each note points to the next thing.",
+      "text": "The family left a trail for whoever came next.",
       "show": {
         "flag": "th1"
       },
       "done": {
         "flag": "th9"
       },
-      "doneText": "You've followed their trail all the way through the year. The rest is yours to find.",
+      "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
         {
           "t": "\"Warm milk turns. The spring never stops running.\"",
@@ -6464,7 +6464,7 @@
           }
         ]
       },
-      "doneText": "Everyone went down to the valley shelter while you slept. You went up instead.",
+      "doneText": "Everyone went down to the valley shelter. You went up.",
       "steps": [
         {
           "t": "Find out what happened",
@@ -6605,7 +6605,7 @@
       "done": {
         "flag": "stoveLit"
       },
-      "doneText": "You made fire with your own two arms and carried it home. The house is warm, and it's waking up.",
+      "doneText": "You made fire with your own arms and carried it home. The house is waking up.",
       "steps": [
         {
           "t": "Find out why there are no matches",
@@ -6731,7 +6731,7 @@
     },
     {
       "title": "The Goats Are Calling",
-      "text": "Two does with full udders, and they won't wait all day.",
+      "text": "Two does with full udders, calling.",
       "tag": "unfold",
       "show": {
         "flag": "dawnDone"
@@ -6739,7 +6739,7 @@
       "done": {
         "marked": "milkedAt"
       },
-      "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color around you.",
+      "doneText": "Warm milk in the pail, two of you at the stand, and the barn came into color.",
       "steps": [
         {
           "t": "Someone is coming up the road",
@@ -6812,7 +6812,7 @@
       "doneText": "They built a school so they could learn to leave. The lessons were the door. Whether they went through, or only believed they did, is yours to decide.",
       "steps": [
         {
-          "t": "Gather their journal pages and drawings (see the Notebook)",
+          "t": "Gather their pages and drawings (see the Notebook)",
           "done": {
             "skill": [
               "page_cairn",
@@ -6881,7 +6881,7 @@
           }
         ]
       },
-      "doneText": "You've heard all of them, and read how it began. What's true is up to you now.",
+      "doneText": "You've heard them all, and read how it began. What's true is up to you.",
       "steps": [
         {
           "t": "Read how it began (journal pages)",
@@ -6965,7 +6965,7 @@
       "done": {
         "flag": "winterFireLaid"
       },
-      "doneText": "You made fire with your hands, baked bread from wild yeast, and laid the winter fire.",
+      "doneText": "Fire by hand, bread from wild yeast, the winter fire laid.",
       "steps": [
         {
           "t": "Make fire with the hand drill",
@@ -7032,7 +7032,7 @@
           }
         ]
       },
-      "doneText": "Raw milk turned to butter and wild cheese; cabbage turned to kraut; scraps turned to vinegar.",
+      "doneText": "Raw milk to butter and wild cheese, cabbage to kraut, scraps to vinegar.",
       "steps": [
         {
           "t": "Milk clean and chill it fast",
@@ -7111,7 +7111,7 @@
       "done": {
         "flag": "microAll"
       },
-      "doneText": "You've been inside the pile, the brine, the starter, the milk and the soil. You'll never see any of it the same way.",
+      "doneText": "You've been inside the pile, the brine, the starter, the milk and the soil. You'll never see them the same way.",
       "steps": [
         {
           "t": "Inside the hot pile",
@@ -7325,8 +7325,8 @@
       ],
       "final": "\"This book has no ending, for life is not a line but a holographic circle.\"",
       "text": [
-        "You and {friend} walk up the hill, hand in hand, into the light from the child's drawing. It doesn't hurt. It doesn't even feel like leaving. It feels like the moment just before you remember a word you've been reaching for.",
-        "Behind you, the homestead hums: the pile, the brine, the starter, the goats, the roots trading in the dark. In front of you, three figures turn and wave, a tall man, a woman, a small girl with a crayon behind her ear.",
+        "You and {friend} walk up the hill, hand in hand, into the light from the child's drawing. It doesn't feel like leaving. It feels like the moment before you remember a word you've been reaching for.",
+        "Behind you, the homestead hums. Ahead, three figures turn and wave: a tall man, a woman, a small girl with a crayon behind her ear.",
         "\"We are not going anywhere,\" she says. \"We are going everywhere.\""
       ]
     },
@@ -8082,9 +8082,9 @@
       ],
       "final": "\"This book has no ending, for life is not a line but a holographic circle.\"",
       "text": [
-        "You look at the light for a long time. Then you look back down the hill at the gate, and the road, and the silent town, and you think about whoever will wake up there next.",
-        "You stay. You and {friend} tend the place through the winter, and the next, and the next. You write your own pages and hide them. You build a cairn a week, all the way down to the edge of town.",
-        "Years later, on a gray morning with no power and no traffic, someone wakes in a silent city, finds a flyer on their refrigerator, and follows the little stacks of stones up the hill. Start a new game, and it will be them."
+        "You look at the light a long time. Then back down the hill at the gate, the road, the silent town, and whoever will wake there next.",
+        "You stay. You and {friend} tend the place through this winter, and the next, and the next. You write your own pages and hide them. You build a cairn a week, down to the edge of town.",
+        "Years later, someone wakes in a silent city, finds a flyer on the refrigerator, and follows the little stones up the hill. Start a new game, and it will be them."
       ]
     },
     {
@@ -8841,8 +8841,8 @@
         }
       ],
       "text": [
-        "The first snow falls, and you hear it land. Not the snow: everything under it. The compost breathing in its bay. The brine fizzing in the cellar dark. The starter rising on the warm shelf. The roots of next year's garlic, wrapped in golden threads, trading in the cold.",
-        "You and {friend} sit by the cob oven, and you understand at last what Yoshua meant. You were never alone up here. You were a host to billions. And they were hosting you."
+        "The first snow falls, and you hear it land. Not the snow: everything under it. The compost breathing. The brine fizzing in the dark. The starter rising. Next year's garlic, wrapped in golden threads, trading in the cold.",
+        "By the cob oven with {friend}, you understand at last what Yoshua meant. You were never alone up here. You were a host to billions. And they were hosting you."
       ]
     },
     {
@@ -9599,8 +9599,8 @@
         }
       ],
       "text": [
-        "The first snow falls on a homestead with smoke from two chimneys. Ana has claimed the craft room. Mateo has named every hen, twice. The long table is finally full.",
-        "You put more by than you could have alone, and you ate it in better company. Down the valley, people have started saying there's a place up the hill where nobody gets turned away."
+        "First snow, and smoke from two chimneys. Ana has claimed the craft room. Mateo has named every hen, twice. The long table is full.",
+        "You put more by than you could alone, and ate it in better company. Down the valley they say there's a place up the hill where nobody gets turned away."
       ]
     },
     {
@@ -10357,8 +10357,8 @@
         }
       ],
       "text": [
-        "The first snow falls on a full cellar and a quiet house. You did everything right. Every bin is full, every crock is sealed, the fire is laid.",
-        "Some nights you think about a woman and a boy at the gate, and about how much room there actually was."
+        "First snow on a full cellar and a quiet house. Every bin full, every crock sealed, the fire laid.",
+        "Some nights you think about a woman and a boy at the gate, and how much room there actually was."
       ]
     },
     {
@@ -11113,8 +11113,8 @@
         }
       ],
       "text": [
-        "The first snow comes in the evening, slow and fat, the kind that hushes everything.",
-        "You and {friend} sit on the bench by the cob oven, bread cooling between you. Behind you the cellar is full: cured potatoes in their bins, crocks of eggs and kraut, cheese on the shelf, wood stacked dry under the eaves, a fire laid and waiting in the cookstove.",
+        "The first snow comes at evening, slow and fat, hushing everything.",
+        "You and {friend} sit by the cob oven, bread cooling between you. The cellar is full: potatoes, crocks of eggs and kraut, cheese, dry wood under the eaves, a fire laid in the cookstove.",
         "The land kept its own calendar all year. This time, you kept it too."
       ]
     },
@@ -11870,8 +11870,8 @@
         }
       ],
       "text": [
-        "The frost comes in the night, silver on everything. The cellar shelves are thin, and the woodpile is short.",
-        "The land isn't angry. It just keeps its own calendar. Next year you'll start earlier, and you'll start together."
+        "Frost in the night, silver on everything. The shelves are thin, the woodpile short.",
+        "The land isn't angry. It keeps its own calendar. Next year you'll start earlier, together."
       ]
     }
   ],
@@ -11880,25 +11880,25 @@
       "if": {
         "flag": "mysterySolved"
       },
-      "text": "<b>Amiya's last drawing</b> hangs in the kitchen now. Two small figures at the gate, one holding a bucket. You know who they are."
+      "text": "<b>Amiya's last drawing</b> hangs in the kitchen: two small figures at the gate, one holding a bucket. You know who they are."
     },
     {
       "if": {
         "notFlag": "mysterySolved"
       },
-      "text": "<b>The calendar room</b> still holds a secret you never found. Maybe next year."
+      "text": "<b>The calendar room</b> still holds a secret. Maybe next year."
     },
     {
       "if": {
         "flag": "riverasStay"
       },
-      "text": "<b>Ana and Mateo</b> stayed. By spring, Mateo can milk faster than you, and Ana has opinions about the compost."
+      "text": "<b>Ana and Mateo</b> stayed. By spring Mateo milks faster than you, and Ana has opinions about the compost."
     },
     {
       "if": {
         "flag": "riverasHelped"
       },
-      "text": "<b>Ana and Mateo</b> found work at a valley farm. They visit with salt and onions, and Mateo always asks after the goats."
+      "text": "<b>Ana and Mateo</b> found work at a valley farm. Mateo always asks after the goats."
     },
     {
       "if": {
@@ -11910,23 +11910,23 @@
       "if": {
         "flag": "sisterSaved"
       },
-      "text": "<b>Lena</b> mended. She turned out to be a fine woodworker, and the barn door finally closes properly."
+      "text": "<b>Lena</b> mended. She's a fine woodworker, and the barn door finally closes."
     },
     {
       "if": {
         "flag": "sisterStayed"
       },
-      "text": "<b>Lena</b> never came. {Friend} writes to her every week now, and doesn't talk about the summer."
+      "text": "<b>Lena</b> never came. {Friend} writes to her every week, and doesn't talk about the summer."
     },
     {
       "if": {
         "flag": "microAll"
       },
-      "text": "<b>The loupe</b> hangs on a nail by the door. You don't need it anymore. You can feel them all without it."
+      "text": "<b>The loupe</b> hangs by the door. You don't need it anymore."
     },
     {
       "if": {},
-      "text": "<b>Juniper and Bramble</b> winter in a warm barn, deeply unimpressed by snow. <b>Moth</b> considers the whole year a success, personally."
+      "text": "<b>Juniper and Bramble</b> winter in a warm barn, unimpressed by snow. <b>Moth</b> takes personal credit for the year."
     }
   ],
   "acts": [
@@ -11961,10 +11961,10 @@
   ],
   "deathTeaching": "\"Death is not avoidable at any scale... life and death are not opposites, one isn't good and one isn't bad, they are part of a circle, and feed one another.\"",
   "introYearTwo": [
-    "A year has gone around. The town below is still empty, and the cairns are still there beside Gate Road. Someone has added new ones since last spring, balanced with the same care.",
-    "You follow them all day. You don't remember stacking any stones. You're almost sure you didn't.",
-    "Evening. The cairns end at a gate. Past it, the homestead has gone faded and quiet again, as if no one had ever lived it in.",
-    "It's late spring. Tomorrow is the first day of your season. Whoever was here before you left things for whoever came next."
+    "A year has gone around. The town is still empty. Beside Gate Road, someone has added new cairns since last spring, balanced with the same care.",
+    "You follow them all day. You don't remember stacking any stones. You're almost sure.",
+    "At evening the cairns end at a gate. The homestead has gone faded again, as if no one had ever lived it in.",
+    "It's late spring. Whoever was here before left things for whoever came next."
   ],
   "nudgeOrder": [
     "The Cold House",

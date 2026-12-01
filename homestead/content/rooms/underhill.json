@@ -911,7 +911,7 @@
       "actions": {
         "look": [
           {
-            "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them, lines in his hand. And then, lower down, newer crayon in the same child's hand: {wallYou}. In the corner she's written the date she drew them. The spring before you came.",
+            "text": "Goats, the pile with a door in it, the fire circle, the tall man in the long coat, with lines in his hand between. Lower down, newer crayon in the same child's hand: {wallYou}. Dated in the corner: the spring before you came.",
             "do": [
               {
                 "skill": "page_noone"
@@ -956,7 +956,7 @@
       "actions": {
         "look": [
           {
-            "text": "Over the low door, five hollows pressed into the clay, each the size of a thumb, each with a crayon mark beside it: a hand, a circle, an eye, an open palm, a dot inside a ring. The ones you've learned are warm to the touch. Underneath, scratched with a nail, his hand again.",
+            "text": "Over the low door, five thumb-sized hollows in the clay, each with a crayon mark: a hand, a circle, an eye, an open palm, a dot inside a ring. The ones you've learned are warm. Underneath, scratched with a nail, his hand again.",
             "do": [
               {
                 "skill": "page_wave"
@@ -1039,7 +1039,7 @@
     }
   ],
   "hint": [
-    "Every inch of wall is somebody's voice. Take your time reading.",
+    "Every inch of wall is somebody's voice.",
     "Warm as bread, and lit by nothing you can find."
   ]
 }

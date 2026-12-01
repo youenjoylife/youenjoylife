@@ -1712,7 +1712,7 @@
           {
             "tag": "locks",
             "with": "ember_pot",
-            "text": "You tip a live coal into the lantern's cup and feed it a twist of dry grass. It's a smoky, sullen light, but it's light. The cellar shows itself.",
+            "text": "A live coal and a twist of dry grass in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself.",
             "do": [
               {
                 "set": "lanternLit"
@@ -1986,7 +1986,7 @@
   ],
   "hint": [
     {
-      "text": "Bins, shelves, crocks: enough to work by. But the back of the cellar is black, and something back there is waiting. A tin lantern hangs on a hook, empty.",
+      "text": "Bins, shelves, crocks. But the back of the cellar is black, and something there is waiting. An empty tin lantern hangs on a hook.",
       "if": {
         "not": {
           "any": [

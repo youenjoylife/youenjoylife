@@ -25,13 +25,13 @@ for r in rules:
         r.setdefault('do', []).append({"set": "hasNotebook"})
 m['actions']['open'] = rules
 m['actions']['take'] = rules
-m['actions']['look'] = "A dented mailbox on a cedar post, the flag up. Someone left something for whoever came next."
+m['actions']['look'] = "A dented mailbox, flag up. Someone left something for whoever came next."
 json.dump(g, open(path('gate'), 'w'), indent=2, ensure_ascii=False); open(path('gate'), 'a').write('\n')
 
 cfg = json.load(open(os.path.join(C, 'config.json')))
 cfg['events'] = [e for e in cfg['events'] if e.get('tag') != TAG] + [
   {"id": "notebookTable", "tag": TAG, "room": "kitchen", "if": {"notFlag": "hasNotebook"},
-   "text": "On the long table, squared to its edge as if someone wanted it found, a small notebook with a pencil tied to it by string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
+   "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
    "do": [{"set": "hasNotebook"}]}]
 json.dump(cfg, open(os.path.join(C, 'config.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'config.json'), 'a').write('\n')
 print('notebook: in the mailbox, or on the kitchen table')

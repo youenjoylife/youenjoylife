@@ -2425,7 +2425,7 @@
   ],
   "hint": [
     {
-      "text": "A candle rack with no candles and a basket of wool. This room turns what's left over into what's needed. What's left over from the butchery?",
+      "text": "An empty candle rack and a basket of wool. This room turns leftovers into needs. What's left over from the butchery?",
       "if": {
         "not": {
           "any": [
@@ -2447,7 +2447,7 @@
       "tag": "locks",
       "urgent": 1
     },
-    "Nothing in this room was ever thrown away. It was waiting to become something.",
+    "Nothing here was thrown away. It was waiting to become something.",
     "Wax, wool and woodsmoke. Hands worked here through the long evenings."
   ],
   "wake": {

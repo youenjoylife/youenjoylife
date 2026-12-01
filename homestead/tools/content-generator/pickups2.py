@@ -59,9 +59,9 @@ for h in b['hotspots']:
         look = h['actions'].get('look')
         rules = look if isinstance(look, list) else [look]
         rules = [x for x in rules if not (isinstance(x, dict) and x.get('tag') == TAG)]
-        h['actions']['look'] = [{"tag": TAG, "if": {"flag": "goatsOut"}, "text": "The pen is empty. The does are out on pasture. When it's milking time, rattle the grain can at the gate and they'll come."}] + rules
+        h['actions']['look'] = [{"tag": TAG, "if": {"flag": "goatsOut"}, "text": "The pen is empty; the does are on pasture. At milking time, rattle the grain can at the gate."}] + rules
     if h['id'] == 'stanchion':
         mk = [x for x in h['actions']['make'] if not (isinstance(x, dict) and x.get('tag') == TAG)]
-        h['actions']['make'] = [{"tag": TAG, "if": {"flag": "goatsOut"}, "text": "You rattle the grain can at the pasture gate. Juniper and Bramble come at a run, shouldering each other through the gap, and Juniper hops up onto the stand like it was her idea. Now you can milk.", "do": [{"unset": ["goatsOut", "barnGateOpen"]}]}] + mk
+        h['actions']['make'] = [{"tag": TAG, "if": {"flag": "goatsOut"}, "text": "You rattle the grain can. Juniper and Bramble come at a run, shouldering through the gap, and Juniper hops onto the stand like it was her idea.", "do": [{"unset": ["goatsOut", "barnGateOpen"]}]}] + mk
 json.dump(b, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n')
 print('pickups2:', len(report), 'shapes now leave with their thing:', sorted(set(report)))

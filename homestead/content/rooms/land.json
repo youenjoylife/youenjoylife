@@ -1586,16 +1586,16 @@
             "if": {
               "flag": "crowsFed"
             },
-            "text": "The white-feathered crow, on its post, watching you with interest. It clicks its beak at you, which you decide is hello."
+            "text": "The white-feathered crow clicks its beak at you, which you decide is hello."
           },
-          "A crow with one white feather in its wing, watching you with its head tilted, the way someone watches to see what you'll do."
+          "A crow with one white feather, head tilted, waiting to see what you'll do."
         ],
         "speak": [
           {
             "if": {
               "flag": "crowsFed"
             },
-            "text": "You say good morning. It says something back, low and gurgling, then something that sounds almost exactly like the barn door creaking.",
+            "text": "You say good morning. It answers with something low and gurgling, then a perfect barn-door creak.",
             "do": [
               {
                 "meter": {
@@ -1606,7 +1606,7 @@
           },
           "It tilts its head the other way. Not yet."
         ],
-        "listen": "Crows have dozens of calls. This one is making a soft clicking, mostly to itself."
+        "listen": "A soft clicking, mostly to itself."
       }
     },
     {
@@ -1629,7 +1629,7 @@
       ],
       "actions": {
         "look": {
-          "text": "Bare footprints in the dew, long and narrow, walking out across the north field where the figure stood. In the middle of the field they stop. Not at a fence, not at a tree, not at the ditch. They just stop, as if whoever made them stepped up onto something that wasn't there.",
+          "text": "Bare footprints in the dew, long and narrow, crossing the north field where the figure stood. In the middle they stop. Not at a fence or a tree. They just stop, as if whoever made them stepped up onto something that wasn't there.",
           "do": [
             {
               "set": "sawPrints"
@@ -1640,7 +1640,7 @@
           ]
         },
         "stay": {
-          "text": "You stand where the prints stop. Nothing happens. The air is a little warmer here than it should be, and it smells faintly like bread.",
+          "text": "You stand where the prints stop. The air is warmer than it should be, and smells faintly of bread.",
           "do": [
             {
               "evo": 1
@@ -1667,10 +1667,10 @@
             "if": {
               "flag": "goatsOut"
             },
-            "text": "The red barn, its big doors open to the pasture. The hens are scratching in the doorway."
+            "text": "The red barn, open to the pasture. Hens scratch in the doorway."
           },
           {
-            "text": "The red barn, its big doors half open. The goats are inside, and they have opinions about breakfast."
+            "text": "The red barn, doors half open. The goats inside have opinions about breakfast."
           }
         ]
       },
@@ -1968,7 +1968,7 @@
       "urgent": 1
     },
     {
-      "text": "Down by the pond, the grass is worn into a path. Someone used to walk there, often.",
+      "text": "By the pond, the grass is worn into a path. Someone walked there often.",
       "if": {
         "all": [
           {
@@ -2012,21 +2012,21 @@
       "urgent": 1
     },
     {
-      "text": "Water always knows the way down. Follow the ditch, and listen for running water.",
+      "text": "Water knows the way down. Follow the ditch, and listen.",
       "clue": 1,
       "if": {
         "unfound": "river"
       }
     },
     {
-      "text": "Something on the slope above the barn looks lived-in: a gap in the grass, a worn line.",
+      "text": "Above the barn, a worn line in the grass climbs the slope.",
       "clue": 1,
       "if": {
         "unfound": "hills"
       }
     },
     {
-      "text": "Wherever the wood is stacked, someone was building something nearby.",
+      "text": "Where wood is stacked, someone was building nearby.",
       "clue": 1,
       "if": {
         "unfound": "compost"
@@ -2040,21 +2040,21 @@
       }
     },
     {
-      "text": "Under the cottonwood by the pond, a ring of dark ground. Someone sat here at night.",
+      "text": "Under the cottonwood, a ring of dark ground. Someone sat here at night.",
       "clue": 1,
       "if": {
         "unfound": "fire"
       }
     },
     {
-      "text": "The ditch bank is busier than it looks. Something small is running a whole city there.",
+      "text": "The ditch bank is busier than it looks. Something small runs a whole city there.",
       "clue": 1,
       "if": {
         "secretLeft": "ditchbank"
       }
     },
     {
-      "text": "Everything is green and tender, and the frost hasn't quite let go.",
+      "text": "Green and tender, and the frost hasn't quite let go.",
       "if": {
         "phaseIs": "Late Spring"
       }
@@ -2071,7 +2071,7 @@
         "phaseIs": "First Frost"
       }
     },
-    "The whole homestead, laid open on the slope. Every path here leads somewhere."
+    "The whole homestead, laid open on the slope. Every path leads somewhere."
   ],
   "wake": {
     "flag": "stoveLit"

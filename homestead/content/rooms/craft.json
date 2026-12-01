@@ -2424,7 +2424,53 @@
     "wood"
   ],
   "hint": [
+    {
+      "text": "A candle rack with no candles and a basket of wool. This room turns what's left over into what's needed. What's left over from the butchery?",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "has": "tallow"
+            },
+            {
+              "has": "hide"
+            },
+            {
+              "flag": "lanternLit"
+            },
+            {
+              "phase": "Early Fall"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "Nothing in this room was ever thrown away. It was waiting to become something.",
     "Wax, wool and woodsmoke. Hands worked here through the long evenings."
+  ],
+  "wake": {
+    "any": [
+      {
+        "has": "tallow"
+      },
+      {
+        "has": "hide"
+      },
+      {
+        "flag": "lanternLit"
+      },
+      {
+        "phase": "Early Fall"
+      }
+    ]
+  },
+  "early": [
+    "wool",
+    "candles"
+  ],
+  "earlyExits": [
+    "kitchen"
   ]
 }

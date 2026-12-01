@@ -1568,6 +1568,16 @@
                 }
               }
             ]
+          },
+          {
+            "tag": "locks",
+            "with": "ember_pot",
+            "text": "You tip a live coal into the lantern's cup and feed it a twist of dry grass. It's a smoky, sullen light, but it's light. The cellar shows itself.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ]
           }
         ]
       },
@@ -1833,6 +1843,23 @@
   ],
   "hint": [
     {
+      "text": "Bins, shelves, crocks: enough to work by. But the back of the cellar is black, and something back there is waiting. A tin lantern hangs on a hook, empty.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "lanternLit"
+            },
+            {
+              "phase": "Early Fall"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "The far wall is colder than the rest, and it isn't quite stone.",
       "clue": 1,
       "if": {
@@ -1841,5 +1868,29 @@
     },
     "Ten degrees cooler, and it smells like apples remembered.",
     "Empty bins are a promise. That's what the summer is for."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "lanternLit"
+      },
+      {
+        "phase": "Early Fall"
+      }
+    ]
+  },
+  "early": [
+    "lantern",
+    "bins",
+    "shelves",
+    "hooks",
+    "eggcrock",
+    "krautcrock",
+    "limeshelf",
+    "watercrocks"
+  ],
+  "earlyExits": [
+    "kitchen",
+    "underhill"
   ]
 }

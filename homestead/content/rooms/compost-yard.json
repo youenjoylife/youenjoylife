@@ -1947,6 +1947,23 @@
   ],
   "hint": [
     {
+      "text": "Three empty bays, a drift of dry leaves, straw, a pail of scraps. The family's note said start here. A pile wants the right mix: what's brown and dry, and what's green and wet.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "skill": "compost_ratio"
+            },
+            {
+              "phase": "Early Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "The old fork leans just so, as if someone left it mid-thought.",
       "clue": 1,
       "if": {
@@ -1954,5 +1971,26 @@
       }
     },
     "Warmth rising off a pile on a cool morning. Rot, doing its holy work."
+  ],
+  "wake": {
+    "any": [
+      {
+        "skill": "compost_ratio"
+      },
+      {
+        "phase": "Early Summer"
+      }
+    ]
+  },
+  "early": [
+    "buildbay",
+    "leaves",
+    "straw",
+    "pail",
+    "fork"
+  ],
+  "earlyExits": [
+    "land",
+    "garden"
   ]
 }

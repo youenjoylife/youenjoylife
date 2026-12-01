@@ -604,3 +604,6 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 .verb[data-verb="stay"] { transition: transform 1s ease; }
 #game.act-5 .verb[data-verb="stay"] { box-shadow: 0 0 0 2px #e8c878, 0 0 18px rgba(232, 200, 120, .5); }
 .beliefs li .lastsaid { display: block; font-size: 14px; color: #6a7a9a; }
+.hollows { display: flex; gap: 10px; justify-content: center; margin: 10px 0 2px; }
+.hollows span { width: 38px; height: 38px; border-radius: 50%; border: 2px dashed #b8a888; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #fbf6e8; }
+.hollows span.on { border: 2px solid #c89a3a; background: #fff2c8; box-shadow: 0 0 10px rgba(232, 192, 64, .6); }

@@ -77,11 +77,13 @@ const OMENS = [
   { event: 'oldOne', room: 'river', at: [7, 76], after: 'High Summer', draw: (c) => `<path d="M-8 0 q8 -6 16 0 q-8 6 -16 0 z M8 0 l4 -3 v6 z" stroke="${c}" stroke-width="1.3" fill="#e8b070"/>` },
   { event: 'bearNight', room: 'orchard', at: [63, 92], after: 'Late Summer', draw: (c) => `<circle cx="0" cy="0" r="4.5" fill="#3a2a1a" stroke="${c}"/><circle cx="-3" cy="-4.5" r="1.6" fill="#3a2a1a"/><circle cx="3" cy="-4.5" r="1.6" fill="#3a2a1a"/>` },
   { event: 'hail', room: 'garden', at: [30, 88], after: 'Early Summer', draw: (c) => `<g fill="#fff" stroke="${c}" stroke-width=".8"><circle cx="-3" cy="-1" r="1.5"/><circle cx="2" cy="1" r="1.5"/><circle cx="0" cy="-4" r="1.5"/><circle cx="4" cy="-3" r="1.5"/></g>` },
+  { flag: 'barnAwake', doneFlag: 'hotDone', room: 'compost', at: [16, 60], after: 'Late Spring', draw: (c) => `<path d="M-4 5 v-8 q4 -6 8 0 v8 z" stroke="${c}" stroke-width="1.4" fill="#f8e6a8"/><circle cx="2" cy="1" r=".8" fill="${c}"/>` },
+  { flag: 'nightVigil', doneFlag: 'ascended', room: 'hills', at: [50, 30], after: 'Late Spring', draw: (c) => `<path d="M-5 6 v-10 q5 -7 10 0 v10 z" stroke="${c}" stroke-width="1.3" fill="#fffbe0"/><path d="M-9 -2 l-3 -1 M9 -2 l3 -1 M0 -11 v-3 M-7 -8 l-2 -2 M7 -8 l2 -2" stroke="#e8c040" stroke-width="1"/>` },
   { event: '_stranger', room: 'gate', at: [58, 97], after: 'Early Fall', draw: (c) => `<circle cx="0" cy="-6" r="2" fill="none" stroke="${c}" stroke-width="1.2"/><path d="M0 -4 v5 M-3 -2 h6 M0 1 l-2 4 M0 1 l2 4" stroke="${c}" stroke-width="1.2"/>` },
 ];
 function omensNow() {
-  if ((G.S.act || 1) < 3 && phaseIndex() < 2) return [];
-  return OMENS.filter((m) => phaseIndex() >= phaseIdx(m.after) - 1 && (m.event === '_stranger' ? true : true));
+  if ((G.S.act || 1) < 3 && phaseIndex() < 2) return OMENS.filter((m) => m.flag && G.S.flags[m.flag]);
+  return OMENS.filter((m) => (m.flag ? !!G.S.flags[m.flag] : phaseIndex() >= phaseIdx(m.after) - 1));
 }
 function amiyaMap() {
   const S = G.S, inked = S.inked || {}, found = S.found || {};
@@ -108,7 +110,7 @@ function amiyaMap() {
   });
   // things that haven't happened yet, in crayon
   const fired = S.fired || {};
-  omensNow().forEach((m) => { if (!MAP[m.room] || !known(m.room)) return; const done = m.event !== '_stranger' && fired[m.event]; o += `<g class="omen${done ? ' done' : ''}" filter="url(#crayon)" transform="translate(${m.at[0]} ${m.at[1]}) scale(.62)">${m.draw(done ? '#7a5a3a' : '#b080d8')}</g>`; });
+  omensNow().forEach((m) => { if (!MAP[m.room] || !known(m.room)) return; const done = m.doneFlag ? !!S.flags[m.doneFlag] : (m.event !== '_stranger' && fired[m.event]); o += `<g class="omen${done ? ' done' : ''}" filter="url(#crayon)" transform="translate(${m.at[0]} ${m.at[1]}) scale(.62)">${m.draw(done ? '#7a5a3a' : '#b080d8')}</g>`; });
   // you and your friend, where you stand
   const here = MAP[S.room];
   if (here) o += `<g class="m-you"><circle cx="${here[0] - 6}" cy="${here[1] - 9}" r="1.6" fill="#f0c890" stroke="#3a2a1a" stroke-width=".5"/><path d="M${here[0] - 6} ${here[1] - 7.4} v3.4 M${here[0] - 7.6} ${here[1] - 6} h3.2 M${here[0] - 6} ${here[1] - 4} l-1.4 2.6 M${here[0] - 6} ${here[1] - 4} l1.4 2.6" stroke="#2a6ac8" stroke-width=".8"/>${S.friend && !S.flags.friendAway ? `<circle cx="${here[0] - 2.4}" cy="${here[1] - 9}" r="1.6" fill="#e8b878" stroke="#3a2a1a" stroke-width=".5"/><path d="M${here[0] - 2.4} ${here[1] - 7.4} v3.4 M${here[0] - 4} ${here[1] - 6} h3.2 M${here[0] - 2.4} ${here[1] - 4} l-1.4 2.6 M${here[0] - 2.4} ${here[1] - 4} l1.4 2.6" stroke="#c84a6a" stroke-width=".8"/>` : ''}</g>`;
@@ -116,6 +118,14 @@ function amiyaMap() {
   const omens = omensNow().filter((m) => known(m.room));
   return o + `<p class="dim">Crayon is what you've learned. Pencil is what you've only seen. A <b>?</b> is somewhere you've heard about. ${omens.length ? '<b>Some of the crayon is for things that haven\'t happened yet.</b>' : ''}</p>`;
 }
+/* the five hollows over the door under the hill, filled one per lesson */
+function hollowsHtml() {
+  if (!G.S.flags.stoveLit) return '';
+  const K = [['goatAsked', '✋'], ['loopClosed', '◯'], ['nightVigil', '👁'], ['deepOpen', '🖐'], ['noticedFine', '⊙']];
+  const got = K.filter(([f]) => G.S.flags[f]).length;
+  return `<div class="hollows" aria-label="Five hollows, ${got} filled">${K.map(([f, g]) => `<span class="${G.S.flags[f] ? 'on' : ''}">${G.S.flags[f] ? g : ''}</span>`).join('')}</div><p class="dim">Five hollows, drawn along the bottom of the page in a row. ${got ? `${got} colored in.` : 'All empty.'} The Way quest has the riddles.</p>`;
+}
+
 /* ---------- the web of your year: every choice and what it set moving, drawn like threads in soil ---------- */
 const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', year: 'Other things' };
 function yearWeb(ripples) {
@@ -146,7 +156,7 @@ function notebookView(v) {
     const lines = (p.ripples || []).filter((r, i, a) => a.findIndex((x) => x.thread === r.thread) === i || r.thread === 'year').slice(0, 9).map((r) => `<li>${esc(firstPerson(r.text))}</li>`).join('');
     return `<div class="eyebrow">Found on the kitchen table</div><h3>A journal from last year</h3><p class="handwriting">The handwriting is almost familiar.</p><ul class="lastyear">${lines || '<li>Mostly blank. A few pressed flowers.</li>'}</ul>${p.friend ? `<p class="handwriting">— and ${esc(p.friend)}, who did most of the heavy lifting.</p>` : ''}${p.beliefs && p.beliefs.length ? `<p class="dim">In the margin: "${esc(p.beliefs[p.beliefs.length - 1].you)}"</p>` : ''}`;
   }
-  return `<div class="eyebrow">Pinned inside the cover</div><h3>Amiya's drawing</h3>${amiyaMap()}<p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b> things in this notebook.</p>`;
+  return `<div class="eyebrow">Pinned inside the cover</div><h3>Amiya's drawing</h3>${amiyaMap()}${hollowsHtml()}<p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b> things in this notebook.</p>`;
 }
 
 /* what you came to believe about the family, beside what everyone else believed */
@@ -766,7 +776,7 @@ function renderOverlay() {
     const e = evaluateEnd();
     const end = (o.ending && (c.endingList || []).find((x) => x.id === o.ending)) || (c.endingList || []).find((x) => !x.id && test(x.if) && (x.won === undefined || x.won === e.won)) || (e.won ? c.endings.win : c.endings.lose);
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
-    archiveYear(end.title);
+    archiveYear(end.title, o.ending || (e.won ? 'win' : 'lose'));
     ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>

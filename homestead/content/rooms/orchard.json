@@ -1303,6 +1303,23 @@
   ],
   "hint": [
     {
+      "text": "Serviceberries along the draw and a screen on sawhorses in the dry air. What the birds don't take, the sun could keep.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "berriesDrying"
+            },
+            {
+              "phase": "Late Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "Among the windfalls, one thing isn't an apple.",
       "clue": 1,
       "if": {
@@ -1316,5 +1333,22 @@
       }
     },
     "Old trees, older than anyone alive. They've seen every kind of year."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "berriesDrying"
+      },
+      {
+        "phase": "Late Summer"
+      }
+    ]
+  },
+  "early": [
+    "berries",
+    "screen"
+  ],
+  "earlyExits": [
+    "land"
   ]
 }

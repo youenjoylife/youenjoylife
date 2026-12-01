@@ -1064,7 +1064,41 @@
     "room"
   ],
   "hint": [
+    {
+      "text": "Cold water running through a stone trough. Fresh milk turns fast. What would it want, the moment it leaves the goat?",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "milkChilling"
+            },
+            {
+              "phase": "High Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "Cold water running through stone, all year long, never asked to.",
     "Milk becomes something else in here, if you give it time."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "milkChilling"
+      },
+      {
+        "phase": "High Summer"
+      }
+    ]
+  },
+  "early": [
+    "cooler",
+    "crocks"
+  ],
+  "earlyExits": [
+    "barn"
   ]
 }

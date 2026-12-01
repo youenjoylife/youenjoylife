@@ -854,14 +854,19 @@
         600
       ],
       "actions": {
-        "look": {
-          "text": "Burned into the inside of the butchery door, in careful letters: DEATH IS NOT AVOIDABLE AT ANY SCALE... LIFE AND DEATH ARE NOT OPPOSITES, ONE ISN'T GOOD AND ONE ISN'T BAD, THEY ARE PART OF A CIRCLE, AND FEED ONE ANOTHER. A butcher's apron hangs beside it.",
-          "do": [
-            {
-              "skill": "t_death"
-            }
-          ]
-        },
+        "look": [
+          {
+            "text": "Burned into the inside of the butchery door, in careful letters: DEATH IS NOT AVOIDABLE AT ANY SCALE... LIFE AND DEATH ARE NOT OPPOSITES, ONE ISN'T GOOD AND ONE ISN'T BAD, THEY ARE PART OF A CIRCLE, AND FEED ONE ANOTHER. A butcher's apron hangs beside it.",
+            "do": [
+              {
+                "skill": "t_death"
+              },
+              {
+                "set": "butcheryTaught"
+              }
+            ]
+          }
+        ],
         "open": [
           {
             "if": {
@@ -1025,7 +1030,54 @@
     "wood"
   ],
   "hint": [
+    {
+      "text": "A cool, clean shed. Something is burned into the inside of the door. Read it before anything else here.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "butcheryTaught"
+            },
+            {
+              "flag": "carcassBuckling"
+            },
+            {
+              "flag": "carcassDeer"
+            },
+            {
+              "phase": "Early Fall"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "A quiet room for serious work. Respect lives in how clean it's kept.",
     "Everything here has a reason, and the reason is: waste nothing."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "butcheryTaught"
+      },
+      {
+        "flag": "carcassBuckling"
+      },
+      {
+        "flag": "carcassDeer"
+      },
+      {
+        "phase": "Early Fall"
+      }
+    ]
+  },
+  "early": [
+    "teach",
+    "salt",
+    "john"
+  ],
+  "earlyExits": [
+    "barn"
   ]
 }

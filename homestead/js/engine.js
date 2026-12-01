@@ -44,11 +44,21 @@ const cfg = () => G.C.config;
    When a year ends, what you did and believed is written down. Next year, it's waiting
    on the hill for you, in someone else's handwriting that turns out to be your own. */
 function pastYears() { try { return JSON.parse(localStorage.getItem('homestead_years') || '[]'); } catch (e) { return []; } }
-function archiveYear(title) {
+/* Late summer: the household counts what's put by, so the frost never comes as a surprise. */
+function storesCheck() {
+  const w = (cfg().win || {}).meters || {}, S = G.S;
+  const short = Object.entries(w).filter(([k, need]) => (S.meters[k] || 0) < need).sort((a, b) => (S.meters[a[0]] - a[1]) - (S.meters[b[0]] - b[1]));
+  const words = { food: 'The cellar shelves look thin for a long winter.', water: 'There isn\'t enough water put by. The cistern and the spring box, maybe.', warmth: 'The woodpile won\'t carry you to spring. Walls, wood, a winter fire.' };
+  if (!short.length && S.flags.winterFireLaid) { say('{Friend} walks the place with you at dusk, counting under their breath, and then just smiles. "We\'re going to make it."'); return; }
+  const lines = short.map(([k]) => words[k]).filter(Boolean);
+  if (!S.flags.winterFireLaid) lines.push('And there\'s no winter fire laid in the cookstove yet.');
+  say(`<span class="warn">{Friend} stands in the cellar doorway at dusk, counting. "${lines.join(' ')}"</span> <span class="dim">(The first frost comes at the end of Early Fall.)</span>`);
+}
+function archiveYear(title, endingId) {
   if (!G.S || G.S.archived) return;
   G.S.archived = true;
   const years = pastYears();
-  years.push({ n: years.length + 1, friend: G.S.friend, ending: title || '', ripples: (G.S.ripples || []).map((r) => ({ text: r.text, thread: r.thread, phase: r.phase })),
+  years.push({ n: years.length + 1, friend: G.S.friend, ending: title || '', endingId: endingId || '', ripples: (G.S.ripples || []).map((r) => ({ text: r.text, thread: r.thread, phase: r.phase })),
     beliefs: (G.S.beliefs || []).map((b) => ({ who: b.who, you: b.you, stance: b.stance })), being: typeof being === 'function' ? being() : '', date: new Date().toISOString().slice(0, 10) });
   try { localStorage.setItem('homestead_years', JSON.stringify(years.slice(-6))); } catch (e) { /* private mode */ }
 }
@@ -151,9 +161,27 @@ function lastYear(kind) {
   if (kind === 'belief') { const b = (p.beliefs || [])[0]; return b ? b.you : ''; }
   return '';
 }
+/* The walls under the hill: Amiya drew your year before you lived it. */
+function wallYou() {
+  const S = G.S, seen = new Set((S.ripples || []).map((r) => r.thread));
+  const f = S.flags;
+  const D = {
+    hail: f.hailSit ? 'a person sitting in a garden of broken stems, just waiting' : 'a person kneeling in a garden after hail, replanting',
+    digger: f.diggerWatched ? 'someone crouched in the dark, watching a striped animal dig' : 'a striped animal running from a garden',
+    crows: f.crowsFed ? 'a person and a black bird sharing a fence post' : f.crowsShot ? 'a black bird hanging upside down on a fence' : 'a scarecrow with a crow on its hat',
+    stag: f.stagTaken ? 'a white deer lying down, and a bow' : f.stagFollowed ? 'a white deer, and someone following it up a hill' : 'a white deer in a mist, and someone with a bow',
+    river: f.oldOneFree ? 'a fish as big as a dog, swimming away' : 'a fish as big as a dog, and someone on the bank',
+    goats: f.brambleGone ? 'one goat alone in the snow' : 'two goats in the snow',
+    apples: f.bearCame ? 'a bear in an apple tree' : 'a tree with apples left at the very top',
+  };
+  const out = ['two people at a gate, one of them holding a rusty bucket'];
+  Object.keys(D).forEach((k) => { if (seen.has(k)) out.push(D[k]); });
+  return out.slice(0, 5).join('; ');
+}
 function fill(t) {
   if (!t) return t;
   return String(t)
+    .replace(/\{wallYou\}/g, () => wallYou())
     .replace(/\{lastFriend\}/g, () => lastYear('friend'))
     .replace(/\{lastDeed\}/g, () => lastYear('deed'))
     .replace(/\{friend\}/g, G.S.friend || 'your friend')
@@ -209,6 +237,7 @@ function test(c) {
       case 'seen': ok = !!S.seen[v]; break;
       case 'room': ok = arr(v).includes(S.room); break;
       case 'roll': ok = roll(v[0]) < v[1]; break;
+      case 'pastEnding': ok = !!(S.past && arr(v).includes(S.past.endingId)); break;
       case 'unfound': ok = arr(v).some((to) => exits().some((e) => e.to === to && (e.hidden ? !exitKnown(e) : !S.seen[to]))); break;
       case 'secretLeft': ok = arr(v).some((h) => !S.flags['secret_' + S.room + ':' + h]); break;
       case 'act': ok = (S.act || 1) >= v; break;
@@ -258,6 +287,7 @@ function apply(k, v) {
     case 'choice': G.ui.choice = v; break;
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
+    case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; break; // the season clock starts at the first dawn
     case 'nameFriend': G.ui.overlay = { kind: 'name' }; break;
@@ -382,7 +412,14 @@ const PILE_ID = '_pile';
 function pileItems(id = G.S.room) { return ((G.S.dropped || {})[id] || []); }
 /* A place is "asleep" (drawn in pencil) until you've learned what it first asks of you.
    Asleep, it offers only its early hotspots and exits. Rooms without `wake` are always awake. */
-function awake(r = room()) { return !r.wake || test(r.wake); }
+function awake(r = room()) {
+  if (!r.wake) return true;
+  const w = G.S.woke = G.S.woke || {};
+  if (w[r.id]) return true;            // once learned, a place stays learned
+  if (G.S.inked && G.S.inked[r.id] && r.id !== 'gate') return (w[r.id] = true);
+  if (test(r.wake)) return (w[r.id] = true);
+  return false;
+}
 function earlyOk(list, id, r) { return awake(r) || !list || list.includes(id); }
 function hotspots(r = room()) {
   const list = (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r));

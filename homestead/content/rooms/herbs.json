@@ -1501,6 +1501,23 @@
   ],
   "hint": [
     {
+      "text": "An empty drying line and an herb book. The jars are behind it all, out of reach until there's something to hang.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "herbsDrying"
+            },
+            {
+              "phase": "High Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "Under the papery bundles, one jar sits a little apart from the rest.",
       "clue": 1,
       "if": {
@@ -1508,5 +1525,22 @@
       }
     },
     "Calendula, mint, yarrow. The air in here is the color of tea."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "herbsDrying"
+      },
+      {
+        "phase": "High Summer"
+      }
+    ]
+  },
+  "early": [
+    "line",
+    "book"
+  ],
+  "earlyExits": [
+    "kitchen"
   ]
 }

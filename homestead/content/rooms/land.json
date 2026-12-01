@@ -772,10 +772,6 @@
       ]
     },
     {
-      "tag": "unfold",
-      "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
-    },
-    {
       "tag": "ripples",
       "if": {
         "flag": "crowsHere"
@@ -913,6 +909,10 @@
           "white": true
         }
       ]
+    },
+    {
+      "tag": "unfold",
+      "raw": "<path d=\"M1160 420 C1180 380 1200 360 1196 330 S1220 290 1236 262\" stroke=\"#b89868\" stroke-width=\"5\" fill=\"none\" stroke-dasharray=\"10 7\" stroke-linecap=\"round\" opacity=\".8\"/>"
     }
   ],
   "hotspots": [
@@ -1595,6 +1595,46 @@
         ],
         "listen": "Crows have dozens of calls. This one is making a soft clicking, mostly to itself."
       }
+    },
+    {
+      "tag": "spine",
+      "id": "prints",
+      "name": "Footprints in the Dew",
+      "rect": [
+        1230,
+        600,
+        170,
+        90
+      ],
+      "if": {
+        "act": 2
+      },
+      "art": [
+        {
+          "raw": "<ellipse cx=\"1250\" cy=\"680\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1250 680)\"/><ellipse cx=\"1276\" cy=\"668\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1276 668)\"/><ellipse cx=\"1302\" cy=\"656\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1302 656)\"/><ellipse cx=\"1328\" cy=\"644\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1328 644)\"/><ellipse cx=\"1354\" cy=\"632\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1354 632)\"/><ellipse cx=\"1380\" cy=\"620\" rx=\"5\" ry=\"9\" fill=\"#e8f0f0\" opacity=\".7\" transform=\"rotate(-30 1380 620)\"/>"
+        }
+      ],
+      "actions": {
+        "look": {
+          "text": "Bare footprints in the dew, long and narrow, walking out across the north field where the figure stood. In the middle of the field they stop. Not at a fence, not at a tree, not at the ditch. They just stop, as if whoever made them stepped up onto something that wasn't there.",
+          "do": [
+            {
+              "set": "sawPrints"
+            },
+            {
+              "evo": 2
+            }
+          ]
+        },
+        "stay": {
+          "text": "You stand where the prints stop. Nothing happens. The air is a little warmer here than it should be, and it smells faintly like bread.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
+      }
     }
   ],
   "exits": [
@@ -1604,7 +1644,10 @@
     },
     {
       "to": "barn",
-      "label": "The barn"
+      "label": "The barn",
+      "show": {
+        "flag": "dawnDone"
+      }
     },
     {
       "to": "garden",
@@ -1616,6 +1659,9 @@
           "headgate"
         ],
         "text": "Behind the house, past the ditch, a fence of sticks and wire around beds gone to weeds. Somebody grew food here."
+      },
+      "show": {
+        "flag": "barnAwake"
       }
     },
     {
@@ -1628,6 +1674,9 @@
           "fresh"
         ],
         "text": "Past the woodpile there's a smell of warm earth. Bays of compost, one of them faintly steaming."
+      },
+      "show": {
+        "flag": "barnAwake"
       }
     },
     {
@@ -1639,6 +1688,19 @@
           "northfield"
         ],
         "text": "Beyond the pasture fence, crooked old trees in rows, and berry canes run wild between them."
+      },
+      "show": {
+        "any": [
+          {
+            "flag": "bedsAmended"
+          },
+          {
+            "flag": "hotPile"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       }
     },
     {
@@ -1660,6 +1722,19 @@
           "ditchbank"
         ],
         "text": "Down by the ditch: a tarp weighted with stones, a pile of sand, a wall half built and left. A build site."
+      },
+      "show": {
+        "any": [
+          {
+            "flag": "jarTested"
+          },
+          {
+            "seen": "river"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       }
     },
     {
@@ -1680,6 +1755,19 @@
           "northfield"
         ],
         "text": "At the north edge, straw targets stand in a line, faded by sun. An archery range."
+      },
+      "show": {
+        "any": [
+          {
+            "flag": "emmaGift"
+          },
+          {
+            "seen": "orchard"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       }
     },
     {
@@ -1692,6 +1780,19 @@
           "ditchbank"
         ],
         "text": "The ditch water comes from somewhere. Follow it down past the headgate and you hear it before you see it: a river along the bottom of the property."
+      },
+      "show": {
+        "any": [
+          {
+            "flag": "hotPile"
+          },
+          {
+            "seen": "orchard"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       }
     },
     {

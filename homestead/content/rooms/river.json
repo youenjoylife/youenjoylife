@@ -1083,6 +1083,9 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "set": "tracksRead"
               }
             ]
           }
@@ -1349,6 +1352,23 @@
   ],
   "hint": [
     {
+      "text": "Mud at the edge, printed all over. Everything that lives here was here last night. Wait long enough by the tracks and you'll meet one.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "tracksRead"
+            },
+            {
+              "phase": "High Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "Some of the river stones are too smooth and too neatly set, as if someone placed them.",
       "clue": 1,
       "if": {
@@ -1362,5 +1382,24 @@
       }
     },
     "Fast water over stones, and tracks in the mud from last night's visitors."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "tracksRead"
+      },
+      {
+        "phase": "High Summer"
+      }
+    ]
+  },
+  "early": [
+    "water",
+    "tracks",
+    "stones",
+    "nettles"
+  ],
+  "earlyExits": [
+    "land"
   ]
 }

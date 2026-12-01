@@ -872,7 +872,15 @@
         }
       ],
       "actions": {
-        "look": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+        "look": [
+          {
+            "text": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\" It's dated at the bottom, in the same tall hand: <b>April 3rd</b>. Next April. A day that hasn't happened yet.",
+            "tag": "spine"
+          },
+          {
+            "text": "A note nailed to the post, the paper soft from weather. You read it: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\""
+          }
+        ],
         "take": {
           "text": "You work the note off its nail and fold it into your pocket.",
           "do": [

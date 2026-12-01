@@ -2255,79 +2255,6 @@
       ]
     },
     {
-      "id": "fireInks",
-      "tag": "unfold",
-      "room": "fire",
-      "if": {
-        "all": [
-          {
-            "flag": "fireMade"
-          },
-          {
-            "notFlag": "fireInked"
-          }
-        ]
-      },
-      "text": "<span class=\"found\">✦</span> As the flames take, color runs out across the clearing like spilled ink: gray stones, green moss on the log benches, the gold of the cottonwood leaves overhead. The fire circle is awake.",
-      "do": [
-        {
-          "set": "fireInked"
-        }
-      ]
-    },
-    {
-      "id": "dawn",
-      "tag": "unfold",
-      "if": {
-        "all": [
-          {
-            "flag": "stoveLit"
-          },
-          {
-            "notFlag": "dawnDone"
-          }
-        ]
-      },
-      "text": "The stove ticks and settles. You and {friend} eat what you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the pencil lines of the homestead are filling in, the barn first, red as a barn should be. And from the barn, loud and indignant, the goats are calling.",
-      "do": [
-        {
-          "set": "dawnDone"
-        },
-        {
-          "skill": "page_pencil"
-        },
-        {
-          "dayOne": true
-        },
-        {
-          "meter": {
-            "spirit": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "barnWakes",
-      "tag": "unfold",
-      "room": "barn",
-      "if": {
-        "all": [
-          {
-            "marked": "milkedAt"
-          },
-          {
-            "notFlag": "barnAwake"
-          }
-        ]
-      },
-      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it.",
-      "do": [
-        {
-          "set": "barnAwake"
-        }
-      ]
-    },
-    {
       "id": "pg_f_rooftop",
       "tag": "voices",
       "room": "garden",
@@ -2604,7 +2531,7 @@
           {
             "elapsed": [
               "milkedAt",
-              1
+              2
             ]
           }
         ]
@@ -4907,6 +4834,79 @@
       "tag": "ripples"
     },
     {
+      "id": "fireInks",
+      "tag": "unfold",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "fireInked"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> As the flames take, color runs out across the clearing like spilled ink: gray stones, green moss on the log benches, the gold of the cottonwood leaves overhead. The fire circle is awake.",
+      "do": [
+        {
+          "set": "fireInked"
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "tag": "unfold",
+      "if": {
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "notFlag": "dawnDone"
+          }
+        ]
+      },
+      "text": "The stove ticks and settles. You and {friend} eat what you have, sitting on the floor in its warmth, and Moth comes to sleep against your leg. In the night the house creaks like a ship.<br><br><span class=\"found\">✦</span> You wake at first light to color. Red chiles on their string. Blue jars. Honey gold in its crock. On the table, under the lamp, there's a child's pencil drawing of this kitchen. Only the stove is colored in, in orange crayon. Outside, the pencil lines of the homestead are filling in, the barn first, red as a barn should be. And from the barn, loud and indignant, the goats are calling.",
+      "do": [
+        {
+          "set": "dawnDone"
+        },
+        {
+          "skill": "page_pencil"
+        },
+        {
+          "dayOne": true
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "barnWakes",
+      "tag": "unfold",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "marked": "milkedAt"
+          },
+          {
+            "notFlag": "barnAwake"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> The barn fills in around you while the milk foams in the pail: hay going gold, beams going brown, the hens' red combs. And you notice things you somehow didn't before: a ladder up to the loft, a bell on the beam, pigs grunting behind the back gate. Far down at the gate, the road back to town is there again, if you ever need it. From here on, the land will show you more as you learn it.",
+      "do": [
+        {
+          "set": "barnAwake"
+        }
+      ]
+    },
+    {
       "id": "y2_dawn",
       "tag": "yeartwo",
       "if": {
@@ -5013,6 +5013,164 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "vo_delia2",
+      "tag": "spine",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "act": 2
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "{Friend} comes up from the gate slowly, reading as they walk, and hands you a second letter from Delia without a word. It's longer than the first. <span class=\"found\">✦ A voice: Delia, again.</span>",
+      "do": [
+        {
+          "skill": "v_delia2"
+        },
+        {
+          "inc": "voices"
+        },
+        {
+          "choice": {
+            "prompt": "\"They didn't come back down.\" What do you make of it?",
+            "options": [
+              {
+                "text": "They found a way through. She saw it.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, about the light",
+                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "stance": "trust",
+                          "you": "They found a way through. She saw it."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Tired eyes at dusk, and a dead radio. Grief tells stories.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, about the light",
+                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "stance": "doubt",
+                          "you": "Tired eyes at dusk, and a dead radio. Grief tells stories."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "She saw something. What it was is the whole question.",
+                "then": [
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "believe": {
+                          "who": "Delia, about the light",
+                          "held": "She saw three of them walk up into a light at dusk, and her dead radio said one word.",
+                          "stance": "open",
+                          "you": "She saw something. What it was is the whole question."
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "storesWarn",
+      "tag": "spine",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "do": [
+        {
+          "storesCheck": true
+        }
+      ]
+    },
+    {
+      "id": "storesWarn2",
+      "tag": "spine",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "friend": true
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "do": [
+        {
+          "storesCheck": true
+        }
+      ]
+    },
+    {
+      "id": "y2_hal",
+      "tag": "spine",
+      "room": "hills",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "pastEnding": "through"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "The wind drops, and old Hal is on the ridge again, leaning on a post that isn't there. \"Last fall,\" he says, without turning around, \"I saw two of 'em walk up into that light. Same as the family. You'd think I'd stop being surprised.\" He looks at you then, for a long time. \"Huh,\" he says. And he's gone.",
+      "do": [
+        {
+          "evo": 2
         }
       ]
     }
@@ -5398,16 +5556,16 @@
     },
     {
       "title": "The Way",
-      "text": "You are learning more than skills.",
+      "text": "Five hollows over a door. Five lessons, learned the slow way.",
       "steps": [
         {
-          "t": "Survive: light the stove and fill a cellar shelf",
+          "t": "✋ Ask. Don't take.",
           "done": {
-            "act": 2
+            "flag": "goatAsked"
           }
         },
         {
-          "t": "Tend: close the loop. Goat, compost, garden, kitchen, pigs.",
+          "t": "◯ What leaves the barn must come back to it.",
           "done": {
             "flag": "loopClosed"
           },
@@ -5416,16 +5574,25 @@
           }
         },
         {
-          "t": "Observe: watch instead of fix. Sit with the fire through a whole night.",
+          "t": "👁 Sit with something all night, and don't fix it.",
           "done": {
-            "act": 4
+            "flag": "nightVigil"
           },
           "show": {
             "act": 3
           }
         },
         {
-          "t": "Unfold: find the door in the earth, and open it with an empty hand",
+          "t": "🖐 Some doors open only for empty hands.",
+          "done": {
+            "flag": "deepOpen"
+          },
+          "show": {
+            "act": 4
+          }
+        },
+        {
+          "t": "⊙ Notice who is noticing.",
           "done": {
             "flag": "noticedFine"
           },
@@ -5434,7 +5601,7 @@
           }
         },
         {
-          "t": "Be",
+          "t": "Be.",
           "done": {
             "flag": "ascended"
           },
@@ -5630,7 +5797,7 @@
       "done": {
         "flag": "mysterySolved"
       },
-      "doneText": "Yoshua, Aja and their daughter Amiya built a school, not a hideout. The lessons were on the wall all along.",
+      "doneText": "They built a school so they could learn to leave. The lessons were the door. Whether they went through, or only believed they did, is yours to decide.",
       "steps": [
         {
           "t": "Gather their journal pages and drawings (see the Notebook)",

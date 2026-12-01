@@ -674,7 +674,16 @@
         140
       ],
       "actions": {
-        "look": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. And at the bottom, newer: \"Trapping: check the law where you are, check traps daily, kill clean.\""
+        "look": [
+          {
+            "text": "KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE. And at the bottom, newer: \"Trapping: check the law where you are, check traps daily, kill clean.\"",
+            "do": [
+              {
+                "set": "readRules"
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -717,7 +726,41 @@
     "birds"
   ],
   "hint": [
+    {
+      "text": "A rack of bows and a board of carved rules. Nobody should loose an arrow here before reading the board.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "readRules"
+            },
+            {
+              "phase": "Late Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "A long quiet lane. Here, patience is the whole lesson.",
     "Know what's behind it. The board says so, and it means everything."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "readRules"
+      },
+      {
+        "phase": "Late Summer"
+      }
+    ]
+  },
+  "early": [
+    "rules",
+    "rack"
+  ],
+  "earlyExits": [
+    "land"
   ]
 }

@@ -2968,6 +2968,23 @@
   ],
   "hint": [
     {
+      "text": "Seedlings in the cold frame, pale and leggy, leaning at the glass. Plants raised indoors have to be toughened before they go into the open.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "hardening"
+            },
+            {
+              "phase": "Early Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
+    {
       "text": "One bed has been walked barefoot, more than once.",
       "clue": 1,
       "if": {
@@ -3000,5 +3017,27 @@
       }
     },
     "Terraced beds stepping down the slope, each one somebody's patience."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "hardening"
+      },
+      {
+        "phase": "Early Summer"
+      }
+    ]
+  },
+  "early": [
+    "coldframe",
+    "shelf",
+    "bench",
+    "table",
+    "beds",
+    "hailroll"
+  ],
+  "earlyExits": [
+    "land",
+    "compost"
   ]
 }

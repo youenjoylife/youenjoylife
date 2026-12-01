@@ -63,6 +63,40 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 
 **Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
 
+## Locks, the mystery spine, and the key
+
+**Every place teaches one thing before it opens up** (`tools/content-generator/locks.py`). The land's paths appear in order: the barn at dawn; the compost and garden once the barn wakes; then the orchard, river, build site and range as your work and the season bring them in. The kitchen's side doors work the same way. Each place arrives asleep, with a few things in color and one thing to figure out:
+- compost: get the brown-to-green ratio right
+- garden: harden off the seedlings
+- dairy: chill the milk
+- orchard: dry the berries
+- river: wait by the tracks
+- range: read the rules board first
+- build site: do the jar test
+- butchery: read the door
+- herbs: hang something to dry
+- craft room: bring tallow or a hide
+- pantry: read the tally
+- cellar: light the lantern (live embers work)
+- icebox: clean it out
+
+Learn it and the place floods with color. Places stay learned, and every lock has a seasonal fallback and a clue, so the year always stays winnable.
+
+**The mystery spine** (`spine.py`): the family seems strange, then you realize they were onto something, then that they went somewhere.
+- The gate note is dated next April.
+- Amiya asks where the colors go when we leave.
+- A crayon door shows in the compost on her map before the pile goes hot.
+- Bare footprints stop in the middle of the north field.
+- Delia's second letter tells of three people walking uphill into a light like noon at dusk, and her dead radio saying *everywhere*.
+- After your night vigil, a doorway of light appears on the map over the hills.
+- Under the hill, the walls show your own year, drawn the spring before you came.
+- The calendar's last page now reads: "We built it so we could learn to leave… the lessons are the door."
+- In year two, Hal may have seen last year's pair walk into the light.
+
+**The key** is five hollows over the low door, one per lesson learned the slow way: ask, don't take; close the loop; sit with something all night; open with an empty hand; notice who is noticing. They fill in on Amiya's map page, and The Way quest gives them as riddles, not instructions.
+
+**Survival braided in.** From late summer your friend counts the stores at dusk and names what's short, so the frost never comes as a surprise. Light opens the cellar's dark corner, where the mystery waits.
+
 ## Deeper layers
 
 - **Amiya's drawing.** The Notebook opens on a child's map of the homestead. Places you've learned are crayon, places you've only seen are pencil, and places you've heard about are a faint question mark. You and your friend are drawn where you're standing. As the year goes on, crayon appears for things that haven't happened yet: a pale stag at the range, a big fish by the river, a bear by the orchard, hail over the garden, a stranger walking up to the gate. Once they happen, the crayon darkens. A notice says when something new appears.
@@ -71,7 +105,7 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, then `unfold.py`, then `yeartwo.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `unfold.py`, `yeartwo.py`, `locks.py`, then `spine.py`.
 
 ## Who were they?
 

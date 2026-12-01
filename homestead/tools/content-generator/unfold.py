@@ -94,7 +94,8 @@ sk = load('skills.json')
 sk['page_pencil'] = {"part": "Amiya's Drawings", "source": "story", "title": "When you learn it",
   "hand": "Amiya's drawing, found on the kitchen table. A draft, awaiting the family's own words.",
   "text": ["A pencil drawing of the whole homestead, done by a child: the gate at the bottom, the hills at the top, the house and the barn and the pond in between. Things have been colored in one at a time, in different crayons, on different days. The gate. The stove. The barn, in red. Most of it is still pencil.",
-           "Along the bottom, in careful capital letters: WHEN YOU LEARN IT IT GETS COLORS. AMIYA"]}
+           "Along the bottom, in careful capital letters: WHEN YOU LEARN IT IT GETS COLORS. AMIYA",
+           "And on the back, smaller, as if she asked someone and wrote down the answer: WHERE DO THE COLORS GO WHEN WE LEAVE? PAPA SAYS THEY COME WITH US."]}
 save('skills.json', sk)
 
 # ------------------------------------------------------------------ rooms

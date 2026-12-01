@@ -872,14 +872,31 @@
         480
       ],
       "actions": {
-        "look": {
-          "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them in his hand, a line, and in another place, another. You read them all.",
-          "do": [
-            {
-              "skill": "page_noone"
-            }
-          ]
-        },
+        "look": [
+          {
+            "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them, lines in his hand. And then, lower down, newer crayon in the same child's hand: {wallYou}. In the corner she's written the date she drew them. The spring before you came.",
+            "do": [
+              {
+                "skill": "page_noone"
+              },
+              {
+                "set": "sawYourself"
+              },
+              {
+                "evo": 3
+              }
+            ],
+            "tag": "spine"
+          },
+          {
+            "text": "Drawings of goats, the pile with a door in it, the fire circle, the tall man in the long coat. Scrawled between them in his hand, a line, and in another place, another. You read them all.",
+            "do": [
+              {
+                "skill": "page_noone"
+              }
+            ]
+          }
+        ],
         "listen": {
           "text": "If you hold still, the walls murmur: three voices, laughing at something, far away and very close.",
           "do": [
@@ -900,14 +917,28 @@
         120
       ],
       "actions": {
-        "look": {
-          "text": "On the underside of the lintel, scratched with a nail, his hand again.",
-          "do": [
-            {
-              "skill": "page_wave"
-            }
-          ]
-        }
+        "look": [
+          {
+            "text": "Over the low door, five hollows pressed into the clay, each the size of a thumb, each with a crayon mark beside it: a hand, a circle, an eye, an open palm, a dot inside a ring. The ones you've learned are warm to the touch. Underneath, scratched with a nail, his hand again.",
+            "do": [
+              {
+                "skill": "page_wave"
+              },
+              {
+                "set": "sawHollows"
+              }
+            ],
+            "tag": "spine"
+          },
+          {
+            "text": "On the underside of the lintel, scratched with a nail, his hand again.",
+            "do": [
+              {
+                "skill": "page_wave"
+              }
+            ]
+          }
+        ]
       }
     },
     {

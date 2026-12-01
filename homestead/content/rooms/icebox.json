@@ -1980,7 +1980,42 @@
     }
   ],
   "hint": [
+    {
+      "text": "The smell arrives first. Nobody can learn anything in here until it's been faced and cleaned out.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "iceClean"
+            },
+            {
+              "phase": "Late Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "The old world, sealed in and gone sour. It still has something to teach.",
     "A dead machine. Someone drew on its door anyway."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "iceClean"
+      },
+      {
+        "phase": "Late Summer"
+      }
+    ]
+  },
+  "early": [
+    "interior",
+    "doordrawing",
+    "cord"
+  ],
+  "earlyExits": [
+    "kitchen"
   ]
 }

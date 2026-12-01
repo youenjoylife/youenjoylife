@@ -959,7 +959,42 @@
     "birds"
   ],
   "hint": [
+    {
+      "text": "A half-built wall and a glass jar on a post. Before you build with earth, you have to know what's in it. The clay bank is up in the hills.",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "flag": "jarTested"
+            },
+            {
+              "phase": "High Summer"
+            }
+          ]
+        }
+      },
+      "tag": "locks",
+      "urgent": 1
+    },
     "A wall at shoulder height, waiting for the rest of its life.",
     "Mud, sand and straw. A house is just dirt that someone believed in."
+  ],
+  "wake": {
+    "any": [
+      {
+        "flag": "jarTested"
+      },
+      {
+        "phase": "High Summer"
+      }
+    ]
+  },
+  "early": [
+    "jar",
+    "sand",
+    "wall"
+  ],
+  "earlyExits": [
+    "land"
   ]
 }

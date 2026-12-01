@@ -3102,6 +3102,9 @@
           "pantrydoor"
         ],
         "text": "The painted door opens on shelves going back into the dark. A pantry."
+      },
+      "show": {
+        "flag": "barnAwake"
       }
     },
     {
@@ -3143,6 +3146,16 @@
           "kettle"
         ],
         "text": "Beside the window, a narrow cabinet door you took for a panel. It smells of dried sage."
+      },
+      "show": {
+        "any": [
+          {
+            "seen": "garden"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
       }
     },
     {
@@ -3154,6 +3167,22 @@
           "woodbox"
         ],
         "text": "Moth uncurls, stretches, and slips through a door left ajar. You follow her eyes: looms, candles, a dye vat. A craft room."
+      },
+      "show": {
+        "any": [
+          {
+            "has": "tallow"
+          },
+          {
+            "has": "hide"
+          },
+          {
+            "seen": "butchery"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
       }
     },
     {

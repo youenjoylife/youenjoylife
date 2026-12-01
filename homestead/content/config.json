@@ -6340,7 +6340,10 @@
           "done": {
             "flag": "th2"
           },
-          "nudge": "\"That note about the milk. Where's somewhere cold? The spring runs through the dairy, just off the barn.\""
+          "nudge": [
+            "\"Warm milk, cold water. Where is the water always cold here?\"",
+            "\"There's a spring-fed room off the barn.\""
+          ]
         },
         {
           "t": "\"What the goats don't eat, the pile does. Feed the land first.\"",
@@ -6350,7 +6353,10 @@
           "done": {
             "flag": "th3"
           },
-          "nudge": "\"'Feed the land first.' The compost yard's off the land, uphill of the garden. Browns and greens, I bet.\""
+          "nudge": [
+            "\"Feed the land first. What does land eat?\"",
+            "\"The compost yard. Uphill of the garden.\""
+          ]
         },
         {
           "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
@@ -6360,7 +6366,10 @@
           "done": {
             "flag": "th4"
           },
-          "nudge": "\"The old finished heap in the compost yard. Bring a bucket. Something of theirs is in there.\""
+          "nudge": [
+            "\"Something of theirs, waiting inside something finished.\"",
+            "\"The old heap in the compost yard. Bring a bucket.\""
+          ]
         },
         {
           "t": "\"The beds come first. They're hungry.\"",
@@ -6370,7 +6379,10 @@
           "done": {
             "flag": "th5"
           },
-          "nudge": "\"The garden beds look starved. That finished compost would wake them up.\""
+          "nudge": [
+            "\"Hungry beds. You've got something dark and crumbly.\"",
+            "\"Finished compost, on the garden beds.\""
+          ]
         },
         {
           "t": "\"Follow the water down. Someone at the river has been waiting.\"",
@@ -6380,7 +6392,10 @@
           "done": {
             "flag": "th6"
           },
-          "nudge": "\"The ditch water's going somewhere. Follow it down past the headgate. Someone's been waiting, the note says.\""
+          "nudge": [
+            "\"All that ditch water is going somewhere.\"",
+            "\"Follow it down past the headgate.\""
+          ]
         },
         {
           "t": "\"Fruit is coming on the old trees. The rest isn't only yours.\"",
@@ -6390,7 +6405,10 @@
           "done": {
             "flag": "th7"
           },
-          "nudge": "\"The orchard's coming on. 'The rest isn't only yours.' Birds? Something bigger? Pick it as it ripens.\""
+          "nudge": [
+            "\"Who else is watching that fruit ripen?\"",
+            "\"Pick the orchard as it ripens.\""
+          ]
         },
         {
           "t": "\"Learn the bow. Read the board first.\"",
@@ -6400,7 +6418,10 @@
           "done": {
             "flag": "th8"
           },
-          "nudge": "\"The range is past the north field. Read the board before anything else. I mean it.\""
+          "nudge": [
+            "\"Before you pick up a bow, read what they carved.\"",
+            "\"The range, past the north field. The board first.\""
+          ]
         },
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
@@ -6410,7 +6431,10 @@
           "done": {
             "flag": "th9"
           },
-          "nudge": "\"Walls, a roof, dry wood. There's a build site down by the ditch. And the woodpile won't fill itself.\""
+          "nudge": [
+            "\"Cold is coming. What keeps it out?\"",
+            "\"Walls at the build site, and dry wood in.\""
+          ]
         },
         {
           "t": "\"When you're ready, light a candle and go to the back of the cellar.\"",
@@ -6420,7 +6444,10 @@
           "done": {
             "flag": "deepOpen"
           },
-          "nudge": "\"A candle, and the back of the cellar. I'll hold the trapdoor.\""
+          "nudge": [
+            "\"Where the light doesn't go.\"",
+            "\"A candle, and the back of the cellar.\""
+          ]
         }
       ]
     },
@@ -6585,7 +6612,10 @@
           "done": {
             "flag": "readMatches"
           },
-          "nudge": "\"The stove's cold. Is there anything in this kitchen to light it with?\""
+          "nudge": [
+            "\"A cold stove. What would they have lit it with?\"",
+            "\"The matchbox on the shelf.\""
+          ]
         },
         {
           "t": "Find the hand drill",
@@ -6602,7 +6632,10 @@
           "show": {
             "flag": "readMatches"
           },
-          "nudge": "\"Across the pond there's a fire circle. If they were careful, the drill's under a rock.\""
+          "nudge": [
+            "\"People without matches keep fire where they gather.\"",
+            "\"The fire circle, across the pond.\""
+          ]
         },
         {
           "t": "Make a tinder bundle that will catch a coal",
@@ -6626,7 +6659,10 @@
               }
             ]
           },
-          "nudge": "\"Tinder: dry grass and cattail fluff, up in the hills. Bone-dry, or it won't take a coal.\""
+          "nudge": [
+            "\"A coal needs something soft and dry to catch in.\"",
+            "\"Dry grass and cattail fluff, up in the hills.\""
+          ]
         },
         {
           "t": "Bring kindling to feed it",
@@ -6653,7 +6689,10 @@
               }
             ]
           },
-          "nudge": "\"Kindling before wood. There's a box of it out on the land.\""
+          "nudge": [
+            "\"A new flame is small. It eats small things first.\"",
+            "\"The kindling box, out on the land.\""
+          ]
         },
         {
           "t": "Make fire",
@@ -6670,7 +6709,10 @@
               }
             ]
           },
-          "nudge": "\"At the ring, press down hard and work your hands down the spindle. Don't stop when it smokes.\""
+          "nudge": [
+            "\"Wood on wood, down and down, until it smokes on its own.\"",
+            "\"Palms flat, press hard, work down the spindle.\""
+          ]
         },
         {
           "t": "Carry the fire home to the cookstove",
@@ -6680,7 +6722,10 @@
           "show": {
             "flag": "fireMade"
           },
-          "nudge": "\"Carry the coals in the clay pot, and grab dry wood from the woodpile. The cookstove's waiting.\""
+          "nudge": [
+            "\"Fire you can carry. The house is still cold.\"",
+            "\"Coals in the clay pot, dry wood, the cookstove.\""
+          ]
         }
       ]
     },
@@ -6701,14 +6746,17 @@
           "done": {
             "friend": true
           },
-          "nudge": "\"Hear that? Someone's coming up the road.\""
+          "nudge": "\"Someone's on the road.\""
         },
         {
           "t": "Go to the barn",
           "done": {
             "seen": "barn"
           },
-          "nudge": "\"The goats. The barn's just off the land.\""
+          "nudge": [
+            "\"Hear that?\"",
+            "\"The goats. The barn.\""
+          ]
         },
         {
           "t": "Take the pail from its hook",
@@ -6725,7 +6773,10 @@
           "show": {
             "seen": "barn"
           },
-          "nudge": "\"The pail's on its hook in the barn.\""
+          "nudge": [
+            "\"You'll want something to carry it in.\"",
+            "\"The pail, on its hook.\""
+          ]
         },
         {
           "t": "Milk at the stand, two of you together",
@@ -6742,7 +6793,10 @@
               }
             ]
           },
-          "nudge": "\"Up on the stand with a little grain, and just start. I'll keep her company.\""
+          "nudge": [
+            "\"She's done this a thousand times. You haven't.\"",
+            "\"Up on the stand with a little grain, and just start.\""
+          ]
         }
       ]
     },
@@ -6875,21 +6929,30 @@
           "done": {
             "skill": "compost_ratio"
           },
-          "nudge": "\"A pile wants two or three parts brown to one green. Leaves and straw, scraps and manure. Three feet each way.\""
+          "nudge": [
+            "\"Brown and green. Dry and wet. More of one.\"",
+            "\"Two or three browns to one green. Three feet each way.\""
+          ]
         },
         {
           "t": "Get it hot and turn it",
           "done": {
             "skill": "compost_turn"
           },
-          "nudge": "\"Once it's hot, turn it every five to seven days. Outside to the middle.\""
+          "nudge": [
+            "\"A working pile breathes. Give it air.\"",
+            "\"Turn it every five to seven days while it's hot.\""
+          ]
         },
         {
           "t": "Spread finished compost on the beds",
           "done": {
             "flag": "bedsAmended"
           },
-          "nudge": "\"That finished compost belongs on the garden beds.\""
+          "nudge": [
+            "\"All that dark stuff wants somewhere hungry.\"",
+            "\"Finished compost, on the beds.\""
+          ]
         }
       ],
       "show": {
@@ -6909,14 +6972,17 @@
           "done": {
             "flag": "fireMade"
           },
-          "nudge": "\"Fire first. Then bread.\""
+          "nudge": "\"Fire first.\""
         },
         {
           "t": "Wake the sourdough starter",
           "done": {
             "skill": "sourdough"
           },
-          "nudge": "\"The starter's hungry. There's flour in the pantry bin.\""
+          "nudge": [
+            "\"The crock on the counter is hungry.\"",
+            "\"Flour for the starter. The pantry bin.\""
+          ]
         },
         {
           "t": "Bake a loaf in the cob oven",
@@ -6930,14 +6996,20 @@
               }
             ]
           },
-          "nudge": "\"The cob oven's out back. Fire it, then bake.\""
+          "nudge": [
+            "\"The round thing out back isn't for looks.\"",
+            "\"Fire the cob oven, then bake.\""
+          ]
         },
         {
           "t": "Lay the winter fire",
           "done": {
             "flag": "winterFireLaid"
           },
-          "nudge": "\"Before the cold: a fire laid in the cookstove, ready to light.\""
+          "nudge": [
+            "\"Winter nights. What would you want ready?\"",
+            "\"A fire laid in the cookstove.\""
+          ]
         }
       ],
       "show": {
@@ -6967,28 +7039,28 @@
           "done": {
             "skill": "milking"
           },
-          "nudge": "\"Milk, then chill it fast in the dairy.\""
+          "nudge": "\"Milk wants cold, fast.\""
         },
         {
           "t": "Churn cultured raw butter",
           "done": {
             "flag": "st_butter"
           },
-          "nudge": "\"Skim the cream off the chilled milk and churn it.\""
+          "nudge": "\"Cream rises. Then it wants work.\""
         },
         {
           "t": "Press a raw-milk cheese and age it",
           "done": {
             "flag": "st_cheese"
           },
-          "nudge": "\"Cheese next. The dairy has a press.\""
+          "nudge": "\"The dairy has a press.\""
         },
         {
           "t": "Ferment kraut with nothing but salt",
           "done": {
             "flag": "st_kraut"
           },
-          "nudge": "\"Cabbage and salt, nothing else. That's kraut.\""
+          "nudge": "\"Cabbage and salt. Nothing else.\""
         },
         {
           "t": "Start house vinegar from scraps",
@@ -7002,7 +7074,7 @@
               }
             ]
           },
-          "nudge": "\"Scraps and water in a crock make vinegar, given time.\""
+          "nudge": "\"Scraps, water, a crock, time.\""
         },
         {
           "t": "Ferment a crock of chiles",
@@ -7016,7 +7088,7 @@
               }
             ]
           },
-          "nudge": "\"Chiles in brine. Fierce, by winter.\""
+          "nudge": "\"Chiles in brine.\""
         }
       ],
       "show": {

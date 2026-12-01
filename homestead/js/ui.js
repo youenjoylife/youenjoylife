@@ -334,7 +334,7 @@ function render() {
   const hm = $('#hudmeters'); if (hm) hm.innerHTML = hudMeters();
   hudClasses();
   if (!HUD.full && !HUD.left) setTimeout(autoLandscape, 0);
-  fxApply(); fxCheck();
+  fxApply(); fxCheck(); nbBadge();
 
   // text window
   let html = G.out.map((t) => `<p>${t}</p>`).join('');
@@ -800,7 +800,8 @@ function renderOverlay() {
     const parts = {};
     Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${(() => { const pg = G.S.skills.filter((id) => G.C.skills[id] && ['story', 'voice'].includes(G.C.skills[id].source)); return pg.length ? `</ul><h3>Pages you've found</h3><ul>${pg.slice().reverse().map((id) => `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(G.C.skills[id].title)} <small class="pg">${G.C.skills[id].source === 'voice' ? '❝' : '✎'}</small></button></li>`).join('')}` : ''; })()}${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${Object.entries(parts).map(([p, list]) => `<h3>${esc(p)}</h3><ul>${list.map(([id, s]) => G.S.skills.includes(id) ? `<li><button class="nb-l${o.open === id ? ' on' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>` : (s.source === 'story' ? '<li class="locked">A page not yet found</li>' : s.source === 'voice' ? '<li class="locked">A voice not yet heard</li>' : '<li class="locked">Not learned yet</li>')).join('')}</ul>`).join('')}</nav>
+    if (open) { G.S.nbRead = G.S.nbRead || {}; G.S.nbRead[o.open] = true; setTimeout(nbBadge, 0); }
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">Everything you learn by doing, and every page you find, is kept here. Tap a title to read it. New ones are marked with a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${(() => { let rest = 0; const html = Object.entries(parts).map(([p, list]) => { const got = list.filter(([id]) => G.S.skills.includes(id)); const left = list.length - got.length; if (!got.length) { rest += left; return ''; } return `<h3>${esc(p)}</h3><ul>${got.map(([id, s]) => `<li><button class="nb-l${o.open === id ? ' on' : ''}${nbIsUnread(id) ? ' unread' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`).join('')}${left ? `<li class="locked">${left} more to find</li>` : ''}</ul>`; }).join(''); return html + (rest ? `<p class="locked nb-rest">And ${rest} more things to learn, in places you haven't been yet.</p>` : ''); })()}</nav>
       <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : notebookView(o.view || 'map')}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
@@ -914,7 +915,7 @@ function wire() {
     if (id === 'b-save') { save(); G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
     if (id === 'b-restart') { G.ui.overlay = { kind: 'menu', confirm: true }; return renderOverlay(); }
     if (id === 'b-menu') { G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
-    if (id === 'b-notebook') { G.ui.overlay = { kind: 'notebook', open: G.S.skills[G.S.skills.length - 1] }; return renderOverlay(); }
+    if (id === 'b-notebook') { const un = nbUnread(); G.ui.overlay = { kind: 'notebook', open: un.length ? un[un.length - 1] : null }; return renderOverlay(); }
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
@@ -1062,4 +1063,21 @@ function fxCheck() {
     const f = () => { const now = performance.now(); if (now - last > 30) slow++; last = now; if (++n < 90) requestAnimationFrame(f); else if (slow > 30) { document.documentElement.classList.add('lowfx-pref'); fxApply(); try { localStorage.setItem('hg_lowfx', '1'); } catch (e) { /* private mode */ } } };
     requestAnimationFrame(f);
   }, 2500);
+}
+
+/* ---------- the Notebook, made findable ----------
+   An unread count on the Notebook button, and the first time you learn anything, a plain
+   explanation of where it went. */
+function nbIsUnread(id) { return !((G.S.nbRead || {})[id]); }
+function nbUnread() { return G.S && G.S.started ? G.S.skills.filter(nbIsUnread) : []; }
+function nbBadge() {
+  const b = $('#b-notebook'); if (!b || !G.S) return;
+  const n = nbUnread().length;
+  b.innerHTML = 'Notebook' + (n ? ` <span class="nb-badge" aria-label="${n} unread">${n}</span>` : '');
+  b.classList.toggle('has-new', n > 0);
+  if (G.S.skills.length && !G.S.flags.nbTold) {
+    G.S.flags.nbTold = true;
+    G.out.push('<span class="nb-tell">✎ This went into your <b>Notebook</b>: everything you learn and every page you find is kept there. Tap the line above, or the Notebook button, to read it.</span>');
+    if (typeof toast === 'function') setTimeout(() => toast('New in your Notebook. Tap the Notebook button to read it.'), 60);
+  }
 }

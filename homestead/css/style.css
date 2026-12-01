@@ -673,3 +673,13 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 span.skill[data-skill] { cursor: pointer; }
 span.skill[data-skill]:hover { background: #f8ecc8; }
 span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
+
+/* the Notebook, made findable */
+.nb-badge { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; margin-left: 4px; border-radius: 999px; background: #c8402a; color: #fff; font: 700 11px/1 var(--font-display); vertical-align: 1px; }
+#b-notebook.has-new { border-color: #c8873a; box-shadow: 0 0 0 0 rgba(200, 135, 58, .6); animation: nbpulse 2.4s ease-in-out infinite; }
+@keyframes nbpulse { 50% { box-shadow: 0 0 0 5px rgba(200, 135, 58, .18); } }
+.nb-l.unread::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #c8402a; margin-right: 6px; vertical-align: 2px; }
+.nb-intro { margin: -4px 0 10px; color: var(--ink-soft); font-size: 15px; }
+.nb-rest { font-size: 13px; margin: 10px 4px; }
+.nb-tell { display: block; margin-top: 6px; padding: 8px 12px; border-radius: 8px; background: #f6ead0; border: 1px solid #e0c890; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) { #b-notebook.has-new { animation: none; } }

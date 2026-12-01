@@ -807,7 +807,7 @@ function renderOverlay() {
     const open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
     if (open) { G.S.nbRead = G.S.nbRead || {}; G.S.nbRead[o.open] = true; setTimeout(nbBadge, 0); }
     ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">Everything you learn by doing, and every page you find, is kept here. Tap a title to read it. New ones are marked with a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${(() => { let rest = 0; const html = Object.entries(parts).map(([p, list]) => { const got = list.filter(([id]) => G.S.skills.includes(id)); const left = list.length - got.length; if (!got.length) { rest += left; return ''; } return `<h3>${esc(p)}</h3><ul>${got.map(([id, s]) => `<li><button class="nb-l${o.open === id ? ' on' : ''}${nbIsUnread(id) ? ' unread' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`).join('')}${left ? `<li class="locked">${left} more to find</li>` : ''}</ul>`; }).join(''); return html + (rest ? `<p class="locked nb-rest">And ${rest} more things to learn, in places you haven't been yet.</p>` : ''); })()}</nav>
-      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : notebookView(o.view || 'map')}</article></div>
+      <article>${open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${tryNote(open)}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">The books don't cover this part; general homesteading practice.${open.ref ? ' Checked against ' + esc(bookRef(open.ref)) + '.' : ''}</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}` : notebookView(o.view || 'map')}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));
@@ -841,11 +841,18 @@ function renderOverlay() {
       <button class="big" id="b-load">Load last save</button>
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
+      <button class="big ghost" id="b-outside">Go-outside prompts: ${outsideOn() ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
       <button class="big ghost" id="b-typed">Text pace: ${PACE_NAMES[TYPE.pace] || 'gentle'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
+  } else if (o.kind === 'outside') {
+    const t = o.id === 'break' ? c.outsideBreak : (c.outside || []).find((x) => x.id === o.id);
+    ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">Try it for real</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
+      <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">I'll go try it</button><button class="big ghost" data-close>Not now</button></div></div>`;
+  } else if (o.kind === 'away') {
+    ov.innerHTML = `<div class="away"><p class="away-1">Go on.</p><p class="away-2">The homestead will be right here.</p><button class="w-again" id="b-back" data-oid="${esc(o.id)}">I'm back</button></div>`;
   } else if (o.kind === 'help') {
     ov.innerHTML = `<div class="sheet small"><h2>How to play</h2>${c.help.map((p) => `<p>${p}</p>`).join('')}<div class="row"><button class="big" data-close>Got it</button></div></div>`;
   }
@@ -925,6 +932,9 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-go-out') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = 'going'; save(); G.ui.overlay = { kind: 'away', id: t.dataset.oid }; return renderOverlay(); }
+    if (id === 'b-back') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = new Date().toISOString().slice(0, 10); G.lastOutside = Date.now(); G.ui.overlay = null; begin(); say('<i>Welcome back. How was it out there?</i>'); save(); return finish(); }
+    if (id === 'b-outside') { try { localStorage.setItem('hg_outside', outsideOn() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
     if (id === 'b-hands') { try { localStorage.setItem('hg_hands', handsPref() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
     if (id === 'b-typed') { const order = ['gentle', 'slow', 'quick', 'off']; TYPE.pace = order[(order.indexOf(TYPE.pace) + 1) % order.length]; try { localStorage.setItem('hg_pace', TYPE.pace); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
     if (id === 'b-side') return setSide(!HUD.side);
@@ -941,7 +951,8 @@ function wire() {
       const s = loadSave();
       if (!s) { G.ui.overlay = null; return startNew(); }
       G.S = s; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
-      G.out = ['<i>You pick up where you last saved.</i>'];
+      const ask = (cfg().seasonAsks || [])[phaseIndex()];
+      G.out = [`<i>You pick up where you left off. ${esc(phaseName())}.</i>`].concat(ask && !G.S.ended ? [`<span class="dim">${fill(ask)}</span>`] : []);
       return render();
     }
     if (id === 'b-begin') { G.ui.overlay = null; begin(); enter(cfg().start); return finish(); }
@@ -992,6 +1003,12 @@ function wire() {
 function threadWaiting() {
   const ev = (cfg().events || []).find((e) => /^th\d+$/.test(e.id) && !(G.S.fired || {})[e.id] && e.room && test(e.if));
   return ev ? plainName(room(ev.room).name).replace(/^The /, '').toLowerCase() : '';
+}
+function tryNote(sk) {
+  const id = Object.keys(G.C.skills).find((k) => G.C.skills[k] === sk);
+  const t = (cfg().outside || []).find((x) => x.skill === id); if (!t) return '';
+  const done = ((G.S.outside || {})[t.id] || '').match(/^\d{4}/);
+  return `<div class="try"><b>Try it for real</b><p>${fill(t.text)}</p>${done ? `<p class="dim">✓ You tried this on ${esc(G.S.outside[t.id])}.</p>` : ''}</div>`;
 }
 function handsPref() { try { return localStorage.getItem('hg_hands') !== '0'; } catch (e) { return true; } }
 /* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */

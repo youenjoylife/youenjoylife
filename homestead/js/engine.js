@@ -551,6 +551,22 @@ function dflt(verb, name) {
 }
 
 /* ---------------- actions ---------------- */
+/* Put the phone down: after a signature skill, or a long stretch of play, the game suggests
+   trying something real outside (config.outside, config.outsideBreak). Never twice for the same thing. */
+function outsideOn() {
+  try { if (localStorage.getItem('hg_outside') === '0') return false; } catch (e) { /* storage blocked */ }
+  return !navigator.webdriver || window.HG_OUTSIDE;
+}
+function offerOutside() {
+  if (!outsideOn()) return;
+  const S = G.S; const seen = (S.outside = S.outside || {});
+  const due = (cfg().outside || []).find((o) => !seen[o.id] && ((o.skill && S.skills.includes(o.skill)) || (o.flag && S.flags[o.flag]) || (o.act && (S.act || 1) >= o.act)));
+  if (due) { seen[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id }; return; }
+  const br = cfg().outsideBreak; if (!br) return;
+  G.sessionStart = G.sessionStart || Date.now();
+  const since = Date.now() - Math.max(G.sessionStart, G.lastOutside || 0);
+  if (since >= br.minutes * 60000) { G.lastOutside = Date.now(); G.ui.overlay = { kind: 'outside', id: 'break' }; }
+}
 function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
@@ -599,6 +615,7 @@ function finish() {
   G.paceTick = false;
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
   if (G.S && !G.ui.overlay) checkEvents();
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
   render();

@@ -730,3 +730,13 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 @keyframes holoB { from { transform: scale(1.15) rotate(0deg); filter: hue-rotate(120deg) blur(1px); } to { transform: scale(1.5) rotate(8deg); filter: hue-rotate(480deg) blur(8px) brightness(1.5); } }
 @keyframes holospin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #overlay .whiteout .holo-field, #overlay .whiteout .holo-field * { animation: none; } #overlay .whiteout.holo { background: #fffdf6; } }
+/* put the phone down */
+.sheet.outside .eyebrow { color: var(--sage); }
+.try { margin-top: 14px; background: #f1f4e8; border-left: 4px solid var(--sage); border-radius: 0 6px 6px 0; padding: 10px 14px; }
+.try b { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--sage); }
+.try p { margin: 4px 0 0; }
+#overlay .away { position: fixed; inset: 0; z-index: 80; background: #f4f1e6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; animation: wfade 1.6s ease forwards; }
+#overlay .away p { margin: 0; font-family: var(--font-display); color: #6a6450; }
+#overlay .away .away-1 { font-size: clamp(26px, 4vw, 40px); }
+#overlay .away .away-2 { font-size: clamp(16px, 2vw, 20px); color: #8a8470; }
+#overlay .away .w-again { margin-top: 30px; opacity: 1; animation: none; background: none; border: 1px solid #d8d2bc; color: #8a8470; border-radius: 999px; padding: 9px 20px; font: inherit; }

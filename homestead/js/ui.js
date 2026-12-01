@@ -36,6 +36,14 @@ function nightShapes(r, lv) {
     out.push({ raw: `<g opacity="${Math.min(1, (lv - 0.35) * 2.4).toFixed(2)}">${st}${moonSvg(1240, 120, 34, moonPhase())}</g>` });
   }
   if (!sky) out.push({ brush: 'glow', x: 420, y: 520, r: 520, color: '#ffc070', o: 0.35, id: 'lamp' });
+  // firelight cuts through the dark: the fire itself, and its warm pool on the ground
+  const fire = (r.art || []).find((a) => a.brush === 'flame' && (!a.if || test(a.if)));
+  if (fire) {
+    const fx = fire.x + (fire.w || 100) / 2, fy = fire.y + (fire.h || 100) * 0.8;
+    out.push({ brush: 'glow', x: fx, y: fy, r: 420, color: '#ff9a40', o: 0.42, id: 'firepool' });
+    out.push({ brush: 'glow', x: fx, y: fy - 30, r: 150, color: '#ffd080', o: 0.55, id: 'firecore' });
+    out.push(Object.assign({}, fire, { if: undefined }));
+  }
   return out;
 }
 
@@ -818,16 +826,45 @@ function renderOverlay() {
 }
 
 /* ---------- title ---------- */
+/* ---------- the title: the gate at dusk, inking itself into color ---------- */
+const TITLE = { pencil: null, color: null };
+function titleArt() {
+  if (TITLE.color) return TITLE;
+  const keep = G.S; if (!G.S) G.S = newState();
+  try {
+    const r = G.C.rooms.gate;
+    const shapes = (r.art || []).filter((a) => !a.if || test(a.if));
+    (r.hotspots || []).forEach((h) => { if (!h.if || test(h.if)) (h.art || []).filter((a) => !a.if || test(a.if)).forEach((a) => shapes.push(a)); });
+    const dusk = nightShapes(r, 0.3);
+    const mk = (holes) => { const svg = pencilWrap(paint(enrich(shapes).concat([{ brush: 'vignette' }]), 1536, 1024, 'wtl', ' width="1536" height="1024"'), holes, overlayMarkup(dusk)); return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); };
+    TITLE.pencil = mk([]);
+    TITLE.color = mk(r.colorHoles || []);
+  } catch (e) { /* title art is decoration */ }
+  G.S = keep;
+  return TITLE;
+}
 function renderTitle() {
   const c = cfg();
   $('#game').classList.add('is-title');
   const saved = loadSave();
-  $('#title').innerHTML = `<div class="title-art">${paint(c.introArt || [], 1536, 640, 'wct')}</div>
-    <h1>${esc(c.title)}</h1><p class="sub">${esc(c.subtitle)}</p>
-    <div class="col">${saved && saved.started ? `<button class="big" id="b-continue">Continue · ${esc(phaseNameOf(saved.tick))}</button>` : ''}
-    <button class="big${saved && saved.started ? ' ghost' : ''}" id="b-start">${saved && saved.started ? 'New game' : 'Walk up to the gate'}</button>
-    <button class="big ghost" id="b-help">How to play</button></div>
-    <p class="fine">${esc(c.credit)}</p>`;
+  const years = (typeof pastYears === 'function' ? pastYears() : []).length;
+  const art = titleArt();
+  const flies = Array.from({ length: 22 }, (_, i) => `<i style="left:${(i * 37) % 100}%;top:${45 + ((i * 53) % 50)}%;--d:${6 + (i % 7)}s;--dl:${-(i % 9)}s;--dx:${((i * 29) % 60) - 30}px;--dy:${-20 - (i % 5) * 12}px"></i>`).join('');
+  const lines = years ? ['A year has gone around.', 'The town is still quiet.', 'Someone has added stones to the cairns.'] : String(c.subtitle).split(/(?<=\.)\s+/);
+  $('#title').innerHTML = `<div class="t-bg" aria-hidden="true">${art.pencil ? `<img src="${art.pencil}" alt=""><img class="t-ink" src="${art.color}" alt="">` : ''}</div>
+    <div class="t-sun" aria-hidden="true"></div><div class="t-flies" aria-hidden="true">${flies}</div><div class="t-shade" aria-hidden="true"></div>
+    <div class="t-top"><p class="t-kicker">${years ? `Year ${years + 1}` : 'A story in six seasons'}</p><h1>${esc(c.title)}</h1>
+      <p class="t-lines">${lines.map((l, i) => `<span style="--i:${i}">${esc(l)}</span>`).join(' ')}</p></div>
+    <div class="t-bottom">
+      <button class="big t-go" id="b-start">${saved && saved.started ? 'Begin a new year' : 'Walk up to the gate'}</button>
+      <div class="t-row">${saved && saved.started ? `<button class="t-link" id="b-continue">Continue · ${esc(phaseNameOf(saved.tick))}</button>` : ''}<button class="t-link" id="b-help">How to play</button></div>
+      <p class="t-fine">${esc(c.credit)}</p>
+    </div>`;
+  if (!TITLE.wired) {
+    TITLE.wired = true;
+    // the first touch anywhere on the title starts the music
+    $('#title').addEventListener('pointerdown', () => { if (typeof sndStart === 'function') try { sndStart(); } catch (e) { /* no audio */ } }, { once: true });
+  }
   renderOverlay();
 }
 function phaseNameOf(t) { return phases()[Math.min(phases().length - 1, Math.floor(t / cfg().ticksPerPhase))]; }

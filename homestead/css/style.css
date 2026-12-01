@@ -607,3 +607,36 @@ html.immersive-on, html.immersive-on body { overflow: hidden; overscroll-behavio
 .hollows { display: flex; gap: 10px; justify-content: center; margin: 10px 0 2px; }
 .hollows span { width: 38px; height: 38px; border-radius: 50%; border: 2px dashed #b8a888; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #fbf6e8; }
 .hollows span.on { border: 2px solid #c89a3a; background: #fff2c8; box-shadow: 0 0 10px rgba(232, 192, 64, .6); }
+
+/* ---------- the title ---------- */
+#game.is-title { max-width: none; padding: 0; }
+#game.is-title #title { position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #1d160f; padding: 0; color: #fbf3e2; text-align: center; }
+#title .t-bg { position: absolute; inset: -3%; animation: tdrift 46s ease-in-out infinite alternate; transform-origin: 50% 62%; }
+#title .t-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#title .t-ink { -webkit-mask-image: radial-gradient(circle at 50% 62%, #000 var(--tr), transparent calc(var(--tr) + 14%)); mask-image: radial-gradient(circle at 50% 62%, #000 var(--tr), transparent calc(var(--tr) + 14%)); animation: tink 6s cubic-bezier(.45, 0, .2, 1) 1.2s both; }
+@property --tr { syntax: '<percentage>'; inherits: false; initial-value: -14%; }
+@keyframes tink { from { --tr: -14%; } to { --tr: 120%; } }
+@keyframes tdrift { from { transform: scale(1.02) translate(0, 0); } to { transform: scale(1.12) translate(0, 1.5%); } }
+#title .t-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14, 10, 22, .62) 0%, rgba(14, 10, 22, .12) 34%, rgba(14, 10, 22, 0) 52%, rgba(20, 14, 8, .2) 72%, rgba(20, 14, 8, .78) 100%); }
+#title .t-flies i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #f8ffb0; box-shadow: 0 0 10px 3px rgba(230, 255, 140, .75); animation: float var(--d) ease-in-out infinite; animation-delay: var(--dl); }
+#title .t-top { position: absolute; left: 0; right: 0; top: max(6vh, env(safe-area-inset-top)); padding: 0 20px; }
+#title .t-kicker { margin: 0 0 6px; font: 600 clamp(11px, 1.2vw, 14px) var(--font-display); letter-spacing: .38em; text-transform: uppercase; opacity: .8; animation: tfade 2s ease .4s both; }
+#title h1 { margin: 0; font: 600 clamp(46px, 9vw, 120px)/.98 var(--font-display); letter-spacing: -.01em; color: #fff6e2; text-shadow: 0 2px 24px rgba(255, 200, 120, .45), 0 0 2px rgba(0, 0, 0, .4); animation: ttitle 2.6s cubic-bezier(.2, .7, .2, 1) .2s both; }
+@keyframes ttitle { from { opacity: 0; letter-spacing: .08em; filter: blur(6px); } to { opacity: 1; letter-spacing: -.01em; filter: blur(0); } }
+#title .t-lines { margin: 14px auto 0; max-width: 40ch; font: italic 400 clamp(16px, 1.9vw, 23px)/1.5 var(--font-body); color: #f4e8d0; text-shadow: 0 1px 8px rgba(0, 0, 0, .7); }
+#title .t-lines span { display: inline-block; opacity: 0; animation: tfade 1.6s ease both; animation-delay: calc(2.2s + var(--i) * 1.3s); }
+@keyframes tfade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+#title .t-bottom { position: absolute; left: 0; right: 0; bottom: max(4vh, env(safe-area-inset-bottom)); padding: 0 20px; display: flex; flex-direction: column; align-items: center; gap: 12px; animation: tfade 1.6s ease 5.4s both; }
+#title .t-go { font: 600 clamp(17px, 1.8vw, 21px) var(--font-display); padding: 15px 34px; border-radius: 999px; border: 1px solid rgba(255, 226, 160, .7); background: linear-gradient(180deg, rgba(200, 135, 58, .92), rgba(150, 90, 34, .92)); color: #fff8ea; box-shadow: 0 0 0 6px rgba(232, 180, 90, .14), 0 10px 40px -8px rgba(240, 170, 70, .7); animation: tglow 3.2s ease-in-out infinite; }
+#title .t-go:hover { background: linear-gradient(180deg, rgba(220, 150, 66, .96), rgba(170, 100, 40, .96)); }
+@keyframes tglow { 50% { box-shadow: 0 0 0 10px rgba(232, 180, 90, .08), 0 10px 50px -6px rgba(255, 190, 90, .9); } }
+#title .t-row { display: flex; gap: 22px; }
+#title .t-link { background: none; border: none; color: #f4e8d0; font: 600 15px var(--font-display); letter-spacing: .04em; opacity: .85; text-decoration: underline; text-decoration-color: rgba(244, 232, 208, .35); text-underline-offset: 5px; padding: 6px 2px; }
+#title .t-link:hover { opacity: 1; text-decoration-color: rgba(244, 232, 208, .9); }
+#title .t-fine { max-width: 64ch; margin: 6px 0 0; font-size: 11.5px; line-height: 1.4; color: rgba(244, 232, 208, .6); }
+@media (max-height: 520px) { #title .t-fine { display: none; } #title .t-top { top: 3vh; } #title .t-lines { margin-top: 6px; } #title h1 { font-size: clamp(38px, 7vw, 72px); } }
+@media (prefers-reduced-motion: reduce) { #title .t-bg, #title .t-ink, #title h1, #title .t-lines span, #title .t-bottom, #title .t-flies i, #title .t-go { animation: none !important; } #title .t-ink { -webkit-mask-image: none; mask-image: none; } #title .t-lines span { opacity: 1; } }
+#title .t-sun { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 55% 34% at 70% 40%, rgba(255, 160, 70, .55), rgba(255, 120, 60, .18) 55%, transparent 75%), radial-gradient(ellipse 120% 30% at 50% 44%, rgba(255, 190, 120, .22), transparent 70%), linear-gradient(180deg, rgba(90, 60, 140, .25), transparent 40%);
+  animation: tsun 9s ease-in-out infinite alternate; }
+@keyframes tsun { from { opacity: .85; } to { opacity: 1; } }

@@ -174,7 +174,8 @@ function recPrime() {
   try { Object.keys(TRACKS).forEach((k) => { const el = recEl(k); if (el.paused && REC.now !== k) { const pr = el.play(); if (pr && pr.then) pr.then(() => { if (REC.now !== k) el.pause(); }).catch(() => {}); } }); } catch (e) { /* no audio */ }
 }
 function recWanted() {
-  if (!G || !G.S || !SND.music) return null;
+  if (!SND.music) return null;
+  if (!G || !G.S || !G.S.started) return 'waking';                // the title screen
   if (!(G.S.flags || {}).dawnDone) return 'waking';              // the first evening
   if (G.S.room === 'river') return 'stream';                      // "Streamside Quiet", whenever you're at the river
   if (!REC.dawnHeard) return 'dawn';                              // the first morning, once through

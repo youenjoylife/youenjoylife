@@ -151,7 +151,11 @@
         360,
         340
       ],
-      "fill": "#5a4030"
+      "fill": "#5a4030",
+      "if": {
+        "flag": "hideReady"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -160,7 +164,11 @@
         320,
         300
       ],
-      "fill": "#3a2a1c"
+      "fill": "#3a2a1c",
+      "if": {
+        "flag": "hideReady"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -298,7 +306,11 @@
     },
     {
       "raw": "<g stroke=\"#c8a878\" stroke-width=\"10\" stroke-linecap=\"round\"><line x1=\"104\" y1=\"456\" x2=\"104\" y2=\"728\"/><line x1=\"376\" y1=\"456\" x2=\"376\" y2=\"728\"/><line x1=\"96\" y1=\"462\" x2=\"384\" y2=\"462\"/><line x1=\"96\" y1=\"720\" x2=\"384\" y2=\"720\"/></g><g stroke=\"#8a6a44\" stroke-width=\"2\" opacity=\".6\"><line x1=\"100\" y1=\"470\" x2=\"100\" y2=\"720\"/><line x1=\"372\" y1=\"470\" x2=\"372\" y2=\"720\"/></g><line x1=\"104\" y1=\"480\" x2=\"134\" y2=\"488\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"480\" x2=\"346\" y2=\"488\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"510\" x2=\"134\" y2=\"518\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"510\" x2=\"346\" y2=\"518\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"540\" x2=\"134\" y2=\"548\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"540\" x2=\"346\" y2=\"548\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"570\" x2=\"134\" y2=\"578\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"570\" x2=\"346\" y2=\"578\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"600\" x2=\"134\" y2=\"608\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"600\" x2=\"346\" y2=\"608\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"630\" x2=\"134\" y2=\"638\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"630\" x2=\"346\" y2=\"638\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"660\" x2=\"134\" y2=\"668\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"660\" x2=\"346\" y2=\"668\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"104\" y1=\"690\" x2=\"134\" y2=\"698\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"376\" y1=\"690\" x2=\"346\" y2=\"698\" stroke=\"#e8dcc0\" stroke-width=\"1.5\"/><line x1=\"420\" y1=\"742\" x2=\"388\" y2=\"430\" stroke=\"#9a7a52\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"250\" cy=\"440\" r=\"3\" fill=\"#3a2414\"/><path d=\"M206 446 q44 -10 88 0\" stroke=\"#b8b8c0\" stroke-width=\"5\" fill=\"none\"/><rect x=\"196\" y=\"440\" width=\"12\" height=\"18\" rx=\"3\" fill=\"#5a3a22\"/><rect x=\"292\" y=\"440\" width=\"12\" height=\"18\" rx=\"3\" fill=\"#5a3a22\"/>",
-      "detail2": 1
+      "detail2": 1,
+      "if": {
+        "flag": "hideReady"
+      },
+      "tag": "pickups2"
     },
     {
       "if": {

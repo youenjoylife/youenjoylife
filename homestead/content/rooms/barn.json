@@ -200,7 +200,11 @@
       "w": 22,
       "len": 470,
       "dx": 0.35,
-      "o": 0.26
+      "o": 0.26,
+      "if": {
+        "notHas": "pail"
+      },
+      "tag": "pickups2"
     },
     {
       "brush": "rays",
@@ -217,7 +221,11 @@
       "y": 320,
       "w": 360,
       "h": 420,
-      "n": 30
+      "n": 30,
+      "if": {
+        "notHas": "pail"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -331,7 +339,10 @@
       "udder": true,
       "seed": 4,
       "nubian": true,
-      "earColor": "#d8ccbc"
+      "earColor": "#d8ccbc",
+      "if": {
+        "notFlag": "goatsOut"
+      }
     },
     {
       "brush": "goat",
@@ -344,7 +355,14 @@
       "nubian": true,
       "earColor": "#8a6a48",
       "if": {
-        "notFlag": "brambleGone"
+        "all": [
+          {
+            "notFlag": "goatsOut"
+          },
+          {
+            "notFlag": "brambleGone"
+          }
+        ]
       }
     },
     {
@@ -456,6 +474,13 @@
       "actions": {
         "look": [
           {
+            "tag": "pickups2",
+            "if": {
+              "flag": "goatsOut"
+            },
+            "text": "The pen is empty. The does are out on pasture. When it's milking time, rattle the grain can at the gate and they'll come."
+          },
+          {
             "if": {
               "actIs": [
                 1
@@ -535,7 +560,16 @@
         "flag": "brambleGone"
       },
       "actions": {
-        "look": "Juniper, white and dignified, alone in the barn now. She watches the gate more than she used to.",
+        "look": [
+          {
+            "tag": "pickups2",
+            "if": {
+              "flag": "goatsOut"
+            },
+            "text": "The pen is empty. The does are out on pasture. When it's milking time, rattle the grain can at the gate and they'll come."
+          },
+          "Juniper, white and dignified, alone in the barn now. She watches the gate more than she used to."
+        ],
         "speak": "Juniper leans into your scratching, longer than she used to.",
         "listen": "Just one goat chewing now. The barn is quieter than it should be.",
         "stay": {
@@ -566,6 +600,21 @@
       "actions": {
         "look": "A raised wooden stand with a stanchion: a slotted headpiece that closes gently around a goat's neck while she eats from a little feed tray. Milking goes best with one person holding the stanchion and the goat, the other milking.",
         "make": [
+          {
+            "tag": "pickups2",
+            "if": {
+              "flag": "goatsOut"
+            },
+            "text": "You rattle the grain can at the pasture gate. Juniper and Bramble come at a run, shouldering each other through the gap, and Juniper hops up onto the stand like it was her idea. Now you can milk.",
+            "do": [
+              {
+                "unset": [
+                  "goatsOut",
+                  "barnGateOpen"
+                ]
+              }
+            ]
+          },
           {
             "if": {
               "all": [
@@ -654,10 +703,43 @@
                   "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion. How do you milk?",
                   "options": [
                     {
-                      "text": "Brush her flank, wash and dry the udder, strip the first squirts away, then milk into a scrubbed pail. Strain it through cloth, and get it cold fast.",
+                      "text": "Settle her on the stand with grain and just start milking: thumb and forefinger close off the top of the teat, then the other fingers squeeze in turn. Squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Clean hands, clean udder, clean pail. The milk rings into the bucket, then froths. Bramble next. You strain it through cloth. Now it needs to cool down quickly.",
+                          "text": "Juniper eats; you milk. Close, squeeze, release; close, squeeze, release. The first squirts ring on the bottom of the pail, then the sound softens as it fills and froths. (Some people strip those first squirts away. The family stopped: some say you want that bit of wild bacteria for kraut and cheese later.) Bramble next. You strain it through cloth. Warm milk turns fast. It needs to cool, now.",
+                          "do": [
+                            {
+                              "swap": [
+                                "pail",
+                                "milk"
+                              ]
+                            },
+                            {
+                              "mark": "milkedAt"
+                            },
+                            {
+                              "unset": "dirtyMilk"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "milking"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The careful way most books give: a warm damp cloth on the udder, a few squirts into a strip cup to check for clots, then milk.",
+                      "then": [
+                        {
+                          "text": "The warm cloth brings her milk down. The strip cup shows clean, white milk, no clots. Then you milk her out until the udder is soft and the last squirts are foamy. Bramble next. (It's the routine most books recommend; the family did it for years before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
                           "do": [
                             {
                               "swap": [
@@ -726,25 +808,15 @@
                       }
                     },
                     {
-                      "text": "No time to fuss. Just milk her as she is.",
+                      "text": "Grab the teats and pull down, hard, the way it looks in cartoons.",
                       "then": [
                         {
-                          "text": "You skip the washing and milk straight in, bits of hay and goat hair drifting into the pail. It's milk. Mostly.",
+                          "text": "Juniper's whole body says no. She shifts, sets a hoof down squarely in the pail, and looks at you. Pulling hurts the teat. You squeeze milk out; you don't pull it. Start again, gently.",
                           "do": [
                             {
-                              "swap": [
-                                "pail",
-                                "milk"
-                              ]
-                            },
-                            {
-                              "mark": "milkedAt"
-                            },
-                            {
-                              "set": "dirtyMilk"
-                            },
-                            {
-                              "clock": 0.5
+                              "meter": {
+                                "spirit": -1
+                              }
                             }
                           ]
                         }
@@ -815,7 +887,10 @@
         ]
       },
       "if": {
-        "notHas": "pail"
+        "notHas": [
+          "pail",
+          "milk"
+        ]
       },
       "art": [
         {
@@ -1595,6 +1670,14 @@
     "wood"
   ],
   "hint": [
+    {
+      "tag": "milking",
+      "urgent": 1,
+      "if": {
+        "has": "milk"
+      },
+      "text": "Warm milk in the pail, and warm milk turns fast. Behind the milking stand, a door to a cool stone room: the dairy, where spring water runs through a trough."
+    },
     {
       "text": "Two does with tight, full udders, calling. A pail hangs on its hook. They won't wait all day.",
       "if": {

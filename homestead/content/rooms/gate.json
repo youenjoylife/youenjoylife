@@ -438,7 +438,18 @@
         26,
         8
       ],
-      "fill": "#4a3020"
+      "fill": "#4a3020",
+      "if": {
+        "all": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "notFlag": "tookKey"
+          }
+        ]
+      },
+      "tag": "pickups2"
     },
     {
       "if": {

@@ -56,7 +56,7 @@ K.rules('kitchen', 'sink', 'open',
   R("You unscrew the cap and draw out the plunger. The leather cup on it is shrunk hard and curled like a fallen leaf. No wonder it can't hold.", give('pump_leather'), sset('pump_open'), focus('pump'), i=NF('pumpPrimed')))
 
 # ---- 18. The Oldest Bean: plant some where the walking stops, save some ----
-K.puzzle(id='bean', order=18, title='The Oldest Bean', line='keep',
+K.puzzle(id='bean', order=18, title='The Oldest Bean', line='Plant some. Save some. Never all of either.',
          opens=F('gotOldSeed'), done=F('bean_saved'), where='land',
          fades=ALL({"phase": "First Frost"}, NF('bean_planted')), fadeText='The oldest beans wait in their jar. Someone will plant them. Someone always has.',
          nudge=['"Where does the walking stop?"', '"The north field. Bare footprints stop in the middle. Plant there, once the frost has passed."'],

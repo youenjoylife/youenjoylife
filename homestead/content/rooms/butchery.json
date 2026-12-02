@@ -889,9 +889,6 @@
             "do": [
               {
                 "set": "calendar_k3"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"

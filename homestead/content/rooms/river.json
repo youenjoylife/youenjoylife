@@ -1043,59 +1043,10 @@
       "actions": {
         "look": [
           {
-            "if": {
-              "all": [
-                {
-                  "flag": "hailwatch_flat"
-                },
-                {
-                  "notFlag": "hailwatch_hoops"
-                }
-              ]
-            },
-            "text": "Willow along the water, long green whips that bend almost into a circle and spring back.",
-            "tag": "chains_c"
-          },
-          {
             "text": "Willow along the water. Its roots hold a wet bank better than almost anything."
           }
         ],
         "take": [
-          {
-            "if": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "flag": "hailwatch_flat"
-                    },
-                    {
-                      "pz": "hailwatch"
-                    }
-                  ]
-                },
-                {
-                  "notFlag": "hailwatch_hoops"
-                },
-                {
-                  "notHas": "hailwatch_willow"
-                },
-                {
-                  "notFlag": "hailCover"
-                }
-              ]
-            },
-            "text": "You cut a dozen long green whips and strip the leaves. Too leafy for baskets. Plenty for hoops.",
-            "do": [
-              {
-                "give": "hailwatch_willow"
-              },
-              {
-                "focus": "hailwatch"
-              }
-            ],
-            "tag": "chains_c"
-          },
           {
             "text": "Green tips, crushed and steeped a day or two: willow water, for soaking cuttings before planting. Free rooting hormone, the book says.",
             "do": [
@@ -1105,48 +1056,8 @@
             ]
           }
         ],
-        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now.",
-        "make": [
-          {
-            "if": {
-              "all": [
-                {
-                  "any": [
-                    {
-                      "flag": "hailwatch_flat"
-                    },
-                    {
-                      "pz": "hailwatch"
-                    }
-                  ]
-                },
-                {
-                  "notFlag": "hailwatch_hoops"
-                },
-                {
-                  "notHas": "hailwatch_willow"
-                },
-                {
-                  "notFlag": "hailCover"
-                }
-              ]
-            },
-            "text": "You cut a dozen long green whips and strip the leaves. Too leafy for baskets. Plenty for hoops.",
-            "do": [
-              {
-                "give": "hailwatch_willow"
-              },
-              {
-                "focus": "hailwatch"
-              }
-            ],
-            "tag": "chains_c"
-          }
-        ]
-      },
-      "_verbs_chains_c": [
-        "make"
-      ]
+        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now."
+      }
     },
     {
       "id": "nettles",

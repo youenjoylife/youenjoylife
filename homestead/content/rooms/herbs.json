@@ -1449,11 +1449,6 @@
               ]
             },
             "text": "A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare. Under the words, a line of something smaller. Too small to read.",
-            "do": [
-              {
-                "focus": "loupe"
-              }
-            ],
             "tag": "chains_c"
           },
           {
@@ -1477,9 +1472,6 @@
             "do": [
               {
                 "set": "loupe_note"
-              },
-              {
-                "focus": "loupe"
               }
             ],
             "tag": "chains_c"
@@ -1761,9 +1753,6 @@
             "with": "loupe",
             "text": "Under the glass, each drawer face is a tiny landscape.",
             "do": [
-              {
-                "focus": "loupe"
-              },
               {
                 "rules": [
                   {

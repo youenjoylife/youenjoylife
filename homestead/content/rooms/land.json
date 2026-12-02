@@ -2521,7 +2521,20 @@
             "if": {
               "all": [
                 {
-                  "pz": "cellarlight"
+                  "all": [
+                    {
+                      "phase": "Early Fall"
+                    },
+                    {
+                      "seen": "cellar"
+                    },
+                    {
+                      "flag": "barnAwake"
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
                 },
                 {
                   "notFlag": "cl_gotRush"
@@ -2540,7 +2553,20 @@
             "if": {
               "all": [
                 {
-                  "pz": "cellarlight"
+                  "all": [
+                    {
+                      "phase": "Early Fall"
+                    },
+                    {
+                      "seen": "cellar"
+                    },
+                    {
+                      "flag": "barnAwake"
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
                 },
                 {
                   "notFlag": "cl_gotRush"
@@ -2554,9 +2580,6 @@
               },
               {
                 "set": "cl_gotRush"
-              },
-              {
-                "focus": "cellarlight"
               }
             ],
             "tag": "chains_b"
@@ -5295,42 +5318,6 @@
           }
         ],
         "take": [
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "pz": "press"
-                    },
-                    {
-                      "notFlag": "press_pinned"
-                    }
-                  ]
-                },
-                {
-                  "count": [
-                    "crow_gifts",
-                    ">=",
-                    2
-                  ]
-                },
-                {
-                  "notFlag": "press_twig_got"
-                }
-              ]
-            },
-            "text": "In the grass behind the stone, where the crows left it: the twig bent into the shape of a key. Its stem is the thickness of the press's empty hole, near enough.",
-            "do": [
-              {
-                "give": "press_twig"
-              },
-              {
-                "set": "press_twig_got"
-              }
-            ],
-            "tag": "chains_g"
-          },
           {
             "if": {
               "flag": "crow_done"

@@ -2163,7 +2163,24 @@
       "if": {
         "any": [
           {
-            "pz": "rug"
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "tallow"
+                  },
+                  {
+                    "flag": "lanternLit"
+                  },
+                  {
+                    "flag": "soap_done"
+                  }
+                ]
+              }
+            ]
           },
           {
             "flag": "rug_bag"
@@ -2183,7 +2200,24 @@
       "if": {
         "any": [
           {
-            "pz": "rug"
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "tallow"
+                  },
+                  {
+                    "flag": "lanternLit"
+                  },
+                  {
+                    "flag": "soap_done"
+                  }
+                ]
+              }
+            ]
           },
           {
             "flag": "rug_bag"
@@ -2199,7 +2233,24 @@
       "if": {
         "any": [
           {
-            "pz": "rug"
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "tallow"
+                  },
+                  {
+                    "flag": "lanternLit"
+                  },
+                  {
+                    "flag": "soap_done"
+                  }
+                ]
+              }
+            ]
           },
           {
             "flag": "rug_bag"
@@ -2219,7 +2270,24 @@
       "if": {
         "any": [
           {
-            "pz": "rug"
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "tallow"
+                  },
+                  {
+                    "flag": "lanternLit"
+                  },
+                  {
+                    "flag": "soap_done"
+                  }
+                ]
+              }
+            ]
           },
           {
             "flag": "rug_bag"
@@ -2903,7 +2971,24 @@
       "if": {
         "any": [
           {
-            "pz": "rug"
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "tallow"
+                  },
+                  {
+                    "flag": "lanternLit"
+                  },
+                  {
+                    "flag": "soap_done"
+                  }
+                ]
+              }
+            ]
           },
           {
             "flag": "rug_bag"
@@ -2919,12 +3004,7 @@
             "text": "The bag hangs lighter. At the bottom, the small parcel in its paper."
           },
           {
-            "text": "A cloth bag on a nail, stuffed with clothes worn past mending.",
-            "do": [
-              {
-                "focus": "rug"
-              }
-            ]
+            "text": "A cloth bag on a nail, stuffed with clothes worn past mending."
           }
         ],
         "take": [
@@ -2948,9 +3028,6 @@
               },
               {
                 "evo": 1
-              },
-              {
-                "focus": "rug"
               }
             ]
           }

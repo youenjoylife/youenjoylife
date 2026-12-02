@@ -4,11 +4,11 @@
   too fierce; the kettle's warm water at the back of the stove brings it to 88-90°F; then the press.
 - bramble (42): Bramble's Bad Day. She got into the windfalls and missed her milking. Read her,
   walk her, milk her, then find the open orchard gate.
-- icebox (44): Fridge to Icebox. The dead fridge becomes a cold box: clean it, coat it in straw,
+- icebox (plain doing now, not a puzzle): Fridge to Icebox. The dead fridge becomes a cold box: clean it, coat it in straw,
   bring it spring water, and keep bringing it.
-- kraut (46): Under the Brine. Shred, salt, pack; what floats molds; a leaf and a jar of water
+- kraut (plain doing now, not a puzzle): Under the Brine. Shred, salt, pack; what floats molds; a leaf and a jar of water
   hold it under.
-- cellarlight (56): Light in the Dark Cellar. Soft rush from the ditch, dipped in fat: a rushlight.
+- cellarlight (plain doing now, not a puzzle): Light in the Dark Cellar. Soft rush from the ditch, dipped in fat: a rushlight.
   The short days stop the hens; an hour of light brings them back. In the old jars' glass, a face.
 
 Quizzes turned into doing (the old right answer's flags and skills are kept): the cooler (take
@@ -128,25 +128,12 @@ K.art('orchard', {"if": ANY(PZ('bramble'), F('bramble_gate')), "rect": [985, 700
       {"if": ALL(PZ('bramble'), NF('bramble_gate')), "path": "M997 720 L1060 690 M997 760 L1060 740 M997 800 L1060 795 M1060 690 L1060 795", "stroke": "#7a5a3a", "width": 7})
 
 # ======================= icebox: Fridge to Icebox =======================
-K.puzzle(id='icebox', order=44, title='Fridge to Icebox', line='A box built to hold cold, holding nothing.',
-    opens=ALL({"seen": "icebox"}, {"phase": "High Summer"}), done=F('icebox_kept'), where='icebox',
-    fades={"phase": "First Frost"}, fadeText='Frost on the window. The whole world is an icebox now.',
-    nudge=['"The motor\'s dead. The walls still know how to hold cold. What would you bring them?"',
-           '"Clean it, coat it in straw, fill it with cold spring water. Then keep bringing it."'],
-    hints={'icebox': 'Thick walls, a tight door, and nothing cold inside.'},
-    steps=[{"t": "Make it clean.", "done": F('iceClean')},
-           {"t": "Give the walls a coat.", "show": F('iceClean'), "done": F('icebox_straw')},
-           {"t": "Bring the cold.", "show": F('icebox_straw'), "done": F('iceCold')},
-           {"t": "Put something in it that would spoil.", "show": F('iceCold'), "done": F('icebox_stored')},
-           {"t": "Keep it cold.", "show": F('icebox_stored'), "done": F('icebox_kept')}],
-    cues=[{"if": ALL(F('icebox_stored'), NF('icebox_kept'), {"elapsed": ["icebox_at", 1]}), "text": "A day on. In the icebox the jugs will have gone warm. It wants fresh spring water."}],
-    waiting=ALL(F('icebox_stored'), NF('icebox_kept'), {"notElapsed": ["icebox_at", 1]}))
 ICE_DUE = ANY(F('icebox_warm'), ALL(F('icebox_stored'), {"elapsed": ["icebox_at", 1]}))
 LEAK = "The jugs sweat. By noon the shelves are warm again; the cold leaks out through walls the motor used to fight for. It needs a coat."
 K.rules('icebox', 'interior', 'use',
-    R(LEAK, sset('icebox_leak'), focus('icebox'), w='spring_water', i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'))),
+    R(LEAK, sset('icebox_leak'), w='spring_water', i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'))),
     R("Straw packed into the door bins, along the walls, under the shelves. A coat for a box that never needed one.",
-      take('straw'), sset('icebox_straw'), focus('icebox'), w='straw', i=ALL(F('iceClean'), NF('icebox_straw'))),
+      take('straw'), sset('icebox_straw'), w='straw', i=ALL(F('iceClean'), NF('icebox_straw'))),
     R("Clean it first. It smells like August.", w='straw', i=NF('iceClean')),
     R("Wrapped in a damp cloth, onto the coldest shelf. The door shut, quickly.", take('butter'), sset(['icebox_stored', 'icebox_butter']), mark('icebox_at'),
       w='butter', i=ALL(F('iceCold'), NF('icebox_stored'))),
@@ -157,7 +144,7 @@ K.rules('icebox', 'interior', 'use',
       swap('spring_water', 'bucket'), sset('icebox_kept'), unset('icebox_warm'), meter(food=1), evo(1),
       ripple('The dead fridge became a cold box, and you kept bringing it the cold.', 'cold'), w='spring_water', i=ALL(ICE_DUE, NF('icebox_kept'))))
 K.rules('icebox', 'interior', 'make',
-    R(LEAK, sset('icebox_leak'), focus('icebox'), i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'), {"has": "spring_water"})))
+    R(LEAK, sset('icebox_leak'), i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'), {"has": "spring_water"})))
 WARM = R("The jugs have gone warm as the room. The edges of what you left are softening. The cold was only ever on loan.",
          sset('icebox_warm'), i=ALL(F('icebox_stored'), NF('icebox_kept'), {"elapsed": ["icebox_at", 1]}))
 K.rules('icebox', 'interior', 'look', WARM)
@@ -168,17 +155,10 @@ K.rules('icebox', 'interior', 'take',
     R("Leave it a day. See if the cold holds.", i=ALL(F('icebox_stored'), NF('icebox_kept'))))
 
 # ======================= kraut: Under the Brine (the kraut crock quiz into doing) =======================
-K.puzzle(id='kraut', order=46, title='Under the Brine', line='Kraut keeps all winter. If it stays under.',
-    opens=ANY({"has": "cabbage"}, F('kraut_packed')), done=F('st_kraut'), where='cellar',
-    nudge=['"The brine itself is the protection. What happens to anything above it?"',
-           '"A folded outer leaf, and something heavy on it. A jar of water would do."'],
-    hints={'cellar': 'The kraut crock, waiting for cabbage and salt.'},
-    steps=[{"t": "Shred, salt, pack it hard.", "done": ANY(F('kraut_packed'), F('st_kraut'))},
-           {"t": "Hold it under.", "show": F('kraut_packed'), "done": F('st_kraut')}])
 KP = ALL(F('kraut_packed'), NF('st_kraut'))
 K.rules('cellar', 'krautcrock', 'use',
     R("You slice the cabbage thin, weigh it, and salt it at 2 to 3 percent of its weight. You work it with your hands, five minutes, ten, until it's limp and wet, then pack it hard into the crock. The brine just covers it. You keep the big outer leaf aside. Something has to hold it all under.",
-      take('cabbage'), sset('kraut_packed'), mark('kraut_at'), focus('kraut'), w='cabbage', i=ALL({"has": "salt"}, NF('kraut_packed'), NF('st_kraut'))),
+      take('cabbage'), sset('kraut_packed'), mark('kraut_at'), w='cabbage', i=ALL({"has": "salt"}, NF('kraut_packed'), NF('st_kraut'))),
     R("One crock at a time. This one isn't settled yet.", w='cabbage', i=KP),
     R("The outer leaf folded over the top, the jar of water on the leaf. The brine rises up around it and the last shreds go under. The brine itself is the protection.",
       take('kraut_jar'), sset('st_kraut'), unset('kraut_mold'), meter(food=1), skill('kraut'), clock(0.5), w='kraut_jar', i=KP),
@@ -231,49 +211,37 @@ K.art('butchery', {"if": F('gam_low'), "rect": [300, 70, 900, 46], "fill": "#5a3
       {"if": F('gam_moved'), "rect": [742, 112, 16, 40], "fill": "#8a8a90", "r": 3})
 
 # ======================= cellarlight: Light in the Dark Cellar =======================
-K.puzzle(id='cellarlight', order=56, title='Light in the Dark Cellar', line='The days are short. The nest boxes are empty.',
-    opens=ALL({"phase": "Early Fall"}, {"seen": "cellar"}, F('barnAwake')), done=F(['cl_face', 'cl_eggs']), where='barn',
-    fades={"phase": "First Frost"}, fadeText='The hens rest for the winter now. They know what they\'re doing.',
-    nudge=['"They count the daylight. What could you give them, an hour before dawn?"',
-           '"Soft rush from the ditch bank, peeled and dipped in fat: a rushlight. Try the cellar first. Then the coop."'],
-    hints={'barn': 'The hens settle earlier every night.', 'land': 'Round green stems among the ditch grass.',
-           'cellar': 'The back of the cellar, where no light reaches.'},
-    steps=[{"t": "Find something that burns slow.", "done": ANY({"has": "cl_rush"}, {"has": "cl_rushlight"}, F('cl_lit'))},
-           {"t": "Make a light.", "show": F('cl_gotRush'), "done": ANY({"has": "cl_rushlight"}, F('cl_lit'))},
-           {"t": "Into the dark, at the back of the cellar.", "show": F('cl_gotRush'), "done": F('cl_face')},
-           {"t": "An hour of light for the hens.", "show": F('cl_gotRush'), "done": F('cl_eggs')}],
-    cues=[{"if": ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]}), "text": "Out in the coop, a hen is talking about something. Go and see."}],
-    waiting=ALL(F('cl_lit'), F('cl_face'), NF('cl_eggs'), {"notElapsed": ["cl_litAt", 2]}))
+CL = ALL({"phase": "Early Fall"}, {"seen": "cellar"}, F('barnAwake'), {"before": "First Frost"})
 K.item('cl_rush', {"name": "Soft Rushes", "look": "Round green stems from the ditch. Peel back the skin and the white pith inside is a wick.",
     "glyph": {"shape": "straw", "color": "#7a9a5a", "color2": "#e8e0c8"}})
 K.item('cl_rushlight', {"name": "Rushlights", "look": "Peeled rush pith dragged through warm fat and left to set. A small, honest flame, a little smoky.",
     "glyph": {"shape": "thermo", "color": "#e8dcb0", "color2": "#a88a40"}})
 K.rules('land', 'ditchbank', 'take',
     R("Among the ditch grass: soft rush, round green stems. You split one with a thumbnail. The pith inside is white and spongy, like a wick waiting for a reason.",
-      give('cl_rush'), sset('cl_gotRush'), focus('cellarlight'), i=ALL(PZ('cellarlight'), NF('cl_gotRush'))))
+      give('cl_rush'), sset('cl_gotRush'), i=ALL(CL, NF('cl_gotRush'))))
 K.rules('land', 'ditchbank', 'look',
-    R("Green grass on the damp ditch bank, and among it, round dark-green stems standing in clumps. Rush.", i=ALL(PZ('cellarlight'), NF('cl_gotRush'))))
+    R("Green grass on the damp ditch bank, and among it, round dark-green stems standing in clumps. Rush.", i=ALL(CL, NF('cl_gotRush'))))
 DIP = "You peel the rushes, leaving one thin rib of green to hold each pith, and drag them slowly through the warm fat, again, again. Set and stiff, they burn small and steady, a little smoky. Rushlights."
 K.combo('cl_rush', 'tallow', DIP, [take('cl_rush'), give('cl_rushlight')])
 K.combo('cl_rush', 'skillet', "You warm the skillet's old drippings on the stove. " + DIP, [take('cl_rush'), give('cl_rushlight')])
 K.rules('cellar', 'oldjars', 'use',
     R("You lift the small flame toward the old jars at the back. In the curve of the glass, a face that isn't quite yours: a beard you don't have, eyes that know this cellar by heart. It looks tired, and glad. You blink. Just you, and a jar of peaches.",
-      sset('cl_face'), evo(2), focus('cellarlight'), w='cl_rushlight', i=NF('cl_face')),
+      sset('cl_face'), evo(2), w='cl_rushlight', i=NF('cl_face')),
     R("Just you in the glass, and the small flame.", w='cl_rushlight'))
 K.rules('barn', 'coop', 'take',
     R("The nest boxes are empty. Three days now. Short days; they count the daylight, and they've stopped counting.",
-      sset('cl_noeggs'), focus('cellarlight'), i=ALL(PZ('cellarlight'), NF('cl_noeggs'))),
+      sset('cl_noeggs'), i=ALL(CL, NF('cl_noeggs'))),
     R("An egg in the straw, still warm. Then, under it, another. They're counting again.",
       give('eggs'), mark('eggsAt'), sset('cl_eggs'), meter(food=1), ripple('In the short days you gave the hens an hour of light, and they laid again.', 'hens'),
       i=ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]}, {"notHas": "eggs"})),
     R("An egg in the straw, still warm. Then another. They're counting again. Your basket's already full of eggs; these can wait for morning.",
       sset('cl_eggs'), meter(food=1), ripple('In the short days you gave the hens an hour of light, and they laid again.', 'hens'),
       i=ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]})),
-    R("Still nothing. The light's only been up a day or so. Give it a few days.", i=ALL(PZ('cellarlight'), F('cl_lit'), NF('cl_eggs'))),
-    R("Still nothing. They're waiting for light. An hour before dawn would do it.", i=ALL(PZ('cellarlight'), F('cl_noeggs'), NF('cl_eggs'))))
+    R("Still nothing. The light's only been up a day or so. Give it a few days.", i=ALL(CL, F('cl_lit'), NF('cl_eggs'))),
+    R("Still nothing. They're waiting for light. An hour before dawn would do it.", i=ALL(CL, F('cl_noeggs'), NF('cl_eggs'))))
 K.rules('barn', 'coop', 'use',
     R("A rushlight in a tin holder on the coop wall, lit an hour before dawn. The hens wake into it, muttering, and get on with their day a little early.",
-      sset('cl_lit'), mark('cl_litAt'), focus('cellarlight'), w='cl_rushlight', i=NF('cl_lit')),
+      sset('cl_lit'), mark('cl_litAt'), w='cl_rushlight', i=NF('cl_lit')),
     R("It's burning there already, every dawn.", w='cl_rushlight'))
 
 K.save()

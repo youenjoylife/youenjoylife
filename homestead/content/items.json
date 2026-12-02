@@ -1836,16 +1836,6 @@
       },
       "tag": "chains_b"
     },
-    "hailwatch_willow": {
-      "name": "Willow Whips",
-      "look": "A bundle of long green willow, leaves stripped. It bends almost into a circle and springs back.",
-      "glyph": {
-        "shape": "straw",
-        "color": "#8aa860",
-        "color2": "#5a7a3a"
-      },
-      "tag": "chains_c"
-    },
     "trout_line": {
       "name": "Trout Line",
       "look": "Old line on a stick, a small hook, a split-shot sinker. Someone's knots. Good ones.",
@@ -1953,16 +1943,6 @@
       },
       "tag": "chains_f"
     },
-    "berry_gauze": {
-      "name": "Cheesecloth",
-      "look": "Thin as breath. Keeps the birds and flies off, lets the air through.",
-      "glyph": {
-        "shape": "paper",
-        "color": "#f0ece0",
-        "color2": "#d8d0b8"
-      },
-      "tag": "chains_f"
-    },
     "crayon_stub": {
       "name": "Sky-Blue Crayon",
       "look": "Worn to a nub, the color of the morning sky. Scratched into the paper: A.",
@@ -1972,26 +1952,6 @@
         "color2": "#5a88b0"
       },
       "tag": "chains_f"
-    },
-    "bell_oldclapper": {
-      "name": "Old Iron Clapper",
-      "look": "A tongue of iron with a knob at the end. The loop at the top rusted through, and you bent it closed again.",
-      "glyph": {
-        "shape": "bulb",
-        "color": "#5a5048",
-        "color2": "#3a322c"
-      },
-      "tag": "chains_g"
-    },
-    "bell_clapper": {
-      "name": "Carved Clapper",
-      "look": "A stem of dry wood with a knob the size of a goose egg, a hole bored through the top. It knocks on things like a knuckle.",
-      "glyph": {
-        "shape": "bulb",
-        "color": "#c8a070",
-        "color2": "#8a6a40"
-      },
-      "tag": "chains_g"
     },
     "sourcrock_rawstone": {
       "name": "Flat River Stone",
@@ -2020,47 +1980,6 @@
         "shape": "potato",
         "color": "#a09888",
         "color2": "#6a6458"
-      },
-      "tag": "chains_g"
-    },
-    "press_twig": {
-      "name": "Crows' Twig Key",
-      "look": "A twig, stripped and bent into the shape of a key. Its stem is just the thickness of the press's empty hole.",
-      "glyph": {
-        "shape": "key",
-        "color": "#8a6a40",
-        "color2": "#5a4428"
-      },
-      "tag": "chains_g"
-    },
-    "press_pin": {
-      "name": "Press Pin",
-      "look": "A peg of dry wood, pale and hard, whittled to the shape of a hole.",
-      "glyph": {
-        "shape": "thermo",
-        "color": "#e0c890",
-        "color2": "#a08050"
-      },
-      "tag": "chains_g"
-    },
-    "press_windfalls": {
-      "name": "Basket of Windfalls",
-      "look": "Bruised apples, the soundest of the windfalls. Cider doesn't mind bruises.",
-      "size": 2,
-      "glyph": {
-        "shape": "tomato",
-        "color": "#c04a30",
-        "color2": "#7a9a3a"
-      },
-      "tag": "chains_g"
-    },
-    "press_cider": {
-      "name": "Jug of Cider",
-      "look": "Cold, cloudy, sweet. It smells like the whole orchard at once.",
-      "glyph": {
-        "shape": "water",
-        "color": "#d8a040",
-        "color2": "#a87020"
       },
       "tag": "chains_g"
     },

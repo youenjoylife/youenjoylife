@@ -3,14 +3,9 @@
   wall (22)      The Cracked Wall: their top lift cracked; a test of your own cracks too;
                  the jar said sand; sand on the tarp, then tread it. (Also the living roof,
                  done by hand: the sag test, heavy timbers, the membrane, then soil.)
-  calendar (26)  The Calendar Cards: eight blank cards, each with a line that points at a
-                 place. A card goes up once you've lived it, or found where the land wrote it.
-  hailwatch (32) Hail Watch: cloth laid flat would be beaten into the leaves; the wire hoops
-                 rusted away; green willow from the river, bent into hoops; cloth over hoops.
-  loupe (40)     The Loupe Cabinet: pencil under the note, too small to read; little drawers
-                 with tiny landscapes; the ones you've been to open; the middle one is theirs.
-  squash (54)    Squash That Wouldn't Keep: cure before you store. Potatoes 10-14 days warm and
-                 dark (the shed); squash 80-85°F for 10-14 days (under the cold frame's glass).
+
+The calendar cards, the loupe drawers and curing squash are plain doing now, not puzzles
+(cut to keep thirty). Hail Watch was cut; the hail cloth works as it did before.
 
 Quizzes turned into doing (the tempting quick way has a consequence and a clue, never a dead
 end; the right way sets the same flags and skills the old right answer did): the cob tarp,
@@ -130,14 +125,9 @@ CARDS = [  # (pinned text, riddle, lived it, where the land wrote it: (room, hot
     ("LAYING THE WINTER FIRE: from Late Summer on, before the cold.", "The winter fire. Look inside the woodbox.",
      F('winterFireLaid'), ('kitchen', 'woodbox', "Chalked inside the lid: OCTOBER. FIREWOOD IN.")),
 ]
-K.puzzle(id='calendar', order=26, title='The Calendar Cards', line='Eight blank cards, and a line on each.',
-         opens={"seen": "calendar"}, done=F('calendarDone'), where='calendar',
-         doneText='"Read it as a rhythm, not a rulebook."',
-         nudge=['"Each card says where to look. The land wrote it down somewhere."', '"Read the cards, go where they point, then come back and pin what you\'ve learned."'],
-         hints={'calendar': 'Blank cards in a pot of pins. Each one carries a line.'})
 READ = F('calendar_read')
 for n, (pin, riddle, lived, (rid, hid, clue)) in enumerate(CARDS, 1):
-    K.rules(rid, hid, 'look', R(clue, sset(f'calendar_k{n}'), focus('calendar'), i=ALL(READ, NF(f'calendar_k{n}'), NF(f'calendar_p{n}'))))
+    K.rules(rid, hid, 'look', R(clue, sset(f'calendar_k{n}'), i=ALL(READ, NF(f'calendar_k{n}'), NF(f'calendar_p{n}'))))
 pins = [{"rules": [R(f"You pin a card: <b>{pin}</b>", sset(f'calendar_p{n}', 'calendar_new'),
                      i=ALL(NF(f'calendar_p{n}'), ANY(lived, F(f'calendar_k{n}'))))]}
         for n, (pin, _, lived, _) in enumerate(CARDS, 1)]
@@ -150,49 +140,17 @@ pins.append({"rules": [
 pins.append({"unset": "calendar_new"})
 K.rules('calendar', 'chart', 'look',
         R("Six painted bands, Late Spring to First Frost. Beneath them, eight blank cards, each with one line written on it.",
-          sset('calendar_read'), focus('calendar'), i=ALL(NF('calendar_read'), NF('calendarDone'))))
+          sset('calendar_read'), i=ALL(NF('calendar_read'), NF('calendarDone'))))
 K.rules('calendar', 'chart', 'make',
         R("Six painted bands, and eight blank cards, each with one line on it. You read them before you pin anything.",
-          sset('calendar_read'), focus('calendar'), *pins, i=ALL(NF('calendar_read'), NF('calendarDone'))),
-        R(None, focus('calendar'), *pins, i=NF('calendarDone')))
+          sset('calendar_read'), *pins, i=ALL(NF('calendar_read'), NF('calendarDone'))),
+        R(None, *pins, i=NF('calendarDone')))
 K.rules('calendar', 'cards', 'look',
-        R("Eight cards. The blank ones each carry a line:", sset('calendar_read'), focus('calendar'),
+        R("Eight cards. The blank ones each carry a line:", sset('calendar_read'),
           *[{"rules": [R(f"<i>{riddle}</i>", i=NF(f'calendar_p{n}'))]} for n, (_, riddle, _, _) in enumerate(CARDS, 1)],
           i=NF('calendarDone')))
 K.rules('calendar', 'cards', 'take',
         R("They go up on the chart once you know where they belong. Use Make on the chart.", i=NF('calendarDone')))
-
-# ======================================================================================
-# hailwatch: Hail Watch (garden, river)
-# ======================================================================================
-K.puzzle(id='hailwatch', order=32, title='Hail Watch', line='Hail cloth, and nothing left to hold it up.',
-         opens=ALL(F('gotHail'), NF('hailDone')), done=F('hailCover'), where='garden',
-         fades=ALL(F('hailDone'), NF('hailCover')), fadeText='The hail came before the hoops did. Next summer, hoops first.',
-         doneText='Light and rain get through. Stones won\'t.',
-         nudge=['"Cloth on leaves is just a softer hammer. What bends, and grows by water?"', '"Willow, down at the river. Bend it into hoops over the beds."'],
-         hints={'garden': 'The hail cloth needs something to stand on.', 'river': 'Green willow bends without breaking.'},
-         steps=[{"t": "Find what the cloth needs.", "done": ANY(F('hailwatch_flat'), F('hailwatch_hoops'))},
-                {"t": "Something that bends.", "show": F('hailwatch_flat'), "done": ANY({"has": "hailwatch_willow"}, F('hailwatch_hoops'))},
-                {"t": "Hoops over the beds.", "show": ANY({"has": "hailwatch_willow"}, F('hailwatch_hoops')), "done": F('hailwatch_hoops')},
-                {"t": "Cloth over the hoops.", "show": F('hailwatch_hoops'), "done": F('hailCover')}])
-K.item('hailwatch_willow', {"name": "Willow Whips", "look": "A bundle of long green willow, leaves stripped. It bends almost into a circle and springs back.",
-                            "glyph": {"shape": "straw", "color": "#8aa860", "color2": "#5a7a3a"}})
-K.rules('garden', 'beds', 'use',
-        R("You drape it straight over the plants. It sags onto the leaves. Hail would beat it right through into them. The wire hoops on the roll are rusted to flakes. The cloth needs something to stand on.",
-          sset('hailwatch_flat'), focus('hailwatch'), w='hailcloth', i=ALL(F('tomatoesPlanted'), NF('hailwatch_hoops'), NF('hailCover'))),
-        R("You push each whip deep into the bed's edge and bend it over to the other side. Hoops, a forearm above the tallest leaf.",
-          take('hailwatch_willow'), sset('hailwatch_hoops'), focus('hailwatch'), clock(0.25), w='hailwatch_willow'),
-        R("At dawn the soil reads 31°F. Frost country, still.", sset('cc_dawnCold'), w='thermometer', i={"before": "Early Summer"}),
-        R("Warm soil, and the nights holding. Tomato weather.", w='thermometer'))
-CUT = R("You cut a dozen long green whips and strip the leaves. Too leafy for baskets. Plenty for hoops.",
-        give('hailwatch_willow'), focus('hailwatch'),
-        i=ALL(ANY(F('hailwatch_flat'), PZ('hailwatch')), NF('hailwatch_hoops'), {"notHas": "hailwatch_willow"}, NF('hailCover')))
-K.rules('river', 'willow', 'take', CUT)
-K.rules('river', 'willow', 'make', CUT)
-K.rules('river', 'willow', 'look', R("Willow along the water, long green whips that bend almost into a circle and spring back.",
-                                     i=ALL(F('hailwatch_flat'), NF('hailwatch_hoops'))))
-K.rules('garden', 'sky', 'look',
-        R("Green-black under the anvil. The crows have stopped talking. Minutes, not hours.", i=ALL(F('hailWarned'), NF('hailDone'), NF('hailCover'))))
 
 # ======================================================================================
 # loupe: The Loupe Cabinet (herb room)
@@ -202,21 +160,13 @@ MICRO = [('micro_soil', 'THE ROOT MARKET', 'a pinch of dark soil, still faintly 
          ('micro_milk', 'THE WHITE OCEAN', 'a bead of dried cream, gone amber'),
          ('micro_starter', 'THE BUBBLE CATHEDRAL', 'a flake of dried starter in waxed paper, marked IN CASE'),
          ('micro_brine', 'THE BRINE SEA', 'a pinch of gray salt and one caraway seed')]
-K.puzzle(id='loupe', order=40, title='The Loupe Cabinet', line='The rest of this cabinet is for another year.',
-         opens=ALL(F('gotLoupe'), {"phase": "High Summer"}), done=F('loupe_done'), where='herbs',
-         doneText='Looking that close, you couldn\'t find the edge where you stop.',
-         nudge=['"Some writing is too small for eyes. You carry something for that."', '"The loupe, on the note by the window. Then the little drawers."'],
-         hints={'herbs': 'Under the note, something smaller. Too small to read.'},
-         steps=[{"t": "Read what's too small to read.", "done": F('loupe_note')},
-                {"t": "The little drawers.", "show": F('loupe_note'), "done": ANY(*[F('loupe_' + m) for m, _, _ in MICRO])},
-                {"t": "The one in the middle.", "show": F('loupe_note'), "done": F('loupe_done')}])
 K.rules('herbs', 'book', 'look',
         R("A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare. Under the words, a line of something smaller. Too small to read.",
-          focus('loupe'), i=ALL(F('gotLoupe'), NF('loupe_note'))),
+          i=ALL(F('gotLoupe'), NF('loupe_note'))),
         R("THE REST OF THIS CABINET IS FOR ANOTHER YEAR. And under it, in pencil: <i>or for whoever looks closer.</i>", i=F('loupe_note')))
 K.rules('herbs', 'book', 'use',
         R("Under the glass the pencil line swims up, huge: <i>or for whoever looks closer.</i> And below the bare shelf, where you saw only wall, the plaster is a face of tiny drawers.",
-          sset('loupe_note'), focus('loupe'), w='loupe', i=NF('loupe_note')))
+          sset('loupe_note'), w='loupe', i=NF('loupe_note')))
 three = [ALL(*[{"seen": m} for m in c]) for c in combinations([m for m, _, _ in MICRO], 3)]
 K.hotspot('herbs', {"id": "drawers", "name": "Little Drawers", "rect": [760, 400, 300, 240], "if": F('loupe_note'),
     "art": [{"rect": [770, 410, 280, 220], "fill": "#6a4a30", "r": 6}]
@@ -229,7 +179,7 @@ K.hotspot('herbs', {"id": "drawers", "name": "Little Drawers", "rect": [760, 400
                  R("No knobs, no seam you can get a nail into. The carvings are too small for eyes.")],
         "take": [R("They don't pull. They open, or they don't.")],
         "use": [R("Nothing more in them but the smell of cedar.", w='loupe', i=F('loupe_done')),
-                {"with": "loupe", "text": "Under the glass, each drawer face is a tiny landscape.", "do": [focus('loupe')]
+                {"with": "loupe", "text": "Under the glass, each drawer face is a tiny landscape.", "do": []
                  + [{"rules": [R(f"{name} slides open at a touch: {thing}.", sset('loupe_' + m), i=ALL({"seen": m}, NF('loupe_' + m))),
                                R(f"{name}: shut. You haven't been there.", i={"not": {"seen": m}})]} for m, name, thing in MICRO]
                  + [{"rules": [
@@ -241,24 +191,11 @@ K.hotspot('herbs', {"id": "drawers", "name": "Little Drawers", "rect": [760, 400
 # ======================================================================================
 # squash: Squash That Wouldn't Keep (garden shed, cold frame, cellar)
 # ======================================================================================
-K.puzzle(id='squash', order=54, title='Squash That Wouldn\'t Keep', line='The skins still dent under a thumbnail.',
-         opens=ANY(F('squashIn'), F('dugPotatoes')), done=ALL(F('squash_stored'), F('st_potatoes')), where='garden',
-         fades={"phase": "First Frost"}, fadeText='Frost on the glass. What\'s in the cellar is what you\'ll eat.',
-         doneText='Cured, they sleep. Uncured, they spoil each other.',
-         nudge=['"Thin skin bruises. What makes a skin thicker? Warmth, and waiting."', '"Potatoes in the dark shed corner, 10 to 14 days. Squash under the cold frame glass, 80 to 85 degrees."'],
-         hints={'garden': 'Fresh skins bruise. Somewhere warm first.', 'cellar': 'Cool and dark is for after.'},
-         steps=[{"t": "Potatoes: warm and dark first, then the bins.", "done": F('st_potatoes')},
-                {"t": "Squash: somewhere hotter, then the shelf.", "show": F('squashIn'), "done": F('squash_stored')}],
-         cues=[{"if": ALL(F('curing'), {"elapsed": ["cureStart", 5]}), "text": "In the garden shed, the potato skins have set. Ready for the cellar bins."},
-               {"if": ALL(F('squash_curing'), {"elapsed": ["squash_at", 4]}), "text": "Under the cold frame glass, the squash skins have gone hard. Ready for the cellar shelf."}],
-         waiting=ALL(ANY(F('curing'), F('squash_curing')),
-                     ANY(F('st_potatoes'), ALL(F('curing'), {"notElapsed": ["cureStart", 5]})),
-                     ANY(F('squash_stored'), ALL(F('squash_curing'), {"notElapsed": ["squash_at", 4]}))))
 # potatoes: the shed cures them; washing or binning them raw is the tempting way
 drop_choice('garden', 'shed', 'use', 'How do you get the potatoes ready')
 K.rules('garden', 'shed', 'use',
         R("You brush off the loose soil, no washing, and spread them one layer deep in the warm, humid dark. Now 10 to 14 days at 65 to 75°F, before somewhere cool.",
-          take('potatoes'), sset('curing'), mark('cureStart'), focus('squash'), w='potatoes'),
+          take('potatoes'), sset('curing'), mark('cureStart'), w='potatoes'),
         R("Too cool and airy here for squash. Squash wants hotter: 80 to 85°F.", w='squash'),
         last=True)
 K.rules('garden', 'barrel', 'use',
@@ -267,17 +204,17 @@ K.rules('garden', 'barrel', 'use',
 drop_choice('cellar', 'bins', 'use', 'Into the bins as they are')
 K.rules('cellar', 'bins', 'use',
         R("You tip them in, thin skins and all. A thumb rubs the skin right off one.", take('potatoes'), {"die": "potato_mush"},
-          sset('curing'), mark('cureStart'), focus('squash'), w='potatoes'),
+          sset('curing'), mark('cureStart'), w='potatoes'),
         last=True)
 # squash: cut, then cure 10-14 days at 80-85°F under the glass, then the shelf
 K.rules('garden', 'squash', 'take',
         R("You cut the squash, a short stem on each, before the hard freeze. The skins still dent under a thumbnail.",
-          sset('squashIn'), give('squash'), clock(0.5), skill('squash_onions'), focus('squash'),
+          sset('squashIn'), give('squash'), clock(0.5), skill('squash_onions'),
           i=ALL(NF('squashIn'), EF)))
 K.rules('garden', 'coldframe', 'use',
         R("Noon, under the old window: 84°F. Hot as a summer attic.", sset('squash_hot'), w='thermometer'),
         R("Squash under the glass, not touching, the lid down against the night. 80 to 85°F for 10 to 14 days, and the skins will harden.",
-          take('squash'), sset('squash_curing'), mark('squash_at'), focus('squash'), w='squash', i=NF('squash_cured')),
+          take('squash'), sset('squash_curing'), mark('squash_at'), w='squash', i=NF('squash_cured')),
         R("These are cured already. The cellar shelf.", w='squash', i=F('squash_cured')))
 K.rules('garden', 'coldframe', 'look',
         R("Squash under the glass. The skins have gone hard and dull. A thumbnail doesn't mark them now.", i=ALL(F('squash_curing'), {"elapsed": ["squash_at", 4]})),
@@ -292,7 +229,7 @@ K.rules('cellar', 'shelves', 'use',
         R("The cured ones go back up, not touching. These will keep.",
           take('squash'), sset('st_squash', 'squash_stored'), meter(food=1), w='squash', i=F('squash_cured')),
         R("Squash on the top shelf, not touching. A thumbnail still dents the skin. They'll keep a while.",
-          take('squash'), sset('st_squash', 'squash_uncured'), mark('squash_shelfAt'), meter(food=1), focus('squash'), w='squash'))
+          take('squash'), sset('st_squash', 'squash_uncured'), mark('squash_shelfAt'), meter(food=1), w='squash'))
 K.rules('cellar', 'shelves', 'take',
         R("You take the sound ones back down. They want heat before they want the cellar.",
           give('squash'), sset('squash_rescued'), i=ALL(F('squash_soft'), NF('squash_rescued'))))
@@ -317,6 +254,9 @@ K.rules('garden', 'table', 'make',
         R("It's in the shade already.", i=F('cc_shade')),
         R("You drag the table into the shed's shadow, for the first days.", sset('cc_shade')))
 # planting out: the thermometer, or the frost, tells you
+K.rules('garden', 'beds', 'use',
+        R("At dawn the soil reads 31°F. Frost country, still.", sset('cc_dawnCold'), w='thermometer', i={"before": "Early Summer"}),
+        R("Warm soil, and the nights holding. Tomato weather.", w='thermometer'))
 drop_choice('garden', 'beds', 'use', 'Plant the tomatoes now')
 K.rules('garden', 'beds', 'use',
         R("The thermometer said 31 at dawn. They wait in their pots a while longer.", w='hardened',
@@ -341,4 +281,4 @@ K.rules('garden', 'stake', 'look',
           sset('cc_notched'), i=ALL(NF('cc_notched'), ANY(F('cc_shallow'), EF))))
 
 K.save()
-print('chains_c: wall, calendar, hailwatch, loupe, squash; quizzes turned into doing')
+print('chains_c: wall; the calendar cards, loupe drawers, squash and garden quizzes as doing')

@@ -2244,9 +2244,6 @@
             "do": [
               {
                 "set": "calendar_read"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"
@@ -2277,9 +2274,6 @@
             "do": [
               {
                 "set": "calendar_read"
-              },
-              {
-                "focus": "calendar"
               },
               {
                 "rules": [
@@ -2612,9 +2606,6 @@
               "notFlag": "calendarDone"
             },
             "do": [
-              {
-                "focus": "calendar"
-              },
               {
                 "rules": [
                   {
@@ -3343,9 +3334,6 @@
             "do": [
               {
                 "set": "calendar_read"
-              },
-              {
-                "focus": "calendar"
               },
               {
                 "rules": [

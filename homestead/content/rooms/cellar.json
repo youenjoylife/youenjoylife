@@ -1034,9 +1034,6 @@
               },
               {
                 "mark": "cureStart"
-              },
-              {
-                "focus": "squash"
               }
             ],
             "tag": "chains_c"
@@ -1074,33 +1071,6 @@
           }
         ],
         "use": [
-          {
-            "with": "press_cider",
-            "text": "A jug of cider on the cool shelf, with room around it. Cider for the cellar.",
-            "do": [
-              {
-                "take": "press_cider"
-              },
-              {
-                "set": "press_done"
-              },
-              {
-                "meter": {
-                  "food": 1
-                }
-              },
-              {
-                "evo": 1
-              },
-              {
-                "ripple": {
-                  "text": "You carved a pin for the old press and made cider by moonlight.",
-                  "thread": "cider"
-                }
-              }
-            ],
-            "tag": "chains_g"
-          },
           {
             "with": "claypot_wet",
             "text": "Shade, yes, but damp and still. Down here it would sit wet for weeks. It wants shade and moving air: under the fire circle bench.",
@@ -1181,9 +1151,6 @@
                 "meter": {
                   "food": 1
                 }
-              },
-              {
-                "focus": "squash"
               }
             ],
             "tag": "chains_c"
@@ -1937,9 +1904,6 @@
               },
               {
                 "mark": "kraut_at"
-              },
-              {
-                "focus": "kraut"
               }
             ],
             "tag": "chains_b"
@@ -2281,33 +2245,6 @@
         ],
         "use": [
           {
-            "with": "press_cider",
-            "text": "A jug of cider on the cool shelf, with room around it. Cider for the cellar.",
-            "do": [
-              {
-                "take": "press_cider"
-              },
-              {
-                "set": "press_done"
-              },
-              {
-                "meter": {
-                  "food": 1
-                }
-              },
-              {
-                "evo": 1
-              },
-              {
-                "ripple": {
-                  "text": "You carved a pin for the old press and made cider by moonlight.",
-                  "thread": "cider"
-                }
-              }
-            ],
-            "tag": "chains_g"
-          },
-          {
             "with": "apples",
             "text": "Apples one layer deep, not touching, away from the potatoes. Keepers.",
             "do": [
@@ -2569,9 +2506,6 @@
               },
               {
                 "evo": 2
-              },
-              {
-                "focus": "cellarlight"
               }
             ],
             "tag": "chains_b"

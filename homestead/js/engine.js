@@ -696,7 +696,7 @@ function puzzleTick() {
       else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
     }
   }
-  if (S.focus && S.pz[S.focus] !== 'open') S.focus = null;
+  if (S.focus && (S.pz[S.focus] !== 'open' || !focusPuzzle())) S.focus = null; // a puzzle that left the game (old saves) lets go too
   if (!S.focus && openPuzzles().length) { const f = openPuzzles()[0]; S.focus = f.id; say(`<span class="calling">Your mind turns to <b>${fill(f.title)}</b>.</span>`); }
 }
 // what the puzzle on your mind is waiting on next, in a few words

@@ -1409,9 +1409,6 @@
             "do": [
               {
                 "set": "calendar_k1"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"
@@ -1544,9 +1541,6 @@
               },
               {
                 "mark": "squash_at"
-              },
-              {
-                "focus": "squash"
               }
             ],
             "tag": "chains_c"
@@ -2028,51 +2022,6 @@
             "tag": "chains_c"
           },
           {
-            "with": "hailcloth",
-            "if": {
-              "all": [
-                {
-                  "flag": "tomatoesPlanted"
-                },
-                {
-                  "notFlag": "hailwatch_hoops"
-                },
-                {
-                  "notFlag": "hailCover"
-                }
-              ]
-            },
-            "text": "You drape it straight over the plants. It sags onto the leaves. Hail would beat it right through into them. The wire hoops on the roll are rusted to flakes. The cloth needs something to stand on.",
-            "do": [
-              {
-                "set": "hailwatch_flat"
-              },
-              {
-                "focus": "hailwatch"
-              }
-            ],
-            "tag": "chains_c"
-          },
-          {
-            "with": "hailwatch_willow",
-            "text": "You push each whip deep into the bed's edge and bend it over to the other side. Hoops, a forearm above the tallest leaf.",
-            "do": [
-              {
-                "take": "hailwatch_willow"
-              },
-              {
-                "set": "hailwatch_hoops"
-              },
-              {
-                "focus": "hailwatch"
-              },
-              {
-                "clock": 0.25
-              }
-            ],
-            "tag": "chains_c"
-          },
-          {
             "with": "thermometer",
             "if": {
               "before": "Early Summer"
@@ -2454,9 +2403,6 @@
             "do": [
               {
                 "set": "calendar_k6"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"
@@ -2777,9 +2723,6 @@
             "do": [
               {
                 "set": "calendar_k7"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"
@@ -2825,9 +2768,6 @@
               },
               {
                 "skill": "squash_onions"
-              },
-              {
-                "focus": "squash"
               }
             ],
             "tag": "chains_c"
@@ -2893,9 +2833,6 @@
             "do": [
               {
                 "set": "calendar_k5"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"
@@ -2970,9 +2907,6 @@
               },
               {
                 "mark": "cureStart"
-              },
-              {
-                "focus": "squash"
               }
             ],
             "tag": "chains_c"
@@ -3192,23 +3126,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "hailWarned"
-                },
-                {
-                  "notFlag": "hailDone"
-                },
-                {
-                  "notFlag": "hailCover"
-                }
-              ]
-            },
-            "text": "Green-black under the anvil. The crows have stopped talking. Minutes, not hours.",
-            "tag": "chains_c"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "flag": "calendar_read"
                 },
                 {
@@ -3223,9 +3140,6 @@
             "do": [
               {
                 "set": "calendar_k2"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"

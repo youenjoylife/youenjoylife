@@ -1147,9 +1147,6 @@
             "do": [
               {
                 "set": "calendar_k4"
-              },
-              {
-                "focus": "calendar"
               }
             ],
             "tag": "chains_c"

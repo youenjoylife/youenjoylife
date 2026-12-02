@@ -1,63 +1,15 @@
-"""Puzzle chains G: the silent bell, the sour crock, the sun clock, the apple press, the echo.
+"""Puzzle chains G: the sour crock, the sun clock, the echo.
 
 Same pattern as the other chains: the tempting quick way gives a consequence and a clue,
 the right way is done with hands, places and things you find, and there's always a second
 way so nothing dead-ends. The lines in Yoshua's voice are his own words from the books:
-  bell      Conversations With Your Best Friend, p.76 (the sunset poem)
   sourcrock Fermenting With Your Best Friend, the sauerkraut recipe and its notes
   sunclock  Conversations With Your Best Friend, p.190
-  press     Conversations With Your Best Friend, p.83
   echowell  Conversations With Your Best Friend, p.111 and p.107
 Safe to re-run. Run after chains_f.py.
 """
 from chainlib import *
 K = Kit('chains_g')
-
-
-# ---- 13. The silent bell: the clapper's gone; find the old one or carve one; ring at dusk ----
-BELL_OPEN = ALL(PZ('bell'), NF('bell_hung'))
-BELL_WAIT = ALL(F('bell_hung'), NF('bell_done'))
-K.puzzle(id='bell', order=13, title='The Silent Bell', line='The barn bell swings, and says nothing.',
-         opens=ALL({"seen": "barn"}, {"phase": "Early Summer"}), done=F('bell_done'), where='barn',
-         waiting=ALL(BELL_WAIT, {"notElapsed": ["bell_at", 1]}),
-         cues=[{"if": ALL(BELL_WAIT, {"elapsed": ["bell_at", 1]}), "text": "Dusk. The goats are still out on the hill."}],
-         nudge=['"A bell is only a cup until something hits it. What fell?"',
-                '"Feel through the straw under the bell for the old clapper, or carve one from dry wood at the kitchen knives. Hang it. Ring at dusk."'],
-         hints={'barn': 'The bell hangs still. Under it, the straw is trampled flat.', 'kitchen': 'The knives are sharp enough to carve with.'},
-         steps=[{"t": "What's missing", "done": ANY(F('bell_empty'), F('bell_hung'))},
-                {"t": "A clapper", "done": ANY({"hasAny": ["bell_clapper", "bell_oldclapper"]}, F('bell_hung'))},
-                {"t": "Hang it", "done": F('bell_hung')},
-                {"t": "Ring at dusk", "show": F('bell_hung'), "done": F('bell_done')}])
-K.item('bell_oldclapper', {"name": "Old Iron Clapper", "look": "A tongue of iron with a knob at the end. The loop at the top rusted through, and you bent it closed again.",
-  "glyph": {"shape": "bulb", "color": "#5a5048", "color2": "#3a322c"}})
-K.item('bell_clapper', {"name": "Carved Clapper", "look": "A stem of dry wood with a knob the size of a goose egg, a hole bored through the top. It knocks on things like a knuckle.",
-  "glyph": {"shape": "bulb", "color": "#c8a070", "color2": "#8a6a40"}})
-HANG = "You reach up and hook it through the loop inside the bell. It hangs straight. You give the rope the smallest pull: a note, clear, out over the yard. The goats are out on the far hill. It isn't time yet."
-K.rules('barn', 'bell', 'use',
-  R("As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. You ring. One note, then another, out over the pasture. On the hill, two shapes lift their heads, and come, and keep coming, all the way to the door. You watch with open eyes, mind still, heart aligned.",
-    sset('bell_done'), evo(1), meter(spirit=1), ripple('You hung a new clapper in the barn bell and rang the goats home at dusk.', 'bell'),
-    i=ALL(BELL_WAIT, {"elapsed": ["bell_at", 1]})),
-  R("A good clear note. On the far hill the goats lift their heads, and go back to eating. It's the middle of the day. A bell means come home when the day is done.", i=BELL_WAIT),
-  R("You pull the rope. The bell swings, and says nothing. You look up into it: an empty loop of iron where the clapper hung.", sset('bell_empty'), focus('bell'), i=BELL_OPEN),
-  R(HANG, take('bell_clapper'), sset('bell_hung'), mark('bell_at'), focus('bell'), i=BELL_OPEN, w='bell_clapper'),
-  R(HANG, take('bell_oldclapper'), sset('bell_hung'), mark('bell_at'), focus('bell'), i=BELL_OPEN, w='bell_oldclapper'),
-  R("A crayon would draw on the bell, not ring it. Too light. A clapper wants weight at the bottom.", i=BELL_OPEN, w='crow_crayon'),
-  R("It brushes the inside of the bell without a sound. Pretty, and silent.", i=BELL_OPEN, w='feather'),
-  R("It hangs from the loop and clinks. A key's sound, small and tinny. Not a bell's. Too light.", i=BELL_OPEN, w='key'),
-  R("Heavy enough, but nothing to hang it by, and it would crack the brass. A clapper has a loop at the top and a knob at the bottom.", i=BELL_OPEN, w='stone'),
-  R("A twig ticks against the brass. Too thin. Something thicker, shaped, with a knob on the end.", i=BELL_OPEN, w='kindling'),
-  R("The right stuff, the wrong shape. It needs carving: a stem, a knob, a hole for the loop. Something sharp, in the kitchen.", i=BELL_OPEN, w='dry_wood'),
-  R("It won't hang there. A clapper wants a loop at the top and weight at the bottom.", i=BELL_OPEN, w='*'))
-K.rules('barn', 'bell', 'look',
-  R("Your clapper hangs in the bell, waiting for the end of the day.", i=BELL_WAIT),
-  R("Up inside the bell, an empty loop of iron, rusted through where the clapper hung. You think of the crows' gifts: a button, a twig key, a bead. Bright, small, and no use here. A clapper wants weight.",
-    sset('bell_empty'), focus('bell'), i=ALL(BELL_OPEN, {"count": ["crow_gifts", ">=", 1]})),
-  R("Up inside the bell, an empty loop of iron, rusted through where the clapper hung. Whatever hung there fell.", sset('bell_empty'), focus('bell'), i=BELL_OPEN))
-K.rules('barn', 'bedding', 'look',
-  R("Under the bell the straw is trampled flat. Something heavy could be lost in there.", i=ALL(BELL_OPEN, NF('bell_found'))))
-K.rules('barn', 'bedding', 'take',
-  R("You feel through the straw under the bell. Cold, a lost egg, more straw. Then iron: the old clapper, its loop rusted through. You bend the stub of the loop closed. It'll hang.",
-    give('bell_oldclapper'), sset('bell_found'), i=ALL(BELL_OPEN, NF('bell_found'))))
 
 
 # ---- 33. The sour crock: a leaf floated, the top went slick; scoop it, then a clean weight ----
@@ -181,89 +133,6 @@ K.hotspot('cellar', {"id": "sunclock_hollow", "name": "Hollow in the Floor", "re
     "use": R("It doesn't want anything. It wants opening.", w='*')}})
 
 
-# ---- 45. Apple press by moonlight: carve the missing pin, press when the wasps sleep ----
-PR = PZ('press')
-PR_NOPIN = ALL(PR, NF('press_pinned'))
-PR_PINNED = ALL(F('press_pinned'), NF('press_pressed'))
-PR_PAT = ANY(F('press_measured'), {"has": "press_twig"})
-K.puzzle(id='press', order=45, title='Apple Press by Moonlight', line="In the long grass, an old apple press with its pin gone.",
-         opens=ALL({"phase": "Early Fall"}, {"seen": "orchard"}), done=F('press_done'), where='orchard',
-         waiting=ALL(PR_PINNED, {"notElapsed": ["press_at", 1]}),
-         cues=[{"if": ALL(PR_PINNED, {"elapsed": ["press_at", 1]}), "text": "Night, and a big white moon over the orchard. The wasps have gone to sleep."}],
-         nudge=['"A pin is the shape of the hole it fills. What already has that shape?"',
-                '"Measure the empty hole in the press, or use the crows\' twig key for a pattern. Carve dry wood at the kitchen knives. Fit the pin, then press the apples at night, when the wasps sleep. Cider to the cellar."'],
-         hints={'orchard': 'In the long grass, an old wooden press, its screw block loose.', 'kitchen': 'The knife block. Dry wood carves clean.', 'cellar': 'Cool shelves, with room on them.'},
-         steps=[{"t": "The missing pin", "done": ANY(F('press_seen'), F('press_pinned'))},
-                {"t": "A pattern", "done": ANY(PR_PAT, {"has": "press_pin"}, F('press_pinned'))},
-                {"t": "Carve a pin", "done": ANY({"has": "press_pin"}, F('press_pinned'))},
-                {"t": "Fit it", "done": F('press_pinned')},
-                {"t": "Press by moonlight", "show": F('press_pinned'), "done": ANY(F('press_pressed'), F('press_done'))},
-                {"t": "Cider to the cellar", "show": F('press_pressed'), "done": F('press_done')}])
-K.item('press_twig', {"name": "Crows' Twig Key", "look": "A twig, stripped and bent into the shape of a key. Its stem is just the thickness of the press's empty hole.",
-  "glyph": {"shape": "key", "color": "#8a6a40", "color2": "#5a4428"}})
-K.item('press_pin', {"name": "Press Pin", "look": "A peg of dry wood, pale and hard, whittled to the shape of a hole.",
-  "glyph": {"shape": "thermo", "color": "#e0c890", "color2": "#a08050"}})
-K.item('press_windfalls', {"name": "Basket of Windfalls", "look": "Bruised apples, the soundest of the windfalls. Cider doesn't mind bruises.", "size": 2,
-  "glyph": {"shape": "tomato", "color": "#c04a30", "color2": "#7a9a3a"}})
-K.item('press_cider', {"name": "Jug of Cider", "look": "Cold, cloudy, sweet. It smells like the whole orchard at once.",
-  "glyph": {"shape": "water", "color": "#d8a040", "color2": "#a87020"}})
-MOON = ("Night, and a big white moon. No wasps. You fill the tub and turn the screw down, and down, and the cider comes, a cold sweet thread into the jug, silver in the moonlight. "
-        "Like a finger pointing at the moon: do not get caught up in the finger that is doing the pointing, or you'll never get to the moon.")
-press_use = []
-for a in ['apples', 'press_windfalls']:
-    press_use += [
-      R("You tip them in the tub and lean on the screw. It spins, free, and nothing presses. The pin.", i=PR_NOPIN, w=a),
-      R("You lift the lid. Wasps, dozens, drunk on the juice and cross about it, all over the tub and you. You back off. They'll sleep when it's dark.",
-        i=ALL(PR_PINNED, {"notElapsed": ["press_at", 1]}), w=a),
-      R(MOON, swap(a, 'press_cider'), sset('press_pressed'), meter(spirit=1), i=PR_PINNED, w=a)]
-K.hotspot('orchard', {"id": "press_press", "name": "Old Apple Press", "rect": [720, 790, 200, 150], "if": ANY(PR, F('press_done'), F('press_pinned')),
-  "art": [{"rect": [745, 905, 150, 18], "fill": "#6a5440", "r": 4},
-          {"rect": [755, 815, 14, 92], "fill": "#7a6048", "r": 3}, {"rect": [871, 815, 14, 92], "fill": "#7a6048", "r": 3},
-          {"rect": [748, 805, 144, 16], "fill": "#8a6e52", "r": 4},
-          {"rect": [784, 852, 72, 52], "fill": "#9a7a54", "r": 6},
-          {"rect": [814, 818, 12, 40], "fill": "#5a4a3a", "r": 3},
-          {"rect": [802, 834, 36, 10], "fill": "#8a6e52", "r": 3},
-          {"circle": [820, 812, 5], "fill": "#e0c890", "if": F('press_pinned')}],
-  "actions": {
-    "look": [R("The old press, its new pin pale against the gray wood. It smells of cider.", i=ANY(F('press_done'), F('press_pressed'))),
-             R("The pin sits snug. In the heat of the day, wasps walk all over the slatted tub.", i=PR_PINNED),
-             R("An old cider press in the long grass: a slatted tub, a big wooden screw, a cross block. Through the screw block, an empty hole where the pin should go. Without it, the screw just spins.",
-               sset('press_seen'), focus('press'))],
-    "make": [R("You measure the empty hole with a grass stem and notch it: a thumb thick, a hand and a half long. You'll remember.", sset(['press_measured', 'press_seen']), focus('press'), i=ALL(PR_NOPIN, NF('press_measured'))),
-             R("You've measured it. Now a pin, carved to that.", i=PR_NOPIN),
-             R("Apples go in the tub. The screw does the rest.", i=PR_PINNED)],
-    "use": press_use + [
-             R("You tap the pin through the screw block. Snug. The screw bites now. Wasps drone over the windfalls in the midday heat.",
-               take('press_pin'), sset('press_pinned'), mark('press_at'), focus('press'), i=PR_NOPIN, w='press_pin'),
-             R("The twig key slides into the hole, nearly. It's a pattern, not a pin. Too thin to take the pressure. Carve one to its shape.", i=PR_NOPIN, w='press_twig'),
-             R("Wood, yes. Shaped first. The knives are in the kitchen.", i=PR_NOPIN, w='dry_wood'),
-             R("Too thin. It would snap under the screw. A pin wants a thick, straight piece, carved.", i=PR_NOPIN, w='kindling'),
-             R("That won't take the pressure. A wooden pin, carved to the hole.", i=PR_NOPIN, w='*'),
-             R("Apples, for a press.", i=PR_PINNED, w='*')],
-    "take": R("Too heavy to move, and it belongs here, by the trees.")}})
-K.rules('orchard', 'windfalls', 'take',
-  R("You gather the soundest windfalls into a basket. Bruised, but cider doesn't mind bruises.", give('press_windfalls'),
-    i=ALL(PR, NF('press_pressed'), {"notHas": ["apples", "press_windfalls"]})))
-K.rules('land', 'crow_stone', 'take',
-  R("In the grass behind the stone, where the crows left it: the twig bent into the shape of a key. Its stem is the thickness of the press's empty hole, near enough.",
-    give('press_twig'), sset('press_twig_got'), i=ALL(PR_NOPIN, {"count": ["crow_gifts", ">=", 2]}, NF('press_twig_got'))))
-CIDER = "A jug of cider on the cool shelf, with room around it. Cider for the cellar."
-K.rules('cellar', 'shelves', 'use',
-  R(CIDER, take('press_cider'), sset('press_done'), meter(food=1), evo(1), ripple('You carved a pin for the old press and made cider by moonlight.', 'cider'), w='press_cider'))
-K.rules('cellar', 'limeshelf', 'use',
-  R(CIDER, take('press_cider'), sset('press_done'), meter(food=1), evo(1), ripple('You carved a pin for the old press and made cider by moonlight.', 'cider'), w='press_cider'))
-# the kitchen knives: carve a press pin (with a pattern), a clapper, or say what's missing
-K.rules('kitchen', 'knives', 'use',
-  R("You split a straight-grained piece from the dry wood and whittle it down, turning it, checking it against your pattern, until it's the shape of the hole. A pin, pale and hard.",
-    swap('dry_wood', 'press_pin'), clock(0.25), i=ALL(PR_NOPIN, PR_PAT, {"notHas": "press_pin"}), w='dry_wood'),
-  R("Carve it to what size? Measure the press's empty hole first, or find something that already has its shape.", i=ALL(PR_NOPIN, {"focus": "press"}, {"notHas": "press_pin"}), w='dry_wood'),
-  R("You split a straight piece from the dry wood and carve: a stem, a knob at the end the size of a goose egg, a hole bored through the top with the knife point. Shavings all over the floor. It knocks on the table like a knuckle.",
-    swap('dry_wood', 'bell_clapper'), clock(0.25), i=ALL(BELL_OPEN, {"notHas": ["bell_clapper", "bell_oldclapper"]}), w='dry_wood'),
-  R("Carve it to what size? Measure the press's empty hole first, or find something that already has its shape.", i=ALL(PR_NOPIN, {"notHas": "press_pin"}), w='dry_wood'),
-  R("Too thin to carve anything that has to take a blow. A thicker piece of dry wood.", i=ANY(BELL_OPEN, PR_NOPIN), w='kindling'),
-  R("Green wood. It would shrink as it dries, and whatever you carved would work loose.", i=ANY(BELL_OPEN, PR_NOPIN), w='wet_wood'))
-
-
 # ---- 53. Echo in the cistern: say nothing all night; let it speak first ----
 EC = PZ('echowell')
 EC_SIT = ALL(F('echo_sitting'), NF('echo_done'))
@@ -303,4 +172,4 @@ K.rules('land', 'cistern', 'look',
   R("Black water under the lid, very still. Your own face, faint, looking up.", i=ANY(EC_SIT, ALL(EC, NF('echo_heard')))))
 
 K.save()
-print('chains_g: bell, sour crock, sun clock, apple press, echo')
+print('chains_g: sour crock, sun clock, echo')

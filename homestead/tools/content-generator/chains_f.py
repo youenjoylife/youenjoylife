@@ -79,43 +79,6 @@ K.hotspot('land', {"id": "bigu_rock", "name": "Flat Warm Stone", "rect": [80, 92
              R("You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. Somewhere in the middle of it you stop being the one who is sitting, and there's just the sitting, and the sun moving over all of it. Thank you master Bigu.",
                sset('bigu_done'), evo(3), meter(spirit=2), clock(0.5), ripple('You followed Bigu to the pond and sat. The land did the rest.', 'bigu'))]}})
 
-# ---- 41. The berry screen: one layer, shade, moving air, a cloth, and turning ----
-K.puzzle(id='berryscreen', order=41, title='Fuzz on the Screen', line='Berries should dry sweet. These are going gray.',
-         opens=ALL({"phase": "Early Summer"}, F('gotBerries')), done=ANY(F('berry_done'), F('berriesDrying')), where='orchard',
-         fades=ALL({"phase": "Late Summer"}, NF('berry_heaped')), fadeText='The berries are long gone, eaten fresh or by the birds. Next year.',
-         nudge=['"What does fruit need to dry, that a heap doesn\'t give it?"', '"One layer. Shade, not sun, where the air moves. A thin cloth against the birds. Then turn them."'],
-         hints={'orchard': 'Over the drying screen, a cloud of small flies.'},
-         steps=[{"t": "On the screen", "done": ANY(F('berry_heaped'), F('berry_done'))}, {"t": "One layer", "done": ANY(F('berry_spread'), F('berry_done'))},
-                {"t": "Shade and air", "done": ANY(F('berry_shade'), F('berry_done'))}, {"t": "Against the birds", "done": ANY(F('berry_covered'), F('berry_done'))},
-                {"t": "Turn them", "done": F('berry_done')}],
-         cues=[{"if": ALL(F('berry_heaped'), NF('berry_spread'), {"elapsed": ["berryAt", 1]}), "text": "Out at the drying screen, a cloud of small flies over the berries."}],
-         waiting=ALL(F('berry_heaped'), NF('berry_spread'), {"notElapsed": ["berryAt", 1]}))
-K.item('berry_gauze', {"name": "Cheesecloth", "look": "Thin as breath. Keeps the birds and flies off, lets the air through.", "glyph": {"shape": "paper", "color": "#f0ece0", "color2": "#d8d0b8"}})
-K.rules('orchard', 'screen', 'use',
-  R("You tip the basket out onto the screen in one deep, glossy heap, right out in the sun. Done, you think.", take('berries'), sset('berry_heaped'), mark('berryAt'), clock(0.5), focus('berryscreen'), i=ALL(PZ('berryscreen'), NF('berry_heaped')), w='berries'),
-  R("Too heavy. It would hold the damp in. Something thin, that breathes.", i=PZ('berryscreen'), w='hailcloth'),
-  R("The cloth keeps the birds off. But the top layer is still cooking black in the sun.", sset('berry_covered'), take('berry_gauze'), i=ALL(F('berry_spread'), NF('berry_shade')), w='berry_gauze'),
-  R("You lay the cheesecloth over them and weigh the corners with stones. The jays complain from the apple tree.", take('berry_gauze'), sset('berry_covered'), i=F('berry_spread'), w='berry_gauze'),
-  R("Spread them first. A cloth over a heap is just a lid.", w='berry_gauze'))
-K.rules('orchard', 'screen', 'look',
-  R("One layer, in the moving shade, under the cloth. They're shriveling the right way.", i=ALL(F('berry_covered'), F('berry_shade'), NF('berry_done'))),
-  R("Fuzz. The middle of the heap has gone soft and gray, the top ones scorched black in the sun, and the birds have had their share. If something eats the berries, they were meant to be eaten. The bottom ones are still good.", sset('berry_mold'), i=ALL(F('berry_heaped'), NF('berry_spread'), {"elapsed": ["berryAt", 1]})),
-  R("The heap is warm in the middle, and sticky. Flies are interested.", i=ALL(F('berry_heaped'), NF('berry_spread'))))
-K.rules('orchard', 'screen', 'make',
-  R("You turn them, every one, morning and evening, for days. They shrivel to sweet, leathery nuggets that rattle in the jar. Dry.", give('dried_berries'), sset('berry_done'), skill('drying'), meter(food=1), evo(1), clock(1),
-    ripple('Your berries molded in a heap. The second time, you dried them right.', 'berries'), i=ALL(F('berry_covered'), F('berry_shade'), NF('berry_done'))),
-  R("You turn them. The top layer is still cooking black in the sun.", i=ALL(F('berry_covered'), NF('berry_shade'))),
-  R("You turn them. A jay lands on the edge of the screen and takes one, looking right at you.", i=ALL(F('berry_shade'), NF('berry_covered'))),
-  R("You turn them. Out here in the full sun the other side just bakes, and a jay is watching. Shade, and something over them.", i=ALL(F('berry_spread'), NF('berry_covered'), NF('berry_shade'))),
-  R("You pick out every soft gray one and spread the rest out, one layer, no berry touching another.", sset('berry_spread'), i=ALL(F('berry_heaped'), NF('berry_spread'))))
-K.rules('orchard', 'screen', 'take',
-  R("You carry the screen, sawhorses and all, into the dappled shade under the apples, where the air moves through.", sset('berry_shade'), i=ALL(F('berry_spread'), NF('berry_shade'))),
-  R("Moving a heap just moves the problem.", i=ALL(F('berry_heaped'), NF('berry_spread'))))
-K.hotspot('orchard', {"id": "berry_cloth", "name": "Roll of Cheesecloth", "rect": [560, 890, 110, 60], "if": ALL(PZ('berryscreen'), F('berry_heaped'), NF('berry_cloth')),
-  "art": [{"rect": [575, 905, 80, 30], "fill": "#f0ece0", "r": 10, "tag": "chains_f"}],
-  "actions": {"look": R("A roll of cheesecloth, wedged under a sawhorse someone moved. Thin as breath."),
-              "take": R("You take the cheesecloth. It weighs nothing.", give('berry_gauze'), sset('berry_cloth'))}})
-
 # ---- 57. The hide that won't wait ----
 K.puzzle(id='hide', order=57, title="The Hide Won't Wait", line='A raw hide, and the days going by.',
          opens=ANY(F('hideReady'), F('hide_have')), done=F('hide_done'), where='craft',

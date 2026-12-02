@@ -4,7 +4,7 @@
 - mice    Mice in the Grain: sift, tin, find where they come in. Bigu watches.
 - starter The Starter's Line: the starter sulks in the cold; find the gentle warmth.
 - soap    The Soap That Won't Trace: lye and tallow, too cold to come together.
-- rug     The Rug on the Frame: a rag rug, and a very small sweater at the bottom of the bag.
+- rug     The Rug on the Frame: a rag rug, and a very small sweater at the bottom of the bag. Plain doing now, not a puzzle.
 And the old quizzes, turned into doing: dry beans (pick over, soak, simmer), the lye crock
 (settle, pour off the clear, never lean in), the oven (your hand, six inches off the floor,
 tells you when), the oats (the mice chain).
@@ -198,9 +198,9 @@ K.puzzle(id='soap', order=48, title="The Soap That Won't Trace", line='Lye and t
                 {"t": "Into the mold.", "done": F('soap_done')}])
 
 # =====================================================================
-# rug, 50: The Rug on the Frame
+# the rag bag and the small sweater (was the Rug puzzle; plain doing now)
 # =====================================================================
-BAG = ANY(PZ('rug'), F('rug_bag'))
+BAG = ANY(ALL({"phase": "Late Summer"}, ANY({"skill": "tallow"}, F('lanternLit'), F('soap_done'))), F('rug_bag'))
 K.art('craft', {"if": BAG, "ellipse": [1465, 540, 48, 70], "fill": "#8a7a68"}, {"if": BAG, "path": "M1430 478 Q1465 450 1500 478", "stroke": "#5a4a3a", "width": 5},
       {"if": BAG, "ellipse": [1450, 520, 18, 12], "fill": "#a85a4a"}, {"if": BAG, "ellipse": [1480, 560, 16, 10], "fill": "#5a7aa8"})
 K.item('rug_rags', {"name": "Rag Strips", "look": "Worn clothes torn into long strips. A rug, if they were braided.", "glyph": {"shape": "leaves", "color": "#a85a4a", "color2": "#5a7aa8"}})
@@ -208,10 +208,10 @@ K.item('rug_braided', {"name": "Braided Rug", "look": "A coil of braided rags, s
                        "glyph": {"shape": "leaves", "color": "#8a6a8a", "color2": "#a85a4a"}})
 K.hotspot('craft', {"id": "rug_bag", "name": "Rag Bag", "rect": [1400, 430, 130, 200], "if": BAG, "actions": {
     "look": [R("The bag hangs lighter. At the bottom, the small parcel in its paper.", i=F('rug_bag')),
-             R("A cloth bag on a nail, stuffed with clothes worn past mending.", focus('rug'))],
+             R("A cloth bag on a nail, stuffed with clothes worn past mending.")],
     "take": [R("Just the small sweater, in its paper. You leave it where it is.", i=F('rug_bag')),
              R("Work shirts, faded jeans, a child's dress with the knees gone, all torn into strips. Under them, wrapped in paper, a sweater no bigger than your two hands. Half knit, needles still in it. New wool. You put it back just as it was, and take the rags.",
-               give('rug_rags'), sset('rug_bag', 'rug_sweater'), evo(1), focus('rug'))],
+               give('rug_rags'), sset('rug_bag', 'rug_sweater'), evo(1))],
     "open": [R("Rags, and at the bottom, the small sweater in its paper.", i=F('rug_bag')), R("Clothes worn past mending. Rug makings. Take them.")]}})
 K.rules('craft', 'frame', 'use', R("That frame is for stretching hides. Rags want braiding.", w='rug_rags'))
 K.rules('craft', 'rugspot', 'use',
@@ -226,14 +226,6 @@ for verb in ('take', 'make'):
     K.rules('craft', 'wool', verb,
             R(SLEEVE, sset('rug_sleeve'), evo(2), ripple("You finished a sleeve on a very small sweater.", "rug"), i=ALL(F('rug_sweater'), NF('rug_sleeve'))),
             R(BRAID, swap('rug_rags', 'rug_braided'), {"clock": 0.5}, i={"has": "rug_rags"}))
-K.puzzle(id='rug', order=50, title='The Rug on the Frame', line='Cold floor. A bag of worn clothes on a nail.',
-         opens=ALL({"phase": "Late Summer"}, ANY({"skill": "tallow"}, F('lanternLit'), F('soap_done'))), done=ALL(F('rug_laid'), F('rug_sleeve')), where='craft',
-         doneText="A rug by the stove, and a very small sweater, finished, folded on the chair. You don't know who it's for. Your hands seem to.",
-         nudge=['"Worn out isn\'t used up. What do three strands make?"', '"Take the rags from the bag, braid them with the wool, lay it by the stove. And the sweater wants finishing."'],
-         hints={'craft': 'A bag of worn clothes hangs on a nail. The floor is cold.'},
-         steps=[{"t": "The rag bag.", "done": F('rug_bag')}, {"t": "Braid, coil, stitch.", "done": ANY({"has": "rug_braided"}, F('rug_laid'))},
-                {"t": "By the stove.", "done": F('rug_laid')}, {"t": "The small sweater.", "show": F('rug_bag'), "done": F('rug_sleeve')}])
-
 # =====================================================================
 # Beans: pick over, soak, simmer (was a quiz)
 # =====================================================================

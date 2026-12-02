@@ -1831,17 +1831,7 @@
     {
       "id": "sister",
       "if": {
-        "all": [
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "notFlag": "sisterDone"
-          },
-          {
-            "friend": true
-          }
-        ]
+        "flag": "neverHappens"
       },
       "text": "A boy on a bicycle brings a note for {friend}. They read it twice. \"My sister, Lena. She's sick in town, and there's nobody.\" They look at you. They don't ask.",
       "do": [
@@ -2729,7 +2719,7 @@
           }
         ]
       },
-      "text": "{Friend} brings something up from the mailbox. A Flatirons postcard from the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span>",
+      "text": "{Friend} brings something up from the mailbox. A Flatirons postcard from the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span> <span class=\"account\"><i>“They paid for stamps in eggs. Every Tuesday the little girl waved at my truck like I was a parade.”</i></span>",
       "do": [
         {
           "skill": "v_delia"
@@ -2817,7 +2807,7 @@
           }
         ]
       },
-      "text": "In the barn wall, at a child's height, a folded sheet of crayon. <span class=\"found\">✦ A voice: Sky.</span>",
+      "text": "In the barn wall, at a child's height, a folded sheet of crayon. <span class=\"found\">✦ A voice: Sky.</span> <span class=\"account\"><i>“DEAR AMIYA. My mom says your family is weird because your dad talks to the goats. I said the goats talk back. She said thats what I mean.”</i></span>",
       "do": [
         {
           "skill": "v_sky"
@@ -2907,7 +2897,7 @@
           }
         ]
       },
-      "text": "{Friend} brings something up from the mailbox. A county envelope, three notices inside. The last has pencil on it. <span class=\"found\">✦ A voice: the county office.</span>",
+      "text": "{Friend} brings something up from the mailbox. A county envelope, three notices inside. The last has pencil on it. <span class=\"found\">✦ A voice: the county office.</span> <span class=\"account\"><i>“NOTICE (THIRD). Unpermitted structures: a cob addition and a timber outbuilding with an earthen roof. Neighbors report an unlicensed school, with paying visitors.”</i></span>",
       "do": [
         {
           "skill": "v_county"
@@ -2995,7 +2985,7 @@
           }
         ]
       },
-      "text": "On the ridge the wind drops all at once. Close by, an old man's voice, talking as if you'd asked him something. You turn: a fence post, a hat-shaped shadow on the grass, nothing else. The voice goes on a while anyway. <span class=\"found\">✦ A voice: Hal.</span>",
+      "text": "On the ridge the wind drops all at once. Close by, an old man's voice, talking as if you'd asked him something. You turn: a fence post, a hat-shaped shadow on the grass, nothing else. The voice goes on a while anyway. <span class=\"found\">✦ A voice: Hal.</span> <span class=\"account\"><i>“Nice people. Strange people. Wouldn't take a check for eggs, only a trade. Ask him a simple question, you'd get a story about a tomato.”</i></span>",
       "do": [
         {
           "set": "echo_hal"
@@ -3095,7 +3085,7 @@
           }
         ]
       },
-      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span>",
+      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span> <span class=\"account\"><i>“I came up here broken, wanting someone to tell me what to do. They didn't fix me. They handed me a shovel.”</i></span>",
       "do": [
         {
           "set": "echo_wren"
@@ -3197,7 +3187,7 @@
           }
         ]
       },
-      "text": "{Friend} brings something up from the mailbox. No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span>",
+      "text": "{Friend} brings something up from the mailbox. No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span> <span class=\"account\"><i>“I paid for a weekend of teachings and got a shovel and a riddle. Every question got a question back.”</i></span>",
       "do": [
         {
           "skill": "v_martin"
@@ -3285,7 +3275,7 @@
           }
         ]
       },
-      "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span>",
+      "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span> <span class=\"account\"><i>“We had this place from fifty-four to fifty-eight. The drought of fifty-six took the wheat, and the hail took what was left.”</i></span>",
       "do": [
         {
           "set": "echo_walt"
@@ -3391,6 +3381,19 @@
                 "elapsed": [
                   "plantedAt",
                   1
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "flag": "hailCover"
+              },
+              {
+                "elapsed": [
+                  "hailWarnAt",
+                  1.5
                 ]
               }
             ]
@@ -5267,7 +5270,7 @@
           }
         ]
       },
-      "text": "{Friend} comes up from the gate slowly, reading, and hands you a second letter from Delia without a word. <span class=\"found\">✦ A voice: Delia, again.</span>",
+      "text": "{Friend} comes up from the gate slowly, reading, and hands you a second letter from Delia without a word. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span>",
       "do": [
         {
           "skill": "v_delia2"
@@ -7398,6 +7401,32 @@
           "skill": "y_end"
         }
       ]
+    },
+    {
+      "id": "hailWarn",
+      "tag": "polish",
+      "if": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "hailDone"
+          }
+        ]
+      },
+      "text": "Thunderheads stacking over the peaks, white on top and green-black underneath. The crows have gone quiet. The air smells like a struck match.",
+      "do": [
+        {
+          "mark": "hailWarnAt"
+        },
+        {
+          "set": "hailWarned"
+        }
+      ]
     }
   ],
   "verbs": [
@@ -7454,7 +7483,14 @@
       "id": "speak",
       "label": "Speak",
       "if": {
-        "flag": "friendJoined"
+        "any": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "flag": "friendJoined"
+          }
+        ]
       },
       "learn": "Talk to people and animals. They answer in their own way."
     },
@@ -8411,6 +8447,9 @@
               },
               {
                 "flag": "breadKept"
+              },
+              {
+                "flag": "breadBaked"
               }
             ]
           },
@@ -13452,19 +13491,15 @@
           ]
         },
         {
-          "any": [
-            {
-              "flag": "gotApples"
-            },
-            {
-              "flag": "garlicPlanted"
-            }
-          ]
+          "flag": "gotApples"
+        },
+        {
+          "flag": "garlicPlanted"
         },
         {
           "elapsed": [
             "season4",
-            2
+            4
           ]
         }
       ]
@@ -13475,7 +13510,7 @@
     "Late spring nights still freeze. When they're done, the seedlings want the ground.",
     "Summer storms come over the peaks. And someone has been waiting by the river: go and sit with the tracks.",
     "Everything ripening is racing to finish. The garden's harvest is the one that turns the year.",
-    "The apples are ripe and the soil is cooling. Winter is coming whether the house is ready or not: a fire laid, walls that hold the heat, the stores in.",
+    "The apples are ripe and the soil is cooling toward garlic weather. Winter is coming whether the house is ready or not: a fire laid, walls that hold the heat, the stores in.",
     "The light on the hill. The circle."
   ],
   "outside": [

@@ -1794,6 +1794,9 @@
                               "meter": {
                                 "spirit": 1
                               }
+                            },
+                            {
+                              "set": "breadBaked"
                             }
                           ]
                         }
@@ -1816,6 +1819,9 @@
                             },
                             {
                               "skill": "sourdough"
+                            },
+                            {
+                              "set": "breadBaked"
                             }
                           ]
                         }

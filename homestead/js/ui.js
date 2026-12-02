@@ -984,7 +984,7 @@ function wire() {
     if (id === 'b-portal-next') { G.ui.overlay.step = (G.ui.overlay.step || 0) + 1; return renderOverlay(); }
     if (id === 'b-portal-back') {
       const dz = G.C.deaths[G.ui.overlay.id] || {};
-      let undo = G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ }
+      let undo = G.ui.overlay.undo || G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ }
       if (undo) G.S = JSON.parse(undo);
       G.undo = null; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       begin();

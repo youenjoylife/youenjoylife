@@ -305,7 +305,7 @@ function apply(k, v) {
       }
       // a real death: the portal, and the choice to come back
       try { if (G.undo) localStorage.setItem('homestead_undo', G.undo); } catch (e) { /* storage blocked */ }
-      G.ui.overlay = { kind: 'portal', id: v, step: 0 }; if (typeof sfx === 'function') sfx('death'); break;
+      G.ui.overlay = { kind: 'portal', id: v, step: 0, undo: G.undo }; if (typeof sfx === 'function') sfx('death'); break;
     }
     case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
@@ -326,7 +326,7 @@ function apply(k, v) {
     case 'revealPlaces': { const n = revealAllPlaces(v); if (!n) say('<span class="dim">Nothing new answers. You know every path from here.</span>'); break; }
     case 'evo': evolve(v); break;
     case 'act': setAct(v); break;
-    case 'ending': G.S.ended = true; G.ui.overlay = { kind: 'end', ending: v }; if (v === 'stay') rememberCycle(); break;
+    case 'ending': G.S.ended = true; G.S.endingId = v; G.ui.overlay = { kind: 'end', ending: v }; if (v === 'stay') rememberCycle(); break;
     case 'end': G.ui.overlay = { kind: 'end' }; break;
     default: console.warn('Unknown effect', k);
   }
@@ -612,6 +612,7 @@ function offerOutside(stopping) {
 function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
+  if (['kitchen', 'pantry', 'cellar', 'herbs', 'craft', 'calendar', 'dairy', 'barn', 'butchery', 'icebox', 'apartment', 'underhill'].includes(G.S.room)) return false; // never indoors
   const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
   if (!rule || !['water_bucket', 'spring_water'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
   fire(o); return true;
@@ -652,6 +653,7 @@ function checkEvents() {
   }
 }
 function finish() {
+  if (G.S && G.S.ended && !G.ui.overlay) G.ui.overlay = { kind: 'end', ending: G.S.endingId }; // the end stays the end
   if (G.S && G.S.flags.askName && !G.S.friend && !G.ui.overlay) G.ui.overlay = { kind: 'name' }; // someone is still at the gate, waiting to be named
   if (G.S && !G.ui.overlay && !G.ui.choice && G.paceTick) noticeMore();
   G.paceTick = false;

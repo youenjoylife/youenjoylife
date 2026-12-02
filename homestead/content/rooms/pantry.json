@@ -1869,6 +1869,40 @@
       "r": 90,
       "dir": -1,
       "detail3": 1
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "mice"
+          },
+          {
+            "flag": "mice_tinned"
+          }
+        ]
+      },
+      "ellipse": [
+        380,
+        850,
+        16,
+        11
+      ],
+      "fill": "#2a1c12",
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "flag": "mice_plugged"
+      },
+      "rect": [
+        362,
+        838,
+        36,
+        24
+      ],
+      "fill": "#9a9a98",
+      "r": 3,
+      "tag": "chains_a"
     }
   ],
   "hotspots": [
@@ -1885,6 +1919,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "mice_sifted"
+                },
+                {
+                  "notFlag": "oatsTinned"
+                }
+              ]
+            },
+            "text": "Sifted oats in a heap on the sack. Sacks don't stop mice.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "flag": "oatsTinned"
             },
             "text": "The oats are in lidded tins. Bigu, told she's off duty, is unbothered."
@@ -1894,6 +1942,35 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "flag": "oatsTinned"
+            },
+            "text": "Tinned and safe.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "flag": "mice_sifted"
+            },
+            "text": "Sifted. Clean oats in one pile, waiting for somewhere a mouse can't follow.",
+            "tag": "chains_a"
+          },
+          {
+            "text": "You sift the whole sack. Clean oats in one pile, the chewed and spoiled in another. Now, where do the clean ones go, that a mouse can't follow?",
+            "do": [
+              {
+                "set": "mice_sifted"
+              },
+              {
+                "focus": "mice"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_a"
+          },
           {
             "if": {
               "flag": "oatsTinned"
@@ -1952,8 +2029,20 @@
               }
             ]
           }
+        ],
+        "close": [
+          {
+            "if": {
+              "notFlag": "oatsTinned"
+            },
+            "text": "You tie the hole shut with string. By morning there's a new hole, right beside the string. The mouse appreciated the gesture.",
+            "tag": "chains_a"
+          }
         ]
-      }
+      },
+      "_verbs_chains_a": [
+        "close"
+      ]
     },
     {
       "id": "beansack",
@@ -2158,7 +2247,61 @@
       ],
       "actions": {
         "look": "Last year's tomatoes, peaches, pickles. A box of canning lids, underlined three times: LIDS ARE SINGLE-USE. BUY MORE THAN YOU THINK.",
-        "take": "Last year's. Save them for when fresh food runs out."
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "mice_sifted"
+                },
+                {
+                  "notFlag": "oatsTinned"
+                }
+              ]
+            },
+            "text": "Behind last year's jars: empty tins with tight lids, and two crocks. You decant the clean oats and press each lid down hard.",
+            "do": [
+              {
+                "set": [
+                  "oatsTinned",
+                  "mice_tinned"
+                ]
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "pantry"
+              },
+              {
+                "clock": 0.25
+              },
+              {
+                "focus": "mice"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "mice_sifted"
+                },
+                {
+                  "notFlag": "oatsTinned"
+                }
+              ]
+            },
+            "text": "Empty tins back here, with tight lids. Good for something a mouse wants.",
+            "tag": "chains_a"
+          },
+          {
+            "text": "Last year's. Save them for when fresh food runs out."
+          }
+        ]
       }
     },
     {
@@ -2483,6 +2626,127 @@
           "noEdge": true
         }
       ]
+    },
+    {
+      "id": "mice_gap",
+      "name": "Hole by the Baseboard",
+      "rect": [
+        300,
+        800,
+        160,
+        90
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "mice"
+          },
+          {
+            "flag": "mice_tinned"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "mice_plugged"
+            },
+            "text": "A flattened tin lid, tacked tight. Bigu sits in front of it sometimes, keeping it company."
+          },
+          {
+            "text": "Low on the wall, a hole the size of your thumb, worn smooth by small bodies. A draft comes through. So does everyone.",
+            "do": [
+              {
+                "set": "mice_found"
+              },
+              {
+                "focus": "mice"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "mice_plugged"
+            },
+            "text": "It's patched."
+          },
+          {
+            "if": {
+              "flag": "mice_tinned"
+            },
+            "text": "One of the tins had a dented lid you didn't use. You flatten it under your heel and tack it over the hole.",
+            "do": [
+              {
+                "set": "mice_plugged"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You patched the mouse hole. Bigu keeps it company.",
+                  "thread": "mice"
+                }
+              }
+            ]
+          },
+          {
+            "text": "Patch it with what? Something a mouse can't chew through by Tuesday."
+          }
+        ],
+        "use": [
+          {
+            "with": "clay_soil",
+            "if": {
+              "notFlag": "mice_plugged"
+            },
+            "text": "Clay, pressed in hard and smoothed with a wet thumb. When it dries, nothing small gets past.",
+            "do": [
+              {
+                "take": "clay_soil"
+              },
+              {
+                "set": "mice_plugged"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You patched the mouse hole. Bigu keeps it company.",
+                  "thread": "mice"
+                }
+              }
+            ]
+          },
+          {
+            "with": "straw",
+            "text": "They'd eat that, and then come through anyway."
+          },
+          {
+            "with": "dry_grass",
+            "text": "They'd eat that, and then come through anyway."
+          },
+          {
+            "with": "scraps",
+            "text": "They'd eat that, and then come through anyway."
+          },
+          {
+            "with": "leaves",
+            "text": "They'd eat that, and then come through anyway."
+          },
+          {
+            "with": "*",
+            "text": "Something hard, that won't chew. Clay. Or a flattened tin."
+          }
+        ],
+        "speak": "\"Not in here,\" you tell the hole. The hole has heard this before.",
+        "take": "It's a hole. It's very attached to the wall."
+      },
+      "tag": "chains_a"
     }
   ],
   "exits": [

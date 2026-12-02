@@ -1056,6 +1056,37 @@
         136,
         60
       ]
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_back"
+          },
+          {
+            "notFlag": [
+              "smoke_fixed",
+              "smoke_moved"
+            ]
+          }
+        ]
+      },
+      "brush": "birds",
+      "x": 790,
+      "y": 250,
+      "w": 140,
+      "h": 60,
+      "n": 4,
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "flag": "radio_ant"
+      },
+      "path": "M760 340 L940 330 L950 300",
+      "stroke": "#c87a40",
+      "width": 2,
+      "tag": "chains_d"
     }
   ],
   "hotspots": [
@@ -1069,17 +1100,41 @@
         260
       ],
       "actions": {
-        "look": {
-          "text": "You read the land. The pond sits where the water gathers. The garden faces south. The house tucks into the hill. The compost sits above the garden, so gravity helps the wheelbarrow. Somebody thought about this.",
-          "do": [
-            {
-              "skill": [
-                "read_land",
-                "site"
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "sunrise"
+                },
+                {
+                  "flag": "sun_notch"
+                },
+                {
+                  "notFlag": "sun_ridge"
+                }
               ]
-            }
-          ]
-        }
+            },
+            "text": "On the eastern ridge, one pale stone set on end, where no stone would stand by itself. From up there it could see the ring. The sun comes up behind it only twice a year, when day and night are even.",
+            "do": [
+              {
+                "set": "sun_ridge"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "You read the land. The pond sits where the water gathers. The garden faces south. The house tucks into the hill. The compost sits above the garden, so gravity helps the wheelbarrow. Somebody thought about this.",
+            "do": [
+              {
+                "skill": [
+                  "read_land",
+                  "site"
+                ]
+              }
+            ]
+          }
+        ]
       }
     },
     {
@@ -1652,8 +1707,51 @@
         90
       ],
       "actions": {
-        "look": "Green grass on the damp ditch bank.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "cellarlight"
+                },
+                {
+                  "notFlag": "cl_gotRush"
+                }
+              ]
+            },
+            "text": "Green grass on the damp ditch bank, and among it, round dark-green stems standing in clumps. Rush.",
+            "tag": "chains_b"
+          },
+          {
+            "text": "Green grass on the damp ditch bank."
+          }
+        ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "cellarlight"
+                },
+                {
+                  "notFlag": "cl_gotRush"
+                }
+              ]
+            },
+            "text": "Among the ditch grass: soft rush, round green stems. You split one with a thumbnail. The pith inside is white and spongy, like a wick waiting for a reason.",
+            "do": [
+              {
+                "give": "cl_rush"
+              },
+              {
+                "set": "cl_gotRush"
+              },
+              {
+                "focus": "cellarlight"
+              }
+            ],
+            "tag": "chains_b"
+          },
           {
             "if": {
               "has": "wet_grass"
@@ -1688,8 +1786,386 @@
         170
       ],
       "actions": {
-        "look": "A small cob house, the color of the hillside, under a shaggy living roof."
-      }
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_fixed",
+                    "smoke_wait"
+                  ]
+                }
+              ]
+            },
+            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Swifts pour out of the chimney at dusk, like smoke going the right way.",
+            "tag": "chains_a"
+          },
+          {
+            "text": "A small cob house, the color of the hillside, under a shaggy living roof."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "notFlag": [
+                    "smoke_fixed",
+                    "smoke_wait"
+                  ]
+                }
+              ]
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The swifts' nest, down in your chimney.",
+                  "options": [
+                    {
+                      "text": "Let them be. Cook at the fire circle until they fly.",
+                      "then": [
+                        {
+                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+                          "do": [
+                            {
+                              "set": "smoke_wait"
+                            },
+                            {
+                              "mark": "smoke_waitAt"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "You let the swifts finish growing up in your chimney.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
+                      "then": [
+                        {
+                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
+                          "do": [
+                            {
+                              "set": [
+                                "smoke_fixed",
+                                "smoke_moved"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "warmth": 1
+                              }
+                            },
+                            {
+                              "evo": 1
+                            },
+                            {
+                              "ripple": {
+                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_nest",
+                    "smoke_fixed"
+                  ]
+                }
+              ]
+            },
+            "text": "You can't reach the chimney cap from here. You'd have to see what's up there first.",
+            "tag": "chains_a"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "notFlag": [
+                    "smoke_fixed",
+                    "smoke_wait"
+                  ]
+                }
+              ]
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The swifts' nest, down in your chimney.",
+                  "options": [
+                    {
+                      "text": "Let them be. Cook at the fire circle until they fly.",
+                      "then": [
+                        {
+                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+                          "do": [
+                            {
+                              "set": "smoke_wait"
+                            },
+                            {
+                              "mark": "smoke_waitAt"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "You let the swifts finish growing up in your chimney.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
+                      "then": [
+                        {
+                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
+                          "do": [
+                            {
+                              "set": [
+                                "smoke_fixed",
+                                "smoke_moved"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "warmth": 1
+                              }
+                            },
+                            {
+                              "evo": 1
+                            },
+                            {
+                              "ripple": {
+                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_nest",
+                    "smoke_fixed"
+                  ]
+                }
+              ]
+            },
+            "text": "You can't reach the chimney cap from here. You'd have to see what's up there first.",
+            "tag": "chains_a"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "notFlag": [
+                    "smoke_fixed",
+                    "smoke_wait"
+                  ]
+                }
+              ]
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The swifts' nest, down in your chimney.",
+                  "options": [
+                    {
+                      "text": "Let them be. Cook at the fire circle until they fly.",
+                      "then": [
+                        {
+                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+                          "do": [
+                            {
+                              "set": "smoke_wait"
+                            },
+                            {
+                              "mark": "smoke_waitAt"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "You let the swifts finish growing up in your chimney.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
+                      "then": [
+                        {
+                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
+                          "do": [
+                            {
+                              "set": [
+                                "smoke_fixed",
+                                "smoke_moved"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "warmth": 1
+                              }
+                            },
+                            {
+                              "evo": 1
+                            },
+                            {
+                              "ripple": {
+                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                                "thread": "swifts"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_nest",
+                    "smoke_fixed"
+                  ]
+                }
+              ]
+            },
+            "text": "You can't reach the chimney cap from here. You'd have to see what's up there first.",
+            "tag": "chains_a"
+          }
+        ],
+        "use": [
+          {
+            "with": "radio_wire",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "Up the woodpile to the eave. You run the wire along the ridge to the chimney, tie it off, and drop the end down through the kitchen window to the screw marked ANT. The whole house is listening now.",
+            "do": [
+              {
+                "take": "radio_wire"
+              },
+              {
+                "set": "radio_ant"
+              },
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
+          }
+        ]
+      },
+      "_verbs_chains_a": [
+        "open",
+        "make",
+        "take"
+      ],
+      "_verbs_chains_d": [
+        "use"
+      ]
     },
     {
       "id": "northfield",
@@ -2436,6 +2912,134 @@
         }
       },
       "tag": "chains"
+    },
+    {
+      "id": "sun_stones",
+      "name": "Stones in the Grass",
+      "rect": [
+        860,
+        690,
+        140,
+        70
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "sunrise"
+          },
+          {
+            "flag": "sun_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "brush": "stones",
+          "area": [
+            866,
+            712,
+            128,
+            40
+          ],
+          "n": 7,
+          "color": "#a8a49c"
+        },
+        {
+          "rect": [
+            924,
+            690,
+            14,
+            34
+          ],
+          "fill": "#9a968e",
+          "r": 3
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "sun_done"
+            },
+            "text": "A line pressed into the grass, from the notch toward the house."
+          },
+          {
+            "if": {
+              "notFlag": "sun_ring"
+            },
+            "text": "Seven stones half sunk in the grass, set in a ring you'd only see from above. One stands taller than the rest, and has a notch cut in its top.",
+            "do": [
+              {
+                "set": "sun_ring"
+              },
+              {
+                "focus": "sunrise"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "sun_notch"
+            },
+            "text": "You crouch behind the tall stone and sight through the notch, the way you'd sight down an arrow. It frames the ridge to the east, and on the ridge, small and pale, one stone set on end.",
+            "do": [
+              {
+                "set": "sun_notch"
+              }
+            ]
+          },
+          {
+            "text": "The notch, and the pale stone on the ridge beyond it."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "sun_ridge"
+            },
+            "text": "You sit in the ring until morning. The sun comes up off to one side, gray and ordinary. You didn't know where to look yet.",
+            "do": [
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "sun_done"
+            },
+            "text": "You sit with your back to the tall stone all night. The cold comes, and the stars wheel over, and you don't sleep. At dawn the sun lifts exactly behind the pale stone on the ridge and pours through the notch, and a line of light runs across the ring, across the field, to the kitchen door. For a moment every ring there ever was is this ring, and everyone who ever sat up waiting is sitting here.",
+            "do": [
+              {
+                "set": "sun_done"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You kept the night in the stone ring and the equinox sun came through the notch.",
+                  "thread": "stones"
+                }
+              }
+            ]
+          },
+          {
+            "text": "The sun comes up a little north of the notch now. The stones don't mind."
+          }
+        ],
+        "take": "They've been here longer than the house. They stay.",
+        "listen": "Wind in the grass, going around the ring, as if it knew the way."
+      },
+      "tag": "chains_d"
     }
   ],
   "exits": [

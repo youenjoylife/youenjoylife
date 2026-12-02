@@ -2231,6 +2231,28 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendarDone"
+                }
+              ]
+            },
+            "text": "Six painted bands, Late Spring to First Frost. Beneath them, eight blank cards, each with one line written on it.",
+            "do": [
+              {
+                "set": "calendar_read"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "calendarDone"
             },
             "text": "Your year, card by card, readable at a glance."
@@ -2240,6 +2262,685 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendarDone"
+                }
+              ]
+            },
+            "text": "Six painted bands, and eight blank cards, each with one line on it. You read them before you pin anything.",
+            "do": [
+              {
+                "set": "calendar_read"
+              },
+              {
+                "focus": "calendar"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p1"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "gotSeedlings"
+                            },
+                            {
+                              "flag": "calendar_k1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>STARTING TOMATO SEEDS INDOORS: Late Spring, or before.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p1",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p2"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "tomatoesPlanted"
+                            },
+                            {
+                              "flag": "calendar_k2"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>TRANSPLANTING TOMATOES OUT: Early Summer, after the last frost.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p2",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p3"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "dry_cure"
+                            },
+                            {
+                              "flag": "calendar_k3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>STARTING A DRY CURE: when the cold comes.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p3",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p4"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "compost_turn"
+                            },
+                            {
+                              "flag": "calendar_k4"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>TURNING THE HOT PILE: every 5-7 days, while it's hot.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p4",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p5"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "potato_curing"
+                            },
+                            {
+                              "flag": "calendar_k5"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>CURING POTATOES: right after digging, 10-14 days, before the cellar.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p5",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p6"
+                        },
+                        {
+                          "any": [
+                            {
+                              "any": [
+                                {
+                                  "flag": "garlicPlanted"
+                                },
+                                {
+                                  "flag": "soilCool"
+                                }
+                              ]
+                            },
+                            {
+                              "flag": "calendar_k6"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>PLANTING GARLIC: mid-October, soil below 60°F.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p6",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p7"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "squash_onions"
+                            },
+                            {
+                              "flag": "calendar_k7"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>SQUASH AND ONIONS IN: before the hard freeze.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p7",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p8"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "winterFireLaid"
+                            },
+                            {
+                              "flag": "calendar_k8"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>LAYING THE WINTER FIRE: from Late Summer on, before the cold.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p8",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "calendar_p1"
+                        },
+                        {
+                          "flag": "calendar_p2"
+                        },
+                        {
+                          "flag": "calendar_p3"
+                        },
+                        {
+                          "flag": "calendar_p4"
+                        },
+                        {
+                          "flag": "calendar_p5"
+                        },
+                        {
+                          "flag": "calendar_p6"
+                        },
+                        {
+                          "flag": "calendar_p7"
+                        },
+                        {
+                          "flag": "calendar_p8"
+                        }
+                      ]
+                    },
+                    "text": "The last card goes up, each season leaning on the one before. So that's how it fits.",
+                    "do": [
+                      {
+                        "set": "calendarDone"
+                      },
+                      {
+                        "skill": "calendar"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "calendar_new"
+                    },
+                    "text": "The blank ones wait. Their lines say where to look."
+                  },
+                  {
+                    "text": "Nothing you've lived yet fits a blank card. Read their lines again."
+                  }
+                ]
+              },
+              {
+                "unset": "calendar_new"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "notFlag": "calendarDone"
+            },
+            "do": [
+              {
+                "focus": "calendar"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p1"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "gotSeedlings"
+                            },
+                            {
+                              "flag": "calendar_k1"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>STARTING TOMATO SEEDS INDOORS: Late Spring, or before.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p1",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p2"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "tomatoesPlanted"
+                            },
+                            {
+                              "flag": "calendar_k2"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>TRANSPLANTING TOMATOES OUT: Early Summer, after the last frost.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p2",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p3"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "dry_cure"
+                            },
+                            {
+                              "flag": "calendar_k3"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>STARTING A DRY CURE: when the cold comes.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p3",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p4"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "compost_turn"
+                            },
+                            {
+                              "flag": "calendar_k4"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>TURNING THE HOT PILE: every 5-7 days, while it's hot.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p4",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p5"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "potato_curing"
+                            },
+                            {
+                              "flag": "calendar_k5"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>CURING POTATOES: right after digging, 10-14 days, before the cellar.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p5",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p6"
+                        },
+                        {
+                          "any": [
+                            {
+                              "any": [
+                                {
+                                  "flag": "garlicPlanted"
+                                },
+                                {
+                                  "flag": "soilCool"
+                                }
+                              ]
+                            },
+                            {
+                              "flag": "calendar_k6"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>PLANTING GARLIC: mid-October, soil below 60°F.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p6",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p7"
+                        },
+                        {
+                          "any": [
+                            {
+                              "skill": "squash_onions"
+                            },
+                            {
+                              "flag": "calendar_k7"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>SQUASH AND ONIONS IN: before the hard freeze.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p7",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "notFlag": "calendar_p8"
+                        },
+                        {
+                          "any": [
+                            {
+                              "flag": "winterFireLaid"
+                            },
+                            {
+                              "flag": "calendar_k8"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "You pin a card: <b>LAYING THE WINTER FIRE: from Late Summer on, before the cold.</b>",
+                    "do": [
+                      {
+                        "set": [
+                          "calendar_p8",
+                          "calendar_new"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "calendar_p1"
+                        },
+                        {
+                          "flag": "calendar_p2"
+                        },
+                        {
+                          "flag": "calendar_p3"
+                        },
+                        {
+                          "flag": "calendar_p4"
+                        },
+                        {
+                          "flag": "calendar_p5"
+                        },
+                        {
+                          "flag": "calendar_p6"
+                        },
+                        {
+                          "flag": "calendar_p7"
+                        },
+                        {
+                          "flag": "calendar_p8"
+                        }
+                      ]
+                    },
+                    "text": "The last card goes up, each season leaning on the one before. So that's how it fits.",
+                    "do": [
+                      {
+                        "set": "calendarDone"
+                      },
+                      {
+                        "skill": "calendar"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "calendar_new"
+                    },
+                    "text": "The blank ones wait. Their lines say where to look."
+                  },
+                  {
+                    "text": "Nothing you've lived yet fits a blank card. Read their lines again."
+                  }
+                ]
+              },
+              {
+                "unset": "calendar_new"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "if": {
               "flag": "calendarDone"
@@ -2633,8 +3334,118 @@
         100
       ],
       "actions": {
-        "look": "Blank cards and a pot of pins.",
-        "take": "They stay with the chart. Use Make on the chart."
+        "look": [
+          {
+            "if": {
+              "notFlag": "calendarDone"
+            },
+            "text": "Eight cards. The blank ones each carry a line:",
+            "do": [
+              {
+                "set": "calendar_read"
+              },
+              {
+                "focus": "calendar"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p1"
+                    },
+                    "text": "<i>Seeds indoors. The old window in the garden remembers when.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p2"
+                    },
+                    "text": "<i>Tomatoes out. Ask the sky.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p3"
+                    },
+                    "text": "<i>The cures. The salt barrel in the butchery knows.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p4"
+                    },
+                    "text": "<i>Turning the pile. The hot bay's boards know.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p5"
+                    },
+                    "text": "<i>Curing potatoes. The dark corner of the garden shed.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p6"
+                    },
+                    "text": "<i>Garlic. Its own bed knows.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p7"
+                    },
+                    "text": "<i>Squash and onions in. The squash vines say.</i>"
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "calendar_p8"
+                    },
+                    "text": "<i>The winter fire. Look inside the woodbox.</i>"
+                  }
+                ]
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "text": "Blank cards and a pot of pins."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notFlag": "calendarDone"
+            },
+            "text": "They go up on the chart once you know where they belong. Use Make on the chart.",
+            "tag": "chains_c"
+          },
+          {
+            "text": "They stay with the chart. Use Make on the chart."
+          }
+        ]
       }
     },
     {

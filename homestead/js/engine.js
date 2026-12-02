@@ -671,7 +671,7 @@ function puzzleTick() {
       S.pz[p.id] = 'done'; if (S.focus === p.id) S.focus = null;
       S.counts.solved = (S.counts.solved || 0) + 1;
       say(`<span class="solved">✦ ${fill(p.title)}</span>${p.doneText ? ' <span class="dim">' + fill(p.doneText) + '</span>' : ''}`);
-      evolve(2, true); if (typeof sfx === 'function') sfx('skill');
+      evolve(1, true); if (typeof sfx === 'function') sfx('skill');
     } else if (p.fades && test(p.fades)) {
       S.pz[p.id] = 'faded'; if (S.focus === p.id) S.focus = null;
       say(`<span class="dim">${fill(p.fadeText || 'The year has moved on from ' + p.title.toLowerCase() + '. It goes back to being the land.')}</span>`);

@@ -1206,6 +1206,28 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "mycelium"
+                },
+                {
+                  "notHas": "mushroom"
+                }
+              ]
+            },
+            "text": "You pick one by the base, carefully, and turn it over. Gills packed like the pages of a closed book. You don't know its name. You don't eat what you can't name.",
+            "do": [
+              {
+                "give": "mushroom"
+              },
+              {
+                "focus": "mycelium"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
               "has": "mushroom"
             },
             "text": "You've got one."
@@ -1269,6 +1291,34 @@
                   "phase": "Early Fall"
                 },
                 {
+                  "flag": "deer_scented"
+                },
+                {
+                  "notFlag": [
+                    "deer_set",
+                    "deerDown"
+                  ]
+                }
+              ]
+            },
+            "text": "Before dawn you circle wide and come up from below the trail, the breeze cold in your face, and sit against a pine. Still. Light comes. He steps out onto the trail and stops, broadside, close, calm, not knowing you're there.",
+            "do": [
+              {
+                "set": "deer_set"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
                   "notFlag": "deerDown"
                 }
               ]
@@ -1303,54 +1353,79 @@
           },
           {
             "with": "bow",
-            "text": "",
+            "if": {
+              "all": [
+                {
+                  "flag": "deer_set"
+                },
+                {
+                  "notFlag": "deerDown"
+                }
+              ]
+            },
+            "text": "You breathe out, and release. A clean shot. The buck runs a short way and lies down in the grass. You and {friend} stand there a long moment in thanks before you go to him.",
             "do": [
               {
-                "choice": {
-                  "prompt": "The buck is broadside, calm, close. Your arrow is nocked.",
-                  "options": [
-                    {
-                      "text": "Wait for the clean, close, broadside shot, then draw and release smoothly.",
-                      "then": [
-                        {
-                          "text": "You breathe out, and release. A clean shot. The buck runs a short way and lies down in the grass. You and {friend} stand there a long moment in thanks before you go to him.",
-                          "do": [
-                            {
-                              "set": [
-                                "deerDown",
-                                "carcassDeer"
-                              ]
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "hunt"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "He's walking away. Shoot now before he's gone.",
-                      "then": [
-                        {
-                          "text": "You lower the bow. A shot at a walking-away deer risks wounding it. That's the one thing you won't do. He'll be back tomorrow at dawn.",
-                          "do": [
-                            {
-                              "skill": "hunt"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "set": [
+                  "deerDown",
+                  "carcassDeer"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hunt"
               }
-            ]
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "bow",
+            "if": {
+              "notFlag": "deerDown"
+            },
+            "text": "He's quartering away, head down, walking. You draw, and the bow creaks, and the breeze is at your back. His head comes up. His nose. He's gone into the trees without hurrying. Deer pass here every dusk and dawn. He'll be back, if you come at him the way the wind goes.",
+            "do": [
+              {
+                "set": "deer_scented"
+              },
+              {
+                "skill": "hunt"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_d"
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "flag": "deer_scented"
+                },
+                {
+                  "notFlag": [
+                    "deer_set",
+                    "deerDown"
+                  ]
+                }
+              ]
+            },
+            "text": "You wait on the downwind side until dawn. He steps out and stops, broadside, close.",
+            "do": [
+              {
+                "set": "deer_set"
+              }
+            ],
+            "tag": "chains_d"
+          },
           {
             "text": "You wait at the tree line until dusk. Mule deer drift down the draw, a bite here, a bite there, every night. Leave one gap in the garden fence and they'll find it the first night.",
             "do": [

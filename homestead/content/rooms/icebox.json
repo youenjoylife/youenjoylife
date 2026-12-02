@@ -1580,6 +1580,31 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "icebox_stored"
+                },
+                {
+                  "notFlag": "icebox_kept"
+                },
+                {
+                  "elapsed": [
+                    "icebox_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "The jugs have gone warm as the room. The edges of what you left are softening. The cold was only ever on loan.",
+            "do": [
+              {
+                "set": "icebox_warm"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
               "flag": "iceCold"
             },
             "text": "Straw and jugs of cold spring water. A cold box: butter and milk keep cool a day or two."
@@ -1595,6 +1620,34 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "iceClean"
+                },
+                {
+                  "notFlag": "iceCold"
+                },
+                {
+                  "notFlag": "icebox_straw"
+                },
+                {
+                  "has": "spring_water"
+                }
+              ]
+            },
+            "text": "The jugs sweat. By noon the shelves are warm again; the cold leaks out through walls the motor used to fight for. It needs a coat.",
+            "do": [
+              {
+                "set": "icebox_leak"
+              },
+              {
+                "focus": "icebox"
+              }
+            ],
+            "tag": "chains_b"
+          },
           {
             "if": {
               "flag": "iceCold"
@@ -1637,6 +1690,178 @@
           }
         ],
         "use": [
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "iceClean"
+                },
+                {
+                  "notFlag": "iceCold"
+                },
+                {
+                  "notFlag": "icebox_straw"
+                }
+              ]
+            },
+            "text": "The jugs sweat. By noon the shelves are warm again; the cold leaks out through walls the motor used to fight for. It needs a coat.",
+            "do": [
+              {
+                "set": "icebox_leak"
+              },
+              {
+                "focus": "icebox"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "flag": "iceClean"
+                },
+                {
+                  "notFlag": "icebox_straw"
+                }
+              ]
+            },
+            "text": "Straw packed into the door bins, along the walls, under the shelves. A coat for a box that never needed one.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "icebox_straw"
+              },
+              {
+                "focus": "icebox"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Clean it first. It smells like August.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "flag": "iceCold"
+                },
+                {
+                  "notFlag": "icebox_stored"
+                }
+              ]
+            },
+            "text": "Wrapped in a damp cloth, onto the coldest shelf. The door shut, quickly.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": [
+                  "icebox_stored",
+                  "icebox_butter"
+                ]
+              },
+              {
+                "mark": "icebox_at"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "iceCold"
+                },
+                {
+                  "notFlag": "icebox_stored"
+                }
+              ]
+            },
+            "text": "Wrapped in a damp cloth, onto the coldest shelf. The door shut, quickly.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": [
+                  "icebox_stored",
+                  "icebox_cheese"
+                ]
+              },
+              {
+                "mark": "icebox_at"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_stored"
+                },
+                {
+                  "notFlag": "icebox_warm"
+                },
+                {
+                  "notFlag": "icebox_kept"
+                }
+              ]
+            },
+            "text": "Still cold in there. Open it as little as you can. Tomorrow.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "flag": "icebox_warm"
+            },
+            "text": "Out with the warm jugs, in with cold spring water. The shelf is cold again under your palm. Swapped every day, it holds. Cold isn't a thing you have. It's a thing you keep bringing.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "icebox_kept"
+              },
+              {
+                "unset": "icebox_warm"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "The dead fridge became a cold box, and you kept bringing it the cold.",
+                  "thread": "cold"
+                }
+              }
+            ],
+            "tag": "chains_b"
+          },
           {
             "with": "spring_water",
             "if": {
@@ -1690,8 +1915,119 @@
               }
             ]
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_stored"
+                },
+                {
+                  "notFlag": "icebox_kept"
+                },
+                {
+                  "elapsed": [
+                    "icebox_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "The jugs have gone warm as the room. The edges of what you left are softening. The cold was only ever on loan.",
+            "do": [
+              {
+                "set": "icebox_warm"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_stored"
+                },
+                {
+                  "notFlag": "icebox_kept"
+                }
+              ]
+            },
+            "text": "Still cold. You shut it fast.",
+            "tag": "chains_b"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_butter"
+                },
+                {
+                  "flag": "icebox_kept"
+                }
+              ]
+            },
+            "text": "Butter, firm and cold, out of the dark.",
+            "do": [
+              {
+                "give": "butter"
+              },
+              {
+                "unset": [
+                  "icebox_stored",
+                  "icebox_butter"
+                ]
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_cheese"
+                },
+                {
+                  "flag": "icebox_kept"
+                }
+              ]
+            },
+            "text": "The wheel, cool to the touch.",
+            "do": [
+              {
+                "give": "cheese"
+              },
+              {
+                "unset": [
+                  "icebox_stored",
+                  "icebox_cheese"
+                ]
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "icebox_stored"
+                },
+                {
+                  "notFlag": "icebox_kept"
+                }
+              ]
+            },
+            "text": "Leave it a day. See if the cold holds.",
+            "tag": "chains_b"
+          }
         ]
-      }
+      },
+      "_verbs_chains_b": [
+        "open",
+        "take"
+      ]
     },
     {
       "id": "cord",
@@ -1705,7 +2041,33 @@
       "actions": {
         "look": "The plug, on the floor.",
         "use": "You plug it in. Nothing. You still had to try.",
-        "take": "You coil the cord neatly. Respect for the dead."
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_gotWire"
+                }
+              ]
+            },
+            "text": "You cut the plug off and slit the cord with your knife. Inside, bright copper, a long coil of it. The dead machine has something to give after all.",
+            "do": [
+              {
+                "give": "radio_wire"
+              },
+              {
+                "set": "radio_gotWire"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "You coil the cord neatly. Respect for the dead."
+          }
+        ]
       },
       "art": [
         {

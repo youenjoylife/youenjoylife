@@ -480,6 +480,45 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "pz": "bramble"
+                },
+                {
+                  "notFlag": "bramble_seen"
+                }
+              ]
+            },
+            "text": "Bramble stands spraddled, sides round and tight as a drum, apple pulp on her lips. Her udder is hard and hot. She's been in the windfalls, and nobody milked her this morning.",
+            "do": [
+              {
+                "set": "bramble_seen"
+              },
+              {
+                "focus": "bramble"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bramble"
+                },
+                {
+                  "flag": [
+                    "bramble_walked",
+                    "bramble_milked"
+                  ]
+                }
+              ]
+            },
+            "text": "Bramble, easier now, chewing, a little embarrassed about all of it.",
+            "tag": "chains_b"
+          },
+          {
             "tag": "pickups2",
             "if": {
               "flag": "goatsOut"
@@ -503,6 +542,20 @@
           "Two Nubian does in milk, horns on, long ears hanging past their jaws: Juniper, white and dignified, and Bramble, tan and suspicious. Their udders are full. They expect to be milked morning and evening, and they will tell you about it if you're late."
         ],
         "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bramble"
+                },
+                {
+                  "notFlag": "bramble_gate"
+                }
+              ]
+            },
+            "text": "\"Where've you been?\" Bramble burps apple at you. That's an answer.",
+            "tag": "chains_b"
+          },
           {
             "if": {
               "notFlag": "goatHello"
@@ -546,6 +599,110 @@
               }
             ]
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_walked"
+                }
+              ]
+            },
+            "text": "You walk her slow circles round the paddock. Ten. Twenty. Then a belch, long and loud, and she looks at you as if it was your fault. Her sides soften.",
+            "do": [
+              {
+                "set": "bramble_walked"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bramble"
+                },
+                {
+                  "flag": "bramble_seen"
+                }
+              ]
+            },
+            "text": "She's walked enough. She'd like to lie down now, thank you.",
+            "tag": "chains_b"
+          }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                }
+              ]
+            },
+            "text": "You need the milk pail. It hangs by the stand.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                }
+              ]
+            },
+            "text": "You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
+            "do": [
+              {
+                "set": "bramble_milked"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          }
         ]
       },
       "if": {
@@ -557,7 +714,11 @@
             "notFlag": "goatsOut"
           }
         ]
-      }
+      },
+      "_verbs_chains_b": [
+        "make",
+        "use"
+      ]
     },
     {
       "tag": "ripples",
@@ -929,6 +1090,93 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "cellarlight"
+                },
+                {
+                  "notFlag": "cl_noeggs"
+                }
+              ]
+            },
+            "text": "The nest boxes are empty. Three days now. Short days; they count the daylight, and they've stopped counting.",
+            "do": [
+              {
+                "set": "cl_noeggs"
+              },
+              {
+                "focus": "cellarlight"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "cl_lit"
+                },
+                {
+                  "notFlag": "cl_eggs"
+                },
+                {
+                  "elapsed": [
+                    "cl_litAt",
+                    2
+                  ]
+                },
+                {
+                  "notHas": "eggs"
+                }
+              ]
+            },
+            "text": "An egg in the straw, still warm. Then, under it, another. They're counting again.",
+            "do": [
+              {
+                "give": "eggs"
+              },
+              {
+                "mark": "eggsAt"
+              },
+              {
+                "set": "cl_eggs"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "In the short days you gave the hens an hour of light, and they laid again.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "cellarlight"
+                },
+                {
+                  "flag": "cl_noeggs"
+                },
+                {
+                  "notFlag": "cl_eggs"
+                },
+                {
+                  "notHas": "eggs"
+                }
+              ]
+            },
+            "text": "Still nothing. They're waiting for light. Give it a few days.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
               "has": "eggs"
             },
             "text": "You already have a basket of eggs."
@@ -988,13 +1236,42 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "cl_rushlight",
+            "if": {
+              "notFlag": "cl_lit"
+            },
+            "text": "A rushlight in a tin holder on the coop wall, lit an hour before dawn. The hens wake into it, muttering, and get on with their day a little early.",
+            "do": [
+              {
+                "set": "cl_lit"
+              },
+              {
+                "mark": "cl_litAt"
+              },
+              {
+                "focus": "cellarlight"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "cl_rushlight",
+            "text": "It's burning there already, every dawn.",
+            "tag": "chains_b"
+          }
         ]
       },
       "anim": {
         "type": "door",
         "hinge": "left",
         "inside": "dark"
-      }
+      },
+      "_verbs_chains_b": [
+        "use"
+      ]
     },
     {
       "id": "crib",
@@ -1519,17 +1796,41 @@
         40
       ],
       "actions": {
-        "look": {
-          "text": "On the beam, in faded green: THE LAND DOESN'T RESPOND TO CONTROL. IT RESPONDS TO RELATIONSHIP. Pinned behind it, a folded page.",
-          "do": [
-            {
-              "skill": [
-                "t_relationship",
-                "page_control"
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "myc_loupe"
+                },
+                {
+                  "notFlag": "myc_beam"
+                }
               ]
-            }
-          ]
-        }
+            },
+            "text": "Under the painted words, carved as fine as hair: the same branching. It runs the length of the beam, down the post, into the dirt floor, and out under the door toward the garden. The words on top are the part anyone can read.",
+            "do": [
+              {
+                "set": "myc_beam"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "On the beam, in faded green: THE LAND DOESN'T RESPOND TO CONTROL. IT RESPONDS TO RELATIONSHIP. Pinned behind it, a folded page.",
+            "do": [
+              {
+                "skill": [
+                  "t_relationship",
+                  "page_control"
+                ]
+              }
+            ]
+          }
+        ]
       },
       "art": [
         {

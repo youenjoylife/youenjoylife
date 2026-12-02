@@ -1369,6 +1369,55 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "squash_curing"
+                },
+                {
+                  "elapsed": [
+                    "squash_at",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "Squash under the glass. The skins have gone hard and dull. A thumbnail doesn't mark them now.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "flag": "squash_curing"
+            },
+            "text": "Squash under the glass, curing in the heat. Not yet.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k1"
+                },
+                {
+                  "notFlag": "calendar_p1"
+                }
+              ]
+            },
+            "text": "Scratched into the frame's wood, under the glass: SEEDS IN, FEBRUARY TO APRIL.",
+            "do": [
+              {
+                "set": "calendar_k1"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "notFlag": "gotSeedlings"
             },
             "text": "An old window for a lid, trapping the sun. Inside, Yoshua's tomato seedlings, crowded and leggy, roots pressing at the cells."
@@ -1412,6 +1461,41 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "squash_curing"
+                },
+                {
+                  "elapsed": [
+                    "squash_at",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "Ten days and more under the glass. You take the cured squash out, skins like wood.",
+            "do": [
+              {
+                "unset": "squash_curing"
+              },
+              {
+                "set": "squash_cured"
+              },
+              {
+                "give": "squash"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "flag": "squash_curing"
+            },
+            "text": "Not yet. 10 to 14 days.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "gotSeedlings"
             },
             "text": "Nothing left inside."
@@ -1433,12 +1517,57 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "thermometer",
+            "text": "Noon, under the old window: 84°F. Hot as a summer attic.",
+            "do": [
+              {
+                "set": "squash_hot"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "notFlag": "squash_cured"
+            },
+            "text": "Squash under the glass, not touching, the lid down against the night. 80 to 85°F for 10 to 14 days, and the skins will harden.",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "set": "squash_curing"
+              },
+              {
+                "mark": "squash_at"
+              },
+              {
+                "focus": "squash"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "flag": "squash_cured"
+            },
+            "text": "These are cured already. The cellar shelf.",
+            "tag": "chains_c"
+          }
         ]
       },
       "anim": {
         "type": "lid",
         "inside": "dark"
-      }
+      },
+      "_verbs_chains_c": [
+        "use"
+      ]
     },
     {
       "id": "shelf",
@@ -1687,61 +1816,48 @@
         ],
         "use": [
           {
-            "with": "bumped",
-            "text": "",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "How do you harden them off?",
-                  "options": [
-                    {
-                      "text": "A little longer outside each day, and back under cover at night.",
-                      "then": [
-                        {
-                          "text": "Out for a while, then in. Each day a little longer.",
-                          "do": [
-                            {
-                              "take": "bumped"
-                            },
-                            {
-                              "set": "hardening"
-                            },
-                            {
-                              "mark": "hardenStart"
-                            },
-                            {
-                              "clock": 0.5
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Just leave them out day and night from the start. Tough love.",
-                      "then": [
-                        {
-                          "text": "By evening, scorched leaves and limp stems. Plants that have only known shelter can't take full sun and wind at once. Days lost. Start again, a little at a time.",
-                          "do": [
-                            {
-                              "clock": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
             "with": "seedlings",
             "text": "Still crowded. Bump them up into bigger pots first."
+          },
+          {
+            "with": "bumped",
+            "if": {
+              "flag": "cc_shade"
+            },
+            "text": "Out for a few hours in the shade, then in. Each day a little more sun.",
+            "do": [
+              {
+                "take": "bumped"
+              },
+              {
+                "set": "hardening"
+              },
+              {
+                "mark": "hardenStart"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "bumped",
+            "text": "You set them out on the table in full sun and leave them to it. By evening, scorched leaves and limp stems. They've only ever known glass. The first day wants shade.",
+            "do": [
+              {
+                "set": "cc_scorched"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              }
+            ],
+            "tag": "chains_c"
           }
         ],
         "take": [
@@ -1781,8 +1897,29 @@
           {
             "text": "Nothing on the table."
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "cc_shade"
+            },
+            "text": "It's in the shade already.",
+            "tag": "chains_c"
+          },
+          {
+            "text": "You drag the table into the shed's shadow, for the first days.",
+            "do": [
+              {
+                "set": "cc_shade"
+              }
+            ],
+            "tag": "chains_c"
+          }
         ]
-      }
+      },
+      "_verbs_chains_c": [
+        "make"
+      ]
     },
     {
       "id": "beds",
@@ -1795,6 +1932,20 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "myc_beam"
+                },
+                {
+                  "notFlag": "myc_done"
+                }
+              ]
+            },
+            "text": "Somewhere under these beds, the lines from the beam arrive. You'd have to be very small to see them.",
+            "tag": "chains_d"
+          },
           {
             "if": {
               "all": [
@@ -1838,6 +1989,107 @@
           }
         ],
         "use": [
+          {
+            "with": "hardened",
+            "if": {
+              "all": [
+                {
+                  "before": "Early Summer"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "cc_dawnCold"
+                    },
+                    {
+                      "flag": "cc_frostOnce"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The thermometer said 31 at dawn. They wait in their pots a while longer.",
+            "tag": "chains_c"
+          },
+          {
+            "with": "hardened",
+            "if": {
+              "before": "Early Summer"
+            },
+            "text": "You set them in one by one. Snow still on the north faces of the hills.",
+            "do": [
+              {
+                "set": "cc_frostOnce"
+              },
+              {
+                "die": "frost_tomatoes"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "hailcloth",
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "notFlag": "hailwatch_hoops"
+                },
+                {
+                  "notFlag": "hailCover"
+                }
+              ]
+            },
+            "text": "You drape it straight over the plants. It sags onto the leaves. Hail would beat it right through into them. The wire hoops on the roll are rusted to flakes. The cloth needs something to stand on.",
+            "do": [
+              {
+                "set": "hailwatch_flat"
+              },
+              {
+                "focus": "hailwatch"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "hailwatch_willow",
+            "text": "You push each whip deep into the bed's edge and bend it over to the other side. Hoops, a forearm above the tallest leaf.",
+            "do": [
+              {
+                "take": "hailwatch_willow"
+              },
+              {
+                "set": "hailwatch_hoops"
+              },
+              {
+                "focus": "hailwatch"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "thermometer",
+            "if": {
+              "before": "Early Summer"
+            },
+            "text": "At dawn the soil reads 31°F. Frost country, still.",
+            "do": [
+              {
+                "set": "cc_dawnCold"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "thermometer",
+            "text": "Warm soil, and the nights holding. Tomato weather.",
+            "tag": "chains_c"
+          },
           {
             "with": "bean_few",
             "if": {
@@ -1927,43 +2179,6 @@
                 "skill": "raw_manure"
               }
             ]
-          },
-          {
-            "with": "hardened",
-            "if": {
-              "before": "Early Summer"
-            },
-            "do": [
-              {
-                "choice": {
-                  "prompt": "Plant the tomatoes now?",
-                  "options": [
-                    {
-                      "text": "Plant them now. They're ready.",
-                      "then": [
-                        {
-                          "text": "",
-                          "do": [
-                            {
-                              "die": "frost_tomatoes"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Wait until the last frost has passed.",
-                      "then": [
-                        {
-                          "text": "You set them back in their pots. Late spring nights here can still freeze. A few more weeks."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "text": "You kneel at the bed with the first tomato in your hand. {Friend} looks up at the hills, where there's still snow on the north faces. \"Is it time?\""
           },
           {
             "with": "hardened",
@@ -2223,6 +2438,31 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k6"
+                },
+                {
+                  "notFlag": "calendar_p6"
+                }
+              ]
+            },
+            "text": "Yoshua's stake reads GARLIC. On the back, small: OCT 15. SOIL UNDER 60.",
+            "do": [
+              {
+                "set": "calendar_k6"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "garlicPlanted"
             },
             "text": "Garlic tucked in. Next summer is already underground."
@@ -2232,6 +2472,43 @@
           }
         ],
         "use": [
+          {
+            "with": "garlic",
+            "if": {
+              "all": [
+                {
+                  "before": "Early Fall"
+                },
+                {
+                  "flag": "soilWarmSeen"
+                }
+              ]
+            },
+            "text": "The thermometer said 71. Garlic waits for cold ground.",
+            "tag": "chains_c"
+          },
+          {
+            "with": "garlic",
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "You kneel with the braid. The soil is summer-warm under your hand. You plant anyway. In a week the cloves sprout, sulk and wither. That braid is gone. Garlic waits for soil below 60°F.",
+            "do": [
+              {
+                "take": "garlic"
+              },
+              {
+                "set": "garlicLost"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "garlic"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "with": "thermometer",
             "if": {
@@ -2256,112 +2533,47 @@
           {
             "with": "garlic",
             "if": {
-              "before": "Early Fall"
-            },
-            "text": "You kneel with the braid. The soil is warm under your hand, still summer-warm.",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "Plant the garlic now?",
-                  "options": [
-                    {
-                      "text": "Plant it now.",
-                      "then": [
-                        {
-                          "text": "Planted warm, the cloves sprout, sulk and wither. That braid is gone. Garlic goes in mid-October, after the soil cools below 60°F.",
-                          "do": [
-                            {
-                              "take": "garlic"
-                            },
-                            {
-                              "set": "garlicLost"
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "garlic"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Wait until the soil cools.",
-                      "then": [
-                        {
-                          "text": "You hang the braid back up. Garlic waits for cold ground."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
-            "with": "garlic",
-            "if": {
               "notFlag": "soilCool"
             },
             "text": "{Friend}: \"Check the soil first. Below 60°F.\" The compost thermometer will do."
           },
           {
             "with": "garlic",
-            "text": "",
+            "if": {
+              "flag": "cc_notched"
+            },
+            "text": "Clove by clove, pointy end up, as deep and as far apart as the stake's notches. Next summer is in the ground.",
             "do": [
               {
-                "choice": {
-                  "prompt": "How deep, and how far apart?",
-                  "options": [
-                    {
-                      "text": "Two to three inches deep, about six inches apart, pointy end up.",
-                      "then": [
-                        {
-                          "text": "You and {friend} plant clove by clove, two to three inches deep, about six inches apart. Next summer is in the ground.",
-                          "do": [
-                            {
-                              "take": "garlic"
-                            },
-                            {
-                              "set": "garlicPlanted"
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "garlic"
-                            },
-                            {
-                              "meter": {
-                                "food": 1,
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Just under the surface, cloves touching. Save space.",
-                      "then": [
-                        {
-                          "text": "{Friend} frowns. \"Too shallow, too crowded. Frost will heave them.\" You pull them back up."
-                        }
-                      ]
-                    },
-                    {
-                      "text": "A foot deep, so they stay warm.",
-                      "then": [
-                        {
-                          "text": "\"They'll never come up,\" says {friend}. \"Two to three inches, about six apart.\""
-                        }
-                      ]
-                    }
-                  ]
+                "take": "garlic"
+              },
+              {
+                "set": "garlicPlanted"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "garlic"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
                 }
               }
-            ]
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "garlic",
+            "text": "You press the cloves in just under the surface, close as teeth. Then you stop. Frost heaves shallow garlic right out of the ground. You pull them back up. Yoshua's stake is notched, all the way down.",
+            "do": [
+              {
+                "set": "cc_shallow"
+              }
+            ],
+            "tag": "chains_c"
           }
         ],
         "make": "Bring seed garlic in mid-October, once the soil is below 60°F."
@@ -2491,6 +2703,31 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k7"
+                },
+                {
+                  "notFlag": "calendar_p7"
+                }
+              ]
+            },
+            "text": "A wooden label among the vines: ALL IN BEFORE THE KILLING FROST. OCT 5-15.",
+            "do": [
+              {
+                "set": "calendar_k7"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "squashIn"
             },
             "text": "Frost-blackened vines."
@@ -2506,6 +2743,37 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "squashIn"
+                },
+                {
+                  "phase": "Early Fall"
+                }
+              ]
+            },
+            "text": "You cut the squash, a short stem on each, before the hard freeze. The skins still dent under a thumbnail.",
+            "do": [
+              {
+                "set": "squashIn"
+              },
+              {
+                "give": "squash"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "squash_onions"
+              },
+              {
+                "focus": "squash"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "if": {
               "flag": "squashIn"
@@ -2553,6 +2821,31 @@
             "if": {
               "all": [
                 {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k5"
+                },
+                {
+                  "notFlag": "calendar_p5"
+                }
+              ]
+            },
+            "text": "Chalked on the door frame: POTATOES. 10-14 DAYS. WARM, DARK. THEN THE CELLAR.",
+            "do": [
+              {
+                "set": "calendar_k5"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "curing"
                 },
                 {
@@ -2593,54 +2886,6 @@
         ],
         "use": [
           {
-            "with": "potatoes",
-            "text": "",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "How do you get the potatoes ready to keep?",
-                  "options": [
-                    {
-                      "text": "Wash them clean in the rain barrel first, so they store nicely.",
-                      "then": [
-                        {
-                          "text": "You scrub each one shiny and store them away.",
-                          "do": [
-                            {
-                              "take": "potatoes"
-                            },
-                            {
-                              "die": "potato_mush"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Brush off the loose soil (don't wash), and spread them in a single layer here in the warm, humid dark.",
-                      "then": [
-                        {
-                          "text": "Brushed, not washed, one layer deep. Now 10 to 14 days in the warm dark, 65 to 75°F, before somewhere cool.",
-                          "do": [
-                            {
-                              "take": "potatoes"
-                            },
-                            {
-                              "set": "curing"
-                            },
-                            {
-                              "mark": "cureStart"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ]
-          },
-          {
             "with": "onions",
             "text": "You lay the onions out in the shade where the air moves, two or three weeks, until the necks are dry and the skins rustle. Then you braid them.",
             "do": [
@@ -2654,6 +2899,30 @@
                 "mark": "onionStart"
               }
             ]
+          },
+          {
+            "with": "potatoes",
+            "text": "You brush off the loose soil, no washing, and spread them one layer deep in the warm, humid dark. Now 10 to 14 days at 65 to 75°F, before somewhere cool.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "set": "curing"
+              },
+              {
+                "mark": "cureStart"
+              },
+              {
+                "focus": "squash"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "with": "squash",
+            "text": "Too cool and airy here for squash. Squash wants hotter: 80 to 85°F.",
+            "tag": "chains_c"
           }
         ],
         "take": [
@@ -2782,6 +3051,25 @@
         "look": "A rain barrel. In this dry country, every drop gets decided on.",
         "use": [
           {
+            "with": "potatoes",
+            "text": "You scrub each potato shiny in the rain barrel and stack them to dry.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "die": "potato_mush"
+              },
+              {
+                "set": "curing"
+              },
+              {
+                "mark": "cureStart"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
             "with": "water_bucket",
             "text": "Your bucket's already full. You pour it back into the barrel; nothing wasted.",
             "do": [
@@ -2842,6 +3130,48 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hailWarned"
+                },
+                {
+                  "notFlag": "hailDone"
+                },
+                {
+                  "notFlag": "hailCover"
+                }
+              ]
+            },
+            "text": "Green-black under the anvil. The crows have stopped talking. Minutes, not hours.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k2"
+                },
+                {
+                  "notFlag": "calendar_p2"
+                }
+              ]
+            },
+            "text": "Snow still on the north faces. Last frost comes mid-May here, and can sneak into June. June 1st is a safe bet.",
+            "do": [
+              {
+                "set": "calendar_k2"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "if": {
               "phase": "High Summer"
@@ -3165,14 +3495,42 @@
         60
       ],
       "actions": {
-        "look": {
-          "text": "Carved down the garlic stake: OBSERVATION IS THE HIGHEST SKILL ON A HOMESTEAD.",
-          "do": [
-            {
-              "skill": "t_observation"
-            }
-          ]
-        },
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "cc_notched"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "cc_shallow"
+                    },
+                    {
+                      "phase": "Early Fall"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Notches down the stake: two, three, a gap, then six. Inches. How deep, and how far apart.",
+            "do": [
+              {
+                "set": "cc_notched"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "text": "Carved down the garlic stake: OBSERVATION IS THE HIGHEST SKILL ON A HOMESTEAD.",
+            "do": [
+              {
+                "skill": "t_observation"
+              }
+            ]
+          }
+        ],
         "stay": [
           {
             "if": {

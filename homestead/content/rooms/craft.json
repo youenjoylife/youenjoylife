@@ -2158,6 +2158,82 @@
       "r": 80,
       "dir": -1,
       "detail2": 1
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "rug"
+          },
+          {
+            "flag": "rug_bag"
+          }
+        ]
+      },
+      "ellipse": [
+        1465,
+        540,
+        48,
+        70
+      ],
+      "fill": "#8a7a68",
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "rug"
+          },
+          {
+            "flag": "rug_bag"
+          }
+        ]
+      },
+      "path": "M1430 478 Q1465 450 1500 478",
+      "stroke": "#5a4a3a",
+      "width": 5,
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "rug"
+          },
+          {
+            "flag": "rug_bag"
+          }
+        ]
+      },
+      "ellipse": [
+        1450,
+        520,
+        18,
+        12
+      ],
+      "fill": "#a85a4a",
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "rug"
+          },
+          {
+            "flag": "rug_bag"
+          }
+        ]
+      },
+      "ellipse": [
+        1480,
+        560,
+        16,
+        10
+      ],
+      "fill": "#5a7aa8",
+      "tag": "chains_a"
     }
   ],
   "hotspots": [
@@ -2173,6 +2249,11 @@
       "actions": {
         "look": "A frame for stretching a hide, and a dull fleshing blade.",
         "use": [
+          {
+            "with": "rug_rags",
+            "text": "That frame is for stretching hides. Rags want braiding.",
+            "tag": "chains_a"
+          },
           {
             "with": "hide",
             "text": "You lace the hide in and flesh it clean of every scrap of fat and membrane, {friend} spelling you. It dries tight as a drum. A rug for the cold floor.",
@@ -2206,6 +2287,36 @@
       "actions": {
         "look": "Bare earthen floor, cold underfoot in winter.",
         "use": [
+          {
+            "with": "rug_rags",
+            "text": "Loose rags on the floor are just a mess. Braid them first, and stitch the braid.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "rug_braided",
+            "text": "Down by the stove, coiled like a sleeping cat. The floor stops stealing your warmth.",
+            "do": [
+              {
+                "take": "rug_braided"
+              },
+              {
+                "set": "rug_laid"
+              },
+              {
+                "meter": {
+                  "warmth": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You braided a rug from worn clothes.",
+                  "thread": "rug"
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
           {
             "with": "rug",
             "text": "The rug goes by the cookstove. The floor stops stealing your warmth.",
@@ -2294,6 +2405,19 @@
         "look": "A dye pot on a little stove, pale wool beside it.",
         "use": [
           {
+            "with": "soap_pot",
+            "text": "You light the dye pot's little stove, low, and set the soap over it. You stir, and stir. Slowly it thickens, until a drizzle off the spoon sits on the surface a moment before it sinks. Trace.",
+            "do": [
+              {
+                "swap": [
+                  "soap_pot",
+                  "soap_traced"
+                ]
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
             "with": "cured_onions",
             "text": "You simmer the papery onion skins in water. The water turns gold, then rust. In goes the wool, mordanted first with alum so the color holds. It comes out the color of the hills in early fall. {Friend} insists on a scarf.",
             "do": [
@@ -2327,6 +2451,54 @@
         "make": [
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "soap_done"
+                },
+                {
+                  "has": [
+                    "lye_water",
+                    "tallow"
+                  ]
+                }
+              ]
+            },
+            "text": "Gloves on, slowly, away from your face. Lye water into the tallow, and stir. And stir. Twenty minutes, and it's still thin as milk, a cold skin of fat floating up. It won't come together.",
+            "do": [
+              {
+                "take": "lye_water"
+              },
+              {
+                "take": "tallow"
+              },
+              {
+                "give": "soap_pot"
+              },
+              {
+                "set": "soap_cold"
+              },
+              {
+                "focus": "soap"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "has": "soap_pot"
+            },
+            "text": "The pot is still thin as milk. It needs gentle heat before it'll come together.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "has": "soap_traced"
+            },
+            "text": "Pour it into the cloth-lined mold.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "not": {
                 "has": [
                   "lye_water",
@@ -2356,8 +2528,43 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "soap_pot",
+            "text": "Poured thin like this, it'll split in the mold: fat on top, lye beneath. It has to trace first.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "soap_traced",
+            "text": "Into the cloth-lined mold, smoothed flat. It cures four to six weeks somewhere cool and dry. Ash-lye soap stays soft: better for laundry than for skin.",
+            "do": [
+              {
+                "take": "soap_traced"
+              },
+              {
+                "give": "soap"
+              },
+              {
+                "skill": "soap"
+              },
+              {
+                "set": "soap_done"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains_a"
+          }
         ]
-      }
+      },
+      "_verbs_chains_a": [
+        "use"
+      ]
     },
     {
       "id": "wool",
@@ -2371,6 +2578,22 @@
       "actions": {
         "look": "Spun wool, traded for eggs in better years.",
         "use": [
+          {
+            "with": "rug_rags",
+            "text": "Three strands, over and under, until the braid is as long as the room. You coil it flat and stitch it round and round with the spun wool.",
+            "do": [
+              {
+                "swap": [
+                  "rug_rags",
+                  "rug_braided"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          },
           {
             "with": "*",
             "text": "You and {friend} knit badly and talk well.",
@@ -2386,20 +2609,197 @@
             ]
           }
         ],
-        "take": {
-          "text": "You and {friend} knit by the window, badly, talking.",
-          "do": [
-            {
-              "meter": {
-                "spirit": 1
-              }
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "rug_sweater"
+                },
+                {
+                  "notFlag": "rug_sleeve"
+                }
+              ]
             },
-            {
-              "clock": 0.25
-            }
-          ]
-        }
-      }
+            "text": "Without quite deciding to, you take the small sweater out of its paper and knit the other sleeve. Small stitches, careful ones. Someone is going to need this before the snow.",
+            "do": [
+              {
+                "set": "rug_sleeve"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You finished a sleeve on a very small sweater.",
+                  "thread": "rug"
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "has": "rug_rags"
+            },
+            "text": "Three strands, over and under, until the braid is as long as the room. You coil it flat and stitch it round and round with the spun wool.",
+            "do": [
+              {
+                "swap": [
+                  "rug_rags",
+                  "rug_braided"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "text": "You and {friend} knit by the window, badly, talking.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "rug_sweater"
+                },
+                {
+                  "notFlag": "rug_sleeve"
+                }
+              ]
+            },
+            "text": "Without quite deciding to, you take the small sweater out of its paper and knit the other sleeve. Small stitches, careful ones. Someone is going to need this before the snow.",
+            "do": [
+              {
+                "set": "rug_sleeve"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You finished a sleeve on a very small sweater.",
+                  "thread": "rug"
+                }
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "has": "rug_rags"
+            },
+            "text": "Three strands, over and under, until the braid is as long as the room. You coil it flat and stitch it round and round with the spun wool.",
+            "do": [
+              {
+                "swap": [
+                  "rug_rags",
+                  "rug_braided"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          }
+        ]
+      },
+      "_verbs_chains_a": [
+        "make"
+      ]
+    },
+    {
+      "id": "rug_bag",
+      "name": "Rag Bag",
+      "rect": [
+        1400,
+        430,
+        130,
+        200
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "rug"
+          },
+          {
+            "flag": "rug_bag"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "rug_bag"
+            },
+            "text": "The bag hangs lighter. At the bottom, the small parcel in its paper."
+          },
+          {
+            "text": "A cloth bag on a nail, stuffed with clothes worn past mending.",
+            "do": [
+              {
+                "focus": "rug"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "rug_bag"
+            },
+            "text": "Just the small sweater, in its paper. You leave it where it is."
+          },
+          {
+            "text": "Work shirts, faded jeans, a child's dress with the knees gone, all torn into strips. Under them, wrapped in paper, a sweater no bigger than your two hands. Half knit, needles still in it. New wool. You put it back just as it was, and take the rags.",
+            "do": [
+              {
+                "give": "rug_rags"
+              },
+              {
+                "set": [
+                  "rug_bag",
+                  "rug_sweater"
+                ]
+              },
+              {
+                "evo": 1
+              },
+              {
+                "focus": "rug"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "rug_bag"
+            },
+            "text": "Rags, and at the bottom, the small sweater in its paper."
+          },
+          {
+            "text": "Clothes worn past mending. Rug makings. Take them."
+          }
+        ]
+      },
+      "tag": "chains_a"
     }
   ],
   "exits": [

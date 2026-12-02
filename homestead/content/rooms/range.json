@@ -680,8 +680,21 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "bow",
+            "if": {
+              "notFlag": "arrows_clear"
+            },
+            "text": "You hang your bow on the rack. Now everyone at the line has to say so before anyone walks down.",
+            "tag": "chains_d"
+          }
         ]
-      }
+      },
+      "_verbs_chains_d": [
+        "use"
+      ]
     },
     {
       "id": "target",
@@ -768,43 +781,72 @@
       ],
       "actions": {
         "look": "Your arrows bristle from the bales.",
-        "take": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "{Friend} is still at the line with an arrow on the string. How do you get yours?",
-                "options": [
-                  {
-                    "text": "Call \"Bows down?\", wait until {friend} has lowered and unstrung, and agree it's clear, then walk down together.",
-                    "then": [
-                      {
-                        "text": "\"Bows down,\" says {friend}, setting the bow on the rack. You walk down together and pull your arrows.",
-                        "do": [
-                          {
-                            "skill": "archery"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Just jog down quick. They know you're going.",
-                    "then": [
-                      {
-                        "do": [
-                          {
-                            "die": "downrange"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
+        "take": [
+          {
+            "if": {
+              "flag": "arrows_clear"
+            },
+            "text": "You walk down and pull your arrows.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "Nobody else on the line. You hang your bow on the rack anyway, the way the board says, and walk down to pull your arrows.",
+            "do": [
+              {
+                "set": "arrows_clear"
+              },
+              {
+                "skill": "archery"
               }
-            }
-          ]
-        }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "notFlag": "arrows_close"
+            },
+            "text": "You start down toward the bales. Something hisses past your ear and thunks into the straw a foot from your hand. {Friend} is white as paper, still at the line, bow half drawn. Neither of you says anything for a while. The board by the line says it plainer than either of you could.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "set": "arrows_close"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "{Friend} is still at the line with an arrow on the string. Not until all bows are down, and everyone says so.",
+            "tag": "chains_d"
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "notFlag": "arrows_clear"
+            },
+            "text": "\"Bows down?\" you call. {Friend} lowers, unstrings, sets the bow on the rack. \"Clear.\" You walk down together and pull your arrows.",
+            "do": [
+              {
+                "set": "arrows_clear"
+              },
+              {
+                "skill": "archery"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "\"Clear,\" {friend} calls back. You both walk down.",
+            "tag": "chains_d"
+          }
+        ]
       },
       "if": {
         "all": [
@@ -816,7 +858,11 @@
             ]
           }
         ]
-      }
+      },
+      "_verbs_chains_d": [
+        "take",
+        "speak"
+      ]
     },
     {
       "id": "rules",

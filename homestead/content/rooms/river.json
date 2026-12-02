@@ -811,6 +811,142 @@
         "look": "Clear and fast, knee deep in the middle. The ditch water starts here.",
         "use": [
           {
+            "with": "trout_line",
+            "if": {
+              "all": [
+                {
+                  "pz": "trout"
+                },
+                {
+                  "notFlag": "trout_bait"
+                }
+              ]
+            },
+            "text": "The bare hook goes down. The trout watch it pass. Trout eat what the river brings; this brings nothing.",
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "pz": "trout"
+            },
+            "text": "You step up to the riffle above the pool and let the grasshopper go in, line slack, and the current carries it down along the cut bank like anything else the river brings. A shadow lifts. A tug, hard.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "A brown trout, gold-bellied, in your wet hands.",
+                  "options": [
+                    {
+                      "text": "Keep her. Thank her.",
+                      "then": [
+                        {
+                          "text": "You thank her, and mean it. Supper, and a story of how.",
+                          "do": [
+                            {
+                              "set": "trout_done"
+                            },
+                            {
+                              "meter": {
+                                "food": 2
+                              }
+                            },
+                            {
+                              "inc": "fish"
+                            },
+                            {
+                              "skill": "old_fish"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You caught your first trout on an old line, and thanked it.",
+                                "thread": "river"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Let her go.",
+                      "then": [
+                        {
+                          "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
+                          "do": [
+                            {
+                              "set": "trout_done"
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "old_fish"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You let your first trout go, and for a breath you saw out of her eye.",
+                                "thread": "river"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "all": [
+                {
+                  "flag": "trout_done"
+                },
+                {
+                  "not": {
+                    "notElapsed": [
+                      "trout_at",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Drifted from the riffle, along the cut bank. A tug. Supper.",
+            "do": [
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "mark": "trout_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "flag": "trout_done"
+            },
+            "text": "The pool's resting. Come back in a few days.",
+            "tag": "chains_d"
+          },
+          {
             "text": "You cup your hands, then stop. Filter river water first, then a rolling boil for one minute, three above 6,500 feet. Heat wins.",
             "do": [
               {
@@ -883,8 +1019,61 @@
         200
       ],
       "actions": {
-        "look": "Willow along the water. Its roots hold a wet bank better than almost anything.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hailwatch_flat"
+                },
+                {
+                  "notFlag": "hailwatch_hoops"
+                }
+              ]
+            },
+            "text": "Willow along the water, long green whips that bend almost into a circle and spring back.",
+            "tag": "chains_c"
+          },
+          {
+            "text": "Willow along the water. Its roots hold a wet bank better than almost anything."
+          }
+        ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "hailwatch_flat"
+                    },
+                    {
+                      "pz": "hailwatch"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "hailwatch_hoops"
+                },
+                {
+                  "notHas": "hailwatch_willow"
+                },
+                {
+                  "notFlag": "hailCover"
+                }
+              ]
+            },
+            "text": "You cut a dozen long green whips and strip the leaves. Too leafy for baskets. Plenty for hoops.",
+            "do": [
+              {
+                "give": "hailwatch_willow"
+              },
+              {
+                "focus": "hailwatch"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "text": "Green tips, crushed and steeped a day or two: willow water, for soaking cuttings before planting. Free rooting hormone, the book says.",
             "do": [
@@ -894,8 +1083,48 @@
             ]
           }
         ],
-        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now."
-      }
+        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now.",
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "hailwatch_flat"
+                    },
+                    {
+                      "pz": "hailwatch"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "hailwatch_hoops"
+                },
+                {
+                  "notHas": "hailwatch_willow"
+                },
+                {
+                  "notFlag": "hailCover"
+                }
+              ]
+            },
+            "text": "You cut a dozen long green whips and strip the leaves. Too leafy for baskets. Plenty for hoops.",
+            "do": [
+              {
+                "give": "hailwatch_willow"
+              },
+              {
+                "focus": "hailwatch"
+              }
+            ],
+            "tag": "chains_c"
+          }
+        ]
+      },
+      "_verbs_chains_c": [
+        "make"
+      ]
     },
     {
       "id": "nettles",
@@ -1166,8 +1395,58 @@
         }
       ],
       "actions": {
-        "look": "A great blue heron in the shallows, utterly still. Older than patience.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "heron"
+                },
+                {
+                  "notFlag": "heron_seam"
+                }
+              ]
+            },
+            "text": "Same place as yesterday. Same place as the day before. When you move, it doesn't fish. When you stop, it does.",
+            "do": [
+              {
+                "focus": "heron"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "A great blue heron in the shallows, utterly still. Older than patience."
+          }
+        ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "heron"
+                },
+                {
+                  "notFlag": "heron_seam"
+                }
+              ]
+            },
+            "text": "You stop. Really stop. After a long time the heron forgets you. Its beak goes in three times, always at the same place: just below the stones, where fast water slides past slow.",
+            "do": [
+              {
+                "set": "heron_seam"
+              },
+              {
+                "focus": "heron"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "chains_d"
+          },
           {
             "text": "You stand as still as the heron. Its neck uncoils like a spring: a fish, flipped, gone. It never looks at you.",
             "do": [
@@ -1183,7 +1462,23 @@
           }
         ],
         "speak": "It ignores you with total commitment.",
-        "take": "It lifts off on huge slow wings, complaining, and lands downstream."
+        "take": [
+          {
+            "if": {
+              "pz": "heron"
+            },
+            "text": "It lifts off on huge slow wings, complaining, and lands downstream. A long time before it fishes again. Nothing fishes near something that won't keep still.",
+            "do": [
+              {
+                "focus": "heron"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "It lifts off on huge slow wings, complaining, and lands downstream."
+          }
+        ]
       }
     },
     {
@@ -1203,9 +1498,101 @@
         "text": "Under the flattest stone, in a lidded jar: a drawing."
       },
       "actions": {
-        "look": "River stones, every color the mountains are made of.",
-        "take": "Warm on top, cold beneath. You put it back."
-      }
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "heron"
+                },
+                {
+                  "flag": "heron_seam"
+                },
+                {
+                  "notFlag": "heron_stones"
+                }
+              ]
+            },
+            "text": "Below the stones the current splits. Fast water on one side, slow on the other, and along the seam between them, shadows holding, facing upstream. Food comes to them there, and it costs them nothing to wait.",
+            "do": [
+              {
+                "set": "heron_stones"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "River stones, every color the mountains are made of."
+          }
+        ],
+        "take": "Warm on top, cold beneath. You put it back.",
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "heron"
+                },
+                {
+                  "notFlag": "heron_stones"
+                }
+              ]
+            },
+            "text": "Cold water, cold feet. You don't know yet what you're waiting for.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "heron"
+                },
+                {
+                  "flag": "heron_stones"
+                }
+              ]
+            },
+            "text": "You wade to the seam, knee deep, and go still. The cold climbs your legs and stops mattering. A shadow slides up beside your shin and holds. Then you are high on thin legs, looking down at someone standing very still in the river, and it seems right that they're there. Then the heron is on the far bank, and you're laughing, and your feet are numb.",
+            "do": [
+              {
+                "set": "heron_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You stood in the seam until you and the heron traded places for a breath.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "flag": "heron_done"
+            },
+            "text": "Knee deep in the seam. The shadows don't mind you now.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "chains_d"
+          }
+        ]
+      },
+      "_verbs_chains_d": [
+        "stay"
+      ]
     },
     {
       "tag": "ripples",
@@ -1330,6 +1717,73 @@
           }
         ],
         "use": [
+          {
+            "with": "trout_line",
+            "if": {
+              "all": [
+                {
+                  "pz": "trout"
+                },
+                {
+                  "notFlag": "trout_bait"
+                }
+              ]
+            },
+            "text": "The bare hook goes down. The trout watch it pass. Trout eat what the river brings; this brings nothing.",
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "pz": "trout"
+            },
+            "text": "You drop it in the middle of the pool. Rings spread, and every shadow in the pool goes still. They face upstream. Whatever they eat comes to them from above.",
+            "do": [
+              {
+                "set": "trout_plop"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "all": [
+                {
+                  "flag": "trout_done"
+                },
+                {
+                  "notElapsed": [
+                    "trout_at",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "The pool's resting. Come back in a few days.",
+            "tag": "chains_d"
+          },
+          {
+            "with": "trout_line",
+            "if": {
+              "flag": "trout_done"
+            },
+            "text": "Drifted from the riffle, along the cut bank. A tug. Supper.",
+            "do": [
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "mark": "trout_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_d"
+          },
           {
             "with": "*",
             "text": "Just your hands and a willow pole will do. Try Take."
@@ -1463,6 +1917,146 @@
         }
       },
       "tag": "chains"
+    },
+    {
+      "id": "trout_snag",
+      "name": "Something in the Willow Roots",
+      "rect": [
+        1190,
+        610,
+        110,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "pz": "trout"
+          },
+          {
+            "notFlag": "trout_gotLine"
+          }
+        ]
+      },
+      "art": [
+        {
+          "path": "M1200 640 q30 -20 60 0 t40 -6",
+          "stroke": "#d8d0b8",
+          "width": 2
+        },
+        {
+          "circle": [
+            1262,
+            642,
+            5
+          ],
+          "fill": "#e8e0c8"
+        }
+      ],
+      "actions": {
+        "look": "Old line, wound on a stick, snagged in the roots where the bank is cut. A hook still on it. Someone fished here.",
+        "take": [
+          {
+            "text": "You work it loose, loop by loop, without cutting it. Good line, a small hook, a sinker. Whoever tied these knots knew what they were doing.",
+            "do": [
+              {
+                "give": "trout_line"
+              },
+              {
+                "set": "trout_gotLine"
+              },
+              {
+                "focus": "trout"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "Your hands will do. Take it."
+          }
+        ]
+      },
+      "tag": "chains_d"
+    },
+    {
+      "id": "trout_grass",
+      "name": "Grass on the Bank",
+      "rect": [
+        440,
+        760,
+        150,
+        60
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "trout"
+          },
+          {
+            "flag": "trout_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "brush": "grass",
+          "area": [
+            440,
+            760,
+            150,
+            60
+          ],
+          "n": 60
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "trout_hopMiss"
+            },
+            "text": "Grasshoppers in the bank grass, clicking off ahead of every step."
+          },
+          {
+            "text": "Grasshoppers. Quick in the heat. In the cool, before the dew dries, they sit stiff on the stems."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "trout_bait"
+            },
+            "text": "You already have one, cupped and kicking, in your shirt pocket."
+          },
+          {
+            "if": {
+              "notFlag": "trout_hopMiss"
+            },
+            "text": "You grab. It's three feet away before your hand closes. Again. Again. In the heat of the day they're faster than you.",
+            "do": [
+              {
+                "set": "trout_hopMiss"
+              },
+              {
+                "focus": "trout"
+              }
+            ]
+          },
+          {
+            "text": "You come back at first light. Dew on everything. The grasshoppers sit stiff on the stems, waiting for the sun, and you cup one like picking a berry.",
+            "do": [
+              {
+                "set": "trout_bait"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "chains_d"
     }
   ],
   "exits": [

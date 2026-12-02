@@ -882,6 +882,50 @@
           "opacity": 0.12
         }
       ]
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_back"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          }
+        ]
+      },
+      "ellipse": [
+        420,
+        90,
+        420,
+        70
+      ],
+      "fill": "#8a8580",
+      "opacity": 0.35,
+      "noEdge": true,
+      "tag": "chains_a"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_back"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          }
+        ]
+      },
+      "ellipse": [
+        300,
+        140,
+        200,
+        50
+      ],
+      "fill": "#a8a29a",
+      "opacity": 0.3,
+      "noEdge": true,
+      "tag": "chains_a"
     }
   ],
   "hotspots": [
@@ -898,6 +942,46 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "The draft caught, then choked. From high in the pipe, faint: cheeping.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. Maybe something more than cold.",
+            "do": [
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "flag": "stoveLit"
             },
             "text": "Lit and ticking, the firebox glowing. You can cook."
@@ -907,6 +991,267 @@
           }
         ],
         "use": [
+          {
+            "with": "beans_soaked",
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "A rinse, fresh water, and half a day at a low simmer on the back of the stove. Creamy, smoky, filling. A pot of beans goes a long way.",
+            "do": [
+              {
+                "take": "beans_soaked"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "beans"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "beans_soaked",
+            "text": "The stove is cold. Light it first.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "notFlag": "beans_picked"
+                }
+              ]
+            },
+            "text": "Into the pot, and a pebble clicks against the iron. Then another. You fish the beans back out. They want picking over first, on the table.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "An hour later: beans like gravel. Two more hours: beans like gravel that's tired. You fish them out. Soak them first. It saves fuel.",
+            "do": [
+              {
+                "clock": 1
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "soap_pot",
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "On the back of the stove, gentle. You stir, and stir. Slowly it thickens, until a drizzle off the spoon sits on the surface a moment before it sinks. Trace.",
+            "do": [
+              {
+                "swap": [
+                  "soap_pot",
+                  "soap_traced"
+                ]
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "soap_pot",
+            "text": "The stove's cold. It needs gentle heat.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "On the warming shelf, not over the fire. Warm as a hand. By afternoon the crock has domed up and smells of yogurt and green apples.",
+            "do": [
+              {
+                "mark": "fedAt"
+              },
+              {
+                "set": [
+                  "starterFed",
+                  "starter_warm"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "flag": "stoveLit"
+                  }
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "Cold iron. Light it, and then the warming shelf, not the fire.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "You light a twist of straw and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches... then it chokes again. From somewhere up the pipe, faint: cheeping.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "You light a twist of straw and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches... then it chokes again. From somewhere up the pipe, faint: cheeping.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Put it out and you'll have a wet, smoky stove instead of a dry, smoky one.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "The flue's warm now. It isn't cold that's stopping it. Something's up there. Go and look at the chimney from outside.",
+            "tag": "chains_a"
+          },
           {
             "with": "nettles",
             "text": "Nettles simmered in a little water until they wilt, then strained: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd, softer than animal rennet.",
@@ -1246,6 +1591,25 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "Flat as a pond. Not a bubble. The crock sits against the stone wall, cold to the touch.",
+            "do": [
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "flag": "starterFed"
             },
             "text": "Bubbly and domed, smelling of yogurt and green apples."
@@ -1255,6 +1619,31 @@
           }
         ],
         "use": [
+          {
+            "with": "warmstone",
+            "if": {
+              "notFlag": "starter_warm"
+            },
+            "text": "You set the hearthstone under the crock. The stone gives its warmth as if it had been waiting to. By afternoon, bubbles all the way down.",
+            "do": [
+              {
+                "mark": "fedAt"
+              },
+              {
+                "set": [
+                  "starterFed",
+                  "starter_warm"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "chains_a"
+          },
           {
             "with": "flour",
             "if": {
@@ -1361,6 +1750,94 @@
             "if": {
               "all": [
                 {
+                  "pz": "starter"
+                },
+                {
+                  "has": "flour"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "elapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "set": "starter_risen"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You found the warm place for the starter, and the bread rose.",
+                  "thread": "bread"
+                }
+              },
+              {
+                "hands": "sourdough"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "has": "flour"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "You mix it and wait. By morning the dough has hardly moved: dense, cold, sulking. The starter sits flat in its crock, cold as the stone wall behind it.",
+            "do": [
+              {
+                "set": "starter_cold"
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "has": "flour"
                 },
                 {
@@ -1434,6 +1911,53 @@
         ],
         "use": [
           {
+            "with": "mushroom",
+            "if": {
+              "all": [
+                {
+                  "pz": "mycelium"
+                },
+                {
+                  "notFlag": "myc_print"
+                }
+              ]
+            },
+            "text": "You cut the stem and set the cap gills-down on a clean page, half white paper and half dark, and turn a bowl over it so no air moves. You leave it overnight.",
+            "do": [
+              {
+                "take": "mushroom"
+              },
+              {
+                "set": "myc_print"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "mycelium"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "flag": "beans_picked"
+            },
+            "text": "Picked over already. Clean.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "beans",
+            "text": "You spread the beans across the table and pick them over. Three pebbles and a very small twig.",
+            "do": [
+              {
+                "set": "beans_picked"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
             "with": "masa",
             "text": "You and {friend} pat tortillas from the masa and cook them on the stovetop. The rest dry for the pantry.",
             "do": [
@@ -1491,8 +2015,79 @@
         120
       ],
       "actions": {
-        "look": "A crock for making lye water from wood ash.",
+        "look": [
+          {
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "Clear water on top, gray ash settled below. Caustic. Not something to put your face over.",
+            "tag": "chains_a"
+          },
+          {
+            "text": "A crock for making lye water from wood ash."
+          }
+        ],
         "use": [
+          {
+            "with": "ash",
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "Ash is already settling in it. Let it be.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "ash",
+            "if": {
+              "has": "water_bucket"
+            },
+            "text": "You stir the ash into the water and leave it overnight. By morning it has settled: clear water on top, gray ash below.",
+            "do": [
+              {
+                "take": "ash"
+              },
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "lye_settled"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "You tilt the crock slowly, away from your face, and pour the clear water off into a jar. The gray ash stays behind. Caustic. Careful.",
+            "do": [
+              {
+                "give": "lye_water"
+              },
+              {
+                "unset": "lye_settled"
+              },
+              {
+                "skill": "nixtamal"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "corn",
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "Ash and all? Gritty, gray corn that tastes like a fireplace. Pour off the clear water first.",
+            "tag": "chains_a"
+          },
           {
             "with": "ash",
             "if": {
@@ -1577,6 +2172,58 @@
               }
             ]
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "You tilt the crock slowly, away from your face, and pour the clear water off into a jar. The gray ash stays behind. Caustic. Careful.",
+            "do": [
+              {
+                "give": "lye_water"
+              },
+              {
+                "unset": "lye_settled"
+              },
+              {
+                "skill": "nixtamal"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "text": "It's a crock. It makes lye water from wood ash and water.",
+            "tag": "chains_a"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "You stir it all back up. Gray and cloudy again. Now it has to settle all over again.",
+            "do": [
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "lye_settled"
+            },
+            "text": "You lean close over the crock to see if it's clear...",
+            "do": [
+              {
+                "die": "lye_eyes"
+              }
+            ],
+            "tag": "chains_a"
+          }
         ]
       },
       "art": [
@@ -1645,6 +2292,11 @@
           "opacity": 0.4,
           "noEdge": true
         }
+      ],
+      "_verbs_chains_a": [
+        "take",
+        "make",
+        "open"
       ]
     },
     {
@@ -1826,6 +2478,24 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Heat shimmers in its mouth. Your hand would know how hot.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "flag": "ovenHot"
             },
             "text": "The oven is hot. Time to test it."
@@ -1835,6 +2505,209 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Ten seconds, easy. It's gone soft. Bake now and the loaf comes out pale.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "flag": "ovenHot"
+            },
+            "text": "You hold your hand six inches off the oven floor. One second, and it pulls back on its own. Fierce. You leave the door open a while to let it breathe.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Too cool now. The loaf bakes pale and dense, with no crust to speak of. Still bread. Barely. Next time, bake when your hand says three or four seconds.",
+            "do": [
+              {
+                "take": "dough"
+              },
+              {
+                "give": "bread"
+              },
+              {
+                "unset": "ovenHot"
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "set": "breadBaked"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
+            "do": [
+              {
+                "take": "dough"
+              },
+              {
+                "give": "bread"
+              },
+              {
+                "unset": "ovenHot"
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "breadBaked"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "<=",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "In it goes. The crust blackens before the middle sets. You eat the inside, crusts to the hens. Next time, your hand first: six inches off the oven floor, and count.",
+            "do": [
+              {
+                "take": "dough"
+              },
+              {
+                "unset": "ovenHot"
+              },
+              {
+                "skill": "sourdough"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "has": "dry_wood"
+            },
+            "text": "Dry wood in the oven's mouth for hours, until the dome glows. Rake out the coals, swab the floor.",
+            "do": [
+              {
+                "take": "ember_pot"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "ovenHot"
+              },
+              {
+                "reset": "oven_t"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "soap_pot",
+            "text": "Far too hot. It would seize into lumps. Gentle heat.",
+            "tag": "chains_a"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "notFlag": "starter_warm"
+            },
+            "text": "Bread's heat, not a starter's. You'd cook it. Warm, not hot.",
+            "tag": "chains_a"
+          },
           {
             "with": "ember_pot",
             "if": {
@@ -1954,8 +2827,71 @@
               }
             ]
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Ten seconds, easy. It's gone soft. Bake now and the loaf comes out pale.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "flag": "ovenHot"
+            },
+            "text": "You hold your hand six inches off the oven floor. One second, and it pulls back on its own. Fierce. You leave the door open a while to let it breathe.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "chains_a"
+          }
         ]
-      }
+      },
+      "_verbs_chains_a": [
+        "make"
+      ]
     },
     {
       "id": "sink",
@@ -2228,6 +3164,55 @@
         ],
         "use": [
           {
+            "with": "cold_milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "has": "thermometer"
+            },
+            "text": "You set the jar in the kettle's water at the back of the stove, off the hot plate, and wait, a finger on the glass. The compost thermometer, scrubbed, reads 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "cold_milk",
+            "text": "You set the jar in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F, near enough. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
             "with": "chord_gut",
             "if": {
               "flag": "stoveLit"
@@ -2366,6 +3351,13 @@
         "look": [
           {
             "if": {
+              "pz": "mice"
+            },
+            "text": "A mouse runs the length of the kitchen right past Bigu's nose. She opens one eye, watches it go, and closes the eye again, satisfied, as if it had done something well.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "yearTwo"
@@ -2388,6 +3380,25 @@
           }
         ],
         "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "mice"
+                },
+                {
+                  "notFlag": "mice_bigu"
+                }
+              ]
+            },
+            "text": "You explain about the mice. Bigu listens with total attention, then washes one paw. Not her department.",
+            "do": [
+              {
+                "set": "mice_bigu"
+              }
+            ],
+            "tag": "chains_a"
+          },
           {
             "if": {
               "notFlag": "biguHello"
@@ -2459,6 +3470,31 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k8"
+                },
+                {
+                  "notFlag": "calendar_p8"
+                }
+              ]
+            },
+            "text": "Chalked inside the lid: OCTOBER. FIREWOOD IN.",
+            "do": [
+              {
+                "set": "calendar_k8"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "if": {
               "flag": "woodStacked"
@@ -3313,8 +4349,130 @@
         70
       ],
       "actions": {
-        "look": "A wooden battery radio, batteries long dead, plugged into nothing.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "Batteries long dead. On its back, something brass folded flat, and a screw marked ANT with nothing on it.",
+            "do": [
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "A wooden battery radio, batteries long dead, plugged into nothing."
+          }
+        ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "Dead as a stone. No batteries. On its back, something folded flat.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_ant"
+                }
+              ]
+            },
+            "text": "You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_dusk"
+                }
+              ]
+            },
+            "text": "You crank. The wire on the roof hums. Daylight, and the hiss is thick as fog, a voice somewhere far under it. The old ones said static thins after dark.",
+            "do": [
+              {
+                "set": "radio_dusk"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "flag": "radio_dusk"
+                }
+              ]
+            },
+            "text": "Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water.",
+            "do": [
+              {
+                "set": "radio_done"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "On the night radio you heard your own voice reading something you haven't written yet.",
+                  "thread": "radio"
+                }
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "radio_wire",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "The coil sits on the counter and catches nothing. Wire indoors, low down, hears only the walls. It wants to be high, and outside.",
+            "tag": "chains_d"
+          },
+          {
+            "with": "*",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "Nothing goes in there but a hand on the crank.",
+            "tag": "chains_d"
+          },
           {
             "if": {
               "actIs": [
@@ -3383,6 +4541,30 @@
               }
             ]
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "You unfold the brass thing on its back. A crank. Someone built this for a world without batteries.",
+            "do": [
+              {
+                "set": "radio_crank"
+              },
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
+          }
         ]
       },
       "art": [
@@ -3413,6 +4595,9 @@
           ],
           "fill": "#e8d8a0"
         }
+      ],
+      "_verbs_chains_d": [
+        "open"
       ]
     },
     {
@@ -3428,6 +4613,108 @@
         "look": "The plank door you came in by. Through the crack: the land, and the light."
       },
       "tag": "move"
+    },
+    {
+      "id": "myc_print",
+      "name": "Bowl on a Page",
+      "rect": [
+        770,
+        600,
+        110,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "myc_print"
+          },
+          {
+            "notFlag": "myc_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            775,
+            625,
+            100,
+            30
+          ],
+          "fill": "#efe6d0",
+          "r": 2
+        },
+        {
+          "rect": [
+            825,
+            625,
+            50,
+            30
+          ],
+          "fill": "#3a3028",
+          "r": 2
+        },
+        {
+          "ellipse": [
+            825,
+            622,
+            34,
+            16
+          ],
+          "fill": "#a89a88"
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "myc_printRead"
+            },
+            "text": "The bowl lifted, the cap set aside. The mushroom has rained onto the paper: a print of fine lines, like spokes. Brown on the white half, faint on the dark. Still no name. Still not food.",
+            "do": [
+              {
+                "set": "myc_printRead"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "myc_loupe"
+            },
+            "text": "A brown wheel of spokes on the white half."
+          },
+          {
+            "text": "The print, its spokes forking and forking."
+          }
+        ],
+        "take": "It would smudge to nothing. Look closer at it instead.",
+        "eat": "No. You don't eat what you can't name.",
+        "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "notFlag": "myc_loupe"
+            },
+            "text": "Through the glass the spokes aren't lines. They fork, and fork again, and fork again, finer and finer. You've seen this before. Painted, high up, in faded green.",
+            "do": [
+              {
+                "set": [
+                  "myc_printRead",
+                  "myc_loupe"
+                ]
+              },
+              {
+                "evo": 1
+              }
+            ]
+          },
+          {
+            "with": "loupe",
+            "text": "The branching, forking forever under the glass."
+          }
+        ]
+      },
+      "tag": "chains_d"
     }
   ],
   "exits": [

@@ -459,6 +459,24 @@
       "glyph": {
         "shape": "pots",
         "color": "#e8dcc0"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "Flat. Cold to the touch, like the wall it sat against.",
+            "tag": "chains_a"
+          }
+        ]
       }
     },
     "flour": {
@@ -1729,10 +1747,275 @@
         ]
       },
       "tag": "chains"
+    },
+    "soap_pot": {
+      "name": "Pot of Unset Soap",
+      "look": "Lye and tallow, thin as milk and separating. Caustic. It wants gentle heat and patience.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#d8d0b0"
+      },
+      "tag": "chains_a"
+    },
+    "soap_traced": {
+      "name": "Pot of Traced Soap",
+      "look": "Thick as custard. A drizzle sits on top a moment before it sinks. Ready for the mold.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#efe6d0"
+      },
+      "tag": "chains_a"
+    },
+    "rug_rags": {
+      "name": "Rag Strips",
+      "look": "Worn clothes torn into long strips. A rug, if they were braided.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#a85a4a",
+        "color2": "#5a7aa8"
+      },
+      "tag": "chains_a"
+    },
+    "rug_braided": {
+      "name": "Braided Rug",
+      "look": "A coil of braided rags, stitched round and round with wool. Warm underfoot.",
+      "size": 2,
+      "glyph": {
+        "shape": "leaves",
+        "color": "#8a6a8a",
+        "color2": "#a85a4a"
+      },
+      "tag": "chains_a"
+    },
+    "beans_soaked": {
+      "name": "Soaked Beans",
+      "look": "Beans soaked overnight, doubled and smooth. Ready for a slow simmer.",
+      "size": 2,
+      "glyph": {
+        "shape": "bucket",
+        "color": "#9a8a78",
+        "fill": "#b88a6a"
+      },
+      "tag": "chains_a"
+    },
+    "cheese_milk": {
+      "name": "Warmed Milk",
+      "look": "Milk brought up slowly in the kettle's water, to 88 to 90°F. Warm as the inside of a goat, a little less.",
+      "glyph": {
+        "shape": "water",
+        "color": "#f8eed8"
+      },
+      "tag": "chains_b"
+    },
+    "kraut_jar": {
+      "name": "Jar of Water",
+      "look": "A clean jar, filled with water and capped. Heavy enough to hold things under.",
+      "glyph": {
+        "shape": "water",
+        "color": "#b8d0d8"
+      },
+      "tag": "chains_b"
+    },
+    "cl_rush": {
+      "name": "Soft Rushes",
+      "look": "Round green stems from the ditch. Peel back the skin and the white pith inside is a wick.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#7a9a5a",
+        "color2": "#e8e0c8"
+      },
+      "tag": "chains_b"
+    },
+    "cl_rushlight": {
+      "name": "Rushlights",
+      "look": "Peeled rush pith dragged through warm fat and left to set. A small, honest flame, a little smoky.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#e8dcb0",
+        "color2": "#a88a40"
+      },
+      "tag": "chains_b"
+    },
+    "hailwatch_willow": {
+      "name": "Willow Whips",
+      "look": "A bundle of long green willow, leaves stripped. It bends almost into a circle and springs back.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#8aa860",
+        "color2": "#5a7a3a"
+      },
+      "tag": "chains_c"
+    },
+    "trout_line": {
+      "name": "Trout Line",
+      "look": "Old line on a stick, a small hook, a split-shot sinker. Someone's knots. Good ones.",
+      "glyph": {
+        "shape": "fork",
+        "color": "#8a7a5a",
+        "color2": "#c8c0a8"
+      },
+      "keep": true,
+      "tag": "chains_d"
+    },
+    "radio_wire": {
+      "name": "Copper Wire",
+      "look": "The dead fridge's cord, stripped. A long coil of bright copper.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#c87a40",
+        "color2": "#8a4a20"
+      },
+      "tag": "chains_d"
     }
   },
   "recipes": [],
   "combos": [
+    {
+      "tag": "chains_d",
+      "items": [
+        "loupe",
+        "mushroom"
+      ],
+      "text": "Gills like pages pressed shut. Too tight to read. Let it drop what it carries, somewhere still, on something clean.",
+      "do": [],
+      "if": {
+        "pz": "mycelium"
+      }
+    },
+    {
+      "tag": "chains_b",
+      "items": [
+        "cl_rush",
+        "skillet"
+      ],
+      "text": "You warm the skillet's old drippings on the stove. You peel the rushes, leaving one thin rib of green to hold each pith, and drag them slowly through the warm fat, again, again. Set and stiff, they burn small and steady, a little smoky. Rushlights.",
+      "do": [
+        {
+          "take": "cl_rush"
+        },
+        {
+          "give": "cl_rushlight"
+        }
+      ]
+    },
+    {
+      "tag": "chains_b",
+      "items": [
+        "cl_rush",
+        "tallow"
+      ],
+      "text": "You peel the rushes, leaving one thin rib of green to hold each pith, and drag them slowly through the warm fat, again, again. Set and stiff, they burn small and steady, a little smoky. Rushlights.",
+      "do": [
+        {
+          "take": "cl_rush"
+        },
+        {
+          "give": "cl_rushlight"
+        }
+      ]
+    },
+    {
+      "tag": "chains_a",
+      "items": [
+        "beans",
+        "spring_water"
+      ],
+      "text": "Beans in the bucket, plenty of water over them, overnight. By morning they've doubled, skins smooth.",
+      "do": [
+        {
+          "take": "beans"
+        },
+        {
+          "swap": [
+            "spring_water",
+            "bucket"
+          ]
+        },
+        {
+          "give": "beans_soaked"
+        },
+        {
+          "unset": "beans_picked"
+        },
+        {
+          "clock": 0.5
+        }
+      ],
+      "if": {
+        "flag": "beans_picked"
+      }
+    },
+    {
+      "tag": "chains_a",
+      "items": [
+        "beans",
+        "water_bucket"
+      ],
+      "text": "Pebbles soak just as well as beans do. Pick them over first: spread them out on the table.",
+      "do": [],
+      "if": {
+        "notFlag": "beans_picked"
+      }
+    },
+    {
+      "tag": "chains_a",
+      "items": [
+        "beans",
+        "water_bucket"
+      ],
+      "text": "Beans in the bucket, plenty of water over them, overnight. By morning they've doubled, skins smooth.",
+      "do": [
+        {
+          "take": "beans"
+        },
+        {
+          "swap": [
+            "water_bucket",
+            "bucket"
+          ]
+        },
+        {
+          "give": "beans_soaked"
+        },
+        {
+          "unset": "beans_picked"
+        },
+        {
+          "clock": 0.5
+        }
+      ],
+      "if": {
+        "flag": "beans_picked"
+      }
+    },
+    {
+      "tag": "chains_a",
+      "items": [
+        "starter",
+        "warmstone"
+      ],
+      "text": "You set the crock on the hearthstone. The stone gives its warmth as if it had been waiting to. By afternoon, bubbles all the way down.",
+      "do": [
+        {
+          "mark": "fedAt"
+        },
+        {
+          "set": [
+            "starterFed",
+            "starter_warm"
+          ]
+        },
+        {
+          "clock": 0.5
+        },
+        {
+          "focus": "starter"
+        }
+      ],
+      "if": {
+        "notFlag": "starter_warm"
+      }
+    },
     {
       "tag": "chains",
       "items": [

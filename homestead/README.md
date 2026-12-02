@@ -68,6 +68,16 @@ Authored in `tools/content-generator/unfold.py`, which sets room `wake`, `early`
 
 **Things move.** Doors, gates and the old refrigerator swing open on their hinges. Lids flip up, flaps drop, drawers slide out, and the pantry curtain draws aside, revealing darkness, daylight or a warm glow behind. The moving piece is cut from the painting itself. Opening into another place holds the old scene while the door swings, then fades through. A locked door rattles and stays shut. Whatever you take lifts out of the scene and flies to your pack. Hotspots carry `anim: {type, hinge, inside}`, written by `tools/content-generator/anims.py`; see `actAnimate()` in `js/ui.js`.
 
+## Puzzles: one on your mind
+
+The year is made of puzzles you focus on. Only three are open at once, and one is on your mind: it shows under the scene and at the top of The Thread, and the people you talk to answer it with a riddle first, then something plainer. Stuck? Walk away from it and turn to another; it waits. Solve one and the land offers the next. A puzzle that belongs to a season fades without blame if the year moves past it (the swarm flies off, the creek drops).
+
+Each puzzle is one real skill, worked out with your hands across a place or two: a thing to find or make, a clue for every wrong try, and something underneath it that's stranger than it looks. The quizzes are gone: the tempting quick way gives you a consequence and a clue, and the right way is done.
+
+Twenty-six, in roughly the order they open: the quiet pile, priming the pump, the smoke that won't draw, mice in the grain, the oldest bean, the swarm, the cracked wall, the starter's line, the calendar cards, the trout line, our turn at the headgate, hail watch, cheese that won't set, the heron, the mycelium map, the loupe cabinet, Bramble's bad day, fridge to icebox, kraut gone soft, the soap that won't trace, the rug on the frame, the radio, squash that wouldn't keep, light in the dark cellar, the stones in the grass, and the chord. What you tended comes with you into the Fold.
+
+Engine: `puzzleTick`, `focusPuzzle`, conditions `pz`, `pzDone`, `focus`, effect `focus`; content in `config.puzzles` and `config.puzzleCap`. Scripts: `chainlib.py` (helpers, safe to re-run), `chains.py`, `chains_a.py` to `chains_d.py`.
+
 ## The Thread: what to do next
 
 The family left a trail for whoever came next (`tools/content-generator/thread.py`). Each lesson you finish turns up a short note in one of their hands, pointing at the next place. It's a clue, not an instruction, and a little eerie, as if they knew what you'd need and in what order:
@@ -122,7 +132,7 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, `moments.py`, `portal.py`, `puzzles.py`, `visions.py`, `yoshua.py`, `glimmers.py`, then `polish.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, `moments.py`, `portal.py`, `puzzles.py`, `visions.py`, `yoshua.py`, `glimmers.py`, then `polish.py`, then the puzzle chains: `chains.py`, `chains_a.py`, `chains_b.py`, `chains_c.py`, `chains_d.py`.
 
 ## One year, a little at a time
 

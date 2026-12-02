@@ -1155,6 +1155,73 @@
     {
       "raw": "<path d=\"M1180 980 q60 -14 130 -6 M1240 975 l24 -18 M1280 974 l18 12\" stroke=\"#6a4a30\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>",
       "detail4": 1
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "bramble"
+          },
+          {
+            "flag": "bramble_gate"
+          }
+        ]
+      },
+      "rect": [
+        985,
+        700,
+        12,
+        110
+      ],
+      "fill": "#6a4a30",
+      "r": 3,
+      "tag": "chains_b"
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "pz": "bramble"
+          },
+          {
+            "flag": "bramble_gate"
+          }
+        ]
+      },
+      "rect": [
+        1150,
+        700,
+        12,
+        110
+      ],
+      "fill": "#6a4a30",
+      "r": 3,
+      "tag": "chains_b"
+    },
+    {
+      "if": {
+        "flag": "bramble_gate"
+      },
+      "path": "M997 720 L1150 720 M997 760 L1150 760 M997 800 L1150 800 M997 720 L1150 800",
+      "stroke": "#7a5a3a",
+      "width": 7,
+      "tag": "chains_b"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "pz": "bramble"
+          },
+          {
+            "notFlag": "bramble_gate"
+          }
+        ]
+      },
+      "path": "M997 720 L1060 690 M997 760 L1060 740 M997 800 L1060 795 M1060 690 L1060 795",
+      "stroke": "#7a5a3a",
+      "width": 7,
+      "tag": "chains_b"
     }
   ],
   "hotspots": [
@@ -1442,7 +1509,18 @@
         120
       ],
       "actions": {
-        "look": "Bruised windfalls buzzing with wasps. Compost, or goat treats.",
+        "look": [
+          {
+            "if": {
+              "pz": "bramble"
+            },
+            "text": "Trampled, half eaten, goat prints all through them, little split hearts in the mud. They came from the far end, by the gate.",
+            "tag": "chains_b"
+          },
+          {
+            "text": "Bruised windfalls buzzing with wasps. Compost, or goat treats."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -1647,6 +1725,72 @@
         ]
       },
       "tag": "chains"
+    },
+    {
+      "id": "bramble_gate",
+      "name": "Orchard Gate",
+      "rect": [
+        960,
+        620,
+        220,
+        200
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "bramble"
+          },
+          {
+            "flag": "bramble_gate"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "bramble_gate"
+            },
+            "text": "Shut, the wire loop over the post. Twice, now that you think of it."
+          },
+          {
+            "text": "The orchard gate hangs open. The wire loop lies in the grass, bent where a clever mouth worked it off the post."
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "flag": "bramble_gate"
+            },
+            "text": "It's shut."
+          },
+          {
+            "text": "You swing it to and drop the loop over the post. Then, because it's Bramble, a second loop, twisted. She'll test it. Every goat tests every gate you ever build.",
+            "do": [
+              {
+                "set": "bramble_gate"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "Bramble got into the windfalls. You milked her in the straw and shut the orchard gate twice.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "A twist of wire would do it better than anything you're holding. Just close it."
+          }
+        ],
+        "take": "It's a gate. It belongs where it is."
+      },
+      "tag": "chains_b"
     }
   ],
   "exits": [

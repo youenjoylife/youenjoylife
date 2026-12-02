@@ -298,6 +298,71 @@
         ],
         "speak": "The root hums: \"Thirsty. Always thirsty. The golden ones help.\""
       }
+    },
+    {
+      "id": "myc_page",
+      "name": "A Folded Page",
+      "rect": [
+        200,
+        640,
+        300,
+        200
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "myc_beam"
+          },
+          {
+            "notFlag": "myc_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            230,
+            660,
+            240,
+            160
+          ],
+          "fill": "#efe6d0",
+          "r": 6,
+          "opacity": 0.9
+        },
+        {
+          "path": "M240 700 h200 M240 730 h180 M240 760 h200",
+          "stroke": "#8a7a5a",
+          "width": 3
+        }
+      ],
+      "actions": {
+        "look": "Caught in the golden threads, a folded page, huge as a field at this size. The threads run into it and out of it as if it were one more root.",
+        "take": [
+          {
+            "text": "You lift a corner. At this size it's light as a leaf, and the threads let go of it one by one, politely. Aja's hand.",
+            "do": [
+              {
+                "skill": "page_threads"
+              },
+              {
+                "set": "myc_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You followed the threads from a spore print to the beam to a page under the garden.",
+                  "thread": "soil"
+                }
+              }
+            ]
+          }
+        ],
+        "speak": "\"Ours,\" the threads say, from everywhere. \"Yours. Same thing.\""
+      },
+      "tag": "chains_d"
     }
   ],
   "friend": [

@@ -1436,8 +1436,59 @@
         200
       ],
       "actions": {
-        "look": "A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare."
-      }
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotLoupe"
+                },
+                {
+                  "notFlag": "loupe_note"
+                }
+              ]
+            },
+            "text": "A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare. Under the words, a line of something smaller. Too small to read.",
+            "do": [
+              {
+                "focus": "loupe"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "flag": "loupe_note"
+            },
+            "text": "THE REST OF THIS CABINET IS FOR ANOTHER YEAR. And under it, in pencil: <i>or for whoever looks closer.</i>",
+            "tag": "chains_c"
+          },
+          {
+            "text": "A note pinned by the window: \"THE REST OF THIS CABINET IS FOR ANOTHER YEAR.\" The shelf below is bare."
+          }
+        ],
+        "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "notFlag": "loupe_note"
+            },
+            "text": "Under the glass the pencil line swims up, huge: <i>or for whoever looks closer.</i> And below the bare shelf, where you saw only wall, the plaster is a face of tiny drawers.",
+            "do": [
+              {
+                "set": "loupe_note"
+              },
+              {
+                "focus": "loupe"
+              }
+            ],
+            "tag": "chains_c"
+          }
+        ]
+      },
+      "_verbs_chains_c": [
+        "use"
+      ]
     },
     {
       "id": "loupe",
@@ -1517,6 +1568,510 @@
         "type": "drawer",
         "inside": "dark"
       }
+    },
+    {
+      "id": "drawers",
+      "name": "Little Drawers",
+      "rect": [
+        760,
+        400,
+        300,
+        240
+      ],
+      "if": {
+        "flag": "loupe_note"
+      },
+      "art": [
+        {
+          "rect": [
+            770,
+            410,
+            280,
+            220
+          ],
+          "fill": "#6a4a30",
+          "r": 6
+        },
+        {
+          "rect": [
+            784,
+            424,
+            74,
+            86
+          ],
+          "fill": "#8a6a48",
+          "r": 4
+        },
+        {
+          "rect": [
+            874,
+            424,
+            74,
+            86
+          ],
+          "fill": "#8a6a48",
+          "r": 4
+        },
+        {
+          "rect": [
+            964,
+            424,
+            74,
+            86
+          ],
+          "fill": "#8a6a48",
+          "r": 4
+        },
+        {
+          "rect": [
+            784,
+            526,
+            74,
+            86
+          ],
+          "fill": "#8a6a48",
+          "r": 4
+        },
+        {
+          "rect": [
+            874,
+            526,
+            74,
+            86
+          ],
+          "fill": "#a8885a",
+          "r": 4
+        },
+        {
+          "rect": [
+            964,
+            526,
+            74,
+            86
+          ],
+          "fill": "#8a6a48",
+          "r": 4
+        },
+        {
+          "ellipse": [
+            821,
+            467,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "ellipse": [
+            911,
+            467,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "ellipse": [
+            1001,
+            467,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "ellipse": [
+            821,
+            569,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "ellipse": [
+            911,
+            569,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        },
+        {
+          "ellipse": [
+            1001,
+            569,
+            6,
+            6
+          ],
+          "fill": "#3a2414"
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "loupe_done"
+            },
+            "text": "Six drawers no bigger than matchboxes. All open now, and the middle one empty but for cedar."
+          },
+          {
+            "text": "Six drawers no bigger than matchboxes, five around one. No knobs. Each face is carved with something too small to see."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "loupe_done"
+            },
+            "text": "Nothing more in them but the smell of cedar."
+          },
+          {
+            "text": "No knobs, no seam you can get a nail into. The carvings are too small for eyes."
+          }
+        ],
+        "take": [
+          {
+            "text": "They don't pull. They open, or they don't."
+          }
+        ],
+        "use": [
+          {
+            "with": "loupe",
+            "if": {
+              "flag": "loupe_done"
+            },
+            "text": "Nothing more in them but the smell of cedar."
+          },
+          {
+            "with": "loupe",
+            "text": "Under the glass, each drawer face is a tiny landscape.",
+            "do": [
+              {
+                "focus": "loupe"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "seen": "micro_soil"
+                        },
+                        {
+                          "notFlag": "loupe_micro_soil"
+                        }
+                      ]
+                    },
+                    "text": "THE ROOT MARKET slides open at a touch: a pinch of dark soil, still faintly warm.",
+                    "do": [
+                      {
+                        "set": "loupe_micro_soil"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "seen": "micro_soil"
+                      }
+                    },
+                    "text": "THE ROOT MARKET: shut. You haven't been there."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "seen": "micro_compost"
+                        },
+                        {
+                          "notFlag": "loupe_micro_compost"
+                        }
+                      ]
+                    },
+                    "text": "THE HOT HEART slides open at a touch: a curl of white thread, dry as lace.",
+                    "do": [
+                      {
+                        "set": "loupe_micro_compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "seen": "micro_compost"
+                      }
+                    },
+                    "text": "THE HOT HEART: shut. You haven't been there."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "seen": "micro_milk"
+                        },
+                        {
+                          "notFlag": "loupe_micro_milk"
+                        }
+                      ]
+                    },
+                    "text": "THE WHITE OCEAN slides open at a touch: a bead of dried cream, gone amber.",
+                    "do": [
+                      {
+                        "set": "loupe_micro_milk"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "seen": "micro_milk"
+                      }
+                    },
+                    "text": "THE WHITE OCEAN: shut. You haven't been there."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "seen": "micro_starter"
+                        },
+                        {
+                          "notFlag": "loupe_micro_starter"
+                        }
+                      ]
+                    },
+                    "text": "THE BUBBLE CATHEDRAL slides open at a touch: a flake of dried starter in waxed paper, marked IN CASE.",
+                    "do": [
+                      {
+                        "set": "loupe_micro_starter"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "seen": "micro_starter"
+                      }
+                    },
+                    "text": "THE BUBBLE CATHEDRAL: shut. You haven't been there."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "seen": "micro_brine"
+                        },
+                        {
+                          "notFlag": "loupe_micro_brine"
+                        }
+                      ]
+                    },
+                    "text": "THE BRINE SEA slides open at a touch: a pinch of gray salt and one caraway seed.",
+                    "do": [
+                      {
+                        "set": "loupe_micro_brine"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "seen": "micro_brine"
+                      }
+                    },
+                    "text": "THE BRINE SEA: shut. You haven't been there."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "any": [
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_milk"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_milk"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_milk"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_soil"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_milk"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_milk"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_compost"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "seen": "micro_milk"
+                            },
+                            {
+                              "seen": "micro_starter"
+                            },
+                            {
+                              "seen": "micro_brine"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "text": "The middle drawer has no landscape at all. Just a carved eye, very small, looking back. It slides open. A milk tooth in a twist of paper, and a slip in Aja's hand: <i>Amiya's first. She wanted to see it under the loupe. We looked for an hour.</i>",
+                    "do": [
+                      {
+                        "set": "loupe_done"
+                      },
+                      {
+                        "evo": 3
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      },
+                      {
+                        "ripple": {
+                          "text": "You opened the little drawers in the herb room.",
+                          "thread": "loupe"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "text": "The middle one stays shut. It has no landscape. Just a carved eye, very small, waiting for you to have been more places."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "It wants something that sees small."
+          }
+        ]
+      },
+      "tag": "chains_c"
     }
   ],
   "exits": [

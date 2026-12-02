@@ -660,6 +660,42 @@
         ],
         "use": [
           {
+            "with": "yogurt",
+            "if": {
+              "flag": "churn_cold"
+            },
+            "text": "Already chilling hard. Leave it be.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "yogurt",
+            "text": "You set the crock of cultured cream in the running cold. By morning it's chilled hard, 34 to 38°F.",
+            "do": [
+              {
+                "set": "churn_cold"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "Colder still. It wants the opposite.",
+            "tag": "chains_a"
+          },
+          {
             "with": "loupe",
             "if": {
               "not": {
@@ -791,6 +827,37 @@
                 }
               ]
             },
+            "text": "You ladle off the thin cream into its own crock, then lift out the skimmed milk. Patience was the trick.",
+            "do": [
+              {
+                "unset": "milkChilling"
+              },
+              {
+                "give": "cream"
+              },
+              {
+                "give": "cold_milk"
+              },
+              {
+                "skill": "cream"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "elapsed": [
+                    "chillStart",
+                    1
+                  ]
+                }
+              ]
+            },
             "text": "",
             "do": [
               {
@@ -898,6 +965,49 @@
       "actions": {
         "look": "A tall dasher churn. Up, down, until the cream breaks.",
         "use": [
+          {
+            "with": "yogurt",
+            "if": {
+              "flag": "churn_cold"
+            },
+            "text": "Hard-chilled, it churns: whipped, then all at once broken, white clumps knocking in the buttermilk. Goat butter is white, not yellow. You wash it in cold water until the water runs clear.",
+            "do": [
+              {
+                "take": "yogurt"
+              },
+              {
+                "give": "butter"
+              },
+              {
+                "unset": "churn_cold"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "butter"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "yogurt",
+            "text": "You churn and churn. Foam, then grease, and it never gathers. Too warm. Cold cream comes together.",
+            "do": [
+              {
+                "set": "churn_warmtry"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          },
           {
             "with": "cream",
             "text": "You pour in the cream and work the dasher. Up, down, a long time, with {friend} trading off. Then the sound changes: a slosh, a thump. The butter has broken from the buttermilk. You wash it in cold water and press it.",
@@ -1011,6 +1121,115 @@
       "actions": {
         "look": "Mold, follower board, lever, stone weight. Rennet turns milk to curd; the press turns curd to cheese.",
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cheese_milk"
+                },
+                {
+                  "hasAny": [
+                    "rennet",
+                    "nettle_rennet"
+                  ]
+                }
+              ]
+            },
+            "text": "Into the warm milk, a little clabber and the rennet. You wait. It sets like custard, a clean break when you lift it on a knife. Cut the curd, cook it slowly toward 100°F, drain the whey, salt, mold, press: twelve hours, flip, twelve more. A pale wheel, ready to grow its own wild rind.",
+            "do": [
+              {
+                "take": "cheese_milk"
+              },
+              {
+                "give": "cheese"
+              },
+              {
+                "set": [
+                  "cheese_made",
+                  "cheese_warmed"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": [
+                  "cheese",
+                  "rennet"
+                ]
+              },
+              {
+                "skill": "raw_milk"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Your first wheel, set down in the cellar to grow its own rind.",
+                  "thread": "cheese"
+                }
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "has": "cheese_milk"
+            },
+            "text": "Warm milk, waiting. It needs rennet: a kid's fourth stomach, or nettles simmered and strained.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cold_milk"
+                },
+                {
+                  "hasAny": [
+                    "rennet",
+                    "nettle_rennet"
+                  ]
+                },
+                {
+                  "notFlag": "cheese_coldtry"
+                }
+              ]
+            },
+            "text": "You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm.",
+            "do": [
+              {
+                "set": "cheese_coldtry"
+              },
+              {
+                "focus": "cheese"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cold_milk"
+                },
+                {
+                  "hasAny": [
+                    "rennet",
+                    "nettle_rennet"
+                  ]
+                }
+              ]
+            },
+            "text": "Still cold. Still milk. It wants warming first.",
+            "tag": "chains_b"
+          },
           {
             "if": {
               "not": {

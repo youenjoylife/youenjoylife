@@ -691,6 +691,23 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "flag": "wall_cracked"
+                },
+                {
+                  "notFlag": "wall_sand"
+                }
+              ]
+            },
+            "text": "Sand at the bottom, a thick band of it, then silt, then clay. The jar is clear about what this earth is mostly made of. Your cracked mix wasn't.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "jarTested"
             },
             "text": "Sand at the bottom, then silt, then a good band of clay. Enough to bind, sand for strength."
@@ -815,76 +832,116 @@
             "text": "Treading cob takes two, rolling it across the tarp between you. Someone will come who's good at this."
           },
           {
-            "text": "",
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "notFlag": "cobDone"
+                },
+                {
+                  "notFlag": "wall_sand"
+                },
+                {
+                  "has": [
+                    "clay_soil",
+                    "straw"
+                  ]
+                },
+                {
+                  "notFlag": "wall_cracked"
+                }
+              ]
+            },
+            "text": "Clay, water and straw, trodden smooth. You build a test lift onto the wall and leave it overnight. By morning it's crazed with cracks, like theirs. Clay alone shrinks too much as it dries.",
             "do": [
               {
-                "choice": {
-                  "prompt": "Clay subsoil, sand, straw, water. How do you mix it?",
-                  "options": [
-                    {
-                      "text": "Clay and sand on the tarp with water, tread it barefoot together, roll it with the tarp, tread again, then work in straw until it holds together like stiff bread dough.",
-                      "then": [
-                        {
-                          "text": "You and {friend} stomp and laugh and roll the tarp, stomp and roll, mud to the knees. You fold in straw until the cob holds a shape. Then you build it onto the wall in thick, kneaded handfuls, one lift of a foot or less at a time, letting each dry a day or three before the next. Over the weeks the room closes in.",
-                          "do": [
-                            {
-                              "swap": [
-                                "clay_soil",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "take": "straw"
-                            },
-                            {
-                              "set": "cobDone"
-                            },
-                            {
-                              "meter": {
-                                "warmth": 2,
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "clock": 2
-                            },
-                            {
-                              "skill": "cob"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Just clay and water, no sand or straw. Clay is the glue, after all.",
-                      "then": [
-                        {
-                          "text": "It dries into spidering cracks. Clay alone shrinks too much. Cob needs clay, sand and straw.",
-                          "do": [
-                            {
-                              "clock": 1
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Mix it with a shovel, one person, to save time.",
-                      "then": [
-                        {
-                          "text": "An hour of shoveling, still lumpy and dry. Cob wants feet, and a friend to tread with.",
-                          "do": [
-                            {
-                              "clock": 0.5
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                "set": "wall_cracked"
+              },
+              {
+                "focus": "wall"
+              },
+              {
+                "clock": 1
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "notFlag": "cobDone"
+                },
+                {
+                  "notFlag": "wall_sand"
+                },
+                {
+                  "has": [
+                    "clay_soil",
+                    "straw"
                   ]
                 }
+              ]
+            },
+            "text": "Clay and straw and no sand: it will crack again. The jar said what this earth is made of.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "notFlag": "cobDone"
+                },
+                {
+                  "flag": "wall_sand"
+                },
+                {
+                  "has": [
+                    "clay_soil",
+                    "straw"
+                  ]
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "Clay and sand on the tarp with water. You and {friend} tread it barefoot, roll it with the tarp, tread again, then fold in straw until a twisted rope of it holds. Thick, kneaded handfuls onto the wall, a foot or less at a time, each lift drying a day or three before the next. Over the weeks the room closes in.",
+            "do": [
+              {
+                "swap": [
+                  "clay_soil",
+                  "bucket"
+                ]
+              },
+              {
+                "take": "straw"
+              },
+              {
+                "set": "cobDone"
+              },
+              {
+                "meter": {
+                  "warmth": 2,
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 2
+              },
+              {
+                "skill": "cob"
               }
-            ]
+            ],
+            "tag": "chains_c"
           }
         ]
       }
@@ -900,8 +957,81 @@
       ],
       "actions": {
         "look": "Coarse sand for cob and plaster.",
-        "take": "It goes straight to the tarp when you mix."
-      }
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "notFlag": "wall_sand"
+                },
+                {
+                  "notFlag": "cobDone"
+                }
+              ]
+            },
+            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay. The book's mix, near enough.",
+            "do": [
+              {
+                "set": "wall_sand"
+              },
+              {
+                "focus": "wall"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "wall_sand"
+                },
+                {
+                  "notFlag": "cobDone"
+                }
+              ]
+            },
+            "text": "It's on the tarp already, waiting for the clay.",
+            "tag": "chains_c"
+          },
+          {
+            "text": "It goes straight to the tarp when you mix."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "notFlag": "wall_sand"
+                },
+                {
+                  "notFlag": "cobDone"
+                }
+              ]
+            },
+            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay.",
+            "do": [
+              {
+                "set": "wall_sand"
+              },
+              {
+                "focus": "wall"
+              }
+            ],
+            "tag": "chains_c"
+          }
+        ]
+      },
+      "_verbs_chains_c": [
+        "make"
+      ]
     },
     {
       "id": "wall",
@@ -914,6 +1044,35 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "cobDone"
+                },
+                {
+                  "flag": "wall_cracked"
+                },
+                {
+                  "notFlag": "wall_sand"
+                }
+              ]
+            },
+            "text": "Shoulder high, and the top lift is crazed with cracks, fine as a dry riverbed. Your test lift too. Clay alone shrinks as it dries.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "notFlag": "cobDone"
+            },
+            "text": "Earth walls, shoulder high, curved at the corners. The top lift is crazed with cracks, fine as a dry riverbed. Someone built that one in a hurry.",
+            "do": [
+              {
+                "focus": "wall"
+              }
+            ],
+            "tag": "chains_c"
+          },
           {
             "if": {
               "flag": "cobDone"
@@ -977,75 +1136,198 @@
             "text": "Roofing takes more hands than you have. Not yet."
           },
           {
-            "text": "",
+            "if": {
+              "notFlag": "cc_roofSag"
+            },
+            "text": "You heave one bucket of soil onto a plank across the rafters. The plank bows. Soaked, a living roof weighs 25 to 40 pounds a square foot. These rafters were never built for that.",
             "do": [
               {
-                "choice": {
-                  "prompt": "A living roof. How do you build it?",
-                  "options": [
-                    {
-                      "text": "Beef up the structure first: heavier rafters and decking built for 25-40 lbs per square foot when saturated. Then the most careful layer, an EPDM membrane, then drainage, soil and plants.",
-                      "then": [
-                        {
-                          "text": "You and {friend} sister heavier rafters onto the old ones (the book says an engineer should look at any existing roof first), deck it solid, and lay the EPDM membrane slowly, seams sealed, edges turned up. Then a drainage layer and a light growing mix, not topsoil, and sod. A roof that grows, and holds warmth in.",
-                          "do": [
-                            {
-                              "set": "roofDone"
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1,
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "clock": 2
-                            },
-                            {
-                              "skill": "living_roof"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "The rafters look fine. Lay plastic sheeting and pile on the soil.",
-                      "then": [
-                        {
-                          "text": "It looks wonderful for a week.",
-                          "do": [
-                            {
-                              "die": "living_roof"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Skip the membrane. Soil straight onto the boards; the plants will drink the water.",
-                      "then": [
-                        {
-                          "text": "The first long rain drips through and the decking goes soft. The membrane is the most critical layer. You strip it all off.",
-                          "do": [
-                            {
-                              "clock": 1.5
-                            },
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
+                "set": "cc_roofSag"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "notFlag": "cc_rafters"
+            },
+            "text": "Not on these rafters. Something heavier first.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "notFlag": "cc_membrane"
+            },
+            "text": "Soil straight onto boards, and the first long rain finds its way through. Under the soil goes the most careful layer.",
+            "tag": "chains_c"
+          },
+          {
+            "if": {
+              "friend": true
+            },
+            "text": "Then a drainage layer and a light growing mix, not topsoil, and sod. A roof that grows, and holds warmth in.",
+            "do": [
+              {
+                "set": "roofDone"
+              },
+              {
+                "meter": {
+                  "warmth": 1,
+                  "spirit": 1
                 }
+              },
+              {
+                "clock": 2
+              },
+              {
+                "skill": "living_roof"
+              }
+            ],
+            "tag": "chains_c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timbers",
+      "name": "Heavy Timbers",
+      "rect": [
+        1330,
+        560,
+        190,
+        110
+      ],
+      "if": {
+        "flag": "cc_roofSag"
+      },
+      "art": [
+        {
+          "rect": [
+            1335,
+            610,
+            180,
+            22
+          ],
+          "fill": "#8a6a42",
+          "r": 3
+        },
+        {
+          "rect": [
+            1345,
+            588,
+            170,
+            22
+          ],
+          "fill": "#9a7a4e",
+          "r": 3
+        },
+        {
+          "rect": [
+            1340,
+            632,
+            175,
+            22
+          ],
+          "fill": "#7a5a36",
+          "r": 3
+        }
+      ],
+      "actions": {
+        "look": "Rough-sawn timbers under an old tarp, thick as your thigh. Somebody's plan for later.",
+        "take": "Each one is a two-person carry, and it belongs on the roof.",
+        "make": [
+          {
+            "if": {
+              "flag": "cc_rafters"
+            },
+            "text": "Already up, sistered tight to the old rafters."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "One end of a timber in your arms, and nobody on the other. Not alone."
+          },
+          {
+            "text": "You and {friend} sister the heavy timbers onto the old rafters and deck it solid. The book wants an engineer's eye on any old roof. There's no engineer. You build heavier than you think you need.",
+            "do": [
+              {
+                "set": "cc_rafters"
+              },
+              {
+                "clock": 1
               }
             ]
           }
         ]
-      }
+      },
+      "tag": "chains_c"
+    },
+    {
+      "id": "membrane",
+      "name": "Roll of Black Rubber",
+      "rect": [
+        1350,
+        420,
+        160,
+        100
+      ],
+      "if": {
+        "flag": "cc_rafters"
+      },
+      "art": [
+        {
+          "ellipse": [
+            1430,
+            470,
+            70,
+            30
+          ],
+          "fill": "#2a2a2a"
+        },
+        {
+          "ellipse": [
+            1500,
+            470,
+            12,
+            30
+          ],
+          "fill": "#444"
+        }
+      ],
+      "actions": {
+        "look": "EPDM membrane, rolled tight, a seam kit taped to it. Under soil, a leak is a leak you'll never find.",
+        "take": "It's big and heavy, and it tears if it drags. It goes straight onto the roof.",
+        "make": [
+          {
+            "if": {
+              "flag": "cc_membrane"
+            },
+            "text": "It's down, seams sealed."
+          },
+          {
+            "if": {
+              "friend": false
+            },
+            "text": "It's big and heavy and it tears if it drags. Two people."
+          },
+          {
+            "text": "You unroll it slowly across the deck, seams sealed, edges turned up. The most careful layer.",
+            "do": [
+              {
+                "set": "cc_membrane"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "chains_c"
     }
   ],
   "exits": [

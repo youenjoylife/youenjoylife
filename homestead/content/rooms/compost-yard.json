@@ -1245,6 +1245,31 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k4"
+                },
+                {
+                  "notFlag": "calendar_p4"
+                }
+              ]
+            },
+            "text": "Burned into the hot bay's top board: TURN EVERY 5-7 DAYS, WHILE IT'S HOT.",
+            "do": [
+              {
+                "set": "calendar_k4"
+              },
+              {
+                "focus": "calendar"
+              }
+            ],
+            "tag": "chains_c"
+          },
+          {
+            "if": {
               "flag": "pileDry"
             },
             "text": "Barely warm. No steam, no smell of anything working. Push a hand in and the middle is dusty.",

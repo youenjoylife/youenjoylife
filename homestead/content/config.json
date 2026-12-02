@@ -7427,6 +7427,97 @@
           "set": "hailWarned"
         }
       ]
+    },
+    {
+      "id": "smoke_back",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "notFlag": "smoke_back"
+          }
+        ]
+      },
+      "text": "You open the stove to cook. Smoke rolls back out of the firebox, gray and stinging, and hangs under the ceiling. The stove won't draw.",
+      "do": [
+        {
+          "set": "smoke_back"
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "smoke_clear",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_wait"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          },
+          {
+            "elapsed": [
+              "smoke_waitAt",
+              1.5
+            ]
+          }
+        ]
+      },
+      "text": "The chimney's gone quiet. The swifts have flown. One twist of lit straw by the flue and the stove draws like a held breath let go.",
+      "do": [
+        {
+          "set": "smoke_fixed"
+        },
+        {
+          "meter": {
+            "warmth": 1
+          }
+        },
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "squash_soft",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "flag": "squash_uncured"
+          },
+          {
+            "elapsed": [
+              "squash_shelfAt",
+              3
+            ]
+          },
+          {
+            "notFlag": "squash_rescued"
+          }
+        ]
+      },
+      "text": "A sweetish smell on the top shelf. One squash has gone soft at the stem, weeping onto the plank. The others dent under a thumbnail.",
+      "do": [
+        {
+          "set": "squash_soft"
+        },
+        {
+          "meter": {
+            "food": -1
+          }
+        }
+      ],
+      "tag": "chains_c"
     }
   ],
   "verbs": [
@@ -14108,6 +14199,1294 @@
         }
       ],
       "tag": "chains"
+    },
+    {
+      "id": "smoke",
+      "order": 14,
+      "title": "The Smoke That Won't Draw",
+      "line": "Smoke rolls back into the kitchen. The stove won't draw.",
+      "opens": {
+        "flag": "smoke_back"
+      },
+      "done": {
+        "flag": "smoke_fixed"
+      },
+      "where": "kitchen",
+      "doneText": "Smoke goes up again, the way smoke is supposed to.",
+      "nudge": [
+        "\"Cold air sits in a cold pipe. And what else lives in chimneys, in spring?\"",
+        "\"Warm the flue with a lit twist of straw. Then look at the chimney from outside.\""
+      ],
+      "hints": {
+        "kitchen": "Smoke hangs under the ceiling. The stove won't draw.",
+        "land": "Small dark birds circle the cob house chimney."
+      },
+      "steps": [
+        {
+          "t": "Warm the flue.",
+          "done": {
+            "flag": "smoke_warm"
+          }
+        },
+        {
+          "t": "Find what's in the chimney.",
+          "done": {
+            "flag": "smoke_nest"
+          }
+        },
+        {
+          "t": "Decide about the nest.",
+          "done": {
+            "any": [
+              {
+                "flag": "smoke_wait"
+              },
+              {
+                "flag": "smoke_fixed"
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "mice",
+      "order": 16,
+      "title": "Mice in the Grain",
+      "line": "A chewed sack. A trail of oats behind the shelf.",
+      "opens": {
+        "all": [
+          {
+            "seen": "pantry"
+          },
+          {
+            "any": [
+              {
+                "flag": "tallyRead"
+              },
+              {
+                "phase": "Early Summer"
+              }
+            ]
+          }
+        ]
+      },
+      "done": {
+        "all": [
+          {
+            "flag": "oatsTinned"
+          },
+          {
+            "flag": "mice_plugged"
+          }
+        ]
+      },
+      "where": "pantry",
+      "doneText": "Bigu takes up a post by the patched hole. Not to hunt. To watch. Somebody has to.",
+      "nudge": [
+        "\"A sack is a suggestion, to a mouse. What isn't?\"",
+        "\"Sift the oats, tin them (there are tins behind the jars), then patch the hole by the baseboard.\""
+      ],
+      "hints": {
+        "pantry": "Oats spilled behind the shelf. Small, busy footprints in the dust.",
+        "kitchen": "Bigu, asleep. A mouse is not her concern."
+      },
+      "steps": [
+        {
+          "t": "Sift what they've touched.",
+          "done": {
+            "any": [
+              {
+                "flag": "mice_sifted"
+              },
+              {
+                "flag": "oatsTinned"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Somewhere a mouse can't follow.",
+          "done": {
+            "flag": "oatsTinned"
+          }
+        },
+        {
+          "t": "Find how they get in.",
+          "done": {
+            "flag": "mice_plugged"
+          }
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "starter",
+      "order": 24,
+      "title": "The Starter's Line",
+      "line": "The bread won't rise. The starter is sulking in the cold.",
+      "opens": {
+        "all": [
+          {
+            "flag": "breadBaked"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "starter_risen"
+      },
+      "where": "kitchen",
+      "doneText": "It rises every time now. You keep it where it's warm.",
+      "nudge": [
+        "\"Warm, not hot. Where does this kitchen keep its gentle heat?\"",
+        "\"The stove's warming shelf, once it's lit. Or a stone that holds warmth.\""
+      ],
+      "hints": {
+        "kitchen": "The starter crock sits against the cold stone wall."
+      },
+      "steps": [
+        {
+          "t": "Find out why it won't rise.",
+          "done": {
+            "any": [
+              {
+                "flag": "starter_cold"
+              },
+              {
+                "flag": "starter_warm"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Somewhere warm, not hot.",
+          "done": {
+            "flag": "starter_warm"
+          }
+        },
+        {
+          "t": "Make the dough again.",
+          "done": {
+            "flag": "starter_risen"
+          }
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "soap",
+      "order": 48,
+      "title": "The Soap That Won't Trace",
+      "line": "Lye and tallow, stirred and stirred. It stays thin as milk.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "has": "tallow"
+          }
+        ]
+      },
+      "done": {
+        "flag": "soap_done"
+      },
+      "where": "craft",
+      "doneText": "Bars in the mold, curing. Fat and ash, and patience.",
+      "nudge": [
+        "\"Soap is fat plus an alkali. And cold fat doesn't want to meet anyone.\"",
+        "\"Lye water comes from the crock by the stove. Then warm the pot gently: the stove, or the dye pot's little burner.\""
+      ],
+      "hints": {
+        "craft": "The soap mold waits, cloth-lined.",
+        "kitchen": "The lye crock sits by the stove, for ash and water."
+      },
+      "steps": [
+        {
+          "t": "Lye water and tallow.",
+          "done": {
+            "any": [
+              {
+                "flag": "soap_cold"
+              },
+              {
+                "flag": "soap_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "It won't come together. Warm it, gently.",
+          "done": {
+            "any": [
+              {
+                "has": "soap_traced"
+              },
+              {
+                "flag": "soap_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Into the mold.",
+          "done": {
+            "flag": "soap_done"
+          }
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "rug",
+      "order": 50,
+      "title": "The Rug on the Frame",
+      "line": "Cold floor. A bag of worn clothes on a nail.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "any": [
+              {
+                "has": "tallow"
+              },
+              {
+                "has": "hide"
+              },
+              {
+                "flag": "lanternLit"
+              },
+              {
+                "flag": "soap_done"
+              }
+            ]
+          }
+        ]
+      },
+      "done": {
+        "all": [
+          {
+            "flag": "rug_laid"
+          },
+          {
+            "flag": "rug_sleeve"
+          }
+        ]
+      },
+      "where": "craft",
+      "doneText": "A rug by the stove, and a very small sweater, finished, folded on the chair. You don't know who it's for. Your hands seem to.",
+      "nudge": [
+        "\"Worn out isn't used up. What do three strands make?\"",
+        "\"Take the rags from the bag, braid them with the wool, lay it by the stove. And the sweater wants finishing.\""
+      ],
+      "hints": {
+        "craft": "A bag of worn clothes hangs on a nail. The floor is cold."
+      },
+      "steps": [
+        {
+          "t": "The rag bag.",
+          "done": {
+            "flag": "rug_bag"
+          }
+        },
+        {
+          "t": "Braid, coil, stitch.",
+          "done": {
+            "any": [
+              {
+                "has": "rug_braided"
+              },
+              {
+                "flag": "rug_laid"
+              }
+            ]
+          }
+        },
+        {
+          "t": "By the stove.",
+          "done": {
+            "flag": "rug_laid"
+          }
+        },
+        {
+          "t": "The small sweater.",
+          "show": {
+            "flag": "rug_bag"
+          },
+          "done": {
+            "flag": "rug_sleeve"
+          }
+        }
+      ],
+      "tag": "chains_a"
+    },
+    {
+      "id": "cheese",
+      "order": 34,
+      "title": "Cheese That Won't Set",
+      "line": "Rennet in the milk. An hour. Still milk.",
+      "opens": {
+        "all": [
+          {
+            "seen": "dairy"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "cheese_made"
+      },
+      "where": "dairy",
+      "nudge": [
+        "\"Rennet comes from a nursing kid. How warm was that milk, inside its mother?\"",
+        "\"Not spring-cold, not stove-hot. The kettle's warm water, at the back of the stove. 88 to 90.\""
+      ],
+      "hints": {
+        "dairy": "Milk, rennet, a press. And a room as cold as January.",
+        "kitchen": "The kettle keeps its water warm at the back of the stove."
+      },
+      "steps": [
+        {
+          "t": "Cold milk and rennet. Nothing sets.",
+          "done": {
+            "any": [
+              {
+                "flag": "cheese_coldtry"
+              },
+              {
+                "flag": "cheese_made"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Warm it gently. Not a boil.",
+          "show": {
+            "flag": "cheese_coldtry"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "cheese_warmed"
+              },
+              {
+                "flag": "cheese_made"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Rennet, a clean break, the press.",
+          "show": {
+            "flag": "cheese_warmed"
+          },
+          "done": {
+            "flag": "cheese_made"
+          }
+        }
+      ],
+      "tag": "chains_b"
+    },
+    {
+      "id": "bramble",
+      "order": 42,
+      "title": "Bramble's Bad Day",
+      "line": "Bramble is bellowing in the barn. Something is wrong.",
+      "opens": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "brambleGone"
+          }
+        ]
+      },
+      "done": {
+        "flag": [
+          "bramble_walked",
+          "bramble_milked",
+          "bramble_gate"
+        ]
+      },
+      "where": "barn",
+      "fades": {
+        "any": [
+          {
+            "flag": "brambleGone"
+          },
+          {
+            "phase": "First Frost"
+          }
+        ]
+      },
+      "fadeText": "Bramble is herself again. Whatever it was, the day moved past it.",
+      "nudge": [
+        "\"A goat in trouble shows you where she's been. Look at her lips.\"",
+        "\"Walk her, milk her, then find the gate she came through. The orchard.\""
+      ],
+      "hints": {
+        "barn": "Bramble stands apart, sides round and tight.",
+        "orchard": "Goat prints in the windfalls."
+      },
+      "steps": [
+        {
+          "t": "Read her.",
+          "done": {
+            "flag": "bramble_seen"
+          }
+        },
+        {
+          "t": "Walk her.",
+          "show": {
+            "flag": "bramble_seen"
+          },
+          "done": {
+            "flag": "bramble_walked"
+          }
+        },
+        {
+          "t": "Milk her. She's hours late.",
+          "show": {
+            "flag": "bramble_seen"
+          },
+          "done": {
+            "flag": "bramble_milked"
+          }
+        },
+        {
+          "t": "Find how she got out.",
+          "show": {
+            "flag": "bramble_seen"
+          },
+          "done": {
+            "flag": "bramble_gate"
+          }
+        }
+      ],
+      "tag": "chains_b"
+    },
+    {
+      "id": "icebox",
+      "order": 44,
+      "title": "Fridge to Icebox",
+      "line": "A box built to hold cold, holding nothing.",
+      "opens": {
+        "all": [
+          {
+            "seen": "icebox"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "icebox_kept"
+      },
+      "where": "icebox",
+      "fades": {
+        "phase": "First Frost"
+      },
+      "fadeText": "Frost on the window. The whole world is an icebox now.",
+      "nudge": [
+        "\"The motor's dead. The walls still know how to hold cold. What would you bring them?\"",
+        "\"Clean it, coat it in straw, fill it with cold spring water. Then keep bringing it.\""
+      ],
+      "hints": {
+        "icebox": "Thick walls, a tight door, and nothing cold inside."
+      },
+      "steps": [
+        {
+          "t": "Make it clean.",
+          "done": {
+            "flag": "iceClean"
+          }
+        },
+        {
+          "t": "Give the walls a coat.",
+          "show": {
+            "flag": "iceClean"
+          },
+          "done": {
+            "flag": "icebox_straw"
+          }
+        },
+        {
+          "t": "Bring the cold.",
+          "show": {
+            "flag": "icebox_straw"
+          },
+          "done": {
+            "flag": "iceCold"
+          }
+        },
+        {
+          "t": "Put something in it that would spoil.",
+          "show": {
+            "flag": "iceCold"
+          },
+          "done": {
+            "flag": "icebox_stored"
+          }
+        },
+        {
+          "t": "Keep it cold.",
+          "show": {
+            "flag": "icebox_stored"
+          },
+          "done": {
+            "flag": "icebox_kept"
+          }
+        }
+      ],
+      "tag": "chains_b"
+    },
+    {
+      "id": "kraut",
+      "order": 46,
+      "title": "Under the Brine",
+      "line": "Kraut keeps all winter. If it stays under.",
+      "opens": {
+        "any": [
+          {
+            "has": "cabbage"
+          },
+          {
+            "flag": "kraut_packed"
+          }
+        ]
+      },
+      "done": {
+        "flag": "st_kraut"
+      },
+      "where": "cellar",
+      "nudge": [
+        "\"The brine itself is the protection. What happens to anything above it?\"",
+        "\"A folded outer leaf, and something heavy on it. A jar of water would do.\""
+      ],
+      "hints": {
+        "cellar": "The kraut crock, waiting for cabbage and salt."
+      },
+      "steps": [
+        {
+          "t": "Shred, salt, pack it hard.",
+          "done": {
+            "any": [
+              {
+                "flag": "kraut_packed"
+              },
+              {
+                "flag": "st_kraut"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Hold it under.",
+          "show": {
+            "flag": "kraut_packed"
+          },
+          "done": {
+            "flag": "st_kraut"
+          }
+        }
+      ],
+      "tag": "chains_b"
+    },
+    {
+      "id": "cellarlight",
+      "order": 56,
+      "title": "Light in the Dark Cellar",
+      "line": "The days are short. The nest boxes are empty.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "seen": "cellar"
+          },
+          {
+            "flag": "barnAwake"
+          }
+        ]
+      },
+      "done": {
+        "flag": [
+          "cl_face",
+          "cl_eggs"
+        ]
+      },
+      "where": "barn",
+      "fades": {
+        "phase": "First Frost"
+      },
+      "fadeText": "The hens rest for the winter now. They know what they're doing.",
+      "nudge": [
+        "\"They count the daylight. What could you give them, an hour before dawn?\"",
+        "\"Soft rush from the ditch bank, peeled and dipped in fat: a rushlight. Try the cellar first. Then the coop.\""
+      ],
+      "hints": {
+        "barn": "The hens settle earlier every night.",
+        "land": "Round green stems among the ditch grass.",
+        "cellar": "The back of the cellar, where no light reaches."
+      },
+      "steps": [
+        {
+          "t": "Find something that burns slow.",
+          "done": {
+            "any": [
+              {
+                "has": "cl_rush"
+              },
+              {
+                "has": "cl_rushlight"
+              },
+              {
+                "flag": "cl_lit"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Make a light.",
+          "show": {
+            "flag": "cl_gotRush"
+          },
+          "done": {
+            "any": [
+              {
+                "has": "cl_rushlight"
+              },
+              {
+                "flag": "cl_lit"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Into the dark, at the back of the cellar.",
+          "show": {
+            "flag": "cl_gotRush"
+          },
+          "done": {
+            "flag": "cl_face"
+          }
+        },
+        {
+          "t": "An hour of light for the hens.",
+          "show": {
+            "flag": "cl_gotRush"
+          },
+          "done": {
+            "flag": "cl_eggs"
+          }
+        }
+      ],
+      "tag": "chains_b"
+    },
+    {
+      "id": "wall",
+      "order": 22,
+      "title": "The Cracked Wall",
+      "line": "Their last lift cracked like a dry riverbed.",
+      "opens": {
+        "seen": "build"
+      },
+      "done": {
+        "flag": "cobDone"
+      },
+      "where": "build",
+      "doneText": "Clay to bind, sand for strength, straw to hold it. The wall closes in.",
+      "nudge": [
+        "\"The jar told you what this earth is made of. All of it.\"",
+        "\"Sand. Shovel sand onto the tarp before you tread.\""
+      ],
+      "hints": {
+        "build": "Cracks across the top of the wall. Something was missing from that mix."
+      },
+      "steps": [
+        {
+          "t": "Learn what the earth is made of.",
+          "done": {
+            "flag": "jarTested"
+          }
+        },
+        {
+          "t": "Give the clay what it lacks.",
+          "show": {
+            "flag": "jarTested"
+          },
+          "done": {
+            "flag": "wall_sand"
+          }
+        },
+        {
+          "t": "Tread it, and build.",
+          "show": {
+            "flag": "wall_sand"
+          },
+          "done": {
+            "flag": "cobDone"
+          }
+        }
+      ],
+      "tag": "chains_c"
+    },
+    {
+      "id": "calendar",
+      "order": 26,
+      "title": "The Calendar Cards",
+      "line": "Eight blank cards, and a line on each.",
+      "opens": {
+        "seen": "calendar"
+      },
+      "done": {
+        "flag": "calendarDone"
+      },
+      "where": "calendar",
+      "doneText": "\"Read it as a rhythm, not a rulebook.\"",
+      "nudge": [
+        "\"Each card says where to look. The land wrote it down somewhere.\"",
+        "\"Read the cards, go where they point, then come back and pin what you've learned.\""
+      ],
+      "hints": {
+        "calendar": "Blank cards in a pot of pins. Each one carries a line."
+      },
+      "tag": "chains_c"
+    },
+    {
+      "id": "hailwatch",
+      "order": 32,
+      "title": "Hail Watch",
+      "line": "Hail cloth, and nothing left to hold it up.",
+      "opens": {
+        "all": [
+          {
+            "flag": "gotHail"
+          },
+          {
+            "notFlag": "hailDone"
+          }
+        ]
+      },
+      "done": {
+        "flag": "hailCover"
+      },
+      "where": "garden",
+      "fades": {
+        "all": [
+          {
+            "flag": "hailDone"
+          },
+          {
+            "notFlag": "hailCover"
+          }
+        ]
+      },
+      "fadeText": "The hail came before the hoops did. Next summer, hoops first.",
+      "doneText": "Light and rain get through. Stones won't.",
+      "nudge": [
+        "\"Cloth on leaves is just a softer hammer. What bends, and grows by water?\"",
+        "\"Willow, down at the river. Bend it into hoops over the beds.\""
+      ],
+      "hints": {
+        "garden": "The hail cloth needs something to stand on.",
+        "river": "Green willow bends without breaking."
+      },
+      "steps": [
+        {
+          "t": "Find what the cloth needs.",
+          "done": {
+            "any": [
+              {
+                "flag": "hailwatch_flat"
+              },
+              {
+                "flag": "hailwatch_hoops"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Something that bends.",
+          "show": {
+            "flag": "hailwatch_flat"
+          },
+          "done": {
+            "any": [
+              {
+                "has": "hailwatch_willow"
+              },
+              {
+                "flag": "hailwatch_hoops"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Hoops over the beds.",
+          "show": {
+            "any": [
+              {
+                "has": "hailwatch_willow"
+              },
+              {
+                "flag": "hailwatch_hoops"
+              }
+            ]
+          },
+          "done": {
+            "flag": "hailwatch_hoops"
+          }
+        },
+        {
+          "t": "Cloth over the hoops.",
+          "show": {
+            "flag": "hailwatch_hoops"
+          },
+          "done": {
+            "flag": "hailCover"
+          }
+        }
+      ],
+      "tag": "chains_c"
+    },
+    {
+      "id": "loupe",
+      "order": 40,
+      "title": "The Loupe Cabinet",
+      "line": "The rest of this cabinet is for another year.",
+      "opens": {
+        "all": [
+          {
+            "flag": "gotLoupe"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "loupe_done"
+      },
+      "where": "herbs",
+      "doneText": "Looking that close, you couldn't find the edge where you stop.",
+      "nudge": [
+        "\"Some writing is too small for eyes. You carry something for that.\"",
+        "\"The loupe, on the note by the window. Then the little drawers.\""
+      ],
+      "hints": {
+        "herbs": "Under the note, something smaller. Too small to read."
+      },
+      "steps": [
+        {
+          "t": "Read what's too small to read.",
+          "done": {
+            "flag": "loupe_note"
+          }
+        },
+        {
+          "t": "The little drawers.",
+          "show": {
+            "flag": "loupe_note"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "loupe_micro_soil"
+              },
+              {
+                "flag": "loupe_micro_compost"
+              },
+              {
+                "flag": "loupe_micro_milk"
+              },
+              {
+                "flag": "loupe_micro_starter"
+              },
+              {
+                "flag": "loupe_micro_brine"
+              }
+            ]
+          }
+        },
+        {
+          "t": "The one in the middle.",
+          "show": {
+            "flag": "loupe_note"
+          },
+          "done": {
+            "flag": "loupe_done"
+          }
+        }
+      ],
+      "tag": "chains_c"
+    },
+    {
+      "id": "squash",
+      "order": 54,
+      "title": "Squash That Wouldn't Keep",
+      "line": "The skins still dent under a thumbnail.",
+      "opens": {
+        "any": [
+          {
+            "flag": "squashIn"
+          },
+          {
+            "flag": "dugPotatoes"
+          }
+        ]
+      },
+      "done": {
+        "all": [
+          {
+            "flag": "squash_stored"
+          },
+          {
+            "flag": "st_potatoes"
+          }
+        ]
+      },
+      "where": "garden",
+      "fades": {
+        "phase": "First Frost"
+      },
+      "fadeText": "Frost on the glass. What's in the cellar is what you'll eat.",
+      "doneText": "Cured, they sleep. Uncured, they spoil each other.",
+      "nudge": [
+        "\"Thin skin bruises. What makes a skin thicker? Warmth, and waiting.\"",
+        "\"Potatoes in the dark shed corner, 10 to 14 days. Squash under the cold frame glass, 80 to 85 degrees.\""
+      ],
+      "hints": {
+        "garden": "Fresh skins bruise. Somewhere warm first.",
+        "cellar": "Cool and dark is for after."
+      },
+      "steps": [
+        {
+          "t": "Potatoes: warm and dark first, then the bins.",
+          "done": {
+            "flag": "st_potatoes"
+          }
+        },
+        {
+          "t": "Squash: somewhere hotter, then the shelf.",
+          "show": {
+            "flag": "squashIn"
+          },
+          "done": {
+            "flag": "squash_stored"
+          }
+        }
+      ],
+      "tag": "chains_c"
+    },
+    {
+      "id": "trout",
+      "order": 28,
+      "title": "The Trout Line",
+      "line": "Trout in the deep pool. Nothing you have reaches them.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "seen": "river"
+          },
+          {
+            "flag": "tracksRead"
+          }
+        ]
+      },
+      "done": {
+        "flag": "trout_done"
+      },
+      "fades": {
+        "phase": "Early Fall"
+      },
+      "fadeText": "The river drops and clears and the trout go deep for the fall. The line can wait for another year.",
+      "nudge": [
+        "\"Something in the willow roots is shining. Who fished here before you?\"",
+        "\"An old line, snagged in the willows. Bait from the bank, early. Let the river carry it.\""
+      ],
+      "hints": {
+        "river": "Something glints in the willow roots, where the bank is undercut."
+      },
+      "steps": [
+        {
+          "t": "Free the old line from the willow roots.",
+          "done": {
+            "flag": "trout_gotLine"
+          }
+        },
+        {
+          "t": "Bait the trout would want.",
+          "show": {
+            "flag": "trout_gotLine"
+          },
+          "done": {
+            "flag": "trout_bait"
+          }
+        },
+        {
+          "t": "Let the river bring it to them.",
+          "show": {
+            "flag": "trout_bait"
+          },
+          "done": {
+            "flag": "trout_done"
+          }
+        }
+      ],
+      "tag": "chains_d"
+    },
+    {
+      "id": "heron",
+      "order": 36,
+      "title": "The Heron",
+      "line": "It only fishes when nothing moves.",
+      "opens": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "act": 3
+          },
+          {
+            "seen": "river"
+          }
+        ]
+      },
+      "done": {
+        "flag": "heron_done"
+      },
+      "fades": {
+        "phase": "First Frost"
+      },
+      "fadeText": "The heron is gone south. The shallows are only shallows.",
+      "nudge": [
+        "\"What does the heron know about this river that you don't?\"",
+        "\"Stay still by the heron. Watch where it strikes.\""
+      ],
+      "hints": {
+        "river": "The heron stands in the same place every day."
+      },
+      "steps": [
+        {
+          "t": "Watch the heron fish.",
+          "done": {
+            "flag": "heron_seam"
+          }
+        },
+        {
+          "t": "Find where it was looking.",
+          "show": {
+            "flag": "heron_seam"
+          },
+          "done": {
+            "flag": "heron_stones"
+          }
+        },
+        {
+          "t": "Stand where the fish wait.",
+          "show": {
+            "flag": "heron_stones"
+          },
+          "done": {
+            "flag": "heron_done"
+          }
+        }
+      ],
+      "tag": "chains_d"
+    },
+    {
+      "id": "mycelium",
+      "order": 38,
+      "title": "The Mycelium Map",
+      "line": "Pale mushrooms by the creek. You don't know their name.",
+      "opens": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "seen": "hills"
+          }
+        ]
+      },
+      "done": {
+        "flag": "myc_done"
+      },
+      "nudge": [
+        "\"A mushroom drops what it carries if you leave it still overnight. What would it draw?\"",
+        "\"Set the cap on paper at the kitchen table. Then the loupe.\""
+      ],
+      "hints": {
+        "hills": "Pale mushrooms by the creek, after the storm.",
+        "kitchen": "A clean page on the table, and a bowl.",
+        "barn": "Up on the beam, the painted words, and something finer under them."
+      },
+      "steps": [
+        {
+          "t": "Learn what the mushroom leaves behind.",
+          "done": {
+            "flag": "myc_printRead"
+          }
+        },
+        {
+          "t": "Look closer.",
+          "show": {
+            "flag": "myc_printRead"
+          },
+          "done": {
+            "flag": "myc_loupe"
+          }
+        },
+        {
+          "t": "Where have you seen that pattern?",
+          "show": {
+            "flag": "myc_loupe"
+          },
+          "done": {
+            "flag": "myc_beam"
+          }
+        },
+        {
+          "t": "Follow it down.",
+          "show": {
+            "flag": "myc_beam"
+          },
+          "done": {
+            "flag": "myc_done"
+          }
+        }
+      ],
+      "tag": "chains_d"
+    },
+    {
+      "id": "radio",
+      "order": 52,
+      "title": "The Radio",
+      "line": "No batteries. Something folded flat on its back.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "done": {
+        "flag": "radio_done"
+      },
+      "nudge": [
+        "\"A radio with no batteries, and a brass screw marked ANT. What does a radio drink, and what does it reach with?\"",
+        "\"Open it. Crank it. Then give it a long wire, high up, and wait for dark.\""
+      ],
+      "hints": {
+        "kitchen": "The old radio on the counter. Something folded flat on its back.",
+        "icebox": "The dead fridge's cord, coiled on the floor. Copper inside."
+      },
+      "steps": [
+        {
+          "t": "Find how it runs without batteries.",
+          "done": {
+            "flag": "radio_crank"
+          }
+        },
+        {
+          "t": "Give it something to reach with.",
+          "show": {
+            "flag": "radio_crank"
+          },
+          "done": {
+            "flag": "radio_ant"
+          }
+        },
+        {
+          "t": "Listen when the air is quiet.",
+          "show": {
+            "flag": "radio_ant"
+          },
+          "done": {
+            "flag": "radio_done"
+          }
+        }
+      ],
+      "tag": "chains_d"
+    },
+    {
+      "id": "sunrise",
+      "order": 58,
+      "title": "The Stones in the Grass",
+      "line": "A ring in the north field, only visible from above.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "act": 3
+          }
+        ]
+      },
+      "done": {
+        "flag": "sun_done"
+      },
+      "fades": {
+        "phase": "First Frost"
+      },
+      "fadeText": "The days and nights are no longer even. The stones go back to being stones in the grass.",
+      "nudge": [
+        "\"Twice a year the sun comes up exactly in the east. Who would mark that, and with what?\"",
+        "\"Sight through the notch on the tall stone. Find what it points at. Then wait there through the night.\""
+      ],
+      "hints": {
+        "land": "In the north field, the grass grows strangely in a ring."
+      },
+      "steps": [
+        {
+          "t": "Look at the ring.",
+          "done": {
+            "flag": "sun_notch"
+          }
+        },
+        {
+          "t": "Find what the notch points to.",
+          "show": {
+            "flag": "sun_notch"
+          },
+          "done": {
+            "flag": "sun_ridge"
+          }
+        },
+        {
+          "t": "Be there when it happens.",
+          "show": {
+            "flag": "sun_ridge"
+          },
+          "done": {
+            "flag": "sun_done"
+          }
+        }
+      ],
+      "tag": "chains_d"
     }
   ],
   "puzzleCap": 3

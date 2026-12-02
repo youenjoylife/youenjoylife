@@ -754,7 +754,8 @@ function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) 
 /* Let time pass: for things that take days (a drying pot, a curing squash, bees at dusk). */
 function waitAWhile() {
   begin(); advance(1);
-  say('<span class="dim">You let the day go by, doing small things. Light moves across the floor.</span>');
+  const inside = ['kitchen', 'pantry', 'cellar', 'dairy', 'craft', 'herbs', 'calendar', 'apartment', 'barn', 'butchery', 'icebox'].includes(G.S.room);
+  say(`<span class="dim">You let the day go by, doing small things. ${inside ? 'Light moves across the floor.' : 'Shadows move across the ground.'}</span>`);
   finish();
 }
 function focusPuzzle() { return G.S && G.S.focus ? puzzleList().find((p) => p.id === G.S.focus) : null; }
@@ -885,7 +886,7 @@ function puzzleNudge() {
   const fp = focusPuzzle(); if (!fp || !fp.nudge || !fp.nudge.length) return null;
   const key = 'pznudge_' + fp.id; const n = G.S.counts[key] || 0;
   const tiers = [fp.nudge[0]];
-  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) tiers.push('"' + ['Have you been to the ', 'Something about the ', 'Go and stand in the '][n % 3] + plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase() + (n % 3 === 0 ? ' lately?"' : n % 3 === 1 ? '."' : ' a while."'));
+  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) { const rn = plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase(); const h = (fp.hints || {})[fp.where]; tiers.push('"Go to the ' + rn + '.' + (h ? ' ' + h : '') + '"'); }
   if (fp.nudge[1]) tiers.push(fp.nudge[1]);
   if (n >= tiers.length) return null;
   G.S.counts[key] = n + 1; return tiers[n];

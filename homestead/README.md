@@ -122,7 +122,7 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, then `moments.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, `moments.py`, then `portal.py`.
 
 ## One year, a little at a time
 
@@ -140,6 +140,10 @@ Days still pass with what you do (piles heat, seedlings harden), and the clock s
 **The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can step into the light, or stay and tend. Stepping in is white light, a few words, and "The end." It never says what happened to you.
 
 Places show themselves a little at a time (`paced` and `noticeMore` in engine.js): a few things at first, then one or two more with each thing you do there ("You notice the flour bin and the hand mill."), useful things before scenery. Things that appear because of the story show at once. Automated tests skip this (as they skip typing and hands-on skills) unless `window.HG_PACE` is set.
+
+## You can't lose: setbacks, and the death portal
+
+Everyday mistakes are setbacks (`portal.py`, deaths.json `setback`): tomatoes planted too soon go black and come back slowly, uncured potatoes rot, green wood smokes you out of the house, the goats get into the garden, a lye splash costs a stinging day, old milk two days in bed, a too-heavy roof comes down with nobody under it. Something is lost, and the land's lesson is told. Things that would truly kill you (the wrong mushroom, walking downrange, a bulging jar) open the death portal instead: out of your body, looking down at yourself; a passage of light and faces you've loved, with Bigu washing a paw; your own year reviewed from the inside (your ripples and what you came to believe); then the choice: go back, there's more to learn, or stay a little longer first. You wake a moment before it happened, with the lesson.
 
 ## Life and death, in the work
 

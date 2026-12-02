@@ -49,7 +49,20 @@
         "stroke": "#8a9aa8",
         "width": 6
       }
-    ]
+    ],
+    "setback": {
+      "text": "Overnight it drops into the low 20s. By morning the tomato leaves are black and limp. You cut them back and wait; a few will come again, slowly, once the nights are warm.",
+      "do": [
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "clock": 1
+        }
+      ]
+    }
   },
   "potato_mush": {
     "title": "The Cellar Remembers",
@@ -85,7 +98,17 @@
         ],
         "fill": "#5a4228"
       }
-    ]
+    ],
+    "setback": {
+      "text": "A week later the bin smells wrong. Under the top layer, brown mush. You save what you can and cure it properly in the shed this time.",
+      "do": [
+        {
+          "meter": {
+            "spirit": -1
+          }
+        }
+      ]
+    }
   },
   "wet_wood": {
     "title": "All Smoke",
@@ -122,7 +145,20 @@
         ],
         "fill": "#2a2a2e"
       }
-    ]
+    ],
+    "setback": {
+      "text": "The stove fills the house with acrid smoke. You stumble outside coughing, eyes streaming, and it's an hour before you can go back in.",
+      "do": [
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "clock": 0.5
+        }
+      ]
+    }
   },
   "goats_in_garden": {
     "title": "Open Gate",
@@ -167,7 +203,17 @@
         ],
         "fill": "#d8c8b0"
       }
-    ]
+    ],
+    "setback": {
+      "text": "The goats are in the garden. By the time you've chased them out, the beans are stubble and the goats look very pleased.",
+      "do": [
+        {
+          "meter": {
+            "food": -1
+          }
+        }
+      ]
+    }
   },
   "wrong_mushroom": {
     "title": "So Sure",
@@ -244,7 +290,20 @@
         "stroke": "#3a2a1a",
         "width": 8
       }
-    ]
+    ],
+    "setback": {
+      "text": "The roof comes down in a wet green slump across the room. Nobody's under it, by pure luck. It takes days to clear it and build it right.",
+      "do": [
+        {
+          "clock": 2
+        },
+        {
+          "meter": {
+            "warmth": -1
+          }
+        }
+      ]
+    }
   },
   "downrange": {
     "title": "Fetching Arrows",
@@ -314,7 +373,20 @@
         "fill": "#e8e0b8",
         "opacity": 0.8
       }
-    ]
+    ],
+    "setback": {
+      "text": "It splashes. You're at the water barrel in a second, flushing your eyes for a long, long time. A day of stinging and squinting. Lucky.",
+      "do": [
+        {
+          "clock": 1
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        }
+      ]
+    }
   },
   "old_milk": {
     "title": "Best Before",
@@ -354,7 +426,20 @@
         ],
         "fill": "#6a9ac8"
       }
-    ]
+    ],
+    "setback": {
+      "text": "Two days in bed, miserable, with Bigu sitting on your feet as if that helps. It does, a little.",
+      "do": [
+        {
+          "clock": 2
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        }
+      ]
+    }
   },
   "bulging_jar": {
     "title": "The Jar That Bulged",

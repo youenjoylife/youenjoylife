@@ -296,7 +296,17 @@ function apply(k, v) {
     case 'clock': advance(v); break;
     case 'meter': Object.entries(v).forEach(([m, d]) => meter(m, d)); break;
     case 'skill': arr(v).forEach(learn); break;
-    case 'die': { try { if (G.undo) localStorage.setItem('homestead_undo', G.undo); } catch (e) { /* storage blocked */ } const dd = G.C.deaths[v]; if (dd && dd.skill) learn(dd.skill); G.ui.overlay = { kind: 'death', id: v }; if (typeof sfx === 'function') sfx('death'); break; }
+    case 'die': {
+      const dd = G.C.deaths[v] || {};
+      if (dd.setback) { // an everyday mistake: a setback and the land's lesson, never a loss
+        say(`<span class="down">${fill(dd.setback.text)}</span>`); run(dd.setback.do);
+        if (dd.skill) learn(dd.skill);
+        say(`<span class="dim"><b>The land's lesson:</b> ${fill(dd.lesson)}</span>`); break;
+      }
+      // a real death: the portal, and the choice to come back
+      try { if (G.undo) localStorage.setItem('homestead_undo', G.undo); } catch (e) { /* storage blocked */ }
+      G.ui.overlay = { kind: 'portal', id: v, step: 0 }; if (typeof sfx === 'function') sfx('death'); break;
+    }
     case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
     case 'go': enter(v); break;

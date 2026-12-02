@@ -852,6 +852,18 @@ function renderOverlay() {
     const t = o.id === 'break' ? (o.stopping ? c.outsideStop : c.outsideBreak) : (c.outside || []).find((x) => x.id === o.id);
     ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
       <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">${o.id === 'break' ? 'Go outside' : "I'll go try it"}</button>${o.stopping ? '<button class="big ghost" id="b-go-out" data-oid="break">Just stop for now</button>' : '<button class="big ghost" data-close>Not now</button>'}</div></div>`;
+  } else if (o.kind === 'portal') {
+    const P = c.portal || []; const st = o.step || 0;
+    let body = `<p class="pt-x">${fill(P[st] || '')}</p>`;
+    if (st === 2) {
+      const rip = (G.S.ripples || []).slice(-6).map((r) => `<li>${r.text}</li>`);
+      const bel = (G.S.beliefs || []).slice(-3).map((b) => `<li>"${esc(b.you)}"</li>`);
+      const n = G.S.skills.filter((k) => ['book', 'general', 'teaching'].includes((G.C.skills[k] || {}).source)).length;
+      body += `<ul class="pt-review">${rip.concat(bel).join('') || '<li>The gate, the bucket, the first fire.</li>'}</ul><p class="pt-x dim">${n ? `${n} things learned. Every one of them still yours.` : 'Almost nothing learned yet. All of it still ahead.'}</p>`;
+    }
+    const btns = st === 3 ? `<button class="w-again" id="b-portal-back">Go back. There's more to learn.</button><button class="w-again" id="b-portal-next">Stay a little longer.</button>`
+      : st >= 4 ? `<button class="w-again" id="b-portal-back">Go back.</button>` : `<button class="w-again" id="b-portal-next">Go on</button>`;
+    ov.innerHTML = `<div class="portal-screen step-${st}" role="dialog" aria-label="Elsewhere"><div class="pt-light" aria-hidden="true"></div><div class="pt-body">${body}<div class="pt-row">${btns}</div></div></div>`;
   } else if (o.kind === 'pause') {
     const pz = (c.pauses || {})[o.id] || {};
     ov.innerHTML = `<div class="pause-screen" role="dialog" aria-label="${esc(pz.title || 'A pause')}"><div class="breath" aria-hidden="true"></div><p class="pz-t">${esc(pz.title || '')}</p><p class="pz-x">${fill(pz.text || '')}</p><button class="w-again" data-close>Open your eyes</button></div>`;
@@ -936,6 +948,19 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-portal-next') { G.ui.overlay.step = (G.ui.overlay.step || 0) + 1; return renderOverlay(); }
+    if (id === 'b-portal-back') {
+      const dz = G.C.deaths[G.ui.overlay.id] || {};
+      let undo = G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ }
+      if (undo) G.S = JSON.parse(undo);
+      G.undo = null; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
+      begin();
+      say('<i>You come back all at once, gasping, a moment before it happened. The light is ordinary light again. Your hands are shaking, and they are yours.</i>');
+      if (dz.skill) learn(dz.skill);
+      if (dz.lesson) say(`<span class="dim"><b>The land's lesson:</b> ${fill(dz.lesson)}</span>`);
+      G.S.flags.crossedOnce = true; G.S.counts.crossings = (G.S.counts.crossings || 0) + 1; evolve(3);
+      save(); return finish();
+    }
     if (id === 'b-stop') { save(); G.ui.overlay = null; offerOutside(true); return renderOverlay(); }
     if (id === 'b-go-out') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = 'going'; save(); G.ui.overlay = { kind: 'away', id: t.dataset.oid }; return renderOverlay(); }
     if (id === 'b-back') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = new Date().toISOString().slice(0, 10); G.lastOutside = Date.now(); G.ui.overlay = null; begin(); say('<i>Welcome back. How was it out there?</i>'); save(); return finish(); }

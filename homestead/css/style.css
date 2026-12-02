@@ -748,3 +748,23 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 #overlay .pause-screen .w-again { margin-top: 26px; background: none; border: 1px solid rgba(232,224,204,.35); color: #cfc6b0; border-radius: 999px; padding: 9px 20px; font: inherit; opacity: 0; animation: wlast 2s ease 9s forwards; }
 @keyframes breathe-in-out { 0%, 100% { transform: scale(.7); } 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { #overlay .pause-screen .breath { animation: none; } #overlay .pause-screen .w-again { animation: none; opacity: 1; } }
+/* the death portal: out of the body, the passage, the review, the choice */
+#overlay .portal-screen { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #fffaf0 0%, #e8e4f4 35%, #9a94b8 75%, #3a3650 100%); animation: wfade 2.5s ease forwards; }
+#overlay .portal-screen .pt-light { position: absolute; left: 50%; top: 45%; width: 70vmax; height: 70vmax; transform: translate(-50%, -50%); border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,250,235,.25) 40%, rgba(255,255,255,0) 70%); animation: ptpulse 9s ease-in-out infinite; }
+#overlay .portal-screen.step-0 { background: radial-gradient(ellipse at 50% 45%, #e8e4dc 0%, #9a9488 60%, #3a362e 100%); }
+#overlay .portal-screen.step-1 .pt-light { animation: ptpulse 6s ease-in-out infinite, pttunnel 12s linear infinite; }
+#overlay .portal-screen .pt-body { position: relative; max-width: 36ch; }
+#overlay .portal-screen .pt-x { font: clamp(17px, 2.2vw, 21px)/1.6 var(--font-display); color: #3a3448; margin: 0 0 14px; }
+#overlay .portal-screen .pt-x.dim { color: #6a6478; font-size: clamp(14px, 1.8vw, 17px); }
+#overlay .portal-screen .pt-review { list-style: none; padding: 0; margin: 0 0 14px; font: italic clamp(14px, 1.8vw, 17px)/1.5 var(--font-body); color: #4a4458; }
+#overlay .portal-screen .pt-review li { margin: 6px 0; opacity: 0; animation: wlast 1.2s ease forwards; }
+#overlay .portal-screen .pt-review li:nth-child(2) { animation-delay: .8s; } #overlay .portal-screen .pt-review li:nth-child(3) { animation-delay: 1.6s; }
+#overlay .portal-screen .pt-review li:nth-child(4) { animation-delay: 2.4s; } #overlay .portal-screen .pt-review li:nth-child(5) { animation-delay: 3.2s; }
+#overlay .portal-screen .pt-review li:nth-child(n+6) { animation-delay: 4s; }
+#overlay .portal-screen .pt-row { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 18px; }
+#overlay .portal-screen .w-again { background: rgba(255,255,255,.35); border: 1px solid rgba(58,52,72,.3); color: #3a3448; border-radius: 999px; padding: 9px 20px; font: inherit; opacity: 0; animation: wlast 1.5s ease 2.5s forwards; }
+@keyframes ptpulse { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.9); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+@keyframes pttunnel { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(40deg); } }
+@media (prefers-reduced-motion: reduce) { #overlay .portal-screen *, #overlay .portal-screen { animation: none !important; opacity: 1 !important; } }

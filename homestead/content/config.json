@@ -2448,6 +2448,112 @@
       }
     },
     {
+      "id": "vision_fire",
+      "room": "fire",
+      "if": {
+        "flag": "fireMade"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "fire"
+        }
+      ]
+    },
+    {
+      "id": "vision_asking",
+      "room": "barn",
+      "if": {
+        "flag": "goatAsked"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "asking"
+        }
+      ]
+    },
+    {
+      "id": "vision_kingdom",
+      "room": "micro_compost",
+      "if": {
+        "any": [
+          {
+            "seen": "micro_compost"
+          },
+          {
+            "flag": "microCompostDone"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "kingdom"
+        }
+      ]
+    },
+    {
+      "id": "vision_hail",
+      "room": "garden",
+      "if": {
+        "flag": "hailDone"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "hail"
+        }
+      ]
+    },
+    {
+      "id": "vision_taking",
+      "if": {
+        "any": [
+          {
+            "flag": "carcassBuckling"
+          },
+          {
+            "flag": "bucklingTaken"
+          },
+          {
+            "flag": "stagTaken"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "taking"
+        }
+      ]
+    },
+    {
+      "id": "vision_coyote",
+      "room": "land",
+      "if": {
+        "flag": "coyoteKin"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "coyote"
+        }
+      ]
+    },
+    {
+      "id": "vision_frost",
+      "if": {
+        "flag": "frostCame"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "frost"
+        }
+      ]
+    },
+    {
       "id": "pg_f_rooftop",
       "tag": "voices",
       "room": "garden",
@@ -5064,6 +5170,29 @@
       ]
     },
     {
+      "id": "yj_firstnight",
+      "tag": "yoshua",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "not": {
+              "skill": "y_firstnight"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In the drawer under the stove, a seed catalog. Inside the cover, a page in Yoshua's hand.",
+      "do": [
+        {
+          "skill": "y_firstnight"
+        }
+      ]
+    },
+    {
       "id": "dawn",
       "tag": "unfold",
       "if": {
@@ -6044,6 +6173,240 @@
       ]
     },
     {
+      "id": "wendallArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 7
+          },
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "notFlag": "wendallHere"
+          }
+        ]
+      },
+      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Wendall waits, cap in his hands.",
+            "options": [
+              {
+                "text": "\"Stay as long as you like.\"",
+                "then": [
+                  {
+                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"One night. Then we'll see.\"",
+                "then": [
+                  {
+                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jedaReturns",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "riverasHelped"
+              },
+              {
+                "flag": "riverasTurned"
+              }
+            ]
+          },
+          {
+            "notFlag": "riverasStay"
+          },
+          {
+            "landSkills": 18
+          }
+        ]
+      },
+      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
+            "options": [
+              {
+                "text": "\"Stay. There's room now.\"",
+                "then": [
+                  {
+                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+                    "do": [
+                      {
+                        "set": [
+                          "riverasStay",
+                          "helpers"
+                        ]
+                      },
+                      {
+                        "companion": "Jeda"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"I'm sorry. Not this year either.\"",
+                "then": [
+                  {
+                    "text": "Jeda nods. This time she doesn't look back.",
+                    "do": [
+                      {
+                        "meter": {
+                          "spirit": -2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "berryArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 17
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "berryHere"
+          }
+        ]
+      },
+      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
+      "do": [
+        {
+          "set": "berryHere"
+        },
+        {
+          "companion": "Berry"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "aja1",
+      "tag": "community",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
+      "do": [
+        {
+          "set": "ajaClue1"
+        }
+      ]
+    },
+    {
+      "id": "aja2",
+      "tag": "community",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue1"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "Tucked in the seed shelf, a note in Aja's round, looping hand: <i>\"Squash by the gate next year, where the baby can watch them climb.\"</i>",
+      "do": [
+        {
+          "set": "ajaClue2"
+        }
+      ]
+    },
+    {
+      "id": "aja3",
+      "tag": "community",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue2"
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "text": "Scratched into a log bench in Amiya's capitals: <b>PAPA MAMA ME AND BABY</b>. Four stick figures holding hands. The smallest is drawn inside Mama's circle.",
+      "do": [
+        {
+          "set": "ajaClue3"
+        }
+      ]
+    },
+    {
       "id": "henTaken",
       "tag": "moments",
       "room": "barn",
@@ -6339,342 +6702,700 @@
       ]
     },
     {
-      "id": "wendallArrives",
-      "tag": "community",
+      "id": "yj_handdrill",
+      "tag": "yoshua",
+      "room": "fire",
       "if": {
         "all": [
           {
-            "landSkills": 7
+            "flag": "fireMade"
           },
           {
-            "flag": "stoveLit"
-          },
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "notFlag": "wendallHere"
+            "not": {
+              "skill": "y_handdrill"
+            }
           }
         ]
       },
-      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
+      "text": "<span class=\"found\">✦</span> Wedged between two stones of the ring, a charcoal-smudged page.",
       "do": [
         {
-          "choice": {
-            "prompt": "Wendall waits, cap in his hands.",
-            "options": [
-              {
-                "text": "\"Stay as long as you like.\"",
-                "then": [
-                  {
-                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"One night. Then we'll see.\"",
-                "then": [
-                  {
-                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "skill": "y_handdrill"
         }
       ]
     },
     {
-      "id": "jedaReturns",
-      "tag": "community",
+      "id": "yj_asking",
+      "tag": "yoshua",
+      "room": "dairy",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "y_asking"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Tucked behind the cooler's latch, a folded receipt with writing on the back.",
+      "do": [
+        {
+          "skill": "y_asking"
+        }
+      ]
+    },
+    {
+      "id": "yj_pile",
+      "tag": "yoshua",
+      "room": "compost",
+      "if": {
+        "all": [
+          {
+            "flag": "hotPile"
+          },
+          {
+            "not": {
+              "skill": "y_pile"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> The coffee can by the bays is warm from the pile. Inside, a page gone soft with steam.",
+      "do": [
+        {
+          "skill": "y_pile"
+        }
+      ]
+    },
+    {
+      "id": "yj_me1",
+      "tag": "yoshua",
+      "room": "hills",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "y_me1"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Snagged on a juniper at the top of the path, a feed tag with two voices written on the back.",
+      "do": [
+        {
+          "skill": "y_me1"
+        }
+      ]
+    },
+    {
+      "id": "yj_unlearn",
+      "tag": "yoshua",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "not": {
+              "skill": "y_unlearn"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Slid into the cold frame's hinge, a seed packet with a page's worth of writing on the back.",
+      "do": [
+        {
+          "skill": "y_unlearn"
+        }
+      ]
+    },
+    {
+      "id": "yj_quake",
+      "tag": "yoshua",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "not": {
+              "skill": "y_quake"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Behind the oldest crock, folded small, a page in a steady hand.",
+      "do": [
+        {
+          "skill": "y_quake"
+        }
+      ]
+    },
+    {
+      "id": "yj_outage",
+      "tag": "yoshua",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "not": {
+              "skill": "y_outage"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In the recipe box, between BEANS and BUTTER, a card that only says BREAD? and a page of writing in the margin.",
+      "do": [
+        {
+          "skill": "y_outage"
+        }
+      ]
+    },
+    {
+      "id": "yj_me2",
+      "tag": "yoshua",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "not": {
+              "skill": "y_me2"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Pinned to the kidding board with a bent nail, a page with two voices on it.",
+      "do": [
+        {
+          "skill": "y_me2"
+        }
+      ]
+    },
+    {
+      "id": "yj_bigu",
+      "tag": "yoshua",
+      "room": "craft",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "not": {
+              "skill": "y_bigu"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under the wool basket, where a cat would sleep, a page with a bite out of the corner.",
+      "do": [
+        {
+          "skill": "y_bigu"
+        }
+      ]
+    },
+    {
+      "id": "yj_hail",
+      "tag": "yoshua",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "hailDone"
+              },
+              {
+                "elapsed": [
+                  "hailDay",
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_hail"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Days after the hail, rolled inside a canning ring by the beds, a page you'd swear wasn't there before.",
+      "do": [
+        {
+          "skill": "y_hail"
+        }
+      ]
+    },
+    {
+      "id": "yj_coyote",
+      "tag": "yoshua",
+      "room": "barn",
       "if": {
         "all": [
           {
             "any": [
               {
-                "flag": "riverasHelped"
+                "flag": "coyoteSeen"
               },
               {
-                "flag": "riverasTurned"
+                "flag": "coyoteMet"
+              },
+              {
+                "flag": "coyoteTrap"
               }
             ]
           },
           {
-            "notFlag": "riverasStay"
-          },
-          {
-            "landSkills": 18
+            "not": {
+              "skill": "y_coyote"
+            }
           }
         ]
       },
-      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
+      "text": "<span class=\"found\">✦</span> Tacked inside the coop door, over the feed tally, a page in Yoshua's hand.",
       "do": [
         {
-          "choice": {
-            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
-            "options": [
-              {
-                "text": "\"Stay. There's room now.\"",
-                "then": [
-                  {
-                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasStay",
-                          "helpers"
-                        ]
-                      },
-                      {
-                        "companion": "Jeda"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 2
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"I'm sorry. Not this year either.\"",
-                "then": [
-                  {
-                    "text": "Jeda nods. This time she doesn't look back.",
-                    "do": [
-                      {
-                        "meter": {
-                          "spirit": -2
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "skill": "y_coyote"
         }
       ]
     },
     {
-      "id": "berryArrives",
-      "tag": "community",
+      "id": "yj_plum",
+      "tag": "yoshua",
+      "room": "orchard",
       "if": {
         "all": [
           {
-            "landSkills": 17
+            "all": [
+              {
+                "flag": "ajaClue2"
+              },
+              {
+                "phase": "High Summer"
+              }
+            ]
           },
           {
-            "flag": "tomatoesPlanted"
-          },
-          {
-            "notFlag": "berryHere"
+            "not": {
+              "skill": "y_plum"
+            }
           }
         ]
       },
-      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
+      "text": "<span class=\"found\">✦</span> At the foot of a young plum by the old apple, a page folded around a pit.",
       "do": [
         {
-          "set": "berryHere"
-        },
-        {
-          "companion": "Berry"
-        },
-        {
-          "meter": {
-            "spirit": 1
-          }
+          "skill": "y_plum"
         }
       ]
     },
     {
-      "id": "aja1",
-      "tag": "community",
+      "id": "yj_me3",
+      "tag": "yoshua",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "tracksRead"
+              },
+              {
+                "phase": "High Summer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_me3"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In a jar wedged among the cottonwood roots, a page folded into quarters.",
+      "do": [
+        {
+          "skill": "y_me3"
+        }
+      ]
+    },
+    {
+      "id": "yj_hands",
+      "tag": "yoshua",
       "room": "kitchen",
       "if": {
         "all": [
           {
-            "act": 2
+            "all": [
+              {
+                "phase": "High Summer"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "riverasStay"
+                  },
+                  {
+                    "phase": "Late Summer"
+                  }
+                ]
+              }
+            ]
           },
           {
-            "flag": "stoveLit"
+            "not": {
+              "skill": "y_hands"
+            }
           }
         ]
       },
-      "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
+      "text": "<span class=\"found\">✦</span> Stuck to the inside of the bread bin, a page with dough on it.",
       "do": [
         {
-          "set": "ajaClue1"
+          "skill": "y_hands"
         }
       ]
     },
     {
-      "id": "aja2",
-      "tag": "community",
-      "room": "garden",
+      "id": "yj_feel",
+      "tag": "yoshua",
+      "room": "butchery",
       "if": {
         "all": [
-          {
-            "flag": "ajaClue1"
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "text": "Tucked in the seed shelf, a note in Aja's round, looping hand: <i>\"Squash by the gate next year, where the baby can watch them climb.\"</i>",
-      "do": [
-        {
-          "set": "ajaClue2"
-        }
-      ]
-    },
-    {
-      "id": "aja3",
-      "tag": "community",
-      "room": "fire",
-      "if": {
-        "all": [
-          {
-            "flag": "ajaClue2"
-          },
-          {
-            "phase": "Late Summer"
-          }
-        ]
-      },
-      "text": "Scratched into a log bench in Amiya's capitals: <b>PAPA MAMA ME AND BABY</b>. Four stick figures holding hands. The smallest is drawn inside Mama's circle.",
-      "do": [
-        {
-          "set": "ajaClue3"
-        }
-      ]
-    },
-    {
-      "id": "vision_fire",
-      "room": "fire",
-      "if": {
-        "flag": "fireMade"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "fire"
-        }
-      ]
-    },
-    {
-      "id": "vision_asking",
-      "room": "barn",
-      "if": {
-        "flag": "goatAsked"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "asking"
-        }
-      ]
-    },
-    {
-      "id": "vision_kingdom",
-      "room": "micro_compost",
-      "if": {
-        "any": [
-          {
-            "seen": "micro_compost"
-          },
-          {
-            "flag": "microCompostDone"
-          }
-        ]
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "kingdom"
-        }
-      ]
-    },
-    {
-      "id": "vision_hail",
-      "room": "garden",
-      "if": {
-        "flag": "hailDone"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "hail"
-        }
-      ]
-    },
-    {
-      "id": "vision_taking",
-      "if": {
-        "any": [
           {
             "flag": "carcassBuckling"
           },
           {
-            "flag": "bucklingTaken"
-          },
-          {
-            "flag": "stagTaken"
+            "not": {
+              "skill": "y_feel"
+            }
           }
         ]
       },
-      "tag": "visions",
+      "text": "<span class=\"found\">✦</span> Under the whetstone, on the back of the knife list, a page in Yoshua's hand.",
       "do": [
         {
-          "vision": "taking"
+          "skill": "y_feel"
         }
       ]
     },
     {
-      "id": "vision_coyote",
+      "id": "yj_bear",
+      "tag": "yoshua",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "bearSign"
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_bear"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under a windfall apple, a page, weighted down and written in a hurry.",
+      "do": [
+        {
+          "skill": "y_bear"
+        }
+      ]
+    },
+    {
+      "id": "yj_me4",
+      "tag": "yoshua",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_me4"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In the woodbox by the benches, under the kindling, a page that smells of smoke.",
+      "do": [
+        {
+          "skill": "y_me4"
+        }
+      ]
+    },
+    {
+      "id": "yj_kick",
+      "tag": "yoshua",
+      "room": "herbs",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "ajaClue3"
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_kick"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Filed between the yarrow and the mint, an envelope with no seeds in it, only a page.",
+      "do": [
+        {
+          "skill": "y_kick"
+        }
+      ]
+    },
+    {
+      "id": "yj_common",
+      "tag": "yoshua",
       "room": "land",
       "if": {
-        "flag": "coyoteKin"
+        "all": [
+          {
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "wendallHere"
+                  },
+                  {
+                    "flag": "riverasStay"
+                  },
+                  {
+                    "flag": "berryHere"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_common"
+            }
+          }
+        ]
       },
-      "tag": "visions",
+      "text": "<span class=\"found\">✦</span> Inside the lid of the tool chest by the barn, a page nailed up long ago.",
       "do": [
         {
-          "vision": "coyote"
+          "skill": "y_common"
         }
       ]
     },
     {
-      "id": "vision_frost",
+      "id": "yj_crash",
+      "tag": "yoshua",
+      "room": "hills",
       "if": {
-        "flag": "frostCame"
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "not": {
+              "skill": "y_crash"
+            }
+          }
+        ]
       },
-      "tag": "visions",
+      "text": "<span class=\"found\">✦</span> Under a flat stone on the ridge, a county map folded small, with writing on the back.",
       "do": [
         {
-          "vision": "frost"
+          "skill": "y_crash"
+        }
+      ]
+    },
+    {
+      "id": "yj_portal",
+      "tag": "yoshua",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "crossedOnce"
+                  },
+                  {
+                    "phase": "Early Fall"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_portal"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Caught in the reeds at the water's edge, a paper boat. Unfolded, it's a page in Yoshua's hand.",
+      "do": [
+        {
+          "skill": "y_portal"
+        }
+      ]
+    },
+    {
+      "id": "yj_gateless",
+      "tag": "yoshua",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "not": {
+              "skill": "y_gateless"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In a crack in the gatepost, on the inside where only someone leaving would see it, a folded page.",
+      "do": [
+        {
+          "skill": "y_gateless"
+        }
+      ]
+    },
+    {
+      "id": "yj_burn",
+      "tag": "yoshua",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "not": {
+              "skill": "y_burn"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> At the edge of the ring, half a page the fire didn't finish.",
+      "do": [
+        {
+          "skill": "y_burn"
+        }
+      ]
+    },
+    {
+      "id": "yj_me5",
+      "tag": "yoshua",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "not": {
+              "skill": "y_me5"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under Amiya's drawing on the table, squared to the edge as if it was meant to be found, one more page.",
+      "do": [
+        {
+          "skill": "y_me5"
+        }
+      ]
+    },
+    {
+      "id": "yj_door",
+      "tag": "yoshua",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "not": {
+              "skill": "y_door"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Behind the last jar on the bottom shelf, something wrapped in cheesecloth: a page.",
+      "do": [
+        {
+          "skill": "y_door"
+        }
+      ]
+    },
+    {
+      "id": "yj_end",
+      "tag": "yoshua",
+      "room": "circle",
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "not": {
+              "skill": "y_end"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> At your feet, at the edge of the light, a page folded into the shape of a small door.",
+      "do": [
+        {
+          "skill": "y_end"
         }
       ]
     }

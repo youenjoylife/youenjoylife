@@ -1315,6 +1315,43 @@
         ],
         "use": [
           {
+            "with": "straw",
+            "if": {
+              "flag": "tooGreen"
+            },
+            "text": "You tuck dry straw down between the layers along the edge. The sharp smell softens. Turn it with the fork next time and work the rest in.",
+            "do": [
+              {
+                "unset": "tooGreen"
+              },
+              {
+                "take": "straw"
+              },
+              {
+                "skill": "compost_ratio"
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "flag": "hotPile"
+            },
+            "text": "You tuck the straw over the top like a blanket. It'll hold the heat and keep the rain off.",
+            "do": [
+              {
+                "take": "straw"
+              }
+            ],
+            "tag": "fixes"
+          },
+          {
+            "with": "straw",
+            "text": "The hot bay's empty. Straw goes into a new pile in the building bay, with the greens.",
+            "tag": "fixes"
+          },
+          {
             "if": {
               "flag": "pileDry"
             },
@@ -1412,43 +1449,6 @@
             "with": "straw",
             "text": "More dry on a dry pile. The opposite of what it's asking for.",
             "tag": "puzzles"
-          },
-          {
-            "with": "straw",
-            "if": {
-              "flag": "tooGreen"
-            },
-            "text": "You tuck dry straw down between the layers along the edge. The sharp smell softens. Turn it with the fork next time and work the rest in.",
-            "do": [
-              {
-                "unset": "tooGreen"
-              },
-              {
-                "take": "straw"
-              },
-              {
-                "skill": "compost_ratio"
-              }
-            ],
-            "tag": "fixes"
-          },
-          {
-            "with": "straw",
-            "if": {
-              "flag": "hotPile"
-            },
-            "text": "You tuck the straw over the top like a blanket. It'll hold the heat and keep the rain off.",
-            "do": [
-              {
-                "take": "straw"
-              }
-            ],
-            "tag": "fixes"
-          },
-          {
-            "with": "straw",
-            "text": "The hot bay's empty. Straw goes into a new pile in the building bay, with the greens.",
-            "tag": "fixes"
           },
           {
             "with": "pig_manure",
@@ -2302,14 +2302,6 @@
     "birds"
   ],
   "hint": [
-    {
-      "tag": "puzzles",
-      "urgent": 1,
-      "if": {
-        "flag": "pileDry"
-      },
-      "text": "The new pile sits in the hot bay, quiet. No steam. Something it needs isn't there yet."
-    },
     {
       "text": "Empty bays, dry leaves, straw, scraps. The note said start here. A pile wants the right mix of brown and green.",
       "if": {

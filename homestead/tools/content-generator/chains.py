@@ -8,6 +8,12 @@ Safe to re-run. Run after polish.py, before chains_a..d.py.
 from chainlib import *
 K = Kit('chains')
 K.cfg['puzzleCap'] = 4
+K.cfg['people'] = ['wendall', 'jeda', 'oli', 'berry', 'trevor', 'john', 'emma']
+K.cfg['gateWords'] = {"stoveLit": "a fire in the stove", "barnAwake": "the goats tended", "bedsAmended": "compost on the garden beds",
+  "tomatoesPlanted": "tomatoes in the ground", "hailDone": "the summer storm", "tracksRead": "the tracks by the river read",
+  "tomatoesPicked": "the tomatoes picked", "winterFireLaid": "the winter fire laid", "gotApples": "the apples picked",
+  "garlicPlanted": "the garlic planted", "meter:food": "enough food put by", "meter:water": "enough water stored",
+  "meter:warmth": "enough warmth for winter", "elapsed": "a few more days"}
 
 # ---- 10. The dry pile (puzzles.py wrote the steps) ----
 K.puzzle(id='drypile', order=10, title='The Quiet Pile', line='The new pile should be steaming. It isn\'t.',

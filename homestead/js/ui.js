@@ -743,6 +743,15 @@ function hintFor(v) {
   return { go: 'Go where? Tap a door, a gate or a path in the picture.', look: 'Look at something', take: 'Take what? Take something in your pack to set it down here.', use: 'Use: choose an item, or a thing in the scene', open: 'Open what?', close: 'Close what?', speak: 'Speak to whom?', eat: 'Eat what?', make: 'Make: choose materials or a place to work', listen: 'Listen to what? Everything here makes a sound.', stay: 'Stay with what? Time passes. Things arrive.', soften: 'Soften toward what? Stop pushing.', release: 'Let go of what? Tap an item in your pack to release it.' }[v] || '';
 }
 
+/* what the turning of the season is waiting on, in plain words (config.gateWords) */
+function seasonWaits() {
+  const g = (cfg().seasonGates || [])[phaseIndex()]; if (!g || G.S.ended) return '';
+  const atoms = []; const walk = (c) => { if (!c) return; if (c.all) c.all.forEach(walk); else atoms.push(c); }; walk(g);
+  const W = cfg().gateWords || {};
+  const word = (c) => (c.flag ? W[c.flag] : c.meter ? W['meter:' + c.meter[0]] : c.elapsed ? W.elapsed : null);
+  const left = atoms.filter((c) => !test(c)).map(word).filter(Boolean);
+  return left.length ? `<p class="dim small">The season is waiting on: ${left.map(esc).join(', ')}.</p>` : '';
+}
 function seasonClock() {
   const p = phases(); const idx = phaseIndex(); const n = p.length - 1;
   const segs = p.slice(0, -1).map((name, i) => `<div class="seg${i < idx ? ' past' : i === idx ? ' now' : ''}" style="--c:${cfg().phaseTints[i]}"><span>${name}</span></div>`).join('');
@@ -860,9 +869,9 @@ function renderOverlay() {
     G.ui.threadFresh = false;
     const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
     const pzSteps = (p) => (p.steps ? `<ul class="thread-steps">${p.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : '');
-    const mind = pzOpen.length ? `<section class="mind-card"><div class="eyebrow">On your mind</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
+    const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">On your mind</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
       ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b> <span class="dim">${fill(p.line || '')}</span> <button class="ghost" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
-      <p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
+      ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${mind}${hero}
       ${rest.length ? `<details class="quest-more"><summary>Also on the homestead (${rest.length})</summary><ol class="quest">${rest.map(item).join('')}</ol></details>` : ''}
       ${done.length ? `<details class="quest-more"><summary>Done (${done.length})</summary><ol class="quest">${done.map(item).join('')}</ol></details>` : ''}
@@ -1024,7 +1033,8 @@ function wire() {
       if (!s) { G.ui.overlay = null; return startNew(); }
       G.S = s; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       const ask = (cfg().seasonAsks || [])[phaseIndex()];
-      G.out = [`<i>You pick up where you left off. ${esc(phaseName())}.</i>`].concat(ask && !G.S.ended ? [`<span class="dim">${fill(ask)}</span>`] : []);
+      const fpz = focusPuzzle(); const ns = nextStep(fpz);
+      G.out = [`<i>You pick up where you left off. ${esc(phaseName())}, ${esc(plainName(room().name))}.</i>`].concat(fpz ? [`<span class="calling">On your mind: <b>${fill(fpz.title)}</b>. ${fill(fpz.line || '')}${ns ? ' Next: ' + ns + '.' : ''}</span>`] : ask && !G.S.ended ? [`<span class="dim">${fill(ask)}</span>`] : []);
       return render();
     }
     if (id === 'b-begin') { G.ui.overlay = null; begin(); enter(cfg().start); return finish(); }
@@ -1033,6 +1043,7 @@ function wire() {
     if (id === 'b-restart') { G.ui.overlay = { kind: 'menu', confirm: true }; return renderOverlay(); }
     if (id === 'b-menu') { G.ui.overlay = { kind: 'menu' }; return renderOverlay(); }
     if (id === 'b-notebook') { const un = nbUnread(); G.ui.overlay = { kind: 'notebook', open: un.length ? un[un.length - 1] : null }; return renderOverlay(); }
+    if (id === 'b-wait') { if (!G.S || !G.S.started || G.ui.choice) return; G.ui.overlay = null; return waitAWhile(); }
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }

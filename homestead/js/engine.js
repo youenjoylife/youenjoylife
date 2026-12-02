@@ -322,7 +322,7 @@ function apply(k, v) {
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
     case 'vision': if ((!navigator.webdriver || window.HG_VISIONS) && (cfg().visions || {})[v]) { (G.S.visions = G.S.visions || {})[v] = true; G.ui.overlay = { kind: 'vision', id: v, step: 0 }; } break;
     case 'pause': if (!G.S.flags['pause_' + v] && (!navigator.webdriver || window.HG_VISIONS)) { G.S.flags['pause_' + v] = true; G.ui.overlay = { kind: 'pause', id: v }; } break;
-    case 'focus': if ((G.S.pz || {})[v] === 'open') G.S.focus = v; break;
+    case 'focus': if ((G.S.pz || {})[v] === 'open' && !G.S.focus) G.S.focus = v; break; // your mind doesn't jump while it's on something
     case 'companion': if (!G.S.friend) G.S.friend = v; break;
     case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else { G.S.flags.askName = true; G.ui.overlay = { kind: 'name' }; } break;
     case 'pickup': pickUp(v); break;
@@ -664,9 +664,17 @@ function checkEvents() {
    A puzzle the year has moved past fades without blame. */
 function puzzleList() { return (cfg().puzzles || []).slice().sort((a, b) => (a.order || 50) - (b.order || 50)); }
 function openPuzzles() { const pz = G.S.pz || {}; return puzzleList().filter((p) => pz[p.id] === 'open'); }
+function reachable(rid) {
+  if (!rid || G.S.seen[rid]) return true;
+  return Object.keys(G.S.seen).some((id) => { const r = G.C.rooms[id]; return r && (r.exits || []).some((e) => e.to === rid && test(e.show) && exitKnown(e, r)); });
+}
 function puzzleTick() {
-  const S = G.S; S.pz = S.pz || {};
+  const S = G.S; S.pz = S.pz || {}; const ticks = (S.pzTicks = S.pzTicks || {});
+  S.counts.pzGap = (S.counts.pzGap || 0) + 1;
   for (const p of openPuzzles()) {
+    // each step you finish gets a quiet tick; anything you were waiting on says when it's ready
+    (p.steps || []).forEach((st, i) => { const k = p.id + ':' + i; if (!ticks[k] && test(st.done)) { ticks[k] = 1; if (!test(p.done)) say(`<span class="dim">✓ ${fill(st.t)}</span>`); } });
+    (p.cues || []).forEach((c, i) => { const k = p.id + ':cue' + i; if (!ticks[k] && test(c.if)) { ticks[k] = 1; say(`<span class="calling">${fill(c.text)}</span>`); } });
     if (test(p.done)) {
       S.pz[p.id] = 'done'; if (S.focus === p.id) S.focus = null;
       S.counts.solved = (S.counts.solved || 0) + 1;
@@ -678,15 +686,26 @@ function puzzleTick() {
     }
   }
   for (const p of puzzleList()) if (!S.pz[p.id] && p.opens && test(p.done) && test(p.opens)) S.pz[p.id] = 'done'; // already solved along the way
-  if (openPuzzles().length < (cfg().puzzleCap || 3)) {
-    const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)));
+  // a steady few: one opens at a time, a little apart, and only where you can get to; a puzzle you're only waiting on doesn't take a place
+  const busy = openPuzzles().filter((p) => !(p.waiting && test(p.waiting))).length;
+  if (busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) {
+    const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
     if (next) {
-      S.pz[next.id] = 'open'; if (!S.focus) S.focus = next.id;
-      say(`<span class="calling">On your mind now: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`);
-      G.ui.threadFresh = true;
+      S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
+      if (!S.focus) { S.focus = next.id; say(`<span class="calling">On your mind now: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
+      else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
     }
   }
   if (S.focus && S.pz[S.focus] !== 'open') S.focus = null;
+  if (!S.focus && openPuzzles().length) { const f = openPuzzles()[0]; S.focus = f.id; say(`<span class="calling">Your mind turns to <b>${fill(f.title)}</b>.</span>`); }
+}
+// what the puzzle on your mind is waiting on next, in a few words
+function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) => test(x.show) && !test(x.done)); return st ? fill(st.t) : ''; }
+/* Let time pass: for things that take days (a drying pot, a curing squash, bees at dusk). */
+function waitAWhile() {
+  begin(); advance(1);
+  say('<span class="dim">You let the day go by, doing small things. Light moves across the floor.</span>');
+  finish();
 }
 function focusPuzzle() { return G.S && G.S.focus ? puzzleList().find((p) => p.id === G.S.focus) : null; }
 function finish() {
@@ -725,6 +744,7 @@ function actHotspot(id) {
     if (!done) say(refIn(dflt('useOn', h.name), 'item', item(sel).name));
   } else {
     done = fire(acts[verb]);
+    if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> thinks about it. ${fill(pn)}`); }
     if (!done && ['listen', 'stay', 'soften', 'release'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
   }
@@ -798,13 +818,19 @@ function make(id) {
 }
 
 /* what your friend would say is next: the newest Thread note, or the first open step, in their voice */
+/* About the puzzle on your mind: the riddle first, then only where to look, then (asked again) the plainer answer. */
+function puzzleNudge() {
+  const fp = focusPuzzle(); if (!fp || !fp.nudge || !fp.nudge.length) return null;
+  const key = 'pznudge_' + fp.id; const n = G.S.counts[key] || 0;
+  const tiers = [fp.nudge[0]];
+  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) tiers.push('"' + ['Have you been to the ', 'Something about the ', 'Go and stand in the '][n % 3] + plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase() + (n % 3 === 0 ? ' lately?"' : n % 3 === 1 ? '."' : ' a while."'));
+  if (fp.nudge[1]) tiers.push(fp.nudge[1]);
+  if (n >= tiers.length) return null;
+  G.S.counts[key] = n + 1; return tiers[n];
+}
 function friendNudge() {
   if (G.S.flags.frostCame) return '"The circle. It\'s time."';
-  const fp = focusPuzzle();
-  if (fp && fp.nudge && fp.nudge.length) {
-    const key = 'pznudge_' + fp.id; const n = G.S.counts[key] || 0;
-    if (n < fp.nudge.length) { G.S.counts[key] = n + 1; G.nudgeFresh = true; return fp.nudge[n]; }
-  }
+  const pzn = puzzleNudge(); if (pzn) { G.nudgeFresh = true; return pzn; }
   const qs = cfg().quests || [];
   for (const t of cfg().nudgeOrder || []) {
     const q = qs.find((x) => x.title === t);

@@ -16137,5 +16137,30 @@
       "tag": "chains_f"
     }
   ],
-  "puzzleCap": 4
+  "puzzleCap": 4,
+  "people": [
+    "wendall",
+    "jeda",
+    "oli",
+    "berry",
+    "trevor",
+    "john",
+    "emma"
+  ],
+  "gateWords": {
+    "stoveLit": "a fire in the stove",
+    "barnAwake": "the goats tended",
+    "bedsAmended": "compost on the garden beds",
+    "tomatoesPlanted": "tomatoes in the ground",
+    "hailDone": "the summer storm",
+    "tracksRead": "the tracks by the river read",
+    "tomatoesPicked": "the tomatoes picked",
+    "winterFireLaid": "the winter fire laid",
+    "gotApples": "the apples picked",
+    "garlicPlanted": "the garlic planted",
+    "meter:food": "enough food put by",
+    "meter:water": "enough water stored",
+    "meter:warmth": "enough warmth for winter",
+    "elapsed": "a few more days"
+  }
 }

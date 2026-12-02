@@ -13733,5 +13733,29 @@
       "You were never the one carrying it."
     ]
   },
-  "glimmerEvery": 3
+  "glimmerEvery": 3,
+  "puzzles": [
+    {
+      "id": "drypile",
+      "order": 10,
+      "title": "The Quiet Pile",
+      "line": "The new pile should be steaming. It isn't.",
+      "opens": {
+        "flag": "pileDry"
+      },
+      "done": {
+        "flag": "dryLearned"
+      },
+      "where": "compost",
+      "nudge": [
+        "\"A pile is alive. What does everything alive need, that dust doesn't have?\"",
+        "\"Squeeze a fistful. Then find water.\""
+      ],
+      "hints": {
+        "compost": "The hot bay sits quiet. Push a hand in."
+      },
+      "tag": "chains"
+    }
+  ],
+  "puzzleCap": 3
 }

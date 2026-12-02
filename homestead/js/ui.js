@@ -299,6 +299,8 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
+  const fpz = focusPuzzle(); $('#hover').dataset.mind = fpz ? 'On your mind: ' + fill(fpz.title) : '';
+  const qb = $('#b-quest'); if (qb) qb.classList.toggle('fresh', !!G.ui.threadFresh);
   const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
@@ -854,7 +856,13 @@ function renderOverlay() {
       hero += first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
     }
     const rest = thread ? open : open.slice(1);
-    ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
+    G.ui.threadFresh = false;
+    const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
+    const pzSteps = (p) => (p.steps ? `<ul class="thread-steps">${p.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : '');
+    const mind = pzOpen.length ? `<section class="mind-card"><div class="eyebrow">On your mind</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
+      ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b> <span class="dim">${fill(p.line || '')}</span> <button class="ghost" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
+      <p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
+    ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${mind}${hero}
       ${rest.length ? `<details class="quest-more"><summary>Also on the homestead (${rest.length})</summary><ol class="quest">${rest.map(item).join('')}</ol></details>` : ''}
       ${done.length ? `<details class="quest-more"><summary>Done (${done.length})</summary><ol class="quest">${done.map(item).join('')}</ol></details>` : ''}
       <div class="row"><button class="big" data-close>Close</button></div></div>`;
@@ -1028,6 +1036,7 @@ function wire() {
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
     if (t.dataset.nbview && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = null; G.ui.overlay.view = t.dataset.nbview; return renderOverlay(); }
+    if (t.dataset.focus !== undefined && G.ui.overlay && G.ui.overlay.kind === 'quest') { G.S.focus = t.dataset.focus || null; if (t.dataset.focus) G.S.counts['pznudge_' + t.dataset.focus] = 0; return renderOverlay(); }
     if (t.hasAttribute('data-close')) { G.ui.overlay = null; return G.S && G.S.started ? render() : renderOverlay(); }
     if (!G.S || !G.S.started || G.ui.overlay) return;
     if (t.dataset.choice !== undefined) return choose(+t.dataset.choice);

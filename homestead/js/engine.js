@@ -261,6 +261,9 @@ function test(c) {
       case 'evo': ok = (S.evo || 0) >= v; break;
       case 'cycle': ok = (S.cycle || 0) >= v; break;
       case 'handsEmpty': ok = (S.inv.length === 0) === !!v; break;
+      case 'pz': ok = arr(v).every((p) => (S.pz || {})[p] === 'open'); break;
+      case 'pzDone': ok = arr(v).every((p) => (S.pz || {})[p] === 'done'); break;
+      case 'focus': ok = S.focus === v; break;
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -319,6 +322,7 @@ function apply(k, v) {
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
     case 'vision': if ((!navigator.webdriver || window.HG_VISIONS) && (cfg().visions || {})[v]) { (G.S.visions = G.S.visions || {})[v] = true; G.ui.overlay = { kind: 'vision', id: v, step: 0 }; } break;
     case 'pause': if (!G.S.flags['pause_' + v] && (!navigator.webdriver || window.HG_VISIONS)) { G.S.flags['pause_' + v] = true; G.ui.overlay = { kind: 'pause', id: v }; } break;
+    case 'focus': if ((G.S.pz || {})[v] === 'open') G.S.focus = v; break;
     case 'companion': if (!G.S.friend) G.S.friend = v; break;
     case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else { G.S.flags.askName = true; G.ui.overlay = { kind: 'name' }; } break;
     case 'pickup': pickUp(v); break;
@@ -554,10 +558,13 @@ function enter(id) {
    with the room's ordinary lines on later visits so it never nags. */
 function sceneHint(r = room()) {
   const all = (r.hint || []).map((h) => (typeof h === 'string' ? { text: h } : h)).filter((h) => test(h.if));
+  const fp0 = focusPuzzle(); if (!all.length && fp0 && fp0.hints && fp0.hints[r.id]) return fill(fp0.hints[r.id]);
   if (!all.length) return '';
   const n = G.S.seen[r.id] || 1;
   const urgent = all.find((h) => h.urgent);
   if (urgent) return fill(urgent.text);
+  const fp = focusPuzzle(); const fh = fp && fp.hints && fp.hints[r.id];
+  if (fh && n % 2 === 1) return fill(fh);
   const clues = all.filter((h) => h.clue), plain = all.filter((h) => !h.clue);
   const seasonal = plain.filter((h) => h.if), general = plain.filter((h) => !h.if);
   const quiet = seasonal.length ? seasonal.concat(general) : general;
@@ -652,6 +659,36 @@ function checkEvents() {
     if (ev.text && !ev.room && !ev.quiet) break; // letters and visitors come one at a time; things found in a place show at once
   }
 }
+/* Puzzles: only a few are open at once, and one is on your mind. Solve one and the land
+   offers another. Walk away from one you're stuck on and turn to another; it waits for you.
+   A puzzle the year has moved past fades without blame. */
+function puzzleList() { return (cfg().puzzles || []).slice().sort((a, b) => (a.order || 50) - (b.order || 50)); }
+function openPuzzles() { const pz = G.S.pz || {}; return puzzleList().filter((p) => pz[p.id] === 'open'); }
+function puzzleTick() {
+  const S = G.S; S.pz = S.pz || {};
+  for (const p of openPuzzles()) {
+    if (test(p.done)) {
+      S.pz[p.id] = 'done'; if (S.focus === p.id) S.focus = null;
+      S.counts.solved = (S.counts.solved || 0) + 1;
+      say(`<span class="solved">✦ ${fill(p.title)}</span>${p.doneText ? ' <span class="dim">' + fill(p.doneText) + '</span>' : ''}`);
+      evolve(2, true); if (typeof sfx === 'function') sfx('skill');
+    } else if (p.fades && test(p.fades)) {
+      S.pz[p.id] = 'faded'; if (S.focus === p.id) S.focus = null;
+      say(`<span class="dim">${fill(p.fadeText || 'The year has moved on from ' + p.title.toLowerCase() + '. It goes back to being the land.')}</span>`);
+    }
+  }
+  for (const p of puzzleList()) if (!S.pz[p.id] && p.opens && test(p.done) && test(p.opens)) S.pz[p.id] = 'done'; // already solved along the way
+  if (openPuzzles().length < (cfg().puzzleCap || 3)) {
+    const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)));
+    if (next) {
+      S.pz[next.id] = 'open'; if (!S.focus) S.focus = next.id;
+      say(`<span class="calling">On your mind now: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`);
+      G.ui.threadFresh = true;
+    }
+  }
+  if (S.focus && S.pz[S.focus] !== 'open') S.focus = null;
+}
+function focusPuzzle() { return G.S && G.S.focus ? puzzleList().find((p) => p.id === G.S.focus) : null; }
 function finish() {
   if (G.S && G.S.ended && !G.ui.overlay) G.ui.overlay = { kind: 'end', ending: G.S.endingId }; // the end stays the end
   if (G.S && G.S.flags.askName && !G.S.friend && !G.ui.overlay) G.ui.overlay = { kind: 'name' }; // someone is still at the gate, waiting to be named
@@ -659,6 +696,7 @@ function finish() {
   G.paceTick = false;
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
   if (G.S && !G.ui.overlay) checkEvents();
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
@@ -762,6 +800,11 @@ function make(id) {
 /* what your friend would say is next: the newest Thread note, or the first open step, in their voice */
 function friendNudge() {
   if (G.S.flags.frostCame) return '"The circle. It\'s time."';
+  const fp = focusPuzzle();
+  if (fp && fp.nudge && fp.nudge.length) {
+    const key = 'pznudge_' + fp.id; const n = G.S.counts[key] || 0;
+    if (n < fp.nudge.length) { G.S.counts[key] = n + 1; G.nudgeFresh = true; return fp.nudge[n]; }
+  }
   const qs = cfg().quests || [];
   for (const t of cfg().nudgeOrder || []) {
     const q = qs.find((x) => x.title === t);

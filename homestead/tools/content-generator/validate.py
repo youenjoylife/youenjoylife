@@ -38,4 +38,28 @@ for d in deaths.values():
 # skills never taught
 taught=set(json.dumps([rooms,cfg,json.load(open(D+'items.json')),deaths]).split('"skill": ')[1:] and [])
 print('rooms',len(rooms),'items',len(items),'skills',len(skills),'deaths',len(deaths))
+# puzzles: every id referenced exists; every flag a puzzle waits for is set somewhere
+pz_ids={p['id'] for p in cfg.get('puzzles',[])}
+blob=json.dumps([rooms,cfg,json.load(open(D+'items.json'))])
+import re as _re
+for k in ('pz','pzDone','focus'):
+    for m in _re.findall(r'"%s": "([^"]+)"'%k, blob):
+        if m not in pz_ids: errs.append(f'puzzle {m} referenced by {k}')
+setf=set(_re.findall(r'"set": "([^"]+)"', blob))
+for lst in _re.findall(r'"set": \[([^\]]*)\]', blob): setf.update(_re.findall(r'"([^"]+)"', lst))
+def flags_in(c):
+    out=[]
+    if isinstance(c,dict):
+        for k,v in c.items():
+            if k=='flag': out+= v if isinstance(v,list) else [v]
+            else: out+=flags_in(v)
+    elif isinstance(c,list):
+        for x in c: out+=flags_in(x)
+    return out
+for p in cfg.get('puzzles',[]):
+    for f in flags_in(p.get('done'))+flags_in(p.get('opens'))+flags_in(p.get('steps')):
+        if f not in setf: errs.append(f'puzzle {p["id"]} waits on flag {f}, never set')
+    for k in ('id','title','opens','done','order'):
+        if k not in p: errs.append(f'puzzle {p.get("id")} missing {k}')
+print('puzzles', len(pz_ids))
 print('\n'.join(sorted(set(errs))) or 'NO ERRORS')

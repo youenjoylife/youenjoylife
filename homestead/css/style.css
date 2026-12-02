@@ -803,3 +803,12 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .sheet .care { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin: 6px 4px 0; text-align: center; }
 #text .glimmer { display: inline-block; font-style: italic; color: #8a6ab0; letter-spacing: .01em; animation: glim 6s ease-in-out infinite; } @keyframes glim { 0%,100% { opacity: .75; } 50% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { #text .glimmer { animation: none; } }
 #text .account { display: block; margin-top: 6px; color: var(--ink-soft); }
+/* puzzles: one on your mind, a few calling */
+#hover:empty::before { content: attr(data-mind); color: var(--ochre); font-style: italic; opacity: .85; }
+.tool.fresh { border-color: var(--ochre); box-shadow: 0 0 0 2px rgba(196,140,60,.35); }
+.mind-card { border: 1px solid var(--ochre); border-radius: 8px; padding: 12px 16px; margin: 10px 0 14px; background: var(--paper-2); }
+.mind-card .also { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.mind-card button.ghost { margin-top: 6px; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+.mind-card .small { font-size: 13px; margin-top: 10px; }
+.solved { color: var(--ochre); font-weight: 600; letter-spacing: .02em; }
+.calling { font-style: italic; }

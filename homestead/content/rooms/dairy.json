@@ -584,7 +584,7 @@
         "look": [
           {
             "tag": "glimmers",
-            "text": "The surface shows the sky. You look for your face in it. The sky is enough.",
+            "text": "The water shows the low stone ceiling. You look for your face in it. The water is enough.",
             "if": {
               "all": [
                 {
@@ -592,13 +592,16 @@
                 },
                 {
                   "act": 5
+                },
+                {
+                  "notFlag": "milkChilling"
                 }
               ]
             }
           },
           {
             "tag": "glimmers",
-            "text": "Your face, and behind it the sky, and for a moment you can't tell which one is in front.",
+            "text": "Your face in the running water, and the water running through it, and for a moment you can't tell which one is moving.",
             "if": {
               "all": [
                 {
@@ -606,15 +609,25 @@
                 },
                 {
                   "act": 3
+                },
+                {
+                  "notFlag": "milkChilling"
                 }
               ]
             }
           },
           {
             "tag": "glimmers",
-            "text": "Your own face looks back: sunburned, tired, a stranger you happen to know.",
+            "text": "Your own face wavers in the running water: sunburned, tired, a stranger you happen to know.",
             "if": {
-              "flag": "looked_dairy_cooler"
+              "all": [
+                {
+                  "flag": "looked_dairy_cooler"
+                },
+                {
+                  "notFlag": "milkChilling"
+                }
+              ]
             }
           },
           {
@@ -747,7 +760,7 @@
                 2
               ]
             },
-            "text": "It sat warm too long, and it's turned. Milk wants the cold right after milking.",
+            "text": "It sat warm too long, and it's soured. Raw milk doesn't rot when it sours: its own bacteria thicken it into clabber. Too late for the cream, but a start for cultured butter and wild cheese. Next time, into the cold right after milking.",
             "do": [
               {
                 "swap": [
@@ -756,9 +769,7 @@
                 ]
               },
               {
-                "meter": {
-                  "spirit": -1
-                }
+                "give": "clabber"
               },
               {
                 "skill": "milking"
@@ -1199,7 +1210,7 @@
                 }
               ]
             },
-            "text": "You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm.",
+            "text": "You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm. Warm the milk first: the kettle's water, at the back of the stove.",
             "do": [
               {
                 "set": "cheese_coldtry"
@@ -1227,7 +1238,26 @@
                 }
               ]
             },
-            "text": "Still cold. Still milk. It wants warming first.",
+            "text": "Still cold. Still milk. It wants warming first: the kettle's water, at the back of the stove, 88 to 90°F.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "has": "cold_milk"
+            },
+            "text": "Milk, but no rennet. A kid's fourth stomach, or nettles simmered and strained. And warm the milk first, in the kettle's water at the back of the stove.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "not": {
+                "hasAny": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              }
+            },
+            "text": "You need milk, warmed to 88 to 90°F in the kettle's water at the back of the stove, and rennet: from the buckling's fourth stomach, or nettles simmered on a stove and strained.",
             "tag": "chains_b"
           },
           {
@@ -1308,6 +1338,11 @@
           }
         ],
         "use": [
+          {
+            "with": "*",
+            "text": "Use Make on the press, with warm milk and rennet. The milk warms in the kettle's water, at the back of the stove.",
+            "tag": "chains_b"
+          },
           {
             "with": "*",
             "text": "Use Make on the press with chilled milk and rennet."

@@ -4323,7 +4323,7 @@
               "if": {
                 "flag": "stagTaken"
               },
-              "text": "No deer all fall. The garden is safe; the evenings feel empty.",
+              "text": "No deer since the stag. The garden is safe; the evenings feel empty.",
               "do": [
                 {
                   "meter": {
@@ -5111,9 +5111,6 @@
           "skill": "page_pencil"
         },
         {
-          "dayOne": true
-        },
-        {
           "meter": {
             "spirit": 1
           }
@@ -5437,7 +5434,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's quick, slanting hand: <b>WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.</b>",
+      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's quick, slanting hand: <b>WARM MILK TURNS. COLD KEEPS. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.</b>",
       "do": [
         {
           "set": "th1"
@@ -7534,6 +7531,20 @@
         }
       ],
       "tag": "chains_c"
+    },
+    {
+      "id": "cellarKeyHangs",
+      "room": "cellar",
+      "if": {
+        "has": "cellar_key"
+      },
+      "text": "You leave the brass key in the padlock, hanging open. The cellar is open now.",
+      "do": [
+        {
+          "take": "cellar_key"
+        }
+      ],
+      "tag": "fixes2"
     }
   ],
   "verbs": [
@@ -7888,7 +7899,7 @@
       "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
         {
-          "t": "\"Warm milk turns. The spring never stops running.\"",
+          "t": "\"Warm milk turns. The dairy trough runs cold all year.\"",
           "show": {
             "flag": "th1"
           },
@@ -7898,7 +7909,7 @@
           "where": "dairy",
           "nudge": [
             "\"Warm milk, cold water. Where is the water always cold here?\"",
-            "\"There's a spring-fed room off the barn.\""
+            "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
           ]
         },
         {
@@ -13673,7 +13684,7 @@
       "id": "o_sourdough",
       "skill": "sourdough",
       "title": "Wake a starter",
-      "text": "Stir a spoonful of flour and a spoonful of water together in a clean jar, cover it loosely, and leave it on the counter. Feed it the same again each day. Within a few days it may start to bubble: wild yeast from the air and the flour. Watch it the way you'd watch a seedling."
+      "text": "Stir 50 g of whole-grain flour and 50 g of water together in a clean jar, cover it loosely, and leave it on the counter. Each day, keep 50 g and feed it another 50 g of flour and 50 g of water. Bubbles show up around day 3-4. By day 5-7 it should double within 4-8 hours of a feeding. Watch it the way you'd watch a seedling."
     },
     {
       "id": "o_milk",
@@ -13833,7 +13844,7 @@
       "palette": "fold",
       "steps": [
         "Silver on every blade, every rail, every whisker. The whole homestead is holding its breath, and its breath is light.",
-        "You see the year all at once, not in order: the bucket and the key, the first coal, the warm flank, the hail, the faces at the long table. All of it here, laid in frost like a map.",
+        "You see the year all at once, not in order: the bucket and the key, the first coal, every hand that helped. All of it here, laid in frost like a map.",
         "Each frozen leaf holds the whole year. So do you.",
         "Up on the hill, at dusk, a light like noon. It isn't calling you. It's showing you where you already are."
       ],
@@ -13881,7 +13892,17 @@
         "flag": "pileDry"
       },
       "done": {
-        "flag": "dryLearned"
+        "all": [
+          {
+            "flag": "dryLearned"
+          },
+          {
+            "elapsed": [
+              "hotStart",
+              1
+            ]
+          }
+        ]
       },
       "where": "compost",
       "nudge": [
@@ -13890,6 +13911,74 @@
       ],
       "hints": {
         "compost": "The hot bay sits quiet. Push a hand in."
+      },
+      "steps": [
+        {
+          "t": "What it's missing",
+          "done": {
+            "any": [
+              {
+                "flag": "squeezeDry"
+              },
+              {
+                "flag": "dryLearned"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Water",
+          "done": {
+            "flag": "dryLearned"
+          }
+        },
+        {
+          "t": "Get it hot",
+          "done": {
+            "all": [
+              {
+                "flag": "dryLearned"
+              },
+              {
+                "elapsed": [
+                  "hotStart",
+                  1
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "dryLearned"
+              },
+              {
+                "elapsed": [
+                  "hotStart",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "In the compost yard, the hot bay is steaming."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "dryLearned"
+          },
+          {
+            "notElapsed": [
+              "hotStart",
+              1
+            ]
+          }
+        ]
       },
       "tag": "chains"
     },
@@ -13958,7 +14047,7 @@
       "id": "bean",
       "order": 18,
       "title": "The Oldest Bean",
-      "line": "Plant some. Save some. Never all of either.",
+      "line": "keep",
       "opens": {
         "flag": "gotOldSeed"
       },
@@ -14011,6 +14100,70 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "bean_have"
+              },
+              {
+                "notFlag": "bean_planted"
+              },
+              {
+                "phase": "Early Summer"
+              }
+            ]
+          },
+          "text": "The frost is over. The ground is warm enough for beans."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "bean_planted"
+              },
+              {
+                "notFlag": "bean_podded"
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
+          },
+          "text": "Out in the north field, the bean pods have dried. They rattle in the wind."
+        }
+      ],
+      "waiting": {
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "bean_have"
+              },
+              {
+                "notFlag": "bean_planted"
+              },
+              {
+                "before": "Early Summer"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "flag": "bean_planted"
+              },
+              {
+                "notFlag": "bean_podded"
+              },
+              {
+                "before": "Late Summer"
+              }
+            ]
+          }
+        ]
+      },
       "tag": "chains"
     },
     {
@@ -14084,6 +14237,43 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "swarm_boxed"
+              },
+              {
+                "notFlag": "swarm_moved"
+              },
+              {
+                "elapsed": [
+                  "swarmAt",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Dusk. Under the apple tree, the box of bees has gone quiet. They're all home."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "swarm_boxed"
+          },
+          {
+            "notFlag": "swarm_moved"
+          },
+          {
+            "notElapsed": [
+              "swarmAt",
+              1
+            ]
+          }
+        ]
+      },
       "tag": "chains"
     },
     {
@@ -14214,6 +14404,43 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "chord_drying"
+              },
+              {
+                "notFlag": "chord_strung"
+              },
+              {
+                "elapsed": [
+                  "chordAt",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "In the kitchen, the string on the window latch has dried taut. It sings when the door opens."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "chord_drying"
+          },
+          {
+            "notFlag": "chord_strung"
+          },
+          {
+            "notElapsed": [
+              "chordAt",
+              1
+            ]
+          }
+        ]
+      },
       "tag": "chains"
     },
     {
@@ -14231,7 +14458,7 @@
       "doneText": "Smoke goes up again, the way smoke is supposed to.",
       "nudge": [
         "\"Cold air sits in a cold pipe. And what else lives in chimneys, in spring?\"",
-        "\"Warm the flue with a lit twist of straw. Then look at the chimney from outside.\""
+        "\"Warm the flue with a lit twist of straw, from the bales in the compost yard. Then look at the chimney from outside.\""
       ],
       "hints": {
         "kitchen": "Smoke hangs under the ceiling. The stove won't draw.",
@@ -14391,6 +14618,43 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "starter_warm"
+              },
+              {
+                "notFlag": "starter_risen"
+              },
+              {
+                "elapsed": [
+                  "fedAt",
+                  0.5
+                ]
+              }
+            ]
+          },
+          "text": "The starter has domed up, bubbles all the way down. Flour, and the kitchen table."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "starter_warm"
+          },
+          {
+            "notFlag": "starter_risen"
+          },
+          {
+            "notElapsed": [
+              "fedAt",
+              0.5
+            ]
+          }
+        ]
+      },
       "tag": "chains_a"
     },
     {
@@ -14563,7 +14827,7 @@
         "\"Not spring-cold, not stove-hot. The kettle's warm water, at the back of the stove. 88 to 90.\""
       ],
       "hints": {
-        "dairy": "Milk, rennet, a press. And a room as cold as January.",
+        "dairy": "Milk, rennet, a press. And a room as cold as January. Rennet wants milk warm.",
         "kitchen": "The kettle keeps its water warm at the back of the stove."
       },
       "steps": [
@@ -14647,7 +14911,7 @@
       "fadeText": "Bramble is herself again. Whatever it was, the day moved past it.",
       "nudge": [
         "\"A goat in trouble shows you where she's been. Look at her lips.\"",
-        "\"Walk her, milk her, then find the gate she came through. The orchard.\""
+        "\"Walk her. Then take the pail to her where she stands: she's too tight to climb the stand. Then find the gate she came through. The orchard.\""
       ],
       "hints": {
         "barn": "Bramble stands apart, sides round and tight.",
@@ -14670,7 +14934,7 @@
           }
         },
         {
-          "t": "Milk her. She's hours late.",
+          "t": "Milk her where she stands. She's hours late.",
           "show": {
             "flag": "bramble_seen"
           },
@@ -14764,6 +15028,43 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "icebox_stored"
+              },
+              {
+                "notFlag": "icebox_kept"
+              },
+              {
+                "elapsed": [
+                  "icebox_at",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "A day on. In the icebox the jugs will have gone warm. It wants fresh spring water."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "icebox_stored"
+          },
+          {
+            "notFlag": "icebox_kept"
+          },
+          {
+            "notElapsed": [
+              "icebox_at",
+              1
+            ]
+          }
+        ]
+      },
       "tag": "chains_b"
     },
     {
@@ -14908,6 +15209,46 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "cl_lit"
+              },
+              {
+                "notFlag": "cl_eggs"
+              },
+              {
+                "elapsed": [
+                  "cl_litAt",
+                  2
+                ]
+              }
+            ]
+          },
+          "text": "Out in the coop, a hen is talking about something. Go and see."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "cl_lit"
+          },
+          {
+            "flag": "cl_face"
+          },
+          {
+            "notFlag": "cl_eggs"
+          },
+          {
+            "notElapsed": [
+              "cl_litAt",
+              2
+            ]
+          }
+        ]
+      },
       "tag": "chains_b"
     },
     {
@@ -15204,6 +15545,94 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "curing"
+              },
+              {
+                "elapsed": [
+                  "cureStart",
+                  5
+                ]
+              }
+            ]
+          },
+          "text": "In the garden shed, the potato skins have set. Ready for the cellar bins."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "squash_curing"
+              },
+              {
+                "elapsed": [
+                  "squash_at",
+                  4
+                ]
+              }
+            ]
+          },
+          "text": "Under the cold frame glass, the squash skins have gone hard. Ready for the cellar shelf."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "curing"
+              },
+              {
+                "flag": "squash_curing"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "flag": "st_potatoes"
+              },
+              {
+                "all": [
+                  {
+                    "flag": "curing"
+                  },
+                  {
+                    "notElapsed": [
+                      "cureStart",
+                      5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "flag": "squash_stored"
+              },
+              {
+                "all": [
+                  {
+                    "flag": "squash_curing"
+                  },
+                  {
+                    "notElapsed": [
+                      "squash_at",
+                      4
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       "tag": "chains_c"
     },
     {
@@ -15346,12 +15775,13 @@
       },
       "nudge": [
         "\"A mushroom drops what it carries if you leave it still overnight. What would it draw?\"",
-        "\"Set the cap on paper at the kitchen table. Then the loupe.\""
+        "\"Set the cap on paper at the kitchen table. Then the loupe, from the little drawer under the window in the herb cabinet.\""
       ],
       "hints": {
         "hills": "Pale mushrooms by the creek, after the storm.",
         "kitchen": "A clean page on the table, and a bowl.",
-        "barn": "Up on the beam, the painted words, and something finer under them."
+        "barn": "Up on the beam, the painted words, and something finer under them.",
+        "herbs": "A little drawer under the window, its knob worn smooth."
       },
       "steps": [
         {
@@ -15690,7 +16120,7 @@
       "where": "land",
       "nudge": [
         "\"They remember faces. What do you give someone you want to know?\"",
-        "\"Leave food on the flat stone by the crow post, walk away, come back later. Again.\""
+        "\"Leave food on the flat stone by the crow post, walk away, come back tomorrow. Take what they leave. Again.\""
       ],
       "hints": {
         "land": "A flat stone at the foot of the crow post, swept clean, as if someone keeps it."
@@ -15714,12 +16144,22 @@
           }
         },
         {
-          "t": "Three gifts back",
+          "t": "A gift back",
           "done": {
             "count": [
               "crow_gifts",
               ">=",
-              3
+              1
+            ]
+          }
+        },
+        {
+          "t": "Another gift back",
+          "done": {
+            "count": [
+              "crow_gifts",
+              ">=",
+              2
             ]
           }
         },
@@ -15730,6 +16170,90 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "crow_left"
+              },
+              {
+                "elapsed": [
+                  "crow_at",
+                  1
+                ]
+              },
+              {
+                "count": [
+                  "crow_gifts",
+                  "==",
+                  0
+                ]
+              }
+            ]
+          },
+          "text": "Out by the crow post, something glints on the flat stone."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "crow_left"
+              },
+              {
+                "elapsed": [
+                  "crow_at",
+                  1
+                ]
+              },
+              {
+                "count": [
+                  "crow_gifts",
+                  "==",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "The crows have been at the flat stone again. Something's there."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "crow_left"
+              },
+              {
+                "elapsed": [
+                  "crow_at",
+                  1
+                ]
+              },
+              {
+                "count": [
+                  "crow_gifts",
+                  ">=",
+                  2
+                ]
+              }
+            ]
+          },
+          "text": "The white-feathered crow is on the post, waiting for you."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "crow_left"
+          },
+          {
+            "notElapsed": [
+              "crow_at",
+              1
+            ]
+          }
+        ]
+      },
       "tag": "chains_e"
     },
     {
@@ -15813,7 +16337,7 @@
       },
       "where": "hills",
       "nudge": [
-        "\"Clay hates hurry. Where does a thing dry slow?\"",
+        "\"Clay hates hurry. Where is there shade, and moving air, and no hurry at all?\"",
         "\"Pinch a pot at the clay bank. Dry it in shade, under the fire circle bench. Then into the coals.\""
       ],
       "hints": {
@@ -15854,6 +16378,37 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "claypot_drying"
+              },
+              {
+                "elapsed": [
+                  "claypotAt",
+                  2
+                ]
+              }
+            ]
+          },
+          "text": "Under the fire circle bench, your pot has gone pale. Bone dry."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "claypot_drying"
+          },
+          {
+            "notElapsed": [
+              "claypotAt",
+              2
+            ]
+          }
+        ]
+      },
       "tag": "chains_f"
     },
     {
@@ -16015,6 +16570,43 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "berry_heaped"
+              },
+              {
+                "notFlag": "berry_spread"
+              },
+              {
+                "elapsed": [
+                  "berryAt",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Out at the drying screen, a cloud of small flies over the berries."
+        }
+      ],
+      "waiting": {
+        "all": [
+          {
+            "flag": "berry_heaped"
+          },
+          {
+            "notFlag": "berry_spread"
+          },
+          {
+            "notElapsed": [
+              "berryAt",
+              1
+            ]
+          }
+        ]
+      },
       "tag": "chains_f"
     },
     {
@@ -16078,6 +16670,49 @@
           }
         }
       ],
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "hide_have"
+              },
+              {
+                "notFlag": "hide_framed"
+              },
+              {
+                "notFlag": "hide_stiff"
+              },
+              {
+                "elapsed": [
+                  "hideAt",
+                  4
+                ]
+              }
+            ]
+          },
+          "text": "The rolled hide has gone stiff at the edges. It wants water before the frame."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "flag": "hide_framed"
+              },
+              {
+                "notFlag": "hide_done"
+              },
+              {
+                "elapsed": [
+                  "hideFrameAt",
+                  3
+                ]
+              }
+            ]
+          },
+          "text": "In the craft room, the hide on the frame is drying hard. It needed working."
+        }
+      ],
       "tag": "chains_f"
     },
     {
@@ -16135,6 +16770,652 @@
         }
       ],
       "tag": "chains_f"
+    },
+    {
+      "id": "bell",
+      "order": 13,
+      "title": "The Silent Bell",
+      "line": "The barn bell swings, and says nothing.",
+      "opens": {
+        "all": [
+          {
+            "seen": "barn"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "bell_done"
+      },
+      "where": "barn",
+      "waiting": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "bell_hung"
+              },
+              {
+                "notFlag": "bell_done"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "bell_at",
+              1
+            ]
+          }
+        ]
+      },
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "flag": "bell_hung"
+                  },
+                  {
+                    "notFlag": "bell_done"
+                  }
+                ]
+              },
+              {
+                "elapsed": [
+                  "bell_at",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Dusk. The goats are still out on the hill."
+        }
+      ],
+      "nudge": [
+        "\"A bell is only a cup until something hits it. What fell?\"",
+        "\"Feel through the straw under the bell for the old clapper, or carve one from dry wood at the kitchen knives. Hang it. Ring at dusk.\""
+      ],
+      "hints": {
+        "barn": "The bell hangs still. Under it, the straw is trampled flat.",
+        "kitchen": "The knives are sharp enough to carve with."
+      },
+      "steps": [
+        {
+          "t": "What's missing",
+          "done": {
+            "any": [
+              {
+                "flag": "bell_empty"
+              },
+              {
+                "flag": "bell_hung"
+              }
+            ]
+          }
+        },
+        {
+          "t": "A clapper",
+          "done": {
+            "any": [
+              {
+                "hasAny": [
+                  "bell_clapper",
+                  "bell_oldclapper"
+                ]
+              },
+              {
+                "flag": "bell_hung"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Hang it",
+          "done": {
+            "flag": "bell_hung"
+          }
+        },
+        {
+          "t": "Ring at dusk",
+          "show": {
+            "flag": "bell_hung"
+          },
+          "done": {
+            "flag": "bell_done"
+          }
+        }
+      ],
+      "tag": "chains_g"
+    },
+    {
+      "id": "sourcrock",
+      "order": 33,
+      "title": "The Sour Crock",
+      "line": "A sour, wrong smell from the kraut crock.",
+      "opens": {
+        "all": [
+          {
+            "flag": "st_kraut"
+          },
+          {
+            "elapsed": [
+              "kraut_at",
+              3
+            ]
+          }
+        ]
+      },
+      "done": {
+        "flag": "sourcrock_done"
+      },
+      "where": "cellar",
+      "waiting": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "sourcrock_weighted"
+              },
+              {
+                "notFlag": "sourcrock_done"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "sourcrock_at",
+              1
+            ]
+          }
+        ]
+      },
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "flag": "sourcrock_weighted"
+                  },
+                  {
+                    "notFlag": "sourcrock_done"
+                  }
+                ]
+              },
+              {
+                "elapsed": [
+                  "sourcrock_at",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Down in the cellar, the kraut crock has been bubbling under its new weight."
+        }
+      ],
+      "nudge": [
+        "\"What floats, spoils. And what holds it under has to be clean.\"",
+        "\"Scoop off the slick top. Then a clean weight: a river stone boiled in your clay pot on the stove, or a clean jar of water from the old jars.\""
+      ],
+      "hints": {
+        "cellar": "A sour, wrong smell from the kraut crock.",
+        "river": "River stones, flat and heavy.",
+        "kitchen": "A stove to boil something clean."
+      },
+      "steps": [
+        {
+          "t": "Scoop the slick top",
+          "done": {
+            "any": [
+              {
+                "flag": "sourcrock_scooped"
+              },
+              {
+                "flag": "sourcrock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "A clean weight",
+          "done": {
+            "any": [
+              {
+                "flag": "sourcrock_weighted"
+              },
+              {
+                "flag": "sourcrock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Let it sour",
+          "show": {
+            "flag": "sourcrock_weighted"
+          },
+          "done": {
+            "flag": "sourcrock_done"
+          }
+        }
+      ],
+      "tag": "chains_g"
+    },
+    {
+      "id": "sunclock",
+      "order": 23,
+      "title": "Sun Clock",
+      "line": "On the land, a bare patch of dirt in full sun, and a drawing under a pebble.",
+      "opens": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "seen": "cellar"
+          },
+          {
+            "seen": "river"
+          }
+        ]
+      },
+      "done": {
+        "flag": "sunclock_done"
+      },
+      "where": "land",
+      "waiting": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "sunclock_marked"
+              },
+              {
+                "notFlag": "sunclock_open"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "sunclock_at",
+              2
+            ]
+          }
+        ]
+      },
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "flag": "sunclock_marked"
+                  },
+                  {
+                    "notFlag": "sunclock_open"
+                  }
+                ]
+              },
+              {
+                "elapsed": [
+                  "sunclock_at",
+                  2
+                ]
+              }
+            ]
+          },
+          "text": "Noon. On the bare patch, the shadow of your stick is reaching for the stone."
+        }
+      ],
+      "nudge": [
+        "\"A stick tells the time if you sit with it. When is a shadow shortest?\"",
+        "\"On the bare patch: plant kindling for a stick, stay to catch noon, set a river stone at the shadow's tip. Some days later, look again.\""
+      ],
+      "hints": {
+        "land": "A bare, level patch of dirt in full sun.",
+        "river": "Stones, round and flat.",
+        "cellar": "The packed floor, cool and even."
+      },
+      "steps": [
+        {
+          "t": "Her drawing",
+          "done": {
+            "any": [
+              {
+                "flag": "sunclock_seen"
+              },
+              {
+                "flag": "sunclock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Plant a stick",
+          "done": {
+            "any": [
+              {
+                "flag": "sunclock_stick"
+              },
+              {
+                "flag": "sunclock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Mark the noon shadow",
+          "done": {
+            "any": [
+              {
+                "flag": "sunclock_marked"
+              },
+              {
+                "flag": "sunclock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "The right day",
+          "show": {
+            "flag": "sunclock_marked"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "sunclock_open"
+              },
+              {
+                "flag": "sunclock_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "What opens",
+          "show": {
+            "flag": "sunclock_open"
+          },
+          "done": {
+            "flag": "sunclock_done"
+          }
+        }
+      ],
+      "tag": "chains_g"
+    },
+    {
+      "id": "press",
+      "order": 45,
+      "title": "Apple Press by Moonlight",
+      "line": "In the long grass, an old apple press with its pin gone.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "seen": "orchard"
+          }
+        ]
+      },
+      "done": {
+        "flag": "press_done"
+      },
+      "where": "orchard",
+      "waiting": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "press_pinned"
+              },
+              {
+                "notFlag": "press_pressed"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "press_at",
+              1
+            ]
+          }
+        ]
+      },
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "flag": "press_pinned"
+                  },
+                  {
+                    "notFlag": "press_pressed"
+                  }
+                ]
+              },
+              {
+                "elapsed": [
+                  "press_at",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Night, and a big white moon over the orchard. The wasps have gone to sleep."
+        }
+      ],
+      "nudge": [
+        "\"A pin is the shape of the hole it fills. What already has that shape?\"",
+        "\"Measure the empty hole in the press, or use the crows' twig key for a pattern. Carve dry wood at the kitchen knives. Fit the pin, then press the apples at night, when the wasps sleep. Cider to the cellar.\""
+      ],
+      "hints": {
+        "orchard": "In the long grass, an old wooden press, its screw block loose.",
+        "kitchen": "The knife block. Dry wood carves clean.",
+        "cellar": "Cool shelves, with room on them."
+      },
+      "steps": [
+        {
+          "t": "The missing pin",
+          "done": {
+            "any": [
+              {
+                "flag": "press_seen"
+              },
+              {
+                "flag": "press_pinned"
+              }
+            ]
+          }
+        },
+        {
+          "t": "A pattern",
+          "done": {
+            "any": [
+              {
+                "any": [
+                  {
+                    "flag": "press_measured"
+                  },
+                  {
+                    "has": "press_twig"
+                  }
+                ]
+              },
+              {
+                "has": "press_pin"
+              },
+              {
+                "flag": "press_pinned"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Carve a pin",
+          "done": {
+            "any": [
+              {
+                "has": "press_pin"
+              },
+              {
+                "flag": "press_pinned"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Fit it",
+          "done": {
+            "flag": "press_pinned"
+          }
+        },
+        {
+          "t": "Press by moonlight",
+          "show": {
+            "flag": "press_pinned"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "press_pressed"
+              },
+              {
+                "flag": "press_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Cider to the cellar",
+          "show": {
+            "flag": "press_pressed"
+          },
+          "done": {
+            "flag": "press_done"
+          }
+        }
+      ],
+      "tag": "chains_g"
+    },
+    {
+      "id": "echowell",
+      "order": 53,
+      "title": "Echo in the Cistern",
+      "line": "The cistern says your name back. Not in your voice.",
+      "opens": {
+        "all": [
+          {
+            "act": 3
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "done": {
+        "flag": "echo_done"
+      },
+      "where": "land",
+      "waiting": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "echo_sitting"
+              },
+              {
+                "notFlag": "echo_done"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "echo_at",
+              1
+            ]
+          }
+        ]
+      },
+      "cues": [
+        {
+          "if": {
+            "all": [
+              {
+                "all": [
+                  {
+                    "flag": "echo_sitting"
+                  },
+                  {
+                    "notFlag": "echo_done"
+                  }
+                ]
+              },
+              {
+                "elapsed": [
+                  "echo_at",
+                  1
+                ]
+              }
+            ]
+          },
+          "text": "Deep night at the cistern. The water is very still."
+        }
+      ],
+      "nudge": [
+        "\"In a conversation with the dark, who speaks first?\"",
+        "\"Sit by the cistern and say nothing. Let the night go by. Then listen.\""
+      ],
+      "hints": {
+        "land": "The cistern lid, as if it were holding its breath."
+      },
+      "steps": [
+        {
+          "t": "Your name, coming back",
+          "done": {
+            "any": [
+              {
+                "flag": "echo_heard"
+              },
+              {
+                "flag": "echo_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Sit, and say nothing",
+          "done": {
+            "any": [
+              {
+                "flag": "echo_sitting"
+              },
+              {
+                "flag": "echo_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Let it speak first",
+          "show": {
+            "flag": "echo_sitting"
+          },
+          "done": {
+            "flag": "echo_done"
+          }
+        }
+      ],
+      "tag": "chains_g"
     }
   ],
   "puzzleCap": 4,

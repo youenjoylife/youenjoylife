@@ -11,10 +11,16 @@ K = Kit('chains_f')
 # ---- 25. The clay pot: shaped, dried slow in shade, fired in the coals ----
 K.puzzle(id='claypot', order=25, title='A Pot of Your Own', line='The clay bank in the hills holds its shape.',
          opens=ALL({"phase": "Early Summer"}, {"seen": "hills"}, {"seen": "fire"}), done=F('claypot_done'), where='hills',
-         nudge=['"Clay hates hurry. Where does a thing dry slow?"', '"Pinch a pot at the clay bank. Dry it in shade, under the fire circle bench. Then into the coals."'],
+         nudge=['"Clay hates hurry. Where is there shade, and moving air, and no hurry at all?"', '"Pinch a pot at the clay bank. Dry it in shade, under the fire circle bench. Then into the coals."'],
          hints={'hills': 'The clay bank is cool and smooth where the rain cut it.', 'fire': 'Under the benches, the shade never moves much.'},
          steps=[{"t": "Pinch a pot", "done": ANY(F('claypot_made'), F('claypot_done'))}, {"t": "Dry it slow", "done": ANY(F('claypot_dried'), F('claypot_done'))},
-                {"t": "Into the fire", "done": F('claypot_done')}])
+                {"t": "Into the fire", "done": F('claypot_done')}],
+         cues=[{"if": ALL(F('claypot_drying'), {"elapsed": ["claypotAt", 2]}), "text": "Under the fire circle bench, your pot has gone pale. Bone dry."}],
+         waiting=ALL(F('claypot_drying'), {"notElapsed": ["claypotAt", 2]}))
+K.rules('cellar', 'shelves', 'use',
+  R("Shade, yes, but damp and still. Down here it would sit wet for weeks. It wants shade and moving air: under the fire circle bench.", w='claypot_wet'))
+K.rules('barn', 'loft', 'use',
+  R("Dusty and close up here, and the hay breathes damp. Shade and moving air: under the fire circle bench.", w='claypot_wet'))
 K.item('claypot_wet', {"name": "Wet Clay Pot", "look": "Small, lopsided, still cold and soft. Your thumbprints in the rim.", "glyph": {"shape": "pots", "color": "#a85a3a"}})
 K.item('claypot_dry', {"name": "Bone-Dry Clay Pot", "look": "Pale and light now. Room-warm against your cheek. Ready for fire.", "glyph": {"shape": "pots", "color": "#d0a080"}})
 K.item('claypot_fired', {"name": "Your Clay Pot", "look": "Lopsided, smoke-mottled, yours. It rings when you flick it.", "glyph": {"shape": "pots", "color": "#b4552c"},
@@ -70,7 +76,7 @@ K.hotspot('land', {"id": "bigu_rock", "name": "Flat Warm Stone", "rect": [80, 92
     "listen": R("Her purr slows until it matches your breathing. Or yours slows. She's waiting for something. Maybe for you to stop."),
     "speak": R("She doesn't answer. The pond doesn't either. It seems to be the same answer."),
     "stay": [R("You sit again. It's still here.", meter(spirit=1), i=F('bigu_done')),
-             R("You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. Somewhere in the middle of it you stop being the one who is sitting, and there's just the sitting, and the sun moving over all of it.",
+             R("You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. Somewhere in the middle of it you stop being the one who is sitting, and there's just the sitting, and the sun moving over all of it. Thank you master Bigu.",
                sset('bigu_done'), evo(3), meter(spirit=2), clock(0.5), ripple('You followed Bigu to the pond and sat. The land did the rest.', 'bigu'))]}})
 
 # ---- 41. The berry screen: one layer, shade, moving air, a cloth, and turning ----
@@ -81,7 +87,9 @@ K.puzzle(id='berryscreen', order=41, title='Fuzz on the Screen', line='Berries s
          hints={'orchard': 'Over the drying screen, a cloud of small flies.'},
          steps=[{"t": "On the screen", "done": ANY(F('berry_heaped'), F('berry_done'))}, {"t": "One layer", "done": ANY(F('berry_spread'), F('berry_done'))},
                 {"t": "Shade and air", "done": ANY(F('berry_shade'), F('berry_done'))}, {"t": "Against the birds", "done": ANY(F('berry_covered'), F('berry_done'))},
-                {"t": "Turn them", "done": F('berry_done')}])
+                {"t": "Turn them", "done": F('berry_done')}],
+         cues=[{"if": ALL(F('berry_heaped'), NF('berry_spread'), {"elapsed": ["berryAt", 1]}), "text": "Out at the drying screen, a cloud of small flies over the berries."}],
+         waiting=ALL(F('berry_heaped'), NF('berry_spread'), {"notElapsed": ["berryAt", 1]}))
 K.item('berry_gauze', {"name": "Cheesecloth", "look": "Thin as breath. Keeps the birds and flies off, lets the air through.", "glyph": {"shape": "paper", "color": "#f0ece0", "color2": "#d8d0b8"}})
 K.rules('orchard', 'screen', 'use',
   R("You tip the basket out onto the screen in one deep, glossy heap, right out in the sun. Done, you think.", take('berries'), sset('berry_heaped'), mark('berryAt'), clock(0.5), focus('berryscreen'), i=ALL(PZ('berryscreen'), NF('berry_heaped')), w='berries'),
@@ -91,7 +99,7 @@ K.rules('orchard', 'screen', 'use',
   R("Spread them first. A cloth over a heap is just a lid.", w='berry_gauze'))
 K.rules('orchard', 'screen', 'look',
   R("One layer, in the moving shade, under the cloth. They're shriveling the right way.", i=ALL(F('berry_covered'), F('berry_shade'), NF('berry_done'))),
-  R("Fuzz. The middle of the heap has gone soft and gray, the top ones scorched black in the sun, and the birds have had their share. The bottom ones are still good.", sset('berry_mold'), i=ALL(F('berry_heaped'), NF('berry_spread'), {"elapsed": ["berryAt", 1]})),
+  R("Fuzz. The middle of the heap has gone soft and gray, the top ones scorched black in the sun, and the birds have had their share. If something eats the berries, they were meant to be eaten. The bottom ones are still good.", sset('berry_mold'), i=ALL(F('berry_heaped'), NF('berry_spread'), {"elapsed": ["berryAt", 1]})),
   R("The heap is warm in the middle, and sticky. Flies are interested.", i=ALL(F('berry_heaped'), NF('berry_spread'))))
 K.rules('orchard', 'screen', 'make',
   R("You turn them, every one, morning and evening, for days. They shrivel to sweet, leathery nuggets that rattle in the jar. Dry.", give('dried_berries'), sset('berry_done'), skill('drying'), meter(food=1), evo(1), clock(1),
@@ -113,7 +121,10 @@ K.puzzle(id='hide', order=57, title="The Hide Won't Wait", line='A raw hide, and
          opens=ANY(F('hideReady'), F('hide_have')), done=F('hide_done'), where='craft',
          nudge=['"Skin wants to be skin, or leather. Leave it, and it chooses board."', '"Lace it on the craft room frame soon, then work it as it dries. If it\'s gone stiff, soak it first."'],
          hints={'butchery': 'The hide lies rolled by the wall. Hides don\'t wait long.', 'craft': 'The hide frame stands empty, the blade beside it.'},
-         steps=[{"t": "Take the hide", "done": ANY(F('hide_have'), F('hide_done'))}, {"t": "On the frame", "done": ANY(F('hide_framed'), F('hide_done'))}, {"t": "Work it soft", "done": F('hide_done')}])
+         steps=[{"t": "Take the hide", "done": ANY(F('hide_have'), F('hide_done'))}, {"t": "On the frame", "done": ANY(F('hide_framed'), F('hide_done'))}, {"t": "Work it soft", "done": F('hide_done')}],
+         cues=[{"if": ALL(F('hide_have'), NF('hide_framed'), NF('hide_stiff'), {"elapsed": ["hideAt", 4]}), "text": "The rolled hide has gone stiff at the edges. It wants water before the frame."},
+               {"if": ALL(F('hide_framed'), NF('hide_done'), {"elapsed": ["hideFrameAt", 3]}), "text": "In the craft room, the hide on the frame is drying hard. It needed working."}])
+# the hide is never only a wait: it is always asking for hands, so it has cues and no waiting state
 K.rules('butchery', 'hidepile', 'take',
   R("You heft the rolled hide. Heavy, and already a little stiff at the edges. Hides don't wait long.", give('hide'), unset('hideReady'), sset('hide_have'), mark('hideAt'), focus('hide')))
 SOAK = "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river."
@@ -146,7 +157,7 @@ K.rules('underhill', 'walls', 'use',
   R("Charcoal smudges into a gray ghost and rubs right off. It wants her color.", i=PZ('crayonwall'), w='ash'),
   R("", {"choice": {"prompt": "Who do you draw in the outline?", "options": [
       {"text": "Yourself.", "then": [R("You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.", take('crayon_stub'), sset(['crayon_done', 'crayon_me']), evo(3), ripple('You drew yourself into the outline on the crayon wall.', 'wall'))]},
-      {"text": "Them. All of them, again.", "then": [R("You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too.", take('crayon_stub'), sset(['crayon_done', 'crayon_them']), evo(3), ripple('You drew the family into the outline on the crayon wall.', 'wall'))]},
+      {"text": "Them. All of them, again.", "then": [R("You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too. The friends you have are just as much you as you are them.", take('crayon_stub'), sset(['crayon_done', 'crayon_them']), evo(3), ripple('You drew the family into the outline on the crayon wall.', 'wall'))]},
       {"text": "Leave it open. Just trace the line.", "then": [R("You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.", take('crayon_stub'), sset(['crayon_done', 'crayon_open']), evo(3), ripple('You left the outline open on the crayon wall, for whoever comes.', 'wall'))]}]}},
     i=F('crayon_gap'), w='crayon_stub'))
 K.rules('gate', 'mailbox', 'look',

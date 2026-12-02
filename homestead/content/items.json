@@ -1878,6 +1878,26 @@
       "size": 2,
       "tag": "chains_e"
     },
+    "crow_button": {
+      "name": "Brass Anchor Button",
+      "look": "A brass button with an anchor on it, polished by a beak.",
+      "glyph": {
+        "shape": "key",
+        "color": "#c8a040"
+      },
+      "keep": true,
+      "tag": "chains_e"
+    },
+    "crow_bead": {
+      "name": "Blue Glass Bead",
+      "look": "A blue glass bead, the blue of the sky right after rain.",
+      "glyph": {
+        "shape": "water",
+        "color": "#4a7ac8"
+      },
+      "keep": true,
+      "tag": "chains_e"
+    },
     "crow_crayon": {
       "name": "Blue Crayon Stub",
       "look": "Worn down to a nub, paper peeled, the end rubbed flat. Someone small held it hard. A pocket-sized piece of the sky.",
@@ -1952,10 +1972,152 @@
         "color2": "#5a88b0"
       },
       "tag": "chains_f"
+    },
+    "bell_oldclapper": {
+      "name": "Old Iron Clapper",
+      "look": "A tongue of iron with a knob at the end. The loop at the top rusted through, and you bent it closed again.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#5a5048",
+        "color2": "#3a322c"
+      },
+      "tag": "chains_g"
+    },
+    "bell_clapper": {
+      "name": "Carved Clapper",
+      "look": "A stem of dry wood with a knob the size of a goose egg, a hole bored through the top. It knocks on things like a knuckle.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#c8a070",
+        "color2": "#8a6a40"
+      },
+      "tag": "chains_g"
+    },
+    "sourcrock_rawstone": {
+      "name": "Flat River Stone",
+      "look": "Flat, palm-sized, heavy for its size. Slick with river, and gritty in the pits.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#8a8a84",
+        "color2": "#5a5a56"
+      },
+      "tag": "chains_g"
+    },
+    "sourcrock_stone": {
+      "name": "Boiled Stone",
+      "look": "Flat and heavy, boiled clean. Still a little warm. Nothing on it to rust.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#c0c0b8",
+        "color2": "#8a8a84"
+      },
+      "tag": "chains_g"
+    },
+    "sunclock_stone": {
+      "name": "Round River Stone",
+      "look": "Round, fits your palm. Warm on top, cold beneath.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#a09888",
+        "color2": "#6a6458"
+      },
+      "tag": "chains_g"
+    },
+    "press_twig": {
+      "name": "Crows' Twig Key",
+      "look": "A twig, stripped and bent into the shape of a key. Its stem is just the thickness of the press's empty hole.",
+      "glyph": {
+        "shape": "key",
+        "color": "#8a6a40",
+        "color2": "#5a4428"
+      },
+      "tag": "chains_g"
+    },
+    "press_pin": {
+      "name": "Press Pin",
+      "look": "A peg of dry wood, pale and hard, whittled to the shape of a hole.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#e0c890",
+        "color2": "#a08050"
+      },
+      "tag": "chains_g"
+    },
+    "press_windfalls": {
+      "name": "Basket of Windfalls",
+      "look": "Bruised apples, the soundest of the windfalls. Cider doesn't mind bruises.",
+      "size": 2,
+      "glyph": {
+        "shape": "tomato",
+        "color": "#c04a30",
+        "color2": "#7a9a3a"
+      },
+      "tag": "chains_g"
+    },
+    "press_cider": {
+      "name": "Jug of Cider",
+      "look": "Cold, cloudy, sweet. It smells like the whole orchard at once.",
+      "glyph": {
+        "shape": "water",
+        "color": "#d8a040",
+        "color2": "#a87020"
+      },
+      "tag": "chains_g"
+    },
+    "echo_page": {
+      "name": "Damp Page",
+      "look": "Dry on top, damp beneath, in a hand you don't know. One line: each part of existence contains the whole of everything.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#e8e4d8",
+        "color2": "#9aa8b0"
+      },
+      "tag": "chains_g"
+    },
+    "clabber": {
+      "name": "Crock of Clabber",
+      "look": "Raw milk soured thick by its own bacteria. The start of cultured butter and wild cheese.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#eee6d2"
+      },
+      "actions": {
+        "eat": "Thick and sour, like a loose yogurt."
+      },
+      "tag": "fixes2"
+    },
+    "cellar_key": {
+      "name": "Cellar Key",
+      "look": "A brass key on a tag in Yoshua's hand: CELLAR.",
+      "glyph": {
+        "shape": "key",
+        "color": "#c8a048"
+      },
+      "keep": true,
+      "tag": "fixes2"
     }
   },
   "recipes": [],
   "combos": [
+    {
+      "tag": "chains_g",
+      "items": [
+        "claypot_fired",
+        "sourcrock_rawstone"
+      ],
+      "text": "It fits in your pot. Now water, and a fire under it.",
+      "do": [],
+      "if": {
+        "all": [
+          {
+            "pz": "sourcrock"
+          },
+          {
+            "notFlag": "sourcrock_weighted"
+          }
+        ]
+      }
+    },
     {
       "tag": "chains_f",
       "items": [
@@ -2108,6 +2270,9 @@
       "text": "You set the crock on the hearthstone. The stone gives its warmth as if it had been waiting to. By afternoon, bubbles all the way down.",
       "do": [
         {
+          "clock": 0.5
+        },
+        {
           "mark": "fedAt"
         },
         {
@@ -2115,9 +2280,6 @@
             "starterFed",
             "starter_warm"
           ]
-        },
-        {
-          "clock": 0.5
         },
         {
           "focus": "starter"

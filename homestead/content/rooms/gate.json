@@ -831,7 +831,7 @@
             "if": {
               "flag": "unlocked"
             },
-            "text": "Unlocked, but shut. Weathered pine, five bars, an old sag."
+            "text": "Unlocked, but shut. Weathered pine, five bars, an old sag. It swings open when you go through."
           },
           {
             "text": "Weathered pine, chained shut with a heavy padlock. Old. Still works."
@@ -888,7 +888,7 @@
             "if": {
               "flag": "gateOpen"
             },
-            "text": "You shut it behind you. A good habit, with goats about.",
+            "text": "You shut it behind you. A good habit, with goats about. It's unlocked now: it swings open when you go through.",
             "do": [
               {
                 "unset": "gateOpen"
@@ -1451,9 +1451,9 @@
       "to": "land",
       "label": "Through the gate",
       "if": {
-        "flag": "gateOpen"
+        "flag": "unlocked"
       },
-      "blocked": "The gate's shut.",
+      "blocked": "The padlock holds the gate shut.",
       "via": [
         "gate"
       ]

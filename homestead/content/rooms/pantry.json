@@ -2555,6 +2555,62 @@
             "text": "Weeks, not days."
           },
           {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "scraps"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                }
+              ]
+            },
+            "text": "You pack apple scraps and windfalls into the crock, cover them with water sweetened a little, a tablespoon of honey to the cup, add a splash of the old vinegar with its mother, and tie a cloth over the top. Four to six weeks, stirring now and then. Wild yeast will turn the sugar to alcohol, then the vinegar bacteria will turn that to vinegar.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "set": "vinegarStarted"
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "apples"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                }
+              ]
+            },
+            "text": "You chop the apples in as scraps.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "vinegarStarted"
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ]
+          },
+          {
             "text": "Empty. Bring apple scraps."
           }
         ]
@@ -2679,6 +2735,37 @@
             },
             "text": "One of the tins had a dented lid you didn't use. You flatten it under your heel and tack it over the hole.",
             "do": [
+              {
+                "set": "mice_plugged"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You patched the mouse hole. Bigu keeps it company.",
+                  "thread": "mice"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "clay_soil"
+                },
+                {
+                  "notFlag": "mice_plugged"
+                }
+              ]
+            },
+            "text": "Clay, pressed in hard and smoothed with a wet thumb. When it dries, nothing small gets past.",
+            "do": [
+              {
+                "take": "clay_soil"
+              },
               {
                 "set": "mice_plugged"
               },

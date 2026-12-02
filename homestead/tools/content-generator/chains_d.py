@@ -93,7 +93,7 @@ K.rules('river', 'stones', 'look',
       sset('heron_stones'), i=ALL(PZ(P), F('heron_seam'), NF('heron_stones'))))
 K.rules('river', 'stones', 'stay',
     R("Cold water, cold feet. You don't know yet what you're waiting for.", i=ALL(PZ(P), NF('heron_stones'))),
-    R("You wade to the seam, knee deep, and go still. The cold climbs your legs and stops mattering. A shadow slides up beside your shin and holds. Then you are high on thin legs, looking down at someone standing very still in the river, and it seems right that they're there. Then the heron is on the far bank, and you're laughing, and your feet are numb.",
+    R("You wade to the seam, knee deep, and go still. The cold climbs your legs and stops mattering. A shadow slides up beside your shin and holds. Then you are high on thin legs, looking down at someone standing very still in the river, and it seems right that they're there. People, places, things, as much you as you are them. Then the heron is on the far bank, and you're laughing, and your feet are numb.",
       sset('heron_done'), evo(2), meter(spirit=1), ripple("You stood in the seam until you and the heron traded places for a breath.", "river"), i=ALL(PZ(P), F('heron_stones'))),
     R("Knee deep in the seam. The shadows don't mind you now.", meter(spirit=1), i=F('heron_done')))
 
@@ -101,8 +101,9 @@ K.rules('river', 'stones', 'stay',
 P = 'mycelium'
 K.puzzle(id=P, order=38, title='The Mycelium Map', line='Pale mushrooms by the creek. You don\'t know their name.',
     opens=ALL({"phase": "High Summer"}, {"seen": "hills"}), done=F('myc_done'),
-    nudge=['"A mushroom drops what it carries if you leave it still overnight. What would it draw?"', '"Set the cap on paper at the kitchen table. Then the loupe."'],
-    hints={'hills': 'Pale mushrooms by the creek, after the storm.', 'kitchen': 'A clean page on the table, and a bowl.', 'barn': 'Up on the beam, the painted words, and something finer under them.'},
+    nudge=['"A mushroom drops what it carries if you leave it still overnight. What would it draw?"', '"Set the cap on paper at the kitchen table. Then the loupe, from the little drawer under the window in the herb cabinet."'],
+    hints={'hills': 'Pale mushrooms by the creek, after the storm.', 'kitchen': 'A clean page on the table, and a bowl.', 'barn': 'Up on the beam, the painted words, and something finer under them.',
+           'herbs': 'A little drawer under the window, its knob worn smooth.'},
     steps=[{"t": "Learn what the mushroom leaves behind.", "done": F('myc_printRead')},
            {"t": "Look closer.", "show": F('myc_printRead'), "done": F('myc_loupe')},
            {"t": "Where have you seen that pattern?", "show": F('myc_loupe'), "done": F('myc_beam')},
@@ -118,13 +119,18 @@ K.hotspot('kitchen', {"id": "myc_print", "name": "Bowl on a Page", "rect": [770,
     "art": [{"rect": [775, 625, 100, 30], "fill": "#efe6d0", "r": 2}, {"rect": [825, 625, 50, 30], "fill": "#3a3028", "r": 2}, {"ellipse": [825, 622, 34, 16], "fill": "#a89a88"}],
     "actions": {
         "look": [R("The bowl lifted, the cap set aside. The mushroom has rained onto the paper: a print of fine lines, like spokes. Brown on the white half, faint on the dark. Still no name. Still not food.", sset('myc_printRead'), i=NF('myc_printRead')),
-                 R("A brown wheel of spokes on the white half.", i=NF('myc_loupe')),
+                 R("A brown wheel of spokes on the white half. Too fine for eyes. Something for looking closer: the loupe, in the little drawer under the window in the herb cabinet.", i=ALL(NF('myc_loupe'), {"notHas": "loupe"})),
+                 R("A brown wheel of spokes on the white half. Too fine for eyes. You have the loupe.", i=NF('myc_loupe')),
                  R("The print, its spokes forking and forking.")],
+        "open": [R("The bowl lifted, the cap set aside. The mushroom has rained onto the paper: a print of fine lines, like spokes. Brown on the white half, faint on the dark. Still no name. Still not food.", sset('myc_printRead'), i=NF('myc_printRead')),
+                 R("The bowl's off already. The print lies there, a wheel of spokes, too fine for eyes.")],
         "take": "It would smudge to nothing. Look closer at it instead.",
         "eat": "No. You don't eat what you can't name.",
         "use": [R("Through the glass the spokes aren't lines. They fork, and fork again, and fork again, finer and finer. You've seen this before. Painted, high up, in faded green.",
                   sset('myc_printRead', 'myc_loupe'), evo(1), i=NF('myc_loupe'), w='loupe'),
                 R("The branching, forking forever under the glass.", w='loupe')]}})
+K.rules('herbs', 'loupe', 'look',
+    R("A little drawer under the window, its knob worn smooth. Something for looking closer is in there. Open it.", i=ALL(PZ(P), NF('gotLoupe'))))
 K.rules('barn', 'beam', 'look',
     R("Under the painted words, carved as fine as hair: the same branching. It runs the length of the beam, down the post, into the dirt floor, and out under the door toward the garden. The words on top are the part anyone can read.",
       sset('myc_beam'), evo(1), i=ALL(F('myc_loupe'), NF('myc_beam'))))
@@ -157,7 +163,7 @@ K.rules('kitchen', 'radio', 'use',
     R("Dead as a stone. No batteries. On its back, something folded flat.", i=ALL(PZ(P), NF('radio_crank'))),
     R("You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold.", i=ALL(PZ(P), NF('radio_ant'))),
     R("You crank. The wire on the roof hums. Daylight, and the hiss is thick as fog, a voice somewhere far under it. The old ones said static thins after dark.", sset('radio_dusk'), i=ALL(PZ(P), NF('radio_dusk'))),
-    R("Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water.",
+    R("Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water. Between stations, only noise. Turn the knob, and everything starts to get clear.",
       sset('radio_done'), clock(0.5), evo(2), meter(spirit=1), ripple("On the night radio you heard your own voice reading something you haven't written yet.", "radio"), i=ALL(PZ(P), F('radio_dusk'))))
 K.rules('icebox', 'cord', 'take',
     R("You cut the plug off and slit the cord with your knife. Inside, bright copper, a long coil of it. The dead machine has something to give after all.", give('radio_wire'), sset('radio_gotWire'), i=ALL(PZ(P), NF('radio_gotWire'))))
@@ -184,7 +190,7 @@ K.hotspot('land', {"id": "sun_stones", "name": "Stones in the Grass", "rect": [8
                  R("You crouch behind the tall stone and sight through the notch, the way you'd sight down an arrow. It frames the ridge to the east, and on the ridge, small and pale, one stone set on end.", sset('sun_notch'), i=NF('sun_notch')),
                  R("The notch, and the pale stone on the ridge beyond it.")],
         "stay": [R("You sit in the ring until morning. The sun comes up off to one side, gray and ordinary. You didn't know where to look yet.", clock(0.5), i=NF('sun_ridge')),
-                 R("You sit with your back to the tall stone all night. The cold comes, and the stars wheel over, and you don't sleep. At dawn the sun lifts exactly behind the pale stone on the ridge and pours through the notch, and a line of light runs across the ring, across the field, to the kitchen door. For a moment every ring there ever was is this ring, and everyone who ever sat up waiting is sitting here.",
+                 R("You sit with your back to the tall stone all night. The cold comes, and the stars wheel over, and you don't sleep. At dawn the sun lifts exactly behind the pale stone on the ridge and pours through the notch, and a line of light runs across the ring, across the field, to the kitchen door. For a moment every ring there ever was is this ring, and everyone who ever sat up waiting is sitting here. What if there is no out there so much as there is an in here?",
                    sset('sun_done'), clock(1), evo(2), meter(spirit=1), ripple("You kept the night in the stone ring and the equinox sun came through the notch.", "stones"), i=NF('sun_done')),
                  R("The sun comes up a little north of the notch now. The stones don't mind.")],
         "take": "They've been here longer than the house. They stay.",

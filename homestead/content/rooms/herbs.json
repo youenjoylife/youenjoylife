@@ -1503,6 +1503,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "mycelium"
+                },
+                {
+                  "notFlag": "gotLoupe"
+                }
+              ]
+            },
+            "text": "A little drawer under the window, its knob worn smooth. Something for looking closer is in there. Open it.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
               "act": 3
             },
             "text": "At the back, under the seed packets, a crayon drawing."

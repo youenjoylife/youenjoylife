@@ -2576,7 +2576,20 @@
             "tag": "chains_c"
           }
         ],
-        "make": "Bring seed garlic in mid-October, once the soil is below 60°F."
+        "make": [
+          {
+            "tag": "fixes2",
+            "if": {
+              "hasAny": [
+                "garlic"
+              ]
+            },
+            "text": "You've got the seed garlic. It goes in mid-October, once the soil is below 60°F. Check it with the thermometer, then use the garlic on the bed."
+          },
+          {
+            "text": "Bring seed garlic in mid-October, once the soil is below 60°F."
+          }
+        ]
       }
     },
     {
@@ -3286,7 +3299,7 @@
                 }
               ]
             },
-            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Nothing to see by day. Something comes at night.",
+            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night. Who's up at first light, hungry, before the slugs have gone to bed? The ducks, out on the land.",
             "do": [
               {
                 "set": "duck_lace"
@@ -3351,6 +3364,39 @@
             "if": {
               "all": [
                 {
+                  "flag": "duck_called"
+                },
+                {
+                  "notFlag": "duck_done"
+                }
+              ]
+            },
+            "text": "You don't have to. At first light the ducks file in behind you and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden.",
+            "do": [
+              {
+                "set": "duck_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You walked the ducks through the cabbage at first light.",
+                  "thread": "ducks"
+                }
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "ducks"
                 },
                 {
@@ -3359,6 +3405,11 @@
               ]
             },
             "text": "You pick slugs by hand until your fingers are slick. Forty. Tomorrow there are forty more. Something out there is better at this than you.",
+            "do": [
+              {
+                "set": "duck_lace"
+              }
+            ],
             "tag": "chains_e"
           },
           {
@@ -3794,7 +3845,7 @@
         "use": [
           {
             "with": "hive_full",
-            "text": "You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either.",
+            "text": "You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either. There is no me, there is no you, what are we to do, but see right through?",
             "do": [
               {
                 "take": "hive_full"
@@ -3821,7 +3872,17 @@
           },
           {
             "with": "hive_box",
-            "text": "Not yet. Bring them a home first."
+            "if": {
+              "notFlag": "swarm_boxed"
+            },
+            "text": "A good home, but empty. They're still in the orchard, hanging from the humming limb. Take the box to them."
+          },
+          {
+            "with": "*",
+            "if": {
+              "pz": "swarm"
+            },
+            "text": "Not with that. The stand is for bees."
           }
         ],
         "take": [
@@ -3839,7 +3900,7 @@
                 }
               ]
             },
-            "text": "In the bottom box, the frames are heavy. You take one, and leave them the rest. Honey for the winter, theirs and yours.",
+            "text": "In the bottom box, the frames are heavy. You take one, and leave them the rest. Enough for everyone, rather than hoard your share.",
             "do": [
               {
                 "give": "honey"
@@ -3863,7 +3924,7 @@
           "if": {
             "flag": "swarm_hived"
           },
-          "text": "Inside the hum, smaller hums. Inside those, smaller. It doesn't seem to stop."
+          "text": "Inside the hum, smaller hums. Inside those, smaller. Each part, it seems, holds the whole of everything."
         }
       },
       "tag": "chains"

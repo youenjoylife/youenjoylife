@@ -15,7 +15,7 @@
 Safe to re-run. Runs after chains_f.
 """
 import copy, json
-from chainlib import Kit, R, F, NF, ALL, sset, take, give, swap, clock
+from chainlib import Kit, R, F, NF, ALL, sset, unset, take, give, swap, clock
 
 K = Kit('fixes2')
 TAG = K.tag
@@ -199,6 +199,25 @@ carry('pantry', 'vinegarcrock', 'take', "Empty. Bring apple scraps.", ['scraps',
 carry('pantry', 'mice_gap', 'make', "Patch it with what?", ['clay_soil'])
 carry('garden', 'garlicbed', 'make', "Bring seed garlic", ['garlic'],
       text_only="You've got the seed garlic. It goes in mid-October, once the soil is below 60°F. Check it with the thermometer, then use the garlic on the bed.")
+
+# the gate from the land side: a post in the foreground, so you can shut it behind you
+K.hotspot('land', {"id": "landgate", "name": "The gate behind you", "rect": [830, 900, 110, 110], "art": [],
+  "actions": {
+    "look": [R("Behind you, down the track, the gate hangs open.", i=F('gateOpen')),
+             R("Behind you, down the track, the gate is shut. Five bars, an old sag.")],
+    "close": [R("You walk back and swing it shut. A good habit, with goats about.", unset('gateOpen'), i=F('gateOpen')),
+              R("It's already shut.")],
+    "open": [R("You walk back and swing it open.", sset('gateOpen'), i=ALL(F('unlocked'), NF('gateOpen'))),
+             R("It's already open.", i=F('gateOpen')),
+             R("Locked. The key lives on its chain at the gate.")],
+    "use": [R("You walk back and swing it shut.", unset('gateOpen'), i=F('gateOpen')),
+            R("You walk back and swing it open.", sset('gateOpen'), i=F('unlocked'))],
+    "take": "It's a gate. It belongs where it is."}})
+K.art('land',
+  {"rect": [840, 905, 16, 100], "fill": "#6b4a2e"},
+  {"rect": [856, 925, 84, 10], "fill": "#7a5a3a", "if": NF('gateOpen')},
+  {"rect": [856, 955, 84, 10], "fill": "#7a5a3a", "if": NF('gateOpen')},
+  {"rect": [856, 985, 84, 10], "fill": "#7a5a3a", "if": NF('gateOpen')})
 
 K.save()
 print('fixes2:', len(converted), 'quizzes made into doing;', ', '.join(sorted(set(converted))))

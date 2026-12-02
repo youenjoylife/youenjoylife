@@ -1486,7 +1486,7 @@
                 }
               ]
             },
-            "text": "Fuzz. The middle of the heap has gone soft and gray, the top ones scorched black in the sun, and the birds have had their share. The bottom ones are still good.",
+            "text": "Fuzz. The middle of the heap has gone soft and gray, the top ones scorched black in the sun, and the birds have had their share. If something eats the berries, they were meant to be eaten. The bottom ones are still good.",
             "do": [
               {
                 "set": "berry_mold"
@@ -1845,6 +1845,31 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pressed"
+                },
+                {
+                  "notHas": [
+                    "apples",
+                    "press_windfalls"
+                  ]
+                }
+              ]
+            },
+            "text": "You gather the soundest windfalls into a basket. Bruised, but cider doesn't mind bruises.",
+            "do": [
+              {
+                "give": "press_windfalls"
+              }
+            ],
+            "tag": "chains_g"
+          },
           {
             "if": {
               "has": "scraps"
@@ -2238,6 +2263,452 @@
         }
       },
       "tag": "chains_f"
+    },
+    {
+      "id": "press_press",
+      "name": "Old Apple Press",
+      "rect": [
+        720,
+        790,
+        200,
+        150
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "press"
+          },
+          {
+            "flag": "press_done"
+          },
+          {
+            "flag": "press_pinned"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            745,
+            905,
+            150,
+            18
+          ],
+          "fill": "#6a5440",
+          "r": 4
+        },
+        {
+          "rect": [
+            755,
+            815,
+            14,
+            92
+          ],
+          "fill": "#7a6048",
+          "r": 3
+        },
+        {
+          "rect": [
+            871,
+            815,
+            14,
+            92
+          ],
+          "fill": "#7a6048",
+          "r": 3
+        },
+        {
+          "rect": [
+            748,
+            805,
+            144,
+            16
+          ],
+          "fill": "#8a6e52",
+          "r": 4
+        },
+        {
+          "rect": [
+            784,
+            852,
+            72,
+            52
+          ],
+          "fill": "#9a7a54",
+          "r": 6
+        },
+        {
+          "rect": [
+            814,
+            818,
+            12,
+            40
+          ],
+          "fill": "#5a4a3a",
+          "r": 3
+        },
+        {
+          "rect": [
+            802,
+            834,
+            36,
+            10
+          ],
+          "fill": "#8a6e52",
+          "r": 3
+        },
+        {
+          "circle": [
+            820,
+            812,
+            5
+          ],
+          "fill": "#e0c890",
+          "if": {
+            "flag": "press_pinned"
+          }
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "any": [
+                {
+                  "flag": "press_done"
+                },
+                {
+                  "flag": "press_pressed"
+                }
+              ]
+            },
+            "text": "The old press, its new pin pale against the gray wood. It smells of cider."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "press_pinned"
+                },
+                {
+                  "notFlag": "press_pressed"
+                }
+              ]
+            },
+            "text": "The pin sits snug. In the heat of the day, wasps walk all over the slatted tub."
+          },
+          {
+            "text": "An old cider press in the long grass: a slatted tub, a big wooden screw, a cross block. Through the screw block, an empty hole where the pin should go. Without it, the screw just spins.",
+            "do": [
+              {
+                "set": "press_seen"
+              },
+              {
+                "focus": "press"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "press_measured"
+                }
+              ]
+            },
+            "text": "You measure the empty hole with a grass stem and notch it: a thumb thick, a hand and a half long. You'll remember.",
+            "do": [
+              {
+                "set": [
+                  "press_measured",
+                  "press_seen"
+                ]
+              },
+              {
+                "focus": "press"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "You've measured it. Now a pin, carved to that."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "press_pinned"
+                },
+                {
+                  "notFlag": "press_pressed"
+                }
+              ]
+            },
+            "text": "Apples go in the tub. The screw does the rest."
+          }
+        ],
+        "use": [
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "You tip them in the tub and lean on the screw. It spins, free, and nothing presses. The pin."
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "press_pinned"
+                    },
+                    {
+                      "notFlag": "press_pressed"
+                    }
+                  ]
+                },
+                {
+                  "notElapsed": [
+                    "press_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the lid. Wasps, dozens, drunk on the juice and cross about it, all over the tub and you. You back off. They'll sleep when it's dark."
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "press_pinned"
+                },
+                {
+                  "notFlag": "press_pressed"
+                }
+              ]
+            },
+            "text": "Night, and a big white moon. No wasps. You fill the tub and turn the screw down, and down, and the cider comes, a cold sweet thread into the jug, silver in the moonlight. Like a finger pointing at the moon: do not get caught up in the finger that is doing the pointing, or you'll never get to the moon.",
+            "do": [
+              {
+                "swap": [
+                  "apples",
+                  "press_cider"
+                ]
+              },
+              {
+                "set": "press_pressed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "press_windfalls",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "You tip them in the tub and lean on the screw. It spins, free, and nothing presses. The pin."
+          },
+          {
+            "with": "press_windfalls",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "press_pinned"
+                    },
+                    {
+                      "notFlag": "press_pressed"
+                    }
+                  ]
+                },
+                {
+                  "notElapsed": [
+                    "press_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the lid. Wasps, dozens, drunk on the juice and cross about it, all over the tub and you. You back off. They'll sleep when it's dark."
+          },
+          {
+            "with": "press_windfalls",
+            "if": {
+              "all": [
+                {
+                  "flag": "press_pinned"
+                },
+                {
+                  "notFlag": "press_pressed"
+                }
+              ]
+            },
+            "text": "Night, and a big white moon. No wasps. You fill the tub and turn the screw down, and down, and the cider comes, a cold sweet thread into the jug, silver in the moonlight. Like a finger pointing at the moon: do not get caught up in the finger that is doing the pointing, or you'll never get to the moon.",
+            "do": [
+              {
+                "swap": [
+                  "press_windfalls",
+                  "press_cider"
+                ]
+              },
+              {
+                "set": "press_pressed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "press_pin",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "You tap the pin through the screw block. Snug. The screw bites now. Wasps drone over the windfalls in the midday heat.",
+            "do": [
+              {
+                "take": "press_pin"
+              },
+              {
+                "set": "press_pinned"
+              },
+              {
+                "mark": "press_at"
+              },
+              {
+                "focus": "press"
+              }
+            ]
+          },
+          {
+            "with": "press_twig",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "The twig key slides into the hole, nearly. It's a pattern, not a pin. Too thin to take the pressure. Carve one to its shape."
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "Wood, yes. Shaped first. The knives are in the kitchen."
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "Too thin. It would snap under the screw. A pin wants a thick, straight piece, carved."
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "pz": "press"
+                },
+                {
+                  "notFlag": "press_pinned"
+                }
+              ]
+            },
+            "text": "That won't take the pressure. A wooden pin, carved to the hole."
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "press_pinned"
+                },
+                {
+                  "notFlag": "press_pressed"
+                }
+              ]
+            },
+            "text": "Apples, for a press."
+          }
+        ],
+        "take": {
+          "text": "Too heavy to move, and it belongs here, by the trees."
+        }
+      },
+      "tag": "chains_g"
     }
   ],
   "exits": [
@@ -2262,6 +2733,39 @@
     "wind"
   ],
   "hint": [
+    {
+      "tag": "chains",
+      "text": "The low apple limb hangs still and quiet. The bees went home with you.",
+      "if": {
+        "all": [
+          {
+            "pz": "swarm"
+          },
+          {
+            "flag": "swarm_moved"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "tag": "chains",
+      "text": "The low apple limb is quiet now. The box under it hums, waiting for dusk.",
+      "if": {
+        "all": [
+          {
+            "pz": "swarm"
+          },
+          {
+            "flag": "swarm_boxed"
+          },
+          {
+            "notFlag": "swarm_moved"
+          }
+        ]
+      },
+      "urgent": 1
+    },
     {
       "text": "Serviceberries along the draw, a screen on sawhorses. What the birds don't take, the sun could keep.",
       "if": {

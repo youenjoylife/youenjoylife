@@ -1075,6 +1075,38 @@
         ],
         "use": [
           {
+            "with": "press_cider",
+            "text": "A jug of cider on the cool shelf, with room around it. Cider for the cellar.",
+            "do": [
+              {
+                "take": "press_cider"
+              },
+              {
+                "set": "press_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You carved a pin for the old press and made cider by moonlight.",
+                  "thread": "cider"
+                }
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "claypot_wet",
+            "text": "Shade, yes, but damp and still. Down here it would sit wet for weeks. It wants shade and moving air: under the fire circle bench.",
+            "tag": "chains_f"
+          },
+          {
             "with": "squash",
             "if": {
               "all": [
@@ -1599,6 +1631,103 @@
                 {
                   "all": [
                     {
+                      "flag": "sourcrock_weighted"
+                    },
+                    {
+                      "notFlag": "sourcrock_done"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "sourcrock_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Sour and alive under the brine, nothing above it but the weight. You taste a little of the juice. Tang. There is no right way to kraut. This one is yours.",
+            "do": [
+              {
+                "set": "sourcrock_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "Your kraut went slick on top. You scooped it and weighed it down clean.",
+                  "thread": "kraut"
+                }
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sourcrock_weighted"
+                },
+                {
+                  "notFlag": "sourcrock_done"
+                }
+              ]
+            },
+            "text": "Under its clean weight, the brine just over the top. Leave it be a day.",
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "flag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "Scooped back to where it's fresh. Now it needs holding under, flat and clean.",
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "A sour, wrong smell. The jar of water has slid off to one side, and a fold of outer leaf has floated up past it into the air. Around it the top has gone slick and slimy. Below, it looks wet and fine. The top has to come off.",
+            "do": [
+              {
+                "focus": "sourcrock"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "flag": "kraut_packed"
                     },
                     {
@@ -1650,6 +1779,139 @@
           }
         ],
         "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "Not on top of that. Scoop off the slick part first.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "sourcrock_stone",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "flag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "You lay a fresh leaf flat over the top and set the boiled stone on it. It sits flat, and heavy, and clean. The brine rises up over everything. Just whatever you do, keep all the cabbage submerged.",
+            "do": [
+              {
+                "take": "sourcrock_stone"
+              },
+              {
+                "set": "sourcrock_weighted"
+              },
+              {
+                "mark": "sourcrock_at"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "kraut_jar",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "flag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "A fresh leaf over the top, and the clean jar of water on it, in the middle this time. The brine rises up over everything. Just whatever you do, keep all the cabbage submerged.",
+            "do": [
+              {
+                "take": "kraut_jar"
+              },
+              {
+                "set": "sourcrock_weighted"
+              },
+              {
+                "mark": "sourcrock_at"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "Straight from the river? Slick, gritty, alive with who knows what. Clean it first. Glass gets boiled; so can a stone.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "stone",
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "Not that one. That stone is spoken for. The river has plenty.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "Something heavy, flat and clean, that won't rust. A stone boiled clean, or a jar of water.",
+            "tag": "chains_g"
+          },
           {
             "with": "cabbage",
             "if": {
@@ -1883,11 +2145,66 @@
             "text": "You clamp the lid down tight. Then think of the gas with nowhere to go. Cover it loosely; the book is clear. And the shreds still float.",
             "tag": "chains_b"
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "You scoop the slimy top and the floating leaf into the compost pail, down to where it's fresh below. Sometimes you can save a ferment that way. It all depends. Your nose knows, and your nose says the rest is fine. Now it needs holding under.",
+            "do": [
+              {
+                "set": "sourcrock_scooped"
+              },
+              {
+                "focus": "sourcrock"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "flag": "sourcrock_scooped"
+                }
+              ]
+            },
+            "text": "Scooped already. It needs a weight now, flat and clean.",
+            "tag": "chains_g"
+          }
         ]
       },
       "_verbs_chains_b": [
         "make",
         "close"
+      ],
+      "_verbs_chains_g": [
+        "take"
       ]
     },
     {
@@ -1963,6 +2280,33 @@
           }
         ],
         "use": [
+          {
+            "with": "press_cider",
+            "text": "A jug of cider on the cool shelf, with room around it. Cider for the cellar.",
+            "do": [
+              {
+                "take": "press_cider"
+              },
+              {
+                "set": "press_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You carved a pin for the old press and made cider by moonlight.",
+                  "thread": "cider"
+                }
+              }
+            ],
+            "tag": "chains_g"
+          },
           {
             "with": "apples",
             "text": "Apples one layer deep, not touching, away from the potatoes. Keepers.",
@@ -2096,6 +2440,35 @@
       "actions": {
         "look": "Last year's canned jars, lids flat and tight. One jar of green beans has a lid domed like a little hill.",
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "flag": "sourcrock_scooped"
+                },
+                {
+                  "notHas": "kraut_jar"
+                }
+              ]
+            },
+            "text": "You take a clean empty jar from the back of the shelf and fill it with water. Glass. Nothing to rust.",
+            "do": [
+              {
+                "give": "kraut_jar"
+              }
+            ],
+            "tag": "chains_g"
+          },
           {
             "if": {
               "all": [
@@ -2489,6 +2862,128 @@
         "hinge": "left",
         "inside": "warm"
       }
+    },
+    {
+      "id": "sunclock_hollow",
+      "name": "Hollow in the Floor",
+      "rect": [
+        860,
+        790,
+        220,
+        90
+      ],
+      "if": {
+        "any": [
+          {
+            "flag": "sunclock_open"
+          },
+          {
+            "flag": "sunclock_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            970,
+            835,
+            90,
+            28
+          ],
+          "fill": "#3a2e24",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            970,
+            830,
+            40,
+            12
+          ],
+          "fill": "#a8704a",
+          "if": {
+            "notFlag": "sunclock_done"
+          }
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "sunclock_done"
+            },
+            "text": "The hollow in the floor, empty but for the round print of the tin."
+          },
+          {
+            "text": "Out in the packed floor, the earth has settled into a shallow round hollow. In it, a lid of fired clay, like the lid of a pot."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "sunclock_done"
+            },
+            "text": "Empty now. The shape of the tin in the dirt."
+          },
+          {
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>All we can experience is this moment. We can think about the past, we can worry about what might come in the future, but all we have is now, whether we think we do or not.</i> Under it, in crayon, a sun with a smile.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "sunclock_done"
+            },
+            "text": "Empty now. The shape of the tin in the dirt."
+          },
+          {
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>All we can experience is this moment. We can think about the past, we can worry about what might come in the future, but all we have is now, whether we think we do or not.</i> Under it, in crayon, a sun with a smile.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ]
+          }
+        ],
+        "use": {
+          "with": "*",
+          "text": "It doesn't want anything. It wants opening."
+        }
+      },
+      "tag": "chains_g"
     }
   ],
   "exits": [

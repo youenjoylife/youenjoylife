@@ -248,7 +248,12 @@ K.puzzle(id='squash', order=54, title='Squash That Wouldn\'t Keep', line='The sk
          nudge=['"Thin skin bruises. What makes a skin thicker? Warmth, and waiting."', '"Potatoes in the dark shed corner, 10 to 14 days. Squash under the cold frame glass, 80 to 85 degrees."'],
          hints={'garden': 'Fresh skins bruise. Somewhere warm first.', 'cellar': 'Cool and dark is for after.'},
          steps=[{"t": "Potatoes: warm and dark first, then the bins.", "done": F('st_potatoes')},
-                {"t": "Squash: somewhere hotter, then the shelf.", "show": F('squashIn'), "done": F('squash_stored')}])
+                {"t": "Squash: somewhere hotter, then the shelf.", "show": F('squashIn'), "done": F('squash_stored')}],
+         cues=[{"if": ALL(F('curing'), {"elapsed": ["cureStart", 5]}), "text": "In the garden shed, the potato skins have set. Ready for the cellar bins."},
+               {"if": ALL(F('squash_curing'), {"elapsed": ["squash_at", 4]}), "text": "Under the cold frame glass, the squash skins have gone hard. Ready for the cellar shelf."}],
+         waiting=ALL(ANY(F('curing'), F('squash_curing')),
+                     ANY(F('st_potatoes'), ALL(F('curing'), {"notElapsed": ["cureStart", 5]})),
+                     ANY(F('squash_stored'), ALL(F('squash_curing'), {"notElapsed": ["squash_at", 4]}))))
 # potatoes: the shed cures them; washing or binning them raw is the tempting way
 drop_choice('garden', 'shed', 'use', 'How do you get the potatoes ready')
 K.rules('garden', 'shed', 'use',

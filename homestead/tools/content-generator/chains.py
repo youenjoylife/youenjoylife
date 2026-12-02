@@ -17,9 +17,18 @@ K.cfg['gateWords'] = {"stoveLit": "a fire in the stove", "barnAwake": "the goats
 
 # ---- 10. The dry pile (puzzles.py wrote the steps) ----
 K.puzzle(id='drypile', order=10, title='The Quiet Pile', line='The new pile should be steaming. It isn\'t.',
-         opens=F('pileDry'), done=F('dryLearned'), where='compost',
+         opens=F('pileDry'), done=ALL(F('dryLearned'), {"elapsed": ["hotStart", 1]}), where='compost',
          nudge=['"A pile is alive. What does everything alive need, that dust doesn\'t have?"', '"Squeeze a fistful. Then find water."'],
-         hints={'compost': 'The hot bay sits quiet. Push a hand in.'})
+         hints={'compost': 'The hot bay sits quiet. Push a hand in.'},
+         steps=[{"t": "What it's missing", "done": ANY(F('squeezeDry'), F('dryLearned'))}, {"t": "Water", "done": F('dryLearned')},
+                {"t": "Get it hot", "done": ALL(F('dryLearned'), {"elapsed": ["hotStart", 1]})}],
+         cues=[{"if": ALL(F('dryLearned'), {"elapsed": ["hotStart", 1]}), "text": "In the compost yard, the hot bay is steaming."}],
+         waiting=ALL(F('dryLearned'), {"notElapsed": ["hotStart", 1]}))
+WOKE = ALL(F('dryLearned'), {"notElapsed": ["hotStart", 1]})
+K.rules('compost', 'hotbay', 'look', R("Damp all through now, and warm deep in. Not steaming yet. By morning.", i=WOKE))
+K.rules('compost', 'hotbay', 'use',
+  R("The needle's climbing. Not in the hot range yet. Water woke it up. Check it again in the morning.", i=WOKE, w='thermometer'),
+  R("{Friend} leans on the fork. \"You forked it over when you watered it. Let it heat first. Then turn it every 5 to 7 days while it's hot.\"", i=WOKE, w='pitchfork'))
 
 
 # ---- 12. Priming the Pump: it coughs and lets go; the leather has dried ----
@@ -47,13 +56,16 @@ K.rules('kitchen', 'sink', 'open',
   R("You unscrew the cap and draw out the plunger. The leather cup on it is shrunk hard and curled like a fallen leaf. No wonder it can't hold.", give('pump_leather'), sset('pump_open'), focus('pump'), i=NF('pumpPrimed')))
 
 # ---- 18. The Oldest Bean: plant some where the walking stops, save some ----
-K.puzzle(id='bean', order=18, title='The Oldest Bean', line='Plant some. Save some. Never all of either.',
+K.puzzle(id='bean', order=18, title='The Oldest Bean', line='keep',
          opens=F('gotOldSeed'), done=F('bean_saved'), where='land',
          fades=ALL({"phase": "First Frost"}, NF('bean_planted')), fadeText='The oldest beans wait in their jar. Someone will plant them. Someone always has.',
          nudge=['"Where does the walking stop?"', '"The north field. Bare footprints stop in the middle. Plant there, once the frost has passed."'],
          hints={'garden': 'The oldest jar on the seed shelf. Three beans still rattle in it.', 'land': 'Out in the north field, the grass is greener in a ring.'},
          steps=[{"t": "Three beans", "done": F('bean_have')}, {"t": "Where the walking stops", "done": F('bean_planted')},
-                {"t": "A pod that rattles", "done": F('bean_podded')}, {"t": "Save some", "done": F('bean_saved')}])
+                {"t": "A pod that rattles", "done": F('bean_podded')}, {"t": "Save some", "done": F('bean_saved')}],
+         cues=[{"if": ALL(F('bean_have'), NF('bean_planted'), {"phase": "Early Summer"}), "text": "The frost is over. The ground is warm enough for beans."},
+               {"if": ALL(F('bean_planted'), NF('bean_podded'), {"phase": "Late Summer"}), "text": "Out in the north field, the bean pods have dried. They rattle in the wind."}],
+         waiting=ANY(ALL(F('bean_have'), NF('bean_planted'), {"before": "Early Summer"}), ALL(F('bean_planted'), NF('bean_podded'), {"before": "Late Summer"})))
 K.item('bean_few', {"name": "Three Oldest Beans", "look": "Speckled red and cream. On the back of the jar's label, in pencil: WHERE THE WALKING STOPS.", "glyph": {"shape": "bulb", "color": "#c86a5a", "color2": "#f4ecd8"},
   "actions": {"eat": "Not these. These are the ones that get to go on."}})
 K.item('bean_pod', {"name": "A Dry Bean Pod", "look": "Papery, pale as straw. It rattles.", "glyph": {"shape": "leaves", "color": "#d8c890", "color2": "#b8a060"}})
@@ -86,7 +98,14 @@ K.puzzle(id='swarm', order=20, title='The Swarm', line='A sound in the orchard, 
          nudge=['"They\'re looking for a home. What would a bee call home, if a person built it?"', '"There\'s an empty hive box in the barn loft. Set it under them and shake."'],
          hints={'orchard': 'One apple limb hangs low and brown, and hums.', 'barn': 'Up in the loft, behind the hay, a stack of empty boxes.'},
          steps=[{"t": "The humming limb", "done": F('swarm_seen')}, {"t": "A home for them", "done": ANY(F('swarm_box'), F('swarm_boxed'))},
-                {"t": "Shake", "done": F('swarm_boxed')}, {"t": "Bring them home at dusk", "done": F('swarm_hived')}])
+                {"t": "Shake", "done": F('swarm_boxed')}, {"t": "Bring them home at dusk", "done": F('swarm_hived')}],
+         cues=[{"if": ALL(F('swarm_boxed'), NF('swarm_moved'), {"elapsed": ["swarmAt", 1]}), "text": "Dusk. Under the apple tree, the box of bees has gone quiet. They're all home."}],
+         waiting=ALL(F('swarm_boxed'), NF('swarm_moved'), {"notElapsed": ["swarmAt", 1]}))
+# before it opens: a sound past the pasture, so the orchard gets found
+K.hint('land', 'Past the pasture, something hums, low, like the trees are humming.', cond=ALL({"phase": "Early Summer"}, F('barnAwake'), {"not": {"seen": "orchard"}}, NF('swarm_hived')))
+# after the shake, the limb goes quiet
+K.hint('orchard', 'The low apple limb is quiet now. The box under it hums, waiting for dusk.', cond=ALL(PZ('swarm'), F('swarm_boxed'), NF('swarm_moved')), urgent=True)
+K.hint('orchard', 'The low apple limb hangs still and quiet. The bees went home with you.', cond=ALL(PZ('swarm'), F('swarm_moved')), urgent=True)
 K.item('hive_box', {"name": "Empty Hive Box", "look": "A wooden box with frames hung inside. It smells of old wax and summer.", "glyph": {"shape": "pots", "color": "#c8a060"}, "size": 2})
 K.item('hive_full', {"name": "Box of Bees", "look": "It hums against your chest. Heavy, warm, alive.", "glyph": {"shape": "pots", "color": "#e0a830"}, "size": 2})
 K.hotspot('orchard', {"id": "swarm", "name": "Humming Limb", "rect": [930, 300, 130, 150], "if": ALL(PZ('swarm'), NF('swarm_boxed')),
@@ -111,13 +130,14 @@ K.hotspot('garden', {"id": "hivestand", "name": "Old Hive Stand", "rect": [1380,
   "actions": {
     "look": [R("The hive hums by the beds. Bees work the squash flowers, the clover, the bean blossoms. All of it, at once.", i=F('swarm_hived')),
              R("Two cinder blocks and a plank, facing the morning sun. Waiting for something.")],
-    "use": [R("You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either.",
+    "use": [R("You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either. There is no me, there is no you, what are we to do, but see right through?",
                take('hive_full'), sset('swarm_hived'), evo(3), meter(spirit=2, food=1), ripple('You brought the swarm home. One hum, many bodies.', 'swarm'), w='hive_full'),
-            R("Not yet. Bring them a home first.", w='hive_box')],
-    "take": [R("In the bottom box, the frames are heavy. You take one, and leave them the rest. Honey for the winter, theirs and yours.", give('honey'), sset('swarm_honey'), i=ALL(F('swarm_hived'), {"phase": "Early Fall"}, NF('swarm_honey'))),
+            R("A good home, but empty. They're still in the orchard, hanging from the humming limb. Take the box to them.", i=NF('swarm_boxed'), w='hive_box'),
+            R("Not with that. The stand is for bees.", i=PZ('swarm'), w='*')],
+    "take": [R("In the bottom box, the frames are heavy. You take one, and leave them the rest. Enough for everyone, rather than hoard your share.", give('honey'), sset('swarm_honey'), i=ALL(F('swarm_hived'), {"phase": "Early Fall"}, NF('swarm_honey'))),
              R("Let them build. Honey comes at the end of summer, if there's extra.", i=F('swarm_hived')),
              R("Nothing on it yet.")],
-    "listen": R("Inside the hum, smaller hums. Inside those, smaller. It doesn't seem to stop.", i=F('swarm_hived'))}})
+    "listen": R("Inside the hum, smaller hums. Inside those, smaller. Each part, it seems, holds the whole of everything.", i=F('swarm_hived'))}})
 
 # ---- 30. Our Turn at the Headgate: notch the dam, don't break it ----
 K.puzzle(id='headgate', order=30, title='Our Turn at the Headgate', line='The creek is full. The ditch is dry.',
@@ -128,7 +148,7 @@ K.puzzle(id='headgate', order=30, title='Our Turn at the Headgate', line='The cr
          steps=[{"t": "A dry ditch", "done": F('hg_low')}, {"t": "Upstream", "done": F('hg_seen')}, {"t": "A hand's width", "done": F('hg_notched')}, {"t": "Our turn", "done": F('hg_done')}])
 K.rules('land', 'headgate', 'open',
   R("You crank it up. A trickle, and then nothing much. The creek's full, you can hear it. Something upstream is holding the water back.", sset('hg_low'), focus('headgate'), i=ALL(PZ('headgate'), NF('hg_notched'))),
-  R("Water comes down the ditch in a bright rush and fans across the pasture. Past your fence it goes on, to fields that aren't yours, to the river again, to the sea, to rain on this hill. Every farm along it is you, drinking.",
+  R("Water comes down the ditch in a bright rush and fans across the pasture. Past your fence it goes on, to fields that aren't yours, to the river again, to the sea, to rain on this hill. At no point can you point to it and say, that's the river. Every farm along it is you, drinking.",
     sset('hg_done', 'headgateOpen'), clock(1), skill('ditch'), evo(2), meter(water=1), ripple('You notched the beaver dam and the ditch ran again. Every farm along it is you, drinking.', 'headgate'), i=ALL(PZ('headgate'), F('hg_notched'))))
 K.hotspot('river', {"id": "hg_dam", "name": "New Beaver Dam", "rect": [1340, 590, 190, 100], "if": ANY(PZ('headgate'), F('hg_done')),
   "art": [{"path": "M1345 650 q40 -26 90 -14 q50 -18 90 6 l0 22 q-90 10 -180 4 z", "fill": "#6a4a2a"}, {"brush": "beaversign", "x": 1430, "y": 640, "s": 0.6}],
@@ -148,7 +168,9 @@ K.puzzle(id='chord', order=60, title='The Chord', line='The fiddle has three str
          nudge=['"Strings were animals once. What did the butchery keep, salted, that wasn\'t meat?"', '"A coil of dried gut in the salt barrel. Soften it in warm water, dry it taut, string it, and play where you worked."'],
          hints={'kitchen': 'On its peg, the fiddle has a gap where a string should be.', 'butchery': 'Something coiled, deep in the salt.'},
          steps=[{"t": "Three strings", "done": F('chord_seen')}, {"t": "A string, the old way", "done": ANY(F('chord_gut'), F('chord_strung'))},
-                {"t": "Soft, then taut", "done": F('chord_strung')}, {"t": "Play where you worked (four places)", "done": {"count": ["chord_played", ">=", 4]}}])
+                {"t": "Soft, then taut", "done": F('chord_strung')}, {"t": "Play where you worked (four places)", "done": {"count": ["chord_played", ">=", 4]}}],
+         cues=[{"if": ALL(F('chord_drying'), NF('chord_strung'), {"elapsed": ["chordAt", 1]}), "text": "In the kitchen, the string on the window latch has dried taut. It sings when the door opens."}],
+         waiting=ALL(F('chord_drying'), NF('chord_strung'), {"notElapsed": ["chordAt", 1]}))
 K.item('chord_gut', {"name": "Coil of Dried Gut", "look": "Cleaned, salted and dried, coiled like a watch spring. Yoshua's tag: STRINGS?", "glyph": {"shape": "straw", "color": "#e8d8b0"}})
 K.item('chord_soft', {"name": "Softened Gut", "look": "Supple again, translucent. It wants to be twisted and dried taut.", "glyph": {"shape": "straw", "color": "#f0e4c0"}})
 K.item('fiddle', {"name": "Yoshua's Fiddle", "look": "Four strings now, and they agree. Play it where you worked: Use it, then tap it again.", "glyph": {"shape": "mystery", "color": "#8a4a20"}, "keep": True,

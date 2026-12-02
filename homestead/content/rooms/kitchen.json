@@ -958,7 +958,7 @@
                 }
               ]
             },
-            "text": "The draft caught, then choked. From high in the pipe, faint: cheeping.",
+            "text": "The draft caught, then choked. From high in the pipe, faint: cheeping. Something's up there. Look at the chimney from outside.",
             "tag": "chains_a"
           },
           {
@@ -972,7 +972,7 @@
                 }
               ]
             },
-            "text": "Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. Maybe something more than cold.",
+            "text": "Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. A quick little flame by the pipe would warm it: a twist of straw from the bales in the compost yard. Maybe something more than cold, too.",
             "do": [
               {
                 "focus": "smoke"
@@ -991,6 +991,76 @@
           }
         ],
         "use": [
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "stoveLit"
+                }
+              ]
+            },
+            "text": "The stove's cold. Light it first.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "notHas": "claypot_fired"
+                }
+              ]
+            },
+            "text": "Boil it in what? The kettle's mouth is too narrow and the skillet's too shallow. Something deep, that's yours. Or skip the stone: a clean glass jar of water does the same work.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "You set the stone in your own clay pot, fill it from the pitcher, and put it on the stove. It comes to a rolling boil, the stone knocking against the clay. A pot from the hill, cleaning a stone from the river.",
+            "do": [
+              {
+                "swap": [
+                  "sourcrock_rawstone",
+                  "sourcrock_stone"
+                ]
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_g"
+          },
           {
             "with": "wet_wood",
             "if": {
@@ -1013,6 +1083,11 @@
               }
             ],
             "tag": "chains_e"
+          },
+          {
+            "with": "cold_milk",
+            "text": "Straight on the hot plate it would scald and skin before the middle warmed. Gentler than that: the kettle's water, at the back of the stove.",
+            "tag": "chains_b"
           },
           {
             "with": "beans_soaked",
@@ -1108,6 +1183,9 @@
             "text": "On the warming shelf, not over the fire. Warm as a hand. By afternoon the crock has domed up and smells of yogurt and green apples.",
             "do": [
               {
+                "clock": 0.5
+              },
+              {
                 "mark": "fedAt"
               },
               {
@@ -1115,9 +1193,6 @@
                   "starterFed",
                   "starter_warm"
                 ]
-              },
-              {
-                "clock": 0.5
               },
               {
                 "focus": "starter"
@@ -1213,14 +1288,21 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "smoke_fixed"
+                  "notFlag": "smoke_warm"
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.",
+            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.",
             "tag": "chains_a"
           },
           {
@@ -1228,14 +1310,21 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "smoke_fixed"
+                  "notFlag": "smoke_warm"
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.",
+            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.",
             "tag": "chains_a"
           },
           {
@@ -1650,6 +1739,9 @@
             "text": "You set the hearthstone under the crock. The stone gives its warmth as if it had been waiting to. By afternoon, bubbles all the way down.",
             "do": [
               {
+                "clock": 0.5
+              },
+              {
                 "mark": "fedAt"
               },
               {
@@ -1657,9 +1749,6 @@
                   "starterFed",
                   "starter_warm"
                 ]
-              },
-              {
-                "clock": 0.5
               },
               {
                 "focus": "starter"
@@ -1686,7 +1775,7 @@
           },
           {
             "with": "flour",
-            "text": "Fresh flour and water. By afternoon it's bubbling and doubled.",
+            "text": "Fresh flour and water. Within 4 to 8 hours it's bubbling and doubled.",
             "do": [
               {
                 "set": "starterFed"
@@ -1792,7 +1881,7 @@
                 }
               ]
             },
-            "text": "Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist.",
+            "text": "Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist. Community: common unity.",
             "do": [
               {
                 "take": "flour"
@@ -1839,6 +1928,51 @@
                   "pz": "starter"
                 },
                 {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "Not yet. The starter's still waking up on the warm. Give it till it bubbles.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "not": {
+                    "has": "flour"
+                  }
+                }
+              ]
+            },
+            "text": "The starter's ready. You need flour too.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
                   "has": "flour"
                 },
                 {
@@ -1869,7 +2003,7 @@
                 {
                   "notElapsed": [
                     "fedAt",
-                    0.5
+                    0.1
                   ]
                 }
               ]
@@ -1895,7 +2029,7 @@
                   {
                     "elapsed": [
                       "fedAt",
-                      0.5
+                      0.1
                     ]
                   }
                 ]
@@ -2529,6 +2663,11 @@
         ],
         "use": [
           {
+            "with": "cold_milk",
+            "text": "Far too hot. Warm as a body, not a loaf. The kettle's water, at the back of the stove.",
+            "tag": "chains_b"
+          },
+          {
             "if": {
               "all": [
                 {
@@ -2566,7 +2705,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
             "do": [
               {
                 "inc": "oven_t"
@@ -2673,13 +2812,13 @@
                 {
                   "count": [
                     "oven_t",
-                    "<=",
+                    "==",
                     1
                   ]
                 }
               ]
             },
-            "text": "In it goes. The crust blackens before the middle sets. You eat the inside, crusts to the hens. Next time, your hand first: six inches off the oven floor, and count.",
+            "text": "You bake it anyway, into a heat your hand just told you was fierce. The crust blackens before the middle sets. You eat the inside, crusts to the hens. Next time, wait till your hand says three or four seconds.",
             "do": [
               {
                 "take": "dough"
@@ -2691,6 +2830,25 @@
                 "skill": "sourdough"
               }
             ],
+            "tag": "chains_a"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Heat pours out of the oven's mouth. Too hot, or just right? You can't tell by looking. Your hand can: hold it six inches off the oven floor, and count.",
             "tag": "chains_a"
           },
           {
@@ -2890,7 +3048,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
             "do": [
               {
                 "inc": "oven_t"
@@ -3177,6 +3335,27 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "The kettle sits cold on a stove that won't draw. All smoke, no heat.",
+            "tag": "chains_a"
+          },
+          {
+            "if": {
               "flag": "stoveLit"
             },
             "text": "The kettle rumbles on the hot stove."
@@ -3186,6 +3365,21 @@
           }
         ],
         "use": [
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "pz": "sourcrock"
+                },
+                {
+                  "notFlag": "sourcrock_weighted"
+                }
+              ]
+            },
+            "text": "The kettle's mouth is too narrow for a stone. Something deep, with a wide mouth.",
+            "tag": "chains_g"
+          },
           {
             "with": "cold_milk",
             "if": {
@@ -3234,6 +3428,27 @@
               }
             ],
             "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "Not on a stove that won't draw. All smoke, no heat. The stove first.",
+            "tag": "chains_a"
           },
           {
             "with": "chord_gut",
@@ -3748,6 +3963,192 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "press_measured"
+                    },
+                    {
+                      "has": "press_twig"
+                    }
+                  ]
+                },
+                {
+                  "notHas": "press_pin"
+                }
+              ]
+            },
+            "text": "You split a straight-grained piece from the dry wood and whittle it down, turning it, checking it against your pattern, until it's the shape of the hole. A pin, pale and hard.",
+            "do": [
+              {
+                "swap": [
+                  "dry_wood",
+                  "press_pin"
+                ]
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                },
+                {
+                  "focus": "press"
+                },
+                {
+                  "notHas": "press_pin"
+                }
+              ]
+            },
+            "text": "Carve it to what size? Measure the press's empty hole first, or find something that already has its shape.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "notHas": [
+                    "bell_clapper",
+                    "bell_oldclapper"
+                  ]
+                }
+              ]
+            },
+            "text": "You split a straight piece from the dry wood and carve: a stem, a knob at the end the size of a goose egg, a hole bored through the top with the knife point. Shavings all over the floor. It knocks on the table like a knuckle.",
+            "do": [
+              {
+                "swap": [
+                  "dry_wood",
+                  "bell_clapper"
+                ]
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                },
+                {
+                  "notHas": "press_pin"
+                }
+              ]
+            },
+            "text": "Carve it to what size? Measure the press's empty hole first, or find something that already has its shape.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Too thin to carve anything that has to take a blow. A thicker piece of dry wood.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "pz": "press"
+                    },
+                    {
+                      "notFlag": "press_pinned"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Green wood. It would shrink as it dries, and whatever you carved would work loose.",
+            "tag": "chains_g"
+          }
         ]
       },
       "art": [
@@ -3787,6 +4188,9 @@
           ],
           "fill": "#2a2a2a"
         }
+      ],
+      "_verbs_chains_g": [
+        "use"
       ]
     },
     {
@@ -4495,7 +4899,7 @@
                 }
               ]
             },
-            "text": "Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water.",
+            "text": "Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water. Between stations, only noise. Turn the knob, and everything starts to get clear.",
             "do": [
               {
                 "set": "radio_done"
@@ -4742,12 +5146,41 @@
           },
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "myc_loupe"
+                },
+                {
+                  "notHas": "loupe"
+                }
+              ]
+            },
+            "text": "A brown wheel of spokes on the white half. Too fine for eyes. Something for looking closer: the loupe, in the little drawer under the window in the herb cabinet."
+          },
+          {
+            "if": {
               "notFlag": "myc_loupe"
             },
-            "text": "A brown wheel of spokes on the white half."
+            "text": "A brown wheel of spokes on the white half. Too fine for eyes. You have the loupe."
           },
           {
             "text": "The print, its spokes forking and forking."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "myc_printRead"
+            },
+            "text": "The bowl lifted, the cap set aside. The mushroom has rained onto the paper: a print of fine lines, like spokes. Brown on the white half, faint on the dark. Still no name. Still not food.",
+            "do": [
+              {
+                "set": "myc_printRead"
+              }
+            ]
+          },
+          {
+            "text": "The bowl's off already. The print lies there, a wheel of spokes, too fine for eyes."
           }
         ],
         "take": "It would smudge to nothing. Look closer at it instead.",

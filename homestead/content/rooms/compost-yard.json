@@ -919,14 +919,38 @@
             ]
           },
           {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "mixTried"
+                },
+                {
+                  "not": {
+                    "skill": "compost_ratio"
+                  }
+                }
+              ]
+            },
+            "text": "You start forking in mostly scraps and manure. The greens make the heat, right? It packs down wet and heavy and already smells sharp. You fork it back apart. Greens feed the heat; browns hold the air. The book says roughly two to three parts brown to one part green, by volume.",
+            "do": [
+              {
+                "set": "mixTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "text": "You have browns and greens. How do you build this layer?",
             "do": [
               {
                 "choice": {
-                  "prompt": "How much of each?",
+                  "prompt": "Browns and greens, side by side, and the fork in your hands.",
                   "options": [
                     {
-                      "text": "Two to three parts carbon to one part nitrogen: a thick layer of leaves and straw, a thinner one of scraps and manure.",
+                      "text": "Two to three parts browns to one part greens, by volume: a thick layer of leaves and straw, a thinner one of scraps and manure.",
                       "then": [
                         {
                           "if": {
@@ -965,144 +989,6 @@
                         {
                           "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building.",
                           "do": [
-                            {
-                              "inc": "layers"
-                            },
-                            {
-                              "take": [
-                                "leaves",
-                                "straw",
-                                "scraps"
-                              ]
-                            },
-                            {
-                              "swapIf": [
-                                "manure_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "clock": 1
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Half and half. Equal parts browns and greens.",
-                      "then": [
-                        {
-                          "if": {
-                            "count": [
-                              "layers",
-                              ">=",
-                              2
-                            ]
-                          },
-                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands. It packs down wet and heavy, and it already smells a little sharp.",
-                          "do": [
-                            {
-                              "set": "tooGreen"
-                            },
-                            {
-                              "inc": "layers"
-                            },
-                            {
-                              "take": [
-                                "leaves",
-                                "straw",
-                                "scraps"
-                              ]
-                            },
-                            {
-                              "swapIf": [
-                                "manure_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "compost_ratio"
-                            }
-                          ]
-                        },
-                        {
-                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building. It packs down wet and heavy, and it already smells a little sharp.",
-                          "do": [
-                            {
-                              "set": "tooGreen"
-                            },
-                            {
-                              "inc": "layers"
-                            },
-                            {
-                              "take": [
-                                "leaves",
-                                "straw",
-                                "scraps"
-                              ]
-                            },
-                            {
-                              "swapIf": [
-                                "manure_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "clock": 1
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Mostly scraps and manure. The greens are what make the heat, right?",
-                      "then": [
-                        {
-                          "if": {
-                            "count": [
-                              "layers",
-                              ">=",
-                              2
-                            ]
-                          },
-                          "text": "About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands. It packs down wet and heavy, and it already smells a little sharp.",
-                          "do": [
-                            {
-                              "set": "tooGreen"
-                            },
-                            {
-                              "inc": "layers"
-                            },
-                            {
-                              "take": [
-                                "leaves",
-                                "straw",
-                                "scraps"
-                              ]
-                            },
-                            {
-                              "swapIf": [
-                                "manure_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "compost_ratio"
-                            }
-                          ]
-                        },
-                        {
-                          "text": "Another layer. Still short of 3 by 3 by 3 feet, too small to hold heat. Keep building. It packs down wet and heavy, and it already smells a little sharp.",
-                          "do": [
-                            {
-                              "set": "tooGreen"
-                            },
                             {
                               "inc": "layers"
                             },
@@ -1270,6 +1156,23 @@
           },
           {
             "if": {
+              "all": [
+                {
+                  "flag": "dryLearned"
+                },
+                {
+                  "notElapsed": [
+                    "hotStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Damp all through now, and warm deep in. Not steaming yet. By morning.",
+            "tag": "chains"
+          },
+          {
+            "if": {
               "flag": "pileDry"
             },
             "text": "Barely warm. No steam, no smell of anything working. Push a hand in and the middle is dusty.",
@@ -1346,6 +1249,42 @@
           }
         ],
         "use": [
+          {
+            "with": "thermometer",
+            "if": {
+              "all": [
+                {
+                  "flag": "dryLearned"
+                },
+                {
+                  "notElapsed": [
+                    "hotStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "The needle's climbing. Not in the hot range yet. Water woke it up. Check it again in the morning.",
+            "tag": "chains"
+          },
+          {
+            "with": "pitchfork",
+            "if": {
+              "all": [
+                {
+                  "flag": "dryLearned"
+                },
+                {
+                  "notElapsed": [
+                    "hotStart",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "{Friend} leans on the fork. \"You forked it over when you watered it. Let it heat first. Then turn it every 5 to 7 days while it's hot.\"",
+            "tag": "chains"
+          },
           {
             "if": {
               "flag": "pileDry"
@@ -1912,6 +1851,9 @@
                 "set": "cellarKey"
               },
               {
+                "give": "cellar_key"
+              },
+              {
                 "clock": 0.5
               }
             ]
@@ -1949,6 +1891,76 @@
             },
             "text": "Your bucket's full. Tip it out first (Open it).",
             "tag": "fixes"
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "bucket"
+                },
+                {
+                  "notFlag": "cellarKey"
+                }
+              ]
+            },
+            "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "compost_bucket"
+                ]
+              },
+              {
+                "skill": [
+                  "compost_finished",
+                  "page_compost"
+                ]
+              },
+              {
+                "set": "cellarKey"
+              },
+              {
+                "give": "cellar_key"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "Dark, crumbly compost fills the bucket. It smells like the forest floor.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "compost_bucket"
+                ]
+              },
+              {
+                "skill": "compost_finished"
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "compost_bucket"
+                }
+              ]
+            },
+            "text": "Your bucket's already full."
           },
           {
             "text": "Bare-handed? Bring the bucket."
@@ -2130,6 +2142,25 @@
             },
             "text": "Your bucket's full. Tip it out first (Open it).",
             "tag": "fixes"
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "A heavy bucketful of fresh manure.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "manure_bucket"
+                ]
+              }
+            ]
           },
           {
             "text": "With your hands? Bold. Bring a bucket."

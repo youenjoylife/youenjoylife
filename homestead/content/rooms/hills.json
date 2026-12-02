@@ -1096,6 +1096,11 @@
         ],
         "use": [
           {
+            "with": "milk",
+            "text": "The spring box is the source, but it's a long walk from the barn, and the milk warms in the pail while you stand here. The same spring runs down to the dairy, behind the milking stand: a stone trough, cold all year.",
+            "tag": "fixes2"
+          },
+          {
             "with": "bucket",
             "if": {
               "flag": "springClean"

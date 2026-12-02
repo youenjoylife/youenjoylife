@@ -1547,7 +1547,66 @@
             "text": "River stones, every color the mountains are made of."
           }
         ],
-        "take": "Warm on top, cold beneath. You put it back.",
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "sunclock"
+                },
+                {
+                  "notFlag": "sunclock_marked"
+                },
+                {
+                  "notHas": [
+                    "sunclock_stone",
+                    "sourcrock_rawstone",
+                    "sourcrock_stone"
+                  ]
+                }
+              ]
+            },
+            "text": "You choose a round one that fits your palm. Warm on top, cold beneath. You keep it this time.",
+            "do": [
+              {
+                "give": "sunclock_stone"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "sourcrock"
+                    },
+                    {
+                      "notFlag": "sourcrock_weighted"
+                    }
+                  ]
+                },
+                {
+                  "notHas": [
+                    "sourcrock_rawstone",
+                    "sourcrock_stone"
+                  ]
+                }
+              ]
+            },
+            "text": "You pick a flat one, palm-sized, heavy for its size. Slick with river. You keep it this time.",
+            "do": [
+              {
+                "give": "sourcrock_rawstone"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "text": "Warm on top, cold beneath. You put it back."
+          }
+        ],
         "stay": [
           {
             "if": {
@@ -1574,7 +1633,7 @@
                 }
               ]
             },
-            "text": "You wade to the seam, knee deep, and go still. The cold climbs your legs and stops mattering. A shadow slides up beside your shin and holds. Then you are high on thin legs, looking down at someone standing very still in the river, and it seems right that they're there. Then the heron is on the far bank, and you're laughing, and your feet are numb.",
+            "text": "You wade to the seam, knee deep, and go still. The cold climbs your legs and stops mattering. A shadow slides up beside your shin and holds. Then you are high on thin legs, looking down at someone standing very still in the river, and it seems right that they're there. People, places, things, as much you as you are them. Then the heron is on the far bank, and you're laughing, and your feet are numb.",
             "do": [
               {
                 "set": "heron_done"

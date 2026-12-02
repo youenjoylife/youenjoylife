@@ -804,6 +804,95 @@
             "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."
           },
           {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough: the spindle has to bite. {Friend} kneels across from you: \"I'll take the top, you take over halfway down. Press, all the way down.\"",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down, hands working down the shaft.",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "tag": "handdrill",
             "if": {
               "all": [
@@ -837,7 +926,7 @@
               },
               {
                 "choice": {
-                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
                   "options": [
                     {
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
@@ -868,30 +957,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "text": "Spin it fast and light, to save your hands.",
-                      "then": [
-                        {
-                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down.",
-                          "do": [
-                            {
-                              "clock": 0.25
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
-                      "then": [
-                        {
-                          "text": "{Friend} kneels across from you, hands at the top, yours taking over halfway down, so the spindle never stops. That's how it's done with two. Try again, together."
-                        }
-                      ],
-                      "if": {
-                        "friend": true
-                      }
                     }
                   ],
                   "hands": "handdrill",
@@ -947,11 +1012,62 @@
             "text": "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills."
           },
           {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough: the spindle has to bite. {Friend} kneels across from you: \"I'll take the top, you take over halfway down. Press, all the way down.\"",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down, hands working down the shaft.",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "text": "",
             "do": [
               {
                 "choice": {
-                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
                   "options": [
                     {
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
@@ -982,30 +1098,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "text": "Spin it fast and light, to save your hands.",
-                      "then": [
-                        {
-                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down.",
-                          "do": [
-                            {
-                              "clock": 0.25
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
-                      "then": [
-                        {
-                          "text": "{Friend} kneels across from you, hands at the top, yours taking over halfway down, so the spindle never stops. That's how it's done with two. Try again, together."
-                        }
-                      ],
-                      "if": {
-                        "friend": true
-                      }
                     }
                   ],
                   "hands": "handdrill",
@@ -1163,6 +1255,97 @@
             "with": "fire_plough"
           },
           {
+            "tag": "fixes2",
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough: the spindle has to bite. {Friend} kneels across from you: \"I'll take the top, you take over halfway down. Press, all the way down.\"",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down, hands working down the shaft.",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "tag": "handdrill",
             "if": {
               "all": [
@@ -1196,7 +1379,7 @@
               },
               {
                 "choice": {
-                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
                   "options": [
                     {
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
@@ -1227,30 +1410,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "text": "Spin it fast and light, to save your hands.",
-                      "then": [
-                        {
-                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down.",
-                          "do": [
-                            {
-                              "clock": 0.25
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
-                      "then": [
-                        {
-                          "text": "{Friend} kneels across from you, hands at the top, yours taking over halfway down, so the spindle never stops. That's how it's done with two. Try again, together."
-                        }
-                      ],
-                      "if": {
-                        "friend": true
-                      }
                     }
                   ],
                   "hands": "handdrill",
@@ -1310,11 +1469,64 @@
             "with": "fire_plough"
           },
           {
+            "tag": "fixes2",
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough: the spindle has to bite. {Friend} kneels across from you: \"I'll take the top, you take over halfway down. Press, all the way down.\"",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
+            "tag": "fixes2",
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "drillTried"
+                },
+                {
+                  "not": {
+                    "skill": "fire_plough"
+                  }
+                }
+              ]
+            },
+            "text": "You try it fast and light, to save your hands. Warm dust in the notch, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down, hands working down the shaft.",
+            "do": [
+              {
+                "set": "drillTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "text": "",
             "do": [
               {
                 "choice": {
-                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. How do you work it?",
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
                   "options": [
                     {
                       "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
@@ -1345,30 +1557,6 @@
                           ]
                         }
                       ]
-                    },
-                    {
-                      "text": "Spin it fast and light, to save your hands.",
-                      "then": [
-                        {
-                          "text": "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down.",
-                          "do": [
-                            {
-                              "clock": 0.25
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Ask {friend} to spin from the top while you take over halfway down.",
-                      "then": [
-                        {
-                          "text": "{Friend} kneels across from you, hands at the top, yours taking over halfway down, so the spindle never stops. That's how it's done with two. Try again, together."
-                        }
-                      ],
-                      "if": {
-                        "friend": true
-                      }
                     }
                   ],
                   "hands": "handdrill",
@@ -1855,7 +2043,18 @@
         "secretLeft": "benches"
       }
     },
-    "No matches anywhere. Just a ring of stones, a board and a stick."
+    {
+      "text": "No matches anywhere. Just a ring of stones, a board and a stick.",
+      "if": {
+        "notFlag": "fireMade"
+      }
+    },
+    {
+      "text": "A fire you made yourself, in a ring of stones. Keep it fed, or carry embers home in the clay pot.",
+      "if": {
+        "flag": "fireMade"
+      }
+    }
   ],
   "wake": {
     "flag": "fireMade"

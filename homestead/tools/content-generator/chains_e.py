@@ -58,7 +58,7 @@ K.rules('land', 'fresh', 'look',
   R("Rounds downed in the spring wind. Sap beads on the cut ends like sweat. You knock two together: a dull, wet thud.", sset('wood_seen'), focus(WP), i=ALL(PZ(WP), NF('wood_split'))))
 K.rules('land', 'fresh', 'make',
   R("Split already. Now it needs the air.", i=F('wood_split')),
-  R("You stand a round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.", give('wood_quarters'), sset('wood_split', 'wood_seen'), clock(0.5), focus(WP), i=PZ(WP)))
+  R("You stand a round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.", take('wet_wood'), give('wood_quarters'), sset('wood_split', 'wood_seen'), clock(0.5), focus(WP), i=PZ(WP)))
 K.rules('kitchen', 'stove', 'use',
   R("It hisses. Steam whistles out of the ends, sap bubbles, the fire sinks to a red sulk. Not fire. Water, being boiled out of wood.", sset('wood_hiss'), focus(WP), i=ALL(PZ(WP), F('stoveLit')), w='wet_wood'))
 K.rules('land', 'seasoned', 'use',
@@ -68,14 +68,24 @@ K.rules('land', 'house', 'use',
   R("Against the north wall, in the shade, out of the wind? Wood dries in sun and moving air.", w='wood_quarters'))
 K.rules('land', 'pasture', 'use',
   R("On the ground it would drink the ground. Off the ground, on rails.", w='wood_quarters'))
-K.rules('land', 'seasoned', 'take',
-  R("You knock a piece from the old stack against one of yours. Theirs rings clean and hollow, like a bell. Yours thuds, like a boot. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-    sset('wood_knock'), evo(2), meter(spirit=1), ripple('You split green wood for a winter you won\'t see.', 'woodpile'), i=ALL(F('wood_stacked'), F('wood_thud'), NF('wood_knock'))))
+KNOCK = ("You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. "
+         "A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.")
+def knock(): return R(KNOCK, sset('wood_thud', 'wood_knock'), evo(2), meter(spirit=1), ripple('You split green wood for a winter you won\'t see.', 'woodpile'),
+                      i=ALL(F('wood_stacked'), NF('wood_knock')))
+def knock_with(w): return dict(knock(), **{"with": w})
+EARLY = R("Knock it against what? Split and stack yours first. Then you'll have something to compare.", i=ALL(PZ(WP), NF('wood_stacked')))
+K.rules('land', 'seasoned', 'take', knock())
+K.rules('land', 'seasoned', 'listen', knock(), EARLY)
+K.rules('land', 'seasoned', 'look',
+  R("The old stack, gray and end-cracked, beside your pale new rows. One sounds like a bell, one like a boot. Knock them and hear it.", focus(WP), i=ALL(PZ(WP), F('wood_stacked'))))
+K.rules('land', 'seasoned', 'use', knock_with('dry_wood'))
 art('land', F('wood_stacked'), {"brush": "planks", "area": [80, 610, 230, 40], "dir": "h", "w": 30, "color": "#c8b07a"})
 K.hotspot('land', {"id": "wood_stack", "name": "Your Green Stack", "rect": [70, 600, 250, 60], "if": F('wood_stacked'),
-  "actions": {"look": "Your split pine, bark up on the rails, pale ends to the wind. It smells like a forest drying.",
-              "take": [R("You knock two of your pieces together. A dull thud. Still wet inside. Wait. What does the old stack say?", sset('wood_thud'), focus(WP), i=NF('wood_knock')),
-                       R("Leave it. It isn't yours to burn. It's next winter's.")],
+  "actions": {"look": [R("Your split pine, bark up on the rails, pale ends to the wind. Still wet inside. The old stack, a step away, is the one to ask.", i=NF('wood_knock')),
+                       R("Your split pine, bark up on the rails, pale ends to the wind. It smells like a forest drying.")],
+              "take": [knock(), R("Leave it. It isn't yours to burn. It's next winter's.")],
+              "listen": [knock(), R("Nothing yet. Wood dries quietly.")],
+              "use": [knock_with('dry_wood'), knock_with('wood_quarters'), R("Leave it to the air.", w='*')],
               "speak": "\"Take your time.\" It will."}})
 
 # =====================================================================
@@ -89,54 +99,83 @@ K.puzzle(id=D, order=21, title='Lace', line='The cabbages are turning to lace ov
          hints={'garden': 'Silver trails cross the soil by the cabbages.', 'land': 'The ducks are up before anybody, looking for something to eat.'},
          steps=[{"t": "Who ate the cabbage", "done": F('duck_lace')}, {"t": "Someone hungrier", "done": F('duck_called')}, {"t": "First light", "done": F('duck_done')}])
 K.rules('garden', 'cabbage', 'look',
-  R("Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Nothing to see by day. Something comes at night.", sset('duck_lace'), focus(D), i=ALL(PZ(D), NF('duck_lace'), NF('duck_called'))),
+  R("Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night. Who's up at first light, hungry, before the slugs have gone to bed? The ducks, out on the land.", sset('duck_lace'), focus(D), i=ALL(PZ(D), NF('duck_lace'), NF('duck_called'))),
   R("At first light three ducks file in through the gate, the drake in front, and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden. The drake looks at you as if it was all his idea. You let him have it.",
     sset('duck_done'), meter(food=1), evo(1), ripple('You walked the ducks through the cabbage at first light.', 'ducks'), i=ALL(F('duck_called'), NF('duck_done'))))
 K.rules('garden', 'cabbage', 'take',
-  R("You pick slugs by hand until your fingers are slick. Forty. Tomorrow there are forty more. Something out there is better at this than you.", i=ALL(PZ(D), NF('duck_done'))))
+  R("You don't have to. At first light the ducks file in behind you and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden.",
+    sset('duck_done'), meter(food=1), evo(1), ripple('You walked the ducks through the cabbage at first light.', 'ducks'), i=ALL(F('duck_called'), NF('duck_done'))),
+  R("You pick slugs by hand until your fingers are slick. Forty. Tomorrow there are forty more. Something out there is better at this than you.", sset('duck_lace'), i=ALL(PZ(D), NF('duck_done'))))
 K.rules('garden', 'cabbage', 'use',
   R("Salt on slugs is salt in the soil, too. The cabbage wants neither.", i=PZ(D), w='salt'),
   R("A ring of ash holds them off until the dew. Then the ash is mud.", i=PZ(D), w='ash'),
   R("They'd love the eggs. They're not the ones eating the cabbage.", i=PZ(D), w='eggs'))
-K.rules('land', 'ducks', 'speak',
-  R("\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They follow you to the garden gate at first light like it was their idea.",
-    sset('duck_called'), focus(D), i=ALL(PZ(D), F('duck_lace'), NF('duck_called'))))
+CALL = '"Come on, then." They come at once, in a line, the drake in front, talking about it the whole way. They\'ll follow you to the cabbage at first light. Go and look.'
+DUCKCOND = ALL(PZ(D), NF('duck_called'))
+K.rules('land', 'ducks', 'speak', R(CALL, sset('duck_lace', 'duck_called'), focus(D), i=DUCKCOND))
 K.rules('land', 'ducks', 'take',
-  R("You try to carry a duck. The duck has opinions. Ducks are walked, not carried.", i=ALL(PZ(D), F('duck_lace'), NF('duck_called'))))
+  R("You try to carry a duck. The duck has opinions. Ducks are walked, not carried. So you walk, and they come after you in a line, talking about it. They'll follow you to the cabbage at first light. Go and look.", sset('duck_lace', 'duck_called'), focus(D), i=DUCKCOND))
+K.rules('land', 'ducks', 'look',
+  R("Three ducks, bills in the wet grass, hunting. Anything that crawls. Call them, and they'll follow you anywhere there's breakfast.", focus(D), i=ALL(PZ(D), F('duck_lace'), NF('duck_called'))))
+for w in ('scraps', 'corn', 'bread', 'bucket'):
+    K.rules('land', 'ducks', 'use', R(CALL, sset('duck_lace', 'duck_called'), focus(D), i=DUCKCOND, w=w))
 
 # =====================================================================
 # crows, 31: Gifts on the Stone
 # =====================================================================
 CR = 'crows'
 FOOD = ['scraps', 'bread', 'eggs', 'washed_eggs', 'berries', 'dried_berries', 'cheese', 'corn', 'apples', 'meat']
-GIFTS = ["On the stone: a brass button with an anchor on it, polished by a beak.",
-         "On the stone: a twig, stripped and bent into the shape of a key. It doesn't open anything. Probably.",
-         "On the stone: a blue glass bead, the blue of the sky right after rain."]
+# two gifts you can carry away, then the last one
+GIFTS = [('crow_button', "Brass Anchor Button", "A brass button with an anchor on it, polished by a beak.",
+          "On the stone, where the food was: a brass button with an anchor on it, polished by a beak. It's for you.", 'key'),
+         ('crow_bead', "Blue Glass Bead", "A blue glass bead, the blue of the sky right after rain.",
+          "On the stone, where the food was: a blue glass bead, the blue of the sky right after rain. It's for you.", 'water')]
+READY = {"elapsed": ["crow_at", 1]}
+NOTYET = {"notElapsed": ["crow_at", 1]}
 K.puzzle(id=CR, order=31, title='Gifts on the Stone', line='The white-feathered crow watches you, waiting.',
          opens=ANY(F('crowsFed'), F('crowsScared')), done=F('crow_done'), where='land',
-         nudge=['"They remember faces. What do you give someone you want to know?"', '"Leave food on the flat stone by the crow post, walk away, come back later. Again."'],
+         nudge=['"They remember faces. What do you give someone you want to know?"', '"Leave food on the flat stone by the crow post, walk away, come back tomorrow. Take what they leave. Again."'],
          hints={'land': 'A flat stone at the foot of the crow post, swept clean, as if someone keeps it.'},
          steps=[{"t": "Leave something", "done": ANY(F('crow_left'), {"count": ["crow_gifts", ">=", 1]})},
-                {"t": "Three gifts back", "done": {"count": ["crow_gifts", ">=", 3]}}, {"t": "The last gift", "done": F('crow_done')}])
+                {"t": "A gift back", "done": {"count": ["crow_gifts", ">=", 1]}},
+                {"t": "Another gift back", "done": {"count": ["crow_gifts", ">=", 2]}}, {"t": "The last gift", "done": F('crow_done')}],
+         cues=[{"if": ALL(F('crow_left'), READY, {"count": ["crow_gifts", "==", 0]}), "text": "Out by the crow post, something glints on the flat stone."},
+               {"if": ALL(F('crow_left'), READY, {"count": ["crow_gifts", "==", 1]}), "text": "The crows have been at the flat stone again. Something's there."},
+               {"if": ALL(F('crow_left'), READY, {"count": ["crow_gifts", ">=", 2]}), "text": "The white-feathered crow is on the post, waiting for you."}],
+         waiting=ALL(F('crow_left'), NOTYET))
+for gid, name, glook, _, shape in GIFTS:
+    K.item(gid, {"name": name, "look": glook, "glyph": {"shape": shape, "color": "#4a7ac8" if gid == 'crow_bead' else "#c8a040"}, "keep": True})
 K.item('crow_crayon', {"name": "Blue Crayon Stub", "look": "Worn down to a nub, paper peeled, the end rubbed flat. Someone small held it hard. A pocket-sized piece of the sky.", "glyph": {"shape": "thermo", "color": "#4a7ac8", "color2": "#2a4a8a"}, "keep": True})
 CRCOND = ANY(PZ(CR), F('crow_done'))
 art('land', CRCOND, {"ellipse": [1140, 538, 40, 12], "fill": "#9a948a"}, {"ellipse": [1140, 534, 34, 8], "fill": "#b4aea2", "noEdge": True})
-use = [R("They want something to eat. Not that.", i=NF('crow_left'), w='*')]
+art('land', ALL(PZ(CR), ANY(F('crow_gift'), ALL(F('crow_left'), READY))), {"ellipse": [1146, 530, 5, 4], "fill": "#e8d070", "noEdge": True})
+CRAYON = R("On the stone, where the food was: a stub of blue crayon, worn to a nub, the paper peeled. It's Amiya's blue, the blue of every sky in her drawings. You close your hand around it. The white-feathered crow bobs twice, and flies.",
+           give('crow_crayon'), unset('crow_left'), sset('crow_done'), evo(2), meter(spirit=1), ripple('The crows brought you Amiya\'s blue crayon.', 'crows'),
+           i=ALL(F('crow_left'), READY, {"count": ["crow_gifts", ">=", 2]}))
+LATER = R("Your offering sits there. The crows are watching it from the cottonwood, and you. Walk away. Come back tomorrow.", i=ALL(F('crow_left'), NOTYET))
+look = [R("Swept clean. The white-feathered crow sits on the post and doesn't need anything from you now.", i=F('crow_done')), LATER, CRAYON]
+take_r = [R("It's their table now. You leave it.", i=F('crow_done')),
+        R("Leave it for them. They won't come while it's in your hand. Come back tomorrow.", i=ALL(F('crow_left'), NOTYET)), CRAYON]
+for n, (gid, name, glook, shown, _) in enumerate(GIFTS):
+    got = (give(gid), unset('crow_gift', 'crow_left'), {"inc": "crow_gifts"}, meter(spirit=1), focus(CR))
+    look.append(R(shown + " Take it. That's how they know you got it.", unset('crow_left'), sset('crow_gift'),
+                  i=ALL(F('crow_left'), READY, {"count": ["crow_gifts", "==", n]})))
+    look.append(R(f"The {name.lower()} sits on the stone, waiting for your hand.", i=ALL(F('crow_gift'), {"count": ["crow_gifts", "==", n]})))
+    take_r.append(R(f"You take the {name.lower()}. On the post, the white-feathered crow fluffs up and settles. A trade. Leave them something again.", *got,
+                  i=ALL(ANY(F('crow_gift'), ALL(F('crow_left'), READY)), {"count": ["crow_gifts", "==", n]})))
+look.append(R("A flat stone at the foot of the crow post, swept clean. The white-feathered one watches you look at it. Leave it something to eat.", focus(CR)))
+take_r.append(R("It's their table. Leave something on it."))
+# exact items are tried before '*', so the waiting lines go on every food too
+GIFT_FIRST = "Their gift is still on the stone. Take it first. That's how they know you got it."
+LEFT = "Something's already there for them. Walk away. Let them come."
+use = []
+for f in FOOD + ['*']:
+    use += [R(GIFT_FIRST, i=F('crow_gift'), w=f), R(LEFT, i=F('crow_left'), w=f)]
 for f in FOOD:
-    use.insert(0, R("You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.", take(f), sset('crow_left'), mark('crow_at'), focus(CR), i=ALL(NF('crow_left'), NF('crow_done')), w=f))
-use.insert(0, R("Something's already there for them. Let them come.", i=F('crow_left'), w='*'))
-look = [R("Swept clean. The white-feathered crow sits on the post and doesn't need anything from you now.", i=F('crow_done')),
-        R("Your offering sits there. The crows are watching it from the cottonwood, and you. Come back later.", i=ALL(F('crow_left'), {"notElapsed": ["crow_at", 1]})),
-        R("On the stone, where the food was: a stub of blue crayon, worn to a nub, the paper peeled. It's Amiya's blue, the blue of every sky in her drawings. The white-feathered crow bobs twice, and flies.",
-          give('crow_crayon'), unset('crow_left'), sset('crow_done'), evo(2), meter(spirit=1), ripple('The crows brought you Amiya\'s blue crayon.', 'crows'),
-          i=ALL(F('crow_left'), {"count": ["crow_gifts", ">=", 3]}))]
-for n, g in reversed(list(enumerate(GIFTS))):
-    look.insert(2, R(g + (" The food is gone." if n == 0 else ""), unset('crow_left'), {"inc": "crow_gifts"}, meter(spirit=1),
-                     i=ALL(F('crow_left'), {"count": ["crow_gifts", "==", n]})))
-look.append(R("A flat stone at the foot of the crow post, swept clean. The white-feathered one watches you look at it.", focus(CR)))
+    use.append(R("You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.", take(f), sset('crow_left'), mark('crow_at'), focus(CR), i=ALL(NF('crow_left'), NF('crow_done')), w=f))
+use.append(R("They want something to eat. Not that.", w='*'))
 K.hotspot('land', {"id": "crow_stone", "name": "Flat Stone by the Post", "rect": [1095, 515, 90, 45], "if": CRCOND,
-  "actions": {"look": look, "use": use,
-              "take": "It's their table now. You leave it.",
+  "actions": {"look": look, "use": use, "take": take_r,
               "speak": R("You say thank you, out loud, to a stone. The crow on the post answers with the sound of a gate opening.")}})
 
 # =====================================================================

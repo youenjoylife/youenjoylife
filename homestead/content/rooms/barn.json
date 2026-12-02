@@ -490,7 +490,7 @@
                 }
               ]
             },
-            "text": "Bramble stands spraddled, sides round and tight as a drum, apple pulp on her lips. Her udder is hard and hot. She's been in the windfalls, and nobody milked her this morning.",
+            "text": "Bramble stands spraddled, sides round and tight as a drum, apple pulp on her lips. Her udder is hard and hot. She's been in the windfalls, and nobody milked her this morning. Walk her first.",
             "do": [
               {
                 "set": "bramble_seen"
@@ -576,7 +576,72 @@
             "text": "They talk back. Goats always talk back."
           }
         ],
-        "take": "Goats go where goats decide.",
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                },
+                {
+                  "notHas": "pail"
+                }
+              ]
+            },
+            "text": "You need the milk pail. It hangs on the hook by the stand. Then milk her right here.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                },
+                {
+                  "has": "pail"
+                }
+              ]
+            },
+            "text": "You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
+            "do": [
+              {
+                "set": "bramble_milked"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "text": "Goats go where goats decide."
+          }
+        ],
         "listen": {
           "text": "Chewing, creaking, Bramble's stomach. Underneath, a hum, as if the barn purrs.",
           "do": [
@@ -628,6 +693,27 @@
                 "clock": 0.25
               }
             ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                }
+              ]
+            },
+            "text": "She's walked enough. But her udder is still hard and hot, and she won't climb the stand like this. Take the pail to her.",
             "tag": "chains_b"
           },
           {
@@ -775,6 +861,35 @@
         "look": "A raised stand with a stanchion that closes gently around a goat's neck while she eats. One holds, one milks.",
         "make": [
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                },
+                {
+                  "notFlag": "bramble_standtry"
+                }
+              ]
+            },
+            "text": "Juniper hops up like it's her idea. Bramble hangs back by the wall, udder too tight to climb. Not the stand today. Take the pail to her, where she stands.",
+            "do": [
+              {
+                "set": "bramble_standtry"
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
             "tag": "pickups2",
             "if": {
               "flag": "goatsOut"
@@ -864,50 +979,41 @@
             "text": "Just milked. Morning and evening, not every hour."
           },
           {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "milkTried"
+                },
+                {
+                  "not": {
+                    "skill": "milking"
+                  }
+                }
+              ]
+            },
+            "text": "You reach under and pull down on the teats, the way it looks in cartoons. Juniper's whole body says no. She sets a hoof squarely in the empty pail and looks at you. Pulling hurts. You squeeze milk out: thumb and forefinger close off the top of the teat, then the other fingers squeeze in turn. And the first squirts go in the strip cup, to check for clots. Try again, gently.",
+            "do": [
+              {
+                "set": "milkTried"
+              },
+              {
+                "clock": 0.25
+              }
+            ]
+          },
+          {
             "text": "",
             "do": [
               {
                 "choice": {
-                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion. How do you milk?",
+                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
                   "options": [
                     {
-                      "text": "Settle her on the stand with grain and just start milking: thumb and forefinger close off the top of the teat, then the other fingers squeeze in turn. Squeeze, don't pull.",
+                      "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Juniper eats; you milk. Close, squeeze, release. The first squirts ring on the pail, then soften as it froths. (Some strip those first squirts away. The family stopped: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns fast. Get it cool.",
-                          "do": [
-                            {
-                              "swap": [
-                                "pail",
-                                "milk"
-                              ]
-                            },
-                            {
-                              "unset": "dirtyMilk"
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "mark": "milkedAt"
-                            },
-                            {
-                              "skill": "milking"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "The careful way: a warm damp cloth on the udder, a few squirts into a strip cup to check for clots, then milk.",
-                      "then": [
-                        {
-                          "text": "The warm cloth brings her milk down. The strip cup shows clean milk, no clots. You milk her out until the udder is soft. Bramble next. (The family did it this way for years, before they stopped.) You strain it through cloth. Now it needs to cool, fast.",
+                          "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
                           "do": [
                             {
                               "swap": [
@@ -974,29 +1080,6 @@
                       "if": {
                         "act": 4
                       }
-                    },
-                    {
-                      "text": "Grab the teats and pull down, hard, the way it looks in cartoons.",
-                      "then": [
-                        {
-                          "text": "Juniper's whole body says no. She sets a hoof squarely in the pail and looks at you. Pulling hurts the teat. You squeeze milk out; you don't pull it. Start again, gently.",
-                          "do": [
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Not right now.",
-                      "then": [
-                        {
-                          "text": "Juniper complains. Loudly."
-                        }
-                      ]
                     }
                   ],
                   "hands": "milking",
@@ -1007,6 +1090,36 @@
           }
         ],
         "use": [
+          {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                },
+                {
+                  "notFlag": "bramble_standtry"
+                }
+              ]
+            },
+            "text": "Juniper hops up like it's her idea. Bramble hangs back by the wall, udder too tight to climb. Not the stand today. Take the pail to her, where she stands.",
+            "do": [
+              {
+                "set": "bramble_standtry"
+              }
+            ],
+            "tag": "chains_b"
+          },
           {
             "with": "pail",
             "text": "Use Make on the milking stand to milk."
@@ -1159,6 +1272,59 @@
             "if": {
               "all": [
                 {
+                  "flag": "cl_lit"
+                },
+                {
+                  "notFlag": "cl_eggs"
+                },
+                {
+                  "elapsed": [
+                    "cl_litAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "An egg in the straw, still warm. Then another. They're counting again. Your basket's already full of eggs; these can wait for morning.",
+            "do": [
+              {
+                "set": "cl_eggs"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "In the short days you gave the hens an hour of light, and they laid again.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "cellarlight"
+                },
+                {
+                  "flag": "cl_lit"
+                },
+                {
+                  "notFlag": "cl_eggs"
+                }
+              ]
+            },
+            "text": "Still nothing. The light's only been up a day or so. Give it a few days.",
+            "tag": "chains_b"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "cellarlight"
                 },
                 {
@@ -1166,13 +1332,10 @@
                 },
                 {
                   "notFlag": "cl_eggs"
-                },
-                {
-                  "notHas": "eggs"
                 }
               ]
             },
-            "text": "Still nothing. They're waiting for light. Give it a few days.",
+            "text": "Still nothing. They're waiting for light. An hour before dawn would do it.",
             "tag": "chains_b"
           },
           {
@@ -1364,12 +1527,22 @@
           {
             "text": "Hay you don't need yet. Leave it."
           }
+        ],
+        "use": [
+          {
+            "with": "claypot_wet",
+            "text": "Dusty and close up here, and the hay breathes damp. Shade and moving air: under the fire circle bench.",
+            "tag": "chains_f"
+          }
         ]
       },
       "anim": {
         "type": "flap",
         "inside": "dark"
-      }
+      },
+      "_verbs_chains_f": [
+        "use"
+      ]
     },
     {
       "id": "bedding",
@@ -1381,7 +1554,32 @@
         160
       ],
       "actions": {
-        "look": "Soiled straw and manure. Compost gold, after a hot pile.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bell_found"
+                }
+              ]
+            },
+            "text": "Under the bell the straw is trampled flat. Something heavy could be lost in there.",
+            "tag": "chains_g"
+          },
+          {
+            "text": "Soiled straw and manure. Compost gold, after a hot pile."
+          }
+        ],
         "use": [
           {
             "with": "bucket",
@@ -1399,8 +1597,42 @@
             "with": "*",
             "text": "You'll want a bucket."
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bell_found"
+                }
+              ]
+            },
+            "text": "You feel through the straw under the bell. Cold, a lost egg, more straw. Then iron: the old clapper, its loop rusted through. You bend the stub of the loop closed. It'll hang.",
+            "do": [
+              {
+                "give": "bell_oldclapper"
+              },
+              {
+                "set": "bell_found"
+              }
+            ],
+            "tag": "chains_g"
+          }
         ]
-      }
+      },
+      "_verbs_chains_g": [
+        "take"
+      ]
     },
     {
       "id": "gate",
@@ -1565,17 +1797,334 @@
         120
       ],
       "actions": {
-        "look": "A small brass bell by the door.",
-        "use": {
-          "text": "The goats come trotting, sure it means grain. It always means grain.",
-          "do": [
-            {
-              "meter": {
-                "spirit": 1
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bell_hung"
+                },
+                {
+                  "notFlag": "bell_done"
+                }
+              ]
+            },
+            "text": "Your clapper hangs in the bell, waiting for the end of the day.",
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bell"
+                    },
+                    {
+                      "notFlag": "bell_hung"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "crow_gifts",
+                    ">=",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Up inside the bell, an empty loop of iron, rusted through where the clapper hung. You think of the crows' gifts: a button, a twig key, a bead. Bright, small, and no use here. A clapper wants weight.",
+            "do": [
+              {
+                "set": "bell_empty"
+              },
+              {
+                "focus": "bell"
               }
-            }
-          ]
-        },
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "Up inside the bell, an empty loop of iron, rusted through where the clapper hung. Whatever hung there fell.",
+            "do": [
+              {
+                "set": "bell_empty"
+              },
+              {
+                "focus": "bell"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "text": "A small brass bell by the door."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "bell_hung"
+                    },
+                    {
+                      "notFlag": "bell_done"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "bell_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. You ring. One note, then another, out over the pasture. On the hill, two shapes lift their heads, and come, and keep coming, all the way to the door. You watch with open eyes, mind still, heart aligned.",
+            "do": [
+              {
+                "set": "bell_done"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You hung a new clapper in the barn bell and rang the goats home at dusk.",
+                  "thread": "bell"
+                }
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bell_hung"
+                },
+                {
+                  "notFlag": "bell_done"
+                }
+              ]
+            },
+            "text": "A good clear note. On the far hill the goats lift their heads, and go back to eating. It's the middle of the day. A bell means come home when the day is done.",
+            "tag": "chains_g"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "You pull the rope. The bell swings, and says nothing. You look up into it: an empty loop of iron where the clapper hung.",
+            "do": [
+              {
+                "set": "bell_empty"
+              },
+              {
+                "focus": "bell"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "bell_clapper",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "You reach up and hook it through the loop inside the bell. It hangs straight. You give the rope the smallest pull: a note, clear, out over the yard. The goats are out on the far hill. It isn't time yet.",
+            "do": [
+              {
+                "take": "bell_clapper"
+              },
+              {
+                "set": "bell_hung"
+              },
+              {
+                "mark": "bell_at"
+              },
+              {
+                "focus": "bell"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "bell_oldclapper",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "You reach up and hook it through the loop inside the bell. It hangs straight. You give the rope the smallest pull: a note, clear, out over the yard. The goats are out on the far hill. It isn't time yet.",
+            "do": [
+              {
+                "take": "bell_oldclapper"
+              },
+              {
+                "set": "bell_hung"
+              },
+              {
+                "mark": "bell_at"
+              },
+              {
+                "focus": "bell"
+              }
+            ],
+            "tag": "chains_g"
+          },
+          {
+            "with": "crow_crayon",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "A crayon would draw on the bell, not ring it. Too light. A clapper wants weight at the bottom.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "feather",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "It brushes the inside of the bell without a sound. Pretty, and silent.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "key",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "It hangs from the loop and clinks. A key's sound, small and tinny. Not a bell's. Too light.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "stone",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "Heavy enough, but nothing to hang it by, and it would crack the brass. A clapper has a loop at the top and a knob at the bottom.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "A twig ticks against the brass. Too thin. Something thicker, shaped, with a knob on the end.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "The right stuff, the wrong shape. It needs carving: a stem, a knob, a hole for the loop. Something sharp, in the kitchen.",
+            "tag": "chains_g"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "pz": "bell"
+                },
+                {
+                  "notFlag": "bell_hung"
+                }
+              ]
+            },
+            "text": "It won't hang there. A clapper wants a loop at the top and weight at the bottom.",
+            "tag": "chains_g"
+          },
+          {
+            "text": "The goats come trotting, sure it means grain. It always means grain.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
         "speak": "You whisper to the bell. It is unmoved."
       },
       "art": [
@@ -1663,6 +2212,19 @@
           }
         ],
         "use": [
+          {
+            "with": "clabber",
+            "text": "You tip the clabber into the trough. Turnip and Fig think it's the best thing that ever happened.",
+            "do": [
+              {
+                "take": "clabber"
+              },
+              {
+                "set": "pigsFed"
+              }
+            ],
+            "tag": "fixes2"
+          },
           {
             "with": "wet_wood",
             "if": {

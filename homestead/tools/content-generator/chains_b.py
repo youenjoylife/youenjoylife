@@ -43,7 +43,7 @@ K.puzzle(id='cheese', order=34, title="Cheese That Won't Set", line='Rennet in t
     opens=ALL({"seen": "dairy"}, {"phase": "High Summer"}), done=F('cheese_made'), where='dairy',
     nudge=['"Rennet comes from a nursing kid. How warm was that milk, inside its mother?"',
            '"Not spring-cold, not stove-hot. The kettle\'s warm water, at the back of the stove. 88 to 90."'],
-    hints={'dairy': 'Milk, rennet, a press. And a room as cold as January.',
+    hints={'dairy': 'Milk, rennet, a press. And a room as cold as January. Rennet wants milk warm.',
            'kitchen': 'The kettle keeps its water warm at the back of the stove.'},
     steps=[{"t": "Cold milk and rennet. Nothing sets.", "done": ANY(F('cheese_coldtry'), F('cheese_made'))},
            {"t": "Warm it gently. Not a boil.", "show": F('cheese_coldtry'), "done": ANY(F('cheese_warmed'), F('cheese_made'))},
@@ -56,9 +56,18 @@ K.rules('dairy', 'press', 'make',
       ripple('Your first wheel, set down in the cellar to grow its own rind.', 'cheese'),
       i=ALL({"has": "cheese_milk"}, RENNET)),
     R("Warm milk, waiting. It needs rennet: a kid's fourth stomach, or nettles simmered and strained.", i={"has": "cheese_milk"}),
-    R("You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm.",
+    R("You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm. Warm the milk first: the kettle's water, at the back of the stove.",
       sset('cheese_coldtry'), focus('cheese'), clock(0.25), i=ALL({"has": "cold_milk"}, RENNET, NF('cheese_coldtry'))),
-    R("Still cold. Still milk. It wants warming first.", i=ALL({"has": "cold_milk"}, RENNET)))
+    R("Still cold. Still milk. It wants warming first: the kettle's water, at the back of the stove, 88 to 90°F.", i=ALL({"has": "cold_milk"}, RENNET)),
+    R("Milk, but no rennet. A kid's fourth stomach, or nettles simmered and strained. And warm the milk first, in the kettle's water at the back of the stove.", i={"has": "cold_milk"}),
+    R("You need milk, warmed to 88 to 90°F in the kettle's water at the back of the stove, and rennet: from the buckling's fourth stomach, or nettles simmered on a stove and strained.",
+      i={"not": {"hasAny": ["cold_milk", "cheese_milk"]}}))
+K.rules('dairy', 'press', 'use',
+    R("Use Make on the press, with warm milk and rennet. The milk warms in the kettle's water, at the back of the stove.", w='*'))
+K.rules('kitchen', 'stove', 'use',
+    R("Straight on the hot plate it would scald and skin before the middle warmed. Gentler than that: the kettle's water, at the back of the stove.", w='cold_milk'))
+K.rules('kitchen', 'oven', 'use',
+    R("Far too hot. Warm as a body, not a loaf. The kettle's water, at the back of the stove.", w='cold_milk'))
 K.rules('kitchen', 'kettle', 'use',
     R("The stove's cold. Nothing to warm it with.", w='cold_milk', i=NF('stoveLit')),
     R("You set the jar in the kettle's water at the back of the stove, off the hot plate, and wait, a finger on the glass. The compost thermometer, scrubbed, reads 88, then 90. You lift it out.",
@@ -72,21 +81,30 @@ K.puzzle(id='bramble', order=42, title="Bramble's Bad Day", line='Bramble is bel
     done=F(['bramble_walked', 'bramble_milked', 'bramble_gate']), where='barn',
     fades=ANY(F('brambleGone'), {"phase": "First Frost"}), fadeText='Bramble is herself again. Whatever it was, the day moved past it.',
     nudge=['"A goat in trouble shows you where she\'s been. Look at her lips."',
-           '"Walk her, milk her, then find the gate she came through. The orchard."'],
+           '"Walk her. Then take the pail to her where she stands: she\'s too tight to climb the stand. Then find the gate she came through. The orchard."'],
     hints={'barn': 'Bramble stands apart, sides round and tight.', 'orchard': 'Goat prints in the windfalls.'},
     steps=[{"t": "Read her.", "done": F('bramble_seen')},
            {"t": "Walk her.", "show": F('bramble_seen'), "done": F('bramble_walked')},
-           {"t": "Milk her. She's hours late.", "show": F('bramble_seen'), "done": F('bramble_milked')},
+           {"t": "Milk her where she stands. She's hours late.", "show": F('bramble_seen'), "done": F('bramble_milked')},
            {"t": "Find how she got out.", "show": F('bramble_seen'), "done": F('bramble_gate')}])
 BR = ALL(PZ('bramble'), F('bramble_seen'))
 K.rules('barn', 'goats', 'look',
-    R("Bramble stands spraddled, sides round and tight as a drum, apple pulp on her lips. Her udder is hard and hot. She's been in the windfalls, and nobody milked her this morning.",
+    R("Bramble stands spraddled, sides round and tight as a drum, apple pulp on her lips. Her udder is hard and hot. She's been in the windfalls, and nobody milked her this morning. Walk her first.",
       sset('bramble_seen'), focus('bramble'), i=ALL(PZ('bramble'), NF('bramble_seen'))),
     R("Bramble, easier now, chewing, a little embarrassed about all of it.", i=ALL(PZ('bramble'), F(['bramble_walked', 'bramble_milked']))))
 K.rules('barn', 'goats', 'make',
     R("You walk her slow circles round the paddock. Ten. Twenty. Then a belch, long and loud, and she looks at you as if it was your fault. Her sides soften.",
       sset('bramble_walked'), clock(0.25), i=ALL(BR, NF('bramble_walked'))),
+    R("She's walked enough. But her udder is still hard and hot, and she won't climb the stand like this. Take the pail to her.", i=ALL(BR, NF('bramble_milked'))),
     R("She's walked enough. She'd like to lie down now, thank you.", i=BR))
+K.rules('barn', 'goats', 'take',
+    R("You need the milk pail. It hangs on the hook by the stand. Then milk her right here.", i=ALL(BR, NF('bramble_milked'), {"notHas": "pail"})),
+    R("You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
+      sset('bramble_milked'), meter(spirit=1), clock(0.25), i=ALL(BR, NF('bramble_milked'), {"has": "pail"})))
+for verb in ('make', 'use'):
+    K.rules('barn', 'stanchion', verb,
+        R("Juniper hops up like it's her idea. Bramble hangs back by the wall, udder too tight to climb. Not the stand today. Take the pail to her, where she stands.",
+          sset('bramble_standtry'), i=ALL(BR, NF('bramble_milked'), NF('bramble_standtry')), **({"w": 'pail'} if verb == 'use' else {})))
 K.rules('barn', 'goats', 'use',
     R("You need the milk pail. It hangs by the stand.", w='bucket', i=ALL(BR, NF('bramble_milked'))),
     R("You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
@@ -120,7 +138,10 @@ K.puzzle(id='icebox', order=44, title='Fridge to Icebox', line='A box built to h
            {"t": "Give the walls a coat.", "show": F('iceClean'), "done": F('icebox_straw')},
            {"t": "Bring the cold.", "show": F('icebox_straw'), "done": F('iceCold')},
            {"t": "Put something in it that would spoil.", "show": F('iceCold'), "done": F('icebox_stored')},
-           {"t": "Keep it cold.", "show": F('icebox_stored'), "done": F('icebox_kept')}])
+           {"t": "Keep it cold.", "show": F('icebox_stored'), "done": F('icebox_kept')}],
+    cues=[{"if": ALL(F('icebox_stored'), NF('icebox_kept'), {"elapsed": ["icebox_at", 1]}), "text": "A day on. In the icebox the jugs will have gone warm. It wants fresh spring water."}],
+    waiting=ALL(F('icebox_stored'), NF('icebox_kept'), {"notElapsed": ["icebox_at", 1]}))
+ICE_DUE = ANY(F('icebox_warm'), ALL(F('icebox_stored'), {"elapsed": ["icebox_at", 1]}))
 LEAK = "The jugs sweat. By noon the shelves are warm again; the cold leaks out through walls the motor used to fight for. It needs a coat."
 K.rules('icebox', 'interior', 'use',
     R(LEAK, sset('icebox_leak'), focus('icebox'), w='spring_water', i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'))),
@@ -131,10 +152,10 @@ K.rules('icebox', 'interior', 'use',
       w='butter', i=ALL(F('iceCold'), NF('icebox_stored'))),
     R("Wrapped in a damp cloth, onto the coldest shelf. The door shut, quickly.", take('cheese'), sset(['icebox_stored', 'icebox_cheese']), mark('icebox_at'),
       w='cheese', i=ALL(F('iceCold'), NF('icebox_stored'))),
-    R("Still cold in there. Open it as little as you can. Tomorrow.", w='spring_water', i=ALL(F('icebox_stored'), NF('icebox_warm'), NF('icebox_kept'))),
+    R("Still cold in there. Open it as little as you can. Tomorrow.", w='spring_water', i=ALL(F('icebox_stored'), NF('icebox_warm'), NF('icebox_kept'), {"notElapsed": ["icebox_at", 1]})),
     R("Out with the warm jugs, in with cold spring water. The shelf is cold again under your palm. Swapped every day, it holds. Cold isn't a thing you have. It's a thing you keep bringing.",
       swap('spring_water', 'bucket'), sset('icebox_kept'), unset('icebox_warm'), meter(food=1), evo(1),
-      ripple('The dead fridge became a cold box, and you kept bringing it the cold.', 'cold'), w='spring_water', i=F('icebox_warm')))
+      ripple('The dead fridge became a cold box, and you kept bringing it the cold.', 'cold'), w='spring_water', i=ALL(ICE_DUE, NF('icebox_kept'))))
 K.rules('icebox', 'interior', 'make',
     R(LEAK, sset('icebox_leak'), focus('icebox'), i=ALL(F('iceClean'), NF('iceCold'), NF('icebox_straw'), {"has": "spring_water"})))
 WARM = R("The jugs have gone warm as the room. The edges of what you left are softening. The cold was only ever on loan.",
@@ -220,7 +241,9 @@ K.puzzle(id='cellarlight', order=56, title='Light in the Dark Cellar', line='The
     steps=[{"t": "Find something that burns slow.", "done": ANY({"has": "cl_rush"}, {"has": "cl_rushlight"}, F('cl_lit'))},
            {"t": "Make a light.", "show": F('cl_gotRush'), "done": ANY({"has": "cl_rushlight"}, F('cl_lit'))},
            {"t": "Into the dark, at the back of the cellar.", "show": F('cl_gotRush'), "done": F('cl_face')},
-           {"t": "An hour of light for the hens.", "show": F('cl_gotRush'), "done": F('cl_eggs')}])
+           {"t": "An hour of light for the hens.", "show": F('cl_gotRush'), "done": F('cl_eggs')}],
+    cues=[{"if": ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]}), "text": "Out in the coop, a hen is talking about something. Go and see."}],
+    waiting=ALL(F('cl_lit'), F('cl_face'), NF('cl_eggs'), {"notElapsed": ["cl_litAt", 2]}))
 K.item('cl_rush', {"name": "Soft Rushes", "look": "Round green stems from the ditch. Peel back the skin and the white pith inside is a wick.",
     "glyph": {"shape": "straw", "color": "#7a9a5a", "color2": "#e8e0c8"}})
 K.item('cl_rushlight', {"name": "Rushlights", "look": "Peeled rush pith dragged through warm fat and left to set. A small, honest flame, a little smoky.",
@@ -243,7 +266,11 @@ K.rules('barn', 'coop', 'take',
     R("An egg in the straw, still warm. Then, under it, another. They're counting again.",
       give('eggs'), mark('eggsAt'), sset('cl_eggs'), meter(food=1), ripple('In the short days you gave the hens an hour of light, and they laid again.', 'hens'),
       i=ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]}, {"notHas": "eggs"})),
-    R("Still nothing. They're waiting for light. Give it a few days.", i=ALL(PZ('cellarlight'), F('cl_noeggs'), NF('cl_eggs'), {"notHas": "eggs"})))
+    R("An egg in the straw, still warm. Then another. They're counting again. Your basket's already full of eggs; these can wait for morning.",
+      sset('cl_eggs'), meter(food=1), ripple('In the short days you gave the hens an hour of light, and they laid again.', 'hens'),
+      i=ALL(F('cl_lit'), NF('cl_eggs'), {"elapsed": ["cl_litAt", 2]})),
+    R("Still nothing. The light's only been up a day or so. Give it a few days.", i=ALL(PZ('cellarlight'), F('cl_lit'), NF('cl_eggs'))),
+    R("Still nothing. They're waiting for light. An hour before dawn would do it.", i=ALL(PZ('cellarlight'), F('cl_noeggs'), NF('cl_eggs'))))
 K.rules('barn', 'coop', 'use',
     R("A rushlight in a tin holder on the coop wall, lit an hour before dawn. The hens wake into it, muttering, and get on with their day a little early.",
       sset('cl_lit'), mark('cl_litAt'), focus('cellarlight'), w='cl_rushlight', i=NF('cl_lit')),

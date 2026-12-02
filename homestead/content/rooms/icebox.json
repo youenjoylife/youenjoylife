@@ -1820,6 +1820,12 @@
                 },
                 {
                   "notFlag": "icebox_kept"
+                },
+                {
+                  "notElapsed": [
+                    "icebox_at",
+                    1
+                  ]
                 }
               ]
             },
@@ -1829,7 +1835,31 @@
           {
             "with": "spring_water",
             "if": {
-              "flag": "icebox_warm"
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "icebox_warm"
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "icebox_stored"
+                        },
+                        {
+                          "elapsed": [
+                            "icebox_at",
+                            1
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "icebox_kept"
+                }
+              ]
             },
             "text": "Out with the warm jugs, in with cold spring water. The shelf is cold again under your palm. Swapped every day, it holds. Cold isn't a thing you have. It's a thing you keep bringing.",
             "do": [

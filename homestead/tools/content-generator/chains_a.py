@@ -30,20 +30,19 @@ K.art('kitchen', {"if": SM_OPEN, "ellipse": [420, 90, 420, 70], "fill": "#8a8580
       {"if": SM_OPEN, "ellipse": [300, 140, 200, 50], "fill": "#a8a29a", "opacity": 0.3, "noEdge": True})
 K.art('land', {"if": ALL(F('smoke_back'), NF('smoke_fixed', 'smoke_moved')), "brush": "birds", "x": 790, "y": 250, "w": 140, "h": 60, "n": 4})
 K.rules('kitchen', 'stove', 'look',
-        R("The draft caught, then choked. From high in the pipe, faint: cheeping.", i=ALL(SM_OPEN, F('smoke_warm'))),
-        R("Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. Maybe something more than cold.", focus('smoke'), i=SM_OPEN))
+        R("The draft caught, then choked. From high in the pipe, faint: cheeping. Something's up there. Look at the chimney from outside.", i=ALL(SM_OPEN, F('smoke_warm'))),
+        R("Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. A quick little flame by the pipe would warm it: a twist of straw from the bales in the compost yard. Maybe something more than cold, too.", focus('smoke'), i=SM_OPEN))
+# a stove that won't draw doesn't boil a kettle
+K.rules('kitchen', 'kettle', 'look', R("The kettle sits cold on a stove that won't draw. All smoke, no heat.", i=ALL(SM_OPEN, NF('smoke_wait'))))
+K.rules('kitchen', 'kettle', 'use', R("Not on a stove that won't draw. All smoke, no heat. The stove first.", i=ALL(SM_OPEN, NF('smoke_wait'))))
 WARM = "You light a twist of straw and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches... then it chokes again. From somewhere up the pipe, faint: cheeping."
 K.rules('kitchen', 'stove', 'use',
         R(WARM, take('straw'), sset('smoke_warm'), focus('smoke'), w='straw', i=ALL(SM_OPEN, NF('smoke_warm'))),
         R(WARM, take('dry_grass'), sset('smoke_warm'), focus('smoke'), w='dry_grass', i=ALL(SM_OPEN, NF('smoke_warm'))),
-        R("More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.", w='dry_wood', i=SM_OPEN),
-        R("More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe.", w='kindling', i=SM_OPEN),
+        R("More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.", w='dry_wood', i=ALL(SM_OPEN, NF('smoke_warm'))),
+        R("More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.", w='kindling', i=ALL(SM_OPEN, NF('smoke_warm'))),
         R("Put it out and you'll have a wet, smoky stove instead of a dry, smoky one.", w='water_bucket', i=SM_OPEN),
         R("The flue's warm now. It isn't cold that's stopping it. Something's up there. Go and look at the chimney from outside.", w='straw', i=ALL(SM_OPEN, F('smoke_warm'))))
-K.rules('land', 'house', 'look',
-        R("On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
-          sset('smoke_nest'), focus('smoke'), i=ALL(F('smoke_back'), NF('smoke_fixed', 'smoke_wait'))),
-        R("Swifts pour out of the chimney at dusk, like smoke going the right way.", i=ALL(F('smoke_wait'), NF('smoke_fixed'))))
 NEST = {"choice": {"prompt": "The swifts' nest, down in your chimney.", "options": [
     {"text": "Let them be. Cook at the fire circle until they fly.", "then": [
         {"text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
@@ -51,14 +50,20 @@ NEST = {"choice": {"prompt": "The swifts' nest, down in your chimney.", "options
     {"text": "Lift the nest out, gently, and wedge it under the barn eaves.", "then": [
         {"text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
          "do": [sset('smoke_fixed', 'smoke_moved'), meter(warmth=1), evo(1), ripple("You moved the swifts' nest to the barn eaves. They found it.", "swifts")]}]}]}}
-for verb in ('open', 'make', 'take'):
+DECIDE = ALL(F('smoke_back'), NF('smoke_fixed', 'smoke_wait'))
+K.rules('land', 'house', 'look',
+        R("On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
+          sset('smoke_nest'), focus('smoke'), NEST, i=DECIDE),
+        R("Swifts pour out of the chimney at dusk, like smoke going the right way.", i=ALL(F('smoke_wait'), NF('smoke_fixed'))))
+for verb in ('open', 'make', 'take', 'speak', 'listen'):
     K.rules('land', 'house', verb,
-            R("", NEST, i=ALL(F('smoke_nest'), NF('smoke_fixed', 'smoke_wait'))),
-            R("You can't reach the chimney cap from here. You'd have to see what's up there first.", i=ALL(F('smoke_back'), NF('smoke_nest', 'smoke_fixed'))))
+            R("The swifts, down in your chimney. What do you do?", NEST, i=ALL(F('smoke_nest'), DECIDE)),
+            R("Up on the chimney cap, small dark birds. Look at the chimney first.", i=ALL(DECIDE, NF('smoke_nest'))))
+K.rules('land', 'house', 'use', R("The swifts, down in your chimney. What do you do?", NEST, i=ALL(F('smoke_nest'), DECIDE), w='*'))
 K.puzzle(id='smoke', order=14, title="The Smoke That Won't Draw", line="Smoke rolls back into the kitchen. The stove won't draw.",
          opens=F('smoke_back'), done=F('smoke_fixed'), where='kitchen',
          doneText="Smoke goes up again, the way smoke is supposed to.",
-         nudge=['"Cold air sits in a cold pipe. And what else lives in chimneys, in spring?"', '"Warm the flue with a lit twist of straw. Then look at the chimney from outside."'],
+         nudge=['"Cold air sits in a cold pipe. And what else lives in chimneys, in spring?"', '"Warm the flue with a lit twist of straw, from the bales in the compost yard. Then look at the chimney from outside."'],
          hints={'kitchen': 'Smoke hangs under the ceiling. The stove won\'t draw.', 'land': 'Small dark birds circle the cob house chimney.'},
          steps=[{"t": "Warm the flue.", "done": F('smoke_warm')}, {"t": "Find what's in the chimney.", "done": F('smoke_nest')},
                 {"t": "Decide about the nest.", "done": ANY(F('smoke_wait'), F('smoke_fixed'))}])
@@ -110,7 +115,7 @@ K.puzzle(id='mice', order=16, title='Mice in the Grain', line='A chewed sack. A 
 # =====================================================================
 # starter, 24: The Starter's Line
 # =====================================================================
-WARMED = [mark('fedAt'), sset('starterFed', 'starter_warm'), {"clock": 0.5}, focus('starter')]
+WARMED = [{"clock": 0.5}, mark('fedAt'), sset('starterFed', 'starter_warm'), focus('starter')]
 NOT_WARM = NF('starter_warm')
 K.rules('kitchen', 'stove', 'use',
         R("On the warming shelf, not over the fire. Warm as a hand. By afternoon the crock has domed up and smells of yogurt and green apples.", *WARMED, w='starter', i=ALL(LIT, NOT_WARM)),
@@ -126,8 +131,10 @@ K.rules('dairy', 'cooler', 'use', R("Colder still. It wants the opposite.", w='s
 RISEN = [take('flour'), give('dough'), unset('starterFed'), {"clock": 0.5}, meter(spirit=1), skill('sourdough'), sset('starter_risen'), evo(2),
          ripple("You found the warm place for the starter, and the bread rose.", "bread"), {"hands": "sourdough"}]
 K.rules('kitchen', 'table', 'make',
-        R("Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist.",
+        R("Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist. Community: common unity.",
           *RISEN, i=ALL(PZ('starter'), {"has": "flour"}, F('starter_warm'), NF('starter_risen'), {"elapsed": ["fedAt", 0.5]})),
+        R("Not yet. The starter's still waking up on the warm. Give it till it bubbles.", i=ALL(PZ('starter'), F('starter_warm'), NF('starter_risen'), {"notElapsed": ["fedAt", 0.5]})),
+        R("The starter's ready. You need flour too.", i=ALL(PZ('starter'), F('starter_warm'), NF('starter_risen'), {"not": {"has": "flour"}})),
         R("You mix it and wait. By morning the dough has hardly moved: dense, cold, sulking. The starter sits flat in its crock, cold as the stone wall behind it.",
           sset('starter_cold'), focus('starter'), i=ALL(PZ('starter'), {"has": "flour"}, NOT_WARM)))
 K.puzzle(id='starter', order=24, title="The Starter's Line", line='The bread won\'t rise. The starter is sulking in the cold.',
@@ -136,7 +143,9 @@ K.puzzle(id='starter', order=24, title="The Starter's Line", line='The bread won
          nudge=['"Warm, not hot. Where does this kitchen keep its gentle heat?"', '"The stove\'s warming shelf, once it\'s lit. Or a stone that holds warmth."'],
          hints={'kitchen': 'The starter crock sits against the cold stone wall.'},
          steps=[{"t": "Find out why it won't rise.", "done": ANY(F('starter_cold'), F('starter_warm'))}, {"t": "Somewhere warm, not hot.", "done": F('starter_warm')},
-                {"t": "Make the dough again.", "done": F('starter_risen')}])
+                {"t": "Make the dough again.", "done": F('starter_risen')}],
+         cues=[{"if": ALL(F('starter_warm'), NF('starter_risen'), {"elapsed": ["fedAt", 0.5]}), "text": "The starter has domed up, bubbles all the way down. Flour, and the kitchen table."}],
+         waiting=ALL(F('starter_warm'), NF('starter_risen'), {"notElapsed": ["fedAt", 0.5]}))
 
 # =====================================================================
 # soap, 48: The Soap That Won't Trace (and the lye crock, done with care)
@@ -257,10 +266,12 @@ K.rules('kitchen', 'oven', 'use',
           take('dough'), give('bread'), unset('ovenHot'), skill('sourdough'), sset('breadBaked'), w='dough', i=ALL(F('ovenHot'), {"count": ["oven_t", ">=", 3]})),
         R("Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
           take('dough'), give('bread'), unset('ovenHot'), skill('sourdough'), meter(spirit=1), sset('breadBaked'), w='dough', i=ALL(F('ovenHot'), {"count": ["oven_t", "==", 2]})),
-        R("In it goes. The crust blackens before the middle sets. You eat the inside, crusts to the hens. Next time, your hand first: six inches off the oven floor, and count.",
-          *BURN, w='dough', i=ALL(F('ovenHot'), {"count": ["oven_t", "<=", 1]})))
+        R("You bake it anyway, into a heat your hand just told you was fierce. The crust blackens before the middle sets. You eat the inside, crusts to the hens. Next time, wait till your hand says three or four seconds.",
+          *BURN, w='dough', i=ALL(F('ovenHot'), {"count": ["oven_t", "==", 1]})),
+        R("Heat pours out of the oven's mouth. Too hot, or just right? You can't tell by looking. Your hand can: hold it six inches off the oven floor, and count.",
+          w='dough', i=ALL(F('ovenHot'), {"count": ["oven_t", "==", 0]})))
 HAND = [R("Ten seconds, easy. It's gone soft. Bake now and the loaf comes out pale.", {"inc": "oven_t"}, i=ALL(F('ovenHot'), {"count": ["oven_t", ">=", 2]})),
-        R("You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.", {"inc": "oven_t"}, i=ALL(F('ovenHot'), {"count": ["oven_t", "==", 1]})),
+        R("You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.", {"inc": "oven_t"}, i=ALL(F('ovenHot'), {"count": ["oven_t", "==", 1]})),
         R("You hold your hand six inches off the oven floor. One second, and it pulls back on its own. Fierce. You leave the door open a while to let it breathe.", {"inc": "oven_t"}, i=F('ovenHot'))]
 for verb in ('make', 'use'):
     K.rules('kitchen', 'oven', verb, *HAND)

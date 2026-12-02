@@ -1657,8 +1657,77 @@
         220
       ],
       "actions": {
-        "look": "Yoshua's fiddle. One string slightly out, as is tradition.",
+        "look": [
+          {
+            "if": {
+              "flag": "chord_strung"
+            },
+            "text": "Four strings, all agreeing.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "pz": "chord"
+            },
+            "text": "Yoshua's fiddle. The A string has snapped and curled back on itself. Three strings, and a hole in every tune.",
+            "do": [
+              {
+                "set": "chord_seen"
+              },
+              {
+                "focus": "chord"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "text": "Yoshua's fiddle. One string slightly out, as is tradition."
+          }
+        ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_strung"
+                }
+              ]
+            },
+            "text": "You saw out a tune on three strings. Every time it reaches for the fourth, it falls through.",
+            "do": [
+              {
+                "set": "chord_seen"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "chord_gut",
+            "text": "Still soft. Twist it, and let it dry taut.",
+            "tag": "chains"
+          },
+          {
+            "with": "chord_soft",
+            "text": "You twist it tight from the tailpiece to the window latch and leave it overnight to dry, singing faintly when the door opens.",
+            "do": [
+              {
+                "take": "chord_soft"
+              },
+              {
+                "set": "chord_drying"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "mark": "chordAt"
+              }
+            ],
+            "tag": "chains"
+          },
           {
             "if": {
               "notElapsed": [
@@ -1688,7 +1757,60 @@
             ]
           }
         ],
-        "take": "It lives on that peg. Play it here."
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "chord_drying"
+                },
+                {
+                  "notFlag": "chord_strung"
+                },
+                {
+                  "elapsed": [
+                    "chordAt",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Dry, hard, round as a pencil line. You string it and tune it by ear until the four strings agree. Then you take the fiddle down. Play it where you worked.",
+            "do": [
+              {
+                "give": "fiddle"
+              },
+              {
+                "set": "chord_strung"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "chord_drying"
+                },
+                {
+                  "notFlag": "chord_strung"
+                }
+              ]
+            },
+            "text": "The string is still drying. Leave it the night.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "flag": "chord_strung"
+            },
+            "text": "The fiddle's with you. The peg can wait.",
+            "tag": "chains"
+          },
+          {
+            "text": "It lives on that peg. Play it here."
+          }
+        ]
       }
     },
     {
@@ -1859,6 +1981,68 @@
         "use": [
           {
             "with": "water_bucket",
+            "if": {
+              "notFlag": [
+                "pump_fixed",
+                "pumpPrimed"
+              ]
+            },
+            "text": "Down the top, and pump. Gurgle, cough, a gasp of water... and it sinks away with a sigh. Something down there isn't holding.",
+            "do": [
+              {
+                "set": "pump_coughed"
+              },
+              {
+                "focus": "pump"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": [
+                "pump_fixed",
+                "pumpPrimed"
+              ]
+            },
+            "text": "A little down the top. Gurgle, cough... and it lets go. Something inside isn't holding.",
+            "do": [
+              {
+                "set": "pump_coughed"
+              },
+              {
+                "focus": "pump"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "pump_soaked",
+            "if": {
+              "notFlag": "pump_fixed"
+            },
+            "text": "Back on the plunger, snug against the iron. It fits now. Now it needs priming.",
+            "do": [
+              {
+                "take": "pump_soaked"
+              },
+              {
+                "set": "pump_fixed"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "pump_leather",
+            "if": {
+              "notFlag": "pump_fixed"
+            },
+            "text": "You fit it back on. Still curled. It rattles in the cylinder like a dry leaf in a pipe.",
+            "tag": "chains"
+          },
+          {
+            "with": "water_bucket",
             "text": "A cup of water down the top, and pump. Gurgle, cough, then a cold, steady gush.",
             "do": [
               {
@@ -1950,6 +2134,40 @@
               }
             ]
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "pump_fixed"
+            },
+            "text": "Leather back on, cap screwed down. It's ready to try.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "flag": "pump_open"
+            },
+            "text": "You've had it apart. The cylinder's fine. It's the leather.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "notFlag": "pumpPrimed"
+            },
+            "text": "You unscrew the cap and draw out the plunger. The leather cup on it is shrunk hard and curled like a fallen leaf. No wonder it can't hold.",
+            "do": [
+              {
+                "give": "pump_leather"
+              },
+              {
+                "set": "pump_open"
+              },
+              {
+                "focus": "pump"
+              }
+            ],
+            "tag": "chains"
+          }
         ]
       },
       "art": [
@@ -1982,6 +2200,9 @@
           "stroke": "#a8302a",
           "width": 8
         }
+      ],
+      "_verbs_chains": [
+        "open"
       ]
     },
     {
@@ -2006,6 +2227,27 @@
           }
         ],
         "use": [
+          {
+            "with": "chord_gut",
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "You coil it into a bowl of the kettle's hot water. It loosens, clears, goes supple as a noodle.",
+            "do": [
+              {
+                "swap": [
+                  "chord_gut",
+                  "chord_soft"
+                ]
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "chord_gut",
+            "text": "Cold water won't do much. The stove first.",
+            "tag": "chains"
+          },
           {
             "with": "dried_herbs",
             "if": {

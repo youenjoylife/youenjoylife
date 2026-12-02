@@ -1363,6 +1363,106 @@
         ],
         "listen": "Under the riffle's hiss, the deep pool is almost silent."
       }
+    },
+    {
+      "id": "hg_dam",
+      "name": "New Beaver Dam",
+      "rect": [
+        1340,
+        590,
+        190,
+        100
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "headgate"
+          },
+          {
+            "flag": "hg_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "path": "M1345 650 q40 -26 90 -14 q50 -18 90 6 l0 22 q-90 10 -180 4 z",
+          "fill": "#6a4a2a"
+        },
+        {
+          "brush": "beaversign",
+          "x": 1430,
+          "y": 640,
+          "s": 0.6
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "hg_notched"
+            },
+            "text": "The dam holds, a little lower where you notched it. The pond behind is still full of frogs."
+          },
+          {
+            "text": "Sticks and mud, woven tight, brand new. Behind it the river stands wide and brimming, full of frogs and a trout in the deep. The ditch intake sits high and dry above it.",
+            "do": [
+              {
+                "set": "hg_seen"
+              },
+              {
+                "focus": "headgate"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "hg_notched"
+            },
+            "text": "Done. They'll patch it a little. You'll come back."
+          },
+          {
+            "text": "You could tear it all out. They'd rebuild by morning, and the pond behind it is a whole village. You need a tool, and a lighter touch.",
+            "do": [
+              {
+                "set": "hg_seen"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "pitchfork",
+            "if": {
+              "notFlag": "hg_notched"
+            },
+            "text": "With the fork you lift sticks from the top, a hand's width and no more. Water spills through the notch and runs toward the intake. Not their whole pond. Just our turn.",
+            "do": [
+              {
+                "set": [
+                  "hg_notched",
+                  "hg_seen"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "if": {
+              "notFlag": "hg_notched"
+            },
+            "text": "Your hands can't get a grip in that weave. Something with tines."
+          }
+        ],
+        "speak": {
+          "text": "\"Just a little. Just our turn.\" Somewhere under the water, something considers it."
+        }
+      },
+      "tag": "chains"
     }
   ],
   "exits": [

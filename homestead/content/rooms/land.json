@@ -1139,6 +1139,25 @@
         ],
         "use": [
           {
+            "with": "pump_leather",
+            "text": "You drop the leather in. Overnight it drinks, darkens, and swells soft.",
+            "do": [
+              {
+                "swap": [
+                  "pump_leather",
+                  "pump_soaked"
+                ]
+              },
+              {
+                "set": "pump_soft"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains"
+          },
+          {
             "with": "bucket",
             "text": "Garden water, goat water.",
             "do": [
@@ -1186,6 +1205,70 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "headgate"
+                },
+                {
+                  "notFlag": "hg_notched"
+                }
+              ]
+            },
+            "text": "You crank it up. A trickle, and then nothing much. The creek's full, you can hear it. Something upstream is holding the water back.",
+            "do": [
+              {
+                "set": "hg_low"
+              },
+              {
+                "focus": "headgate"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "headgate"
+                },
+                {
+                  "flag": "hg_notched"
+                }
+              ]
+            },
+            "text": "Water comes down the ditch in a bright rush and fans across the pasture. Past your fence it goes on, to fields that aren't yours, to the river again, to the sea, to rain on this hill. Every farm along it is you, drinking.",
+            "do": [
+              {
+                "set": [
+                  "hg_done",
+                  "headgateOpen"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "ditch"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "water": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You notched the beaver dam and the ditch ran again. Every farm along it is you, drinking.",
+                  "thread": "headgate"
+                }
+              }
+            ],
+            "tag": "chains"
+          },
           {
             "if": {
               "flag": "headgateOpen"
@@ -2186,6 +2269,173 @@
           }
         ]
       }
+    },
+    {
+      "id": "bean_spot",
+      "name": "Where the Footprints Stop",
+      "rect": [
+        1240,
+        690,
+        140,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "pz": "bean"
+          },
+          {
+            "flag": "bean_have"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            1310,
+            720,
+            64,
+            22
+          ],
+          "fill": "#6a9a48",
+          "opacity": 0.5
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bean_planted"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "Bean vines climb a stake of nothing, curling up into air. A rattle of dry pods."
+          },
+          {
+            "if": {
+              "flag": "bean_planted"
+            },
+            "text": "A bean vine, reaching, though there's nothing to climb. It climbs anyway."
+          },
+          {
+            "text": "Bare footprints cross the field and stop. Around the last one the grass is greener, in a ring, as if someone stood here a long time."
+          }
+        ],
+        "use": [
+          {
+            "with": "bean_few",
+            "if": {
+              "before": "Early Summer"
+            },
+            "text": "The ground's still cold. Beans rot in cold soil. Wait for the frost to be over."
+          },
+          {
+            "with": "bean_few",
+            "text": "You kneel in the last footprint and press one bean in, a knuckle deep. The other two go back in your pocket. Plant some, save some. The print fits your knee exactly.",
+            "do": [
+              {
+                "take": "bean_few"
+              },
+              {
+                "set": "bean_planted"
+              },
+              {
+                "mark": "beanAt"
+              },
+              {
+                "evo": 1
+              }
+            ]
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "flag": "bean_planted"
+            },
+            "text": "You water it in. The ground drinks fast, like it's been waiting.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "bean_watered"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "Not with that."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bean_planted"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "Still green and soft. A seed is ready when it rattles."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bean_planted"
+                },
+                {
+                  "notFlag": "bean_podded"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "The pod comes away dry and light. It rattles. You hold it to your ear like a shell, and it sounds like a field full of people, working.",
+            "do": [
+              {
+                "give": "bean_pod"
+              },
+              {
+                "set": "bean_podded"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "bean_podded"
+            },
+            "text": "Leave the rest. Some for the field."
+          },
+          {
+            "text": "Nothing to take yet."
+          }
+        ],
+        "stay": {
+          "if": {
+            "act": 3
+          },
+          "text": "You stand in the last footprint. For a moment you're facing the other way, watching yourself walk up.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        }
+      },
+      "tag": "chains"
     }
   ],
   "exits": [

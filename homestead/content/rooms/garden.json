@@ -1456,6 +1456,31 @@
             "if": {
               "all": [
                 {
+                  "pz": "bean"
+                },
+                {
+                  "notFlag": "bean_have"
+                }
+              ]
+            },
+            "text": "The oldest jar. Three beans left at the bottom, rattling. You take them, and the label turns in your hand. On the back, in pencil: WHERE THE WALKING STOPS.",
+            "do": [
+              {
+                "give": "bean_few"
+              },
+              {
+                "set": "bean_have"
+              },
+              {
+                "focus": "bean"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "gotPots"
                 },
                 {
@@ -1531,8 +1556,40 @@
           {
             "text": "Saved seed for next year. You leave it."
           }
+        ],
+        "use": [
+          {
+            "with": "bean_pod",
+            "text": "You tip the beans out of the pod into the oldest jar. They click against the three, or the three you took, or all the ones before. Around the jar, in a spiral of hands, the names of everyone who saved them. The newest name, at the bottom, is still wet. It's in your writing.",
+            "do": [
+              {
+                "take": "bean_pod"
+              },
+              {
+                "set": "bean_saved"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You saved the oldest bean, and wrote your name in the spiral.",
+                  "thread": "bean"
+                }
+              }
+            ],
+            "tag": "chains"
+          }
         ]
-      }
+      },
+      "_verbs_chains": [
+        "use"
+      ]
     },
     {
       "id": "bench",
@@ -1781,6 +1838,14 @@
           }
         ],
         "use": [
+          {
+            "with": "bean_few",
+            "if": {
+              "pz": "bean"
+            },
+            "text": "Good beds. But the label said where the walking stops, and nobody walks into a garden bed and stops.",
+            "tag": "chains"
+          },
           {
             "with": "loupe",
             "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, laughing, and you tumble past the edge of seeing, into...",
@@ -3160,6 +3225,144 @@
         "look": "Moss-backed, frost-striped, eyes holding a little light.",
         "stay": "You hold still and watch it work."
       }
+    },
+    {
+      "id": "hivestand",
+      "name": "Old Hive Stand",
+      "rect": [
+        1380,
+        660,
+        140,
+        150
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "swarm"
+          },
+          {
+            "flag": "swarm_hived"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1395,
+            760,
+            110,
+            14
+          ],
+          "fill": "#6a5034",
+          "r": 2
+        },
+        {
+          "rect": [
+            1405,
+            774,
+            10,
+            30
+          ],
+          "fill": "#5a4026"
+        },
+        {
+          "rect": [
+            1485,
+            774,
+            10,
+            30
+          ],
+          "fill": "#5a4026"
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "swarm_hived"
+            },
+            "text": "The hive hums by the beds. Bees work the squash flowers, the clover, the bean blossoms. All of it, at once."
+          },
+          {
+            "text": "Two cinder blocks and a plank, facing the morning sun. Waiting for something."
+          }
+        ],
+        "use": [
+          {
+            "with": "hive_full",
+            "text": "You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either.",
+            "do": [
+              {
+                "take": "hive_full"
+              },
+              {
+                "set": "swarm_hived"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2,
+                  "food": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You brought the swarm home. One hum, many bodies.",
+                  "thread": "swarm"
+                }
+              }
+            ]
+          },
+          {
+            "with": "hive_box",
+            "text": "Not yet. Bring them a home first."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "swarm_hived"
+                },
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "swarm_honey"
+                }
+              ]
+            },
+            "text": "In the bottom box, the frames are heavy. You take one, and leave them the rest. Honey for the winter, theirs and yours.",
+            "do": [
+              {
+                "give": "honey"
+              },
+              {
+                "set": "swarm_honey"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "swarm_hived"
+            },
+            "text": "Let them build. Honey comes at the end of summer, if there's extra."
+          },
+          {
+            "text": "Nothing on it yet."
+          }
+        ],
+        "listen": {
+          "if": {
+            "flag": "swarm_hived"
+          },
+          "text": "Inside the hum, smaller hums. Inside those, smaller. It doesn't seem to stop."
+        }
+      },
+      "tag": "chains"
     }
   ],
   "exits": [

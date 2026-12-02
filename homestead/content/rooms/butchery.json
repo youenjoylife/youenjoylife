@@ -776,6 +776,31 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_gut"
+                }
+              ]
+            },
+            "text": "Deep in the salt your fingers find a coil, hard as wire: gut, cleaned and dried. A tag in Yoshua's hand: STRINGS?",
+            "do": [
+              {
+                "give": "chord_gut"
+              },
+              {
+                "set": "chord_gut"
+              },
+              {
+                "focus": "chord"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
               "has": "salt"
             },
             "text": "You have salt."

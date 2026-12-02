@@ -1420,10 +1420,372 @@
         "shape": "pots",
         "color": "#5a8a3a"
       }
+    },
+    "pump_leather": {
+      "name": "Pump Leather",
+      "look": "A cup of leather off the plunger, dry and curled like a fallen leaf.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#8a5a30",
+        "color2": "#6a4020"
+      },
+      "tag": "chains"
+    },
+    "pump_soaked": {
+      "name": "Soaked Pump Leather",
+      "look": "Dark and supple again, fat with water.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#5a3a20",
+        "color2": "#3a2814"
+      },
+      "tag": "chains"
+    },
+    "bean_few": {
+      "name": "Three Oldest Beans",
+      "look": "Speckled red and cream. On the back of the jar's label, in pencil: WHERE THE WALKING STOPS.",
+      "glyph": {
+        "shape": "bulb",
+        "color": "#c86a5a",
+        "color2": "#f4ecd8"
+      },
+      "actions": {
+        "eat": "Not these. These are the ones that get to go on."
+      },
+      "tag": "chains"
+    },
+    "bean_pod": {
+      "name": "A Dry Bean Pod",
+      "look": "Papery, pale as straw. It rattles.",
+      "glyph": {
+        "shape": "leaves",
+        "color": "#d8c890",
+        "color2": "#b8a060"
+      },
+      "tag": "chains"
+    },
+    "hive_box": {
+      "name": "Empty Hive Box",
+      "look": "A wooden box with frames hung inside. It smells of old wax and summer.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#c8a060"
+      },
+      "size": 2,
+      "tag": "chains"
+    },
+    "hive_full": {
+      "name": "Box of Bees",
+      "look": "It hums against your chest. Heavy, warm, alive.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#e0a830"
+      },
+      "size": 2,
+      "tag": "chains"
+    },
+    "chord_gut": {
+      "name": "Coil of Dried Gut",
+      "look": "Cleaned, salted and dried, coiled like a watch spring. Yoshua's tag: STRINGS?",
+      "glyph": {
+        "shape": "straw",
+        "color": "#e8d8b0"
+      },
+      "tag": "chains"
+    },
+    "chord_soft": {
+      "name": "Softened Gut",
+      "look": "Supple again, translucent. It wants to be twisted and dried taut.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#f0e4c0"
+      },
+      "tag": "chains"
+    },
+    "fiddle": {
+      "name": "Yoshua's Fiddle",
+      "look": "Four strings now, and they agree. Play it where you worked: Use it, then tap it again.",
+      "glyph": {
+        "shape": "mystery",
+        "color": "#8a4a20"
+      },
+      "keep": true,
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "garden"
+                },
+                {
+                  "notFlag": "chord_garden"
+                }
+              ]
+            },
+            "text": "You play in the garden. The bean vines lean toward the sound.",
+            "do": [
+              {
+                "set": "chord_garden"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "barn"
+                },
+                {
+                  "notFlag": "chord_barn"
+                }
+              ]
+            },
+            "text": "You play in the barn. Juniper stops chewing. Bramble lies down.",
+            "do": [
+              {
+                "set": "chord_barn"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "compost"
+                },
+                {
+                  "notFlag": "chord_compost"
+                }
+              ]
+            },
+            "text": "You play in the compost yard. The pile steams in time.",
+            "do": [
+              {
+                "set": "chord_compost"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "orchard"
+                },
+                {
+                  "notFlag": "chord_orchard"
+                }
+              ]
+            },
+            "text": "You play under the apple trees. The last apples hang still, listening.",
+            "do": [
+              {
+                "set": "chord_orchard"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "river"
+                },
+                {
+                  "notFlag": "chord_river"
+                }
+              ]
+            },
+            "text": "You play by the river. The heron lifts one foot and holds it.",
+            "do": [
+              {
+                "set": "chord_river"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "dairy"
+                },
+                {
+                  "notFlag": "chord_dairy"
+                }
+              ]
+            },
+            "text": "You play in the dairy. The crocks ring faintly back.",
+            "do": [
+              {
+                "set": "chord_dairy"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "land"
+                },
+                {
+                  "notFlag": "chord_land"
+                }
+              ]
+            },
+            "text": "You play out on the land. The grass bends the way the notes go.",
+            "do": [
+              {
+                "set": "chord_land"
+              },
+              {
+                "inc": "chord_played"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "text": "You play. It's good here. Somewhere you worked would like to hear it too.",
+            "tag": "chains"
+          }
+        ]
+      },
+      "tag": "chains"
     }
   },
   "recipes": [],
   "combos": [
+    {
+      "tag": "chains",
+      "items": [
+        "pump_leather",
+        "tallow"
+      ],
+      "text": "Grease on a dry leather just sits there. It wants something else first.",
+      "do": []
+    },
+    {
+      "tag": "chains",
+      "items": [
+        "pump_leather",
+        "spring_water"
+      ],
+      "text": "You drop the leather in. Overnight it drinks, darkens, and swells soft.",
+      "do": [
+        {
+          "swap": [
+            "pump_leather",
+            "pump_soaked"
+          ]
+        },
+        {
+          "set": "pump_soft"
+        },
+        {
+          "clock": 0.5
+        }
+      ]
+    },
+    {
+      "tag": "chains",
+      "items": [
+        "pump_leather",
+        "water_bucket"
+      ],
+      "text": "You drop the leather in. Overnight it drinks, darkens, and swells soft.",
+      "do": [
+        {
+          "swap": [
+            "pump_leather",
+            "pump_soaked"
+          ]
+        },
+        {
+          "set": "pump_soft"
+        },
+        {
+          "clock": 0.5
+        }
+      ]
+    },
     {
       "tag": "fixes",
       "items": [

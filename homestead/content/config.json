@@ -8788,7 +8788,37 @@
         "And then nothing you have words for."
       ],
       "white": true,
-      "holo": true
+      "holo": true,
+      "more": [
+        {
+          "if": {
+            "flag": "bean_saved"
+          },
+          "text": "A speckled bean, red and cream, in every hand that ever saved it. Yours among them."
+        },
+        {
+          "if": {
+            "flag": "swarm_hived"
+          },
+          "text": "One hum, fifty thousand bodies, and you were one of them all along."
+        },
+        {
+          "if": {
+            "flag": "hg_done"
+          },
+          "text": "The water, going on downhill through every farm, drinking itself."
+        },
+        {
+          "if": {
+            "count": [
+              "chord_played",
+              ">=",
+              4
+            ]
+          },
+          "text": "Under all of it, four strings agreeing. Somewhere close, Aja is singing, low, the way she sings to the goats: \"Don't be afraid to go into the light.\""
+        }
+      ]
     },
     {
       "id": "stay",
@@ -13754,6 +13784,329 @@
       "hints": {
         "compost": "The hot bay sits quiet. Push a hand in."
       },
+      "tag": "chains"
+    },
+    {
+      "id": "pump",
+      "order": 12,
+      "title": "Priming the Pump",
+      "line": "Water goes down the top. Nothing comes up.",
+      "opens": {
+        "all": [
+          {
+            "seen": "kitchen"
+          },
+          {
+            "flag": "pump_coughed"
+          }
+        ]
+      },
+      "done": {
+        "flag": "pumpPrimed"
+      },
+      "where": "kitchen",
+      "nudge": [
+        "\"Something inside has to hold the water up. What dries out when nobody uses it?\"",
+        "\"Open the pump. Look at the leather. It's thirsty.\""
+      ],
+      "hints": {
+        "kitchen": "The pump handle hangs loose. Something down in it has gone dry."
+      },
+      "steps": [
+        {
+          "t": "Prime it",
+          "done": {
+            "flag": "pump_coughed"
+          }
+        },
+        {
+          "t": "Look inside",
+          "done": {
+            "flag": "pump_open"
+          }
+        },
+        {
+          "t": "Something thirsty",
+          "done": {
+            "any": [
+              {
+                "flag": "pump_soft"
+              },
+              {
+                "flag": "pump_fixed"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Water",
+          "done": {
+            "flag": "pumpPrimed"
+          }
+        }
+      ],
+      "tag": "chains"
+    },
+    {
+      "id": "bean",
+      "order": 18,
+      "title": "The Oldest Bean",
+      "line": "Plant some. Save some. Never all of either.",
+      "opens": {
+        "flag": "gotOldSeed"
+      },
+      "done": {
+        "flag": "bean_saved"
+      },
+      "where": "land",
+      "fades": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "notFlag": "bean_planted"
+          }
+        ]
+      },
+      "fadeText": "The oldest beans wait in their jar. Someone will plant them. Someone always has.",
+      "nudge": [
+        "\"Where does the walking stop?\"",
+        "\"The north field. Bare footprints stop in the middle. Plant there, once the frost has passed.\""
+      ],
+      "hints": {
+        "garden": "The oldest jar on the seed shelf. Three beans still rattle in it.",
+        "land": "Out in the north field, the grass is greener in a ring."
+      },
+      "steps": [
+        {
+          "t": "Three beans",
+          "done": {
+            "flag": "bean_have"
+          }
+        },
+        {
+          "t": "Where the walking stops",
+          "done": {
+            "flag": "bean_planted"
+          }
+        },
+        {
+          "t": "A pod that rattles",
+          "done": {
+            "flag": "bean_podded"
+          }
+        },
+        {
+          "t": "Save some",
+          "done": {
+            "flag": "bean_saved"
+          }
+        }
+      ],
+      "tag": "chains"
+    },
+    {
+      "id": "swarm",
+      "order": 20,
+      "title": "The Swarm",
+      "line": "A sound in the orchard, like the trees are humming.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "barnAwake"
+          }
+        ]
+      },
+      "done": {
+        "flag": "swarm_hived"
+      },
+      "where": "orchard",
+      "fades": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          }
+        ]
+      },
+      "fadeText": "The swarm lifts off over the hill, and is gone. Somewhere a hollow tree just got lucky.",
+      "nudge": [
+        "\"They're looking for a home. What would a bee call home, if a person built it?\"",
+        "\"There's an empty hive box in the barn loft. Set it under them and shake.\""
+      ],
+      "hints": {
+        "orchard": "One apple limb hangs low and brown, and hums.",
+        "barn": "Up in the loft, behind the hay, a stack of empty boxes."
+      },
+      "steps": [
+        {
+          "t": "The humming limb",
+          "done": {
+            "flag": "swarm_seen"
+          }
+        },
+        {
+          "t": "A home for them",
+          "done": {
+            "any": [
+              {
+                "flag": "swarm_box"
+              },
+              {
+                "flag": "swarm_boxed"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Shake",
+          "done": {
+            "flag": "swarm_boxed"
+          }
+        },
+        {
+          "t": "Bring them home at dusk",
+          "done": {
+            "flag": "swarm_hived"
+          }
+        }
+      ],
+      "tag": "chains"
+    },
+    {
+      "id": "headgate",
+      "order": 30,
+      "title": "Our Turn at the Headgate",
+      "line": "The creek is full. The ditch is dry.",
+      "opens": {
+        "all": [
+          {
+            "phase": "High Summer"
+          },
+          {
+            "seen": "river"
+          }
+        ]
+      },
+      "done": {
+        "flag": "hg_done"
+      },
+      "where": "river",
+      "fades": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "hg_done"
+          }
+        ]
+      },
+      "fadeText": "The creek drops for the summer. The beavers keep their pond until spring.",
+      "nudge": [
+        "\"Water goes where it's let. Who else is building with it upstream?\"",
+        "\"There's a new dam on the river. Don't break it. Notch it, a hand's width.\""
+      ],
+      "hints": {
+        "land": "You can hear the creek running high. The ditch barely moves.",
+        "river": "Upstream, the river goes quiet and wide behind something new."
+      },
+      "steps": [
+        {
+          "t": "A dry ditch",
+          "done": {
+            "flag": "hg_low"
+          }
+        },
+        {
+          "t": "Upstream",
+          "done": {
+            "flag": "hg_seen"
+          }
+        },
+        {
+          "t": "A hand's width",
+          "done": {
+            "flag": "hg_notched"
+          }
+        },
+        {
+          "t": "Our turn",
+          "done": {
+            "flag": "hg_done"
+          }
+        }
+      ],
+      "tag": "chains"
+    },
+    {
+      "id": "chord",
+      "order": 60,
+      "title": "The Chord",
+      "line": "The fiddle has three strings. The tune keeps falling through.",
+      "opens": {
+        "phase": "Early Fall"
+      },
+      "done": {
+        "count": [
+          "chord_played",
+          ">=",
+          4
+        ]
+      },
+      "where": "kitchen",
+      "doneText": "The last note doesn't stop. It goes on under everything, the way it was going before you started.",
+      "nudge": [
+        "\"Strings were animals once. What did the butchery keep, salted, that wasn't meat?\"",
+        "\"A coil of dried gut in the salt barrel. Soften it in warm water, dry it taut, string it, and play where you worked.\""
+      ],
+      "hints": {
+        "kitchen": "On its peg, the fiddle has a gap where a string should be.",
+        "butchery": "Something coiled, deep in the salt."
+      },
+      "steps": [
+        {
+          "t": "Three strings",
+          "done": {
+            "flag": "chord_seen"
+          }
+        },
+        {
+          "t": "A string, the old way",
+          "done": {
+            "any": [
+              {
+                "flag": "chord_gut"
+              },
+              {
+                "flag": "chord_strung"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Soft, then taut",
+          "done": {
+            "flag": "chord_strung"
+          }
+        },
+        {
+          "t": "Play where you worked (four places)",
+          "done": {
+            "count": [
+              "chord_played",
+              ">=",
+              4
+            ]
+          }
+        }
+      ],
       "tag": "chains"
     }
   ],

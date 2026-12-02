@@ -1063,6 +1063,28 @@
         ],
         "take": [
           {
+            "if": {
+              "all": [
+                {
+                  "pz": "swarm"
+                },
+                {
+                  "notFlag": "swarm_box"
+                }
+              ]
+            },
+            "text": "Behind the hay: a stack of empty hive boxes, frames hung inside. You take one.",
+            "do": [
+              {
+                "give": "hive_box"
+              },
+              {
+                "set": "swarm_box"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
             "text": "Hay you don't need yet. Leave it."
           }
         ]

@@ -1466,6 +1466,187 @@
         "give": "humseed",
         "text": "Under the windfalls, a seed far too big for any apple. Somehow it's at your ear."
       }
+    },
+    {
+      "id": "swarm",
+      "name": "Humming Limb",
+      "rect": [
+        930,
+        300,
+        130,
+        150
+      ],
+      "if": {
+        "all": [
+          {
+            "pz": "swarm"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            995,
+            360,
+            40,
+            62
+          ],
+          "fill": "#6a4a20"
+        },
+        {
+          "ellipse": [
+            995,
+            330,
+            30,
+            22
+          ],
+          "fill": "#8a6a30"
+        },
+        {
+          "brush": "motes",
+          "x": 930,
+          "y": 300,
+          "w": 130,
+          "h": 150,
+          "n": 30
+        }
+      ],
+      "actions": {
+        "look": {
+          "text": "A beard of bees as long as your arm, hanging from an apple limb, humming. Under it, Bigu sits with her eyes closed, purring the same note.",
+          "do": [
+            {
+              "set": "swarm_seen"
+            },
+            {
+              "focus": "swarm"
+            }
+          ]
+        },
+        "listen": {
+          "text": "One note, thousands of wings. Bigu has found the harmony.",
+          "do": [
+            {
+              "set": "swarm_seen"
+            },
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "take": {
+          "text": "You reach in. They lift around you in a roar, not angry. A question. You back away slow, and they settle."
+        },
+        "use": [
+          {
+            "with": "hive_box",
+            "text": "You set the box under the limb, lid off, and give the branch one hard shake. The beard drops in a heavy, humming pour. Lid on, a gap at the door. By dusk the stragglers walk in on their own, fanning at the entrance.",
+            "do": [
+              {
+                "take": "hive_box"
+              },
+              {
+                "set": "swarm_boxed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "mark": "swarmAt"
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "text": "Too small, and they'd cook in it. They want a home, not a bucket."
+          },
+          {
+            "with": "ember_pot",
+            "text": "Smoke is for a hive you're opening. A swarm has no home yet to defend. It's already gentle."
+          },
+          {
+            "with": "*",
+            "text": "Not with that."
+          }
+        ],
+        "speak": {
+          "text": "\"Where are you going?\" The hum shifts a half-step. You wonder who asked first."
+        }
+      },
+      "tag": "chains"
+    },
+    {
+      "id": "swarm_box",
+      "name": "Box of Bees",
+      "rect": [
+        940,
+        470,
+        120,
+        80
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "swarm_boxed"
+          },
+          {
+            "notFlag": "swarm_moved"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            950,
+            480,
+            100,
+            60
+          ],
+          "fill": "#c8a060",
+          "r": 4
+        },
+        {
+          "rect": [
+            990,
+            530,
+            20,
+            6
+          ],
+          "fill": "#3a2414",
+          "r": 1
+        }
+      ],
+      "actions": {
+        "look": {
+          "text": "The box hums under the apple tree. Bees walk in and out of the gap, fanning."
+        },
+        "take": [
+          {
+            "if": {
+              "notElapsed": [
+                "swarmAt",
+                1
+              ]
+            },
+            "text": "Not while they're flying. Wait for dusk, when they're all home."
+          },
+          {
+            "text": "At dusk the box is quiet and heavy and warm. You lift it against your chest and walk slow.",
+            "do": [
+              {
+                "give": "hive_full"
+              },
+              {
+                "set": "swarm_moved"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "chains"
     }
   ],
   "exits": [

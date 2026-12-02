@@ -24,7 +24,7 @@ Q = {q['title']: q for q in cfg['quests']}
 # ---------------------------------------------------------------- nudges
 NUDGE = {  # [a clue, then plainer if you ask again]
   'The Thread': [
-    ["\"Warm milk, cold water. Where is the water always cold here?\"", "\"There's a spring-fed room off the barn.\""],
+    ["\"Warm milk, cold water. Where is the water always cold here?\"", "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""],
     ["\"Feed the land first. What does land eat?\"", "\"The compost yard. Uphill of the garden.\""],
     ["\"Something of theirs, waiting inside something finished.\"", "\"The old heap in the compost yard. Bring a bucket.\""],
     ["\"Hungry beds. You've got something dark and crumbly.\"", "\"Finished compost, on the garden beds.\""],

@@ -16,7 +16,7 @@ HAND = {"Y": "Yoshua's quick, slanting hand", "A": "Aja's round, looping hand", 
 # id, room, when it turns up, where you find it, who wrote it, the note, short clue for the Quest screen
 NOTES = [
   ("th1", "barn", {"marked": "milkedAt"}, "Under a stone in the empty feed tray, a scrap of paper", "Y",
-   "WARM MILK TURNS IN AN HOUR. COLD KEEPS. THE SPRING NEVER STOPS RUNNING.", "Warm milk turns. The spring never stops running."),
+   "WARM MILK TURNS. COLD KEEPS. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.", "Warm milk turns. The dairy trough runs cold all year."),
   ("th2", "dairy", {"flag": "milkChilling"}, "Folded into a jar lid on the cooler's ledge, a note", "A",
    "WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.", "What the goats don't eat, the pile does. Feed the land first."),
   ("th3", "compost", {"skill": "compost_ratio"}, "In the split handle of the old fork, a note", "Y",

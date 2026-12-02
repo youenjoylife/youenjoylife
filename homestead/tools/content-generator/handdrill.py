@@ -40,6 +40,7 @@ for rule in ring['actions']['make']:
         opts[0]['text'] = "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently."
         opts[0]['then'][0]['text'] = "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands."
         if {"take": "kindling"} not in opts[0]['then'][0]['do']: opts[0]['then'][0]['do'].insert(1, {"take": "kindling"})
+        if len(opts) < 2: continue  # fixes2 made it one way, done by hand
         opts[1]['text'] = "Spin it fast and light, to save your hands."
         opts[1]['then'][0]['text'] = "Warm dust, no coal. Speed isn't enough. The spindle has to bite: press down, all the way down."
         if len(opts) > 2:

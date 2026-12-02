@@ -124,7 +124,8 @@ H = {
  "fire": [
   clue("Something glints in the old ashes.", secretLeft="ashes"),
   clue("The log benches are worn smooth where someone watched the sunsets.", secretLeft="benches"),
-  "No matches anywhere. Just a ring of stones, a board and a stick.",
+  {"text": "No matches anywhere. Just a ring of stones, a board and a stick.", "if": {"notFlag": "fireMade"}},
+  {"text": "A fire you made yourself, in a ring of stones. Keep it fed, or carry embers home in the clay pot.", "if": {"flag": "fireMade"}},
  ],
  "build": [
   "A wall at shoulder height, waiting for the rest of its life.",

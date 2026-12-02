@@ -118,9 +118,11 @@ def mark_after_clock(o):
 bn = room('barn'); walk(bn, mark_after_clock); put(bn)
 dy = room('dairy')
 for u in hs(dy, 'cooler')['actions']['use']:
-    if u.get('with') == 'milk' and u.get('if') in ({"elapsed": ["milkedAt", 1]}, {"elapsed": ["milkedAt", 2]}):
-        u['if'] = {"elapsed": ["milkedAt", 2]}
-        u['text'] = "It sat warm too long, and it's turned. Milk wants the cold right after milking."
+    if u.get('with') == 'milk' and u.get('if') in ({"elapsed": ["milkedAt", 1]}, {"elapsed": ["milkedAt", 2]}, {"elapsed": ["milkedAt", 3]}):
+        # milk turns slowly, and raw milk that sours isn't waste: it clabbers (fixes2 adds the item)
+        u['if'] = {"elapsed": ["milkedAt", 3]}
+        u['text'] = "It sat warm too long, and it's soured. Raw milk doesn't rot when it sours: its own bacteria thicken it into clabber. Too late for the cream, but a start for cultured butter and wild cheese. Next time, into the cold right after milking."
+        u['do'] = [{"swap": ["milk", "pail"]}, {"give": "clabber"}, {"skill": "milking"}]
 put(dy)
 
 # ---------------------------------------------------------------- playtest round 2
@@ -223,7 +225,7 @@ save('deaths.json', dz)
 # the compost layer question is asked once; after you know the mix, you just build
 cy = room('compost'); bb = hs(cy, 'buildbay')
 mk = acts(bb, 'make')
-qi = next(i for i, r in enumerate(mk) if 'choice' in json.dumps(r.get('do', [])) and 'How much of each?' in json.dumps(r.get('do', [])))
+qi = next(i for i, r in enumerate(mk) if 'choice' in json.dumps(r.get('do', [])) and ('How much of each?' in json.dumps(r.get('do', [])) or '"hands": "compost"' in json.dumps(r.get('do', []))))
 good = mk[qi]['do'][0]['choice']['options'][0]['then']
 known = [dict(tag=TAG, **{"if": {"skill": "compost_ratio"}, "text": "", "do": [{"rules": good}]})]
 bb['actions']['make'] = mk[:qi] + known + mk[qi:]

@@ -43,7 +43,13 @@ REFLECT = [
   ({"act": 3}, "Your face, and behind it the sky, and for a moment you can't tell which one is in front."),
   (None, "Your own face looks back: sunburned, tired, a stranger you happen to know."),
 ]
-def reflect(rid, hid, verb='look'):
+# the dairy trough is indoors, under stone: no sky in it, and the milk comes first
+TROUGH = [
+  ({"act": 5}, "The water shows the low stone ceiling. You look for your face in it. The water is enough."),
+  ({"act": 3}, "Your face in the running water, and the water running through it, and for a moment you can't tell which one is moving."),
+  (None, "Your own face wavers in the running water: sunburned, tired, a stranger you happen to know."),
+]
+def reflect(rid, hid, verb='look', lines=REFLECT, unless=None):
     r = room(rid); h = next(x for x in r['hotspots'] if x['id'] == hid)
     a = h['actions'].get(verb, [])
     if isinstance(a, str): a = [{"text": a}]
@@ -55,9 +61,12 @@ def reflect(rid, hid, verb='look'):
         if isinstance(x, dict) and not x.get('if'):
             x.setdefault('do', [])
             if {"set": seen} not in x['do']: x['do'].append({"set": seen})
-    new = [dict({"tag": TAG, "text": t}, **({"if": {"all": [{"flag": seen}, c]}} if c else {"if": {"flag": seen}})) for c, t in REFLECT]
+    def cond(c):
+        cs = [{"flag": seen}] + ([c] if c else []) + ([unless] if unless else [])
+        return cs[0] if len(cs) == 1 else {"all": cs}
+    new = [{"tag": TAG, "text": t, "if": cond(c)} for c, t in lines]
     h['actions'][verb] = new + a
     put(r)
 reflect('land', 'pond')
-reflect('dairy', 'cooler')
+reflect('dairy', 'cooler', lines=TROUGH, unless={"notFlag": "milkChilling"})
 print('glimmers: 18 lines by act; reflections in the pond and the trough')

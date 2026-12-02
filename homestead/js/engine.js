@@ -290,7 +290,7 @@ function apply(k, v) {
     case 'take': arr(v).forEach(drop); break;
     case 'swap': drop(v[0]); give(v[1]); break;
     case 'swapIf': if (has(v[0])) { drop(v[0]); give(v[1]); } break;
-    case 'set': arr(v).forEach((f) => { S.flags[f] = true; }); break;
+    case 'set': arr(v).forEach((f) => { const was = S.flags[f]; S.flags[f] = true; if (!was && FIRST_SET[f]) Object.entries(FIRST_SET[f]).forEach(([m, d]) => meter(m, d)); }); break;
     case 'unset': arr(v).forEach((f) => { delete S.flags[f]; }); break;
     case 'inc': arr(v).forEach((n) => { S.counts[n] = (S.counts[n] || 0) + 1; }); break;
     case 'reset': arr(v).forEach((n) => { S.counts[n] = 0; }); break;
@@ -312,8 +312,17 @@ function apply(k, v) {
     }
     case 'shrink': G.S.returnRoom = G.S.room; if (typeof shrinkFlash === 'function') shrinkFlash(); enter(v); break;
     case 'sound': if (v === 'fiddle' && typeof playFiddle === 'function') playFiddle(); else if (typeof sfx === 'function') sfx(v); break;
-    case 'go': enter(v); break;
-    case 'choice': if (v.hands && handsOn()) G.ui.hands = { kind: v.hands, choice: v }; else G.ui.choice = v; break;
+    case 'go': if (v === 'circle' && !circleOpen()) break; enter(v); break; // the Circle waits for the frost
+    case 'choice': {
+      if (v.hands && handsOn()) { G.ui.hands = { kind: v.hands, choice: v }; break; }
+      const avail = (v.options || []).filter((o) => test(o.if));
+      if (avail.length === 1 && !v.always) { // a question with one answer isn't a question: it just happens
+        const o = avail[0];
+        if (o.text && o.echo !== false && o.text.length <= 70) say(`<i>${fill(o.text)}</i>`);
+        fire(o.then); break;
+      }
+      G.ui.choice = v; break;
+    }
     case 'hands': if (handsOn()) G.ui.hands = { kind: v }; break;
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
@@ -335,6 +344,9 @@ function apply(k, v) {
     default: console.warn('Unknown effect', k);
   }
 }
+// the first time some things happen, the house knows it (a lit stove is warmth, not only a skill)
+const FIRST_SET = { stoveLit: { warmth: 1 } };
+function circleOpen() { return phaseIndex() >= phases().length - 1 || !!(G.S && G.S.flags.frostCame); }
 function meter(m, d) {
   const def = cfg().meters[m];
   if (!def) return console.warn('Unknown meter', m);
@@ -510,8 +522,19 @@ function noticeMore() {
   say(`<span class="notice">You notice ${names.join(' and ')}.</span>`);
   G.ui.noticed = next.map((h) => h.id);
 }
+// a hotspot that is itself the thing you take (the ember pot) isn't still in the scene while you carry it
+function carriedAway(h) {
+  if (h.if) return false;
+  if (h._gives === undefined) {
+    const t = (h.actions || {}).take; const rules = Array.isArray(t) ? t : t && typeof t === 'object' ? [t] : [];
+    const g = []; rules.forEach((ru) => arr((ru && ru.do) || []).forEach((d) => { if (d && d.give) arr(d.give).forEach((x) => g.push(x)); }));
+    h._gives = g.find((x) => G.C.items.items[x] && item(x).name.toLowerCase() === String(h.name).toLowerCase()) || null;
+  }
+  return !!h._gives && has(h._gives);
+}
 function hotspots(r = room()) {
-  const list = paced(r, (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r)));
+  const list = paced(r, (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r) && !carriedAway(h)))
+    .map((h) => (/\{/.test(h.name) ? Object.assign({}, h, { name: fill(h.name) }) : h));
   if (r.id === G.S.room && pileItems(r.id).length) {
     list.push({ id: PILE_ID, name: 'Things you set down', rect: [1250, 880, 270, 130],
       art: [{ ellipse: [1385, 960, 120, 34], fill: '#8a6a48', opacity: 0.85 }, { ellipse: [1340, 935, 46, 30], fill: '#a8885a' }, { ellipse: [1420, 930, 40, 32], fill: '#7a5a3a' }] });
@@ -542,6 +565,7 @@ function exits(r = room()) { return (r.exits || []).filter((e) => test(e.show) &
 function enter(id) {
   const r = room(id);
   if (!r) return console.warn('Unknown room', id);
+  if (id === 'circle' && !circleOpen()) return;
   G.S.room = id;
   const first = !G.S.seen[id];
   G.S.seen[id] = (G.S.seen[id] || 0) + 1;
@@ -645,7 +669,11 @@ async function runHands() {
   }
   finish();
 }
+// a big moment: a question, a vision, a pause, someone arriving, a change in who you are, or a long passage
+function bigEvent(ev) { const s = JSON.stringify(ev.do || ''); return /"(choice|vision|pause|act|companion|nameFriend|go)"/.test(s) || (ev.text || '').length >= 160; }
+const OPINION = /make of it|would you call it|who were they/i;
 function checkEvents() {
+  const S = G.S; const step = S.counts.steps || 0;
   for (const ev of cfg().events || []) {
     if (G.ui.choice || G.ui.overlay || G.ui.hands) break; // one question at a time; the rest wait for the next step
     G.S.fired = G.S.fired || {};
@@ -653,9 +681,21 @@ function checkEvents() {
     if (ev.room && ev.room !== G.S.room) continue;
     if (G.S.flags.friendAway && /\{friend\}/i.test(ev.text || '') && !JSON.stringify(ev.if || '').includes('friendAway')) continue; // they're in town; it waits
     if (!test(ev.if)) continue;
+    // things found in a place show at once (you might not come back soon); letters, visitors and questions wait their turn
+    const big = !ev.room && bigEvent(ev);
+    if (!ev.room && G.seasonTurned) continue; // the season turning is enough for one step; the rest comes next
+    if (big && G.bigThisStep) continue; // something big already happened this step; this one waits
+    const ask = JSON.stringify(ev.do || '').match(/"prompt":\s*"((?:[^"\\]|\\.)*)"/);
+    if (ask) {
+      if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 3) continue; // questions don't come back to back
+      const lastOp = S.marks.lastOpinion !== undefined ? S.marks.lastOpinion : -99;
+      if (OPINION.test(ask[1]) && (step - (S.counts.lastOpinion !== undefined ? S.counts.lastOpinion : -99) < 8 || (S.tick || 0) - lastOp < 2)) continue; // and opinions are asked rarely
+    }
     G.S.fired[ev.id] = true;
     if (ev.text) say(ev.text);
     run(ev.do);
+    if (ask && G.ui.choice) { S.counts.lastAsk = step; if (OPINION.test(ask[1])) { S.counts.lastOpinion = step; S.marks.lastOpinion = S.tick || 0; } }
+    if (big) G.bigThisStep = true;
     if (ev.text && !ev.room && !ev.quiet) break; // letters and visitors come one at a time; things found in a place show at once
   }
 }
@@ -664,6 +704,8 @@ function checkEvents() {
    A puzzle the year has moved past fades without blame. */
 function puzzleList() { return (cfg().puzzles || []).slice().sort((a, b) => (a.order || 50) - (b.order || 50)); }
 function openPuzzles() { const pz = G.S.pz || {}; return puzzleList().filter((p) => pz[p.id] === 'open'); }
+// waiting: on time (its own waiting test), or every step done and only the world left to answer
+function pzWaiting(p) { if (p.waiting && test(p.waiting)) return true; const st = (p.steps || []).filter((x) => x.done); return st.length > 0 && st.every((x) => test(x.done)) && !test(p.done); }
 function reachable(rid) {
   if (!rid || G.S.seen[rid]) return true;
   return Object.keys(G.S.seen).some((id) => { const r = G.C.rooms[id]; return r && (r.exits || []).some((e) => e.to === rid && test(e.show) && exitKnown(e, r)); });
@@ -686,8 +728,8 @@ function puzzleTick() {
     }
   }
   for (const p of puzzleList()) if (!S.pz[p.id] && p.opens && test(p.done) && test(p.opens)) S.pz[p.id] = 'done'; // already solved along the way
-  // a steady few: one opens at a time, a little apart, and only where you can get to; a puzzle you're only waiting on doesn't take a place
-  const busy = openPuzzles().filter((p) => !(p.waiting && test(p.waiting))).length;
+  // a steady few: one opens at a time, a little apart, and only where you can get to; never more than the cap at once
+  const busy = openPuzzles().length;
   if (busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) {
     const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
     if (next) {
@@ -697,7 +739,15 @@ function puzzleTick() {
     }
   }
   if (S.focus && (S.pz[S.focus] !== 'open' || !focusPuzzle())) S.focus = null; // a puzzle that left the game (old saves) lets go too
-  if (!S.focus && openPuzzles().length) { const f = openPuzzles()[0]; S.focus = f.id; say(`<span class="calling">Your mind turns to <b>${fill(f.title)}</b>.</span>`); }
+  // when the one on your mind is only waiting now, your mind is free for another (once, as it starts waiting)
+  const fp = focusPuzzle();
+  if (fp && pzWaiting(fp) && !ticks[fp.id + ':waitfree']) {
+    ticks[fp.id + ':waitfree'] = 1;
+    const other = openPuzzles().find((p) => p !== fp && !pzWaiting(p));
+    if (other) { S.focus = other.id; say(`<span class="calling">${fill(fp.title)} is in the world's hands now. Your mind turns to <b>${fill(other.title)}</b>.</span>`); }
+  }
+  if (fp && !pzWaiting(fp)) delete ticks[fp.id + ':waitfree'];
+  if (!S.focus && openPuzzles().length) { const f = openPuzzles().find((p) => !pzWaiting(p)) || openPuzzles()[0]; S.focus = f.id; say(`<span class="calling">Your mind turns to <b>${fill(f.title)}</b>.</span>`); }
 }
 // what the puzzle on your mind is waiting on next, in a few words
 function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) => test(x.show) && !test(x.done)); return st ? fill(st.t) : ''; }
@@ -713,12 +763,17 @@ function finish() {
   if (G.S && G.S.flags.askName && !G.S.friend && !G.ui.overlay) G.ui.overlay = { kind: 'name' }; // someone is still at the gate, waiting to be named
   if (G.S && !G.ui.overlay && !G.ui.choice && G.paceTick) noticeMore();
   G.paceTick = false;
+  if (G.S && G.out.length) G.S.counts.steps = (G.S.counts.steps || 0) + 1;
+  if (G.ui.overlay || G.ui.choice) G.bigThisStep = true; // the step itself brought a big moment
+  const season0 = G.S ? G.S.season : 0;
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
+  G.seasonTurned = !!(G.S && G.S.season !== season0);
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
+  G.bigThisStep = false; G.seasonTurned = false;
   render();
   if (G.ui.hands && typeof runHands === 'function') runHands();
 }
@@ -761,9 +816,16 @@ function goVia(h) {
     if (!exitKnown(e, r)) { G.S.found = G.S.found || {}; G.S.found[r.id + '>' + e.to] = true; }
     return actExit(e.to);
   }
+  // a thing named for a way you already know (the gatepost for "The gate") walks you there
+  const named = knownExits(r).find((x) => {
+    if ((x.via || []).length) return false;
+    const w = plainName(x.label).replace(/^(down to the|down to|the)\s+/i, '').toLowerCase();
+    return w && new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i').test(fill(h.name));
+  });
+  if (named) return actExit(named.to);
   begin();
   const ways = knownExits(r).map((x) => x.label.toLowerCase());
-  say(`You can't go through the ${h.name.toLowerCase()}. ${ways.length ? `<span class="dim">From here: ${ways.join(', ')}.</span>` : ''}`);
+  say(`You can't go through ${ref(h.name)}. ${ways.length ? `<span class="dim">From here: ${ways.join(', ')}.</span>` : ''}`);
   finish();
 }
 function actItem(id) {

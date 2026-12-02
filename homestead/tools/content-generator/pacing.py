@@ -82,7 +82,7 @@ ci = json.load(open(os.path.join(C, 'rooms', 'circle.json')))
 light = next(h for h in ci['hotspots'] if h['id'] == 'light')
 light['name'] = "The Fold"
 light['actions']['look'] = {"text": "Not light, exactly. A place where the air is folded, shimmering like heat, like the inside of a soap bubble. Deep in it, every place you tended, small and bright, each inside the next. And shapes that might be a tall man, a woman, a small girl. Or might only be the shimmer.", "do": [{"skill": ["page_door", "page_everywhere"]}]}
-PROMPT = "Everything you learned this year was the code. The door has been here the whole time. What do you do?"
+PROMPT = "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?"
 for verb in ('stay', 'open'):
     rules = light['actions'][verb]
     for rule in (rules if isinstance(rules, list) else [rules]):
@@ -103,7 +103,7 @@ th['text'] = ["The circle turns inside out.",
               "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
               "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
               "Every hand that ever helped, or the memory of them.",
-              "And then nothing you have words for."]
+              "And then something far beyond words."]
 th.pop('final', None)
 save('config.json', cfg)
 print('pacing: the white-light ending')

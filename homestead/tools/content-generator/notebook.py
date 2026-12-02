@@ -10,7 +10,7 @@ C = os.path.join(os.path.dirname(__file__), '..', '..', 'content')
 def path(rid): return os.path.join(C, 'rooms', rid + '.json')
 TAG = 'notebook'
 FIRST = ("And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: "
-         "<b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> "
+         "<b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. LOVE, AMIYA.</b> "
          "<span class=\"dim\">(You can open it any time with the Notebook button.)</span>")
 
 g = json.load(open(path('gate')))
@@ -19,7 +19,7 @@ rules = [r for r in m['actions']['open'] if not (isinstance(r, dict) and r.get('
 for r in rules:
     if r.get('if', {}).get('flag') == 'gotLetter':
         continue
-    if 'TO WHOEVER COMES NEXT' in r.get('text', '') and FIRST not in r['text']:
+    if 'TO WHOEVER COMES NEXT' in r.get('text', '') and 'THIS IS YOUR NOTEBOOK' not in r['text']:
         r['text'] = r['text'] + ' ' + FIRST
     if {"set": "hasNotebook"} not in r.get('do', []):
         r.setdefault('do', []).append({"set": "hasNotebook"})
@@ -31,7 +31,7 @@ json.dump(g, open(path('gate'), 'w'), indent=2, ensure_ascii=False); open(path('
 cfg = json.load(open(os.path.join(C, 'config.json')))
 cfg['events'] = [e for e in cfg['events'] if e.get('tag') != TAG] + [
   {"id": "notebookTable", "tag": TAG, "room": "kitchen", "if": {"notFlag": "hasNotebook"},
-   "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
+   "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. LOVE, AMIYA.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
    "do": [{"set": "hasNotebook"}]}]
 json.dump(cfg, open(os.path.join(C, 'config.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'config.json'), 'a').write('\n')
 print('notebook: in the mailbox, or on the kitchen table')

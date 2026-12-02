@@ -667,8 +667,32 @@ function lifeLayer(r) {
     if (amb.includes('fire')) html += '<i class="lf fireglow"></i>';
     if (amb.includes('aura') || (G.S.act || 1) >= 4) for (let i = 0; i < 10; i++) html += `<i class="lf spark" style="left:${(rnd() * 100).toFixed(1)}%;top:${(rnd() * 90).toFixed(1)}%;--d:${(3 + rnd() * 4).toFixed(1)}s;--dl:-${(rnd() * 7).toFixed(1)}s"></i>`;
   }
+  if (!r.micro) html += perception(r, rnd);
   if (!r.micro) html += motion(r, rnd, sky, amb);
   el.innerHTML = html;
+}
+/* As you change, so does what you see: Amiya's crayon turns up in the scenes, and the
+   world begins to shimmer at the edges. Cheap layers; lighter mode drops the shimmer. */
+const CRAYON = [
+  (c) => `<path d="M20 50 q0 -40 30 -40 q30 0 30 40 v30 h-60 z" fill="none" stroke="${c}" stroke-width="4"/><circle cx="66" cy="58" r="3" fill="${c}"/>`,
+  (c) => `<path d="M50 50 m-4 0 a4 4 0 1 1 8 0 a8 8 0 1 1 -16 0 a12 12 0 1 1 24 0 a16 16 0 1 1 -32 0 a20 20 0 1 1 40 0" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+  (c) => `<circle cx="50" cy="50" r="16" fill="none" stroke="${c}" stroke-width="4"/>${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = i * Math.PI / 4; return `<path d="M${50 + Math.cos(a) * 24} ${50 + Math.sin(a) * 24} L${50 + Math.cos(a) * 36} ${50 + Math.sin(a) * 36}" stroke="${c}" stroke-width="3.5"/>`; }).join('')}`,
+  (c) => `<path d="M20 50 q30 -30 60 0 q-30 30 -60 0 z" fill="none" stroke="${c}" stroke-width="3.5"/><circle cx="50" cy="50" r="8" fill="${c}"/>`,
+  (c) => `<path d="M25 80 l10 -30 l10 30 M35 50 v-16 M27 40 h16 M35 28 m-6 0 a6 6 0 1 1 12 0 a6 6 0 1 1 -12 0 M58 80 l8 -24 l8 24 M66 56 v-12 M60 48 h12 M66 38 m-5 0 a5 5 0 1 1 10 0 a5 5 0 1 1 -10 0 M43 42 h17" fill="none" stroke="${c}" stroke-width="3"/>`,
+  (c) => `<path d="M50 18 l8 22 h24 l-19 14 l7 23 l-20 -14 l-20 14 l7 -23 l-19 -14 h24 z" fill="none" stroke="${c}" stroke-width="3.5"/>`,
+];
+function perception(r, rnd) {
+  const act = G.S.act || 1; let o = '';
+  if (act >= 2) {
+    const cols = ['#d94a3a', '#e8902a', '#8a4ac8', '#3a9a5a', '#3a6ad0', '#e05aa0'];
+    const n = Math.min(4, act - 1);
+    for (let i = 0; i < n; i++) {
+      const x = 8 + rnd() * 80, y = 12 + rnd() * 62, sz = 5 + rnd() * 4, c = cols[Math.floor(rnd() * cols.length)], k = Math.floor(rnd() * CRAYON.length);
+      o += `<i class="lf crayon" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;width:${sz.toFixed(1)}%;--dl:-${(rnd() * 8).toFixed(1)}s"><svg viewBox="0 0 100 100" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${CRAYON[k](c)}</svg></i>`;
+    }
+  }
+  if (act >= 3) o += `<i class="lf veil a${Math.min(act, 5)}"></i>`;
+  return o;
 }
 // Simple movement over the painting: birds, butterflies, swaying grass, ripples, smoke, embers.
 function motion(r, rnd, sky, amb) {
@@ -829,7 +853,7 @@ function renderOverlay() {
       hero += first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
     }
     const rest = thread ? open : open.slice(1);
-    ov.innerHTML = `<div class="sheet"><h2>The Quest</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
+    ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(phaseName())}. Choices you make here echo all the way to First Frost.</p>${hero}
       ${rest.length ? `<details class="quest-more"><summary>Also on the homestead (${rest.length})</summary><ol class="quest">${rest.map(item).join('')}</ol></details>` : ''}
       ${done.length ? `<details class="quest-more"><summary>Done (${done.length})</summary><ol class="quest">${done.map(item).join('')}</ol></details>` : ''}
       <div class="row"><button class="big" data-close>Close</button></div></div>`;
@@ -843,6 +867,7 @@ function renderOverlay() {
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
       <button class="big" id="b-stop">Stop for now</button>
+      <p class="care">If any of this stirs something heavy, you don't have to carry it alone. In the US, call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time. Elsewhere, findahelpline.com.</p>
       <button class="big ghost" id="b-outside">Go-outside prompts: ${outsideOn() ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
       <button class="big ghost" id="b-typed">Text pace: ${PACE_NAMES[TYPE.pace] || 'gentle'}</button>
@@ -853,6 +878,10 @@ function renderOverlay() {
     const t = o.id === 'break' ? (o.stopping ? c.outsideStop : c.outsideBreak) : (c.outside || []).find((x) => x.id === o.id);
     ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
       <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">${o.id === 'break' ? 'Go outside' : "I'll go try it"}</button>${o.stopping ? '<button class="big ghost" id="b-go-out" data-oid="break">Just stop for now</button>' : '<button class="big ghost" data-close>Not now</button>'}</div></div>`;
+  } else if (o.kind === 'vision') {
+    const V = (c.visions || {})[o.id] || { steps: [] }; const st = o.step || 0; const last = st >= V.steps.length - 1;
+    ov.innerHTML = `<div class="vision-screen pal-${esc(V.palette || 'fold')}" role="dialog" aria-label="A vision"><div class="vz-field" aria-hidden="true"><i class="vz-a"></i><i class="vz-b"></i><i class="vz-c"></i></div>
+      <div class="vz-body"><p class="vz-x" style="--k:${st}">${fill(V.steps[st] || '')}</p><button class="vz-btn" id="${last ? 'b-vision-end' : 'b-vision-next'}">${last ? esc(V.back || 'Come back') : '…'}</button></div></div>`;
   } else if (o.kind === 'portal') {
     const P = c.portal || []; const st = o.step || 0;
     let body = `<p class="pt-x">${fill(P[st] || '')}</p>`;
@@ -949,6 +978,8 @@ function wire() {
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
     if (id === 'b-full') return setFull(!HUD.full);
+    if (id === 'b-vision-next') { G.ui.overlay.step = (G.ui.overlay.step || 0) + 1; return renderOverlay(); }
+    if (id === 'b-vision-end') { G.ui.overlay = null; return render(); }
     if (id === 'b-portal-next') { G.ui.overlay.step = (G.ui.overlay.step || 0) + 1; return renderOverlay(); }
     if (id === 'b-portal-back') {
       const dz = G.C.deaths[G.ui.overlay.id] || {};

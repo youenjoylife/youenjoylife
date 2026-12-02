@@ -768,3 +768,36 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 @keyframes ptpulse { 0%, 100% { opacity: .7; transform: translate(-50%, -50%) scale(.9); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
 @keyframes pttunnel { from { filter: hue-rotate(0deg); } to { filter: hue-rotate(40deg); } }
 @media (prefers-reduced-motion: reduce) { #overlay .portal-screen *, #overlay .portal-screen { animation: none !important; opacity: 1 !important; } }
+/* ---------- visions: the world briefly showing what it is ---------- */
+#overlay .vision-screen { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; overflow: hidden; background: #120c18; animation: wfade 2.2s ease forwards; }
+#overlay .vision-screen .vz-field { position: absolute; inset: -25%; }
+#overlay .vision-screen .vz-field i { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; }
+#overlay .vision-screen .vz-a { background: conic-gradient(from 0deg, var(--v1), var(--v2), var(--v3), var(--v1)); filter: blur(60px); opacity: .85; animation: vzspin 26s linear infinite; }
+#overlay .vision-screen .vz-b { background: repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0) 0 22px, var(--v4) 23px 25px, rgba(255,255,255,0) 26px 48px); opacity: .22; animation: vzpulse 9s ease-in-out infinite; }
+#overlay .vision-screen .vz-c { background: radial-gradient(circle at 50% 50%, var(--v4), rgba(0,0,0,0) 45%); opacity: .55; animation: vzbreathe 7s ease-in-out infinite; }
+#overlay .vision-screen .vz-body { position: relative; max-width: 34ch; }
+#overlay .vision-screen .vz-x { font: clamp(19px, 2.6vw, 26px)/1.55 var(--font-display); color: #fff8ec; text-shadow: 0 0 18px rgba(0,0,0,.55), 0 0 2px rgba(0,0,0,.6); margin: 0 0 26px; opacity: 0; animation: wlast 2.4s ease .6s forwards; }
+#overlay .vision-screen .vz-btn { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.4); color: #fff8ec; border-radius: 999px; padding: 9px 22px; font: inherit; opacity: 0; animation: wlast 1.5s ease 2.8s forwards; }
+#overlay .vision-screen.pal-ember { --v1: #ff7a2a; --v2: #c0204a; --v3: #ffd25a; --v4: #ffb070; background: #1a0806; }
+#overlay .vision-screen.pal-milk { --v1: #f4ead8; --v2: #c8d8f0; --v3: #f0c8d8; --v4: #ffffff; background: #2a2630; }
+#overlay .vision-screen.pal-loam { --v1: #6a8a2a; --v2: #8a4ac8; --v3: #d0a040; --v4: #b8f070; background: #120e08; }
+#overlay .vision-screen.pal-storm { --v1: #6a7a9a; --v2: #e8f0ff; --v3: #3a4a6a; --v4: #ffffff; background: #0e1218; }
+#overlay .vision-screen.pal-blood { --v1: #8a1a2a; --v2: #e8a070; --v3: #4a2a5a; --v4: #ffd8b0; background: #140808; }
+#overlay .vision-screen.pal-dusk { --v1: #d07a3a; --v2: #5a3a8a; --v3: #2a4a6a; --v4: #ffd890; background: #0c0a14; }
+#overlay .vision-screen.pal-fold { --v1: #ffd6f5; --v2: #c8f0ff; --v3: #fff3c4; --v4: #ffffff; background: #2a2440; }
+@keyframes vzspin { to { transform: rotate(360deg) scale(1.1); } }
+@keyframes vzpulse { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.15); } }
+@keyframes vzbreathe { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: .75; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { #overlay .vision-screen *, #overlay .vision-screen { animation: none !important; opacity: 1 !important; } }
+
+/* ---------- perception: Amiya's crayon in the world, and the shimmer ---------- */
+#life .crayon { position: absolute; aspect-ratio: 1; opacity: 0; animation: crayonin 2.5s ease 1.2s forwards, crayonwob 7s ease-in-out infinite; animation-delay: 1.2s, var(--dl); }
+#life .crayon svg { width: 100%; height: 100%; display: block; opacity: .78; }
+@keyframes crayonin { to { opacity: 1; } }
+@keyframes crayonwob { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-3px); } }
+#life .veil { inset: 0; mix-blend-mode: soft-light; background: conic-gradient(from 0deg at 50% 50%, #ffd6f5, #c8f0ff, #fff3c4, #d4ffe0, #e8d4ff, #ffd6f5); filter: blur(50px); opacity: .18; animation: vzspin 60s linear infinite; }
+#life .veil.a4 { opacity: .3; animation-duration: 40s; }
+#life .veil.a5 { opacity: .42; animation-duration: 28s; }
+#game.lowfx #life .veil { display: none; }
+@media (prefers-reduced-motion: reduce) { #life .crayon, #life .veil { animation: none; opacity: .6; } }
+.sheet .care { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin: 6px 4px 0; text-align: center; }

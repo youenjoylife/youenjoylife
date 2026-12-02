@@ -147,8 +147,9 @@ cfg = load('config.json')
 REPL = {
   "<b>Use one thing on another:</b>": "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on someone to share it.",
   "<b>Your pack holds": "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
-  "<b>The Season Clock</b>": "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
-  "<b>The Quest</b>": "<b>The Quest</b> button shows what the season asks and the notes the family left. What you decide changes what happens.",
+  "<b>The Season Clock</b>": "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Thread says, as a clue, what the season asks. The year ends at the first frost.",
+  "<b>The Quest</b>": "<b>The Thread</b> shows what the season asks and the notes the family left. What you decide changes what happens.",
+  "<b>The Thread</b>": "<b>The Thread</b> shows what the season asks and the notes the family left. What you decide changes what happens.",
   "<b>Speak to your best friend</b>": "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Speak to whoever's working beside you; they notice things.",
 }
 cfg['help'] = [next((v for k, v in REPL.items() if h.startswith(k)), h) for h in cfg['help']]

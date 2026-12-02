@@ -1087,6 +1087,84 @@
       "stroke": "#c87a40",
       "width": 2,
       "tag": "chains_d"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        80,
+        610,
+        230,
+        40
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#c8b07a",
+      "if": {
+        "flag": "wood_stacked"
+      },
+      "tag": "chains_e"
+    },
+    {
+      "ellipse": [
+        1140,
+        538,
+        40,
+        12
+      ],
+      "fill": "#9a948a",
+      "if": {
+        "any": [
+          {
+            "pz": "crows"
+          },
+          {
+            "flag": "crow_done"
+          }
+        ]
+      },
+      "tag": "chains_e"
+    },
+    {
+      "ellipse": [
+        1140,
+        534,
+        34,
+        8
+      ],
+      "fill": "#b4aea2",
+      "noEdge": true,
+      "if": {
+        "any": [
+          {
+            "pz": "crows"
+          },
+          {
+            "flag": "crow_done"
+          }
+        ]
+      },
+      "tag": "chains_e"
+    },
+    {
+      "brush": "cat",
+      "x": 170,
+      "y": 955,
+      "s": 0.6,
+      "color": "#8a8a90",
+      "if": {
+        "all": [
+          {
+            "pz": "bigu"
+          },
+          {
+            "flag": "bigu_3"
+          },
+          {
+            "notFlag": "bigu_done"
+          }
+        ]
+      },
+      "tag": "chains_f"
     }
   ],
   "hotspots": [
@@ -1193,6 +1271,40 @@
           }
         ],
         "use": [
+          {
+            "with": "hide",
+            "if": {
+              "flag": "hide_stiff"
+            },
+            "text": "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river.",
+            "do": [
+              {
+                "set": "hide_soaked"
+              },
+              {
+                "unset": "hide_stiff"
+              },
+              {
+                "mark": "hideAt"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "with": "claypot_fired",
+            "text": "You dip it full and hold it up. Not a drop through. Water in a piece of the hill, in your hands.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "chains_f"
+          },
           {
             "with": "pump_leather",
             "text": "You drop the leather in. Overnight it drinks, darkens, and swells soft.",
@@ -1488,6 +1600,28 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "pz": "bigu"
+                },
+                {
+                  "flag": "bigu_2"
+                },
+                {
+                  "notFlag": "bigu_3"
+                }
+              ]
+            },
+            "text": "Bigu on top of the woodpile, eyes half closed. She looks at you once, a long look, and drops down the far side, toward the pond.",
+            "do": [
+              {
+                "set": "bigu_3"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
             "text": "Split, stacked on rails, covered, open to the wind. A plank: THE MOST PRODUCTIVE THING YOU CAN DO IN WINTER IS REST.",
             "do": [
               {
@@ -1500,6 +1634,42 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "wood_stacked"
+                },
+                {
+                  "flag": "wood_thud"
+                },
+                {
+                  "notFlag": "wood_knock"
+                }
+              ]
+            },
+            "text": "You knock a piece from the old stack against one of yours. Theirs rings clean and hollow, like a bell. Yours thuds, like a boot. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
+            "do": [
+              {
+                "set": "wood_knock"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You split green wood for a winter you won't see.",
+                  "thread": "woodpile"
+                }
+              }
+            ],
+            "tag": "chains_e"
+          },
           {
             "if": {
               "has": "dry_wood"
@@ -1563,8 +1733,40 @@
               "clock": 1
             }
           ]
-        }
-      }
+        },
+        "use": [
+          {
+            "with": "wet_wood",
+            "if": {
+              "pz": "woodpile"
+            },
+            "text": "Whole rounds keep their water locked behind the bark. Split them first, so it has somewhere to go.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "wood_quarters",
+            "text": "Not on the old stack: that's dry, and yours would wet it. Beside it, on the empty rails. You lay them bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_e"
+          }
+        ]
+      },
+      "_verbs_chains_e": [
+        "use"
+      ]
     },
     {
       "id": "kindlingbox",
@@ -1625,7 +1827,33 @@
         70
       ],
       "actions": {
-        "look": "Pine rounds downed in the spring wind, weeping sap. Not ready to burn this year.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "woodpile"
+                },
+                {
+                  "notFlag": "wood_split"
+                }
+              ]
+            },
+            "text": "Rounds downed in the spring wind. Sap beads on the cut ends like sweat. You knock two together: a dull, wet thud.",
+            "do": [
+              {
+                "set": "wood_seen"
+              },
+              {
+                "focus": "woodpile"
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "text": "Pine rounds downed in the spring wind, weeping sap. Not ready to burn this year."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -1640,6 +1868,39 @@
                 "give": "wet_wood"
               }
             ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "Split already. Now it needs the air.",
+            "tag": "chains_e"
+          },
+          {
+            "if": {
+              "pz": "woodpile"
+            },
+            "text": "You stand a round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.",
+            "do": [
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": [
+                  "wood_split",
+                  "wood_seen"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "woodpile"
+              }
+            ],
+            "tag": "chains_e"
           }
         ]
       },
@@ -1671,6 +1932,9 @@
           ],
           "fill": "#c8a070"
         }
+      ],
+      "_verbs_chains_e": [
+        "make"
       ]
     },
     {
@@ -1694,8 +1958,18 @@
             "text": "Gold in patches. The goats are in the barn."
           }
         ],
-        "speak": "Juniper looks up, chewing, and finds you uninteresting."
-      }
+        "speak": "Juniper looks up, chewing, and finds you uninteresting.",
+        "use": [
+          {
+            "with": "wood_quarters",
+            "text": "On the ground it would drink the ground. Off the ground, on rails.",
+            "tag": "chains_e"
+          }
+        ]
+      },
+      "_verbs_chains_e": [
+        "use"
+      ]
     },
     {
       "id": "ditchbank",
@@ -1828,6 +2102,32 @@
           },
           {
             "text": "A small cob house, the color of the hillside, under a shaggy living roof."
+          }
+        ],
+        "use": [
+          {
+            "with": "wood_quarters",
+            "text": "Against the north wall, in the shade, out of the wind? Wood dries in sun and moving air.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "radio_wire",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "Up the woodpile to the eave. You run the wire along the ridge to the chimney, tie it off, and drop the end down through the kitchen window to the screw marked ANT. The whole house is listening now.",
+            "do": [
+              {
+                "take": "radio_wire"
+              },
+              {
+                "set": "radio_ant"
+              },
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
           }
         ],
         "open": [
@@ -2135,36 +2435,12 @@
             "text": "You can't reach the chimney cap from here. You'd have to see what's up there first.",
             "tag": "chains_a"
           }
-        ],
-        "use": [
-          {
-            "with": "radio_wire",
-            "if": {
-              "pz": "radio"
-            },
-            "text": "Up the woodpile to the eave. You run the wire along the ridge to the chimney, tie it off, and drop the end down through the kitchen window to the screw marked ANT. The whole house is listening now.",
-            "do": [
-              {
-                "take": "radio_wire"
-              },
-              {
-                "set": "radio_ant"
-              },
-              {
-                "focus": "radio"
-              }
-            ],
-            "tag": "chains_d"
-          }
         ]
       },
       "_verbs_chains_a": [
         "open",
         "make",
         "take"
-      ],
-      "_verbs_chains_d": [
-        "use"
       ]
     },
     {
@@ -2259,6 +2535,23 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "flag": "duck_lace"
+                },
+                {
+                  "notFlag": "duck_called"
+                }
+              ]
+            },
+            "text": "You try to carry a duck. The duck has opinions. Ducks are walked, not carried.",
+            "tag": "chains_e"
+          },
+          {
+            "if": {
               "notFlag": "duckEggs"
             },
             "text": "Four eggs in the reeds, a little larger than a hen's. More fat and protein; better for baking. Collect early, or they hide them.",
@@ -2290,7 +2583,36 @@
             ]
           }
         ],
-        "speak": "They answer all at once, then get back to business."
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "flag": "duck_lace"
+                },
+                {
+                  "notFlag": "duck_called"
+                }
+              ]
+            },
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They follow you to the garden gate at first light like it was their idea.",
+            "do": [
+              {
+                "set": "duck_called"
+              },
+              {
+                "focus": "ducks"
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "text": "They answer all at once, then get back to business."
+          }
+        ]
       }
     },
     {
@@ -3040,6 +3362,695 @@
         "listen": "Wind in the grass, going around the ring, as if it knew the way."
       },
       "tag": "chains_d"
+    },
+    {
+      "id": "wood_stack",
+      "name": "Your Green Stack",
+      "rect": [
+        70,
+        600,
+        250,
+        60
+      ],
+      "if": {
+        "flag": "wood_stacked"
+      },
+      "actions": {
+        "look": "Your split pine, bark up on the rails, pale ends to the wind. It smells like a forest drying.",
+        "take": [
+          {
+            "if": {
+              "notFlag": "wood_knock"
+            },
+            "text": "You knock two of your pieces together. A dull thud. Still wet inside. Wait. What does the old stack say?",
+            "do": [
+              {
+                "set": "wood_thud"
+              },
+              {
+                "focus": "woodpile"
+              }
+            ]
+          },
+          {
+            "text": "Leave it. It isn't yours to burn. It's next winter's."
+          }
+        ],
+        "speak": "\"Take your time.\" It will."
+      },
+      "tag": "chains_e"
+    },
+    {
+      "id": "crow_stone",
+      "name": "Flat Stone by the Post",
+      "rect": [
+        1095,
+        515,
+        90,
+        45
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "crows"
+          },
+          {
+            "flag": "crow_done"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "crow_done"
+            },
+            "text": "Swept clean. The white-feathered crow sits on the post and doesn't need anything from you now."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "notElapsed": [
+                    "crow_at",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your offering sits there. The crows are watching it from the cottonwood, and you. Come back later."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "count": [
+                    "crow_gifts",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "On the stone: a brass button with an anchor on it, polished by a beak. The food is gone.",
+            "do": [
+              {
+                "unset": "crow_left"
+              },
+              {
+                "inc": "crow_gifts"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "count": [
+                    "crow_gifts",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "On the stone: a twig, stripped and bent into the shape of a key. It doesn't open anything. Probably.",
+            "do": [
+              {
+                "unset": "crow_left"
+              },
+              {
+                "inc": "crow_gifts"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "count": [
+                    "crow_gifts",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "On the stone: a blue glass bead, the blue of the sky right after rain.",
+            "do": [
+              {
+                "unset": "crow_left"
+              },
+              {
+                "inc": "crow_gifts"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "count": [
+                    "crow_gifts",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "On the stone, where the food was: a stub of blue crayon, worn to a nub, the paper peeled. It's Amiya's blue, the blue of every sky in her drawings. The white-feathered crow bobs twice, and flies.",
+            "do": [
+              {
+                "give": "crow_crayon"
+              },
+              {
+                "unset": "crow_left"
+              },
+              {
+                "set": "crow_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "The crows brought you Amiya's blue crayon.",
+                  "thread": "crows"
+                }
+              }
+            ]
+          },
+          {
+            "text": "A flat stone at the foot of the crow post, swept clean. The white-feathered one watches you look at it.",
+            "do": [
+              {
+                "focus": "crows"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "flag": "crow_left"
+            },
+            "text": "Something's already there for them. Let them come."
+          },
+          {
+            "with": "meat",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "meat"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "corn",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "corn"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "berries"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "washed_eggs",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "washed_eggs"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "bread",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "if": {
+              "notFlag": "crow_left"
+            },
+            "text": "They want something to eat. Not that."
+          }
+        ],
+        "take": "It's their table now. You leave it.",
+        "speak": {
+          "text": "You say thank you, out loud, to a stone. The crow on the post answers with the sound of a gate opening."
+        }
+      },
+      "tag": "chains_e"
+    },
+    {
+      "id": "bigu_walk",
+      "name": "Bigu on the Path",
+      "rect": [
+        300,
+        935,
+        120,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "pz": "bigu"
+          },
+          {
+            "flag": "bigu_1"
+          },
+          {
+            "notFlag": "bigu_2"
+          }
+        ]
+      },
+      "art": [
+        {
+          "brush": "cat",
+          "x": 360,
+          "y": 975,
+          "s": 0.7,
+          "color": "#8a8a90"
+        }
+      ],
+      "actions": {
+        "look": {
+          "text": "She sits in the first patch of sun on the path, washing a paw as if nothing else were happening. When you come close she gets up and walks toward the woodpile.",
+          "do": [
+            {
+              "set": "bigu_2"
+            }
+          ]
+        },
+        "take": {
+          "text": "Bigu becomes liquid and pours out of your arms. She sits a little farther off and waits."
+        },
+        "speak": {
+          "text": "\"Where are we going?\" She keeps walking. Questions aren't the point."
+        },
+        "stay": {
+          "text": "You wait. So does she. Then she gets up and walks toward the woodpile.",
+          "do": [
+            {
+              "set": "bigu_2"
+            }
+          ]
+        }
+      },
+      "tag": "chains_f"
+    },
+    {
+      "id": "bigu_rock",
+      "name": "Flat Warm Stone",
+      "rect": [
+        80,
+        925,
+        140,
+        70
+      ],
+      "if": {
+        "any": [
+          {
+            "all": [
+              {
+                "pz": "bigu"
+              },
+              {
+                "flag": "bigu_3"
+              }
+            ]
+          },
+          {
+            "flag": "bigu_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            150,
+            965,
+            58,
+            18
+          ],
+          "fill": "#a8a090"
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "bigu_done"
+            },
+            "text": "A flat stone at the pond's edge, still warm. You come back here sometimes."
+          },
+          {
+            "text": "Bigu is curled on a flat stone at the pond's edge, half in the early sun. There's room beside her."
+          }
+        ],
+        "make": {
+          "text": "There's nothing to make here. That seems to be the point."
+        },
+        "use": {
+          "with": "*",
+          "text": "She opens one eye at it, and closes it again. Not that."
+        },
+        "take": {
+          "text": "Bigu becomes liquid and pours out of your arms, back onto the stone."
+        },
+        "listen": {
+          "text": "Her purr slows until it matches your breathing. Or yours slows. She's waiting for something. Maybe for you to stop."
+        },
+        "speak": {
+          "text": "She doesn't answer. The pond doesn't either. It seems to be the same answer."
+        },
+        "stay": [
+          {
+            "if": {
+              "flag": "bigu_done"
+            },
+            "text": "You sit again. It's still here.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. Somewhere in the middle of it you stop being the one who is sitting, and there's just the sitting, and the sun moving over all of it.",
+            "do": [
+              {
+                "set": "bigu_done"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "ripple": {
+                  "text": "You followed Bigu to the pond and sat. The land did the rest.",
+                  "thread": "bigu"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "chains_f"
     }
   ],
   "exits": [

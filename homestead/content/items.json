@@ -1866,10 +1866,121 @@
         "color2": "#8a4a20"
       },
       "tag": "chains_d"
+    },
+    "wood_quarters": {
+      "name": "Split Green Pine",
+      "look": "Pale and wet inside, sticky at the ends. Smells like a Christmas you half remember.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#d8c890",
+        "color2": "#a89060"
+      },
+      "size": 2,
+      "tag": "chains_e"
+    },
+    "crow_crayon": {
+      "name": "Blue Crayon Stub",
+      "look": "Worn down to a nub, paper peeled, the end rubbed flat. Someone small held it hard. A pocket-sized piece of the sky.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#4a7ac8",
+        "color2": "#2a4a8a"
+      },
+      "keep": true,
+      "tag": "chains_e"
+    },
+    "pig_panels": {
+      "name": "Fence Panels",
+      "look": "Two old hog panels, rusty, springy, still strong.",
+      "glyph": {
+        "shape": "fork",
+        "color": "#8a8a80"
+      },
+      "size": 2,
+      "tag": "chains_e"
+    },
+    "claypot_wet": {
+      "name": "Wet Clay Pot",
+      "look": "Small, lopsided, still cold and soft. Your thumbprints in the rim.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#a85a3a"
+      },
+      "tag": "chains_f"
+    },
+    "claypot_dry": {
+      "name": "Bone-Dry Clay Pot",
+      "look": "Pale and light now. Room-warm against your cheek. Ready for fire.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#d0a080"
+      },
+      "tag": "chains_f"
+    },
+    "claypot_fired": {
+      "name": "Your Clay Pot",
+      "look": "Lopsided, smoke-mottled, yours. It rings when you flick it.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#b4552c"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Lopsided, smoke-mottled, yours. It rings when you flick it. Somewhere in it, the hill it came from."
+          }
+        ]
+      },
+      "tag": "chains_f"
+    },
+    "berry_gauze": {
+      "name": "Cheesecloth",
+      "look": "Thin as breath. Keeps the birds and flies off, lets the air through.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#f0ece0",
+        "color2": "#d8d0b8"
+      },
+      "tag": "chains_f"
+    },
+    "crayon_stub": {
+      "name": "Sky-Blue Crayon",
+      "look": "Worn to a nub, the color of the morning sky. Scratched into the paper: A.",
+      "glyph": {
+        "shape": "thermo",
+        "color": "#8ab8e0",
+        "color2": "#5a88b0"
+      },
+      "tag": "chains_f"
     }
   },
   "recipes": [],
   "combos": [
+    {
+      "tag": "chains_f",
+      "items": [
+        "hide",
+        "water_bucket"
+      ],
+      "text": "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river.",
+      "do": [
+        {
+          "set": "hide_soaked"
+        },
+        {
+          "unset": "hide_stiff"
+        },
+        {
+          "mark": "hideAt"
+        },
+        {
+          "clock": 0.5
+        }
+      ],
+      "if": {
+        "flag": "hide_stiff"
+      }
+    },
     {
       "tag": "chains_d",
       "items": [

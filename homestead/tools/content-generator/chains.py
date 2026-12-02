@@ -7,7 +7,7 @@ Safe to re-run. Run after polish.py, before chains_a..d.py.
 """
 from chainlib import *
 K = Kit('chains')
-K.cfg['puzzleCap'] = 3
+K.cfg['puzzleCap'] = 4
 
 # ---- 10. The dry pile (puzzles.py wrote the steps) ----
 K.puzzle(id='drypile', order=10, title='The Quiet Pile', line='The new pile should be steaming. It isn\'t.',

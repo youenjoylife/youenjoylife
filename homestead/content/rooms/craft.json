@@ -2247,8 +2247,95 @@
         480
       ],
       "actions": {
-        "look": "A frame for stretching a hide, and a dull fleshing blade.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hide_framed"
+                },
+                {
+                  "notFlag": "hide_done"
+                }
+              ]
+            },
+            "text": "The hide laced tight in the frame, waiting to be worked.",
+            "tag": "chains_f"
+          },
+          {
+            "text": "A frame for stretching a hide, and a dull fleshing blade."
+          }
+        ],
         "use": [
+          {
+            "with": "hide",
+            "if": {
+              "any": [
+                {
+                  "flag": "hide_stiff"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "hide_have"
+                    },
+                    {
+                      "elapsed": [
+                        "hideAt",
+                        4
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "It's dried in its folds, stiff as a board, creased where it lay. It won't stretch like this. Rawhide wants water before it will move again.",
+            "do": [
+              {
+                "set": "hide_stiff"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "with": "hide",
+            "text": "You lace it into the frame all the way round and take the dull blade to the flesh side, every scrap of fat and membrane. It pulls tight as a drum. Now, as it dries, it has to be worked.",
+            "do": [
+              {
+                "take": "hide"
+              },
+              {
+                "set": "hide_framed"
+              },
+              {
+                "mark": "hideFrameAt"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "hide_framed"
+                },
+                {
+                  "flag": "hide_hard"
+                }
+              ]
+            },
+            "text": "You wet it down from the bucket, slowly, until it gives under your thumb again.",
+            "do": [
+              {
+                "mark": "hideFrameAt"
+              },
+              {
+                "unset": "hide_hard"
+              }
+            ],
+            "tag": "chains_f"
+          },
           {
             "with": "rug_rags",
             "text": "That frame is for stretching hides. Rags want braiding.",
@@ -2272,8 +2359,89 @@
               }
             ]
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hide_framed"
+                },
+                {
+                  "notFlag": "hide_done"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "hide_hard"
+                    },
+                    {
+                      "elapsed": [
+                        "hideFrameAt",
+                        3
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "It's dried hard on the frame, a drum you could beat. It needed working while it dried. Wet it down and start again.",
+            "do": [
+              {
+                "set": "hide_hard"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hide_framed"
+                },
+                {
+                  "notFlag": "hide_done"
+                }
+              ]
+            },
+            "text": "As it dries you work it, over the edge of the frame, back and forth, pulling and stretching, hour after hour, until it goes from drum to cloth. Soft, pale, warm in the hand. A rug for the cold floor.",
+            "do": [
+              {
+                "give": "rug"
+              },
+              {
+                "set": "hide_done"
+              },
+              {
+                "skill": "hide"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You worked the hide soft before it could set.",
+                  "thread": "hide"
+                }
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "if": {
+              "notFlag": "hide_framed"
+            },
+            "text": "Nothing on the frame but the laces.",
+            "tag": "chains_f"
+          }
         ]
-      }
+      },
+      "_verbs_chains_f": [
+        "make"
+      ]
     },
     {
       "id": "rugspot",

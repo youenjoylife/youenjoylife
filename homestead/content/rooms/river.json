@@ -811,6 +811,28 @@
         "look": "Clear and fast, knee deep in the middle. The ditch water starts here.",
         "use": [
           {
+            "with": "hide",
+            "if": {
+              "flag": "hide_stiff"
+            },
+            "text": "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river.",
+            "do": [
+              {
+                "set": "hide_soaked"
+              },
+              {
+                "unset": "hide_stiff"
+              },
+              {
+                "mark": "hideAt"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
             "with": "trout_line",
             "if": {
               "all": [

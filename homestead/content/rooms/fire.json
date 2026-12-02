@@ -1065,6 +1065,57 @@
         },
         "use": [
           {
+            "with": "claypot_wet",
+            "text": "You set it in the coals. A hiss, then a crack like a knuckle. Steam inside it burst it open. Clay has to be bone dry before it meets fire.",
+            "do": [
+              {
+                "take": "claypot_wet"
+              },
+              {
+                "set": "claypot_cracked"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "with": "claypot_dry",
+            "if": {
+              "notFlag": "fireMade"
+            },
+            "text": "Cold ash. It needs a fire first, and a bed of coals.",
+            "tag": "chains_f"
+          },
+          {
+            "with": "claypot_dry",
+            "text": "You nestle it in the hot coals, heap more over it, and feed the fire until dark. In the morning, in the cold ash, it rings when you flick it.",
+            "do": [
+              {
+                "take": "claypot_dry"
+              },
+              {
+                "give": "claypot_fired"
+              },
+              {
+                "set": "claypot_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You made a pot from the hill, and it held.",
+                  "thread": "clay"
+                }
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
             "if": {
               "flag": "fireMade"
             },
@@ -1410,8 +1461,38 @@
         90
       ],
       "actions": {
-        "look": "Log benches worn smooth.",
+        "look": [
+          {
+            "if": {
+              "flag": "claypot_drying"
+            },
+            "text": "Under the bench, your pot, drying in the shade.",
+            "tag": "chains_f"
+          },
+          {
+            "text": "Log benches worn smooth."
+          }
+        ],
         "use": [
+          {
+            "with": "claypot_wet",
+            "text": "Under the bench, in the shade, out of sun and wind. Slow is the only speed clay knows.",
+            "do": [
+              {
+                "take": "claypot_wet"
+              },
+              {
+                "set": "claypot_drying"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "mark": "claypotAt"
+              }
+            ],
+            "tag": "chains_f"
+          },
           {
             "if": {
               "flag": "fireMade"
@@ -1444,6 +1525,53 @@
               }
             ]
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "claypot_drying"
+                },
+                {
+                  "notElapsed": [
+                    "claypotAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You touch it to your cheek. Still cool. Wet clay feels cold. Leave it.",
+            "tag": "chains_f"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "claypot_drying"
+                },
+                {
+                  "elapsed": [
+                    "claypotAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Pale and light, and room-warm against your cheek. Bone dry.",
+            "do": [
+              {
+                "give": "claypot_dry"
+              },
+              {
+                "unset": "claypot_drying"
+              },
+              {
+                "set": "claypot_dried"
+              }
+            ],
+            "tag": "chains_f"
+          }
         ]
       },
       "secret": {
@@ -1452,7 +1580,10 @@
         "skill": "page_sunsleep",
         "evo": 1,
         "text": "Wedged under a bench: a drawing, a little sooty."
-      }
+      },
+      "_verbs_chains_f": [
+        "take"
+      ]
     },
     {
       "id": "stone",

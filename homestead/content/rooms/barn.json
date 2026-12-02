@@ -1613,6 +1613,42 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "notFlag": "pigs_tilling"
+                }
+              ]
+            },
+            "text": "The pen is empty. Under the fence, a trench you could lie in, and two sets of hoofprints heading for the orchard.",
+            "do": [
+              {
+                "focus": "pigs"
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "pigs_fixed"
+                },
+                {
+                  "flag": "pigs_tilling"
+                },
+                {
+                  "notFlag": "pigs_back"
+                }
+              ]
+            },
+            "text": "The trench is filled with green pine rounds. The pigs are out on the potato bed, working.",
+            "tag": "chains_e"
+          },
+          {
+            "if": {
               "flag": "pigsFed"
             },
             "text": "Turnip and Fig, asleep in clean straw. Chalked on the pen: goat, pile, garden, kitchen, pigs, arrows in a circle."
@@ -1627,6 +1663,77 @@
           }
         ],
         "use": [
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "notFlag": "pigs_fixed"
+                }
+              ]
+            },
+            "text": "You roll the heavy green rounds into the trench, end to end along the fence. Too heavy to root under. The wood that wouldn't burn is good for something after all.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "set": "pigs_fixed"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "with": "wood_quarters",
+            "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "notFlag": "pigs_fixed"
+                }
+              ]
+            },
+            "text": "Split pine is too light. They'd shove it aside. Something heavy, whole.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "notFlag": "pigs_fixed"
+                }
+              ]
+            },
+            "text": "They'd eat it.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "clay_soil",
+            "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "notFlag": "pigs_fixed"
+                }
+              ]
+            },
+            "text": "Loose dirt in a pig trench is an invitation.",
+            "tag": "chains_e"
+          },
           {
             "with": "scraps",
             "text": "They fall on the scraps like it's a holiday. Waste into pigs. Pigs into compost.",

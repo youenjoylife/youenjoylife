@@ -1,3 +1,4 @@
+import json
 """Puzzle chains F: the clay pot, following Bigu, the berry screen, the hide, the crayon wall.
 
 Same pattern as the other chains: the tempting quick way gives a consequence and a clue,
@@ -153,5 +154,12 @@ K.rules('gate', 'mailbox', 'look',
 K.rules('gate', 'mailbox', 'open',
   R("Far in the back, behind where the letter was, something rolls: a stub of crayon, the color of the morning sky. Scratched into its paper: A. You put the flag down.", give('crayon_stub'), sset('crayon_got'), i=ALL(F('crayon_gap'), NF('crayon_got'))))
 
+
+# the crows' blue crayon (chains_e) works on the wall too: it's the same blue
+import copy as _cp
+_wall = K.hs('underhill', 'walls')['actions']['use']
+for _r in [r for r in _wall if r.get('with') == 'crayon_stub' and r.get('tag') == K.tag]:
+    _n = json.loads(json.dumps(_r).replace('crayon_stub', 'crow_crayon'))
+    _wall.insert(_wall.index(_r), _n)
 K.save()
 print('chains_f: clay pot, Bigu, berry screen, hide, crayon wall')

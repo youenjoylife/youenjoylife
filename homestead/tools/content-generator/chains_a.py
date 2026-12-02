@@ -20,7 +20,7 @@ LIT = F('stoveLit')
 # smoke, 14: The Smoke That Won't Draw
 # =====================================================================
 SM_OPEN = ALL(F('smoke_back'), NF('smoke_fixed'))
-K.event({"id": "smoke_back", "room": "kitchen", "if": ALL(LIT, F('barnAwake'), NF('smoke_back')),
+K.event({"id": "smoke_back", "room": "kitchen", "if": ALL(LIT, F('barnAwake'), NF('smoke_back'), {"phase": "Early Summer"}, ANY(F('breadBaked'), {"skill": "beans"}, {"phase": "High Summer"})),
          "text": "You open the stove to cook. Smoke rolls back out of the firebox, gray and stinging, and hangs under the ceiling. The stove won't draw.",
          "do": [sset('smoke_back')]})
 K.event({"id": "smoke_clear", "room": "kitchen", "if": ALL(F('smoke_wait'), NF('smoke_fixed'), {"elapsed": ["smoke_waitAt", 1.5]}),
@@ -181,7 +181,7 @@ K.rules('craft', 'soap', 'use',
         R("Into the cloth-lined mold, smoothed flat. It cures four to six weeks somewhere cool and dry. Ash-lye soap stays soft: better for laundry than for skin.",
           take('soap_traced'), give('soap'), skill('soap'), sset('soap_done'), {"clock": 0.5}, evo(1), w='soap_traced'))
 K.puzzle(id='soap', order=48, title="The Soap That Won't Trace", line='Lye and tallow, stirred and stirred. It stays thin as milk.',
-         opens=ALL({"phase": "Late Summer"}, {"has": "tallow"}), done=F('soap_done'), where='craft',
+         opens=ALL({"phase": "Late Summer"}, {"skill": "tallow"}), done=F('soap_done'), where='craft',
          doneText="Bars in the mold, curing. Fat and ash, and patience.",
          nudge=['"Soap is fat plus an alkali. And cold fat doesn\'t want to meet anyone."', '"Lye water comes from the crock by the stove. Then warm the pot gently: the stove, or the dye pot\'s little burner."'],
          hints={'craft': 'The soap mold waits, cloth-lined.', 'kitchen': 'The lye crock sits by the stove, for ash and water.'},
@@ -218,7 +218,7 @@ for verb in ('take', 'make'):
             R(SLEEVE, sset('rug_sleeve'), evo(2), ripple("You finished a sleeve on a very small sweater.", "rug"), i=ALL(F('rug_sweater'), NF('rug_sleeve'))),
             R(BRAID, swap('rug_rags', 'rug_braided'), {"clock": 0.5}, i={"has": "rug_rags"}))
 K.puzzle(id='rug', order=50, title='The Rug on the Frame', line='Cold floor. A bag of worn clothes on a nail.',
-         opens=ALL({"phase": "Late Summer"}, ANY({"has": "tallow"}, {"has": "hide"}, F('lanternLit'), F('soap_done'))), done=ALL(F('rug_laid'), F('rug_sleeve')), where='craft',
+         opens=ALL({"phase": "Late Summer"}, ANY({"skill": "tallow"}, F('lanternLit'), F('soap_done'))), done=ALL(F('rug_laid'), F('rug_sleeve')), where='craft',
          doneText="A rug by the stove, and a very small sweater, finished, folded on the chair. You don't know who it's for. Your hands seem to.",
          nudge=['"Worn out isn\'t used up. What do three strands make?"', '"Take the rags from the bag, braid them with the wool, lay it by the stove. And the sweater wants finishing."'],
          hints={'craft': 'A bag of worn clothes hangs on a nail. The floor is cold.'},

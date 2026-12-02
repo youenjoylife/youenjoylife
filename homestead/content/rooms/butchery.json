@@ -992,17 +992,40 @@
       ],
       "actions": {
         "look": "The deer hide, fleshed and rolled, waiting for the craft room. Hides don't wait long.",
-        "take": {
-          "text": "You heft the fleshed hide.",
-          "do": [
-            {
-              "give": "hide"
-            },
-            {
-              "unset": "hideReady"
-            }
-          ]
-        }
+        "take": [
+          {
+            "text": "You heft the rolled hide. Heavy, and already a little stiff at the edges. Hides don't wait long.",
+            "do": [
+              {
+                "give": "hide"
+              },
+              {
+                "unset": "hideReady"
+              },
+              {
+                "set": "hide_have"
+              },
+              {
+                "mark": "hideAt"
+              },
+              {
+                "focus": "hide"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "text": "You heft the fleshed hide.",
+            "do": [
+              {
+                "give": "hide"
+              },
+              {
+                "unset": "hideReady"
+              }
+            ]
+          }
+        ]
       },
       "if": {
         "flag": "hideReady"

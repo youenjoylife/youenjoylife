@@ -911,6 +911,35 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "pz": "crayonwall"
+                },
+                {
+                  "notFlag": "crayon_gap"
+                }
+              ]
+            },
+            "text": "Along the bottom, all of it again in crayon: the goats, the pile, the fire, and the family in every place you worked this year. At the fire circle, among them, an outline nobody filled in. It's holding the small girl's hand.",
+            "do": [
+              {
+                "set": "crayon_gap"
+              },
+              {
+                "focus": "crayonwall"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "if": {
+              "flag": "crayon_done"
+            },
+            "text": "The outline at the fire circle is filled in now, sky blue. It looks different each time you look.",
+            "tag": "chains_f"
+          },
+          {
             "text": "Goats, the pile with a door in it, the tall man in the long coat. Lower down, newer crayon in the same child's hand: {wallYou}. Dated the spring before you came.",
             "do": [
               {
@@ -941,8 +970,223 @@
               "evo": 2
             }
           ]
-        }
-      }
+        },
+        "use": [
+          {
+            "with": "ash",
+            "if": {
+              "pz": "crayonwall"
+            },
+            "text": "Charcoal smudges into a gray ghost and rubs right off. It wants her color.",
+            "tag": "chains_f"
+          },
+          {
+            "with": "crow_crayon",
+            "if": {
+              "flag": "crayon_gap"
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Who do you draw in the outline?",
+                  "options": [
+                    {
+                      "text": "Yourself.",
+                      "then": [
+                        {
+                          "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
+                          "do": [
+                            {
+                              "take": "crow_crayon"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_me"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You drew yourself into the outline on the crayon wall.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Them. All of them, again.",
+                      "then": [
+                        {
+                          "text": "You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too.",
+                          "do": [
+                            {
+                              "take": "crow_crayon"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_them"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You drew the family into the outline on the crayon wall.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it open. Just trace the line.",
+                      "then": [
+                        {
+                          "text": "You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.",
+                          "do": [
+                            {
+                              "take": "crow_crayon"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_open"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You left the outline open on the crayon wall, for whoever comes.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "with": "crayon_stub",
+            "if": {
+              "flag": "crayon_gap"
+            },
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Who do you draw in the outline?",
+                  "options": [
+                    {
+                      "text": "Yourself.",
+                      "then": [
+                        {
+                          "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
+                          "do": [
+                            {
+                              "take": "crayon_stub"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_me"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You drew yourself into the outline on the crayon wall.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Them. All of them, again.",
+                      "then": [
+                        {
+                          "text": "You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too.",
+                          "do": [
+                            {
+                              "take": "crayon_stub"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_them"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You drew the family into the outline on the crayon wall.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it open. Just trace the line.",
+                      "then": [
+                        {
+                          "text": "You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.",
+                          "do": [
+                            {
+                              "take": "crayon_stub"
+                            },
+                            {
+                              "set": [
+                                "crayon_done",
+                                "crayon_open"
+                              ]
+                            },
+                            {
+                              "evo": 3
+                            },
+                            {
+                              "ripple": {
+                                "text": "You left the outline open on the crayon wall, for whoever comes.",
+                                "thread": "wall"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "chains_f"
+          }
+        ]
+      },
+      "_verbs_chains_f": [
+        "use"
+      ]
     },
     {
       "id": "lintel",

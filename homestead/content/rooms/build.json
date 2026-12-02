@@ -1328,6 +1328,67 @@
         ]
       },
       "tag": "chains_c"
+    },
+    {
+      "id": "pig_stack",
+      "name": "Old Fence Panels",
+      "rect": [
+        1340,
+        700,
+        180,
+        90
+      ],
+      "if": {
+        "all": [
+          {
+            "pz": "pigs"
+          },
+          {
+            "notFlag": "pigs_got"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1350,
+            705,
+            160,
+            70
+          ],
+          "fill": "none",
+          "stroke": "#8a8a80",
+          "width": 3,
+          "if": {
+            "all": [
+              {
+                "pz": "pigs"
+              },
+              {
+                "notFlag": "pigs_got"
+              }
+            ]
+          }
+        }
+      ],
+      "actions": {
+        "look": "Two old hog panels leaning on the shed, rusty and springy.",
+        "take": {
+          "text": "You drag the panels out. Light enough for one, awkward enough for three.",
+          "do": [
+            {
+              "give": "pig_panels"
+            },
+            {
+              "set": "pigs_got"
+            },
+            {
+              "focus": "pigs"
+            }
+          ]
+        }
+      },
+      "tag": "chains_e"
     }
   ],
   "exits": [

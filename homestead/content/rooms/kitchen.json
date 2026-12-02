@@ -992,6 +992,29 @@
         ],
         "use": [
           {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "pz": "woodpile"
+                },
+                {
+                  "flag": "stoveLit"
+                }
+              ]
+            },
+            "text": "It hisses. Steam whistles out of the ends, sap bubbles, the fire sinks to a red sulk. Not fire. Water, being boiled out of wood.",
+            "do": [
+              {
+                "set": "wood_hiss"
+              },
+              {
+                "focus": "woodpile"
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
             "with": "beans_soaked",
             "if": {
               "flag": "stoveLit"
@@ -3351,6 +3374,28 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "bigu"
+                },
+                {
+                  "notFlag": "bigu_1"
+                }
+              ]
+            },
+            "text": "Bigu stands, stretches front, then back, and walks out the door without looking at you. At the step she stops, and looks back once.",
+            "do": [
+              {
+                "set": "bigu_1"
+              },
+              {
+                "focus": "bigu"
+              }
+            ],
+            "tag": "chains_f"
+          },
+          {
+            "if": {
               "pz": "mice"
             },
             "text": "A mouse runs the length of the kitchen right past Bigu's nose. She opens one eye, watches it go, and closes the eye again, satisfied, as if it had done something well.",
@@ -4006,6 +4051,21 @@
           {
             "text": "Let the basil grow back."
           }
+        ],
+        "use": [
+          {
+            "with": "claypot_wet",
+            "text": "You set it in the window sun. By evening it's pale on the sunny side, dark on the other, and a crack runs between them. Too fast, and unevenly.",
+            "do": [
+              {
+                "take": "claypot_wet"
+              },
+              {
+                "set": "claypot_cracked"
+              }
+            ],
+            "tag": "chains_f"
+          }
         ]
       },
       "art": [
@@ -4026,6 +4086,9 @@
           ],
           "fill": "#5a9a3a"
         }
+      ],
+      "_verbs_chains_f": [
+        "use"
       ]
     },
     {

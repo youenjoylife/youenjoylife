@@ -1155,7 +1155,25 @@
         200
       ],
       "actions": {
-        "look": "Red-brown subsoil, sticky when wet. Building earth.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "claypot"
+                },
+                {
+                  "notFlag": "claypot_made"
+                }
+              ]
+            },
+            "text": "Where the rain cut the bank, the clay is smooth as skin. It holds a thumbprint.",
+            "tag": "chains_f"
+          },
+          {
+            "text": "Red-brown subsoil, sticky when wet. Building earth."
+          }
+        ],
         "use": [
           {
             "with": "bucket",
@@ -1189,8 +1207,51 @@
           {
             "text": "You'll need a bucket for this."
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "claypot"
+                },
+                {
+                  "hasAny": [
+                    "claypot_wet",
+                    "claypot_dry"
+                  ]
+                }
+              ]
+            },
+            "text": "You already have one going.",
+            "tag": "chains_f"
+          },
+          {
+            "if": {
+              "pz": "claypot"
+            },
+            "text": "You knead a fist of red clay until it stops cracking at the edges, press your thumb into it, and pinch the walls up, turning, turning. A small pot. Lopsided. Yours.",
+            "do": [
+              {
+                "give": "claypot_wet"
+              },
+              {
+                "set": "claypot_made"
+              },
+              {
+                "unset": "claypot_cracked"
+              },
+              {
+                "focus": "claypot"
+              }
+            ],
+            "tag": "chains_f"
+          }
         ]
-      }
+      },
+      "_verbs_chains_f": [
+        "make"
+      ]
     },
     {
       "id": "mushroom",

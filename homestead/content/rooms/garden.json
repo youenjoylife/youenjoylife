@@ -2633,8 +2633,53 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "pig_panels",
+            "if": {
+              "all": [
+                {
+                  "pz": "pigs"
+                },
+                {
+                  "flag": "dugPotatoes"
+                }
+              ]
+            },
+            "text": "You stake the panels in a square around the spent potato bed and rattle the scrap bucket. They come at a trot, and in a day the whole bed is turned: weeds, roots, the potatoes you missed, all of it, manured as they go. Plowing, the old way, by pig.",
+            "do": [
+              {
+                "take": "pig_panels"
+              },
+              {
+                "set": "pigs_tilling"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You let the pigs till the spent potato bed.",
+                  "thread": "pigs"
+                }
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "with": "pig_panels",
+            "if": {
+              "pz": "pigs"
+            },
+            "text": "The potatoes are still growing in there. Dig them first, then let the pigs at what's left.",
+            "tag": "chains_e"
+          }
         ]
-      }
+      },
+      "_verbs_chains_e": [
+        "use"
+      ]
     },
     {
       "id": "onions",
@@ -3229,6 +3274,64 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "notFlag": "duck_lace"
+                },
+                {
+                  "notFlag": "duck_called"
+                }
+              ]
+            },
+            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Nothing to see by day. Something comes at night.",
+            "do": [
+              {
+                "set": "duck_lace"
+              },
+              {
+                "focus": "ducks"
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "duck_called"
+                },
+                {
+                  "notFlag": "duck_done"
+                }
+              ]
+            },
+            "text": "At first light three ducks file in through the gate, the drake in front, and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden. The drake looks at you as if it was all his idea. You let him have it.",
+            "do": [
+              {
+                "set": "duck_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You walked the ducks through the cabbage at first light.",
+                  "thread": "ducks"
+                }
+              }
+            ],
+            "tag": "chains_e"
+          },
+          {
+            "if": {
               "flag": "gotCabbage"
             },
             "text": "Picked."
@@ -3244,6 +3347,20 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "notFlag": "duck_done"
+                }
+              ]
+            },
+            "text": "You pick slugs by hand until your fingers are slick. Forty. Tomorrow there are forty more. Something out there is better at this than you.",
+            "tag": "chains_e"
+          },
           {
             "if": {
               "flag": "gotCabbage"
@@ -3266,6 +3383,32 @@
                 "give": "cabbage"
               }
             ]
+          }
+        ],
+        "use": [
+          {
+            "with": "salt",
+            "if": {
+              "pz": "ducks"
+            },
+            "text": "Salt on slugs is salt in the soil, too. The cabbage wants neither.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "ash",
+            "if": {
+              "pz": "ducks"
+            },
+            "text": "A ring of ash holds them off until the dew. Then the ash is mud.",
+            "tag": "chains_e"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "pz": "ducks"
+            },
+            "text": "They'd love the eggs. They're not the ones eating the cabbage.",
+            "tag": "chains_e"
           }
         ]
       },
@@ -3317,6 +3460,9 @@
             }
           ]
         }
+      ],
+      "_verbs_chains_e": [
+        "use"
       ]
     },
     {

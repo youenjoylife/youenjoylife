@@ -7441,6 +7441,22 @@
           },
           {
             "notFlag": "smoke_back"
+          },
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "any": [
+              {
+                "flag": "breadBaked"
+              },
+              {
+                "skill": "beans"
+              },
+              {
+                "phase": "High Summer"
+              }
+            ]
           }
         ]
       },
@@ -14388,7 +14404,7 @@
             "phase": "Late Summer"
           },
           {
-            "has": "tallow"
+            "skill": "tallow"
           }
         ]
       },
@@ -14454,10 +14470,7 @@
           {
             "any": [
               {
-                "has": "tallow"
-              },
-              {
-                "has": "hide"
+                "skill": "tallow"
               },
               {
                 "flag": "lanternLit"
@@ -15487,7 +15500,642 @@
         }
       ],
       "tag": "chains_d"
+    },
+    {
+      "id": "window",
+      "order": 3,
+      "title": "Breath on Glass",
+      "line": "A lantern on the gatepost, fogged from the inside.",
+      "opens": {
+        "seen": "gate"
+      },
+      "done": {
+        "flag": "win_hills"
+      },
+      "where": "gate",
+      "doneText": "Someone drew this place before you got here. Someone drew you.",
+      "fades": {
+        "phase": "Early Summer"
+      },
+      "fadeText": "The lantern on the gatepost is clear glass now. Whatever drew in it has gone on ahead of you.",
+      "nudge": [
+        "\"Glass fogs from the warm side. What is warm inside a cold lantern?\"",
+        "\"Open the little lantern on the gatepost. Then look up at the hills.\""
+      ],
+      "hints": {
+        "gate": "On the left gatepost, a lantern. Its glass is fogged, though it isn't lit."
+      },
+      "steps": [
+        {
+          "t": "The fogged lantern",
+          "done": {
+            "flag": "win_seen"
+          }
+        },
+        {
+          "t": "Open it",
+          "done": {
+            "flag": "win_drawn"
+          }
+        },
+        {
+          "t": "Find the drawing in the world",
+          "done": {
+            "flag": "win_hills"
+          }
+        }
+      ],
+      "tag": "chains_e"
+    },
+    {
+      "id": "woodpile",
+      "order": 15,
+      "title": "Green Wood",
+      "line": "The fresh rounds weep sap. They thud when they knock.",
+      "opens": {
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "phase": "Early Summer"
+          }
+        ]
+      },
+      "done": {
+        "all": [
+          {
+            "flag": "wood_stacked"
+          },
+          {
+            "flag": "wood_knock"
+          }
+        ]
+      },
+      "where": "land",
+      "doneText": "Wood split for a winter you won't see. Somebody split the old stack for you.",
+      "nudge": [
+        "\"Wet wood keeps its water behind its bark. How do you let the water out?\"",
+        "\"Split the fresh rounds, stack them bark up where sun and wind can reach. Then knock yours against the old stack.\""
+      ],
+      "hints": {
+        "land": "By the woodpile, the fresh pine rounds still weep sap."
+      },
+      "steps": [
+        {
+          "t": "Why it won't burn",
+          "done": {
+            "any": [
+              {
+                "flag": "wood_seen"
+              },
+              {
+                "flag": "wood_hiss"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Split it",
+          "done": {
+            "flag": "wood_split"
+          }
+        },
+        {
+          "t": "Stack it where the air moves",
+          "done": {
+            "flag": "wood_stacked"
+          }
+        },
+        {
+          "t": "The knock",
+          "done": {
+            "flag": "wood_knock"
+          }
+        }
+      ],
+      "tag": "chains_e"
+    },
+    {
+      "id": "ducks",
+      "order": 21,
+      "title": "Lace",
+      "line": "The cabbages are turning to lace overnight.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "barnAwake"
+          }
+        ]
+      },
+      "done": {
+        "flag": "duck_done"
+      },
+      "where": "garden",
+      "fades": {
+        "phase": "Early Fall"
+      },
+      "fadeText": "The cabbages toughen up. Whatever was eating them has moved on.",
+      "nudge": [
+        "\"Who eats in the dark, and who gets up earlier than they do?\"",
+        "\"Slugs feed at night. Call the ducks, and walk them to the cabbage at first light.\""
+      ],
+      "hints": {
+        "garden": "Silver trails cross the soil by the cabbages.",
+        "land": "The ducks are up before anybody, looking for something to eat."
+      },
+      "steps": [
+        {
+          "t": "Who ate the cabbage",
+          "done": {
+            "flag": "duck_lace"
+          }
+        },
+        {
+          "t": "Someone hungrier",
+          "done": {
+            "flag": "duck_called"
+          }
+        },
+        {
+          "t": "First light",
+          "done": {
+            "flag": "duck_done"
+          }
+        }
+      ],
+      "tag": "chains_e"
+    },
+    {
+      "id": "crows",
+      "order": 31,
+      "title": "Gifts on the Stone",
+      "line": "The white-feathered crow watches you, waiting.",
+      "opens": {
+        "any": [
+          {
+            "flag": "crowsFed"
+          },
+          {
+            "flag": "crowsScared"
+          }
+        ]
+      },
+      "done": {
+        "flag": "crow_done"
+      },
+      "where": "land",
+      "nudge": [
+        "\"They remember faces. What do you give someone you want to know?\"",
+        "\"Leave food on the flat stone by the crow post, walk away, come back later. Again.\""
+      ],
+      "hints": {
+        "land": "A flat stone at the foot of the crow post, swept clean, as if someone keeps it."
+      },
+      "steps": [
+        {
+          "t": "Leave something",
+          "done": {
+            "any": [
+              {
+                "flag": "crow_left"
+              },
+              {
+                "count": [
+                  "crow_gifts",
+                  ">=",
+                  1
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "t": "Three gifts back",
+          "done": {
+            "count": [
+              "crow_gifts",
+              ">=",
+              3
+            ]
+          }
+        },
+        {
+          "t": "The last gift",
+          "done": {
+            "flag": "crow_done"
+          }
+        }
+      ],
+      "tag": "chains_e"
+    },
+    {
+      "id": "pigs",
+      "order": 43,
+      "title": "The Pigs Who Till",
+      "line": "The pen is empty. Under the fence, a trench.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "flag": "barnAwake"
+          }
+        ]
+      },
+      "done": {
+        "all": [
+          {
+            "flag": "pigs_tilling"
+          },
+          {
+            "flag": "pigs_fixed"
+          }
+        ]
+      },
+      "where": "orchard",
+      "doneText": "Turnip and Fig, working the bed you needed worked, as if they'd been waiting for you to ask.",
+      "nudge": [
+        "\"They're tilling. Where do you need tilling?\"",
+        "\"Fence panels from the build site: pen them on the spent potato bed. Then fill the trench with something too heavy to root.\""
+      ],
+      "hints": {
+        "barn": "A trench under the pig fence, big enough to lie in.",
+        "orchard": "Grunting in the windfalls.",
+        "build": "Old fence panels lean against the shed."
+      },
+      "steps": [
+        {
+          "t": "Where they went",
+          "done": {
+            "flag": "pigs_found"
+          }
+        },
+        {
+          "t": "Give them a job",
+          "done": {
+            "flag": "pigs_tilling"
+          }
+        },
+        {
+          "t": "Mend the trench",
+          "done": {
+            "flag": "pigs_fixed"
+          }
+        }
+      ],
+      "tag": "chains_e"
+    },
+    {
+      "id": "claypot",
+      "order": 25,
+      "title": "A Pot of Your Own",
+      "line": "The clay bank in the hills holds its shape.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "seen": "hills"
+          },
+          {
+            "seen": "fire"
+          }
+        ]
+      },
+      "done": {
+        "flag": "claypot_done"
+      },
+      "where": "hills",
+      "nudge": [
+        "\"Clay hates hurry. Where does a thing dry slow?\"",
+        "\"Pinch a pot at the clay bank. Dry it in shade, under the fire circle bench. Then into the coals.\""
+      ],
+      "hints": {
+        "hills": "The clay bank is cool and smooth where the rain cut it.",
+        "fire": "Under the benches, the shade never moves much."
+      },
+      "steps": [
+        {
+          "t": "Pinch a pot",
+          "done": {
+            "any": [
+              {
+                "flag": "claypot_made"
+              },
+              {
+                "flag": "claypot_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Dry it slow",
+          "done": {
+            "any": [
+              {
+                "flag": "claypot_dried"
+              },
+              {
+                "flag": "claypot_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Into the fire",
+          "done": {
+            "flag": "claypot_done"
+          }
+        }
+      ],
+      "tag": "chains_f"
+    },
+    {
+      "id": "bigu",
+      "order": 35,
+      "title": "Following Bigu",
+      "line": "Bigu gets up, and looks back once.",
+      "opens": {
+        "all": [
+          {
+            "act": 3
+          },
+          {
+            "seen": "kitchen"
+          }
+        ]
+      },
+      "done": {
+        "flag": "bigu_done"
+      },
+      "where": "land",
+      "nudge": [
+        "\"She isn't going anywhere. She's going somewhere. Look where she sits.\"",
+        "\"Look at Bigu in the kitchen, then follow: the path, the woodpile, the pond's edge. Then stay.\""
+      ],
+      "hints": {
+        "kitchen": "Bigu is up early, sitting by the door as if it were open.",
+        "land": "A gray tail, disappearing around something."
+      },
+      "steps": [
+        {
+          "t": "Bigu gets up",
+          "done": {
+            "flag": "bigu_1"
+          }
+        },
+        {
+          "t": "The sun on the path",
+          "done": {
+            "flag": "bigu_2"
+          }
+        },
+        {
+          "t": "The woodpile",
+          "done": {
+            "flag": "bigu_3"
+          }
+        },
+        {
+          "t": "Where she stops",
+          "done": {
+            "flag": "bigu_done"
+          }
+        }
+      ],
+      "tag": "chains_f"
+    },
+    {
+      "id": "berryscreen",
+      "order": 41,
+      "title": "Fuzz on the Screen",
+      "line": "Berries should dry sweet. These are going gray.",
+      "opens": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "gotBerries"
+          }
+        ]
+      },
+      "done": {
+        "any": [
+          {
+            "flag": "berry_done"
+          },
+          {
+            "flag": "berriesDrying"
+          }
+        ]
+      },
+      "where": "orchard",
+      "fades": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "berry_heaped"
+          }
+        ]
+      },
+      "fadeText": "The berries are long gone, eaten fresh or by the birds. Next year.",
+      "nudge": [
+        "\"What does fruit need to dry, that a heap doesn't give it?\"",
+        "\"One layer. Shade, not sun, where the air moves. A thin cloth against the birds. Then turn them.\""
+      ],
+      "hints": {
+        "orchard": "Over the drying screen, a cloud of small flies."
+      },
+      "steps": [
+        {
+          "t": "On the screen",
+          "done": {
+            "any": [
+              {
+                "flag": "berry_heaped"
+              },
+              {
+                "flag": "berry_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "One layer",
+          "done": {
+            "any": [
+              {
+                "flag": "berry_spread"
+              },
+              {
+                "flag": "berry_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Shade and air",
+          "done": {
+            "any": [
+              {
+                "flag": "berry_shade"
+              },
+              {
+                "flag": "berry_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Against the birds",
+          "done": {
+            "any": [
+              {
+                "flag": "berry_covered"
+              },
+              {
+                "flag": "berry_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Turn them",
+          "done": {
+            "flag": "berry_done"
+          }
+        }
+      ],
+      "tag": "chains_f"
+    },
+    {
+      "id": "hide",
+      "order": 57,
+      "title": "The Hide Won't Wait",
+      "line": "A raw hide, and the days going by.",
+      "opens": {
+        "any": [
+          {
+            "flag": "hideReady"
+          },
+          {
+            "flag": "hide_have"
+          }
+        ]
+      },
+      "done": {
+        "flag": "hide_done"
+      },
+      "where": "craft",
+      "nudge": [
+        "\"Skin wants to be skin, or leather. Leave it, and it chooses board.\"",
+        "\"Lace it on the craft room frame soon, then work it as it dries. If it's gone stiff, soak it first.\""
+      ],
+      "hints": {
+        "butchery": "The hide lies rolled by the wall. Hides don't wait long.",
+        "craft": "The hide frame stands empty, the blade beside it."
+      },
+      "steps": [
+        {
+          "t": "Take the hide",
+          "done": {
+            "any": [
+              {
+                "flag": "hide_have"
+              },
+              {
+                "flag": "hide_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "On the frame",
+          "done": {
+            "any": [
+              {
+                "flag": "hide_framed"
+              },
+              {
+                "flag": "hide_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Work it soft",
+          "done": {
+            "flag": "hide_done"
+          }
+        }
+      ],
+      "tag": "chains_f"
+    },
+    {
+      "id": "crayonwall",
+      "order": 59,
+      "title": "Who Is Missing",
+      "line": "On the crayon wall, an outline nobody colored in.",
+      "opens": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "seen": "underhill"
+          }
+        ]
+      },
+      "done": {
+        "flag": "crayon_done"
+      },
+      "where": "underhill",
+      "nudge": [
+        "\"Where did this all start for you? Go back to the first thing someone left you.\"",
+        "\"The mailbox at the gate. Its flag is up again. A crayon, in the back.\""
+      ],
+      "hints": {
+        "underhill": "Along the bottom of the wall, a gap in the crayon.",
+        "gate": "The mailbox flag is up. You didn't put it up."
+      },
+      "steps": [
+        {
+          "t": "The gap",
+          "done": {
+            "flag": "crayon_gap"
+          }
+        },
+        {
+          "t": "Her crayon",
+          "done": {
+            "any": [
+              {
+                "flag": "crayon_got"
+              },
+              {
+                "flag": "crayon_done"
+              }
+            ]
+          }
+        },
+        {
+          "t": "Draw who's missing",
+          "done": {
+            "flag": "crayon_done"
+          }
+        }
+      ],
+      "tag": "chains_f"
     }
   ],
-  "puzzleCap": 3
+  "puzzleCap": 4
 }

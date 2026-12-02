@@ -1007,7 +1007,7 @@
       "actions": {
         "look": [
           {
-            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. Juniper is kind and Bramble is not. Bigu came with the house. The compost will teach you everything. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about; a book you have to find is a book you'll read. Don't do this alone. Do it with your best friend. — Y.\""
+            "text": "\"To whoever comes next. We've gone on. Don't look for us: you'll understand later. Juniper is kind and Bramble is not. Bigu came with the house. The compost will teach you everything. Look closer: there's a brass loupe in the herb drawer. My journal is scattered about; a book you have to find is a book you'll read. Don't do this alone. Do it with your best friend. Y.\""
           }
         ]
       }
@@ -1094,7 +1094,7 @@
     },
     "flyer": {
       "name": "Egg Flyer",
-      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. — Y. A crayon goat in the corner.",
+      "look": "A hand-lettered flyer: FARM EGGS, GOAT CHEESE, SATURDAYS. JUNIPER RISE, UP GATE ROAD. FOLLOW THE CAIRNS. Y. A crayon goat in the corner.",
       "glyph": {
         "shape": "paper",
         "color": "#f4ecd0",
@@ -2014,10 +2014,681 @@
       },
       "keep": true,
       "tag": "fixes2"
+    },
+    "plums": {
+      "name": "Wild Plums",
+      "look": "Small red-orange wild plums: tart, seedy, worth it.",
+      "glyph": {
+        "shape": "tomato",
+        "color": "#d8603a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "Tart skin, sweet inside. You spit the stone.",
+            "do": [
+              {
+                "take": "plums"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "fixes3"
+    },
+    "chokecherries": {
+      "name": "Chokecherries",
+      "look": "Dark red-purple chokecherries. Fruit only: never eat the seeds or crack the pits.",
+      "glyph": {
+        "shape": "onion",
+        "color": "#5a1a2a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "You eat a few, spitting every pit. Your mouth puckers. Cooked into syrup they'd go further.",
+            "do": [
+              {
+                "take": "chokecherries"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "fixes3"
+    },
+    "trout": {
+      "name": "Brown Trout",
+      "look": "A foot-long brown trout, gold-bellied, wrapped in wet grass.",
+      "glyph": {
+        "shape": "paper",
+        "color": "#a08040",
+        "color2": "#6a5020"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "Not raw. But at the fire it's supper.",
+            "do": []
+          }
+        ]
+      },
+      "tag": "fixes3"
+    },
+    "soft_cheese": {
+      "name": "Soft Nettle Cheese",
+      "look": "A soft fresh cheese, set with nettle rennet and drained in cloth. Eat it soon.",
+      "glyph": {
+        "shape": "pots",
+        "color": "#f4ecd0"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "Soft, mild, a little green. Good on bread.",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "fixes3"
     }
   },
-  "recipes": [],
+  "recipes": [
+    {
+      "tag": "fixes3",
+      "name": "Bread Dough",
+      "needs": [
+        "starter"
+      ],
+      "if": {
+        "room": "kitchen"
+      },
+      "notYet": "Bread gets made at the long table in the kitchen.",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "pz": "starter"
+                  },
+                  {
+                    "has": "flour"
+                  },
+                  {
+                    "flag": "starter_warm"
+                  },
+                  {
+                    "notFlag": "starter_risen"
+                  },
+                  {
+                    "elapsed": [
+                      "fedAt",
+                      0.5
+                    ]
+                  }
+                ]
+              },
+              "text": "Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist. Community: common unity.",
+              "do": [
+                {
+                  "take": "flour"
+                },
+                {
+                  "give": "dough"
+                },
+                {
+                  "unset": "starterFed"
+                },
+                {
+                  "clock": 0.5
+                },
+                {
+                  "meter": {
+                    "spirit": 1
+                  }
+                },
+                {
+                  "skill": "sourdough"
+                },
+                {
+                  "set": "starter_risen"
+                },
+                {
+                  "evo": 2
+                },
+                {
+                  "ripple": {
+                    "text": "You found the warm place for the starter, and the bread rose.",
+                    "thread": "bread"
+                  }
+                },
+                {
+                  "hands": "sourdough"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "pz": "starter"
+                  },
+                  {
+                    "flag": "starter_warm"
+                  },
+                  {
+                    "notFlag": "starter_risen"
+                  },
+                  {
+                    "notElapsed": [
+                      "fedAt",
+                      0.5
+                    ]
+                  }
+                ]
+              },
+              "text": "Not yet. The starter's still waking up on the warm. Give it till it bubbles."
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "pz": "starter"
+                  },
+                  {
+                    "flag": "starter_warm"
+                  },
+                  {
+                    "notFlag": "starter_risen"
+                  },
+                  {
+                    "not": {
+                      "has": "flour"
+                    }
+                  }
+                ]
+              },
+              "text": "The starter's ready. You need flour too."
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "pz": "starter"
+                  },
+                  {
+                    "has": "flour"
+                  },
+                  {
+                    "notFlag": "starter_warm"
+                  }
+                ]
+              },
+              "text": "You mix it and wait. By morning the dough has hardly moved: dense, cold, sulking. The starter sits flat in its crock, cold as the stone wall behind it.",
+              "do": [
+                {
+                  "set": "starter_cold"
+                },
+                {
+                  "focus": "starter"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "has": "flour"
+                  },
+                  {
+                    "flag": "starterFed"
+                  },
+                  {
+                    "notElapsed": [
+                      "fedAt",
+                      0.1
+                    ]
+                  }
+                ]
+              },
+              "text": "You fed the starter not long ago. It's only starting to stir. Give it a few hours to bubble up, then come back."
+            },
+            {
+              "if": {
+                "not": {
+                  "has": "flour"
+                }
+              },
+              "text": "Dough needs the starter and flour."
+            },
+            {
+              "if": {
+                "not": {
+                  "all": [
+                    {
+                      "flag": "starterFed"
+                    },
+                    {
+                      "elapsed": [
+                        "fedAt",
+                        0.1
+                      ]
+                    }
+                  ]
+                }
+              },
+              "text": "The starter's flat. Feed it first and give it time to bubble up."
+            },
+            {
+              "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. Tomorrow: the oven.",
+              "do": [
+                {
+                  "take": "flour"
+                },
+                {
+                  "give": "dough"
+                },
+                {
+                  "unset": "starterFed"
+                },
+                {
+                  "clock": 0.5
+                },
+                {
+                  "meter": {
+                    "spirit": 1
+                  }
+                },
+                {
+                  "skill": "sourdough"
+                },
+                {
+                  "hands": "sourdough"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "fixes3",
+      "name": "Warmed Milk",
+      "needs": [
+        "milk"
+      ],
+      "if": {
+        "room": "kitchen"
+      },
+      "notYet": "Milk for cheese warms in the kettle's water, at the back of the kitchen stove.",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "elapsed": [
+                  "milkedAt",
+                  2
+                ]
+              },
+              "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+              "do": [
+                {
+                  "swap": [
+                    "milk",
+                    "pail"
+                  ]
+                },
+                {
+                  "give": "clabber"
+                }
+              ]
+            },
+            {
+              "if": {
+                "notFlag": "stoveLit"
+              },
+              "text": "The stove's cold. Nothing to warm it with."
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "smoke_back"
+                  },
+                  {
+                    "notFlag": "smoke_fixed"
+                  },
+                  {
+                    "notFlag": "smoke_wait"
+                  }
+                ]
+              },
+              "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "milk",
+                    "pail"
+                  ]
+                },
+                {
+                  "give": "cheese_milk"
+                },
+                {
+                  "unset": "dirtyMilk"
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            },
+            {
+              "if": {
+                "has": "thermometer"
+              },
+              "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "milk",
+                    "pail"
+                  ]
+                },
+                {
+                  "give": "cheese_milk"
+                },
+                {
+                  "unset": "dirtyMilk"
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            },
+            {
+              "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "milk",
+                    "pail"
+                  ]
+                },
+                {
+                  "give": "cheese_milk"
+                },
+                {
+                  "unset": "dirtyMilk"
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "fixes3",
+      "name": "Warmed Milk",
+      "needs": [
+        "cold_milk"
+      ],
+      "if": {
+        "room": "kitchen"
+      },
+      "notYet": "Milk for cheese warms in the kettle's water, at the back of the kitchen stove.",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "notFlag": "stoveLit"
+              },
+              "text": "The stove's cold. Nothing to warm it with."
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "smoke_back"
+                  },
+                  {
+                    "notFlag": "smoke_fixed"
+                  },
+                  {
+                    "notFlag": "smoke_wait"
+                  }
+                ]
+              },
+              "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "cold_milk",
+                    "cheese_milk"
+                  ]
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            },
+            {
+              "if": {
+                "has": "thermometer"
+              },
+              "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "cold_milk",
+                    "cheese_milk"
+                  ]
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            },
+            {
+              "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+              "do": [
+                {
+                  "swap": [
+                    "cold_milk",
+                    "cheese_milk"
+                  ]
+                },
+                {
+                  "set": "cheese_warmed"
+                },
+                {
+                  "focus": "cheese"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
   "combos": [
+    {
+      "tag": "fixes3",
+      "items": [
+        "pots",
+        "compost_bucket"
+      ],
+      "text": "Pots and compost. Now the seedlings, at the potting bench.",
+      "do": []
+    },
+    {
+      "tag": "fixes3",
+      "items": [
+        "seedlings",
+        "compost_bucket"
+      ],
+      "text": "",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "has": [
+                  "seedlings",
+                  "pots",
+                  "compost_bucket"
+                ]
+              },
+              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+              "do": [
+                {
+                  "take": [
+                    "seedlings",
+                    "pots"
+                  ]
+                },
+                {
+                  "give": "bumped"
+                },
+                {
+                  "clock": 1
+                }
+              ]
+            },
+            {
+              "if": {
+                "has": [
+                  "seedlings",
+                  "pots"
+                ]
+              },
+              "text": "Seedlings, pots... and something good to pot into. Finished compost."
+            },
+            {
+              "if": {
+                "has": "seedlings"
+              },
+              "text": "They need bigger pots. Try the seed shelf."
+            },
+            {
+              "text": "Bring seedlings, pots and compost here."
+            }
+          ]
+        }
+      ],
+      "if": {
+        "room": "garden"
+      }
+    },
+    {
+      "tag": "fixes3",
+      "items": [
+        "seedlings",
+        "pots"
+      ],
+      "text": "",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "has": [
+                  "seedlings",
+                  "pots",
+                  "compost_bucket"
+                ]
+              },
+              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+              "do": [
+                {
+                  "take": [
+                    "seedlings",
+                    "pots"
+                  ]
+                },
+                {
+                  "give": "bumped"
+                },
+                {
+                  "clock": 1
+                }
+              ]
+            },
+            {
+              "if": {
+                "has": [
+                  "seedlings",
+                  "pots"
+                ]
+              },
+              "text": "Seedlings, pots... and something good to pot into. Finished compost."
+            },
+            {
+              "if": {
+                "has": "seedlings"
+              },
+              "text": "They need bigger pots. Try the seed shelf."
+            },
+            {
+              "text": "Bring seedlings, pots and compost here."
+            }
+          ]
+        }
+      ],
+      "if": {
+        "room": "garden"
+      }
+    },
+    {
+      "tag": "fixes3",
+      "items": [
+        "seedlings",
+        "pots"
+      ],
+      "text": "Pot them up at the potting bench, in the garden, with finished compost.",
+      "do": []
+    },
     {
       "tag": "chains_g",
       "items": [

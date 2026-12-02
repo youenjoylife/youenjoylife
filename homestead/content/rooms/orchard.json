@@ -1364,8 +1364,17 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "A wasp. A thud in the long grass. Another. The trees letting go, one at a time.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "berries",

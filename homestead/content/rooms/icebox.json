@@ -1,7 +1,7 @@
 {
   "id": "icebox",
   "name": "The Old Refrigerator",
-  "first": "The seal lets go with a sigh, and weeks of smell. Milk from before. A crisper best not considered. A crayon PAPA + GOATS on the door.",
+  "first": "The seal lets go with a sigh, and months of smell. Milk from before. A crisper best not considered. A crayon PAPA + GOATS on the door.",
   "desc": [
     {
       "if": {
@@ -1622,6 +1622,13 @@
         "make": [
           {
             "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Clean it first: vinegar and water on every shelf. There's vinegar in the pantry.",
+            "tag": "fixes3"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "iceClean"
@@ -1687,6 +1694,38 @@
           }
         ],
         "use": [
+          {
+            "with": "water_bucket",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Plain water just moves the smell around. Vinegar in it would cut it. There's vinegar in the pantry.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Plain water just moves the smell around. Vinegar in it would cut it. There's vinegar in the pantry.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "ash",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Gritty and gray, and the smell stays. Vinegar and water cuts it. There's vinegar in the pantry.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "notFlag": "iceClean"
+            },
+            "text": "Clean it first: vinegar and water on every shelf. There's vinegar in the pantry.",
+            "tag": "fixes3"
+          },
           {
             "with": "spring_water",
             "if": {
@@ -2060,7 +2099,41 @@
         80
       ],
       "actions": {
-        "look": "The plug, on the floor.",
+        "look": [
+          {
+            "if": {
+              "notFlag": "sawPlug"
+            },
+            "text": "The plug, on the floor. Not yanked out: the cord is coiled once around it, neatly, the way you'd set something down to come back to.",
+            "do": [
+              {
+                "set": "sawPlug"
+              }
+            ],
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sawSwitch"
+                }
+              ]
+            },
+            "text": "The plug, coiled neat on the floor. You keep coming back to it. Pulled before the lights went out, or after?",
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "flag": "sawPlug"
+            },
+            "text": "The plug, coiled neat on the floor, where somebody set it.",
+            "tag": "deepen"
+          },
+          {
+            "text": "The plug, on the floor."
+          }
+        ],
         "use": "You plug it in. Nothing. You still had to try.",
         "take": [
           {

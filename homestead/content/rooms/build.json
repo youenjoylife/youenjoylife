@@ -1098,8 +1098,24 @@
           {
             "text": "Solid cob. A niche near the top, out of reach for now."
           }
+        ],
+        "listen": [
+          {
+            "text": "Mud drying makes a sound if you put your ear close: a fine, dry crackle, like it's thinking.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit with your back against the wall you built. It's warm. It held the day's sun for you.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "shed",

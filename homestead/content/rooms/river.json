@@ -811,6 +811,49 @@
         "look": "Clear and fast, knee deep in the middle. The ditch water starts here.",
         "use": [
           {
+            "with": "bucket",
+            "text": "A heavy bucket of river water, for the garden and the goats. To drink it: filter it first, then a rolling boil.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "water_bucket",
+            "text": "Your bucket's already full.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "compost_bucket",
+            "text": "Your bucket's full of compost. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "Your bucket's full of manure. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pig_manure",
+            "text": "Your bucket's full of pig bedding. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "clay_soil",
+            "text": "Your bucket's full of clay. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pail",
+            "text": "The pail's for milk, nothing else. The rusty bucket carries water.",
+            "tag": "fixes3"
+          },
+          {
             "with": "hide",
             "if": {
               "flag": "hide_stiff"
@@ -1056,8 +1099,24 @@
             ]
           }
         ],
-        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now."
-      }
+        "use": "Basket whips are cut in late winter or early spring, before the leaves. Too leafy now.",
+        "listen": [
+          {
+            "text": "The willow combing the current. Every leaf turned the same way.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit in the willow shade. The river is always leaving, and it's always here.",
+            "tag": "deepen"
+          }
+        ]
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "nettles",
@@ -1110,6 +1169,31 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "plumsPicked"
+                }
+              ]
+            },
+            "text": "You and {friend} fill your shirts. Jam, drying, fermenting.",
+            "do": [
+              {
+                "set": "plumsPicked"
+              },
+              {
+                "give": "plums"
+              },
+              {
+                "skill": "wild_fruit"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "if": {
               "all": [
@@ -1192,6 +1276,31 @@
                 "set": "chokesPicked"
               },
               {
+                "give": "chokecherries"
+              },
+              {
+                "skill": "wild_fruit"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "chokesPicked"
+                }
+              ]
+            },
+            "text": "Clusters into the pail. Syrup, jelly, wine: cooking takes most of the pucker. Fruit only. Never eat the seeds or crack the pits.",
+            "do": [
+              {
+                "set": "chokesPicked"
+              },
+              {
                 "meter": {
                   "food": 1
                 }
@@ -1235,6 +1344,64 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hailDone"
+                    },
+                    {
+                      "notFlag": "tracksRead"
+                    }
+                  ]
+                },
+                {
+                  "pz": "swarm"
+                },
+                {
+                  "notFlag": "fadeWarn_tracks"
+                }
+              ]
+            },
+            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. The Swarm won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tracks"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hailDone"
+                    },
+                    {
+                      "notFlag": "tracksRead"
+                    }
+                  ]
+                },
+                {
+                  "pz": "headgate"
+                },
+                {
+                  "notFlag": "fadeWarn_tracks"
+                }
+              ]
+            },
+            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. Our Turn at the Headgate won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tracks"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
             "tag": "fixes",
             "if": {
               "notFlag": "tracksRead"
@@ -1267,6 +1434,64 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hailDone"
+                    },
+                    {
+                      "notFlag": "tracksRead"
+                    }
+                  ]
+                },
+                {
+                  "pz": "swarm"
+                },
+                {
+                  "notFlag": "fadeWarn_tracks"
+                }
+              ]
+            },
+            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. The Swarm won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tracks"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hailDone"
+                    },
+                    {
+                      "notFlag": "tracksRead"
+                    }
+                  ]
+                },
+                {
+                  "pz": "headgate"
+                },
+                {
+                  "notFlag": "fadeWarn_tracks"
+                }
+              ]
+            },
+            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. Our Turn at the Headgate won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tracks"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
             "do": [
@@ -1329,6 +1554,13 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "flag": "heron_done"
+            },
+            "text": "The heron, in its place. When you look at it now it looks back, once, like someone checking you're still there.",
+            "tag": "deepen"
+          },
           {
             "if": {
               "all": [
@@ -1411,8 +1643,17 @@
           {
             "text": "It lifts off on huge slow wings, complaining, and lands downstream."
           }
+        ],
+        "listen": [
+          {
+            "text": "Nothing. The heron is very good at nothing.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "stones",
@@ -1432,6 +1673,25 @@
       },
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "heron_done"
+                },
+                {
+                  "notFlag": "n_stones"
+                }
+              ]
+            },
+            "text": "Shadows holding in the seam below the stones. In the mud at the edge, two cold footprints, yours, filling slowly with water.",
+            "do": [
+              {
+                "set": "n_stones"
+              }
+            ],
+            "tag": "deepen"
+          },
           {
             "if": {
               "all": [
@@ -1580,10 +1840,19 @@
             ],
             "tag": "chains_d"
           }
+        ],
+        "listen": [
+          {
+            "text": "Fast water on one side, slow on the other. The seam between them hums.",
+            "tag": "deepen"
+          }
         ]
       },
       "_verbs_chains_d": [
         "stay"
+      ],
+      "_verbs_deepen": [
+        "listen"
       ]
     },
     {
@@ -1626,6 +1895,45 @@
           "Deep green water under a cut bank. Trout hold here, facing upstream."
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "poolQuiet"
+                },
+                {
+                  "phase": "Early Summer"
+                },
+                {
+                  "count": [
+                    "fish",
+                    ">=",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "fish",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A grasshopper drifted along the cut bank. A brown trout, a foot long, gold-bellied. You thank it.",
+            "do": [
+              {
+                "inc": "fish"
+              },
+              {
+                "give": "trout"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "if": {
               "flag": "poolQuiet"

@@ -767,8 +767,17 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Straw, and wind through straw. The arrows that missed are somewhere in the grass, listening too.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "arrows",

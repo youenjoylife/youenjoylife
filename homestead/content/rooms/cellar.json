@@ -1264,10 +1264,26 @@
             ],
             "tag": "chains_c"
           }
+        ],
+        "listen": [
+          {
+            "text": "Jars ticking as the cellar cools. Ten degrees cooler, and you can hear it.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit on the cellar step in the cool and the dark. Everything in here is keeping. So are you.",
+            "tag": "deepen"
+          }
         ]
       },
       "_verbs_chains_c": [
         "take"
+      ],
+      "_verbs_deepen": [
+        "listen",
+        "stay"
       ]
     },
     {
@@ -1362,6 +1378,32 @@
           }
         ],
         "use": [
+          {
+            "with": "water_bucket",
+            "if": {
+              "notFlag": "st_eggs"
+            },
+            "text": "Water for something meant to keep a year wants to be clean: spring water, from the spring box up in the hills.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "lime",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "st_eggs"
+                },
+                {
+                  "notFlag": "eggs_water"
+                },
+                {
+                  "notFlag": "st_water1"
+                }
+              ]
+            },
+            "text": "Dry lime in a dry crock: plaster, not water glass. Clean water first: spring water, or a ladle from the drinking crocks once they're full.",
+            "tag": "fixes3"
+          },
           {
             "with": "eggs",
             "if": {
@@ -2308,6 +2350,11 @@
         "use": [
           {
             "with": "water_bucket",
+            "text": "Pond, river or barrel water isn't for drinking. Fill these from the spring box up in the hills, once it's cleaned.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "water_bucket",
             "text": "Pond or barrel water isn't for drinking. Fill these from a clean spring."
           },
           {
@@ -2375,7 +2422,18 @@
         90
       ],
       "actions": {
-        "look": "Last year's canned jars, lids flat and tight. One jar of green beans has a lid domed like a little hill.",
+        "look": [
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "In the curve of the old jars the cellar bends. For a breath there are more shelves than there are, more jars, and a hand that isn't yours resting on one of them.",
+            "tag": "deepen"
+          },
+          {
+            "text": "Last year's canned jars, lids flat and tight. One jar of green beans has a lid domed like a little hill."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -2534,6 +2592,13 @@
         "look": [
           {
             "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "An empty tin lantern on its hook. The back of the cellar is black past it. It wants a light: a candle, or live coals carried in a pot from a fire.",
+            "tag": "fixes3"
+          },
+          {
+            "if": {
               "flag": "lanternLit"
             },
             "text": "Lantern light, warm over the shelves."
@@ -2566,6 +2631,32 @@
                 "set": "lanternLit"
               }
             ]
+          },
+          {
+            "with": "*",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It wants something that burns: a candle, or live coals from a fire.",
+            "tag": "fixes3"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. Bring the light to it.",
+            "tag": "fixes3"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. Bring the light to it.",
+            "tag": "fixes3"
           }
         ]
       },
@@ -2592,6 +2683,10 @@
           "fill": "#f4c45a",
           "opacity": 0.8
         }
+      ],
+      "_verbs_fixes3": [
+        "take",
+        "open"
       ]
     },
     {
@@ -2735,6 +2830,12 @@
             },
             "text": "Your hands are full. You feel how full."
           }
+        ],
+        "listen": [
+          {
+            "text": "From behind the far wall, very faint, something like a knock, patient, not asking to be let in.",
+            "tag": "deepen"
+          }
         ]
       },
       "art": [
@@ -2795,7 +2896,10 @@
         "type": "door",
         "hinge": "left",
         "inside": "warm"
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "sunclock_hollow",
@@ -2860,7 +2964,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>All we can experience is this moment. We can think about the past, we can worry about what might come in the future, but all we have is now, whether we think we do or not.</i> Under it, in crayon, a sun with a smile.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -2890,7 +2994,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>All we can experience is this moment. We can think about the past, we can worry about what might come in the future, but all we have is now, whether we think we do or not.</i> Under it, in crayon, a sun with a smile.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -2918,6 +3022,142 @@
         }
       },
       "tag": "chains_g"
+    },
+    {
+      "id": "mainswitch",
+      "name": "Main Switch",
+      "rect": [
+        212,
+        150,
+        110,
+        120
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "sawPlug"
+          },
+          {
+            "act": 3
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            232,
+            168,
+            70,
+            86
+          ],
+          "fill": "#6a6a6a",
+          "r": 4,
+          "if": {
+            "all": [
+              {
+                "flag": "sawPlug"
+              },
+              {
+                "act": 3
+              }
+            ]
+          }
+        },
+        {
+          "rect": [
+            258,
+            200,
+            18,
+            34
+          ],
+          "fill": "#2a2a2a",
+          "if": {
+            "all": [
+              {
+                "flag": "sawPlug"
+              },
+              {
+                "act": 3
+              }
+            ]
+          }
+        },
+        {
+          "rect": [
+            244,
+            212,
+            46,
+            10
+          ],
+          "fill": "#e8dcb0",
+          "if": {
+            "all": [
+              {
+                "flag": "sawPlug"
+              },
+              {
+                "act": 3
+              }
+            ]
+          }
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "sawSwitch"
+            },
+            "text": "The main switch, thrown to OFF. Across the handle, a strip of tape, and on it in Yoshua's tall slanted hand: LEAVE IT.",
+            "do": [
+              {
+                "set": "sawSwitch"
+              }
+            ]
+          },
+          {
+            "if": {
+              "skill": "v_delia2"
+            },
+            "text": "OFF, and the tape: LEAVE IT. Either they shut the house down before they went, tidy as the plug upstairs. Or this hill went dark first, on purpose. Delia wrote that on her last Tuesday the hill was bright as noon at dusk. A switch that's off doesn't do that."
+          },
+          {
+            "text": "OFF, and the tape: LEAVE IT. They shut the house down before they went, tidy as the plug upstairs. Or the hill went dark first, on purpose. The switch doesn't say which."
+          }
+        ],
+        "use": {
+          "with": "*",
+          "text": "Your hand rests on it. LEAVE IT, the tape says. You leave it.",
+          "do": [
+            {
+              "set": "sawSwitch"
+            }
+          ]
+        },
+        "take": {
+          "text": "Your hand rests on it. LEAVE IT, the tape says. You leave it.",
+          "do": [
+            {
+              "set": "sawSwitch"
+            }
+          ]
+        },
+        "open": {
+          "text": "The cover swings. Old fuses, every one whole. Nothing burned out. Somebody turned it off.",
+          "do": [
+            {
+              "set": "sawSwitch"
+            }
+          ]
+        },
+        "listen": {
+          "text": "No hum. A switch that's off makes the same sound as one that never was."
+        },
+        "speak": {
+          "text": "\"Why?\" The tape says what it says."
+        }
+      },
+      "tag": "deepen"
     }
   ],
   "exits": [
@@ -2955,6 +3195,42 @@
     "room"
   ],
   "hint": [
+    {
+      "tag": "deepen",
+      "text": "Out in the packed floor, something's different. A round hollow where there wasn't one.",
+      "if": {
+        "all": [
+          {
+            "flag": "sunclock_open"
+          },
+          {
+            "notFlag": "sunclock_done"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "tag": "deepen",
+      "text": "On the wall by the dark doorway, something gray and square you've never looked at.",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "sawPlug"
+              },
+              {
+                "act": 3
+              }
+            ]
+          },
+          {
+            "notFlag": "sawSwitch"
+          }
+        ]
+      }
+    },
     {
       "text": "The back of the cellar is black, and something there is waiting. An empty tin lantern hangs on a hook.",
       "if": {

@@ -1156,8 +1156,24 @@
       "actions": {
         "look": "The road runs down to town. A crow works the ditch. Nobody is coming, and the quiet sounds like room to breathe.",
         "speak": "You call down the road. Your voice comes back alone.",
-        "take": "Road dust, mostly decomposed granite. It isn't going anywhere. Neither are you."
-      }
+        "take": "Road dust, mostly decomposed granite. It isn't going anywhere. Neither are you.",
+        "listen": [
+          {
+            "text": "Not one engine, all day. You've never heard a road this empty. Wind in the ditch grass, and far off, a dog that belongs to nobody now.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand in the road a long time. Nobody comes. That used to be the scary part.",
+            "tag": "deepen"
+          }
+        ]
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "hills",
@@ -1170,6 +1186,28 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "n_hills"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "Behind the second hill, the smoke is still there, thin as a pencil line. On still evenings it smells, very faintly, like bread.",
+            "do": [
+              {
+                "set": "n_hills"
+              }
+            ],
+            "tag": "deepen"
+          },
           {
             "if": {
               "all": [
@@ -1197,8 +1235,17 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "The hills don't make a sound. Then, once, very far, a screen door.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "buildings",
@@ -1296,7 +1343,7 @@
             "text": "Empty now. You put the flag down."
           },
           {
-            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. LOVE, AMIYA.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
             "do": [
               {
                 "set": "gotLetter"
@@ -1318,7 +1365,7 @@
             "text": "Empty now. You put the flag down."
           },
           {
-            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. And under it, a small notebook with a pencil tied to it by a length of string. On the first page, in a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. LOVE, AMIYA.</b> <span class=\"dim\">(You can open it any time with the Notebook button.)</span>",
             "do": [
               {
                 "set": "gotLetter"
@@ -1382,6 +1429,20 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "phase": "Early Fall"
+                }
+              ]
+            },
+            "text": "Clear glass, cold. But on the inside, very faint, a second drawing has fogged and dried: the gate, YOU, and beside you a much smaller figure, holding your hand.",
+            "tag": "deepen"
+          },
           {
             "if": {
               "flag": "win_drawn"

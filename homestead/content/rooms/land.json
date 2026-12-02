@@ -1299,8 +1299,17 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Wind coming down off the snow, and under it the creek, telling the same story it told yesterday.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "pond",
@@ -1313,6 +1322,28 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bigu_done"
+                },
+                {
+                  "flag": "looked_land_pond"
+                },
+                {
+                  "notFlag": "n_pond"
+                }
+              ]
+            },
+            "text": "The pond holds the sky so still you can see where the flat stone is warm. In the moss beside it, Bigu's shape, and a bigger hollow next to it. Yours.",
+            "do": [
+              {
+                "set": "n_pond"
+              }
+            ],
+            "tag": "deepen"
+          },
           {
             "tag": "glimmers",
             "text": "The surface shows the sky. You look for your face in it. The sky is enough.",
@@ -1358,6 +1389,31 @@
           }
         ],
         "use": [
+          {
+            "with": "compost_bucket",
+            "text": "Your bucket's full of compost. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "Your bucket's full of manure. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pig_manure",
+            "text": "Your bucket's full of pig bedding. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "clay_soil",
+            "text": "Your bucket's full of clay. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pail",
+            "text": "The pail's for milk, nothing else. The rusty bucket carries water.",
+            "tag": "fixes3"
+          },
           {
             "with": "hide",
             "if": {
@@ -1429,8 +1485,31 @@
           }
         ],
         "speak": "The frogs answer, then think better of it.",
-        "eat": "A whole ecosystem in there would object."
-      }
+        "eat": "A whole ecosystem in there would object.",
+        "listen": [
+          {
+            "text": "Frogs, then not frogs. The ducks muttering. A fish turning over in the warm top water.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit at the edge. Water striders. A dragonfly hitches a ride on a reed. Your breathing slows to the pond's.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "deepen"
+          }
+        ]
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "headgate",
@@ -2026,6 +2105,35 @@
             "if": {
               "all": [
                 {
+                  "flag": "wood_knock"
+                },
+                {
+                  "notFlag": "n_seasoned"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "bigu_3"
+                    },
+                    {
+                      "notFlag": "bigu_2"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The old stack, bark up, gray, every end squared. You catch yourself squaring yours the same way, and wonder whose habit it was first.",
+            "do": [
+              {
+                "set": "n_seasoned"
+              }
+            ],
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "bigu"
                 },
                 {
@@ -2500,10 +2608,19 @@
             "text": "On the ground it would drink the ground. Off the ground, on rails.",
             "tag": "chains_e"
           }
+        ],
+        "listen": [
+          {
+            "text": "Teeth tearing grass, a steady rip and chew. Somewhere in it a bell that isn't on any goat.",
+            "tag": "deepen"
+          }
         ]
       },
       "_verbs_chains_e": [
         "use"
+      ],
+      "_verbs_deepen": [
+        "listen"
       ]
     },
     {
@@ -3445,6 +3562,22 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "sawPrints"
+                },
+                {
+                  "actIs": [
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Where the bare footprints stopped, the grass grows a shade greener, in a small round. Like something stood there a long time, and is still standing.",
+            "tag": "deepen"
+          },
+          {
+            "if": {
               "act": 4
             },
             "text": "Three shapes at the tree line, tall, middle, small, like heat over a road."
@@ -3460,6 +3593,28 @@
           }
         ],
         "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "waved"
+                }
+              ]
+            },
+            "text": "You lift your hand to the shapes in the trees. The small one waves back.",
+            "do": [
+              {
+                "evo": 2
+              },
+              {
+                "set": "waved"
+              }
+            ],
+            "tag": "deepen"
+          },
           {
             "if": {
               "act": 4
@@ -3833,8 +3988,54 @@
               "evo": 1
             }
           ]
-        }
-      }
+        },
+        "use": [
+          {
+            "with": "bean_few",
+            "if": {
+              "flag": "bean_have"
+            },
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "before": "Early Summer"
+                    },
+                    "text": "The ground's still cold. Beans rot in cold soil. Wait for the frost to be over."
+                  },
+                  {
+                    "text": "You kneel in the last footprint and press one bean in, a knuckle deep. The other two go back in your pocket. Plant some, save some. The print fits your knee exactly.",
+                    "do": [
+                      {
+                        "take": "bean_few"
+                      },
+                      {
+                        "set": "bean_planted"
+                      },
+                      {
+                        "mark": "beanAt"
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "*",
+            "text": "Not with that. The prints only stop.",
+            "tag": "fixes3"
+          }
+        ]
+      },
+      "_verbs_fixes3": [
+        "use"
+      ]
     },
     {
       "id": "barnhouse",
@@ -4210,12 +4411,19 @@
         60
       ],
       "if": {
-        "all": [
+        "any": [
           {
-            "pz": "bean"
+            "all": [
+              {
+                "pz": "bean"
+              },
+              {
+                "flag": "bean_have"
+              }
+            ]
           },
           {
-            "flag": "bean_have"
+            "flag": "bean_planted"
           }
         ]
       },
@@ -4878,6 +5086,186 @@
           }
         ],
         "use": [
+          {
+            "with": "soft_cheese",
+            "if": {
+              "flag": "crow_gift"
+            },
+            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "flag": "crow_left"
+            },
+            "text": "Something's already there for them. Walk away. Let them come.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "flag": "crow_gift"
+            },
+            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "flag": "crow_left"
+            },
+            "text": "Something's already there for them. Walk away. Let them come.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "flag": "crow_gift"
+            },
+            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "flag": "crow_left"
+            },
+            "text": "Something's already there for them. Walk away. Let them come.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "chokecherries"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "flag": "crow_gift"
+            },
+            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "flag": "crow_left"
+            },
+            "text": "Something's already there for them. Walk away. Let them come.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "plums"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "with": "scraps",
             "if": {
@@ -5742,6 +6130,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "sunclock_open"
+                },
+                {
+                  "notFlag": "sunclock_done"
+                }
+              ]
+            },
+            "text": "The stone sits a finger behind the noon shadow now. The sun has turned for the year. Under the house, down in the cellar, something knocked.",
+            "tag": "deepen"
+          },
+          {
+            "if": {
               "flag": "sunclock_done"
             },
             "text": "A stick and a stone. Noon comes here every day."
@@ -5767,7 +6169,7 @@
                 }
               ]
             },
-            "text": "Noon. The shadow of the stick has grown a finger past the stone since you set it. The sun is on its way back down the year. You feel it under your feet more than hear it: somewhere under the house, a soft knock, like a held breath let go.",
+            "text": "Noon. The shadow of the stick has grown a finger past the stone since you set it. The sun is on its way back down the year. You feel it under your feet more than hear it: somewhere under the house, down where the cellar is, a soft knock, like a lid settling.",
             "do": [
               {
                 "set": "sunclock_open"

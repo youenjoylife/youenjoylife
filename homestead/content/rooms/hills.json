@@ -948,6 +948,28 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "before": "High Summer"
+                },
+                {
+                  "notHas": "greens"
+                }
+              ]
+            },
+            "text": "Only the ones you can name for certain, matched leaf for leaf to Yoshua's pressed pages: wild plants have look-alikes. The tender tops, a few from each plant. Plenty left.",
+            "do": [
+              {
+                "give": "greens"
+              },
+              {
+                "skill": "forage_greens"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
               "phase": "High Summer"
             },
             "text": "Too bitter now. Next spring."
@@ -971,6 +993,20 @@
           }
         ],
         "eat": [
+          {
+            "if": {
+              "before": "High Summer"
+            },
+            "text": "You pick a few leaves you can name for certain, matched to Yoshua's pressed pages, and eat them standing up. Bitter and bright.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "text": "You pick a few leaves and eat them standing up. Bitter and bright.",
             "do": [
@@ -1011,8 +1047,17 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Grasshoppers, and the dry tick of seed heads. The hill is busy without you.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "cattails",
@@ -1096,6 +1141,31 @@
         ],
         "use": [
           {
+            "with": "compost_bucket",
+            "text": "Your bucket's full of compost. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "Your bucket's full of manure. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pig_manure",
+            "text": "Your bucket's full of pig bedding. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "clay_soil",
+            "text": "Your bucket's full of clay. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pail",
+            "text": "The pail's for milk, nothing else. The rusty bucket carries water.",
+            "tag": "fixes3"
+          },
+          {
             "with": "milk",
             "text": "The spring box is the source, but it's a long walk from the barn, and the milk warms in the pail while you stand here. The same spring runs down to the dairy, behind the milking stand: a stone trough, cold all year.",
             "tag": "fixes2"
@@ -1141,6 +1211,25 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Water out of the hill, the same note it's held for a hundred years. Under it, once, you'd swear, a child laughing.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit by the spring with your hands in the cold. The hill holds still around you.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "deepen"
+          }
         ]
       },
       "secret": {
@@ -1148,7 +1237,11 @@
         "times": 2,
         "give": "warmstone",
         "text": "You lift the veined stone from the cold water. It's warm."
-      }
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "clay",

@@ -566,7 +566,7 @@
         290
       ],
       "actions": {
-        "look": "Loaves on the racks behind the glass. The door is unlocked. A sign: TAKE WHAT YOU NEED. — R.",
+        "look": "Loaves on the racks behind the glass. The door is unlocked. A sign: TAKE WHAT YOU NEED. R.",
         "open": {
           "if": {
             "notFlag": "bakeryBread"

@@ -2505,10 +2505,19 @@
             "text": "Nothing on the frame but the laces.",
             "tag": "chains_f"
           }
+        ],
+        "listen": [
+          {
+            "text": "The frame creaks under nothing. Taut things remember being pulled.",
+            "tag": "deepen"
+          }
         ]
       },
       "_verbs_chains_f": [
         "make"
+      ],
+      "_verbs_deepen": [
+        "listen"
       ]
     },
     {

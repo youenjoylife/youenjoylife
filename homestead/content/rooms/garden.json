@@ -1768,8 +1768,169 @@
           {
             "text": "Bring seedlings, pots and compost here."
           }
+        ],
+        "use": [
+          {
+            "with": "compost_bucket",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots",
+                        "compost_bucket"
+                      ]
+                    },
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "do": [
+                      {
+                        "take": [
+                          "seedlings",
+                          "pots"
+                        ]
+                      },
+                      {
+                        "give": "bumped"
+                      },
+                      {
+                        "clock": 1
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots"
+                      ]
+                    },
+                    "text": "Seedlings, pots... and something good to pot into. Finished compost."
+                  },
+                  {
+                    "if": {
+                      "has": "seedlings"
+                    },
+                    "text": "They need bigger pots. Try the seed shelf."
+                  },
+                  {
+                    "text": "Bring seedlings, pots and compost here."
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "pots",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots",
+                        "compost_bucket"
+                      ]
+                    },
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "do": [
+                      {
+                        "take": [
+                          "seedlings",
+                          "pots"
+                        ]
+                      },
+                      {
+                        "give": "bumped"
+                      },
+                      {
+                        "clock": 1
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots"
+                      ]
+                    },
+                    "text": "Seedlings, pots... and something good to pot into. Finished compost."
+                  },
+                  {
+                    "if": {
+                      "has": "seedlings"
+                    },
+                    "text": "They need bigger pots. Try the seed shelf."
+                  },
+                  {
+                    "text": "Bring seedlings, pots and compost here."
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "seedlings",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots",
+                        "compost_bucket"
+                      ]
+                    },
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "do": [
+                      {
+                        "take": [
+                          "seedlings",
+                          "pots"
+                        ]
+                      },
+                      {
+                        "give": "bumped"
+                      },
+                      {
+                        "clock": 1
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": [
+                        "seedlings",
+                        "pots"
+                      ]
+                    },
+                    "text": "Seedlings, pots... and something good to pot into. Finished compost."
+                  },
+                  {
+                    "if": {
+                      "has": "seedlings"
+                    },
+                    "text": "They need bigger pots. Try the seed shelf."
+                  },
+                  {
+                    "text": "Bring seedlings, pots and compost here."
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          }
         ]
-      }
+      },
+      "_verbs_fixes3": [
+        "use"
+      ]
     },
     {
       "id": "table",
@@ -1809,6 +1970,24 @@
           }
         ],
         "use": [
+          {
+            "with": "hailcloth",
+            "if": {
+              "flag": "cc_shade"
+            },
+            "text": "It's shaded already.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "hailcloth",
+            "text": "You stretch the hail cloth over its hoops above the table. Dappled shade, for the first days out.",
+            "do": [
+              {
+                "set": "cc_shade"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "with": "seedlings",
             "text": "Still crowded. Bump them up into bigger pots first."
@@ -2217,6 +2396,70 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "tomatoesPlanted"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "notFlag": "tomatoesPicked"
+                    }
+                  ]
+                },
+                {
+                  "pz": "trout"
+                },
+                {
+                  "notFlag": "fadeWarn_tomatoes"
+                }
+              ]
+            },
+            "text": "The tomatoes are ready. Picking them turns the season, and The Trout Line won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tomatoes"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "tomatoesPlanted"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "notFlag": "tomatoesPicked"
+                    }
+                  ]
+                },
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "notFlag": "fadeWarn_tomatoes"
+                }
+              ]
+            },
+            "text": "The tomatoes are ready. Picking them turns the season, and Lace won't wait past it. Do it again when you're ready.",
+            "do": [
+              {
+                "set": "fadeWarn_tomatoes"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "if": {
               "all": [
@@ -3043,6 +3286,31 @@
         "look": "A rain barrel. In this dry country, every drop gets decided on.",
         "use": [
           {
+            "with": "compost_bucket",
+            "text": "Your bucket's full of compost. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "Your bucket's full of manure. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pig_manure",
+            "text": "Your bucket's full of pig bedding. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "clay_soil",
+            "text": "Your bucket's full of clay. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pail",
+            "text": "The pail's for milk, nothing else. The rusty bucket carries water.",
+            "tag": "fixes3"
+          },
+          {
             "with": "potatoes",
             "text": "You scrub each potato shiny in the rain barrel and stack them to dry.",
             "do": [
@@ -3104,12 +3372,24 @@
             "text": "The barrel wants something to carry water in. An empty bucket."
           }
         ],
-        "open": "Dark water, a mosquito larva or two doing laps."
+        "open": "Dark water, a mosquito larva or two doing laps.",
+        "listen": [
+          {
+            "text": "A drip from the downspout, slow, like a clock that doesn't care what time it is.",
+            "tag": "deepen"
+          }
+        ]
       },
       "anim": {
         "type": "lid",
         "inside": "dark"
-      }
+      },
+      "if": {
+        "act": 1
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "sky",
@@ -3158,8 +3438,24 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Swallows low over the beds. When the crows go quiet, look west.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You lie down between the beds and watch the clouds. The beans keep growing. Nobody needs you for a minute.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "hailroll",
@@ -3516,6 +3812,23 @@
           }
         ],
         "use": [
+          {
+            "with": "ash",
+            "text": "You dust the leaves with ash. The aphids don't mind; now the kale is gray too. Tomorrow, more. This wants a different kind of attention.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "*",
+            "text": "You knock some off. Tomorrow, more. You're busy, not better.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "with": "*",
             "text": "Soapy water knocks some off. Tomorrow, more. You're busy, not better.",
@@ -3952,7 +4265,8 @@
     "bench",
     "table",
     "beds",
-    "hailroll"
+    "hailroll",
+    "barrel"
   ],
   "earlyExits": [
     "land",

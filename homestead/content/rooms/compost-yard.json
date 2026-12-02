@@ -818,6 +818,69 @@
         "make": [
           {
             "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
               "count": [
                 "layers",
                 ">=",
@@ -919,30 +982,6 @@
             ]
           },
           {
-            "tag": "fixes2",
-            "if": {
-              "all": [
-                {
-                  "notFlag": "mixTried"
-                },
-                {
-                  "not": {
-                    "skill": "compost_ratio"
-                  }
-                }
-              ]
-            },
-            "text": "You start forking in mostly scraps and manure. The greens make the heat, right? It packs down wet and heavy and already smells sharp. You fork it back apart. Greens feed the heat; browns hold the air. The book says roughly two to three parts brown to one part green, by volume.",
-            "do": [
-              {
-                "set": "mixTried"
-              },
-              {
-                "clock": 0.25
-              }
-            ]
-          },
-          {
             "text": "You have browns and greens. How do you build this layer?",
             "do": [
               {
@@ -1021,6 +1060,330 @@
           }
         ],
         "use": [
+          {
+            "with": "manure_bucket",
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "Big enough. Move it to the hot bay.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "You fork in scraps and manure on their own. It packs down wet and heavy and already smells sharp. You fork it back apart. Greens feed the heat; browns hold the air. The book says roughly two to three parts brown to one part green, by volume: leaves or straw with it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "Big enough. Move it to the hot bay.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "scraps",
+            "text": "You fork in scraps and manure on their own. It packs down wet and heavy and already smells sharp. You fork it back apart. Greens feed the heat; browns hold the air. The book says roughly two to three parts brown to one part green, by volume: leaves or straw with it.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "Big enough. Move it to the hot bay.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "straw",
+            "text": "Leaves and straw on their own make a dry, fluffy heap that would sit there all summer. Greens feed the heat: scraps, fresh manure.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "leaves",
+            "if": {
+              "count": [
+                "layers",
+                ">=",
+                3
+              ]
+            },
+            "text": "Big enough. Move it to the hot bay.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "leaves",
+            "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "leaves",
+            "text": "Leaves and straw on their own make a dry, fluffy heap that would sit there all summer. Greens feed the heat: scraps, fresh manure.",
+            "tag": "fixes3"
+          },
           {
             "with": "pig_manure",
             "text": "Pig bedding onto the pile. Their output, its input.",
@@ -1628,6 +1991,28 @@
             "with": "pitchfork"
           },
           {
+            "with": "pitchfork",
+            "if": {
+              "all": [
+                {
+                  "notElapsed": [
+                    "lastTurn",
+                    2.5
+                  ]
+                },
+                {
+                  "count": [
+                    "turns",
+                    "<",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "{Friend} leans on the fork. \"We just built it. Let it heat first. Then turn it every 5 to 7 days while it's hot.\"",
+            "tag": "fixes3"
+          },
+          {
             "if": {
               "notElapsed": [
                 "lastTurn",
@@ -1826,6 +2211,99 @@
         },
         "use": [
           {
+            "with": "pitchfork",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "cellarKey"
+                },
+                {
+                  "notHas": "bucket"
+                }
+              ]
+            },
+            "text": "You dig into the low heap with the fork. Near the base, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand. Bring the bucket for the compost itself.",
+            "do": [
+              {
+                "skill": [
+                  "compost_finished",
+                  "page_compost"
+                ]
+              },
+              {
+                "set": "cellarKey"
+              },
+              {
+                "give": "cellar_key"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "pitchfork",
+            "if": {
+              "has": "bucket"
+            },
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "cellarKey"
+                    },
+                    "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand.",
+                    "do": [
+                      {
+                        "swap": [
+                          "bucket",
+                          "compost_bucket"
+                        ]
+                      },
+                      {
+                        "skill": [
+                          "compost_finished",
+                          "page_compost"
+                        ]
+                      },
+                      {
+                        "set": "cellarKey"
+                      },
+                      {
+                        "give": "cellar_key"
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Dark, crumbly compost fills the bucket. It smells like the forest floor.",
+                    "do": [
+                      {
+                        "swap": [
+                          "bucket",
+                          "compost_bucket"
+                        ]
+                      },
+                      {
+                        "skill": "compost_finished"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "pitchfork",
+            "text": "Dark, crumbly, ready. The fork turns it fine; the bucket carries it.",
+            "tag": "fixes3"
+          },
+          {
             "with": "bucket",
             "if": {
               "notFlag": "cellarKey"
@@ -1963,8 +2441,20 @@
             "text": "Bare-handed? Bring the bucket."
           }
         ],
-        "eat": "It smells good enough to eat. It is not."
-      }
+        "eat": "It smells good enough to eat. It is not.",
+        "listen": [
+          {
+            "text": "Nothing. Finished compost is quiet. All the noise went into making it.",
+            "tag": "deepen"
+          }
+        ]
+      },
+      "if": {
+        "act": 1
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "leaves",
@@ -2183,6 +2673,9 @@
         ],
         "eat": "No. The goats would be embarrassed for you.",
         "speak": "You thank the absent goats. Somewhere, a goat ignores you."
+      },
+      "if": {
+        "act": 1
       }
     },
     {
@@ -2439,7 +2932,9 @@
     "leaves",
     "straw",
     "pail",
-    "fork"
+    "fork",
+    "barrow",
+    "finished"
   ],
   "earlyExits": [
     "land",

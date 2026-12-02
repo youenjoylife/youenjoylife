@@ -3085,7 +3085,7 @@
           }
         ]
       },
-      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span> <span class=\"account\"><i>“I came up here broken, wanting someone to tell me what to do. They didn't fix me. They handed me a shovel.”</i></span>",
+      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span> <span class=\"account\"><i>“I came up here broken, wanting someone to tell me what to do. They didn't fix me. They handed me a shovel.”</i></span> <span class=\"account\"><i>“Town called it a cult. A cult of compost, maybe.”</i></span>",
       "do": [
         {
           "set": "echo_wren"
@@ -3275,7 +3275,7 @@
           }
         ]
       },
-      "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span> <span class=\"account\"><i>“We had this place from fifty-four to fifty-eight. The drought of fifty-six took the wheat, and the hail took what was left.”</i></span>",
+      "text": "Late at night the kitchen smells of coffee nobody made. For a breath the floor feels like linoleum underfoot, and there's a 1955 calendar where the window should be. Then it's packed earth again. <span class=\"found\">✦ A voice: Walt.</span> <span class=\"account\"><i>“We had this place from fifty-four to fifty-eight. The drought of fifty-six took the wheat, and the hail took what was left.”</i></span> <span class=\"account\"><i>“Listen to the person who wants to stay.”</i></span>",
       "do": [
         {
           "set": "echo_walt"
@@ -4332,7 +4332,7 @@
                 },
                 {
                   "ripple": {
-                    "text": "After the stag, the deer stayed away.",
+                    "text": "After you took the deer, the others kept their distance a while.",
                     "thread": "stag"
                   }
                 }
@@ -4465,10 +4465,13 @@
           },
           {
             "notFlag": "oldOneDone"
+          },
+          {
+            "before": "Early Fall"
           }
         ]
       },
-      "text": "Under the cut bank, a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars. Your line is in your hand.",
+      "text": "Under the cut bank, a trout as long as your arm, old and hook-jawed, spotted like a night sky with red stars.",
       "do": [
         {
           "set": [
@@ -4517,7 +4520,7 @@
                 "text": "Let her be. Watch her hold there.",
                 "then": [
                   {
-                    "text": "You wind in. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
+                    "text": "You keep still. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
                     "do": [
                       {
                         "unset": "oldOneHere"
@@ -5267,7 +5270,7 @@
           }
         ]
       },
-      "text": "{Friend} comes up from the gate slowly, reading, and hands you a second letter from Delia without a word. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span>",
+      "text": "{Friend} comes up from the gate with a letter, still sealed, and holds it out to you. Delia's handwriting again. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span> <span class=\"account\"><i>“I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes.”</i></span>",
       "do": [
         {
           "skill": "v_delia2"
@@ -5413,7 +5416,7 @@
       "if": {
         "notFlag": "hasNotebook"
       },
-      "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. — A.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
+      "text": "Squared to the table's edge as if meant to be found: a small notebook, a pencil tied on with string. In a child's careful capitals: <b>THIS IS YOUR NOTEBOOK. WHEN YOU LEARN SOMETHING IT GOES IN HERE. SO DO THE PAGES YOU FIND. LOVE, AMIYA.</b> You take it. <span class=\"dim\">(Open it any time with the Notebook button.)</span>",
       "do": [
         {
           "set": "hasNotebook"
@@ -5709,6 +5712,9 @@
                           "stance": "doubt",
                           "you": "A cult. That's what it sounds like."
                         }
+                      },
+                      {
+                        "set": "op_clip_cult"
                       }
                     ]
                   }
@@ -5727,6 +5733,9 @@
                           "stance": "trust",
                           "you": "A family doing things differently. Neighbors talk."
                         }
+                      },
+                      {
+                        "set": "op_clip_family"
                       }
                     ]
                   }
@@ -5745,6 +5754,9 @@
                           "stance": "open",
                           "you": "I don't know yet. I'll keep reading."
                         }
+                      },
+                      {
+                        "set": "op_clip_open"
                       }
                     ]
                   }
@@ -5855,6 +5867,9 @@
                           "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
                           "thread": "fire"
                         }
+                      },
+                      {
+                        "set": "ringKilled"
                       }
                     ]
                   }
@@ -6370,7 +6385,7 @@
                 "text": "Sit by the coop at dusk, and watch.",
                 "then": [
                   {
-                    "text": "Near dark she comes along the fence line, thin through the ribs, and behind her in the tall grass, three pups. She stops and looks at you for a long moment. You look back. Everybody has to eat. You latch the coop, and she goes on.",
+                    "text": "Near dark she comes along the fence line, thin through the ribs, and behind her in the tall grass, three pups. She stops and looks at you for a long moment. You look back. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
                     "do": [
                       {
                         "set": [
@@ -7217,7 +7232,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Nailed inside the tool chest lid, a page from long ago.",
+      "text": "<span class=\"found\">✦</span> Folded in your coat pocket, where you didn't put it: a page from long ago.",
       "do": [
         {
           "skill": "y_common"
@@ -7454,6 +7469,9 @@
                 "phase": "High Summer"
               }
             ]
+          },
+          {
+            "before": "Early Fall"
           }
         ]
       },
@@ -7484,7 +7502,7 @@
           }
         ]
       },
-      "text": "The chimney's gone quiet. The swifts have flown. One twist of lit straw by the flue and the stove draws like a held breath let go.",
+      "text": "The chimney's gone quiet. The swifts have flown. One twist of lit straw by the flue and the stove draws like a long breath out.",
       "do": [
         {
           "set": "smoke_fixed"
@@ -7545,6 +7563,113 @@
         }
       ],
       "tag": "fixes2"
+    },
+    {
+      "id": "smoke_south",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_back"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          },
+          {
+            "phase": "Early Fall"
+          }
+        ]
+      },
+      "text": "The chimney's gone quiet. The swifts have flown south for the winter. One twist of lit straw by the flue and the stove draws like a long breath out.",
+      "do": [
+        {
+          "set": "smoke_fixed"
+        },
+        {
+          "meter": {
+            "warmth": 1
+          }
+        }
+      ],
+      "tag": "fixes3"
+    },
+    {
+      "id": "op_clip_echo1",
+      "if": {
+        "all": [
+          {
+            "flag": "op_clip_cult"
+          },
+          {
+            "skill": "v_wren"
+          }
+        ]
+      },
+      "text": "You think of the clipping, and the word you gave it. Cult. Wren didn't call it that. Wren said they handed over a shovel. Maybe both are true. Maybe neither.",
+      "tag": "deepen"
+    },
+    {
+      "id": "op_clip_echo2",
+      "if": {
+        "all": [
+          {
+            "flag": "op_clip_family"
+          },
+          {
+            "skill": "v_wren"
+          }
+        ]
+      },
+      "text": "A family doing things differently, you told the clipping. Wren says the same thing with a shovel in their hands. You were nearer than the paper.",
+      "tag": "deepen"
+    },
+    {
+      "id": "op_clip_echo3",
+      "if": {
+        "all": [
+          {
+            "flag": "op_clip_open"
+          },
+          {
+            "skill": "v_wren"
+          }
+        ]
+      },
+      "text": "You said you'd keep reading. You have. The accounts don't agree with each other, and somehow that helps.",
+      "tag": "deepen"
+    },
+    {
+      "id": "trevor_meet",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "count": [
+              "talk_trevor",
+              "==",
+              0
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "inc": "talk_trevor"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        },
+        {
+          "evo": 1
+        }
+      ],
+      "text": "Someone's in the barn: a tall man in a wide-brimmed hat, filling the trough as if he's done it a thousand times. \"Trevor,\" he says, not stopping. \"I was the first apprentice up here. I come by to check on the animals.\" Juniper already has her chin on his arm.",
+      "tag": "deepen"
     }
   ],
   "verbs": [
@@ -8903,7 +9028,7 @@
         "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
         "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
         "Every hand that ever helped, or the memory of them.",
-        "And then nothing you have words for."
+        "And then something far beyond words."
       ],
       "white": true,
       "holo": true,
@@ -8925,6 +9050,97 @@
             "flag": "hg_done"
           },
           "text": "The water, going on downhill through every farm, drinking itself."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "smoke_wait"
+          },
+          "text": "Every dusk the swifts pour out of your chimney and stitch the sky together. You are in the stitches."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "oldOneFree"
+          },
+          "text": "On the clean gravel, the old trout turning, and turning, sweeping a place for what comes next."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "diggerWatched"
+          },
+          "text": "The skunk in the garlic at dawn, eating what would have eaten the garden."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "wood_knock"
+          },
+          "text": "Wood split for a winter you won't see, ringing like a bell in somebody else's hands."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "heron_done"
+          },
+          "text": "High on thin legs, looking down at someone standing very still in the river. It was always going to be you."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "bigu_done"
+          },
+          "text": "Bigu on the warm stone, eyes half closed, purring the same note as everything else. Thank you master Bigu."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "crow_done"
+          },
+          "text": "A blue crayon, the blue of every sky in her drawings, passed from beak to hand to hand."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "riverasStay"
+          },
+          "text": "Oli laughing in the barn, the way he hadn't since before the lights went out."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "sunclock_done"
+          },
+          "text": "A stick, a stone, and the sun on its way back down the year."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "radio4"
+          },
+          "text": "Under everything, the dead radio, so softly: \"We are not leaving.\""
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "sawSwitch"
+          },
+          "text": "A plug on a kitchen floor, a switch taped to OFF. Somebody's hands. Maybe yours, next year."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "ajaClue1"
+          },
+          "text": "A knitted cap no bigger than your fist. Someone smaller is on the way, or already here."
+        },
+        {
+          "tag": "deepen",
+          "if": {
+            "flag": "waved"
+          },
+          "text": "Three shapes at the tree line. The small one waves. You're already waving back."
         },
         {
           "if": {
@@ -13548,7 +13764,7 @@
     },
     {
       "title": "Observer",
-      "margin": "You have stopped hurrying.",
+      "margin": "You can stop hurrying now.",
       "verbs": [
         "Listen",
         "Stay"
@@ -13792,7 +14008,7 @@
     "asking": {
       "palette": "milk",
       "steps": [
-        "You let go of the collar. Your palm rests on her flank, and the flank is warm, and it rises.",
+        "Your hand finds her flank instead of the collar. Your palm rests there, and the flank is warm, and it rises.",
         "She breathes in. You breathe in. For a moment you can't tell whose breath it is, only that it is shared, the way the air is shared.",
         "Behind her eyes, a whole meadow. Behind yours, the same meadow, seen from the other side.",
         "Nothing is taken. Something is given, as it always was going to be. Two animals, breathing together in the straw-light."

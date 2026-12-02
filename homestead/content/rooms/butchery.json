@@ -857,8 +857,17 @@
           {
             "text": "Nothing curing."
           }
+        ],
+        "listen": [
+          {
+            "text": "The cold room ticks. Salt draws water out of meat, very quietly, and the work goes on without you.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "salt",

@@ -992,6 +992,300 @@
         ],
         "use": [
           {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "pz": "woodpile"
+                  }
+                },
+                {
+                  "flag": "stoveLit"
+                }
+              ]
+            },
+            "text": "It hisses. Steam whistles out of the ends, sap bubbles, and the kitchen fills with smoke. Green wood spends its heat boiling off its own water.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "die": "wet_wood"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "elapsed": [
+                "milkedAt",
+                2
+              ]
+            },
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "clabber"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "Not straight on the hot plate: it would scald. The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "has": "thermometer"
+            },
+            "text": "Not straight on the hot plate: it would scald. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "text": "Not straight on the hot plate: it would scald. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "Not straight on the hot plate: it would scald. The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "has": "thermometer"
+            },
+            "text": "Not straight on the hot plate: it would scald. You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "text": "Not straight on the hot plate: it would scald. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "nettles",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "The stove smokes and won't draw, but the firebox is warm enough for a slow simmer at the back. Nettles simmered in a little water until they wilt, then strained: nettle rennet. About 2 tablespoons per gallon of milk sets a soft curd, softer than animal rennet.",
+            "do": [
+              {
+                "swap": [
+                  "nettles",
+                  "nettle_rennet"
+                ]
+              },
+              {
+                "skill": "rennet"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      },
+                      {
+                        "notFlag": "smoke_wait"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cleaned at the river, then over the heat, skin crackling. Supper, and some to spare.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
             "with": "sourcrock_rawstone",
             "if": {
               "all": [
@@ -1652,8 +1946,31 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "Tick, tick, as the iron warms. The fire talking to itself.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit with your back to the warm iron. The kettle starts to talk, stops, starts again.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "ashdrawer",
@@ -1731,6 +2048,25 @@
           }
         ],
         "use": [
+          {
+            "with": "flour",
+            "if": {
+              "notFlag": "starterFed"
+            },
+            "text": "You pour off half, then stir in fresh flour and a splash of water from the jug, about equal parts, to a thick pancake batter. Within 4 to 8 hours it's bubbling and doubled.",
+            "do": [
+              {
+                "set": "starterFed"
+              },
+              {
+                "mark": "fedAt"
+              },
+              {
+                "skill": "sourdough"
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "with": "warmstone",
             "if": {
@@ -1856,7 +2192,18 @@
         220
       ],
       "actions": {
-        "look": "A long table scarred by years of bread and talk.",
+        "look": [
+          {
+            "if": {
+              "flag": "ajaClue1"
+            },
+            "text": "A long table scarred by years of bread and talk. At the end, in the same pale pine, a chair with very long legs: a high chair, half built. The sanding stops halfway down one leg.",
+            "tag": "deepen"
+          },
+          {
+            "text": "A long table scarred by years of bread and talk."
+          }
+        ],
         "make": [
           {
             "if": {
@@ -3097,6 +3444,38 @@
         ],
         "use": [
           {
+            "if": {
+              "notFlag": "pumpPrimed"
+            },
+            "text": "Air. It needs priming: a little water down the top. There's water in the kettle on the stove.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "compost_bucket",
+            "text": "Your bucket's full of compost. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "Your bucket's full of manure. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pig_manure",
+            "text": "Your bucket's full of pig bedding. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "clay_soil",
+            "text": "Your bucket's full of clay. Tip it out first (Open it).",
+            "tag": "fixes3"
+          },
+          {
+            "with": "pail",
+            "text": "The pail's for milk, nothing else. The rusty bucket carries water.",
+            "tag": "fixes3"
+          },
+          {
             "with": "water_bucket",
             "if": {
               "notFlag": [
@@ -3366,6 +3745,208 @@
         ],
         "use": [
           {
+            "with": "milk",
+            "if": {
+              "elapsed": [
+                "milkedAt",
+                2
+              ]
+            },
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "clabber"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "has": "thermometer"
+            },
+            "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "milk",
+            "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "has": "thermometer"
+            },
+            "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "cold_milk",
+            "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
             "with": "sourcrock_rawstone",
             "if": {
               "all": [
@@ -3506,6 +4087,299 @@
               }
             ]
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "pumpPrimed"
+                },
+                {
+                  "flag": "pump_fixed"
+                }
+              ]
+            },
+            "text": "You carry the kettle to the sink, pour a little down the top of the pitcher pump and work the handle. Gurgle, cough, then a cold, steady gush. The kettle goes back on the stove.",
+            "do": [
+              {
+                "set": "pumpPrimed"
+              },
+              {
+                "skill": "pump"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "notFlag": "pumpPrimed"
+            },
+            "text": "You carry the kettle to the sink and pour a little down the top of the pitcher pump. Gurgle, cough, a gasp of water... and it sinks away with a sigh. Something down there isn't holding. The kettle goes back on the stove.",
+            "do": [
+              {
+                "set": "pump_coughed"
+              },
+              {
+                "focus": "pump"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "text": "It lives on the stove. Use it there.",
+            "tag": "fixes3"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "milk"
+                },
+                {
+                  "elapsed": [
+                    "milkedAt",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "clabber"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "milk"
+                },
+                {
+                  "notFlag": "stoveLit"
+                }
+              ]
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "milk"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "milk"
+                },
+                {
+                  "has": "thermometer"
+                }
+              ]
+            },
+            "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "text": "Fresh from the goat, but it's been cooling in the pail. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "give": "cheese_milk"
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "if": {
+              "has": "milk"
+            },
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cold_milk"
+                },
+                {
+                  "notFlag": "stoveLit"
+                }
+              ]
+            },
+            "text": "The stove's cold. Nothing to warm it with.",
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cold_milk"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The stove smokes and won't draw, but the firebox is warm, and the kettle's water at the back is warm enough for this. You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "cold_milk"
+                },
+                {
+                  "has": "thermometer"
+                }
+              ]
+            },
+            "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait, the scrubbed compost thermometer in the milk. 88, then 90. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "text": "You set it in the kettle's water at the back of the stove, off the hot plate, and wait. Warm as a body, then a little less. 88 to 90°F. You lift it out.",
+            "do": [
+              {
+                "swap": [
+                  "cold_milk",
+                  "cheese_milk"
+                ]
+              },
+              {
+                "set": "cheese_warmed"
+              },
+              {
+                "focus": "cheese"
+              }
+            ],
+            "if": {
+              "has": "cold_milk"
+            },
+            "tag": "fixes3"
+          }
         ]
       },
       "art": [
@@ -3523,6 +4397,13 @@
           "stroke": "#8a5a2a",
           "width": 5
         }
+      ],
+      "if": {
+        "act": 1
+      },
+      "_verbs_fixes3": [
+        "take",
+        "make"
       ]
     },
     {
@@ -3810,6 +4691,12 @@
           {
             "text": "Kindling, dry and waiting."
           }
+        ],
+        "listen": [
+          {
+            "text": "A dry scratch. Bigu's ears turn toward it before yours do.",
+            "tag": "deepen"
+          }
         ]
       },
       "art": [
@@ -3835,7 +4722,10 @@
       "anim": {
         "type": "lid",
         "inside": "dark"
-      }
+      },
+      "_verbs_deepen": [
+        "listen"
+      ]
     },
     {
       "id": "recipebox",
@@ -4152,7 +5042,7 @@
             "if": {
               "flag": "yearTwo"
             },
-            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the drill. You'll be all right, the way we were. — {lastFriend} and me.\"",
+            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the drill. You'll be all right, the way we were. {lastFriend} and me.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -4174,7 +5064,7 @@
             "if": {
               "flag": "yearTwo"
             },
-            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the drill. You'll be all right, the way we were. — {lastFriend} and me.\"",
+            "text": "A tin matchbox. Empty. A note inside, in handwriting you almost recognize: \"Last match. Learn the drill. You'll be all right, the way we were. {lastFriend} and me.\"",
             "do": [
               {
                 "set": "readMatches"
@@ -4464,6 +5354,76 @@
           }
         ],
         "use": [
+          {
+            "with": "crow_bead",
+            "if": {
+              "flag": "tokStone"
+            },
+            "text": "It's full already.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "crow_bead",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "The blue bead, the blue of the sky right after rain, settles into the wavy hollow. Click.",
+            "do": [
+              {
+                "take": "crow_bead"
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "An empty bucket. The hollow is shaped like water.",
+            "tag": "fixes3"
+          },
           {
             "with": "stone",
             "text": "It fits the wavy hollow, vein and all. Click.",
@@ -5276,7 +6236,8 @@
     "woodbox",
     "cat",
     "table",
-    "door"
+    "door",
+    "kettle"
   ],
   "earlyExits": [
     "land"

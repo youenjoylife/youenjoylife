@@ -665,6 +665,326 @@
             ]
           }
         ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                }
+              ]
+            },
+            "text": "You need the milk pail. It hangs by the stand.",
+            "tag": "chains_b"
+          },
+          {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "pz": "bramble"
+                    },
+                    {
+                      "flag": "bramble_seen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "bramble_milked"
+                }
+              ]
+            },
+            "text": "You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
+            "do": [
+              {
+                "set": "bramble_milked"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "chains_b"
+          },
+          {
+            "with": "pail",
+            "if": {
+              "has": "pail"
+            },
+            "text": "Juniper sidesteps the pail and Bramble swings her hind end away. In the pen they're goats. Up on the stand with grain in front of them, they stand still to be milked.",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "all": [
+                            {
+                              "pz": "bramble"
+                            },
+                            {
+                              "flag": "bramble_seen"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "bramble_milked"
+                        },
+                        {
+                          "notFlag": "bramble_standtry"
+                        }
+                      ]
+                    },
+                    "text": "Juniper hops up like it's her idea. Bramble hangs back by the wall, udder too tight to climb. Not the stand today. Take the pail to her, where she stands.",
+                    "do": [
+                      {
+                        "set": "bramble_standtry"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "goatsOut"
+                    },
+                    "text": "You rattle the grain can. Juniper and Bramble come at a run, shouldering through the gap, and Juniper hops onto the stand like it was her idea.",
+                    "do": [
+                      {
+                        "unset": [
+                          "goatsOut",
+                          "barnGateOpen"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "act": 2
+                        },
+                        {
+                          "notFlag": "goatAsked"
+                        },
+                        {
+                          "friend": true
+                        }
+                      ]
+                    },
+                    "text": "",
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
+                          "options": [
+                            {
+                              "text": "Take her collar and pull her up. She's done it a hundred times.",
+                              "then": [
+                                {
+                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
+                                  "do": [
+                                    {
+                                      "meter": {
+                                        "spirit": -1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "text": "Stand beside her. Offer the grain. Wait. Ask.",
+                              "then": [
+                                {
+                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
+                                  "do": [
+                                    {
+                                      "set": "goatAsked"
+                                    },
+                                    {
+                                      "evo": 3
+                                    },
+                                    {
+                                      "skill": "t_relationship"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "notHas": "pail"
+                    },
+                    "text": "You need the milk pail. It hangs by the stand."
+                  },
+                  {
+                    "if": {
+                      "notElapsed": [
+                        "milkedAt",
+                        0.5
+                      ]
+                    },
+                    "text": "Just milked. Morning and evening, not every hour."
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "act": 4
+                      }
+                    },
+                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                    "do": [
+                      {
+                        "rules": [
+                          {
+                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                            "do": [
+                              {
+                                "swap": [
+                                  "pail",
+                                  "milk"
+                                ]
+                              },
+                              {
+                                "unset": "dirtyMilk"
+                              },
+                              {
+                                "clock": 0.5
+                              },
+                              {
+                                "mark": "milkedAt"
+                              },
+                              {
+                                "skill": "milking"
+                              },
+                              {
+                                "meter": {
+                                  "spirit": 1
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "hands": "milking"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                          "options": [
+                            {
+                              "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                              "then": [
+                                {
+                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
+                              "then": [
+                                {
+                                  "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    },
+                                    {
+                                      "evo": 2
+                                    }
+                                  ]
+                                }
+                              ],
+                              "if": {
+                                "act": 4
+                              }
+                            }
+                          ],
+                          "hands": "milking",
+                          "good": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          }
+        ],
         "make": [
           {
             "if": {
@@ -730,65 +1050,6 @@
             "text": "She's walked enough. She'd like to lie down now, thank you.",
             "tag": "chains_b"
           }
-        ],
-        "use": [
-          {
-            "with": "bucket",
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "pz": "bramble"
-                    },
-                    {
-                      "flag": "bramble_seen"
-                    }
-                  ]
-                },
-                {
-                  "notFlag": "bramble_milked"
-                }
-              ]
-            },
-            "text": "You need the milk pail. It hangs by the stand.",
-            "tag": "chains_b"
-          },
-          {
-            "with": "pail",
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "pz": "bramble"
-                    },
-                    {
-                      "flag": "bramble_seen"
-                    }
-                  ]
-                },
-                {
-                  "notFlag": "bramble_milked"
-                }
-              ]
-            },
-            "text": "You milk her right there in the straw, no stand, no grain. Hard at first, and she stamps; then soft, and she leans her whole weight into you. Late costs something. This is what it cost. The milk goes to the pigs today.",
-            "do": [
-              {
-                "set": "bramble_milked"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "clock": 0.25
-              }
-            ],
-            "tag": "chains_b"
-          }
         ]
       },
       "if": {
@@ -802,8 +1063,7 @@
         ]
       },
       "_verbs_chains_b": [
-        "make",
-        "use"
+        "make"
       ]
     },
     {
@@ -858,7 +1118,15 @@
         380
       ],
       "actions": {
-        "look": "A raised stand with a stanchion that closes gently around a goat's neck while she eats. One holds, one milks.",
+        "look": [
+          {
+            "text": "A raised stand with a stanchion that closes gently around a goat's neck while she eats her grain. It holds her steady, so one person can milk alone.",
+            "tag": "fixes3"
+          },
+          {
+            "text": "A raised stand with a stanchion that closes gently around a goat's neck while she eats. One holds, one milks."
+          }
+        ],
         "make": [
           {
             "if": {
@@ -979,26 +1247,48 @@
             "text": "Just milked. Morning and evening, not every hour."
           },
           {
-            "tag": "fixes2",
+            "tag": "fixes3",
             "if": {
-              "all": [
-                {
-                  "notFlag": "milkTried"
-                },
-                {
-                  "not": {
-                    "skill": "milking"
-                  }
-                }
-              ]
+              "not": {
+                "act": 4
+              }
             },
-            "text": "You reach under and pull down on the teats, the way it looks in cartoons. Juniper's whole body says no. She sets a hoof squarely in the empty pail and looks at you. Pulling hurts. You squeeze milk out: thumb and forefinger close off the top of the teat, then the other fingers squeeze in turn. And the first squirts go in the strip cup, to check for clots. Try again, gently.",
+            "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
             "do": [
               {
-                "set": "milkTried"
+                "rules": [
+                  {
+                    "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                    "do": [
+                      {
+                        "swap": [
+                          "pail",
+                          "milk"
+                        ]
+                      },
+                      {
+                        "unset": "dirtyMilk"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "mark": "milkedAt"
+                      },
+                      {
+                        "skill": "milking"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
               },
               {
-                "clock": 0.25
+                "hands": "milking"
               }
             ]
           },
@@ -1090,6 +1380,263 @@
           }
         ],
         "use": [
+          {
+            "with": "pail",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "all": [
+                            {
+                              "pz": "bramble"
+                            },
+                            {
+                              "flag": "bramble_seen"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "bramble_milked"
+                        },
+                        {
+                          "notFlag": "bramble_standtry"
+                        }
+                      ]
+                    },
+                    "text": "Juniper hops up like it's her idea. Bramble hangs back by the wall, udder too tight to climb. Not the stand today. Take the pail to her, where she stands.",
+                    "do": [
+                      {
+                        "set": "bramble_standtry"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "flag": "goatsOut"
+                    },
+                    "text": "You rattle the grain can. Juniper and Bramble come at a run, shouldering through the gap, and Juniper hops onto the stand like it was her idea.",
+                    "do": [
+                      {
+                        "unset": [
+                          "goatsOut",
+                          "barnGateOpen"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "act": 2
+                        },
+                        {
+                          "notFlag": "goatAsked"
+                        },
+                        {
+                          "friend": true
+                        }
+                      ]
+                    },
+                    "text": "",
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
+                          "options": [
+                            {
+                              "text": "Take her collar and pull her up. She's done it a hundred times.",
+                              "then": [
+                                {
+                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
+                                  "do": [
+                                    {
+                                      "meter": {
+                                        "spirit": -1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "text": "Stand beside her. Offer the grain. Wait. Ask.",
+                              "then": [
+                                {
+                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
+                                  "do": [
+                                    {
+                                      "set": "goatAsked"
+                                    },
+                                    {
+                                      "evo": 3
+                                    },
+                                    {
+                                      "skill": "t_relationship"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "notHas": "pail"
+                    },
+                    "text": "You need the milk pail. It hangs by the stand."
+                  },
+                  {
+                    "if": {
+                      "notElapsed": [
+                        "milkedAt",
+                        0.5
+                      ]
+                    },
+                    "text": "Just milked. Morning and evening, not every hour."
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "act": 4
+                      }
+                    },
+                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                    "do": [
+                      {
+                        "rules": [
+                          {
+                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                            "do": [
+                              {
+                                "swap": [
+                                  "pail",
+                                  "milk"
+                                ]
+                              },
+                              {
+                                "unset": "dirtyMilk"
+                              },
+                              {
+                                "clock": 0.5
+                              },
+                              {
+                                "mark": "milkedAt"
+                              },
+                              {
+                                "skill": "milking"
+                              },
+                              {
+                                "meter": {
+                                  "spirit": 1
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "hands": "milking"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "",
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                          "options": [
+                            {
+                              "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                              "then": [
+                                {
+                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
+                              "then": [
+                                {
+                                  "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    },
+                                    {
+                                      "evo": 2
+                                    }
+                                  ]
+                                }
+                              ],
+                              "if": {
+                                "act": 4
+                              }
+                            }
+                          ],
+                          "hands": "milking",
+                          "good": 0
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "fixes3"
+          },
           {
             "with": "pail",
             "if": {
@@ -1567,6 +2114,12 @@
             "text": "Dusty and close up here, and the hay breathes damp. Shade and moving air: under the fire circle bench.",
             "tag": "chains_f"
           }
+        ],
+        "listen": [
+          {
+            "text": "Hay settling. Swallows. Something small turning over in its sleep up there.",
+            "tag": "deepen"
+          }
         ]
       },
       "anim": {
@@ -1575,6 +2128,9 @@
       },
       "_verbs_chains_f": [
         "use"
+      ],
+      "_verbs_deepen": [
+        "listen"
       ]
     },
     {
@@ -1688,7 +2244,23 @@
         130
       ],
       "actions": {
-        "look": "Bramble's buckling, raised for the table. On a homestead, nothing is pretend.",
+        "look": [
+          {
+            "tag": "deepen",
+            "if": {
+              "notFlag": "bucklingSeen"
+            },
+            "text": "Bramble's buckling, all ears and bounce, butting the fence post for fun. A farm can only keep so many bucks, and this one is being raised to feed the family this fall. On a homestead, nothing is pretend. For now, he's busy being a goat.",
+            "do": [
+              {
+                "set": "bucklingSeen"
+              }
+            ]
+          },
+          {
+            "text": "Bramble's buckling, louder every week. Come fall, he'll feed the family. For now he's busy being a goat."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -1777,7 +2349,7 @@
       "actions": {
         "look": [
           {
-            "text": "A small brass bell by the door."
+            "text": "A small brass bell on the beam by the door, its rope worn pale where hands have pulled it."
           }
         ],
         "use": [
@@ -1814,6 +2386,9 @@
         "skill": "page_bramble",
         "evo": 1,
         "text": "Behind the bell, folded small and slightly chewed: a page."
+      },
+      "if": {
+        "act": 1
       }
     },
     {
@@ -2166,6 +2741,12 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "The beam creaks once, the way old wood does when somebody leans on it. Nobody is leaning on it.",
+            "tag": "deepen"
+          }
         ]
       },
       "art": [
@@ -2180,6 +2761,9 @@
           "opacity": 0.35,
           "noEdge": true
         }
+      ],
+      "_verbs_deepen": [
+        "listen"
       ]
     },
     {
@@ -2398,7 +2982,16 @@
       "text": "The old bell on the beam has something tucked behind it.",
       "clue": 1,
       "if": {
-        "secretLeft": "bell"
+        "all": [
+          {
+            "secretLeft": "bell"
+          },
+          {
+            "not": {
+              "skill": "page_bramble"
+            }
+          }
+        ]
       }
     },
     {
@@ -2418,7 +3011,8 @@
     "stanchion",
     "pailhook",
     "coop",
-    "trevor"
+    "trevor",
+    "bell"
   ],
   "earlyExits": [
     "land"

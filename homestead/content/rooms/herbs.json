@@ -2072,9 +2072,25 @@
             "with": "*",
             "text": "It wants something that sees small."
           }
+        ],
+        "listen": [
+          {
+            "text": "Tiny scratches, like pencil on paper, from the little drawers. When you hold your breath, they stop.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit in the herb smell until you can't tell which jar is which. Then you can tell all of them.",
+            "tag": "deepen"
+          }
         ]
       },
-      "tag": "chains_c"
+      "tag": "chains_c",
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     }
   ],
   "exits": [

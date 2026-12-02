@@ -2301,8 +2301,24 @@
           {
             "text": "Last year's. Save them for when fresh food runs out."
           }
+        ],
+        "listen": [
+          {
+            "text": "A lid pings, sealing. Somewhere, last year's work is still keeping.",
+            "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit among the jars. Summer, in rows, waiting for winter.",
+            "tag": "deepen"
+          }
         ]
-      }
+      },
+      "_verbs_deepen": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "spices",

@@ -275,15 +275,15 @@ LATER = {'y_hail': 'High Summer', 'y_coyote': 'High Summer', 'y_feel': 'High Sum
 for pid, title, hand, text, rid, cond, found in PAGES:
     assert rid in rooms, (pid, rid)
     assert 1 <= len(text) <= 4, pid
-    for t in [title, hand, found] + text: assert '—' not in t and '–' not in t, pid
+    for t in [title, hand, found] + text: assert '\u2014' not in t and '\u2013' not in t, pid
     s = json.dumps(cond)
     key = (rid, LATER.get(pid) or next((p for p in ['Early Fall', 'Late Summer', 'High Summer', 'Early Summer'] if p in s), 'act5' if '"act": 5' in s else 'Late Spring'))
     assert key not in SEASON, (pid, SEASON.get(key))
     SEASON[key] = pid
 for h, text in REWRITE.values():
-    for t in [h] + text: assert '—' not in t, h
+    for t in [h] + text: assert '\u2014' not in t, h
 for text in REWRITE_HOW.values():
-    for t in text: assert '—' not in t
+    for t in text: assert '\u2014' not in t
 
 # ---------------------------------------------------------------- write
 sk = load('skills.json')

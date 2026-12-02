@@ -2448,112 +2448,6 @@
       }
     },
     {
-      "id": "vision_fire",
-      "room": "fire",
-      "if": {
-        "flag": "fireMade"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "fire"
-        }
-      ]
-    },
-    {
-      "id": "vision_asking",
-      "room": "barn",
-      "if": {
-        "flag": "goatAsked"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "asking"
-        }
-      ]
-    },
-    {
-      "id": "vision_kingdom",
-      "room": "micro_compost",
-      "if": {
-        "any": [
-          {
-            "seen": "micro_compost"
-          },
-          {
-            "flag": "microCompostDone"
-          }
-        ]
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "kingdom"
-        }
-      ]
-    },
-    {
-      "id": "vision_hail",
-      "room": "garden",
-      "if": {
-        "flag": "hailDone"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "hail"
-        }
-      ]
-    },
-    {
-      "id": "vision_taking",
-      "if": {
-        "any": [
-          {
-            "flag": "carcassBuckling"
-          },
-          {
-            "flag": "bucklingTaken"
-          },
-          {
-            "flag": "stagTaken"
-          }
-        ]
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "taking"
-        }
-      ]
-    },
-    {
-      "id": "vision_coyote",
-      "room": "land",
-      "if": {
-        "flag": "coyoteKin"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "coyote"
-        }
-      ]
-    },
-    {
-      "id": "vision_frost",
-      "if": {
-        "flag": "frostCame"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "frost"
-        }
-      ]
-    },
-    {
       "id": "pg_f_rooftop",
       "tag": "voices",
       "room": "garden",
@@ -6698,6 +6592,112 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "vision_fire",
+      "room": "fire",
+      "if": {
+        "flag": "fireMade"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "fire"
+        }
+      ]
+    },
+    {
+      "id": "vision_asking",
+      "room": "barn",
+      "if": {
+        "flag": "goatAsked"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "asking"
+        }
+      ]
+    },
+    {
+      "id": "vision_kingdom",
+      "room": "micro_compost",
+      "if": {
+        "any": [
+          {
+            "seen": "micro_compost"
+          },
+          {
+            "flag": "microCompostDone"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "kingdom"
+        }
+      ]
+    },
+    {
+      "id": "vision_hail",
+      "room": "garden",
+      "if": {
+        "flag": "hailDone"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "hail"
+        }
+      ]
+    },
+    {
+      "id": "vision_taking",
+      "if": {
+        "any": [
+          {
+            "flag": "carcassBuckling"
+          },
+          {
+            "flag": "bucklingTaken"
+          },
+          {
+            "flag": "stagTaken"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "taking"
+        }
+      ]
+    },
+    {
+      "id": "vision_coyote",
+      "room": "land",
+      "if": {
+        "flag": "coyoteKin"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "coyote"
+        }
+      ]
+    },
+    {
+      "id": "vision_frost",
+      "if": {
+        "flag": "frostCame"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "frost"
         }
       ]
     },

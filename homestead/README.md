@@ -122,7 +122,7 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, `moments.py`, then `portal.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, `moments.py`, `portal.py`, `puzzles.py`, `visions.py`, then `yoshua.py`.
 
 ## One year, a little at a time
 
@@ -140,6 +140,10 @@ Days still pass with what you do (piles heat, seedlings harden), and the clock s
 **The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can step into the light, or stay and tend. Stepping in is white light, a few words, and "The end." It never says what happened to you.
 
 Places show themselves a little at a time (`paced` and `noticeMore` in engine.js): a few things at first, then one or two more with each thing you do there ("You notice the flour bin and the hand mill."), useful things before scenery. Things that appear because of the story show at once. Automated tests skip this (as they skip typing and hands-on skills) unless `window.HG_PACE` is set.
+
+## The journey: Yoshua's journal, visions, perception
+
+Yoshua's journal (`yoshua.py`) is drawn from the author's books (Conversations, Cooking and The End Of Your Best Friend): 27 short pages found through the year in his wry first-person voice, plus his older pages rewritten. Five are a "Me" and "You" conversation that slowly turns out to be addressed to whoever finds it: the player. Seven visions (`visions.py`, `vision` effect, full-screen with moving color) open at turning points: the first fire, asking the goat, the compost's small kingdom, the hail, the first life taken, the night with the coyote, the first frost. From Act 2 Amiya's crayon appears in the scenes; from Act 3 a slow iridescent shimmer turns over every place. Puzzles connect (`puzzles.py`): the first pile goes in dry, and fixing it means finding water. A crisis-line note sits in the Menu, outside the story.
 
 ## You can't lose: setbacks, and the death portal
 

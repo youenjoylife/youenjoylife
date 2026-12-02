@@ -122,7 +122,7 @@ Learn it and the place floods with color. Places stay learned, and every lock ha
 - **The verbs let go.** In the last Act your verbs fade one by one, the doing ones first, into faint ghosts that still work if you reach for them. At the circle, only Stay is left.
 - **Year two: you become them.** When a year ends, what you did and believed is written down. Start a new year and a stranger walks up Gate Road. The homestead is pencil again, and someone has added stones to the cairns. The matchbox note reads "You'll be all right, the way we were. — [last year's friend] and me." At dawn, a journal from last year sits beside Amiya's drawing, holding your own choices in the first person. Moth looks at you like you've been gone a while. Delia writes about "the ones last year" and asks who they were. At the end, each belief sits beside what you said last year, and the game notes when you've changed your mind. Engine: `archiveYear`, `pastYears`, `firstPerson`, and the placeholders `{lastFriend}` and `{lastDeed}`. Content: `tools/content-generator/yeartwo.py`.
 
-Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, then `community.py`.
+Script order matters, because some scripts replace what others wrote: `hints.py`, `voices.py`, `ripples.py`, `unfold.py`, `yeartwo.py`, `locks.py`, `spine.py`, `notebook.py`, `move.py`, `pickups.py`, `pickups2.py`, `handdrill.py`, `milking.py`, `thread.py`, then `fixes.py`, `friend.py`, `hands.py`, `pacing.py`, `outside.py`, `community.py`, then `moments.py`.
 
 ## One year, a little at a time
 
@@ -140,6 +140,10 @@ Days still pass with what you do (piles heat, seedlings harden), and the clock s
 **The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can step into the light, or stay and tend. Stepping in is white light, a few words, and "The end." It never says what happened to you.
 
 Places show themselves a little at a time (`paced` and `noticeMore` in engine.js): a few things at first, then one or two more with each thing you do there ("You notice the flour bin and the hand mill."), useful things before scenery. Things that appear because of the story show at once. Automated tests skip this (as they skip typing and hands-on skills) unless `window.HG_PACE` is set.
+
+## Life and death, in the work
+
+Practical first; the deeper moment comes inside the work (`moments.py`). Before the first life you take, the buckling or the pale stag, whichever comes first, the game stops for a slow breath: a breathing circle and "Close your eyes. Breathe in slowly, and out. Three times. Think about what it means to take a life, and to be fed by one." Things go wrong: in high summer a coyote takes a hen unless you've been latching the coop (trap it, latch the coop from now on, or sit at dusk and watch, and see her pups); in late summer Bramble goes off her feed and there's no fix but being there. In early fall a deer lies by the road: take what can be used if you've learned the butchery, leave it for the crows and coyotes, or bury it. After the coyote, her tracks at the field edge reward Listen and Stay at dusk.
 
 ## Put the phone down
 

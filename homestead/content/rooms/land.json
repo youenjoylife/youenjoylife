@@ -1026,6 +1026,36 @@
       "y": 470,
       "s": 0.8,
       "color": "#8a8a90"
+    },
+    {
+      "tag": "moments",
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "coyoteSeen"
+              },
+              {
+                "flag": "coyoteMet"
+              },
+              {
+                "flag": "coyoteTrap"
+              }
+            ]
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "brush": "tracks",
+      "area": [
+        1400,
+        590,
+        136,
+        60
+      ]
     }
   ],
   "hotspots": [
@@ -2023,6 +2053,94 @@
           ]
         },
         "take": "Bigu becomes liquid and pours out of your arms. Some things aren't for holding."
+      }
+    },
+    {
+      "tag": "moments",
+      "id": "coyote",
+      "name": "Tracks at the Field Edge",
+      "rect": [
+        1400,
+        590,
+        136,
+        70
+      ],
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "coyoteSeen"
+              },
+              {
+                "flag": "coyoteMet"
+              },
+              {
+                "flag": "coyoteTrap"
+              }
+            ]
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "actions": {
+        "look": "Four toes and a neat oval, claws showing, coming out of the north field and going back into it. Every night.",
+        "listen": [
+          {
+            "if": {
+              "act": 3
+            },
+            "text": "At dusk, from the far side of the field: yips, then a long falling howl, then the pups trying it. You find you're smiling.",
+            "do": [
+              {
+                "set": "coyoteHeard"
+              }
+            ]
+          },
+          {
+            "text": "Wind in the grass. Something is out there, being quiet."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "coyoteHeard"
+                },
+                {
+                  "notFlag": "coyoteKin"
+                }
+              ]
+            },
+            "text": "You sit at the field edge as it gets dark, very still. She comes out of the grass and sits too, a stone's throw off. Neither of you moves for a long time. Then she's gone, and something between you is settled.",
+            "do": [
+              {
+                "set": "coyoteKin"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat with the coyote at dusk.",
+                  "thread": "coyote"
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "coyoteKin"
+            },
+            "text": "She doesn't come every night. You sit anyway."
+          },
+          {
+            "text": "You sit at the field edge until dark. Nothing comes. Maybe it's listening for something you haven't learned yet."
+          }
+        ]
       }
     }
   ],

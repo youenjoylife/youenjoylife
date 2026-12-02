@@ -135,7 +135,7 @@ function hollowsHtml() {
 }
 
 /* ---------- the web of your year: every choice and what it set moving, drawn like threads in soil ---------- */
-const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', friend: 'Your friend', fire: 'The chinook', orchard: 'The bear', year: 'Other things' };
+const THREADS = { hail: 'The hail', digger: 'The night-digger', crows: 'The crows', stag: 'The pale stag', river: 'The old one', goats: 'Winter hay', apples: 'The apples', coyote: 'The coyote', road: 'The deer by the road', friend: 'Your friend', fire: 'The chinook', orchard: 'The bear', year: 'Other things' };
 function yearWeb(ripples) {
   const groups = {}; (ripples || []).forEach((r) => { (groups[r.thread || 'year'] = groups[r.thread || 'year'] || []).push(r); });
   const keys = Object.keys(groups);
@@ -852,6 +852,9 @@ function renderOverlay() {
     const t = o.id === 'break' ? (o.stopping ? c.outsideStop : c.outsideBreak) : (c.outside || []).find((x) => x.id === o.id);
     ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
       <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">${o.id === 'break' ? 'Go outside' : "I'll go try it"}</button>${o.stopping ? '<button class="big ghost" id="b-go-out" data-oid="break">Just stop for now</button>' : '<button class="big ghost" data-close>Not now</button>'}</div></div>`;
+  } else if (o.kind === 'pause') {
+    const pz = (c.pauses || {})[o.id] || {};
+    ov.innerHTML = `<div class="pause-screen" role="dialog" aria-label="${esc(pz.title || 'A pause')}"><div class="breath" aria-hidden="true"></div><p class="pz-t">${esc(pz.title || '')}</p><p class="pz-x">${fill(pz.text || '')}</p><button class="w-again" data-close>Open your eyes</button></div>`;
   } else if (o.kind === 'away') {
     ov.innerHTML = `<div class="away"><p class="away-1">Go on.</p><p class="away-2">The homestead will be right here.</p><button class="w-again" id="b-back" data-oid="${esc(o.id)}">I'm back</button></div>`;
   } else if (o.kind === 'help') {

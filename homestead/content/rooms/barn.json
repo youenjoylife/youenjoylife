@@ -970,6 +970,24 @@
               }
             ]
           }
+        ],
+        "close": [
+          {
+            "tag": "moments",
+            "if": {
+              "flag": "coopHabit"
+            },
+            "text": "You latch the coop for the night. The hens mutter and settle."
+          },
+          {
+            "tag": "moments",
+            "text": "You latch the coop door. Something about the tracks by the river made you think of it.",
+            "do": [
+              {
+                "set": "coopHabit"
+              }
+            ]
+          }
         ]
       },
       "anim": {
@@ -1178,6 +1196,9 @@
           {
             "text": "",
             "do": [
+              {
+                "pause": "life"
+              },
               {
                 "choice": {
                   "prompt": "Is it time?",

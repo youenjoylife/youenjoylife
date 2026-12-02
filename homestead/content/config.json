@@ -6044,240 +6044,6 @@
       ]
     },
     {
-      "id": "wendallArrives",
-      "tag": "community",
-      "if": {
-        "all": [
-          {
-            "landSkills": 7
-          },
-          {
-            "flag": "stoveLit"
-          },
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "notFlag": "wendallHere"
-          }
-        ]
-      },
-      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
-      "do": [
-        {
-          "choice": {
-            "prompt": "Wendall waits, cap in his hands.",
-            "options": [
-              {
-                "text": "\"Stay as long as you like.\"",
-                "then": [
-                  {
-                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"One night. Then we'll see.\"",
-                "then": [
-                  {
-                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "jedaReturns",
-      "tag": "community",
-      "if": {
-        "all": [
-          {
-            "any": [
-              {
-                "flag": "riverasHelped"
-              },
-              {
-                "flag": "riverasTurned"
-              }
-            ]
-          },
-          {
-            "notFlag": "riverasStay"
-          },
-          {
-            "landSkills": 18
-          }
-        ]
-      },
-      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
-      "do": [
-        {
-          "choice": {
-            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
-            "options": [
-              {
-                "text": "\"Stay. There's room now.\"",
-                "then": [
-                  {
-                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasStay",
-                          "helpers"
-                        ]
-                      },
-                      {
-                        "companion": "Jeda"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 2
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"I'm sorry. Not this year either.\"",
-                "then": [
-                  {
-                    "text": "Jeda nods. This time she doesn't look back.",
-                    "do": [
-                      {
-                        "meter": {
-                          "spirit": -2
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "berryArrives",
-      "tag": "community",
-      "if": {
-        "all": [
-          {
-            "landSkills": 17
-          },
-          {
-            "flag": "tomatoesPlanted"
-          },
-          {
-            "notFlag": "berryHere"
-          }
-        ]
-      },
-      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
-      "do": [
-        {
-          "set": "berryHere"
-        },
-        {
-          "companion": "Berry"
-        },
-        {
-          "meter": {
-            "spirit": 1
-          }
-        }
-      ]
-    },
-    {
-      "id": "aja1",
-      "tag": "community",
-      "room": "kitchen",
-      "if": {
-        "all": [
-          {
-            "act": 2
-          },
-          {
-            "flag": "stoveLit"
-          }
-        ]
-      },
-      "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
-      "do": [
-        {
-          "set": "ajaClue1"
-        }
-      ]
-    },
-    {
-      "id": "aja2",
-      "tag": "community",
-      "room": "garden",
-      "if": {
-        "all": [
-          {
-            "flag": "ajaClue1"
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "text": "Tucked in the seed shelf, a note in Aja's round, looping hand: <i>\"Squash by the gate next year, where the baby can watch them climb.\"</i>",
-      "do": [
-        {
-          "set": "ajaClue2"
-        }
-      ]
-    },
-    {
-      "id": "aja3",
-      "tag": "community",
-      "room": "fire",
-      "if": {
-        "all": [
-          {
-            "flag": "ajaClue2"
-          },
-          {
-            "phase": "Late Summer"
-          }
-        ]
-      },
-      "text": "Scratched into a log bench in Amiya's capitals: <b>PAPA MAMA ME AND BABY</b>. Four stick figures holding hands. The smallest is drawn inside Mama's circle.",
-      "do": [
-        {
-          "set": "ajaClue3"
-        }
-      ]
-    },
-    {
       "id": "henTaken",
       "tag": "moments",
       "room": "barn",
@@ -6569,6 +6335,346 @@
               }
             ]
           }
+        }
+      ]
+    },
+    {
+      "id": "wendallArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 7
+          },
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "notFlag": "wendallHere"
+          }
+        ]
+      },
+      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Wendall waits, cap in his hands.",
+            "options": [
+              {
+                "text": "\"Stay as long as you like.\"",
+                "then": [
+                  {
+                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"One night. Then we'll see.\"",
+                "then": [
+                  {
+                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
+                    "do": [
+                      {
+                        "set": "wendallHere"
+                      },
+                      {
+                        "companion": "Wendall"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "jedaReturns",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "flag": "riverasHelped"
+              },
+              {
+                "flag": "riverasTurned"
+              }
+            ]
+          },
+          {
+            "notFlag": "riverasStay"
+          },
+          {
+            "landSkills": 18
+          }
+        ]
+      },
+      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
+      "do": [
+        {
+          "choice": {
+            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
+            "options": [
+              {
+                "text": "\"Stay. There's room now.\"",
+                "then": [
+                  {
+                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+                    "do": [
+                      {
+                        "set": [
+                          "riverasStay",
+                          "helpers"
+                        ]
+                      },
+                      {
+                        "companion": "Jeda"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"I'm sorry. Not this year either.\"",
+                "then": [
+                  {
+                    "text": "Jeda nods. This time she doesn't look back.",
+                    "do": [
+                      {
+                        "meter": {
+                          "spirit": -2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "berryArrives",
+      "tag": "community",
+      "if": {
+        "all": [
+          {
+            "landSkills": 17
+          },
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "berryHere"
+          }
+        ]
+      },
+      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
+      "do": [
+        {
+          "set": "berryHere"
+        },
+        {
+          "companion": "Berry"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "aja1",
+      "tag": "community",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "flag": "stoveLit"
+          }
+        ]
+      },
+      "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
+      "do": [
+        {
+          "set": "ajaClue1"
+        }
+      ]
+    },
+    {
+      "id": "aja2",
+      "tag": "community",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue1"
+          },
+          {
+            "phase": "High Summer"
+          }
+        ]
+      },
+      "text": "Tucked in the seed shelf, a note in Aja's round, looping hand: <i>\"Squash by the gate next year, where the baby can watch them climb.\"</i>",
+      "do": [
+        {
+          "set": "ajaClue2"
+        }
+      ]
+    },
+    {
+      "id": "aja3",
+      "tag": "community",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "ajaClue2"
+          },
+          {
+            "phase": "Late Summer"
+          }
+        ]
+      },
+      "text": "Scratched into a log bench in Amiya's capitals: <b>PAPA MAMA ME AND BABY</b>. Four stick figures holding hands. The smallest is drawn inside Mama's circle.",
+      "do": [
+        {
+          "set": "ajaClue3"
+        }
+      ]
+    },
+    {
+      "id": "vision_fire",
+      "room": "fire",
+      "if": {
+        "flag": "fireMade"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "fire"
+        }
+      ]
+    },
+    {
+      "id": "vision_asking",
+      "room": "barn",
+      "if": {
+        "flag": "goatAsked"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "asking"
+        }
+      ]
+    },
+    {
+      "id": "vision_kingdom",
+      "room": "micro_compost",
+      "if": {
+        "any": [
+          {
+            "seen": "micro_compost"
+          },
+          {
+            "flag": "microCompostDone"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "kingdom"
+        }
+      ]
+    },
+    {
+      "id": "vision_hail",
+      "room": "garden",
+      "if": {
+        "flag": "hailDone"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "hail"
+        }
+      ]
+    },
+    {
+      "id": "vision_taking",
+      "if": {
+        "any": [
+          {
+            "flag": "carcassBuckling"
+          },
+          {
+            "flag": "bucklingTaken"
+          },
+          {
+            "flag": "stagTaken"
+          }
+        ]
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "taking"
+        }
+      ]
+    },
+    {
+      "id": "vision_coyote",
+      "room": "land",
+      "if": {
+        "flag": "coyoteKin"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "coyote"
+        }
+      ]
+    },
+    {
+      "id": "vision_frost",
+      "if": {
+        "flag": "frostCame"
+      },
+      "tag": "visions",
+      "do": [
+        {
+          "vision": "frost"
         }
       ]
     }
@@ -6894,7 +7000,7 @@
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
     "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
     "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
-    "<b>The Quest</b> button shows what the season asks and the notes the family left. What you decide changes what happens.",
+    "<b>The Thread</b> shows what the season asks and the notes the family left. What you decide changes what happens.",
     "<b>The Keeper's Loupe</b> is hidden in the house. Use it on something alive (hot compost, kraut, starter, raw milk, garden soil) to shrink down inside.",
     "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Speak to whoever's working beside you; they notice things.",
     "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
@@ -12766,5 +12872,79 @@
     "Your year, all at once, from the inside:",
     "Somewhere behind you the homestead is still humming: the pile, the goats, the bread. It isn't your time. Or it is, and you can still choose.",
     "You stay. Nothing asks anything of you. It's the most rested you have ever been. Then, gently, the homestead says your name."
-  ]
+  ],
+  "visions": {
+    "fire": {
+      "palette": "ember",
+      "steps": [
+        "Smoke thickens in the notch and curls toward you. Down in the black dust a coal is breathing, small as a seed and as old as the sun.",
+        "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
+        "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
+        "And something is watching. Not from the trees. From everywhere at once, the way warmth watches. It is kind. It has been waiting for you to notice.",
+        "Fire burns. Illusion burns. What is left is warm."
+      ],
+      "back": "Tend the fire"
+    },
+    "asking": {
+      "palette": "milk",
+      "steps": [
+        "You let go of the collar. Your palm rests on her flank, and the flank is warm, and it rises.",
+        "She breathes in. You breathe in. For a moment you can't tell whose breath it is, only that it is shared, the way the air is shared.",
+        "Behind her eyes, a whole meadow. Behind yours, the same meadow, seen from the other side.",
+        "Nothing is taken. Something is given, as it always was going to be. Two animals, breathing together in the straw-light."
+      ],
+      "back": "Sit down to milk"
+    },
+    "kingdom": {
+      "palette": "loam",
+      "steps": [
+        "Straw stands up around you like the ribs of a cathedral. Every grain of dark is moving: billions of lives, busy, hungry, glad.",
+        "The pile breathes. Heat rolls through it in a long slow tide, in and out, like something asleep that is also wide awake.",
+        "You look down at your own hand and it is the same: a city of small lives, eating and building and passing on, calling itself you.",
+        "Inside every crumb, a whole pile. Inside the pile, the whole hill. Nothing is too small to hold everything.",
+        "No out there. Only an in here, humming."
+      ],
+      "back": "Look around"
+    },
+    "hail": {
+      "palette": "storm",
+      "steps": [
+        "The hail is still falling, but slower now. Slower. The white marbles hang in the air, each one turning, each one holding a tiny sky.",
+        "In every stone you see the garden, whole: the chard, the beans, and you, standing in the middle of it.",
+        "Nothing was lost. Every leaf was held for exactly as long as it was here, then let go, gently, like a hand opening.",
+        "The stones touch down and melt into the beds. The garden drinks its own wreck. Under it all, the roots are already deciding what comes next."
+      ],
+      "back": "Stand in the garden"
+    },
+    "taking": {
+      "palette": "blood",
+      "steps": [
+        "Afterward, the quiet. He lies in the grass, still warm, heavier than he looked, and the air around him has gone very clear.",
+        "You lay your hand on the ribs where the breath was. Thank you, you say, or something says it through you.",
+        "You see the whole circle at once: the grass becoming him, him becoming you, everything you are going back to the grass. Nothing at the start of it. Nothing at the end. Only eating, and being eaten, and the singing in between.",
+        "How good it is to feel anything at all. Even this. Especially this."
+      ],
+      "back": "Carry him home"
+    },
+    "coyote": {
+      "palette": "dusk",
+      "steps": [
+        "Two pairs of eyes across the dark field, hers and yours, holding each other like lanterns.",
+        "The field between you fills with small lives: mice in the stubble, the owl above them, the hens asleep behind their latch. Everybody eats. Everybody is fed.",
+        "The line between you thins to a thread, then to a thought. You are hungry with her hunger. She is still with your stillness.",
+        "When she goes, the field keeps both of you in it."
+      ],
+      "back": "Walk back in the dark"
+    },
+    "frost": {
+      "palette": "fold",
+      "steps": [
+        "Silver on every blade, every rail, every whisker. The whole homestead is holding its breath, and its breath is light.",
+        "You see the year all at once, not in order: the bucket and the key, the first coal, the warm flank, the hail, the faces at the long table. All of it here, laid in frost like a map.",
+        "Each frozen leaf holds the whole year. So do you.",
+        "Up on the hill, at dusk, a light like noon. It isn't calling you. It's showing you where you already are."
+      ],
+      "back": "Come back to the silver"
+    }
+  }
 }

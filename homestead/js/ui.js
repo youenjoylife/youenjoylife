@@ -321,6 +321,7 @@ function render() {
   for (let i = used; i < c.inventorySlots; i++) inv += '<div class="slot empty" aria-hidden="true"></div>';
   $('#inv').innerHTML = inv;
   $('#inv-count').textContent = `${used}/${c.inventorySlots}`;
+  const ih = document.querySelector('#side .side-h span'); if (ih) ih.textContent = (S.act || 1) >= 5 ? 'Holding, for now' : 'Carrying';
   $('#hint').textContent = G.ui.sel ? `What do you want to use the ${item(G.ui.sel).name.toLowerCase()} on?` : hintFor(G.ui.verb);
   $('#hint').classList.toggle('active', !!G.ui.sel);
 

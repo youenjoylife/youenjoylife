@@ -1092,7 +1092,51 @@
         180
       ],
       "actions": {
-        "look": "A stock pond, heron tracks in the mud. For goats and garden. Not for drinking unless treated.",
+        "look": [
+          {
+            "tag": "glimmers",
+            "text": "The surface shows the sky. You look for your face in it. The sky is enough.",
+            "if": {
+              "all": [
+                {
+                  "flag": "looked_land_pond"
+                },
+                {
+                  "act": 5
+                }
+              ]
+            }
+          },
+          {
+            "tag": "glimmers",
+            "text": "Your face, and behind it the sky, and for a moment you can't tell which one is in front.",
+            "if": {
+              "all": [
+                {
+                  "flag": "looked_land_pond"
+                },
+                {
+                  "act": 3
+                }
+              ]
+            }
+          },
+          {
+            "tag": "glimmers",
+            "text": "Your own face looks back: sunburned, tired, a stranger you happen to know.",
+            "if": {
+              "flag": "looked_land_pond"
+            }
+          },
+          {
+            "text": "A stock pond, heron tracks in the mud. For goats and garden. Not for drinking unless treated.",
+            "do": [
+              {
+                "set": "looked_land_pond"
+              }
+            ]
+          }
+        ],
         "use": [
           {
             "with": "bucket",

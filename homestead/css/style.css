@@ -801,3 +801,4 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 #game.lowfx #life .veil { display: none; }
 @media (prefers-reduced-motion: reduce) { #life .crayon, #life .veil { animation: none; opacity: .6; } }
 .sheet .care { font-size: 13px; color: var(--ink-soft); line-height: 1.45; margin: 6px 4px 0; text-align: center; }
+#text .glimmer { display: inline-block; font-style: italic; color: #8a6ab0; letter-spacing: .01em; animation: glim 6s ease-in-out infinite; } @keyframes glim { 0%,100% { opacity: .75; } 50% { opacity: 1; } } @media (prefers-reduced-motion: reduce) { #text .glimmer { animation: none; } }

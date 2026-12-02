@@ -583,6 +583,41 @@
       "actions": {
         "look": [
           {
+            "tag": "glimmers",
+            "text": "The surface shows the sky. You look for your face in it. The sky is enough.",
+            "if": {
+              "all": [
+                {
+                  "flag": "looked_dairy_cooler"
+                },
+                {
+                  "act": 5
+                }
+              ]
+            }
+          },
+          {
+            "tag": "glimmers",
+            "text": "Your face, and behind it the sky, and for a moment you can't tell which one is in front.",
+            "if": {
+              "all": [
+                {
+                  "flag": "looked_dairy_cooler"
+                },
+                {
+                  "act": 3
+                }
+              ]
+            }
+          },
+          {
+            "tag": "glimmers",
+            "text": "Your own face looks back: sunburned, tired, a stranger you happen to know.",
+            "if": {
+              "flag": "looked_dairy_cooler"
+            }
+          },
+          {
             "if": {
               "all": [
                 {
@@ -615,7 +650,12 @@
             "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has come up, not much. Goat milk keeps most of it. Skim what's there."
           },
           {
-            "text": "Spring water through a stone trough, cold as January. Milk goes in the moment it's strained."
+            "text": "Spring water through a stone trough, cold as January. Milk goes in the moment it's strained.",
+            "do": [
+              {
+                "set": "looked_dairy_cooler"
+              }
+            ]
           }
         ],
         "use": [

@@ -354,6 +354,12 @@ function learn(id) {
   if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
   else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
   else say(`<span class="skill" data-skill="${id}">✎ ${sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
+  // a glimmer, now and then, as you learn: the self loosening, slowly
+  if (['book', 'general', 'teaching'].includes(sk.source)) {
+    const n = (G.S.counts.glim = (G.S.counts.glim || 0) + 1);
+    const pool = ((cfg().glimmers || {})[String(Math.min(5, G.S.act || 1))] || []).filter((l) => !(G.S.glimSeen || []).includes(l));
+    if (pool.length && n % (cfg().glimmerEvery || 3) === 0) { (G.S.glimSeen = G.S.glimSeen || []).push(pool[0]); say(`<span class="glimmer">${pool[0]}</span>`); }
+  }
 }
 function advance(n) {
   const S = G.S;

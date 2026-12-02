@@ -120,7 +120,7 @@ dy = room('dairy')
 for u in hs(dy, 'cooler')['actions']['use']:
     if u.get('with') == 'milk' and u.get('if') in ({"elapsed": ["milkedAt", 1]}, {"elapsed": ["milkedAt", 2]}, {"elapsed": ["milkedAt", 3]}):
         # milk turns slowly, and raw milk that sours isn't waste: it clabbers (fixes2 adds the item)
-        u['if'] = {"elapsed": ["milkedAt", 3]}
+        u["if"] = {"elapsed": ["milkedAt", 2]}  # the book: raw milk starts to thicken in a day or two
         u['text'] = "It sat warm too long, and it's soured. Raw milk doesn't rot when it sours: its own bacteria thicken it into clabber. Too late for the cream, but a start for cultured butter and wild cheese. Next time, into the cold right after milking."
         u['do'] = [{"swap": ["milk", "pail"]}, {"give": "clabber"}, {"skill": "milking"}]
 put(dy)

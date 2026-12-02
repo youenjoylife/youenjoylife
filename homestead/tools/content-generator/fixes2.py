@@ -5,6 +5,8 @@
    goes the naive way on its own and shows you why (warm dust, a hoof in the pail, a
    sharp wet pile), and then there is one way left to do it. Same flags, same skills.
    With hands-on skills on, that one way opens the minigame as before.
+   Round 5: the scripted naive first try is gone (the NAIVE rules are no longer added);
+   fixes3 makes the player's first real try work the book's way.
 2. Milk: the clue points at the dairy trough, milk at the hills spring box gets a
    pointer instead of a loss, and milk that sits too long clabbers (fixes.py).
 3. Book accuracy: the strip cup, starter timing (the book's 4-8 hours), the compost
@@ -84,12 +86,8 @@ for rid, r in K.rooms.items():
                 if ch:
                     kind = ch['hands']; w = WAYS[kind]
                     convert(ch); converted.append(f"{rid}.{h['id']}.{verb}")
-                    for cond, text in NAIVE[kind]:
-                        cs = ([rule['if']] if rule.get('if') else []) + [NF(w['tried']), NOT_SKILL(w['skill'])] + ([cond] if cond else [])
-                        n = {"tag": TAG}
-                        if rule.get('with'): n['with'] = rule['with']
-                        n.update({"if": {"all": cs}, "text": text, "do": [sset(w['tried']), clock(0.25)]})
-                        out.append(n)
+                    # round 5: no scripted first failure (NAIVE is kept for reference only);
+                    # fixes3 makes the first real try work the book's way
                 out.append(rule)
             h['actions'][verb] = out
 

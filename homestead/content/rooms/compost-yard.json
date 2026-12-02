@@ -1196,6 +1196,21 @@
               },
               {
                 "clock": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "dryLearned"
+                    },
+                    "text": "",
+                    "do": [
+                      {
+                        "set": "pileDry"
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           },
@@ -1221,6 +1236,13 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "text": "Barely warm. No steam, no smell of anything working. Push a hand in and the middle is dusty.",
+            "tag": "puzzles"
+          },
           {
             "if": {
               "act": 4
@@ -1292,6 +1314,105 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "water_bucket",
+            "text": "You pour it in as you fork the pile over, a layer at a time, until a squeezed fistful holds together and gives up a single drop. By morning there's steam, and a smell like warm bread and forest floor.",
+            "do": [
+              {
+                "unset": "pileDry"
+              },
+              {
+                "set": "dryLearned"
+              },
+              {
+                "mark": [
+                  "hotStart",
+                  "lastTurn"
+                ]
+              },
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "puzzles"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "spring_water",
+            "text": "You pour it in as you fork the pile over, a layer at a time, until a squeezed fistful holds together and gives up a single drop. By morning there's steam, and a smell like warm bread and forest floor.",
+            "do": [
+              {
+                "unset": "pileDry"
+              },
+              {
+                "set": "dryLearned"
+              },
+              {
+                "mark": [
+                  "hotStart",
+                  "lastTurn"
+                ]
+              },
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "puzzles"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "bucket",
+            "text": "An empty bucket won't do anything for it. The pond, the rain barrel, the spring: water's somewhere.",
+            "tag": "puzzles"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "thermometer",
+            "text": "The needle barely moves. 68°F, and the air is 60. Something's missing, and it isn't more stuff.",
+            "do": [
+              {
+                "set": "squeezeDry"
+              }
+            ],
+            "tag": "puzzles"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "pitchfork",
+            "text": "You turn it. Dust rises. No steam. Turning gives it air, and air isn't what it's missing.",
+            "tag": "puzzles"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "with": "straw",
+            "text": "More dry on a dry pile. The opposite of what it's asking for.",
+            "tag": "puzzles"
+          },
           {
             "with": "straw",
             "if": {
@@ -1600,7 +1721,23 @@
             "with": "pitchfork"
           }
         ],
-        "make": "Use the pitchfork on the hot pile.",
+        "make": [
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "text": "You grab a fistful from the center and squeeze. It crumbles to dust between your fingers. A working pile should feel like a wrung-out sponge: damp all through, not dripping.",
+            "do": [
+              {
+                "set": "squeezeDry"
+              }
+            ],
+            "tag": "puzzles"
+          },
+          {
+            "text": "Use the pitchfork on the hot pile."
+          }
+        ],
         "listen": {
           "text": "A crackle, a seethe, billions of small appetites, like distant applause. It's alive, and it knows you're there.",
           "do": [
@@ -2165,6 +2302,14 @@
     "birds"
   ],
   "hint": [
+    {
+      "tag": "puzzles",
+      "urgent": 1,
+      "if": {
+        "flag": "pileDry"
+      },
+      "text": "The new pile sits in the hot bay, quiet. No steam. Something it needs isn't there yet."
+    },
     {
       "text": "Empty bays, dry leaves, straw, scraps. The note said start here. A pile wants the right mix of brown and green.",
       "if": {

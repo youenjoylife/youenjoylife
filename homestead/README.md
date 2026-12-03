@@ -27,7 +27,7 @@ A hidden Evolution value (0–100) rises from skills learned, care taken, pages 
 2. **Tender** (relationship): a long-coated figure raises a hand at the north field. Forcing the goat fails; asking works. Close the loop: goat, pile, garden, kitchen, pigs, and back.
 3. **Observer** (presence): **Listen** and **Stay** appear. Aphids are solved by watching, not spraying. Sit a whole night at the fire circle, and something answers. Spirit becomes Presence; hoarding lowers it.
 4. **Unfolder** (malleability): **Soften** and **Release** appear. The radio says its fourth word. The figure walks beside you. A low door in the earth opens only to an empty hand. The season clock stops holding you; frost no longer ends the game.
-5. **Transcendent**: the map folds into a circle of every place you've tended. Your friend takes your hand. Step through, or stay and tend for whoever comes next, which starts a new cycle with your own note at the gate.
+5. **Transcendent**: the map folds into a circle of every place you've tended. Let go, and go in, or stay and tend for whoever comes next, which starts a new cycle with your own note at the gate.
 
 Journal fragments in this build are drafts from the design bible, waiting for Yoshua's real words. The eight Teachings are verbatim from Part One.
 
@@ -151,7 +151,7 @@ The game is one year, from the gate in late spring to the first frost, and every
 
 Days still pass with what you do (piles heat, seedlings harden), and the clock shows the day, but nothing runs out. The Acts arrive with the seasons if you haven't reached them sooner (Act 2 by Early Summer, Act 3 by High Summer, Act 4 by Late Summer, Act 5 in Early Fall). First Frost isn't a season you live in; it's the end of the year.
 
-**The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can step into the light, or stay and tend. Stepping in is white light, a few words, and "The end." It never says what happened to you.
+**The end.** At the first frost there's a light on the hill and the circle opens. Everything you learned was the code. You can let go, and go in, or stay and tend. Going in shows the gate from the other side: four hands writing the April 3rd note, one of them yours. It never says what happened to you.
 
 Places show themselves a little at a time (`paced` and `noticeMore` in engine.js): a few things at first, then one or two more with each thing you do there ("You notice the flour bin and the hand mill."), useful things before scenery. Things that appear because of the story show at once. Automated tests skip this (as they skip typing and hands-on skills) unless `window.HG_PACE` is set.
 

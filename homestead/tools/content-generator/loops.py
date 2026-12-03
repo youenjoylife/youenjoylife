@@ -4,8 +4,7 @@ What it does, in plain terms:
   - the hunt ends in the work that honors it (field dress, carry, hang); the pale stag too
   - apples and berries dry on the screen and keep in the cellar; the shelves take dried fruit too
   - Eat works on what's food (berries, windfalls, cattail shoots, nettles cooked, milk, eggs in the kitchen)
-  - the goats want milking every day; skipped days show in the doe and the yield, never cruelty
-  - the starter sinks and wants feeding again; the lantern and hail cloth use up what they use
+  - the lantern and hail cloth use up what they use
   - the chinook-smothered ring is really dead until you light it again
   - the Thread's steps finish when you've done the thing (the bow means shooting it)
   - facts the testers caught (swifts, squash, cattails, stripping, the pasture gate)
@@ -76,19 +75,8 @@ K.item_rules('nettles', 'eat', R("A handful wilted in the pan with a little salt
 K.item_rules('eggs', 'eat', R("{Friend} cracks two into the hot pan. Breakfast, the first in a long while that tastes like anything.", take('eggs'), i=ALL({"room": "kitchen"}, F('stoveLit'))),
   R("The pan's on the cookstove, back in the kitchen.", i=F('stoveLit')))
 
-# ---------------------------------------------------------------- milking every day
-MILK_DUE = ALL({"marked": "milkedAt"}, {"elapsed": ["milkedAt", 1]})
-LATE = ALL({"marked": "milkedAt"}, {"elapsed": ["milkedAt", 3]})
-K.hint('land', "From the barn, the does are calling. Milking time.", ALL(MILK_DUE, {"notElapsed": ["milkedAt", 3]}, NF('goatsOut')))
-K.hint('barn', "Juniper and Bramble call the moment you step in. Tight udders: milking time.", ALL(MILK_DUE, {"notElapsed": ["milkedAt", 3]}), urgent=True)
-K.hint('barn', "The does don't bother calling now. Their udders are hard and they shift, uncomfortable. Days without milking tell a doe to make less.", LATE, urgent=True)
-# a late milking gives less, and says why (inserted just before the ordinary milking rules)
+# (no milking chore: you learn to milk once; the goats don't nag. The user wants puzzles, not upkeep.)
 st = K.hs('barn', 'stanchion'); mk = st['actions']['make']
-LATE_MILK = {"tag": "loops", "if": ALL(LATE, {"has": "pail"}, {"not": {"act": 4}}, NF('goatsOut'), {"not": ALL({"act": 2}, NF('goatAsked'), {"friend": True})}),
-  "text": "Juniper hops up for her grain, but the milk comes slow and there's less of it than there was. Skipped days tell a doe to make less. Steady milking, morning and evening, and it comes back. You strain what there is.",
-  "do": [{"swap": ["pail", "milk"]}, {"unset": "dirtyMilk"}, {"clock": 0.5}, {"mark": "milkedAt"}, {"skill": "milking"}]}
-i = next((k for k, r in enumerate(mk) if isinstance(r, dict) and r.get('tag') == 'fixes3'), len(mk))
-mk.insert(i, LATE_MILK)
 # asking Juniper ends in milk, not only in her stepping up
 for r in mk:
     if isinstance(r, dict) and 'Juniper won' in json.dumps(r) and 'loops_asked_milk' not in json.dumps(r):
@@ -97,16 +85,10 @@ for r in mk:
                 op['then'][0]['do'].append({"rules": [{"if": {"has": "pail"}, "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
                     "do": [{"swap": ["pail", "milk"]}, {"unset": "dirtyMilk"}, {"clock": 0.5}, {"mark": "milkedAt"}, {"set": "loops_asked_milk"}]}]})
 # the pasture gate turns the goats out to pasture; they come back to the grain can
-K.room('barn')['onLeave'] = [{"if": {"flag": "barnGateOpen"}, "text": "You leave the gate open behind you. The does spread out along the pasture fence, browsing. At milking time, rattle the grain can.", "do": [{"unset": "barnGateOpen"}]}]
+K.room('barn')['onLeave'] = [{"if": {"flag": "barnGateOpen"}, "text": "You leave the gate open behind you. The does spread out along the pasture fence, browsing. Rattle the grain can and they come back.", "do": [{"unset": "barnGateOpen"}]}]
 for e in K.cfg['events']:
     if e['id'] == 'rk_gate':
         e['if'] = {"all": [x for x in e['if']['all'] if 'roll' not in x] + [{"any": [{"flag": "goatsOut"}, {"roll": ["gateOpen", 25]}]}]}
-
-# ---------------------------------------------------------------- the starter wants feeding again
-HUNGRY = ALL(F('starterFed'), {"elapsed": ["fedAt", 3]})
-K.rules('kitchen', 'starter', 'look', R("Sunk back down, a gray layer of liquid on top. Hungry again: pour off half and feed it.", i=HUNGRY))
-K.rules('kitchen', 'starter', 'use', R("You pour off the gray liquid and half the starter, then stir in fresh flour and water. By evening it's domed again.", mark('fedAt'), w='flour', i=HUNGRY))
-K.hint('kitchen', "On the shelf, the starter has sunk and gone gray. It wants feeding.", HUNGRY)
 
 # ---------------------------------------------------------------- things get used up
 K.rules('cellar', 'lantern', 'use', R("A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself. The pot's empty now.",

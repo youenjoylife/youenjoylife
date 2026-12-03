@@ -90,6 +90,22 @@ The family left a trail for whoever came next (`tools/content-generator/thread.p
 
 The land's paths open in that order, with the season as a fallback so the year never stalls. The Quest screen leads with the newest note in handwriting; everything else sits under "Also on the homestead".
 
+## The Grip: your verb bar is your mind
+
+Engine: `js/grip.js` (with hooks in `engine.js` and `ui.js`). Defaults: `tools/content-generator/grip.py`, which runs last in the chain. Content uses this interface:
+
+- **`config.grip`**: a list of `{verb, loosen, ghostText, goneText}`. `verb` is one of `take use open make close clock look`. When the `loosen` condition becomes true, the verb turns **ghost**: it is drawn as an outline, still works, and every few uses it prints a soft line ("Your hand remembers how."). After the next puzzle solved, or 3 actions, it is **gone** for good. If no text is given, a default line prints.
+  - `clock`: when ghost, the Wait button and day counters dim. When gone, they leave the screen.
+  - `look`: when ghost, it is labelled **See** and works the same. It goes away only in Act 5.
+  - The first time Take turns ghost, a crayon line prints once: "YOU DONT NEED THAT ONE ANYMORE."
+- **`config.verbsGrow`**: a list of `{verb, when}`. Sets when a being verb (listen, stay, ask, soften, release, be) arrives, overriding that verb's own `act`/`if`. **Ask** is new: asking a person runs their Speak. Asking anything else gives an innerVerb answer unless a hotspot has its own `ask` rule. **Be** is new, appears at the circle only, and works on places (`room.be` rule) and hotspots.
+- **Conditions:** `{"gripGone": verb|[verbs]}`, `{"gripGhost": ...}`, `{"gripHeld": ...}`, `{"verbsLeft": ["<=", n]}`. `verbsLeft` counts the doing verbs (take use open make close) that are unlocked and not gone. Use it for doors that open only for empty hands.
+- **Effects:** `{"grip": verb}` brings a gone or ghost verb back to held. After that it never loosens on its own. `{"tighten": verb}` (forcing it) turns a ghost verb back to held, and the room's color recedes one notch for that turn. It can loosen again after 5 actions.
+- **`hiddenTo: verb` on a hotspot:** the hotspot exists only once that verb is gone. When it first appears, the story says "Now that you aren't reaching for anything, you notice {name}, {where}." It pulses as a new find.
+- **Pencil edge:** a second color axis, separate from the season. The more doing verbs you still hold, the more grey pencil creeps in from the scene's corners (0 held: full color, 1-2: light, 3: more, 4+: heavy). The verb bar letters get heavier with grip (uppercase and bold when more than 3 are held). Ghost verbs are drawn dashed.
+- **`config.patterns`**: a list of `{id, glyph, title, when}`, where `glyph` is one of `hand circle eye palm ring`. When `when` first holds, the pattern is stamped on the **Patterns** page in the Notebook, with its glyph and a count per glyph. From Act 3, the newest pattern line replaces the "Next:" line under the scene.
+- **validate.py** checks the verbs, glyphs and hiddenTo values. It also prints a best-effort `GRIP RISK` for any fade that could leave a puzzle or Thread step needing a verb you no longer have. If the route breaks, move the `loosen`, not the route.
+
 ## Locks, the mystery spine, and the key
 
 **Every place teaches one thing before it opens up** (`tools/content-generator/locks.py`). The land's paths appear in order: the barn at dawn; the compost and garden once the barn wakes; then the orchard, river, build site and range as your work and the season bring them in. The kitchen's side doors work the same way. Each place arrives asleep, with a few things in color and one thing to figure out:

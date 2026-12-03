@@ -160,6 +160,7 @@ function yearWeb(ripples) {
   return o + `<p class="dim">Gold is a choice you made. Green is what it set moving.</p>${lists}`;
 }
 function notebookView(v) {
+  if (v === 'patterns') return patternsHtml();
   if (v === 'web') return `<div class="eyebrow">Your year</div><h3>The web of your year</h3>${yearWeb(G.S.ripples)}`;
   if (v === 'last' && G.S.past) {
     const p = G.S.past;
@@ -192,7 +193,19 @@ function ripplesHtml(title) {
 }
 
 /* Verbs arrive as you need them, the way the game teaches. */
-function verbsNow() { const f = fadedVerbs(); return cfg().verbs.filter((v) => (!v.act || (G.S.act || 1) >= v.act) && test(v.if) && !(f.gone && f.has(v.id))); }
+function verbsNow() {
+  const f = fadedVerbs(); const grow = {}; (cfg().verbsGrow || []).forEach((g) => { grow[g.verb] = g; });
+  return cfg().verbs.filter((v) => (grow[v.id] ? test(grow[v.id].when) : (!v.act || (G.S.act || 1) >= v.act) && test(v.if)) && !(f.gone && f.has(v.id)) && !(typeof gripState === 'function' && gripState(v.id) === 'gone'));
+}
+// the label a verb wears now: Look becomes See once you stop looking at things
+function verbLabel(v) { return v.id === 'look' && typeof gripState === 'function' && gripState('look') === 'ghost' ? 'See' : v.label; }
+function verbClass(v) {
+  if (typeof gripState !== 'function') return '';
+  const g = gripState(v.id);
+  if (g === 'ghost' && v.id !== 'look') return ' ghost';
+  if (DOING.includes(v.id) && (cfg().grip || []).length && g === 'held') return doingHeld().length > 3 ? ' heavy' : ' held';
+  return '';
+}
 /* In the last Act the verbs fade, one by one, the doing ones first. They still work as
    ghosts if you reach for them. At the circle, only Stay is left. */
 const FADE_ORDER = ['make', 'eat', 'close', 'open', 'take', 'use', 'speak', 'soften', 'release', 'listen', 'look'];
@@ -305,11 +318,12 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
-  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); $('#hover').dataset.mind = tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : fpz ? 'On your mind: ' + fill(fpz.title) : '';
+  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); const pl = !G.S.ended && typeof patternsLead === 'function' && patternsLead() ? patternLine() : ''; $('#hover').dataset.mind = pl ? pl : tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : fpz ? 'On your mind: ' + fill(fpz.title) : '';
   const qb = $('#b-quest'); if (qb) qb.classList.toggle('fresh', !!G.ui.threadFresh);
   const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
+  if (typeof gripRender === 'function') gripRender();
 
   // exits
   const kn = knownExits(r); const unknown = exits(r).length - kn.length;
@@ -318,7 +332,7 @@ function render() {
 
   // verbs
   newVerbs();
-  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}${fadedVerbs().has(v.id) ? ' ghost' : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${v.label}</button>`).join('');
+  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}${fadedVerbs().has(v.id) ? ' ghost' : ''}${verbClass(v)}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${verbLabel(v)}</button>`).join('');
 
   // inventory: config.inventorySlots, heavy items span two
   let used = 0;
@@ -484,7 +498,7 @@ function sceneTap(e, hsId) {
   closeRing();
   TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
   if (hsId && !wasOpen) TAP.timer = setTimeout(() => { TAP.t = 0; actHotspot(hsId); }, DOUBLE_MS - 40);
-  else if (!hsId && !wasOpen && ['listen', 'stay'].includes(G.ui.verb) && !G.ui.sel) TAP.timer = setTimeout(() => { TAP.t = 0; actPlace(G.ui.verb); }, DOUBLE_MS - 40); // the whole place
+  else if (!hsId && !wasOpen && ['listen', 'stay', 'be'].includes(G.ui.verb) && !G.ui.sel) TAP.timer = setTimeout(() => { TAP.t = 0; actPlace(G.ui.verb); }, DOUBLE_MS - 40); // the whole place
 }
 // Markers light up (with names) for a few seconds, then fade to faint rings.
 let LIT_T = null;
@@ -859,7 +873,7 @@ function renderOverlay() {
     const order = Object.values(parts).flat().map(([id]) => id).filter((id) => G.S.skills.includes(id) && !nbFolded(G.C.skills[id].part));
     const at = open ? order.indexOf(o.open) : -1;
     const pager = open ? `<div class="row nb-pager">${at > 0 ? `<button class="ghost" id="b-nb-prev" data-skill="${order[at - 1]}">← ${esc(G.C.skills[order[at - 1]].title)}</button>` : ''}${at < order.length - 1 ? `<button class="ghost" id="b-nb-next" data-skill="${order[at + 1]}">${esc(G.C.skills[order[at + 1]].title)} →</button>` : ''}</div>` : '';
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">Everything you learn by doing, and every page you find, is kept here. Tap a title to read it. New ones are marked with a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${(() => { const html = Object.entries(parts).map(([p, list]) => { const got = list.filter(([id]) => G.S.skills.includes(id)); if (!got.length) return ''; if (nbFolded(p)) { const ids = G.S.skills.filter((id) => G.C.skills[id] && G.C.skills[id].part === p); return `<h3>${esc(p)}</h3><ul><li><button class="nb-l${fold === p ? ' on' : ''}${ids.some(nbIsUnread) ? ' unread' : ''}" data-skill="${ids[ids.length - 1]}">${esc(p)} <small class="pg">(${ids.length} ${ids.length === 1 ? 'page' : 'pages'})</small></button></li></ul>`; } return `<h3>${esc(p)}</h3><ul>${got.map(([id, s]) => `<li><button class="nb-l${o.open === id ? ' on' : ''}${nbIsUnread(id) ? ' unread' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`).join('')}</ul>`; }).join(''); return html; })()}</nav>
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">Everything you learn by doing, and every page you find, is kept here. Tap a title to read it. New ones are marked with a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${(cfg().patterns || []).length ? `<li><button class="nb-l${!o.open && o.view === 'patterns' ? ' on' : ''}" data-nbview="patterns">Patterns</button></li>` : ''}${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${(() => { const html = Object.entries(parts).map(([p, list]) => { const got = list.filter(([id]) => G.S.skills.includes(id)); if (!got.length) return ''; if (nbFolded(p)) { const ids = G.S.skills.filter((id) => G.C.skills[id] && G.C.skills[id].part === p); return `<h3>${esc(p)}</h3><ul><li><button class="nb-l${fold === p ? ' on' : ''}${ids.some(nbIsUnread) ? ' unread' : ''}" data-skill="${ids[ids.length - 1]}">${esc(p)} <small class="pg">(${ids.length} ${ids.length === 1 ? 'page' : 'pages'})</small></button></li></ul>`; } return `<h3>${esc(p)}</h3><ul>${got.map(([id, s]) => `<li><button class="nb-l${o.open === id ? ' on' : ''}${nbIsUnread(id) ? ' unread' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`).join('')}</ul>`; }).join(''); return html; })()}</nav>
       <article>${fold ? `<div class="eyebrow">Read together</div><h3>${esc(fold)}</h3>${foldIds.slice().reverse().map((id) => { const s2 = G.C.skills[id]; return `<section class="nb-fold"><h4>${esc(s2.title)}</h4>${(s2.text || []).map((p2) => `<p>${fill(p2)}</p>`).join('')}${s2.hand ? `<p class="src">${esc(s2.hand)}</p>` : ''}</section>`; }).join('')}` : open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${tryNote(open)}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">General homesteading practice.</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}${pager}` : notebookView(o.view || 'map')}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {

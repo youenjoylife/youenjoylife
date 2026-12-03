@@ -62,4 +62,45 @@ for p in cfg.get('puzzles',[]):
     for k in ('id','title','opens','done','order'):
         if k not in p: errs.append(f'puzzle {p.get("id")} missing {k}')
 print('puzzles', len(pz_ids))
+# The Grip: verbs, glyphs, hiddenTo; and (best effort) required steps that only a fading verb can do
+GRIP_VERBS={'take','use','open','make','close','clock','look'}; GLYPHS={'hand','circle','eye','palm','ring'}
+verb_ids={v['id'] for v in cfg['verbs']}
+for g in cfg.get('grip',[]):
+    if g.get('verb') not in GRIP_VERBS: errs.append(f'grip verb {g.get("verb")}')
+for g in cfg.get('verbsGrow',[]):
+    if g.get('verb') not in verb_ids: errs.append(f'verbsGrow verb {g.get("verb")} not in verbs')
+pids=[p['id'] for p in cfg.get('patterns',[])]
+if len(pids)!=len(set(pids)): errs.append('dup pattern ids')
+for p in cfg.get('patterns',[]):
+    if p.get('glyph') not in GLYPHS: errs.append(f'pattern {p.get("id")} glyph {p.get("glyph")}')
+for rid,r in rooms.items():
+    for h in r['hotspots']:
+        if h.get('hiddenTo') and h['hiddenTo'] not in GRIP_VERBS: errs.append(f'hiddenTo {h["hiddenTo"]} @ {rid}:{h["id"]}')
+def acts_of(c):
+    out=[]
+    if isinstance(c,dict):
+        for k,v in c.items():
+            if k=='act' and isinstance(v,int): out.append(v)
+            else: out+=acts_of(v)
+    elif isinstance(c,list):
+        for x in c: out+=acts_of(x)
+    return out
+wanted=set()
+for p in cfg.get('puzzles',[]): wanted.update(flags_in(p.get('done'))+flags_in(p.get('steps')))
+for q in cfg.get('quests',[]):
+    if q.get('tag')=='thread': wanted.update(flags_in(q.get('steps')))
+risks=[]
+for g in cfg.get('grip',[]):
+    v=g['verb']
+    if v in ('clock','look') or (acts_of(g.get('loosen')) and max(acts_of(g.get('loosen')))>=5 and 'any' not in json.dumps(g.get('loosen'))[:8]): continue
+    own=set(flags_in(g.get('loosen')))
+    need=set()
+    for rid,r in rooms.items():
+        for h in r['hotspots']:
+            for ru in (h.get('actions',{}).get(v) or []) if isinstance(h.get('actions',{}).get(v),list) else []:
+                s=json.dumps(ru.get('do',[]) if isinstance(ru,dict) else [])
+                for f in _re.findall(r'"set": "([^"]+)"', s)+sum([_re.findall(r'"([^"]+)"', l) for l in _re.findall(r'"set": \[([^\]]*)\]', s)],[]):
+                    if f in wanted and f not in own: need.add(f'{f} ({rid}:{h["id"]})')
+    if need: risks.append(f'GRIP RISK {v}: loosens on {json.dumps(g.get("loosen"))}; steps still needing {v}: '+', '.join(sorted(need)[:8])+(' ...' if len(need)>8 else ''))
+if risks: print('\n'.join(risks))
 print('\n'.join(sorted(set(errs))) or 'NO ERRORS')

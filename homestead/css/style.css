@@ -830,3 +830,24 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 
 /* the meters are kept quietly in the state; the player reads the world, not numbers */
 #meters, #hudmeters, #game.immersive #hudmeters { display: none !important; }
+
+/* ---------- The Grip: pencil creeps in from the corners while your hands are full of doing ---------- */
+#scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 1.2s ease;
+  -webkit-backdrop-filter: grayscale(1) sepia(.25) contrast(.9) brightness(1.05); backdrop-filter: grayscale(1) sepia(.25) contrast(.9) brightness(1.05);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent var(--edge, 100%), #000 calc(var(--edge, 100%) + 22%)); mask-image: radial-gradient(ellipse at center, transparent var(--edge, 100%), #000 calc(var(--edge, 100%) + 22%)); }
+#game.grip-1 #scene::after { opacity: 1; --edge: 72%; }
+#game.grip-2 #scene::after { opacity: 1; --edge: 58%; }
+#game.grip-3 #scene::after { opacity: 1; --edge: 46%; }
+#game.grip-4 #scene::after { opacity: 1; --edge: 30%; }
+#game.asleep #scene::after { opacity: 0; } /* a place still in pencil needs no edge */
+.verb.heavy { text-transform: uppercase; font-weight: 800; letter-spacing: .04em; }
+.verb.held { font-weight: 700; }
+.verb.ghost { background: transparent; color: var(--ink-soft); border-style: dashed; font-weight: 400; opacity: .8; }
+#game.noclock #b-wait, #game.noclock #clock .clock-head span, #game.noclock #clock .clock-bar { display: none; }
+#game.clockghost #b-wait, #game.clockghost #clock .clock-head span { opacity: .45; }
+.crayon { font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; color: #3b6fb0; }
+.notice.hidden-to { font-style: italic; }
+.glyphs span { font-size: 26px; margin-right: 10px; }
+.glyphs small { font-size: 12px; }
+ul.patterns { list-style: none; padding: 0; }
+ul.patterns li { margin: 4px 0; }

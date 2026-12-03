@@ -165,9 +165,12 @@ function notebookView(v) {
   if (v === 'last' && G.S.past) {
     const p = G.S.past;
     const lines = (p.ripples || []).filter((r, i, a) => a.findIndex((x) => x.thread === r.thread) === i || r.thread === 'year').slice(0, 9).map((r) => `<li>${esc(firstPerson(r.text))}</li>`).join('');
-    return `<div class="eyebrow">Found on the kitchen table</div><h3>A journal from last year</h3><p class="handwriting">The handwriting is almost familiar.</p><ul class="lastyear">${lines || '<li>Mostly blank. A few pressed flowers.</li>'}</ul>${p.friend ? `<p class="handwriting">— and ${esc(p.friend)}, who did most of the heavy lifting.</p>` : ''}${p.beliefs && p.beliefs.length ? `<p class="dim">In the margin: "${esc(p.beliefs[p.beliefs.length - 1].you)}"</p>` : ''}`;
+    return `<div class="eyebrow">Found on the kitchen table</div><h3>A journal from last year</h3><p class="handwriting">The handwriting is almost familiar.</p><ul class="lastyear">${lines || '<li>Mostly blank. A few pressed flowers.</li>'}</ul>${p.friend ? `<p class="handwriting">And ${esc(p.friend)}, who did most of the heavy lifting.</p>` : ''}${p.beliefs && p.beliefs.length ? `<p class="dim">In the margin: "${esc(p.beliefs[p.beliefs.length - 1].you)}"</p>` : ''}`;
   }
-  return `<div class="eyebrow">Pinned inside the cover</div><h3>Amiya's drawing</h3>${amiyaMap()}${hollowsHtml()}<p>You've learned <b>${G.S.skills.length}</b> of <b>${Object.keys(G.C.skills).length}</b> things in this notebook.</p>`;
+  if (v === 'figured') return figuredHtml();
+  if (v === 'field') return fieldHtml();
+  const n = nbCount();
+  return `<div class="eyebrow">Pinned inside the cover</div><h3>Amiya's drawing</h3>${amiyaMap()}${hollowsHtml()}<p>You've learned <b>${n.got}</b> of <b>${n.all}</b> skills${n.solved ? `, and figured out <b>${n.solved}</b> ${n.solved === 1 ? 'puzzle' : 'puzzles'}` : ''}.</p>`;
 }
 
 /* what you came to believe about the family, beside what everyone else believed */
@@ -180,7 +183,7 @@ function beliefsHtml(end) {
     : 'You let them be more than one thing. That may be as close to the truth as anyone came.';
   const before = (G.S.past && G.S.past.beliefs) || [];
   const rows = bs.map((b) => { const lb = before.find((x) => x.who === b.who); return `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>You said: ${esc(b.you)}</span>${lb ? `<span class="lastsaid">Last year you said: ${esc(lb.you)}${lb.stance !== b.stance ? ' <b>You\'ve changed your mind.</b>' : ''}</span>` : ''}</li>`; }).join('');
-  return `<h3>${end ? 'What you came to believe' : 'What you believe so far'}</h3><ul class="beliefs">${rows}</ul>${end ? `<p class="final-line" style="font-size:18px">${lean}</p><p class="dim">"Don't take my word, or anyone's, as the ultimate truth. Question everything." — Yoshua</p>` : ''}`;
+  return `<h3>${end ? 'What you came to believe' : 'What you believe so far'}</h3><ul class="beliefs">${rows}</ul>${end ? `<p class="final-line" style="font-size:18px">${lean}</p><p class="dim">"Don't take my word, or anyone's, as the ultimate truth. Question everything." (Yoshua)</p>` : ''}`;
 }
 
 /* the year's ripples: each thing a choice set moving, in order, grouped by season */
@@ -808,7 +811,9 @@ function glyph(it) {
 }
 function bookRef(ref) {
   // "Part Three: ..." is Book 1; "Book 2: ..." is the fermenting book.
-  return String(ref).replace(/,?\s*PDF pp?\.\s*[\d\-–, ]+/g, '').replace(/\s*\("[^)]*"\)/g, '').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
+  // page numbers come off whole ("p. 482 and PDF p. 490", "p. 249-250; PDF p. 248"), with the joins between them
+  return String(ref).replace(/\s*\("[^)]*"\)/g, '').replace(/(?:,\s*|\s+and\s+|\s+)?PDF pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\s+pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\.\s+(Book [12]:)/g, '; $1').replace(/\.\s+Neither book[^;]*/g, '')
+    .split(';').map((x) => x.trim().replace(/^(?:and|,)\s*/, '').replace(/[,\s]+$/, '')).filter(Boolean).join('; ').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
 }
 function meterIcon(k) {
   return { food: '<svg viewBox="0 0 24 24"><path d="M5 9h14l-2 11H7z" fill="currentColor"/><path d="M8 9c0-3 8-3 8 0" stroke="currentColor" fill="none" stroke-width="2"/></svg>',
@@ -858,30 +863,44 @@ function renderOverlay() {
       ${ripplesHtml('What you set moving')}
       <p class="dim">You were: ${esc(being())}. One of ${(c.endingList || []).length} endings. Your choices, and who you became, decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
-      <p class="dim">Skills learned: ${G.S.skills.length} of ${Object.keys(G.C.skills).length}</p>
+      <p class="dim">Skills learned: ${nbCount().got} of ${nbCount().all}</p>
       <div class="row"><button class="big" id="b-new">Start a new year</button></div></div>`;
   } else if (o.kind === 'notebook') {
-    const parts = {};
-    Object.entries(G.C.skills).forEach(([id, s]) => { (parts[s.part] = parts[s.part] || []).push([id, s]); });
-    let open = o.open && G.S.skills.includes(o.open) ? G.C.skills[o.open] : null;
+    // one entry per real skill: the small pages merged into it are read together, under its lead
+    const key0 = o.open ? nbKey(o.open) : null;
+    let open = key0 && nbHas(key0) ? G.C.skills[key0] : null;
     // the family's small pages are read together, one journal per hand, not one entry per scrap
-    const fold = open && nbFolded(open.part) ? open.part : null;
-    const foldIds = fold ? G.S.skills.filter((id) => G.C.skills[id] && G.C.skills[id].part === fold) : [];
-    if (fold) { G.S.nbRead = G.S.nbRead || {}; foldIds.forEach((id) => { G.S.nbRead[id] = true; }); setTimeout(nbBadge, 0); open = null; }
-    if (open) { G.S.nbRead = G.S.nbRead || {}; G.S.nbRead[o.open] = true; setTimeout(nbBadge, 0); }
+    const fold = open && nbFolded(nbPart(key0)) ? nbPart(key0) : null;
+    const foldIds = fold ? G.S.skills.filter((id) => G.C.skills[id] && nbPart(id) === fold) : [];
+    G.S.nbRead = G.S.nbRead || {};
+    if (fold) { foldIds.forEach((id) => { G.S.nbRead[id] = true; }); setTimeout(nbBadge, 0); open = null; }
+    if (open) { nbMembers(key0).forEach((id) => { if (G.S.skills.includes(id)) G.S.nbRead[id] = true; }); setTimeout(nbBadge, 0); }
+    const parts = nbParts();
     // pages in the order the notebook lists them, so you can turn them back and forth
-    const order = Object.values(parts).flat().map(([id]) => id).filter((id) => G.S.skills.includes(id) && !nbFolded(G.C.skills[id].part));
-    const at = open ? order.indexOf(o.open) : -1;
-    const pager = open ? `<div class="row nb-pager">${at > 0 ? `<button class="ghost" id="b-nb-prev" data-skill="${order[at - 1]}">← ${esc(G.C.skills[order[at - 1]].title)}</button>` : ''}${at < order.length - 1 ? `<button class="ghost" id="b-nb-next" data-skill="${order[at + 1]}">${esc(G.C.skills[order[at + 1]].title)} →</button>` : ''}</div>` : '';
-    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">Everything you learn by doing, and every page you find, is kept here. Tap a title to read it. New ones are marked with a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views"><li><button class="nb-l${!o.open && (o.view || 'map') === 'map' ? ' on' : ''}" data-nbview="map">Amiya's drawing</button></li><li><button class="nb-l${!o.open && o.view === 'web' ? ' on' : ''}" data-nbview="web">The web of your year</button></li>${(cfg().patterns || []).length ? `<li><button class="nb-l${!o.open && o.view === 'patterns' ? ' on' : ''}" data-nbview="patterns">Patterns</button></li>` : ''}${G.S.past ? `<li><button class="nb-l${!o.open && o.view === 'last' ? ' on' : ''}" data-nbview="last">A journal from last year</button></li>` : ''}</ul>${(() => { const html = Object.entries(parts).map(([p, list]) => { const got = list.filter(([id]) => G.S.skills.includes(id)); if (!got.length) return ''; if (nbFolded(p)) { const ids = G.S.skills.filter((id) => G.C.skills[id] && G.C.skills[id].part === p); return `<h3>${esc(p)}</h3><ul><li><button class="nb-l${fold === p ? ' on' : ''}${ids.some(nbIsUnread) ? ' unread' : ''}" data-skill="${ids[ids.length - 1]}">${esc(p)} <small class="pg">(${ids.length} ${ids.length === 1 ? 'page' : 'pages'})</small></button></li></ul>`; } return `<h3>${esc(p)}</h3><ul>${got.map(([id, s]) => `<li><button class="nb-l${o.open === id ? ' on' : ''}${nbIsUnread(id) ? ' unread' : ''}" data-skill="${id}">${esc(s.title)}${s.source === 'general' ? ' <small>·</small>' : ''}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`).join('')}</ul>`; }).join(''); return html; })()}</nav>
-      <article>${fold ? `<div class="eyebrow">Read together</div><h3>${esc(fold)}</h3>${foldIds.slice().reverse().map((id) => { const s2 = G.C.skills[id]; return `<section class="nb-fold"><h4>${esc(s2.title)}</h4>${(s2.text || []).map((p2) => `<p>${fill(p2)}</p>`).join('')}${s2.hand ? `<p class="src">${esc(s2.hand)}</p>` : ''}</section>`; }).join('')}` : open ? `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${tryNote(open)}${open.source === 'story' || open.source === 'voice' ? `<p class="src">${esc(open.hand || 'From the family\'s journals.')}</p>` : open.source === 'teaching' ? '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>' : open.source === 'general' ? `<p class="src general">General homesteading practice.</p>` : `<p class="src">From ${esc(bookRef(open.ref || ('Part: ' + open.part)))}</p>`}${pager}` : notebookView(o.view || 'map')}</article></div>
+    const order = parts.flatMap(([p, ks]) => (nbFolded(p) ? [] : ks.filter(nbHas)));
+    const at = open ? order.indexOf(key0) : -1;
+    const pager = open ? `<div class="row nb-pager">${at > 0 ? `<button class="ghost" id="b-nb-prev" data-skill="${order[at - 1]}">← ${esc(nbTitle(order[at - 1]))}</button>` : ''}${at >= 0 && at < order.length - 1 ? `<button class="ghost" id="b-nb-next" data-skill="${order[at + 1]}">${esc(nbTitle(order[at + 1]))} →</button>` : ''}</div>` : '';
+    const view = o.view || 'map';
+    const vbtn = (v, label) => `<li><button class="nb-l${!o.open && view === v ? ' on' : ''}" data-nbview="${v}">${label}</button></li>`;
+    const views = vbtn('map', "Amiya's drawing") + (fieldCards().length ? vbtn('field', 'Try it for real') : '') + (figuredList().length ? vbtn('figured', 'What you figured out') : '') + ((cfg().patterns || []).length ? vbtn('patterns', 'Patterns') : '') + vbtn('web', 'The web of your year') + (G.S.past ? vbtn('last', 'A journal from last year') : '');
+    const nav = parts.map(([p, ks]) => {
+      const got = ks.filter(nbHas); if (!got.length) return '';
+      if (nbFolded(p)) { const ids = G.S.skills.filter((id) => G.C.skills[id] && nbPart(id) === p); return `<h3>${esc(p)}</h3><ul><li><button class="nb-l${fold === p ? ' on' : ''}${ids.some(nbIsUnread) ? ' unread' : ''}" data-skill="${ids[ids.length - 1]}">${esc(p)} <small class="pg">(${ids.length} ${ids.length === 1 ? 'page' : 'pages'})</small></button></li></ul>`; }
+      return `<h3>${esc(p)}</h3><ul>${got.map((k) => { const s = G.C.skills[k]; return `<li><button class="nb-l${open && key0 === k ? ' on' : ''}${nbIsUnread(k) ? ' unread' : ''}" data-skill="${k}">${esc(nbTitle(k))}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`; }).join('')}</ul>`;
+    }).join('');
+    let body;
+    if (fold) body = `<div class="eyebrow">Read together</div><h3>${esc(fold)}</h3>${foldIds.slice().reverse().map((id) => { const s2 = G.C.skills[id]; return `<section class="nb-fold"><h4>${esc(s2.title)}</h4>${(s2.text || []).map((p2) => `<p>${fill(p2)}</p>`).join('')}${s2.hand ? `<p class="src">${esc(s2.hand)}</p>` : ''}</section>`; }).join('')}`;
+    else if (open && open.nb) body = `<div class="eyebrow">${esc(nbPart(key0))}</div><h3>${esc(nbTitle(key0))}</h3>${open.nb.lead.map((p) => `<p class="nb-lead">${fill(p)}</p>`).join('')}${tryNote(key0)}${nbMore(key0)}${pager}`;
+    else if (open) body = `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${tryNote(key0)}${nbSrc(open)}${pager}`;
+    else body = notebookView(view);
+    ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">What you learned, what you figured out, and the pages you found. Tap a title to read it. New ones have a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views">${views}</ul>${nav}</nav>
+      <article>${body}</article></div>
       <div class="row"><button class="big" data-close>Close the notebook</button></div></div>`;
   } else if (o.kind === 'quest') {
     const qs = (c.quests || []).filter((q) => test(q.show));
     const thread = qs.find((q) => q.title === 'The Thread');
     const others = qs.filter((q) => q !== thread);
     const open = others.filter((q) => !test(q.done)), done = others.filter((q) => test(q.done));
-    const item = (q) => { const d = test(q.done); return `<li class="${d ? 'done' : ''}"><b>${fill(q.title)}</b><span>${fill(d && q.doneText ? q.doneText : q.text)}</span>${q.steps ? `<ul>${q.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</li>`; };
     const ask = (c.seasonAsks || [])[phaseIndex()];
     let hero = ask ? `<section class="season-ask"><div class="eyebrow">${esc(phaseIndex() === phases().length - 1 ? 'First frost' : phaseName())} asks</div><p>${fill(ask)}</p></section>` : '';
     if (thread) {
@@ -904,7 +923,10 @@ function renderOverlay() {
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     const frost = G.S.ended || phaseIndex() >= phases().length - 1 || G.S.flags.frostCame;
     const head = frost ? 'First frost. The year has answered; what you chose is what you have.' : `${phaseName()}. Choices you make here echo all the way to First Frost.`;
-    const year = `${rest.length ? `<h3>Also on the homestead</h3><ol class="quest">${rest.map(item).join('')}</ol>` : ''}${done.length ? `<h3>Done</h3><ol class="quest">${done.map(item).join('')}</ol>` : ''}`;
+    // calm: each open chapter shows only where it is now; finished chapters fold into one line
+    const nowItem = (q) => { const st = (q.steps || []).filter((x) => test(x.show)); const nx = st.find((x) => !test(x.done)); const k = st.filter((x) => test(x.done)).length;
+      return `<li><b>${fill(q.title)}</b><span>${nx ? `${fill(nx.t)}${st.length > 1 ? ` <small class="dim">(${k + 1} of ${st.length})</small>` : ''}` : fill(q.text)}</span></li>`; };
+    const year = `${rest.length ? `<h3>Still open</h3><ol class="quest calm">${rest.map(nowItem).join('')}</ol>` : ''}${done.length ? `<details class="quest-done"><summary>Finished (${done.length})</summary><p class="dim">${done.map((q) => `✓ ${fill(q.title)}`).join('<br>')}</p></details>` : ''}`;
     const shown = G.S.ended ? '' : mind;
     ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(head)}</p>${hero}${shown}
       ${shown ? (year.trim() ? `<details class="quest-more"><summary>The whole year</summary>${year}</details>` : '') : year}
@@ -928,7 +950,7 @@ function renderOverlay() {
       </div><p class="dim">${G.savedAt ? 'Saved ' + new Date(G.savedAt).toLocaleTimeString() + '. ' : ''}The game also saves every time you enter a new place.</p></div>`;
   } else if (o.kind === 'outside') {
     const t = o.id === 'break' ? (o.stopping ? c.outsideStop : c.outsideBreak) : (c.outside || []).find((x) => x.id === o.id);
-    ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>
+    ov.innerHTML = `<div class="sheet small outside"><div class="eyebrow">${o.id === 'break' ? (o.stopping ? 'For now' : 'A break') : 'Try it for real'}</div><h2>${esc(t.title)}</h2><p>${fill(t.text)}</p>${(t.steps || []).length ? `<ol class="fc-steps">${t.steps.map((x) => `<li>${fill(x)}</li>`).join('')}</ol>` : ''}
       <div class="row"><button class="big" id="b-go-out" data-oid="${esc(o.id)}">${o.id === 'break' ? 'Go outside' : "I'll go try it"}</button>${o.stopping ? '<button class="big ghost" id="b-go-out" data-oid="break">Just stop for now</button>' : '<button class="big ghost" data-close>Not now</button>'}</div></div>`;
   } else if (o.kind === 'vision') {
     const V = (c.visions || {})[o.id] || { steps: [] }; const st = o.step || 0; const last = st >= V.steps.length - 1;
@@ -1078,6 +1100,7 @@ function wire() {
     if (id === 'b-notebook') { const un = nbUnread(); G.ui.overlay = { kind: 'notebook', open: un.length ? un[un.length - 1] : null }; return renderOverlay(); }
     if (id === 'b-wait') { if (!G.S || !G.S.started || G.ui.choice) return; G.ui.overlay = null; return waitAWhile(); }
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
+    if (id === 'b-print-cards') return printCards();
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
     if (t.dataset.nbview && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = null; G.ui.overlay.view = t.dataset.nbview; return renderOverlay(); }
@@ -1121,11 +1144,64 @@ function threadWaiting() {
   const ev = (cfg().events || []).find((e) => /^th\d+$/.test(e.id) && !(G.S.fired || {})[e.id] && e.room && test(e.if));
   return ev ? plainName(room(ev.room).name).replace(/^The /, '').toLowerCase() : '';
 }
-function tryNote(sk) {
-  const id = Object.keys(G.C.skills).find((k) => G.C.skills[k] === sk);
-  const t = (cfg().outside || []).find((x) => x.skill === id); if (!t) return '';
-  const done = ((G.S.outside || {})[t.id] || '').match(/^\d{4}/);
-  return `<div class="try"><b>Try it for real</b><p>${fill(t.text)}</p>${done ? `<p class="dim">✓ You tried this on ${esc(G.S.outside[t.id])}.</p>` : ''}</div>`;
+// the field card for a notebook entry (any skill merged into it), with its tick box
+function tryNote(key) {
+  const ms = nbMembers(key);
+  const t = (cfg().outside || []).find((x) => x.skill && ms.includes(x.skill)); if (!t) return '';
+  return `<div class="try"><b>Try it for real</b>${fieldCardBody(t)}</div>`;
+}
+
+/* ---------- "Try it for real": field cards ----------
+   After each real skill, a small card: something to try outside, in a few plain steps, with
+   only the game's own methods and numbers. A tick box ("we did it outside") is kept in this
+   browser, and the cards print cleanly. */
+function fieldDone() { try { return JSON.parse(localStorage.getItem('hg_field') || '{}') || {}; } catch (e) { return {}; } }
+function setFieldDone(id, on) {
+  const d = fieldDone();
+  if (on) d[id] = new Date().toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }); else delete d[id];
+  try { localStorage.setItem('hg_field', JSON.stringify(d)); } catch (e) { /* storage blocked: the tick lasts this visit */ }
+  return d[id] || '';
+}
+function fieldCards() {
+  const S = G.S; if (!S) return [];
+  return (cfg().outside || []).filter((o) => (o.skill && S.skills.includes(o.skill)) || (o.flag && S.flags[o.flag]) || (o.act && (S.act || 1) >= o.act));
+}
+function fieldCardBody(t) {
+  const done = fieldDone()[t.id];
+  return `${t.text ? `<p>${fill(t.text)}</p>` : ''}${(t.steps || []).length ? `<ol class="fc-steps">${t.steps.map((s) => `<li>${fill(s)}</li>`).join('')}</ol>` : ''}<label class="fc-tick"><input type="checkbox" data-field="${esc(t.id)}"${done ? ' checked' : ''}> We did it outside <span class="dim fc-when">${done ? esc(done) : ''}</span></label>`;
+}
+function fieldHtml() {
+  const cards = fieldCards(); const more = (cfg().outside || []).length - cards.length;
+  return `<div class="eyebrow">For outside</div><h3>Try it for real</h3><p class="dim">Small things to try in the real world, from what you learned here. Tick one when you've done it.</p>
+    ${cards.map((t) => `<section class="fcard"><h4>${esc(t.title)}</h4>${fieldCardBody(t)}</section>`).join('')}
+    ${more > 0 ? `<p class="dim small">${more} more will appear as you learn.</p>` : ''}
+    <div class="row"><button class="ghost" id="b-print-cards">Print these cards</button></div>`;
+}
+function printCards() {
+  const done = fieldDone();
+  let el = document.getElementById('print-cards');
+  if (!el) { el = document.createElement('div'); el.id = 'print-cards'; document.body.appendChild(el); }
+  el.innerHTML = `<h1>Try it for real</h1><p class="pc-sub">From the Gateless Homestead Gate. Stay safe: knives, water and anything hot, always with an adult.</p>${fieldCards().map((t) => `<section class="pc-card"><h2>${esc(t.title)}</h2>${t.text ? `<p class="pc-why">${fill(t.text)}</p>` : ''}<ol>${(t.steps || []).map((s) => `<li>${fill(s)}</li>`).join('')}</ol><p class="pc-tick">${done[t.id] ? '☑' : '☐'} We did it outside. When: ${done[t.id] ? esc(done[t.id]) : '________________'}</p></section>`).join('')}`;
+  document.body.classList.add('printing-cards');
+  const off = () => { document.body.classList.remove('printing-cards'); window.removeEventListener('afterprint', off); };
+  window.addEventListener('afterprint', off);
+  try { window.print(); } catch (e) { /* no printer */ }
+  setTimeout(off, 1000);
+}
+document.addEventListener('change', (e) => {
+  const t = e.target; if (!t || !t.dataset || t.dataset.field === undefined) return;
+  const when = setFieldDone(t.dataset.field, t.checked);
+  // every copy of this card on screen agrees, without redrawing the page you're reading
+  document.querySelectorAll(`input[data-field="${t.dataset.field}"]`).forEach((x) => { x.checked = t.checked; const w = x.parentNode.querySelector('.fc-when'); if (w) w.textContent = when; });
+});
+// what you figured out: one or two sentences for each puzzle you solved
+function figuredList() {
+  const txt = cfg().nbPuzzles || {};
+  return (typeof puzzleList === 'function' ? puzzleList() : []).filter((p) => (G.S.pz || {})[p.id] === 'done' && (txt[p.id] || p.doneText));
+}
+function figuredHtml() {
+  const txt = cfg().nbPuzzles || {};
+  return `<div class="eyebrow">Puzzles</div><h3>What you figured out</h3>${figuredList().map((p) => `<section class="nb-fold"><h4>${fill(p.title)}</h4><p>${fill(txt[p.id] || p.doneText)}</p></section>`).join('')}`;
 }
 function handsPref() { try { return localStorage.getItem('hg_hands') !== '0'; } catch (e) { return true; } }
 /* family pages are drafts awaiting the family's own words: the note stays in the source, not on screen */
@@ -1254,13 +1330,59 @@ function fxCheck() {
 /* ---------- the Notebook, made findable ----------
    An unread count on the Notebook button, and the first time you learn anything, a plain
    explanation of where it went. */
-function nbIsUnread(id) { return !((G.S.nbRead || {})[id]); }
+// one entry per real skill: a skill with "into" is read as part of that entry (content: r8notebook.py)
+function nbKey(id) { const s = G.C.skills[id]; return s && s.into && G.C.skills[s.into] ? s.into : id; }
+function nbGroups() {
+  if (G.nbG && G.nbG.C === G.C) return G.nbG;
+  const g = { C: G.C, members: {} };
+  Object.keys(G.C.skills).forEach((id) => { (g.members[nbKey(id)] = g.members[nbKey(id)] || []).push(id); });
+  Object.values(g.members).forEach((ms) => ms.sort((a, b) => (nbKey(a) === a ? -1 : 0) - (nbKey(b) === b ? -1 : 0)));
+  return (G.nbG = g);
+}
+function nbMembers(key) { return nbGroups().members[key] || [key]; }
+function nbHas(key) { return nbMembers(key).some((id) => G.S.skills.includes(id)); }
+function nbTitle(key) { const s = G.C.skills[key] || {}; return (s.nb && s.nb.title) || s.title || ''; }
+function nbPart(key) { const s = G.C.skills[key] || {}; return (s.nb && s.nb.part) || s.part || ''; }
+// headings in the notebook's own order (config.nbParts), then the rest as the content lists them
+function nbParts() {
+  const by = {};
+  Object.keys(nbGroups().members).forEach((k) => { (by[nbPart(k)] = by[nbPart(k)] || []).push(k); });
+  const first = (cfg().nbParts || []).filter((p) => by[p]);
+  return first.concat(Object.keys(by).filter((p) => !first.includes(p))).map((p) => [p, by[p]]);
+}
+// skills (not pages) you know, of all there are, counted as notebook entries
+function nbCount() {
+  const keys = Object.keys(nbGroups().members).filter((k) => ['book', 'general'].includes((G.C.skills[k] || {}).source));
+  return { got: keys.filter(nbHas).length, all: keys.length, solved: figuredList().length };
+}
+// the small pages merged into an entry, under the lead, for anyone who wants the numbers
+function nbMore(key) {
+  const ms = nbMembers(key).filter((id) => G.S.skills.includes(id));
+  const strip = (t) => String(t).replace(/<span class="ess">[^<]*<\/span>/g, '').trim();
+  const secs = ms.map((id) => { const s = G.C.skills[id]; const lines = (s.text || []).map(strip).filter(Boolean); return lines.length ? `<section class="nb-fold"><h4>${esc(s.title)}</h4>${lines.map((p) => `<p>${fill(p)}</p>`).join('')}</section>` : ''; }).join('');
+  return secs ? `<details class="nb-more"><summary>The details${ms.length > 1 ? ` (${ms.length} pages)` : ''}</summary>${secs}${nbSrc(G.C.skills[ms[0]])}</details>` : '';
+}
+function nbSrc(s) {
+  if (s.source === 'story' || s.source === 'voice') return `<p class="src">${esc(s.hand || 'From the family\'s journals.')}</p>`;
+  if (s.source === 'teaching') return '<p class="src">Carved, painted or written somewhere on the homestead. From Part One of the book.</p>';
+  if (s.source === 'general') return '<p class="src general">General homesteading practice.</p>';
+  return `<p class="src">From ${esc(bookRef(s.ref || ('Part: ' + s.part)))}</p>`;
+}
+function nbRaw(id) { return !((G.S.nbRead || {})[id]); }
+// an entry is new if any page in it you've learned is unread
+function nbIsUnread(id) { return nbMembers(nbKey(id)).some((m) => G.S.skills.includes(m) && nbRaw(m)); }
 // the family's small pages fold into one journal per hand; a journal with anything new counts once
-const NB_FOLD = ["Yoshua's Journal", "Aja's Notes", 'How It Began', 'Their Mistakes', 'Teachings', 'Voices', 'The Thread'];
+const NB_FOLD = ["Yoshua's Journal", "Aja's Notes", 'How It Began', 'Their Mistakes', 'Teachings', 'Voices', 'The Thread', 'A Fourth Hand'];
 function nbFolded(part) { return NB_FOLD.includes(part); }
 function nbUnread() {
   if (!(G.S && G.S.started)) return [];
-  const seen = {}; return G.S.skills.filter(nbIsUnread).filter((id) => { const p = (G.C.skills[id] || {}).part; if (!nbFolded(p)) return true; if (seen[p]) return false; seen[p] = true; return true; });
+  const seen = {}; const out = [];
+  G.S.skills.forEach((id) => {
+    if (!G.C.skills[id] || !nbRaw(id)) return;
+    const k = nbKey(id); const p = nbPart(k); const tag = nbFolded(p) ? 'part:' + p : k;
+    if (seen[tag]) return; seen[tag] = true; out.push(nbFolded(p) ? id : k);
+  });
+  return out;
 }
 function nbBadge() {
   const b = $('#b-notebook'); if (!b || !G.S) return;

@@ -379,11 +379,15 @@ function learn(id) {
   // one page per step is announced; more pages in the same step are counted, and told once at the end
   if (['story', 'voice', 'teaching'].includes(sk.source)) { if (G.quietPages || G.pageStep) { G.morePages = (G.morePages || 0) + 1; return; } G.pageStep = true; }
   // the first few say where things go; after that, just the thing itself
-  const tip = (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
+  // a skill merged into a notebook entry is told once, by the entry's name; later pages of it go in quietly
+  const key = sk.into && G.C.skills[sk.into] ? sk.into : id;
+  const kin = Object.keys(G.C.skills).filter((k) => k !== id && (k === key || G.C.skills[k].into === key) && G.S.skills.includes(k));
+  const quiet = !['story', 'voice', 'teaching'].includes(sk.source) && kin.length > 0;
+  const tip = !quiet && (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
   else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
-  else say(`<span class="skill" data-skill="${id}">✎ ${sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
+  else if (!quiet) say(`<span class="skill" data-skill="${key}">✎ ${(G.C.skills[key].nb || {}).title || sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
   // a glimmer, now and then, as you learn: the self loosening, slowly
   if (['book', 'general', 'teaching'].includes(sk.source)) {
     const n = (G.S.counts.glim = (G.S.counts.glim || 0) + 1);

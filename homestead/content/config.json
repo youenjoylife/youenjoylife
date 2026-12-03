@@ -14017,56 +14017,207 @@
     {
       "id": "o_tinder",
       "skill": "fire_plough",
-      "title": "Find a tinder bundle",
-      "text": "Go outside and gather the makings of a tinder nest: bone-dry grass, the papery inner bark of a dead branch, seed fluff from cattails, thistle or milkweed. Feel how dry is dry. You don't need to light anything; if you ever do, only where fires are allowed, with water at hand."
+      "title": "Make a tinder nest",
+      "text": "No fire needed. The part of fire-making you can practice anywhere is finding dry.",
+      "steps": [
+        "Outside, with an adult, gather a double handful of bone-dry grass, and cattail fluff if there's standing water nearby.",
+        "Twist the grass into a nest, with the fluff at the heart.",
+        "Look for soft, dry, dead wood: it dents under a thumbnail without crumbling. That's what a hand drill wants.",
+        "Don't light it. If you ever do, only with an adult, only where fires are allowed, with water at hand."
+      ]
     },
     {
-      "id": "o_land",
-      "skill": "read_land",
-      "title": "Read a piece of land",
-      "text": "Step outside, anywhere: a yard, a park, a strip of grass by the road. Where does water run when it rains? Where does the sun land in the afternoon? Where does the wind come from? Notice one thing you've walked past a hundred times."
+      "id": "o_wood",
+      "skill": "firewood",
+      "title": "Listen to dry wood",
+      "text": "That sound is half of fire-making.",
+      "steps": [
+        "Pick up two sticks outside: one that fell long ago, and one that fell recently.",
+        "Knock them together, or on a stone, and listen. Dry wood rings. Wet wood thuds.",
+        "Snap them. Dry wood breaks clean."
+      ]
     },
     {
       "id": "o_compost",
       "skill": "compost_ratio",
       "title": "Browns and greens",
-      "text": "Next time you cook, save the scraps (greens) in a bowl, and gather a few handfuls of dry leaves or torn plain cardboard (browns). Two or three parts brown to one part green. If you have a corner outside, start a little pile. If you don't, just notice how much of your trash was once alive."
-    },
-    {
-      "id": "o_sourdough",
-      "skill": "sourdough",
-      "title": "Wake a starter",
-      "text": "Stir 50 g of whole-grain flour and 50 g of water together in a clean jar, cover it loosely, and leave it on the counter. Each day, keep 50 g and feed it another 50 g of flour and 50 g of water. Bubbles show up around day 3-4. By day 5-7 it should double within 4-8 hours of a feeding. Watch it the way you'd watch a seedling."
-    },
-    {
-      "id": "o_milk",
-      "skill": "milking",
-      "title": "Meet an animal",
-      "text": "Find someone near you who keeps goats, chickens or a cow: a farm stand, a neighbor, a 4-H fair, a farmers market. Ask them one question about their day. Most people who tend animals love being asked."
+      "text": "A pile is alive. You can feel when it's right.",
+      "steps": [
+        "Save a bowl of kitchen scraps: those are greens.",
+        "Gather dry leaves, straw or torn plain cardboard: those are browns. Two or three parts brown to one part green.",
+        "If you have a corner outside, start a little pile. Squeeze a handful: it should feel like a wrung-out sponge, damp all through, not dripping.",
+        "No corner? Just notice how much of what you throw away was once alive."
+      ]
     },
     {
       "id": "o_seedling",
       "skill": "seed_sequence",
       "title": "Harden something off",
-      "text": "If you have a houseplant or a seedling, set it outside in a sheltered spot for an hour today, and bring it back in tonight. A little longer tomorrow. That's hardening off: letting something tender learn the weather slowly."
+      "text": "Letting something tender learn the weather slowly.",
+      "steps": [
+        "Set a seedling or a houseplant outside in a sheltered spot for an hour.",
+        "Bring it in tonight. Tomorrow, a little longer.",
+        "Over 7-10 days, a little more sun each day. That's hardening off."
+      ]
+    },
+    {
+      "id": "o_land",
+      "skill": "read_land",
+      "title": "Read a piece of land",
+      "text": "Anywhere will do: a yard, a park, the strip of grass by the road.",
+      "steps": [
+        "Where does water run and pool when it rains?",
+        "Where does the afternoon sun land? Where does the wind come from?",
+        "Look for willows, cattails or sedges: they mark wet ground.",
+        "Notice one thing you've walked past a hundred times."
+      ]
+    },
+    {
+      "id": "o_herbs",
+      "skill": "herbs",
+      "title": "Hang herbs to dry",
+      "text": "A kitchen-window version of the drying racks.",
+      "steps": [
+        "Cut 5-10 stems of a kitchen herb (with an adult, if there are scissors).",
+        "Tie them in a bundle and hang it upside down somewhere warm, airy and dark.",
+        "Check it every few days. It's dry when a leaf crumbles at once."
+      ]
+    },
+    {
+      "id": "o_sourdough",
+      "skill": "sourdough",
+      "title": "Wake a starter",
+      "text": "Watch it the way you'd watch a seedling.",
+      "steps": [
+        "Stir 50 g of whole-grain flour and 50 g of unchlorinated water in a clean jar. Cover it loosely.",
+        "Each day, keep 50 g and feed it another 50 g of flour and 50 g of water.",
+        "Keep it warm, not hot: warm as a hand. Bubbles show up around day 3-4.",
+        "By day 5-7 it should double within 4-8 hours of a feeding, or a spoonful will float in water."
+      ]
+    },
+    {
+      "id": "o_milk",
+      "skill": "milking",
+      "title": "Meet an animal",
+      "text": "Most people who tend animals love being asked.",
+      "steps": [
+        "Find someone near you who keeps goats, chickens or a cow: a farm stand, a neighbor, a fair.",
+        "Ask them one question about their day.",
+        "If they let you watch, notice the routine: same time, same place, a calm animal."
+      ]
+    },
+    {
+      "id": "o_butter",
+      "skill": "butter",
+      "title": "Shake a jar of butter",
+      "text": "The jar version of the churn. Good with two people taking turns.",
+      "steps": [
+        "With an adult, half fill a clean jar with cold cream and close the lid tight.",
+        "Shake it, taking turns, 10-20 minutes. It thickens, then suddenly breaks into butter and buttermilk.",
+        "Pour off the buttermilk and rinse the butter in cold water until the water runs clear."
+      ]
+    },
+    {
+      "id": "o_kraut",
+      "skill": "kraut",
+      "title": "A jar of kraut",
+      "text": "The brine itself is the protection.",
+      "steps": [
+        "With an adult on the knife, slice a cabbage thin and weigh it.",
+        "Add non-iodized salt at 2-3% of its weight: 20-30 g per kilogram. Massage it 5-10 minutes, until it's wet.",
+        "Pack it into a jar until the brine covers it. Keep it under the brine, at 65-75°F.",
+        "Taste it at 3-5 days. If anything smells bad, or grows fuzzy or bright mold, out it goes."
+      ]
+    },
+    {
+      "id": "o_jar",
+      "skill": "jar_test",
+      "title": "The jar test",
+      "text": "What is the ground under you made of?",
+      "steps": [
+        "Put a few handfuls of soil in a clear jar, fill it with water and close the lid.",
+        "Shake it hard, then set it down and leave it for hours.",
+        "It settles in layers: sand at the bottom, then silt, then clay on top.",
+        "Squeeze a damp handful too: if it holds its shape, it has clay; if it crumbles, it's sandy."
+      ]
+    },
+    {
+      "id": "o_crows",
+      "skill": "crows",
+      "title": "Watch a crow",
+      "text": "They're watching you too.",
+      "steps": [
+        "Find crows in a park or a field, and keep your distance.",
+        "Watch what they eat and where they go. Count how many there are.",
+        "They remember faces for years. Notice whether the same ones come back."
+      ]
     },
     {
       "id": "o_tracks",
       "flag": "tracksRead",
       "title": "Sit with the tracks",
-      "text": "Find a muddy edge, a sandy path or a patch of snow, and look for tracks: birds, dogs, deer, the neighbor's cat. Crouch and wait a while. Something usually comes, if you're quiet long enough."
+      "text": "Something usually comes, if you're quiet long enough.",
+      "steps": [
+        "Find a muddy edge, a sandy path or a patch of snow.",
+        "Look for tracks: birds, dogs, deer, the neighbor's cat.",
+        "Crouch and wait a while."
+      ]
     },
     {
-      "id": "o_wood",
-      "skill": "firewood",
-      "title": "Feel dry wood",
-      "text": "Pick up two sticks outside, one fallen long ago and one recently. Knock them together and listen: dry wood rings, wet wood thuds. Snap them: dry wood breaks clean. That sound is half of fire-making."
+      "id": "o_digger",
+      "flag": "diggerWatched",
+      "title": "Watch before you fix",
+      "text": "Observation, not reaction.",
+      "steps": [
+        "Next time something in a garden or yard looks wrong, don't fix it yet.",
+        "Look again in the early morning. Small cone-shaped holes overnight are usually a skunk digging for grubs. If you meet one, back away slowly.",
+        "Watch for a few days, and write down what you see, before you do anything."
+      ]
+    },
+    {
+      "id": "o_sunclock",
+      "flag": "sunclock_done",
+      "title": "A sun clock",
+      "text": "Amiya's drawing, on your own ground.",
+      "steps": [
+        "Push a straight stick upright into bare ground in full sun.",
+        "At noon, set a stone at the tip of its shadow.",
+        "Come back at noon weeks later. Has the shadow grown past the stone, or shrunk back?",
+        "That's the sun moving through the year."
+      ]
+    },
+    {
+      "id": "o_water",
+      "flag": "heron_done",
+      "title": "Read moving water",
+      "text": "The heron's trick.",
+      "steps": [
+        "Go to a stream with an adult, and stay on the bank.",
+        "Look for the seam: the line where fast water slides past slow.",
+        "Stand still a long time. Watch for shadows holding there, facing upstream."
+      ]
+    },
+    {
+      "id": "o_bean",
+      "flag": "bean_saved",
+      "title": "Plant some, save some",
+      "text": "Never all of either.",
+      "steps": [
+        "Take a few dry beans from the kitchen.",
+        "Plant some in a pot of soil, a knuckle deep. Keep it watered and in the sun.",
+        "Save the rest in a small jar. Write the date and your name on it."
+      ]
     },
     {
       "id": "o_listen",
       "act": 3,
       "title": "Five minutes, no phone",
-      "text": "Go outside. Set this down somewhere you can't see it. Stand or sit for five minutes and find three sounds you didn't notice at first. That's all Listen and Stay are. The homestead taught you; the world outside is where it's real."
+      "text": "The homestead taught you. The world outside is where it's real.",
+      "steps": [
+        "Go outside. Put the phone somewhere you can't see it.",
+        "Stand or sit for five minutes.",
+        "Find three sounds you didn't notice at first."
+      ]
     }
   ],
   "outsideBreak": {
@@ -16059,5 +16210,34 @@
         "flag": "st_echoName"
       }
     }
-  ]
+  ],
+  "nbParts": [
+    "Fire and wood",
+    "The ground",
+    "Wild things",
+    "Animals",
+    "Kitchen and cellar",
+    "Hands"
+  ],
+  "nbPuzzles": {
+    "window": "A lantern fogged from the inside. Opened, it showed a drawing in the fog: a gate, three hills, and YOU.",
+    "drypile": "The new pile wouldn't heat, and a squeezed fistful crumbled to dust. You watered it as you forked it over, and by morning it steamed.",
+    "starter": "The starter sulked in the cold. Warm, not hot, and it rose.",
+    "smoke": "The stove choked, and something cheeped up the flue: swifts, nesting. Whatever you chose for them, smoke goes up again.",
+    "woodpile": "Your fresh rounds thudded and hissed; the old stack rang. You stacked yours bark up, off the ground, for a winter you won't see.",
+    "bean": "Three old beans and a label: WHERE THE WALKING STOPS. Plant some, save some. Never all of either.",
+    "chord": "Three strings, and every tune fell through the missing one. Gut from the salt, strung and tuned by ear, played where you worked.",
+    "trout": "Trout in the deep pool and nothing to reach them, until a lost line in the willows and grasshoppers stiff with dew at first light.",
+    "heron": "The heron only fishes when nothing moves. You stopped, really stopped, and saw where: the seam where fast water slides past slow.",
+    "mycelium": "A mushroom with no name. Its print, under the glass, forks like the lines carved in the barn beam. Still not food.",
+    "radio": "No batteries, but a crank folded on its back, and a wire up to the chimney. The whole house listening, in the dark.",
+    "sunrise": "A ring of stones, a notch, a pale stone on the ridge. You sat up all night, and the sun came up exactly behind it.",
+    "ducks": "Cabbages eaten to lace, silver trails in the dew: slugs, at night. The ducks are up at first light. You walked them to the garden.",
+    "crows": "You left food on the flat stone and walked away without looking back. Something was left for you in return.",
+    "bigu": "Bigu got up and looked back once. You followed, and when she sat, you sat.",
+    "crayonwall": "On the crayon wall, an outline holding the small girl's hand. You filled it in.",
+    "sourcrock": "A sour, wrong smell. You scooped off the slimy top, weighted a fresh leaf, and kept everything under the brine.",
+    "sunclock": "A stick, its shadow, and a stone at noon, like Amiya's drawing. The shadow grew past the stone: the sun on its way back down the year.",
+    "echowell": "The cistern said your name in a child's voice. You stayed until near dawn, and it spoke first."
+  }
 }

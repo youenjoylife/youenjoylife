@@ -550,6 +550,26 @@
             "if": {
               "all": [
                 {
+                  "flag": "barnAwake"
+                },
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "goatAsked"
+                },
+                {
+                  "flag": "st_juniperBalk"
+                }
+              ]
+            },
+            "text": "Juniper stands with her feet planted, eyeing the stand, then you. She isn't being stubborn. She's waiting for something you haven't done yet.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "milkTried"
                 },
                 {
@@ -756,6 +776,31 @@
         ],
         "stay": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "barnAwake"
+                },
+                {
+                  "flag": "st_juniperBalk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You stop trying. You sit on the edge of the stand with grain in your open hand and just stay. A long minute. Then Juniper steps up beside you, as if it were her idea. It was.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
             "text": "You sit on an upturned bucket and just stay. Juniper leans her whole weight against your leg. Bramble works the gate latch with her lips, again, the way she tests everything. Every goat has her own personality, and they'll test every fence you ever build.",
             "do": [
               {
@@ -911,6 +956,9 @@
                                     },
                                     {
                                       "tighten": "take"
+                                    },
+                                    {
+                                      "set": "st_juniperBalk"
                                     }
                                   ]
                                 }
@@ -930,6 +978,9 @@
                                     },
                                     {
                                       "skill": "t_relationship"
+                                    },
+                                    {
+                                      "set": "st_juniperBalk"
                                     }
                                   ]
                                 }
@@ -1182,6 +1233,40 @@
             "text": "She leans into your hand. Nothing else is asked.",
             "tag": "story"
           }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkLearned"
+                },
+                {
+                  "notFlag": "r8_goatSoft"
+                }
+              ]
+            },
+            "text": "You soften your hands before you touch her. Juniper's ears drop sideways, the way they do when she's content. Close, squeeze, release: you never pull again.",
+            "do": [
+              {
+                "evo": 1
+              },
+              {
+                "set": "r8_goatSoft"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "text": "Your hands are soft on her now without your having to think about it.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of needing the milk today. Juniper turns her head and looks at you a long moment. Bramble burps. Somehow it's the most relaxed the barn has been.",
+            "tag": "r8grip"
+          }
         ]
       },
       "if": {
@@ -1199,6 +1284,10 @@
       ],
       "_verbs_story": [
         "ask"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release"
       ]
     },
     {
@@ -1372,6 +1461,9 @@
                             },
                             {
                               "tighten": "take"
+                            },
+                            {
+                              "set": "st_juniperBalk"
                             }
                           ]
                         }
@@ -1421,6 +1513,9 @@
                                   ]
                                 }
                               ]
+                            },
+                            {
+                              "set": "st_juniperBalk"
                             }
                           ]
                         }
@@ -1888,6 +1983,9 @@
                                     },
                                     {
                                       "tighten": "take"
+                                    },
+                                    {
+                                      "set": "st_juniperBalk"
                                     }
                                   ]
                                 }
@@ -1907,6 +2005,9 @@
                                     },
                                     {
                                       "skill": "t_relationship"
+                                    },
+                                    {
+                                      "set": "st_juniperBalk"
                                     }
                                   ]
                                 }
@@ -2122,6 +2223,31 @@
             "if": {
               "all": [
                 {
+                  "flag": "barnAwake"
+                },
+                {
+                  "flag": "st_juniperBalk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You stop trying. You sit on the edge of the stand with grain in your open hand and just stay. A long minute. Then Juniper steps up beside you, as if it were her idea. It was.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -2143,10 +2269,33 @@
             ],
             "tag": "mind"
           }
+        ],
+        "soften": [
+          {
+            "text": "Polished pale where a hundred necks rested and a hundred hands worked. Nothing about it is harsh.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of the idea that milking is something you do to her. The stand looks different: a place she comes to.",
+            "tag": "r8grip"
+          }
+        ],
+        "listen": [
+          {
+            "text": "The stanchion creaks as Juniper shifts on it. Under that, the hiss of milk into the pail, if she's on it, or the hush if she isn't.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_mind": [
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "listen"
       ]
     },
     {
@@ -2207,7 +2356,51 @@
       ],
       "actions": {
         "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. A fifth-generation cross Yoshua bred for this land, plus one barred hen from the old hatchery stock. Eggs in the straw, and always one hidden under it.",
-        "open": "The hens file out like a committee after a long meeting.",
+        "open": [
+          {
+            "if": {
+              "flag": "coopOut"
+            },
+            "do": [
+              {
+                "rules": [
+                  {
+                    "tag": "moments",
+                    "if": {
+                      "flag": "coopHabit"
+                    },
+                    "text": "You latch the coop for the night. The hens mutter and settle."
+                  },
+                  {
+                    "tag": "moments",
+                    "text": "You latch the coop door. Something about the tracks by the river made you think of it.",
+                    "do": [
+                      {
+                        "set": "coopHabit"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "unset": "coopOut"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "text": "The hens file out like a committee after a long meeting.",
+            "do": [
+              {
+                "set": "coopOut"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "text": "The hens file out like a committee after a long meeting."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -2841,7 +3034,32 @@
             ]
           }
         ],
-        "speak": "You whisper to the bell. It is unmoved."
+        "speak": "You whisper to the bell. It is unmoved.",
+        "listen": [
+          {
+            "text": "You flick it with a fingernail. One bright note, and every goat head in the barn comes up together, ears forward. A sound that means: someone's here.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ring it, once, gently. The goats come trotting, sure it means grain. It always means grain.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand under the bell until it stops swaying. The rope is worn pale in two places: a tall person's grip and a small one, low down.",
+            "tag": "r8grip"
+          }
+        ]
       },
       "art": [
         {
@@ -2866,7 +3084,12 @@
       },
       "if": {
         "act": 1
-      }
+      },
+      "_verbs_r8grip": [
+        "listen",
+        "ask",
+        "stay"
+      ]
     },
     {
       "id": "pigs",
@@ -3094,6 +3317,18 @@
               }
             ]
           }
+        ],
+        "soften": [
+          {
+            "text": "You stop holding your nose. The pigs smell like earth and apples and hard work. They grunt approval.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let the pigs root where they root. By evening they've turned a whole bed of sod for you.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -3168,6 +3403,10 @@
           "seed": 6,
           "points": "#f0ece4"
         }
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release"
       ]
     },
     {

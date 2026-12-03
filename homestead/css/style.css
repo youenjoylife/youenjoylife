@@ -884,3 +884,12 @@ ul.patterns li { margin: 4px 0; }
 .quest.calm > li span { display: block; font-size: 15px; }
 .quest-done summary { cursor: pointer; font: 600 15px var(--font-display); color: var(--sage); margin: 10px 0 4px; }
 .quest-done p { margin: 4px 0 0 4px; line-height: 1.6; }
+/* The Grip, visible: a verb loosening shivers into an outline; a verb that lets go crumbles off the bar */
+.verb.loosening { animation: gripLoosen 1.6s ease-in-out 1; }
+@keyframes gripLoosen { 0% { transform: none; } 15% { transform: translateX(-2px) rotate(-1deg); } 30% { transform: translateX(2px) rotate(1deg); } 45% { transform: translateX(-1px); } 100% { transform: none; opacity: .8; } }
+.verb.crumble { pointer-events: none; background: transparent; border-style: dashed; border-color: transparent; color: var(--ink-soft); animation: gripBorder 2.4s ease-out forwards; }
+.verb.crumble span { display: inline-block; animation: gripCrumble 2.2s ease-in forwards; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes gripCrumble { 0% { opacity: 1; transform: none; filter: none; } 40% { opacity: .8; transform: translateY(2px) rotate(-6deg); filter: blur(.3px); } 100% { opacity: 0; transform: translateY(26px) rotate(24deg); filter: blur(2px); } }
+@keyframes gripBorder { 0% { border-color: var(--ink-soft); opacity: 1; } 100% { border-color: transparent; opacity: 0; } }
+.newverb.grip.heir { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .verb.loosening, .verb.crumble, .verb.crumble span { animation-duration: .01s; } }

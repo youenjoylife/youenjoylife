@@ -1144,13 +1144,36 @@
             "text": "\"Thank you,\" you tell the gate. It creaks. Close enough."
           }
         ],
-        "eat": "You're not hungry enough to eat a gate."
+        "eat": "You're not hungry enough to eat a gate.",
+        "soften": [
+          {
+            "text": "You stop seeing the gate as something between you and the land. It's a place to stop and decide. You decide.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of the hope that someone will come down the road and open it for you. The gate creaks in the wind, as if it heard.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You lean on the gate. A meadowlark lands on the far post, looks at you, and sings anyway.",
+            "tag": "r8grip"
+          }
+        ]
       },
       "anim": {
         "type": "door",
         "hinge": "left",
         "inside": "sky"
-      }
+      },
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "stay"
+      ]
     },
     {
       "id": "note",
@@ -1353,11 +1376,27 @@
             "text": "You stand in the road a long time. Nobody comes. That used to be the scary part.",
             "tag": "deepen"
           }
+        ],
+        "release": [
+          {
+            "text": "You let go of the town behind you, the empty street, the dead lights. The road looks shorter. It was always only a road.",
+            "tag": "r8grip"
+          }
+        ],
+        "soften": [
+          {
+            "text": "The road isn't telling you to go back. It's only showing you how far you came.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "release",
+        "soften"
       ]
     },
     {
@@ -1563,6 +1602,18 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "text": "The mailbox ticks as it warms in the sun. Something inside shifts, paper on tin.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You wait by the mailbox the way you'd wait for the post. The flag twitches in the wind and settles.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -1601,7 +1652,11 @@
       "anim": {
         "type": "flap",
         "inside": "dark"
-      }
+      },
+      "_verbs_r8grip": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "win_lantern",

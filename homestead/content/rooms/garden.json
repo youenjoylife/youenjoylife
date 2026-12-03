@@ -2720,7 +2720,25 @@
               "evo": 2
             }
           ]
-        }
+        },
+        "soften": [
+          {
+            "text": "You stop seeing weeds and see who's growing: nettle, lambsquarters, a volunteer squash from last year's pile.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of the garden you planned. The one that's here is doing fine.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the beds what they need. Water, in the dry corner. Shade, for the lettuce bolting in the sun.",
+            "tag": "r8grip"
+          }
+        ]
       },
       "secret": {
         "verb": "look",
@@ -2728,7 +2746,12 @@
         "skill": "page_feet",
         "evo": 1,
         "text": "Pressed into the soil at the end of a bed, under a stone: a drawing."
-      }
+      },
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "ask"
+      ]
     },
     {
       "id": "garlicbed",
@@ -4047,7 +4070,13 @@
         ],
         "listen": {
           "text": "A busy sound in the leaves. Then, from the hedge, wings. Maybe let it come."
-        }
+        },
+        "soften": [
+          {
+            "text": "You stop hating them. Up close they're green as glass, and a ladybug larva is already walking the stem toward them.",
+            "tag": "r8grip"
+          }
+        ]
       },
       "if": {
         "all": [
@@ -4075,6 +4104,9 @@
           ],
           "size": 2.5
         }
+      ],
+      "_verbs_r8grip": [
+        "soften"
       ]
     },
     {

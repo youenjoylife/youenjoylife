@@ -1254,6 +1254,18 @@
             ],
             "tag": "deepen"
           }
+        ],
+        "soften": [
+          {
+            "text": "You stop and let your eyes adjust. The spring isn't a trickle. It's a whole slope of seeps, shining.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You drink with your hands and let the rest run downhill to the land, where it was going anyway.",
+            "tag": "r8grip"
+          }
         ]
       },
       "secret": {
@@ -1265,6 +1277,10 @@
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release"
       ]
     },
     {

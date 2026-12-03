@@ -1,11 +1,13 @@
 /* Homestead Gate: sound.
-   Everything is synthesized in the browser, so no audio files are needed for sound effects.
+   Sound effects are real recordings (CC0, music/sfx/, sources in music/sfx/CREDITS.md), played in a
+   generated space; anything with no recording, or not decoded yet, is synthesized in the browser.
    - Music: a plucked-string (Karplus-Strong) folk accompaniment, slow and warm, plus three recorded themes.
    - Ambience per room, from the room's "ambient" list in content (wind, creek, fire, goats, hens, birds,
      crickets, drip, wood, room), filled out by place and season: a clock in the kitchen, straw in the barn,
      bees in the summer orchard, swifts over the land until Early Fall, ducks on the river, crows at frost.
    - Foley: footsteps by surface, doors and the gate, things picked up and set down by what they are made of,
-     fire, water, milking, wood, digging, paper, animals and weather. Built from physical models (modal
+     fire, water, milking, wood, digging, paper, animals and weather. Recorded takes where we have them, picked
+     at random with a little pitch and level variation; the rest built from physical models (modal
      resonators for struck wood, metal, glass and clay; stick-slip friction for creaks; granular clusters for
      gravel, straw, leaves and paper; bubble resonances for water) and played in a space: a small wooden room,
      the barn, the stone cellar, or open air, each with its own generated reverb. Nothing repeats exactly.
@@ -67,12 +69,13 @@ function sndStart() {
     const d1 = ctx.createDelay(); d1.delayTime.value = 0.13; const d2 = ctx.createDelay(); d2.delayTime.value = 0.21;
     const fb = ctx.createGain(); fb.gain.value = 0.35; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
     verbIn.connect(d1); d1.connect(d2); d2.connect(lp); lp.connect(fb); fb.connect(d1); lp.connect(SND.master);
-    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.9 : 0; SND.musicBus.connect(SND.master); SND.musicBus.connect(verbIn);
+    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.9 : 0; SND.duck = ctx.createGain(); SND.duck.connect(SND.master); SND.musicBus.connect(SND.duck); SND.musicBus.connect(verbIn);
     SND.ambBus = ctx.createGain(); SND.ambBus.gain.value = SND.amb ? 0.7 : 0; SND.ambBus.connect(SND.master);
     SND.sfxBus = ctx.createGain(); SND.sfxBus.gain.value = 0.6; SND.sfxBus.connect(SND.master); SND.sfxBus.connect(verbIn);
     SND.noise = makeNoise(ctx, 3);
     fxInit(ctx);
     SND.started = true;
+    smpInit();
     SND.nextBeat = ctx.currentTime + 0.3;
     SND.timer = setInterval(sndTick, 120);
   } catch (e) { SND.started = false; }
@@ -177,9 +180,13 @@ function recEl(k) {
   REC.els[k] = el;
   // Route through Web Audio where we can (iOS ignores element volume); straight out otherwise.
   if (SND.ctx && /^https?:/.test(location.protocol)) {
-    try { const g = SND.ctx.createGain(); g.gain.value = 0; SND.ctx.createMediaElementSource(el).connect(g); g.connect(SND.ctx.destination); REC.gains[k] = g; el.volume = 1; } catch (e) { /* fall back to element volume */ }
+    try { const g = SND.ctx.createGain(); g.gain.value = 0; SND.ctx.createMediaElementSource(el).connect(g); g.connect(recOut()); REC.gains[k] = g; el.volume = 1; } catch (e) { /* fall back to element volume */ }
   }
   return el;
+}
+function recOut() { // the recorded themes go straight out, through a gain the foley can duck
+  if (!SND.recOut) { SND.recOut = SND.ctx.createGain(); SND.recOut.connect(SND.ctx.destination); }
+  return SND.recOut;
 }
 function recPrime() {
   // called from a tap: start each element once so the browser lets it play later
@@ -297,6 +304,101 @@ function playBuf(buf, t, out, o = {}) {
   const { node } = chainF(s, o);
   const g = ctx.createGain(); g.gain.value = o.gain === undefined ? 1 : o.gain; node.connect(g); g.connect(out);
   s.start(t); return s;
+}
+
+/* ---------- recorded foley: CC0 recordings in music/sfx/ (sources in music/sfx/CREDITS.md) ----------
+   The single-file build inlines them as base64 (window.__SFX); the app and dev pages load them from
+   music/sfx/. Nothing is fetched or decoded before the first tap starts the audio. Each sound has several
+   takes: a play picks one (never the same take twice running) and varies its pitch and level a little.
+   A sound that isn't decoded yet falls back to its synthesized version, so nothing waits or goes silent. */
+const SMP = { index: null, data: null, bufs: {}, state: {}, last: {}, plays: {}, synth: {} };
+const SMP_LEVEL = 0.82; // recordings are peak-normalized; this sits them with the synthesized sounds, under the limiter
+const SMP_EARLY = ['step_wood', 'step_grass', 'step_dirt', 'step_stone', 'step_snow', 'door_open', 'door_close', 'cloth', 'page', 'paper',
+  'wood_light', 'wood_knock', 'glass', 'metal', 'pail', 'creak', 'clay', 'soft', 'leather', 'loop_wind', 'loop_creek', 'loop_fire', 'drip'];
+function smpInit() {
+  if (SMP.index || SMP.asked) return;
+  SMP.asked = true;
+  const inl = window.__SFX;
+  if (inl && inl.index) { SMP.index = inl.index; SMP.data = inl.files; smpWarm(); return; }
+  if (!/^https?:/.test(location.protocol) || !window.fetch) return; // straight from disk without the build: synthesis only
+  fetch('music/sfx/index.json').then((r) => r.json()).then((ix) => { SMP.index = ix; smpWarm(); }).catch(() => {});
+}
+function smpWarm() { // the everyday sounds first, one at a time so the page stays smooth
+  let i = 0; const next = () => { if (i < SMP_EARLY.length) smpLoad(SMP_EARLY[i++]).then(next, next); }; next();
+}
+function smpBytes(file) {
+  if (SMP.data && SMP.data[file]) {
+    const s = atob(SMP.data[file]), u = new Uint8Array(s.length);
+    for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i);
+    return Promise.resolve(u.buffer);
+  }
+  return fetch('music/sfx/' + file).then((r) => { if (!r.ok) throw new Error(file); return r.arrayBuffer(); });
+}
+function smpDecode(ab) { return new Promise((res, rej) => { try { const p = SND.ctx.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); } catch (e) { rej(e); } }); }
+function smpLoad(key) {
+  if (SMP.state[key]) return SMP.state[key];
+  const list = SMP.index && SMP.index[key];
+  if (!list || !SND.ctx) return Promise.reject(new Error('no sound ' + key));
+  return (SMP.state[key] = Promise.all(list.map((e) => {
+    const f = Array.isArray(e) ? e[0] : e, period = Array.isArray(e) ? e[1] : 0;
+    return smpBytes(f).then(smpDecode).then((buf) => ({ buf, period })).catch(() => null);
+  })).then((a) => { a = a.filter(Boolean); if (a.length) SMP.bufs[key] = a; return a; }));
+}
+// the takes of a sound if they're decoded; asks for them if not
+function smpTakes(key) { const a = SMP.bufs[key]; if (a) return a; if (SMP.index && SND.ctx) smpLoad(key).catch(() => {}); return null; }
+function smpPick(key, a, take) {
+  if (take !== undefined) return a[Math.min(take, a.length - 1)];
+  if (a.length === 1) return a[0];
+  let i; do i = Math.floor(Math.random() * a.length); while (i === SMP.last[key]);
+  SMP.last[key] = i; return a[i];
+}
+/* Play a take of a recorded sound. o.gain, o.rate (varied by +-4% unless o.exact), o.hp/o.lp/o.f filters,
+   o.at (start offset), o.dur (cut short with a fade), o.loop (hold a loop for o.dur seconds, fading o.fade),
+   o.take (a particular take). Returns the source, or null when the caller should synthesize instead. */
+function smp(key, t, out, o = {}) {
+  const a = smpTakes(key); if (!a) { SMP.synth[key] = (SMP.synth[key] || 0) + 1; return null; }
+  const take = smpPick(key, a, o.take), ctx = SND.ctx, s = ctx.createBufferSource(); s.buffer = take.buf;
+  s.playbackRate.value = (o.rate || 1) * (o.exact ? 1 : rnd(0.96, 1.04));
+  const { node } = chainF(s, o);
+  const g = ctx.createGain(), peak = SMP_LEVEL * (o.gain === undefined ? 1 : o.gain) * (o.exact ? 1 : rnd(0.88, 1.05));
+  node.connect(g); g.connect(out);
+  if (o.loop && take.period) {
+    s.loop = true; s.loopStart = 0.1; s.loopEnd = 0.1 + take.period;
+    const fade = o.fade || 0.3, dur = o.dur || 3;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + fade);
+    g.gain.setValueAtTime(peak, t + Math.max(fade, dur - fade)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    s.start(t, 0.1 + Math.random() * take.period); s.stop(t + dur + 0.05);
+  } else {
+    g.gain.setValueAtTime(peak, t);
+    if (o.dur) { const end = t + o.dur; g.gain.setValueAtTime(peak, Math.max(t, end - 0.06)); g.gain.linearRampToValueAtTime(0.0001, end); s.start(t, o.at || 0); s.stop(end + 0.02); }
+    else s.start(t, o.at || 0);
+  }
+  SMP.plays[key] = (SMP.plays[key] || 0) + 1;
+  if (!o.quiet && peak >= 0.16) duckMusic(t);
+  return s;
+}
+// a held bed from a loop, for ambience: starts once decoded, unless the layer has gone by then
+function smpBed(key, L, out, gain, o = {}, fallback) {
+  const go = () => {
+    if (SND.layers[L.k] !== L) return;
+    const a = SMP.bufs[key]; if (!a) { if (fallback) fallback(); return; }
+    const take = smpPick(key, a, o.take), ctx = SND.ctx, s = ctx.createBufferSource(); s.buffer = take.buf; s.loop = true;
+    if (take.period) { s.loopStart = 0.1; s.loopEnd = 0.1 + take.period; }
+    s.playbackRate.value = o.rate || 1;
+    const { node } = chainF(s, o); const g = ctx.createGain(); g.gain.value = gain; node.connect(g); g.connect(out);
+    s.start(ctx.currentTime, 0.1 + Math.random() * (take.period || take.buf.duration * 0.5));
+    L.nodes.push(s); if (o.keep) L[o.keep] = g;
+    SMP.plays[key] = (SMP.plays[key] || 0) + 1;
+  };
+  if (SMP.bufs[key]) setTimeout(go, 0); // after the layer is registered
+  else if (SMP.index && SND.ctx) smpLoad(key).then(go, () => { if (fallback) fallback(); });
+  else { SMP.synth[key] = (SMP.synth[key] || 0) + 1; if (fallback) fallback(); }
+}
+// foley pushes the music back a touch, the way a film mix makes room for a sound
+function duckMusic(t) {
+  const now = SND.ctx.currentTime, at = Math.max(now, t || now);
+  if (at - (FOL.duckAt || 0) < 0.2) return; FOL.duckAt = at;
+  [SND.duck, SND.recOut].forEach((g) => { if (!g) return; g.gain.cancelScheduledValues(at); g.gain.setTargetAtTime(0.7, at, 0.03); g.gain.setTargetAtTime(1, at + 0.45, 0.45); });
 }
 // a burst of filtered noise with an envelope; f2 sweeps the band during the burst
 function nz(t, out, o = {}) {
@@ -474,9 +576,20 @@ const STEPS = {
   grass: () => grainsBuf(0.3, [{ t0: 0, spread: 0.12, n: 40, f: [3000, 8000], tau: [0.0002, 0.0005], amp: 0.6, even: true }]),
   dirt: () => grainsBuf(0.25, [{ t0: 0, spread: 0.04, n: 18, f: [500, 2200], tau: [0.0008, 0.002], amp: 0.8 }, { t0: 0.1, spread: 0.04, n: 10, f: [500, 2200], tau: [0.0008, 0.002], amp: 0.5 }]),
 };
+const STEP_SMP = { // surface: [recording, its settings]
+  wood: ['step_wood', { gain: 0.5 }], stone: ['step_stone', { gain: 0.42, rate: 0.95 }], frost: ['step_snow', { gain: 0.5 }],
+  grass: ['step_grass', { gain: 0.45 }], gravel: ['step_dirt', { gain: 0.5, rate: 1.06, hp: 250 }], pebble: ['step_dirt', { gain: 0.45, rate: 1.15, hp: 300 }],
+  dirt: ['step_dirt', { gain: 0.42, rate: 0.92, lp: 4500 }], straw: ['step_grass', { gain: 0.32, rate: 0.9 }], leaves: ['step_grass', { gain: 0.35, rate: 1.05 }],
+};
 function footstep(t, surf, pan = 0, gain = 1) {
   if (!surf) return;
   const out = vox(pan, gain, 1);
+  const [key, so] = STEP_SMP[surf] || [];
+  if (key && smp(key, t, out, Object.assign({ quiet: true }, so))) {
+    if (surf === 'wood' && Math.random() < 0.15) smp('creak', t + 0.04, out, { gain: 0.12, rate: rnd(0.9, 1.2), dur: 0.5, quiet: true });   // a board gives
+    if (surf === 'straw' || surf === 'leaves') playBuf(variant('step_' + surf, 6, STEPS[surf]), t, out, { rate: rnd(0.9, 1.12), hp: surf === 'straw' ? 1500 : 900, gain: 0.25 }); // the crisp layer on top
+    return;
+  }
   if (surf === 'wood') {
     strike(t, out, 'thud', { gain: 0.5, scale: rnd(0.9, 1.25), click: 0.25, clickF: 1800 });
     strike(t + rnd(0.07, 0.11), out, 'thud', { gain: 0.25, scale: rnd(1.1, 1.5), click: 0.15 });
@@ -502,16 +615,24 @@ function walk(t, surf, n, pan0 = 0, gap = 0.5) {
 
 /* ---------- doors and the gate ---------- */
 function doorOpen(t, out, o = {}) {
+  if (smp('door_open', t, out, { gain: 0.55 * (o.creak ? o.creak / 0.3 : 1) })) return;
   strike(t, out, 'metal', { gain: 0.07, scale: rnd(0.55, 0.7), decay: 0.15, click: 0.5, clickF: 3500 });         // the latch lifts
   creak(t + 0.08, out, rnd(0.45, 0.85), rnd(40, 60), rnd(110, 170), HINGE, o.creak || 0.35);                     // the hinge
   nz(t + 0.1, out, { col: 'pink', dur: 0.5, a: 0.2, peak: 0.05, lp: 500 });                                      // air moving
 }
 function doorClose(t, out, heavy = 1) {
+  if (smp('door_close', t, out, { gain: 0.6 * Math.min(1.3, heavy), rate: heavy > 1 ? 0.85 : 1 })) return;
   strike(t, out, 'thud', { gain: 0.55 * heavy, scale: rnd(0.75, 0.95), click: 0.4, clickF: 1200, decay: 1.4 });
   strike(t + 0.012, out, 'wood', { gain: 0.25 * heavy, scale: rnd(0.9, 1.1) });
   strike(t + 0.03, out, 'metal', { gain: 0.05, scale: rnd(0.6, 0.7), decay: 0.12, click: 0.4, clickF: 3500 });    // latch drops
 }
 function gateSwing(t, out) {
+  if (smpTakes('hinge')) { // chain off the post, the long iron groan, against the stop
+    if (!smp('chain', t, out, { gain: 0.3, dur: 0.7 })) smp('keys', t, out, { gain: 0.3 });
+    smp('hinge', t + 0.5, out, { gain: 0.6, rate: rnd(0.62, 0.72) });
+    smp('iron_close', t + 2.0, out, { gain: 0.35, rate: 0.8 });
+    return;
+  }
   // chain off the post, link by link
   const n = 5 + Math.floor(Math.random() * 4);
   for (let i = 0; i < n; i++) strike(t + i * rnd(0.04, 0.09), out, 'link', { gain: rnd(0.03, 0.07), scale: rnd(0.7, 1.3), decay: rnd(0.6, 1.4), click: 0.4, clickF: 4000 });
@@ -519,11 +640,13 @@ function gateSwing(t, out) {
   strike(t + 2.0, out, 'iron', { gain: 0.12, scale: rnd(1.4, 1.7), decay: 0.7, click: 0.5 });                     // against the stop
 }
 function barnDoor(t, out) {
+  if (smpTakes('hinge')) { smp('latch', t, out, { gain: 0.35, rate: 0.8 }); smp('hinge', t + 0.15, out, { gain: 0.5, rate: rnd(0.5, 0.58), lp: 3000 }); smp('creak', t + 0.4, out, { gain: 0.25, rate: 0.7 }); return; }
   strike(t, out, 'iron', { gain: 0.06, scale: 2.2, decay: 0.3, click: 0.4 });
   creak(t + 0.1, out, rnd(1.0, 1.4), rnd(22, 30), rnd(55, 80), [[300, 6, 1], [700, 7, 0.6], [1500, 6, 0.3]], 0.45);
   nz(t + 0.1, out, { col: 'brown', dur: 1.2, a: 0.3, peak: 0.12, lp: 300 });
 }
 function trapdoor(t, out) {
+  if (smpTakes('creak')) { smp('creak', t, out, { gain: 0.45, rate: rnd(0.8, 0.95) }); smp('wood_heavy', t + 0.75, out, { gain: 0.7 }); return; }
   creak(t, out, rnd(0.5, 0.8), rnd(30, 45), rnd(80, 120), WOODBODY, 0.4);
   strike(t + 0.75, out, 'thud', { gain: 0.6, scale: 0.7, decay: 1.6, click: 0.3 });
 }
@@ -578,6 +701,7 @@ function materialOf(id) {
 function handle(id, put, pan = 0) {
   if (!fxOn() || !fxBudget(0.7)) return;
   const m = materialOf(id), t = T(), out = vox(pan, 1, 0.8), k = put ? 1 : 0.55;
+  if (handleRec(m, id, put, t, out, k)) return;
   switch (m) {
     case 'pail': strike(t, out, 'pail', { gain: 0.09 * k, scale: rnd(0.9, 1.1), click: 0.5 }); if (put) strike(t, out, 'thud', { gain: 0.3, click: 0 }); else creak(t + 0.05, out, 0.18, 120, 90, [[2400, 12, 1], [3900, 14, 0.5]], 0.1); break;
     case 'glass': strike(t, out, 'glass', { gain: 0.06 * k, scale: rnd(0.85, 1.2), click: 0.6, clickF: 5000 }); break;
@@ -596,16 +720,40 @@ function handle(id, put, pan = 0) {
     default: nz(t, out, { col: 'brown', dur: 0.08, a: 0.005, peak: put ? 0.3 : 0.18, lp: 700 }); cloth(t, out, 0.12);
   }
 }
+// the recorded version of lifting or setting down; false when it should be synthesized
+function handleRec(m, id, put, t, out, k) {
+  const q = { quiet: !put };
+  switch (m) {
+    case 'pail': return smp('pail', t, out, Object.assign({ gain: 0.45 * k, rate: put ? 0.9 : 1.05 }, q));
+    case 'glass': return smp('glass', t, out, Object.assign({ gain: 0.4 * k }, q));
+    case 'metal': return /key/.test(id) ? smp('keys', t, out, { gain: 0.4 }) : /knife/.test(id) ? smp('unsheath', t, out, { gain: 0.35 }) : smp(put ? 'metal' : 'tin', t, out, Object.assign({ gain: 0.4 * k }, q));
+    case 'clay': return smp('clay', t, out, Object.assign({ gain: 0.45 * k, rate: rnd(0.85, 1) }, q));
+    case 'stone': return smp('stone', t, out, Object.assign({ gain: 0.45 * k, lp: 5000, rate: 0.9 }, q));
+    case 'liquid': if (!smpTakes('clay')) return false; smp('clay', t, out, { gain: 0.3 * k, quiet: true }); slosh(t + 0.03, out, put ? 0.4 : 0.3); return true;
+    case 'wood': return smp(put ? 'wood_knock' : 'wood_light', t, out, Object.assign({ gain: (put ? 0.5 : 0.4) * k + 0.1 }, q));
+    case 'paper': return smp(put ? 'paper' : 'page', t, out, { gain: 0.45, quiet: true });
+    case 'cloth': return smp('cloth', t, out, { gain: 0.45, quiet: true });
+    case 'rattle': return smp('rattle', t, out, { gain: 0.4, dur: put ? 0.5 : 0.9, quiet: true });
+    case 'sack': if (!smpTakes('soft')) return false; smp('soft', t, out, { gain: put ? 0.6 : 0.35, rate: 0.85, quiet: true }); smp('cloth', t, out, { gain: 0.25, quiet: true }); return true;
+    case 'dry': return false;
+    case 'wet': return smp('mud', t, out, { gain: 0.4, quiet: true });
+    case 'egg': return smp('clay', t, out, { gain: 0.18, rate: 1.7, quiet: true });
+    default: if (!smpTakes('soft')) return false; smp('soft', t, out, { gain: put ? 0.45 : 0.25, quiet: true }); smp('leather', t, out, { gain: 0.2, quiet: true }); return true;
+  }
+}
 function paper(t, out, g = 0.3) {
+  if (smp(g >= 0.3 ? 'page' : 'paper', t, out, { gain: Math.min(0.6, g * 1.6), quiet: true })) return;
   playBuf(variant('paper', 5, () => grainsBuf(0.45, [{ t0: 0, spread: 0.25, n: 110, f: [2000, 8500], tau: [0.0002, 0.0007], amp: 1, even: true, shape: (u) => Math.sin(Math.PI * Math.min(1, u * 1.3)) }])), t, out, { hp: 1200, gain: g });
   nz(t + 0.05, out, { col: 'pink', dur: 0.25, a: 0.1, peak: g * 0.25, hp: 1500 });
   nz(t + 0.32, out, { col: 'pink', dur: 0.05, a: 0.004, peak: g * 0.5, f: 700, q: 1 }); // the leaf settles
 }
 function cloth(t, out, g = 0.3) {
+  if (smp('cloth', t, out, { gain: Math.min(0.6, g * 1.5), quiet: true })) return;
   nz(t, out, { col: 'pink', dur: 0.3, a: 0.08, peak: g * 0.5, f: rnd(1600, 2600), q: 0.6 });
   playBuf(variant('cloth', 4, () => grainsBuf(0.35, [{ t0: 0, spread: 0.25, n: 50, f: [1200, 4000], tau: [0.0008, 0.002], amp: 1, even: true }])), t, out, { gain: g * 0.4, lp: 5000 });
 }
 function rattle(t, out, shakes = 2) {
+  if (smp('rattle', t, out, { gain: 0.4, dur: 0.35 + shakes * 0.25, quiet: true })) return;
   for (let i = 0; i < shakes; i++) playBuf(variant('rattle', 4, () => grainsBuf(0.15, [{ t0: 0, spread: 0.06, n: 45, f: [2800, 7500], tau: [0.0003, 0.0008], amp: 1 }])), t + i * 0.16, out, { hp: 2000, gain: 0.35 });
 }
 function slosh(t, out, g = 0.4) {
@@ -627,6 +775,7 @@ function crackleBits(t, out, n, spanS, g = 0.3, grow = false) {
   }
 }
 function fireCatch(t, out, big = 1) {
+  if (smp('fire_catch', t, out, { gain: 0.55 * big, lp: 6000 })) { crackleBits(t + 0.3, out, Math.round(16 * big), 2.6, 0.4, true); return; }
   nz(t, out, { col: 'brown', dur: 1.4, a: 0.5, peak: 0.35 * big, lp: 250, f: 300, f2: 900, q: 0.7 });   // whoomph as it takes
   nz(t + 0.2, out, { col: 'pink', dur: 2.0, a: 0.8, peak: 0.06 * big, hp: 3000 });                      // hiss
   crackleBits(t + 0.2, out, Math.round(26 * big), 2.6, 0.5, true);
@@ -638,6 +787,11 @@ function matchStrike(t, out) {
 }
 function drillStroke(t, out, heat = 0) {
   // spindle in the notch: a dry rasp that rises in pitch as the wood heats, with a squeak of stick-slip
+  if (smp('creak', t, out, { gain: 0.22 + 0.12 * heat, rate: 1.5 + 1.1 * heat, at: rnd(0, 0.15), dur: 0.17, hp: 600, quiet: true })) {
+    nz(t, out, { col: 'pink', dur: 0.14, a: 0.05, peak: 0.12, f: 700 + 1500 * heat, q: 2.2, lin: true });                    // the dry rasp under it
+    if (heat > 0.65) nz(t + 0.05, out, { col: 'white', dur: 0.2, a: 0.05, peak: 0.03 * heat, hp: 5000 });
+    return;
+  }
   nz(t, out, { col: 'pink', dur: 0.14, a: 0.05, peak: 0.25, f: 700 + 1500 * heat, q: 2.2, lin: true });
   creak(t, out, 0.16, 90 + 160 * heat, 120 + 220 * heat, [[1100 + 900 * heat, 5, 1], [2400, 6, 0.5]], 0.18);
   if (heat > 0.65) nz(t + 0.05, out, { col: 'white', dur: 0.2, a: 0.05, peak: 0.03 * heat, hp: 5000 });  // smoke hissing off the dust
@@ -651,6 +805,7 @@ function emberToFlame(t, out) {
   fireCatch(t + 3.0, out, 0.8);
 }
 function stoveDoor(t, out, close = true) {
+  if (smp('iron_open', t, out, { gain: 0.45 })) { if (close) smp('iron_close', t + 0.9, out, { gain: 0.5 }); return; }
   strike(t, out, 'iron', { gain: 0.12, scale: rnd(1.6, 1.9), decay: 0.35, click: 0.6 });                    // latch
   creak(t + 0.05, out, 0.35, 70, 120, [[900, 10, 1], [2100, 12, 0.5]], 0.15);                              // iron hinge
   if (close) strike(t + 0.9, out, 'iron', { gain: 0.25, scale: rnd(0.95, 1.1), decay: 0.6, click: 0.8 });   // clank shut
@@ -658,7 +813,13 @@ function stoveDoor(t, out, close = true) {
 
 /* ---------- water work ---------- */
 function pourInto(t, out, dur = 1.6, g = 0.2) {
-  const ctx = SND.ctx; const s = ctx.createBufferSource(); s.buffer = variant('pour', 3, () => bubblesBuf(2.2, 260, [700, 2600], { skew: 1 }));
+  const ctx = SND.ctx;
+  if (smpTakes('loop_pour')) { // a real pour, through the vessel's note rising as it fills
+    const pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.Q.value = 3; pk.gain.value = 8; pk.connect(out);
+    pk.frequency.setValueAtTime(rnd(320, 420), t); pk.frequency.exponentialRampToValueAtTime(rnd(1300, 1700), t + dur);
+    smp('loop_pour', t, pk, { loop: true, dur, fade: 0.08, gain: g * 2.6, rate: rnd(0.9, 1.1) });
+    return;
+  } const s = ctx.createBufferSource(); s.buffer = variant('pour', 3, () => bubblesBuf(2.2, 260, [700, 2600], { skew: 1 }));
   const bf = ctx.createBiquadFilter(); bf.type = 'peaking'; bf.Q.value = 4; bf.gain.value = 9;
   bf.frequency.setValueAtTime(rnd(280, 380), t); bf.frequency.exponentialRampToValueAtTime(rnd(1300, 1700), t + dur); // the vessel's note rises as it fills
   const gg = ctx.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.linearRampToValueAtTime(g, t + 0.08); gg.gain.setValueAtTime(g, t + dur - 0.2); gg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -666,12 +827,23 @@ function pourInto(t, out, dur = 1.6, g = 0.2) {
   nz(t, out, { col: 'pink', dur, a: 0.05, peak: g * 0.18, f: 900, f2: 2200, q: 1.5, lin: true });
 }
 function splash(t, out, g = 0.5) {
+  if (smp('splash', t, out, { gain: Math.min(0.8, g * 1.2), lp: 9000 })) return;
   nz(t, out, { col: 'white', dur: 0.35, a: 0.005, peak: g * 0.5, lp: 4500, hp: 300 });
   nz(t, out, { col: 'brown', dur: 0.2, a: 0.005, peak: g * 0.6, lp: 500 });
   playBuf(variant('splash', 3, () => bubblesBuf(0.9, 90, [300, 2400], { env: (u) => Math.exp(-u * 4) })), t + 0.02, out, { gain: g * 0.6 });
   playBuf(variant('drops', 3, () => bubblesBuf(1.0, 14, [900, 3000], { env: (u) => (u > 0.15 ? Math.exp(-(u - 0.15) * 3) : 0) })), t, out, { gain: g * 0.4 });
 }
 function pump(t, out) {
+  if (smpTakes('creak')) {
+    for (let i = 0; i < 3; i++) {
+      const tt = t + i * 0.75;
+      smp('creak', tt, out, { gain: 0.3, rate: rnd(1.2, 1.4), dur: 0.32, quiet: true });                                  // dry handle
+      smp('metal', tt + 0.3, out, { gain: 0.15, rate: 1.3, quiet: true });
+      if (i > 0) smp('plop', tt + 0.35, out, { gain: 0.25, rate: 0.6, quiet: true });                                     // the gush comes up
+    }
+    splash(t + 1.9, out, 0.3); pourInto(t + 1.9, out, 1.2, 0.18);
+    return;
+  }
   for (let i = 0; i < 3; i++) {
     const tt = t + i * 0.75;
     creak(tt, out, 0.28, 150, 260, [[1500, 10, 1], [3100, 12, 0.5]], 0.12);                                 // dry handle
@@ -682,6 +854,12 @@ function pump(t, out) {
 }
 function milkSquirt(t, out, fill = 0) {
   const ring = Math.max(0, 1 - fill * 3);
+  if (smpTakes('tin')) {
+    nz(t, out, { col: 'white', dur: 0.12, a: 0.008, peak: 0.1, f: 3000 - 1600 * fill, q: 1.2 });                          // the jet
+    if (ring > 0) smp('tin', t + 0.02, out, { gain: 0.3 * ring, rate: rnd(1.1, 1.3), quiet: true });                        // ringing on bare tin
+    if (fill > 0.15) smp('plop', t + 0.03, out, { gain: 0.08 + 0.14 * fill, rate: rnd(1.6, 2.1), hp: 400, quiet: true });   // into froth
+    return;
+  }
   nz(t, out, { col: 'white', dur: 0.12, a: 0.008, peak: 0.12, f: 3000 - 1600 * fill, q: 1.2 });                // the jet
   if (ring > 0) strike(t + 0.02, out, 'pail', { gain: 0.08 * ring, scale: rnd(1.0, 1.15), click: 0.4, clickF: 5000 }); // ringing on bare tin
   if (fill > 0.15) { nz(t + 0.02, out, { col: 'pink', dur: 0.18, a: 0.02, peak: 0.12 * fill, f: 1400 - 600 * fill, q: 1.5 }); bubbleBits(t + 0.03, out, 2 + 4 * fill, 0.08); } // into froth
@@ -689,6 +867,7 @@ function milkSquirt(t, out, fill = 0) {
 
 /* ---------- wood, soil, kitchen work ---------- */
 function chop(t, out) {
+  if (smp('chop', t, out, { gain: 0.75 })) { smp('wood_fall', t + rnd(0.32, 0.42), out, { gain: 0.4 }); return; }   // the axe bites, the halves fall
   strike(t, out, 'wood', { gain: 0.6, scale: rnd(0.7, 0.85), click: 1, clickF: 1500 });                     // the axe bites
   nz(t, out, { col: 'brown', dur: 0.05, a: 0.002, peak: 0.5, lp: 1500 });
   playBuf(variant('crack', 4, () => grainsBuf(0.14, [{ t0: 0, spread: 0.035, n: 80, f: [700, 4500], tau: [0.0005, 0.002], amp: 1 }])), t + 0.02, out, { gain: 0.55 }); // the grain tears open
@@ -696,11 +875,17 @@ function chop(t, out) {
   strike(t + rnd(0.45, 0.6), out, 'hollow', { gain: 0.22, scale: rnd(1.0, 1.3) });
 }
 function knock(t, out, kind = 'wood', n = 3) {
+  if (smpTakes('wood_knock')) { for (let i = 0; i < n; i++) smp(kind === 'thud' ? 'wood_heavy' : 'wood_knock', t + i * rnd(0.17, 0.21), out, { gain: 0.6, rate: kind === 'hollow' ? 0.8 : 1, quiet: i > 0 }); return; }
   for (let i = 0; i < n; i++) strike(t + i * rnd(0.17, 0.21), out, kind, { gain: kind === 'hollow' ? 0.4 : 0.45, scale: rnd(0.95, 1.05), click: 0.6, clickF: 1800 });
 }
 function dig(t, out, n = 2) {
   for (let i = 0; i < n; i++) {
     const tt = t + i * 1.1;
+    if (smp('step_dirt', tt, out, { gain: 0.5, rate: 0.75, quiet: true })) {                                                  // steel into soil, a boot on the blade
+      smp('mud', tt + 0.22, out, { gain: 0.25, rate: 0.8, lp: 2500, quiet: true });
+      playBuf(variant('spill', 4, () => grainsBuf(0.5, [{ t0: 0, spread: 0.4, n: 90, f: [350, 2000], tau: [0.001, 0.003], amp: 1, even: true, shape: (u) => Math.exp(-u * 3) }])), tt + 0.6, out, { gain: 0.3 }); // tossed
+      continue;
+    }
     nz(tt, out, { col: 'white', dur: 0.15, a: 0.01, peak: 0.1, f: 3400, q: 3 });                               // steel into soil
     strike(tt, out, 'metal', { gain: 0.03, scale: 0.6, decay: 0.2, click: 0 });
     playBuf(variant('soil', 4, () => grainsBuf(0.3, [{ t0: 0, spread: 0.12, n: 60, f: [400, 2400], tau: [0.001, 0.003], amp: 1 }])), tt + 0.02, out, { gain: 0.45 });
@@ -711,6 +896,7 @@ function dig(t, out, n = 2) {
 function forkPile(t, out, n = 2) {
   for (let i = 0; i < n; i++) {
     const tt = t + i * 0.9;
+    if (smp('mud', tt, out, { gain: 0.45, quiet: true })) { smp('cloth', tt + 0.3, out, { gain: 0.15, hp: 1500, quiet: true }); continue; }
     playBuf(variant('wetcrunch', 4, () => grainsBuf(0.3, [{ t0: 0, spread: 0.1, n: 50, f: [300, 1800], tau: [0.0015, 0.004], amp: 1 }])), tt, out, { gain: 0.45 });
     nz(tt, out, { col: 'brown', dur: 0.25, a: 0.03, peak: 0.25, f: 450, f2: 300, q: 2 });                        // squelch
     playBuf(variant('dry', 4, () => grainsBuf(0.35, [{ t0: 0, spread: 0.2, n: 120, f: [2500, 9000], tau: [0.0002, 0.0006], amp: 1, even: true }])), tt + 0.3, out, { hp: 2000, gain: 0.2 });
@@ -719,6 +905,7 @@ function forkPile(t, out, n = 2) {
 function squish(t, out, n = 3) {
   for (let i = 0; i < n; i++) {
     const tt = t + i * rnd(0.35, 0.5);
+    if (smp('mud', tt, out, { gain: 0.4, rate: rnd(1, 1.2), quiet: true })) continue;
     nz(tt, out, { col: 'brown', dur: 0.22, a: 0.04, peak: 0.35, f: rnd(280, 420), f2: rnd(500, 700), q: 3 });
     bubbleBits(tt + 0.1, out, 2, 0.06);
   }
@@ -732,6 +919,7 @@ function grind(t, out, turns = 2) {
   }
 }
 function sawStrokes(t, out, n = 4) {
+  if (smp('saw', t, out, { gain: 0.5, take: 0, dur: n * 0.42, exact: true })) return;
   for (let i = 0; i < n; i++) {
     const tt = t + i * 0.42, push = i % 2 === 0;
     const ctx = SND.ctx; const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = push ? 38 : 30; // teeth catching
@@ -743,12 +931,13 @@ function sawStrokes(t, out, n = 4) {
   }
 }
 function hammer(t, out, n = 3) {
+  if (smpTakes('hammer')) { for (let i = 0; i < n; i++) smp('hammer', t + i * rnd(0.42, 0.5), out, { gain: 0.6, quiet: i > 0 }); return; }
   for (let i = 0; i < n; i++) { const tt = t + i * rnd(0.42, 0.5); strike(tt, out, 'metal', { gain: 0.12, scale: rnd(0.8, 0.95), decay: 0.4, click: 1 }); strike(tt, out, 'wood', { gain: 0.35, scale: 0.85 }); }
 }
-function knifeBoard(t, out, n = 5) { for (let i = 0; i < n; i++) { const tt = t + i * rnd(0.2, 0.26); strike(tt, out, 'wood', { gain: 0.3, scale: rnd(1.3, 1.6), click: 0.8, clickF: 3000 }); nz(tt - 0.03, out, { col: 'white', dur: 0.03, a: 0.01, peak: 0.04, hp: 4000 }); } }
+function knifeBoard(t, out, n = 5) { if (smpTakes('knife')) { for (let i = 0; i < n; i++) smp('knife', t + i * rnd(0.2, 0.26), out, { gain: 0.4, quiet: i > 0 }); return; } for (let i = 0; i < n; i++) { const tt = t + i * rnd(0.2, 0.26); strike(tt, out, 'wood', { gain: 0.3, scale: rnd(1.3, 1.6), click: 0.8, clickF: 3000 }); nz(tt - 0.03, out, { col: 'white', dur: 0.03, a: 0.01, peak: 0.04, hp: 4000 }); } }
 function sweep(t, out, n = 3) { for (let i = 0; i < n; i++) nz(t + i * 0.5, out, { col: 'pink', dur: 0.3, a: 0.12, peak: 0.22, f: rnd(2500, 3500), q: 0.6, lin: true }); }
-function churn(t, out, n = 4) { for (let i = 0; i < n; i++) { const tt = t + i * 0.55; strike(tt, out, 'hollow', { gain: 0.25, scale: 0.8 }); slosh(tt + 0.05, out, 0.3); } }
-function boil(t, out) { playBuf(variant('boil', 2, () => bubblesBuf(2.5, 120, [180, 900], { tauMul: 1.5 })), t, out, { gain: 0.16, lp: 2500 }); nz(t, out, { col: 'pink', dur: 2.2, a: 0.4, peak: 0.03, hp: 3000, lin: true }); }
+function churn(t, out, n = 4) { for (let i = 0; i < n; i++) { const tt = t + i * 0.55; if (!smp('wood_light', tt, out, { gain: 0.3, rate: 0.75, quiet: true })) strike(tt, out, 'hollow', { gain: 0.25, scale: 0.8 }); slosh(tt + 0.05, out, 0.3); } }
+function boil(t, out) { if (smp('loop_boil', t, out, { loop: true, dur: 2.6, fade: 0.5, gain: 0.35, lp: 4000 })) return; playBuf(variant('boil', 2, () => bubblesBuf(2.5, 120, [180, 900], { tauMul: 1.5 })), t, out, { gain: 0.16, lp: 2500 }); nz(t, out, { col: 'pink', dur: 2.2, a: 0.4, peak: 0.03, hp: 3000, lin: true }); }
 function radioStatic(t, out) {
   nz(t, out, { col: 'white', dur: 1.6, a: 0.05, peak: 0.12, f: 1800, q: 0.6, lin: true });
   crackleBits(t, out, 10, 1.5, 0.2);
@@ -756,11 +945,13 @@ function radioStatic(t, out) {
   const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t + 0.2); g.gain.linearRampToValueAtTime(0.012, t + 0.5); g.gain.linearRampToValueAtTime(0.0001, t + 1.5); o.connect(g); g.connect(out); o.start(t + 0.2); o.stop(t + 1.6);
 }
 function jarLid(t, out) {
+  if (smp('jar', t, out, { gain: 0.45 })) { smp('glass', t + 0.45, out, { gain: 0.15, quiet: true }); return; }
   playBuf(variant('twist', 3, () => grainsBuf(0.3, [{ t0: 0, spread: 0.28, n: 40, f: [2500, 6000], tau: [0.001, 0.004], amp: 1, even: true }])), t, out, { gain: 0.25 });
   strike(t + 0.32, out, 'glass', { gain: 0.05, scale: 1.1, decay: 0.5 });
   nz(t + 0.3, out, { col: 'pink', dur: 0.04, a: 0.002, peak: 0.25, f: 900, q: 2 }); // the seal pops
 }
 function lockKey(t, out) {
+  if (smp('keys', t, out, { gain: 0.35, dur: 0.4 })) { smp('lock', t + 0.35, out, { gain: 0.5 }); return; }
   playBuf(variant('keyin', 3, () => grainsBuf(0.22, [{ t0: 0, spread: 0.2, n: 30, f: [3000, 7000], tau: [0.001, 0.003], amp: 1, even: true }])), t, out, { gain: 0.25 });
   strike(t + 0.35, out, 'metal', { gain: 0.1, scale: 0.7, decay: 0.25, click: 1 });
   strike(t + 0.42, out, 'iron', { gain: 0.08, scale: 2.5, decay: 0.2, click: 0.5 });
@@ -770,6 +961,7 @@ function bite(t, out) {
   nz(t + 0.02, out, { col: 'brown', dur: 0.12, a: 0.01, peak: 0.2, f: 600, q: 1.5 });
 }
 function doughWork(t, out, tear = false) {
+  if (!tear && smp('mud', t + 0.5, out, { gain: 0.2, lp: 1500, rate: 0.8, quiet: true })) { nz(t, out, { col: 'pink', dur: 0.5, a: 0.3, peak: 0.08, lp: 900, lin: true }); return; }
   if (tear) { playBuf(variant('tear', 3, () => grainsBuf(0.25, [{ t0: 0, spread: 0.22, n: 100, f: [900, 4500], tau: [0.0005, 0.0015], amp: 1, even: true, shape: (u) => u }])), t, out, { gain: 0.35 }); return; }
   nz(t, out, { col: 'pink', dur: 0.5, a: 0.3, peak: 0.1, lp: 900, lin: true });           // the slow stretch
   nz(t + 0.55, out, { col: 'brown', dur: 0.12, a: 0.01, peak: 0.3, f: 380, q: 2 });       // folded down
@@ -850,6 +1042,7 @@ function cricketChirp(t, out, f, g = 0.012, pulses = 3) {
   }
 }
 function waterDrop(t, out, g = 0.06) {
+  if (smp('drip', t, out, { gain: Math.min(0.5, g * 5), rate: rnd(0.8, 1.3), quiet: true })) return;
   const ctx = SND.ctx; const o = ctx.createOscillator(); const f = rnd(900, 1700);
   o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * rnd(1.8, 2.6), t + 0.05);     // the bubble rises
   const gg = ctx.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.linearRampToValueAtTime(g, t + 0.002); gg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
@@ -859,10 +1052,12 @@ function waterDrop(t, out, g = 0.06) {
 
 /* ---------- weather ---------- */
 function gust(t, out, g = 0.25, dur = 2.5) {
+  if (smp('loop_wind', t, out, { loop: true, dur, fade: dur * 0.4, gain: g * 1.6 })) return;
   nz(t, out, { col: 'pink', dur, a: dur * 0.4, peak: g, hp: 900, lp: 5000, lin: true });
   nz(t, out, { col: 'brown', dur, a: dur * 0.5, peak: g * 0.6, f: 260, f2: 380, q: 1.2, lin: true });
 }
 function rain(t, out, dur = 3, g = 0.3) {
+  if (smp('loop_rain', t, out, { loop: true, dur, fade: 0.6, gain: g * 1.6 })) return;
   playBuf(variant('rain', 2, () => grainsBuf(3.2, [{ t0: 0, spread: 3.1, n: 2400, f: [1800, 8000], tau: [0.0002, 0.0008], amp: 1, even: true, shape: (u) => Math.min(1, u * 5, (1 - u) * 5) }])), t, out, { gain: g, hp: 800 });
   nz(t, out, { col: 'pink', dur, a: 0.6, peak: g * 0.3, hp: 1200, lin: true });
 }
@@ -871,15 +1066,17 @@ function hail(t, out, dur = 2.5) {
   for (let i = 0; i < 6; i++) strike(t + Math.random() * dur, out, 'metal', { gain: rnd(0.01, 0.03), scale: rnd(1.2, 2), decay: 0.2, click: 1, clickF: 3000 }); // a few on the bucket
 }
 function thunder(t, out) {
+  if (smp('thunder', t, out, { gain: 0.8, lp: 7000 })) return;
   crackleBits(t, out, 8, 0.25, 0.4);
   nz(t + 0.1, out, { col: 'brown', dur: 3.5, a: 0.3, peak: 0.6, lp: 140 });
   nz(t + 0.6, out, { col: 'brown', dur: 2.5, a: 0.5, peak: 0.35, lp: 90 });
 }
 function frostCrunch(t, out) {
+  if (smp('step_snow', t, out, { gain: 0.4, rate: 0.9, quiet: true })) { creak(t + 0.1, out, 0.4, 300, 220, [[3200, 10, 1]], 0.03); return; }
   playBuf(variant('ice', 3, () => grainsBuf(0.6, [{ t0: 0, spread: 0.55, n: 70, f: [2500, 9000], tau: [0.0003, 0.002], amp: 1, even: true }])), t, out, { gain: 0.3, hp: 1500 });
   creak(t + 0.1, out, 0.4, 300, 220, [[3200, 10, 1]], 0.04);
 }
-function lampLight(t, out) { strike(t, out, 'glass', { gain: 0.05, scale: 0.85, decay: 0.6 }); matchStrike(t + 0.5, out); nz(t + 1.1, out, { col: 'brown', dur: 0.5, a: 0.05, peak: 0.15, lp: 700 }); }
+function lampLight(t, out) { if (!smp('glass', t, out, { gain: 0.25, quiet: true })) strike(t, out, 'glass', { gain: 0.05, scale: 0.85, decay: 0.6 }); matchStrike(t + 0.5, out); nz(t + 1.1, out, { col: 'brown', dur: 0.5, a: 0.05, peak: 0.15, lp: 700 }); }
 
 /* ---------- ambience beds ---------- */
 function brookBuf(river) {
@@ -946,7 +1143,7 @@ function startLayer(k) {
   const ctx = SND.ctx, now = ctx.currentTime;
   const out = ctx.createGain(); out.gain.value = 0; out.connect(SND.ambBus);
   out.gain.setTargetAtTime(1, now, 1.5);
-  const L = { out, nodes: [], next: now + 1 + Math.random() * 3 };
+  const L = { k, out, nodes: [], next: now + 1 + Math.random() * 3 };
   const ph = typeof phaseIndex === 'function' && G.S ? phaseIndex() : 0;
   if (k === 'micro' || k === 'aura') {
     // a shimmering, slowly beating pad: detuned sines through a wandering filter
@@ -962,13 +1159,24 @@ function startLayer(k) {
     const lo = noiseSrc('brown'), bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = k === 'winter' ? 420 : 300; bp.Q.value = k === 'winter' ? 3 : 1.2;
     const gl = ctx.createGain(); gl.gain.value = 0.045; lo.connect(bp); bp.connect(gl); gl.connect(out); lo.start(now, Math.random() * 3);
     L.nodes.push(hi, lo); L.g = gh; L.gl = gl; L.windLp = lp; L.bp = bp; L.strong = ph >= 4 ? 1.6 : 1;
+    // the recorded wind under it all, its level following the gusts; the synthesized air thins to a breath
+    smpBed('loop_wind', L, out, 0.05, { keep: 'gs', lp: k === 'winter' ? 6000 : 4500, rate: k === 'winter' ? 1.08 : 1 }, null);
+    if (SMP.index) { gh.gain.value = 0.015; gl.gain.value = 0.02; L.thin = 0.45; }
   }
   if (k === 'creek' || k === 'flow') {
-    setTimeout(() => { if (SND.layers[k] !== L) return; const r = loopSrc(brookBuf(k === 'flow'), out, k === 'flow' ? 0.1 : 0.12, k === 'flow' ? { lp: 1400 } : { hp: 300 }); L.nodes.push(r.s); }, 60);
+    const synthBrook = () => setTimeout(() => { if (SND.layers[k] !== L) return; const r = loopSrc(brookBuf(k === 'flow'), out, k === 'flow' ? 0.1 : 0.12, k === 'flow' ? { lp: 1400 } : { hp: 300 }); L.nodes.push(r.s); }, 60);
+    smpBed(k === 'flow' ? 'loop_river' : 'loop_creek', L, out, k === 'flow' ? 0.16 : 0.13, k === 'flow' ? { lp: 5000 } : { hp: 200 }, synthBrook);
+    if (k === 'creek') smpBed('loop_trickle', L, out, 0.05, { hp: 600, rate: 1.1 }, null);
     const bed = noiseSrc('pink'), bf = ctx.createBiquadFilter(); bf.type = k === 'flow' ? 'lowpass' : 'bandpass'; bf.frequency.value = k === 'flow' ? 500 : 1500; bf.Q.value = 0.6;
     const g = ctx.createGain(); g.gain.value = k === 'flow' ? 0.05 : 0.02; bed.connect(bf); bf.connect(g); g.connect(out); bed.start(now, Math.random() * 3); L.nodes.push(bed);
   }
-  if (k === 'fire') setTimeout(() => { if (SND.layers[k] !== L) return; const r = loopSrc(fireBuf(), out, 0.13, { lp: 9000 }); L.nodes.push(r.s); }, 60);
+  if (k === 'fire') {
+    const synthFire = () => setTimeout(() => { if (SND.layers[k] !== L) return; const r = loopSrc(fireBuf(), out, 0.13, { lp: 9000 }); L.nodes.push(r.s); }, 60);
+    // two copies of the recorded fire at different speeds, so its short loop never lines up with itself
+    smpBed('loop_fire', L, out, 0.09, { lp: 8000 }, synthFire);
+    smpBed('loop_fire', L, out, 0.06, { rate: 0.83, lp: 5000 }, null);
+  }
+  if (k === 'drip') smpBed('loop_drips', L, out, 0.05, { hp: 300 }, null);
   if (k === 'room') {
     const s = noiseSrc('brown'), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 160; const g = ctx.createGain(); g.gain.value = 0.05;
     s.connect(f); f.connect(g); g.connect(out); s.start(now, Math.random() * 3); L.nodes.push(s);
@@ -997,8 +1205,10 @@ function ambientTick() {
     try {
       if (k === 'wind' || k === 'winter') {
         const s = L.strong || 1, peak = (0.035 + Math.random() * 0.04) * s, up = 1.2 + Math.random() * 2.5;
-        L.g.gain.cancelScheduledValues(now); L.g.gain.setTargetAtTime(peak, now, up / 3); L.g.gain.setTargetAtTime(0.018 + Math.random() * 0.01, now + up, 1 + Math.random() * 1.5);
-        L.gl.gain.setTargetAtTime(0.045 + peak * 0.8, now, up / 2); L.gl.gain.setTargetAtTime(0.035, now + up, 2);
+        const th = L.thin || 1;
+        L.g.gain.cancelScheduledValues(now); L.g.gain.setTargetAtTime(peak * th, now, up / 3); L.g.gain.setTargetAtTime((0.018 + Math.random() * 0.01) * th, now + up, 1 + Math.random() * 1.5);
+        L.gl.gain.setTargetAtTime((0.045 + peak * 0.8) * th, now, up / 2); L.gl.gain.setTargetAtTime(0.035 * th, now + up, 2);
+        if (L.gs) { L.gs.gain.cancelScheduledValues(now); L.gs.gain.setTargetAtTime(0.04 + peak * 1.4, now, up / 2); L.gs.gain.setTargetAtTime(0.035 + Math.random() * 0.015, now + up, 1.5); }
         L.windLp.frequency.setTargetAtTime(3800 + Math.random() * 2600, now, 1);
         if (k === 'winter') L.bp.frequency.setTargetAtTime(rnd(350, 700), now, 1.5);
         if (ph === 4 && Math.random() < 0.6) { const o = vox(rnd(-0.8, 0.8), 1, 0); playBuf(variant('step_leaves', 6, STEPS.leaves), now + up * 0.6, o, { hp: 1500, gain: 0.08, rate: rnd(0.6, 0.9) }); } // leaves skittering
@@ -1010,14 +1220,14 @@ function ambientTick() {
       else if (k === 'goats') { goat(now + 0.05, far(), rnd(0.35, 0.7)); L.next = now + rnd(9, 22); }
       else if (k === 'hens') { hen(now + 0.05, far(), rnd(0.4, 0.8), Math.random() < 0.08); L.next = now + rnd(1.5, 6); }
       else if (k === 'crickets') { const n = 1 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) cricketChirp(now + 0.05 + i * rnd(0.1, 0.3), far(), rnd(4300, 4900), rnd(0.004, 0.01), Math.random() < 0.5 ? 3 : 4); L.next = now + rnd(0.45, 0.9); }
-      else if (k === 'drip') { waterDrop(now + 0.05, vox(rnd(-0.6, 0.6), 1, 1.2), rnd(0.03, 0.07)); L.next = now + rnd(1.5, 5); }
-      else if (k === 'wood') { creak(now + 0.05, far(), rnd(0.4, 0.9), rnd(30, 50), rnd(60, 110), WOODBODY, rnd(0.04, 0.09)); L.next = now + rnd(8, 20); }
-      else if (k === 'room') { if (Math.random() < 0.3) strike(now + 0.05, far(), 'wood', { gain: 0.03, scale: rnd(1.2, 2), click: 0.3 }); L.next = now + rnd(10, 25); } // the house settling
+      else if (k === 'drip') { waterDrop(now + 0.05, vox(rnd(-0.6, 0.6), 1, 1.2), rnd(0.02, 0.05)); L.next = now + rnd(2, 6); }
+      else if (k === 'wood') { const o = far(); if (!smp('creak', now + 0.05, o, { gain: rnd(0.06, 0.12), rate: rnd(0.6, 0.85), lp: 3000, quiet: true })) creak(now + 0.05, o, rnd(0.4, 0.9), rnd(30, 50), rnd(60, 110), WOODBODY, rnd(0.04, 0.09)); L.next = now + rnd(8, 20); }
+      else if (k === 'room') { if (Math.random() < 0.3) { const o = far(); if (!smp('wood_light', now + 0.05, o, { gain: rnd(0.04, 0.08), rate: rnd(0.7, 0.9), lp: 2500, quiet: true })) strike(now + 0.05, o, 'wood', { gain: 0.03, scale: rnd(1.2, 2), click: 0.3 }); } L.next = now + rnd(10, 25); } // the house settling
       else if (k === 'clock') {
         // a wind-up clock on the shelf: tick, tock
         L.tk = !L.tk; strike(now + 0.05, vox(-0.35, 1, 0.5), 'wood', { gain: 0.035, scale: L.tk ? 6.5 : 5.6, decay: 0.3, click: 0.25, clickF: 3500 }); L.next = (L.next < now - 1 ? now : L.next) + 1;
       }
-      else if (k === 'straw') { if (Math.random() < 0.6) playBuf(variant('step_straw', 6, STEPS.straw), now + 0.05, far(), { hp: 1500, gain: rnd(0.05, 0.12), rate: rnd(0.7, 1) }); else nz(now + 0.05, far(), { col: 'pink', dur: 0.25, a: 0.05, peak: 0.05, f: 900, q: 1 }); L.next = now + rnd(3, 9); } // shifting hooves, a snort
+      else if (k === 'straw') { if (Math.random() < 0.35 && smp('step_grass', now + 0.05, far(), { gain: rnd(0.06, 0.14), rate: rnd(0.6, 0.8), quiet: true })) { /* a hoof shifting */ } else if (Math.random() < 0.6) playBuf(variant('step_straw', 6, STEPS.straw), now + 0.05, far(), { hp: 1500, gain: rnd(0.05, 0.12), rate: rnd(0.7, 1) }); else nz(now + 0.05, far(), { col: 'pink', dur: 0.25, a: 0.05, peak: 0.05, f: 900, q: 1 }); L.next = now + rnd(3, 9); } // shifting hooves, a snort
       else if (k === 'bees') { beeFly(now + 0.05, out0(), rnd(0.02, 0.05)); L.next = now + rnd(2, 6); }
       else if (k === 'swifts') { swifts(now + 0.05, out0(), rnd(0.01, 0.022)); L.next = now + rnd(12, 35); }
       else if (k === 'crows') { crow(now + 0.05, vox(rnd(-0.9, 0.9), 0.4, 0.3), rnd(0.3, 0.6)); L.next = now + rnd(18, 45); }
@@ -1048,7 +1258,7 @@ const CUES = {
   saw: (t, o) => sawStrokes(t, o),
   hammer: (t, o) => hammer(t, o),
   dig: (t, o) => dig(t, o),
-  hoe: (t, o) => { for (let i = 0; i < 3; i++) { nz(t + i * 0.6, o, { col: 'white', dur: 0.12, a: 0.01, peak: 0.08, f: 3000, q: 3 }); playBuf(variant('soil', 4, () => grainsBuf(0.3, [{ t0: 0, spread: 0.12, n: 60, f: [400, 2400], tau: [0.001, 0.003], amp: 1 }])), t + i * 0.6, o, { gain: 0.35 }); } },
+  hoe: (t, o) => { if (smpTakes('step_dirt')) { for (let i = 0; i < 3; i++) { smp('step_dirt', t + i * 0.6, o, { gain: 0.45, rate: 0.7, hp: 200, quiet: i > 0 }); smp('mud', t + i * 0.6 + 0.08, o, { gain: 0.12, rate: 1.2, quiet: true }); } return; } for (let i = 0; i < 3; i++) { nz(t + i * 0.6, o, { col: 'white', dur: 0.12, a: 0.01, peak: 0.08, f: 3000, q: 3 }); playBuf(variant('soil', 4, () => grainsBuf(0.3, [{ t0: 0, spread: 0.12, n: 60, f: [400, 2400], tau: [0.001, 0.003], amp: 1 }])), t + i * 0.6, o, { gain: 0.35 }); } },
   fork: (t, o) => forkPile(t, o),
   grind: (t, o) => grind(t, o),
   churn: (t, o) => churn(t, o),
@@ -1074,6 +1284,10 @@ const CUES = {
   bees: (t, o) => { for (let i = 0; i < 4; i++) beeFly(t + i * 0.4, o, 0.06); },
   swifts: (t, o) => swifts(t, o, 0.04),
   purr: (t, o) => purr(t, o),
+  cat: (t, o) => { if (!smp('cat', t, o, { gain: 0.4, rate: rnd(0.95, 1.05) })) purr(t, o); },
+  stack: (t, o) => { if (!smp('wood_fall', t, o, { gain: 0.5 })) knock(t, o, 'hollow', 2); },
+  book: (t, o) => { if (!smp('book', t, o, { gain: 0.45 })) paper(t, o, 0.35); },
+  latch: (t, o) => { if (!smp('latch', t, o, { gain: 0.45 })) strike(t, o, 'metal', { gain: 0.07, scale: 0.6, decay: 0.15, click: 0.5, clickF: 3500 }); },
   bird: (t, o) => songbird(t, o, pickOne(['robin', 'chickadee', 'wren']), 0.05),
   gust: (t, o) => gust(t, o),
   rain: (t, o) => rain(t, o),
@@ -1126,6 +1340,7 @@ const TEXT_CUES = [
   [/\b(pour|pours|poured|ladle|ladled)\b/, 'pour'],
   [/\b(splash|splashes|wade|waded|plunge|dunk|rinse|rinsed|wash|washed)\b/, 'splash'],
   [/\b(split|splits|axe|chop|chops|chopped|maul|wedge)\b/, 'chop'],
+  [/\b(stack|stacks|stacked|woodpile|woodbox|armload)\b/, 'stack'],
   [/\b(sawing|you saw through|crosscut)\b/, 'saw'],
   [/\b(hammer|hammered|nail it|nails it|pound|pounded)\b/, 'hammer'],
   [/\b(dig|digs|dug|digging|spade|shovel|trowel)\b/, 'dig'],
@@ -1143,19 +1358,21 @@ const TEXT_CUES = [
   [/\b(unlock|unlocks|key turns|turn the key|the lock)\b/, 'lock'],
   [/\b(lid|jar)\b/, 'jar'],
   [/\b(eat|eats|bite|bites|crunch|chew)\b/, 'bite'],
-  [/\b(page|pages|notebook|letter|note|map|book|flyer)\b/, 'page'],
+  [/\b(book|books)\b/, 'book'],
+  [/\b(page|pages|notebook|letter|note|map|flyer)\b/, 'page'],
   [/\b(gate)\b[^.]{0,30}\b(open|swing|swings|creak|shut|close|groan)/, 'gate'],
   [/\b(door)\b[^.]{0,30}\b(open|opens|swing|swings|creak|creaks|shut|shuts|close|closes)/, 'door'],
+  [/\b(latch|latches|latched|hasp|bolt)\b/, 'latch'],
   [/\bthunder/, 'thunder'], [/\bhail\b/, 'hail'], [/\b(rain|raining|rains)\b/, 'rain'], [/\b(frost|rime|ice)\b/, 'frost'],
   [/\b(gust|wind picks|wind rises)\b/, 'gust'],
   [/\b(heron)\b/, 'heron'], [/\b(caw|caws|crow|crows)\b/, 'crow'], [/\b(duck|ducks|quack)\b/, 'duck'],
   [/\b(bleat|bleats|goat|goats|juniper|nanny)\b/, 'goat'], [/\b(hen|hens|chicken|chickens|cluck)\b/, 'hen'],
-  [/\b(bee|bees|hive|swarm)\b/, 'bees'], [/\bswifts?\b/, 'swifts'], [/\b(purr|purrs|cat)\b/, 'purr'],
+  [/\b(bee|bees|hive|swarm)\b/, 'bees'], [/\bswifts?\b/, 'swifts'], [/\b(purr|purrs|purring)\b/, 'purr'], [/\b(meow|meows|mews|cat|cats)\b/, 'cat'],
   [/\b(seed|seeds|beans)\b/, 'seeds'], [/\b(cloth|sweater|blanket|rag|sack|apron)\b/, 'cloth'],
 ];
 // verbs that do nothing physical, except to hear what's there
 const STILL = new Set(['look', 'speak', 'stay', 'soften', 'release', 'go']);
-const HEAR = new Set(['heron', 'crow', 'duck', 'goat', 'hen', 'bees', 'swifts', 'purr', 'page', 'gust', 'rain', 'thunder', 'radio', 'boil']);
+const HEAR = new Set(['heron', 'crow', 'duck', 'goat', 'hen', 'bees', 'swifts', 'purr', 'cat', 'page', 'gust', 'rain', 'thunder', 'radio', 'boil']);
 function fxPan(hsId) {
   try { const h = hotspots().find((x) => x.id === hsId); if (h && h.rect) return clamp1(((h.rect[0] + h.rect[2] / 2) / 1536 - 0.5) * 1.4); } catch (e) { /* no scene */ }
   return 0;

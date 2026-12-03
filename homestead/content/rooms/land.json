@@ -4184,6 +4184,61 @@
         "look": "Wendall, white in his beard, sawdust in the white. His van sits by the woodpile, and beside it a little cabin of scrap boards and cob is growing a wall a week.",
         "speak": [
           {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "w_forty"
+                },
+                {
+                  "before": "High Summer"
+                }
+              ]
+            },
+            "text": "\"Built houses for forty years,\" Wendall says. \"Took me thirty-nine to learn a house is mostly the people in it.\"",
+            "do": [
+              {
+                "set": "w_forty"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "w_forty"
+                },
+                {
+                  "notFlag": "w_square"
+                },
+                {
+                  "before": "High Summer"
+                }
+              ]
+            },
+            "text": "\"Square, level, plumb,\" Wendall says. \"In that order. Get the first one wrong and the other two lie to you.\"",
+            "do": [
+              {
+                "set": "w_square"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "w_square"
+                },
+                {
+                  "before": "High Summer"
+                }
+              ]
+            },
+            "text": "Wendall squints at the light on the slope. \"Morning sun on the east wall. Whoever sited this place knew what they were doing.\"",
+            "tag": "loops"
+          },
+          {
             "text": "\"Built houses for forty years,\" Wendall says. \"Took me thirty-nine to learn a house is mostly the people in it.\"",
             "if": {
               "before": "High Summer"
@@ -6543,7 +6598,7 @@
           },
           {
             "with": "stone",
-            "text": "Not that one. That stone is spoken for. The river has plenty."
+            "text": "Not the white-veined one: it's spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain stones."
           },
           {
             "with": "*",
@@ -6871,7 +6926,7 @@
     },
     {
       "to": "range",
-      "label": "The archery range",
+      "label": "The archery range, in the north field",
       "hidden": {
         "by": [
           "northfield"
@@ -6982,6 +7037,36 @@
     "goats"
   ],
   "hint": [
+    {
+      "tag": "loops",
+      "text": "From the barn, the does are calling. Milking time.",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "marked": "milkedAt"
+              },
+              {
+                "elapsed": [
+                  "milkedAt",
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "milkedAt",
+              3
+            ]
+          },
+          {
+            "notFlag": "goatsOut"
+          }
+        ]
+      }
+    },
     {
       "tag": "visit",
       "text": "The pasture. Ruth looked at it a long time.",

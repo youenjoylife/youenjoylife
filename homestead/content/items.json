@@ -115,7 +115,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You tip the manure out by the pile. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "pitchfork": {
@@ -159,7 +173,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You scatter the compost along a bed. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "water_bucket": {
@@ -182,7 +210,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You pour the water out. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "seedlings": {
@@ -348,6 +390,32 @@
         "eat": [
           {
             "if": {
+              "all": [
+                {
+                  "room": "kitchen"
+                },
+                {
+                  "flag": "stoveLit"
+                }
+              ]
+            },
+            "text": "{Friend} cracks two into the hot pan. Breakfast, the first in a long while that tastes like anything.",
+            "do": [
+              {
+                "take": "eggs"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "flag": "stoveLit"
+            },
+            "text": "The pan's on the cookstove, back in the kitchen.",
+            "tag": "loops"
+          },
+          {
+            "if": {
               "flag": "stoveLit"
             },
             "text": "{Friend} cracks two into the hot pan. Breakfast, the first in a long while that tastes like anything.",
@@ -415,6 +483,19 @@
       "glyph": {
         "shape": "water",
         "color": "#f4f0e4"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "A long drink of cold milk. Sweet, and gone.",
+            "do": [
+              {
+                "take": "cold_milk"
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "cream": {
@@ -688,6 +769,14 @@
         "shape": "leaves",
         "color": "#d8c8a8",
         "color2": "#b8a888"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "Fluff isn't food. The shoots and roots are, back at the creek.",
+            "tag": "loops"
+          }
+        ]
       }
     },
     "tinder_bundle": {
@@ -736,7 +825,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You tip the subsoil back out. The clay bank in the hills has plenty more when the wall wants it.",
+            "do": [
+              {
+                "swap": [
+                  "clay_soil",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "herbs": {
@@ -836,6 +939,14 @@
       "glyph": {
         "shape": "onion",
         "color": "#4a2a4a"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "A few dried berries. Chewy and sweet. Summer, in your pocket.",
+            "tag": "loops"
+          }
+        ]
       }
     },
     "greens": {
@@ -892,7 +1003,15 @@
         "color": "#efe0a0",
         "color2": "#d8c070"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "eat": [
+          {
+            "text": "A thin slice. Good now; better aged, down in the cellar.",
+            "tag": "loops"
+          }
+        ]
+      }
     },
     "charcuterie": {
       "name": "Cured Haunch",
@@ -938,7 +1057,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You pour the spring water out. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "vinegar": {
@@ -1121,7 +1254,21 @@
               ]
             }
           ]
-        }
+        },
+        "release": [
+          {
+            "text": "You tip the pig bedding out by the bays. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "pig_manure",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "loops"
+          }
+        ]
       }
     },
     "whistle": {
@@ -1428,7 +1575,34 @@
             "text": "Nettles want a pot and a fire: the kitchen, or the dairy."
           }
         ],
-        "eat": "Raw? Not unless you like a stinging tongue. Cook them."
+        "eat": [
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "kitchen"
+                },
+                {
+                  "flag": "stoveLit"
+                }
+              ]
+            },
+            "text": "A handful wilted in the pan with a little salt. Like spinach, only wilder. Cooked, every leaf is food.",
+            "do": [
+              {
+                "take": "nettles"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "text": "Not raw: they sting. Wilted in a hot pan, every leaf is food.",
+            "tag": "loops"
+          },
+          {
+            "text": "Raw? Not unless you like a stinging tongue. Cook them."
+          }
+        ]
       }
     },
     "nettle_rennet": {
@@ -2111,6 +2285,23 @@
         ]
       },
       "tag": "fixes3"
+    },
+    "dried_apples": {
+      "name": "Dried Apple Rings",
+      "look": "Leathery, sweet rings on a string. Summer for the winter.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#c8a050",
+        "color2": "#8a5a20"
+      },
+      "actions": {
+        "eat": [
+          {
+            "text": "A ring of dried apple. Chewy, sweet, a little tart."
+          }
+        ]
+      },
+      "tag": "loops"
     }
   },
   "recipes": [
@@ -2580,7 +2771,7 @@
                   "compost_bucket"
                 ]
               },
-              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
               "do": [
                 {
                   "take": [
@@ -2639,7 +2830,7 @@
                   "compost_bucket"
                 ]
               },
-              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+              "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
               "do": [
                 {
                   "take": [

@@ -697,7 +697,7 @@
   ],
   "hotspots": [
     {
-      "id": "plough",
+      "id": "handdrill",
       "name": "Hand Drill",
       "rect": [
         290,
@@ -744,6 +744,13 @@
         "look": [
           {
             "if": {
+              "flag": "ringKilled"
+            },
+            "text": "Dirt over cold ashes since the chinook. A new fire wants a coal and a tinder bundle, the same as the first.",
+            "tag": "loops"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "ringKilled"
@@ -772,6 +779,41 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ringKilled"
+                },
+                {
+                  "has": [
+                    "fire_plough",
+                    "tinder_bundle"
+                  ]
+                }
+              ]
+            },
+            "text": "You scrape the dirt off the old ashes, set the hearth board, and spin. A coal; the nest; your breath. Fire again, in a ring that knows the wind now.",
+            "do": [
+              {
+                "unset": "ringKilled"
+              },
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "The ring is dead under the dirt. A new fire wants the hand drill and a tinder bundle, the same as the first.",
+            "tag": "loops"
+          },
           {
             "if": {
               "flag": "fireMade"
@@ -1005,7 +1047,7 @@
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills."
+            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend."
           },
           {
             "tag": "fixes3",
@@ -1139,6 +1181,30 @@
           ]
         },
         "use": [
+          {
+            "with": "claypot_wet",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "There's no fire: dirt over the ashes since the chinook. (And clay has to be bone dry before it meets fire anyway.)",
+            "tag": "loops"
+          },
+          {
+            "with": "claypot_dry",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "No coals: dirt over the ashes since the chinook. Make a fire first.",
+            "tag": "loops"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "No fire to cook on: dirt over the ashes since the chinook.",
+            "tag": "loops"
+          },
           {
             "with": "trout",
             "if": {
@@ -1443,7 +1509,7 @@
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "A coal is easy. Catching it is the hard part: you need a tinder bundle, dry grass with cattail fluff at its heart. Both grow in the hills.",
+            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend.",
             "with": "fire_plough"
           },
           {
@@ -1545,6 +1611,13 @@
       "actions": {
         "look": "A clay pot with a wire bail, for live coals bedded in ash. Fire to go.",
         "take": [
+          {
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "No coals to carry: the ring's been dead since the chinook.",
+            "tag": "loops"
+          },
           {
             "if": {
               "has": "ember_pot"

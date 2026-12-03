@@ -2387,26 +2387,10 @@
           {
             "any": [
               {
-                "all": [
-                  {
-                    "evo": 82
-                  },
-                  {
-                    "flag": "noticedFine"
-                  }
-                ]
+                "flag": "frostCame"
               },
               {
-                "all": [
-                  {
-                    "flag": "barnAwake"
-                  },
-                  {
-                    "not": {
-                      "before": "Early Fall"
-                    }
-                  }
-                ]
+                "phase": "First Frost"
               }
             ]
           }
@@ -3747,13 +3731,16 @@
                     ]
                   },
                   {
-                    "text": "The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down. Meat for the cold months.",
+                    "text": "The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down on a pole to hang in the butchery. Meat for the cold months, when the work is done.",
                     "do": [
                       {
                         "unset": "stagHere"
                       },
                       {
-                        "set": "stagTaken"
+                        "set": [
+                          "stagTaken",
+                          "carcassDeer"
+                        ]
                       },
                       {
                         "meter": {
@@ -5132,6 +5119,12 @@
               },
               {
                 "flag": "gotApples"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "phase": "Early Fall"
               }
             ]
           },
@@ -5448,14 +5441,21 @@
             "phase": "High Summer"
           },
           {
-            "roll": [
-              "gateOpen",
-              70
+            "any": [
+              {
+                "flag": "goatsOut"
+              },
+              {
+                "roll": [
+                  "gateOpen",
+                  25
+                ]
+              }
             ]
           }
         ]
       },
-      "text": "The gate was left on the latch. Bramble is in the beans, very pleased with herself.",
+      "text": "Bramble found the sag in the pasture fence. She's in the beans, very pleased with herself.",
       "do": [
         {
           "choice": {
@@ -5487,7 +5487,7 @@
                       },
                       {
                         "ripple": {
-                          "text": "A gate left on the latch, and a goat in the beans.",
+                          "text": "A sag in the fence, and a goat in the beans.",
                           "thread": "goats"
                         }
                       }
@@ -5602,7 +5602,7 @@
       "if": {
         "phase": "First Frost"
       },
-      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. {Friend} is already pulling on their coat. \"It's time,\" they say. \"The circle.\"",
+      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. {Friend} is already at the door in a coat. \"It's time. The circle.\"",
       "do": [
         {
           "act": 5
@@ -6950,7 +6950,7 @@
           }
         ]
       },
-      "text": "You open the stove to cook. Smoke rolls back out of the firebox, gray and stinging, and hangs under the ceiling. The stove won't draw.",
+      "text": "The stove went out in the night, the first warm night of summer. You light it again to cook, and smoke rolls back out of the firebox, gray and stinging, and hangs under the ceiling. The stove won't draw.",
       "do": [
         {
           "set": "smoke_back"
@@ -6972,12 +6972,12 @@
           {
             "elapsed": [
               "smoke_waitAt",
-              1.5
+              14
             ]
           }
         ]
       },
-      "text": "The chimney's gone quiet. The swifts have flown. One twist of lit straw by the flue and the stove draws like a long breath out.",
+      "text": "The chimney's gone quiet. The young swifts were half grown when you found them; after two weeks of suppers at the fire circle, they've flown. One twist of lit straw by the flue and the stove draws like a long breath out.",
       "do": [
         {
           "set": "smoke_fixed"
@@ -7757,7 +7757,7 @@
           ]
         },
         {
-          "t": "Something of theirs is waiting in the compost yard.",
+          "t": "Something of theirs is waiting at the compost yard.",
           "show": {
             "all": [
               {
@@ -7869,7 +7869,7 @@
           "why": "Water for the whole year runs through the river."
         },
         {
-          "t": "Something of theirs is waiting in the river.",
+          "t": "Something of theirs is waiting down by the river.",
           "show": {
             "all": [
               {
@@ -7895,22 +7895,32 @@
               {
                 "any": [
                   {
-                    "flag": "berriesDrying"
+                    "any": [
+                      {
+                        "flag": "berriesDrying"
+                      },
+                      {
+                        "flag": "gotBerries"
+                      },
+                      {
+                        "flag": "gotApples"
+                      }
+                    ]
                   },
                   {
-                    "flag": "gotBerries"
-                  },
-                  {
-                    "flag": "gotApples"
+                    "flag": "th7"
                   }
                 ]
               },
               {
-                "flag": "th7"
+                "phase": "Late Summer"
+              },
+              {
+                "phase": "Early Fall"
               }
             ]
           },
-          "why": "Fruit dried now is sweetness all winter."
+          "why": "Serviceberries ripen in early summer, apples in early fall. Pick what's ripe; dry some on the screen. In late summer nothing's ripe: look for their note on the screen anyway."
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -7947,24 +7957,24 @@
           "done": {
             "any": [
               {
-                "flag": "readRules"
+                "flag": "archeryReady"
               },
               {
-                "flag": "th8"
+                "flag": "th9"
               }
             ]
           },
           "why": "The deer want the apples too. And winter wants meat."
         },
         {
-          "t": "Something of theirs is waiting in the archery range.",
+          "t": "Something of theirs is waiting at the archery range.",
           "show": {
             "all": [
               {
                 "flag": "th7"
               },
               {
-                "flag": "readRules"
+                "flag": "archeryReady"
               }
             ]
           },
@@ -7991,7 +8001,7 @@
           "why": "First Frost is coming. Shelter and dry wood before it."
         },
         {
-          "t": "Something of theirs is waiting in the build site.",
+          "t": "Something of theirs is waiting at the build site.",
           "show": {
             "all": [
               {
@@ -8790,7 +8800,7 @@
     },
     {
       "title": "IX. Before the Frost",
-      "text": "Food, water, warmth, a laid fire, and each other.",
+      "text": "A full cellar, water put by, wood and walls, a laid fire, and each other.",
       "done": {
         "all": [
           {
@@ -8821,7 +8831,7 @@
       },
       "steps": [
         {
-          "t": "Food Stores: 6 ({food} now)",
+          "t": "The cellar: {foodword}",
           "done": {
             "meter": [
               "food",
@@ -8831,7 +8841,7 @@
           }
         },
         {
-          "t": "Water: 4 ({water} now)",
+          "t": "Water put by: {waterword}",
           "done": {
             "meter": [
               "water",
@@ -8841,7 +8851,7 @@
           }
         },
         {
-          "t": "Warmth: 4 ({warmth} now)",
+          "t": "Wood and walls: {warmthword}",
           "done": {
             "meter": [
               "warmth",
@@ -14049,7 +14059,8 @@
           }
         ]
       },
-      "tag": "chains"
+      "tag": "chains",
+      "doneText": ""
     },
     {
       "id": "pump",
@@ -14560,7 +14571,17 @@
           }
         }
       ],
-      "tag": "chains_a"
+      "tag": "chains_a",
+      "waiting": {
+        "all": [
+          {
+            "flag": "smoke_wait"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          }
+        ]
+      }
     },
     {
       "id": "mice",

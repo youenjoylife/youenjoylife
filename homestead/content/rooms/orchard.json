@@ -1454,6 +1454,13 @@
         "look": [
           {
             "if": {
+              "flag": "applesStripped"
+            },
+            "text": "Stripped to the high twigs. Even the birds' apples are gone.",
+            "tag": "loops"
+          },
+          {
+            "if": {
               "act": 5
             },
             "text": "Every apple ripe at once, glowing. In the oldest tree's crook, a folded page.",
@@ -1627,8 +1634,34 @@
               }
             ]
           }
+        ],
+        "eat": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": [
+                    "Early Summer",
+                    "High Summer"
+                  ]
+                },
+                {
+                  "notFlag": "gotBerries"
+                }
+              ]
+            },
+            "text": "A handful off the bush, warm from the sun. Purple fingers.",
+            "tag": "loops"
+          },
+          {
+            "text": "Nothing ripe on them now.",
+            "tag": "loops"
+          }
         ]
-      }
+      },
+      "_verbs_loops": [
+        "eat"
+      ]
     },
     {
       "id": "screen",
@@ -1641,6 +1674,30 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "applesDrying"
+                },
+                {
+                  "elapsed": [
+                    "applesAt",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Apple rings curled and leathery, sweet-smelling. Dry.",
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "flag": "applesDrying"
+            },
+            "text": "Apple rings drying in the sun. Not yet: they still bend wet.",
+            "tag": "loops"
+          },
           {
             "if": {
               "all": [
@@ -1669,6 +1726,44 @@
         ],
         "use": [
           {
+            "with": "apples",
+            "if": {
+              "notFlag": "applesDrying"
+            },
+            "text": "Sliced thin, cores out, one layer deep on the screen, cheesecloth against the wasps. In this dry air, three or four days.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "applesDrying"
+              },
+              {
+                "mark": "applesAt"
+              },
+              {
+                "skill": "drying"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "flag": "applesDrying"
+            },
+            "text": "There's a batch drying already. One layer, or they mold.",
+            "tag": "loops"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "flag": "applesDrying"
+            },
+            "text": "There's fruit on it already. One layer, or it molds.",
+            "tag": "loops"
+          },
+          {
             "with": "berries",
             "text": "One layer deep on the screen, cheesecloth against the flies. In this air, days.",
             "do": [
@@ -1688,6 +1783,45 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "applesDrying"
+                },
+                {
+                  "elapsed": [
+                    "applesAt",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You string the dried apple rings.",
+            "do": [
+              {
+                "unset": "applesDrying"
+              },
+              {
+                "give": "dried_apples"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "applesDrying"
+                },
+                {
+                  "notFlag": "berriesDrying"
+                }
+              ]
+            },
+            "text": "Not dry yet. They still bend wet.",
+            "tag": "loops"
+          },
           {
             "if": {
               "all": [
@@ -1737,6 +1871,13 @@
         "look": [
           {
             "if": {
+              "flag": "applesStripped"
+            },
+            "text": "Not a windfall left. The wasps have gone looking elsewhere.",
+            "tag": "loops"
+          },
+          {
+            "if": {
               "pz": "bramble"
             },
             "text": "Trampled, half eaten, goat prints all through them, little split hearts in the mud. They came from the far end, by the gate.",
@@ -1747,6 +1888,13 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "flag": "applesStripped"
+            },
+            "text": "Nothing left. You cleaned it all up.",
+            "tag": "loops"
+          },
           {
             "if": {
               "has": "scraps"
@@ -1761,6 +1909,28 @@
               }
             ]
           }
+        ],
+        "eat": [
+          {
+            "if": {
+              "flag": "applesStripped"
+            },
+            "text": "Nothing left on the ground.",
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "not": {
+                "before": "Late Summer"
+              }
+            },
+            "text": "You find the sound side of a windfall and eat around the bruise. Sweet, a little fizzy.",
+            "tag": "loops"
+          },
+          {
+            "text": "Green and hard. Not yet.",
+            "tag": "loops"
+          }
         ]
       },
       "secret": {
@@ -1768,7 +1938,10 @@
         "times": 2,
         "give": "humseed",
         "text": "Under the windfalls, a seed far too big for any apple. Somehow it's at your ear."
-      }
+      },
+      "_verbs_loops": [
+        "eat"
+      ]
     },
     {
       "id": "swarm",

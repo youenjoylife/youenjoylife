@@ -1072,6 +1072,42 @@
         ],
         "use": [
           {
+            "with": "dried_berries",
+            "text": "Dried berries, jarred and shelved. Summer, saved.",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "set": "st_berries"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "with": "dried_apples",
+            "text": "Dried apple rings in a crock with a cloth tied over. Summer, saved.",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "set": "st_dryapples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "loops"
+          },
+          {
             "with": "claypot_wet",
             "text": "Shade, yes, but damp and still. Down here it would sit wet for weeks. It wants shade and moving air: under the fire circle bench.",
             "tag": "chains_f"
@@ -1903,7 +1939,7 @@
                 }
               ]
             },
-            "text": "Not that one. That stone is spoken for. The river has plenty.",
+            "text": "Not the white-veined one: it's spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain stones.",
             "tag": "chains_g"
           },
           {
@@ -2287,6 +2323,24 @@
         ],
         "use": [
           {
+            "with": "dried_apples",
+            "text": "Dried apple rings in a crock with a cloth tied over. Summer, saved.",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "set": "st_dryapples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "loops"
+          },
+          {
             "with": "apples",
             "text": "Apples one layer deep, not touching, away from the potatoes. Keepers.",
             "do": [
@@ -2609,6 +2663,22 @@
         ],
         "use": [
           {
+            "with": "ember_pot",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself. The pot's empty now.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
             "with": "candles",
             "text": "A tallow candle in the lantern. The cellar glows.",
             "do": [
@@ -2625,7 +2695,7 @@
           {
             "tag": "locks",
             "with": "ember_pot",
-            "text": "A live coal and a twist of dry grass in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself.",
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The cellar shows itself.",
             "do": [
               {
                 "set": "lanternLit"

@@ -1275,6 +1275,36 @@
                             },
                             {
                               "skill": "t_relationship"
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "has": "pail"
+                                  },
+                                  "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "set": "loops_asked_milk"
+                                    }
+                                  ]
+                                }
+                              ]
                             }
                           ]
                         }
@@ -1299,6 +1329,73 @@
               ]
             },
             "text": "Just milked. Morning and evening, not every hour."
+          },
+          {
+            "tag": "loops",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "marked": "milkedAt"
+                    },
+                    {
+                      "elapsed": [
+                        "milkedAt",
+                        3
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "has": "pail"
+                },
+                {
+                  "not": {
+                    "act": 4
+                  }
+                },
+                {
+                  "notFlag": "goatsOut"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "act": 2
+                      },
+                      {
+                        "notFlag": "goatAsked"
+                      },
+                      {
+                        "friend": true
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Juniper hops up for her grain, but the milk comes slow and there's less of it than there was. Skipped days tell a doe to make less. Steady milking, morning and evening, and it comes back. You strain what there is.",
+            "do": [
+              {
+                "swap": [
+                  "pail",
+                  "milk"
+                ]
+              },
+              {
+                "unset": "dirtyMilk"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "mark": "milkedAt"
+              },
+              {
+                "skill": "milking"
+              }
+            ]
           },
           {
             "tag": "fixes3",
@@ -2939,9 +3036,10 @@
       "if": {
         "flag": "barnGateOpen"
       },
+      "text": "You leave the gate open behind you. The does spread out along the pasture fence, browsing. At milking time, rattle the grain can.",
       "do": [
         {
-          "die": "goats_in_garden"
+          "unset": "barnGateOpen"
         }
       ]
     }
@@ -2997,6 +3095,52 @@
     "wood"
   ],
   "hint": [
+    {
+      "tag": "loops",
+      "text": "The does don't bother calling now. Their udders are hard and they shift, uncomfortable. Days without milking tell a doe to make less.",
+      "if": {
+        "all": [
+          {
+            "marked": "milkedAt"
+          },
+          {
+            "elapsed": [
+              "milkedAt",
+              3
+            ]
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "tag": "loops",
+      "text": "Juniper and Bramble call the moment you step in. Tight udders: milking time.",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "marked": "milkedAt"
+              },
+              {
+                "elapsed": [
+                  "milkedAt",
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "milkedAt",
+              3
+            ]
+          }
+        ]
+      },
+      "urgent": 1
+    },
     {
       "tag": "milking",
       "urgent": 1,

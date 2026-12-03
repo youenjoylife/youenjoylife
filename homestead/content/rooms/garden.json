@@ -1734,7 +1734,7 @@
                 "compost_bucket"
               ]
             },
-            "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+            "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
             "do": [
               {
                 "take": [
@@ -1783,7 +1783,7 @@
                         "compost_bucket"
                       ]
                     },
-                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
                     "do": [
                       {
                         "take": [
@@ -1835,7 +1835,7 @@
                         "compost_bucket"
                       ]
                     },
-                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
                     "do": [
                       {
                         "take": [
@@ -1887,7 +1887,7 @@
                         "compost_bucket"
                       ]
                     },
-                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost. Bumping up: more room for roots, a sturdier stem.",
+                    "text": "Each seedling out of its cramped cell, set deeper in a bigger pot with a handful of finished compost from the bucket. Plenty left for the beds. Bumping up: more room for roots, a sturdier stem.",
                     "do": [
                       {
                         "take": [
@@ -1973,6 +1973,25 @@
           {
             "with": "hailcloth",
             "if": {
+              "notFlag": "cc_shade"
+            },
+            "text": "You stretch the hail cloth over its hoops above the table. Dappled shade, for the first days out. It stays up there until they're hardened.",
+            "do": [
+              {
+                "set": [
+                  "cc_shade",
+                  "cloth_on_table"
+                ]
+              },
+              {
+                "take": "hailcloth"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "with": "hailcloth",
+            "if": {
               "flag": "cc_shade"
             },
             "text": "It's shaded already.",
@@ -2034,6 +2053,68 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hardening"
+                },
+                {
+                  "elapsed": [
+                    "hardenStart",
+                    2
+                  ]
+                },
+                {
+                  "flag": "cloth_on_table"
+                }
+              ]
+            },
+            "text": "You gather the hardened tomatoes and fold the hail cloth down off its hoops.",
+            "do": [
+              {
+                "unset": [
+                  "hardening",
+                  "cloth_on_table"
+                ]
+              },
+              {
+                "set": "hardened_done"
+              },
+              {
+                "give": "hardened"
+              },
+              {
+                "give": "hailcloth"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "cloth_on_table"
+                },
+                {
+                  "notFlag": "hardening"
+                }
+              ]
+            },
+            "text": "You fold the hail cloth down off its hoops.",
+            "do": [
+              {
+                "unset": [
+                  "cloth_on_table",
+                  "cc_shade"
+                ]
+              },
+              {
+                "give": "hailcloth"
+              }
+            ],
+            "tag": "loops"
+          },
           {
             "if": {
               "all": [
@@ -2669,6 +2750,44 @@
                   "before": "Early Fall"
                 },
                 {
+                  "notFlag": "garlicWarned"
+                },
+                {
+                  "notFlag": "soilWarmSeen"
+                }
+              ]
+            },
+            "text": "{Friend} catches your wrist. \"Feel the ground. That's summer. Garlic planted warm sprouts, sulks and withers.\" The compost thermometer would tell you when.",
+            "do": [
+              {
+                "set": "garlicWarned"
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "with": "garlic",
+            "if": {
+              "all": [
+                {
+                  "before": "Early Fall"
+                },
+                {
+                  "flag": "gotGarlic2"
+                }
+              ]
+            },
+            "text": "Not this braid. It's the last of the seed garlic. Wait for cold ground.",
+            "tag": "loops"
+          },
+          {
+            "with": "garlic",
+            "if": {
+              "all": [
+                {
+                  "before": "Early Fall"
+                },
+                {
                   "flag": "soilWarmSeen"
                 }
               ]
@@ -2948,6 +3067,23 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "phaseIs": [
+                "Late Spring",
+                "Early Summer"
+              ]
+            },
+            "text": "Young plants with big rough leaves, the first runners just reaching. No flowers yet.",
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "phase": "High Summer"
+            },
+            "text": "Big leaves, sprawling vines, yellow flowers, and the first little squash forming.",
+            "tag": "loops"
+          },
           {
             "if": {
               "all": [

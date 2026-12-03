@@ -1088,8 +1088,27 @@
               }
             ]
           }
+        ],
+        "eat": [
+          {
+            "if": {
+              "phaseIs": [
+                "Late Spring",
+                "Early Summer"
+              ]
+            },
+            "text": "You pull a young shoot at the water's edge and peel it. Crisp, a little like cucumber. The roots are food too, dug and cooked.",
+            "tag": "loops"
+          },
+          {
+            "text": "The heads are fluff now, not food. The roots in the wet ground are, dug and cooked, but that's a muddy afternoon.",
+            "tag": "loops"
+          }
         ]
-      }
+      },
+      "_verbs_loops": [
+        "eat"
+      ]
     },
     {
       "id": "spring",
@@ -1140,6 +1159,11 @@
           }
         ],
         "use": [
+          {
+            "with": "water_bucket",
+            "text": "Your bucket's already full of pond water. Tip it out first (Open it) if you want spring water.",
+            "tag": "loops"
+          },
           {
             "with": "compost_bucket",
             "text": "Your bucket's full of compost. Tip it out first (Open it).",
@@ -1445,6 +1469,13 @@
         "look": [
           {
             "if": {
+              "flag": "deerDown"
+            },
+            "text": "Where he lay, the grass is pressed flat and dark. The trail is quiet tonight.",
+            "tag": "loops"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "phase": "Early Fall"
@@ -1489,6 +1520,48 @@
           }
         ],
         "use": [
+          {
+            "with": "bow",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "deer_set"
+                    },
+                    {
+                      "notFlag": "deerDown"
+                    }
+                  ]
+                },
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "flag": "archeryReady"
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "You breathe out, and release. A clean shot. The buck runs a short way and lies down in the grass. You and {friend} stand there a long moment in thanks before you go to him. Then the work that honors him, right there and quick, so the meat cools: field dress him, prop the cavity open, and carry him down between you on a pole. In the butchery, he goes up on the gambrel to hang.",
+            "do": [
+              {
+                "set": [
+                  "deerDown",
+                  "carcassDeer"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hunt"
+              }
+            ],
+            "tag": "loops"
+          },
           {
             "with": "bow",
             "if": {
@@ -1544,7 +1617,7 @@
             "if": {
               "notFlag": "deerDown"
             },
-            "text": "He's quartering away, head down, walking. You draw, and the bow creaks, and the breeze is at your back. His head comes up. His nose. He's gone into the trees without hurrying. Deer pass here every dusk and dawn. He'll be back, if you come at him the way the wind goes.",
+            "text": "He's broadside, head down, browsing. You draw, and the bow creaks, and the breeze is at your back. His head comes up. His nose. He's gone into the trees without hurrying. Deer pass here every dusk and dawn. He'll be back, if you come at him the way the wind goes.",
             "do": [
               {
                 "set": "deer_scented"

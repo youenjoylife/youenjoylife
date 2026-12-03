@@ -92,7 +92,7 @@ The land's paths open in that order, with the season as a fallback so the year n
 
 ## The Grip: your verb bar is your mind
 
-Engine: `js/grip.js` (with hooks in `engine.js` and `ui.js`). Defaults: `tools/content-generator/grip.py`, which runs last in the chain. Content uses this interface:
+Engine: `js/grip.js` (with hooks in `engine.js` and `ui.js`). Defaults: `tools/content-generator/grip.py`, which runs after `mind.py`. Then `story.py` runs last: it sets the story's own fades (Take, Use and Make loosen once the winter fire is laid, Clock after the night vigil, Open and Close at the low door), the set pieces, hiddenTo finds and Patterns. `unstory.py`, first in the chain, undoes it. Content uses this interface:
 
 - **`config.grip`**: a list of `{verb, loosen, ghostText, goneText}`. `verb` is one of `take use open make close clock look`. When the `loosen` condition becomes true, the verb turns **ghost**: it is drawn as an outline, still works, and every few uses it prints a soft line ("Your hand remembers how."). After the next puzzle solved, or 3 actions, it is **gone** for good. If no text is given, a default line prints.
   - `clock`: when ghost, the Wait button and day counters dim. When gone, they leave the screen.

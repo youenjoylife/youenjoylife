@@ -132,16 +132,14 @@ def juniper(d):
         if op['text'].startswith('Stand beside her') and 'milk fills' not in th.get('text', ''):
             th['text'] = th.get('text', '') + " Color seeps back into the barn, slow, the way milk fills a pail."
 walk(K.room('barn'), juniper)
-K.rules('barn', 'juniper', 'ask',
+K.rules('barn', 'goats', 'ask',
         R("Grain in an open hand. You ask her, out loud. After a long minute she steps up onto the stand, as if it were her idea. It was.",
           sset('goatAsked'), i=ALL(F('barnAwake'), NF('goatAsked'))),
         R("She leans into your hand. Nothing else is asked."))
-K.rules('land', 'northfield', 'look',
-        R("In the dew, bare footprints come out of the north field and stop in the middle of it. Nothing beyond. Nobody walks away.",
-          sset('st_prints'), i=ALL({"act": 2}, NF('st_prints'))))
+# the bare footprints in the north field are already there (sawPrints); you can stand where they stop
 K.rules('land', 'northfield', 'stay',
         R("You stand where the footprints stop. It smells like bread baking. There's no oven out here.",
-          sset('st_bread'), i=ALL(F('st_prints'), NF('st_bread'))))
+          sset('st_bread'), i=ALL(F('sawPrints'), NF('st_bread'))))
 K.rules('amiya', 'drawings', 'look',
         R("Pinned low, a new one: a skunk in the garlic bed under a fat moon, digging. The paper is yellow with age.",
           sset('st_skunk1'), i=ALL({"seen": "garden"}, NF('st_skunk1'))),
@@ -178,7 +176,7 @@ K.rules('fire', 'benches', 'look',
         R("Scratched into the bench where you sat all night, in his hand: \"the way to exist exists right here.\"",
           sset('st_exist'), i=ALL(F('nightVigil'), NF('st_exist'))))
 # Cooking, book3.txt 5606-5607
-K.rules('garden', 'aphids', 'look',
+K.rules('garden', 'beds', 'look',
         R("The ladybugs did it. On a seed packet tucked by the stake, his hand: \"I am not here to control nature, but to flow with it.\"",
           sset('st_flow'), i=ALL(F('aphidsGone'), NF('st_flow'))))
 
@@ -191,15 +189,16 @@ K.rules('cellar', 'deepdoor', 'open',
 K.rules('cellar', 'deepdoor', 'look',
         R("Scratched over the low door, so small you have to put your face to it: \"There is no me, there is no you, what are we to do, but see right through?\"",
           sset('st_through'), i=ALL({"act": 4}, F('st_force'), NF('st_through'))))
-OPEN_MIND = ALL({"act": 4}, NF('deepOpen'), {"gripGone": "take"}, {"gripGone": "use"}, ANY({"gripGone": "open"}, {"gripGhost": "open"}))
+# the door opens for an empty mind: while Take or Use is still held, it waits (the old empty-hands path opens it once they loosen)
+OPEN_MIND = ALL({"act": 4}, NF('deepOpen'), {"gripGone": ["take", "use"]})
 for verb in ('soften', 'stay'):
     K.rules('cellar', 'deepdoor', verb,
             R("Nothing in you is reaching for anything. You rest a palm on the wood. It was never shut.", sset('deepOpen'), evo(5), i=OPEN_MIND),
-            R("Your hands are empty. Your mind isn't: TAKE, USE, OPEN, still in it, still reaching. The door waits.",
-              sset('st_doorTold'), i=ALL({"act": 4}, NF('deepOpen'), NF('st_doorTold'), {"gripHeld": "take"})))
-K.rules('kitchen', 'myc_print', 'look',
-        R("The threads branch like the river delta. Like Amiya's map. Like the lines in your own palm. One drawing, three sizes.",
-          sset('st_palm'), i=ALL(F('myc_done'), NF('st_palm'))))
+            R("Your mind is still full: TAKE, USE, still in it, still reaching. The door waits.",
+              sset('st_doorTold'), i=ALL({"act": 4}, NF('deepOpen'), ANY({"gripHeld": "take"}, {"gripHeld": "use"}))))
+K.event({"id": "st_palm", "room": "kitchen", "if": ALL(F('myc_done'), NF('st_palm')),
+         "text": "The spore print is still on the table. The threads branch like the river delta. Like Amiya's map. Like the lines in your own palm. One drawing, three sizes.",
+         "do": [sset('st_palm')]})
 K.rules('kitchen', 'table', 'look',
         R("The high chair. The sanding goes one leg further than it did. Fresh pale dust on the floor under it.",
           sset('st_chair'), i=ALL(F('crayon_done'), NF('st_chair'))))
@@ -283,20 +282,20 @@ for rid, hid, name, verb, rect, look, stay in HIDDEN:
 # ---------------- The Grip, as content (the engine is js; these refine grip.py's defaults)
 GRIP = [
     # The End of Your Best Friend, book5.txt 1151-1152
-    {"verb": "take", "loosen": F('goatAsked'),
+    {"verb": "take", "loosen": ALL(F('winterFireLaid'), ANY(F('goatAsked'), {"act": 5})),
      "ghostText": "TAKE goes faint on your list. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
-     "goneText": "In Amiya's capitals, where TAKE used to be: YOU DONT NEED THAT ONE ANYMORE."},
-    {"verb": "use", "loosen": F('loopClosed'), "ghostText": "USE goes faint. The loop runs on its own now.", "goneText": "USE is gone. Things are already being used, by each other."},
+     "goneText": "Take is gone. Whatever you need is already here."},
+    {"verb": "use", "loosen": ALL(F('winterFireLaid'), ANY(F('loopClosed'), {"act": 4})), "ghostText": "USE goes faint. The loop runs on its own now.", "goneText": "USE is gone. Things are already being used, by each other."},
     {"verb": "clock", "loosen": F('nightVigil'), "ghostText": "The clock goes faint. You stopped counting somewhere in the night.", "goneText": "No clock. Just morning, and then the next one."},
-    {"verb": "make", "loosen": ANY({"pzDone": "drypile"}, {"act": 3}), "ghostText": "MAKE goes faint. The pile made itself.", "goneText": "MAKE is gone. Things grow."},
-    {"verb": "open", "loosen": ANY({"act": 4}, F('st_force')), "ghostText": "OPEN goes faint. Doors have stopped looking like problems.", "goneText": "OPEN is gone. Nothing here is shut."},
+    {"verb": "make", "loosen": F('winterFireLaid'), "ghostText": "MAKE goes faint. The winter fire is laid. The pile made itself.", "goneText": "MAKE is gone. Things grow."},
+    {"verb": "open", "loosen": ANY(F('deepOpen'), {"act": 5}), "ghostText": "OPEN goes faint. Doors have stopped looking like problems.", "goneText": "OPEN is gone. Nothing here is shut."},
     {"verb": "close", "loosen": ANY(F('deepOpen'), {"act": 5}), "ghostText": "CLOSE goes faint.", "goneText": "CLOSE is gone. You leave things the way they are."},
     {"verb": "look", "loosen": F('noticedFine'), "ghostText": "LOOK becomes SEE.", "goneText": "You don't look at things anymore. You see them."},
 ]
 cfg['grip'] = GRIP
 cfg['verbsGrow'] = [{"verb": "listen", "when": {"act": 2}}, {"verb": "stay", "when": {"act": 2}}, {"verb": "ask", "when": {"act": 2}},
                     {"verb": "soften", "when": {"act": 3}}, {"verb": "release", "when": {"act": 3}},
-                    {"verb": "be", "when": ANY({"verbsLeft": ["<=", 3]}, ALL({"act": 5}, {"seen": "circle"}))}]
+                    {"verb": "be", "when": ALL({"act": 5}, {"room": "circle"})}]
 cfg['patterns'] = [
     {"id": "pt_ask", "glyph": "hand", "title": "Ask. Don't take.", "when": F('goatAsked')},
     {"id": "pt_crows", "glyph": "hand", "title": "What's given, unasked", "when": F('crowsFed')},

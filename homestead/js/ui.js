@@ -53,11 +53,11 @@ function nightShapes(r, lv) {
    the year, crayon starts appearing on things that haven't happened yet. */
 const MAP = {
   gate: [50, 92, 'gate', '#c8873a'], trailhead: [37, 97, 'road', '#b8a070'], street: [20, 97, 'town', '#8a8aa0'], apartment: [9, 93, 'town', '#8a8aa0'],
-  land: [52, 79, 'field', '#9ab04a'], kitchen: [46, 61, 'house', '#d08a3a'], pantry: [36, 55, 'jar', '#c89a4a'], herbs: [57, 54, 'leaf', '#6aa04a'],
-  craft: [35, 64, 'spool', '#b06aa0'], icebox: [57, 64, 'box', '#8ab0c8'], cellar: [46, 71, 'door', '#8a6a4a'], calendar: [46, 49, 'sun', '#e0b040'],
+  land: [52, 79, 'field', '#9ab04a'], kitchen: [46, 62, 'house', '#d08a3a'], frontroom: [46, 54, 'seat', '#c87a4a'], amiya: [39, 48, 'bed', '#e05aa0'], bedroom: [53, 48, 'bed', '#8a6ab0'], pantry: [35, 56, 'jar', '#c89a4a'], herbs: [58, 56, 'leaf', '#6aa04a'],
+  craft: [35, 65, 'spool', '#b06aa0'], icebox: [58, 65, 'box', '#8ab0c8'], cellar: [46, 72, 'door', '#8a6a4a'], calendar: [46, 44, 'sun', '#e0b040'],
   underhill: [37, 74, 'cave', '#c86a3a'], barn: [70, 60, 'barn', '#c0402a'], dairy: [80, 53, 'pail', '#e8e0d0'], butchery: [81, 64, 'knife', '#a05040'],
   garden: [28, 79, 'sprout', '#4a9a3a'], compost: [22, 68, 'pile', '#7a5a2a'], orchard: [72, 82, 'apple', '#d0402a'], fire: [17, 86, 'flame', '#f07a20'],
-  river: [8, 92, 'wave', '#3a8ac8'], hills: [62, 22, 'peak', '#6a8a4a'], range: [88, 76, 'target', '#d04a3a'], build: [60, 44, 'wall', '#b08060'], circle: [50, 36, 'ring', '#e8c040'],
+  river: [8, 92, 'wave', '#3a8ac8'], hills: [62, 22, 'peak', '#6a8a4a'], range: [88, 76, 'target', '#d04a3a'], build: [65, 42, 'wall', '#b08060'], circle: [50, 32, 'ring', '#e8c040'],
 };
 function mapIcon(kind, x, y, fill, ink) {
   const f = fill || 'none', st = `stroke="${ink}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
@@ -71,6 +71,8 @@ function mapIcon(kind, x, y, fill, ink) {
     jar: `<rect x="${x - 3}" y="${y - 4}" width="6" height="8" rx="1.5" fill="${f}" ${st}/>`, leaf: `<path d="M${x - 4} ${y + 4} q0 -9 8 -8 q1 8 -8 8 z" fill="${f}" ${st}/>`,
     spool: `<circle cx="${x}" cy="${y}" r="4" fill="${f}" ${st}/>`, box: `<rect x="${x - 4}" y="${y - 5}" width="8" height="10" rx="1" fill="${f}" ${st}/>`,
     door: `<path d="M${x - 4} ${y + 4} v-6 q4 -5 8 0 v6 z" fill="${f}" ${st}/>`, sun: `<circle cx="${x}" cy="${y}" r="3.5" fill="${f}" ${st}/><path d="M${x} ${y - 7} v2 M${x} ${y + 5} v2 M${x - 7} ${y} h2 M${x + 5} ${y} h2" ${st}/>`,
+    seat: `<path d="M${x - 6} ${y + 4} v-5 h12 v5 M${x - 6} ${y - 1} v-5 h2 v5 M${x - 6} ${y - 2} h12" fill="${f}" ${st}/>`,
+    bed: `<path d="M${x - 7} ${y + 4} v-8 M${x - 7} ${y} h14 v4 M${x - 7} ${y - 2} h5 v2" fill="${f}" ${st}/>`,
     cave: `<path d="M${x - 7} ${y + 4} q7 -14 14 0 z" fill="${f}" ${st}/>`, pail: `<path d="M${x - 4} ${y - 3} h8 l-1 7 h-6 z" fill="${f}" ${st}/><path d="M${x - 4} ${y - 3} q4 -5 8 0" ${st} fill="none"/>`,
     knife: `<path d="M${x - 5} ${y + 3} l8 -8 l2 2 l-8 8 z" fill="${f}" ${st}/>`, sprout: `<path d="M${x} ${y + 4} v-6 M${x} ${y - 1} q-5 -1 -5 -5 q5 0 5 5 q5 -1 5 -5 q-5 0 -5 5" fill="${f}" ${st}/>`,
     pile: `<path d="M${x - 7} ${y + 4} q7 -12 14 0 z" fill="${f}" ${st}/>`, apple: `<circle cx="${x - 3}" cy="${y}" r="3" fill="${f}" ${st}/><circle cx="${x + 3}" cy="${y + 1}" r="3" fill="${f}" ${st}/><path d="M${x} ${y - 6} v3" ${st}/>`,
@@ -288,7 +290,11 @@ function render() {
   if (url) img.src = url;
   img.alt = r.name;
   const marks = MARKS.on ? hotspots(r).map((h) => { const [x, y, w, hh] = h.rect; return `<button class="hs mk" data-id="${h.id}" style="left:${((x + w / 2) / 15.36).toFixed(2)}%;top:${((y + hh / 2) / 10.24).toFixed(2)}%;--dl:${((x * 7 + y * 3) % 50) / 10}s" tabindex="-1" aria-hidden="true"><i></i><span>${esc(fill(h.name))}</span></button>`; }).join('') : '';
-  $('#hotlayer').innerHTML = hs + marks;
+  // just noticed: the spot glows for a moment, then keeps a small spark until you touch it
+  const fr = ((G.S.fresh || {})[r.id]) || [];
+  const glow = hotspots(r).filter((h) => fr.includes(h.id)).map((h) => { const [x, y, w, hh] = h.rect; const now = (G.ui.noticed || []).includes(h.id);
+    return `<i class="nmark${now ? ' now' : ''}" aria-hidden="true" style="left:${(x / 15.36).toFixed(2)}%;top:${(y / 10.24).toFixed(2)}%;width:${(w / 15.36).toFixed(2)}%;height:${(hh / 10.24).toFixed(2)}%"></i>`; }).join('');
+  $('#hotlayer').innerHTML = hs + marks + glow;
   lifeLayer(r);
   sceneCard(r);
   game.classList.toggle('micro', !!r.micro);

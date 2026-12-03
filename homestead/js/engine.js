@@ -517,10 +517,40 @@ function noticeMore() {
   const rev = (G.S.rev = G.S.rev || {}); if (!rev[r.id]) return;
   const next = paceOrder(r, all.filter((h) => !rev[r.id].includes(h.id))).slice(0, 1);
   if (!next.length) return;
+  const seenNow = hotspots(r).filter((h) => h.id !== PILE_ID);
   next.forEach((h) => rev[r.id].push(h.id));
-  const names = next.map((h) => ref(h.name));
-  say(`<span class="notice">You notice ${names.join(' and ')}.</span>`);
-  G.ui.noticed = next.map((h) => h.id);
+  const h = next[0];
+  say(`<span class="notice">${whereIs(h, seenNow, r)} you notice ${ref(h.name)}.</span>`);
+  G.ui.noticed = next.map((x) => x.id);
+  const fr = (G.S.fresh = G.S.fresh || {}); fr[r.id] = (fr[r.id] || []).filter((id) => id !== h.id).concat([h.id]);
+}
+/* Where a newly noticed thing is, said the way you'd point it out: next to something you can
+   already see, or, if nothing is near, by where it sits in the scene. */
+const INDOOR = ['kitchen', 'frontroom', 'amiya', 'bedroom', 'pantry', 'cellar', 'dairy', 'craft', 'herbs', 'calendar', 'apartment', 'barn', 'butchery', 'icebox', 'underhill'];
+function whereIs(h, visible, r = room()) {
+  const [x, y, w, hh] = h.rect; const cx = x + w / 2, cy = y + hh / 2;
+  let best = null, bd = Infinity;
+  visible.forEach((o) => {
+    if (o.id === h.id || !o.rect) return;
+    const [ox, oy, ow, oh] = o.rect;
+    if (ow * oh > 1536 * 1024 * 0.3) return; // a whole sky or field is no landmark
+    const dx = Math.max(ox - (x + w), x - (ox + ow), 0), dy = Math.max(oy - (y + hh), y - (oy + oh), 0);
+    const d = Math.hypot(dx, dy) + Math.hypot(cx - (ox + ow / 2), cy - (oy + oh / 2)) * 0.15;
+    if (d < bd) { bd = d; best = o; }
+  });
+  const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  if (best && bd < 360) {
+    const [ox, oy, ow, oh] = best.rect; const n = ref(best.name);
+    const xOver = Math.min(x + w, ox + ow) - Math.max(x, ox), yOver = Math.min(y + hh, oy + oh) - Math.max(y, oy);
+    if (xOver > 0 && yOver > 0) return cap(cy < oy + oh * 0.35 ? `on top of ${n},` : `by ${n},`);
+    if (xOver > Math.min(w, ow) * 0.3) return cap(cy < oy ? `above ${n},` : `below ${n},`);
+    if (yOver > 0 || Math.abs(cy - (oy + oh / 2)) < 160) return cap(bd < 90 ? `right beside ${n},` : `${cx < ox ? 'to the left of' : 'to the right of'} ${n},`);
+    return cap(`${cy < oy ? 'up' : 'down'} and ${cx < ox ? 'to the left of' : 'to the right of'} ${n},`);
+  }
+  const inside = INDOOR.includes(r.id);
+  const side = cx < 512 ? 'on the left' : cx > 1024 ? 'on the right' : 'in the middle';
+  const lvl = cy < 340 ? (inside ? 'High up' : 'Up') : cy > 760 ? (inside ? 'Down on the floor' : 'Down low') : (inside ? 'Over' : 'Off');
+  return `${lvl} ${side},`;
 }
 // a hotspot that is itself the thing you take (the ember pot) isn't still in the scene while you carry it
 function carriedAway(h) {
@@ -640,10 +670,10 @@ function offerOutside(stopping) {
   if (due) { (G.S.outside = G.S.outside || {})[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id, stopping: !!stopping }; }
   else G.ui.overlay = { kind: 'outside', id: 'break', stopping: !!stopping };
 }
-function begin() { G.out = []; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
+function begin() { G.out = []; G.ui.noticed = null; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
-  if (['kitchen', 'pantry', 'cellar', 'herbs', 'craft', 'calendar', 'dairy', 'barn', 'butchery', 'icebox', 'apartment', 'underhill'].includes(G.S.room)) return false; // never indoors
+  if (INDOOR.includes(G.S.room)) return false; // never indoors
   const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
   if (!rule || !['water_bucket', 'spring_water'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
   fire(o); return true;
@@ -754,7 +784,7 @@ function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) 
 /* Let time pass: for things that take days (a drying pot, a curing squash, bees at dusk). */
 function waitAWhile() {
   begin(); advance(1);
-  const inside = ['kitchen', 'pantry', 'cellar', 'dairy', 'craft', 'herbs', 'calendar', 'apartment', 'barn', 'butchery', 'icebox'].includes(G.S.room);
+  const inside = INDOOR.includes(G.S.room);
   say(`<span class="dim">You let the day go by, doing small things. ${inside ? 'Light moves across the floor.' : 'Shadows move across the ground.'}</span>`);
   finish();
 }
@@ -780,9 +810,10 @@ function finish() {
 }
 
 function actHotspot(id) {
-  G.paceTick = true;
+  G.paceTick = ['look', 'listen', 'stay'].includes(G.ui.verb) && !G.ui.sel; // looking around shows you more; taking and using don't
   const h = hotspots().find((x) => x.id === id);
   if (!h) return;
+  const fr = G.S.fresh && G.S.fresh[G.S.room]; if (fr && fr.includes(id)) fr.splice(fr.indexOf(id), 1);
   if (G.ui.verb === 'go') return goVia(h);
   begin();
   if (id === PILE_ID) {
@@ -830,7 +861,7 @@ function goVia(h) {
   finish();
 }
 function actItem(id) {
-  begin(); G.paceTick = true;
+  begin(); G.paceTick = false;
   if (G.ui.verb !== 'take' || (G.ui.confirmDrop && G.ui.confirmDrop !== id)) G.ui.confirmDrop = null;
   const verb = G.ui.verb;
   const it = item(id);
@@ -958,6 +989,7 @@ function actExit(to) {
   if (e.text) say(e.text);
   run(e.do);
   enter(to);
+  G.paceTick = (G.S.seen[to] || 0) > 1; // coming back to a place, you see a little more of it
   advance(e.time !== undefined ? e.time : (room().micro || (G.C.rooms[to] && G.C.rooms[to].micro) ? 0 : cfg().travelTime));
   finish();
 }

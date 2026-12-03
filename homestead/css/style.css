@@ -698,6 +698,18 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .quest-more { margin: 8px 0; }
 /* "You notice…": a place showing itself a little at a time */
 #text .notice { font-style: italic; color: var(--ochre, #b9832f); }
+/* where it is: the newly noticed thing glows, then keeps a small spark until you touch it */
+#hotlayer .nmark { position: absolute; pointer-events: none; border-radius: 18px; box-sizing: border-box; z-index: 1;
+  animation: nfaint 4.5s ease-in-out infinite; }
+#hotlayer .nmark::after { content: '\2726'; position: absolute; right: -8px; top: -14px; font-size: 18px; line-height: 1; color: #fff1c4;
+  text-shadow: 0 0 6px rgba(255, 214, 120, .95), 0 0 2px rgba(60, 40, 10, .8); animation: nspark 3.2s ease-in-out infinite; }
+#hotlayer .nmark.now { animation: npulse 1.3s ease-out 3, nfaint 4.5s ease-in-out 3.9s infinite; }
+@keyframes npulse { 0% { box-shadow: 0 0 0 0 rgba(255, 228, 150, .95), inset 0 0 34px rgba(255, 238, 186, .6); }
+  100% { box-shadow: 0 0 0 28px rgba(255, 228, 150, 0), inset 0 0 16px rgba(255, 238, 186, .25); } }
+@keyframes nfaint { 0%, 100% { box-shadow: inset 0 0 12px rgba(255, 238, 186, .22); } 50% { box-shadow: inset 0 0 22px rgba(255, 238, 186, .4); } }
+@keyframes nspark { 0%, 100% { opacity: .55; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+#game.asking #hotlayer .nmark { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { #hotlayer .nmark, #hotlayer .nmark::after { animation: none; box-shadow: inset 0 0 18px rgba(255, 238, 186, .35); } }
 /* the end: white light */
 #overlay .whiteout { position: fixed; inset: 0; z-index: 80; background: #fffdf6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; animation: wfade 4s ease forwards; }
 #overlay .whiteout p { font-family: var(--font-display, serif); font-size: clamp(18px, 2.6vw, 28px); color: #8a7a5a; max-width: 30ch; margin: 0; opacity: 0; animation: wline 3.2s ease var(--d) forwards; }

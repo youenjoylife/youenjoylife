@@ -806,6 +806,178 @@
         }
       },
       "tag": "chains_e"
+    },
+    {
+      "if": {
+        "flag": "visitNow"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 250,
+          "y": 1000,
+          "s": 0.9,
+          "seed": 61,
+          "skin": "#b98458",
+          "coat": "#4a6a8a",
+          "pants": "#3a3a48",
+          "hairStyle": "long",
+          "hair": "#c8c4bc"
+        },
+        {
+          "brush": "person",
+          "x": 345.0,
+          "y": 1004,
+          "s": 0.82,
+          "seed": 62,
+          "skin": "#b07a50",
+          "coat": "#8a3a32",
+          "pants": "#2e3440",
+          "hair": "#1e1610",
+          "flip": true
+        }
+      ],
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1191,
+        400,
+        8,
+        8
+      ],
+      "fill": "#4a1a24",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1205,
+        394,
+        8,
+        8
+      ],
+      "fill": "#5a1e2a",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1218,
+        399,
+        8,
+        8
+      ],
+      "fill": "#3e1620",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1199,
+        407,
+        8,
+        8
+      ],
+      "fill": "#62222e",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1213,
+        408,
+        8,
+        8
+      ],
+      "fill": "#4a1a24",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1225,
+        406,
+        8,
+        8
+      ],
+      "fill": "#5a1e2a",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
+    },
+    {
+      "ellipse": [
+        1185,
+        408,
+        8,
+        8
+      ],
+      "fill": "#3e1620",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "tag": "visit"
     }
   ],
   "hotspots": [
@@ -1505,6 +1677,44 @@
         ]
       },
       "tag": "chains_e"
+    },
+    {
+      "id": "chokecherries",
+      "name": "Chokecherries on the Gatepost",
+      "rect": [
+        1155,
+        372,
+        100,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "tookChokecherries"
+          }
+        ]
+      },
+      "actions": {
+        "look": "A handful of chokecherries on the gatepost, where Eli left them. The birds haven't found them yet.",
+        "take": [
+          {
+            "text": "You cup them in your hand. Still warm from the post.",
+            "do": [
+              {
+                "give": "chokecherries"
+              },
+              {
+                "set": "tookChokecherries"
+              }
+            ]
+          }
+        ],
+        "listen": "A jay somewhere, deciding about the chokecherries."
+      },
+      "tag": "visit"
     }
   ],
   "exits": [

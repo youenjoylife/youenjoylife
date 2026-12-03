@@ -2726,70 +2726,6 @@
         },
         {
           "inc": "voices"
-        },
-        {
-          "choice": {
-            "prompt": "Hiding from the world, or hiding the world from a child. What do you make of it?",
-            "options": [
-              {
-                "text": "They were protecting her. Anyone would.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, the mail carrier",
-                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
-                          "stance": "trust",
-                          "you": "They were protecting her. Anyone would."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Cutting off the news is how people disappear from the world.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, the mail carrier",
-                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
-                          "stance": "doubt",
-                          "you": "Cutting off the news is how people disappear from the world."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Maybe both. Maybe it depends on the day.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, the mail carrier",
-                          "held": "They were hiding the world from a little girl for a while, and she didn't blame them.",
-                          "stance": "open",
-                          "you": "Maybe both. Maybe it depends on the day."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ]
     },
@@ -2814,70 +2750,6 @@
         },
         {
           "inc": "voices"
-        },
-        {
-          "choice": {
-            "prompt": "\"Not weird. Just early.\" What do you make of it?",
-            "options": [
-              {
-                "text": "A child saw them more clearly than the grown-ups did.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Sky, Amiya's friend",
-                          "held": "They weren't weird, just early.",
-                          "stance": "trust",
-                          "you": "A child saw them more clearly than the grown-ups did."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Kids will believe anything that comes with a cat.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Sky, Amiya's friend",
-                          "held": "They weren't weird, just early.",
-                          "stance": "doubt",
-                          "you": "Kids will believe anything that comes with a cat."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Weird and early might be the same thing.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Sky, Amiya's friend",
-                          "held": "They weren't weird, just early.",
-                          "stance": "open",
-                          "you": "Weird and early might be the same thing."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ]
     },
@@ -2904,70 +2776,6 @@
         },
         {
           "inc": "voices"
-        },
-        {
-          "choice": {
-            "prompt": "Unpermitted, unlicensed, unanswered. What do you make of it?",
-            "options": [
-              {
-                "text": "They built what worked and invited the inspector up for the jar test. That's honest.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The county office",
-                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
-                          "stance": "trust",
-                          "you": "They built what worked and invited the inspector up for the jar test. That's honest."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Rules exist for reasons. Ignoring three notices isn't nothing.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The county office",
-                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
-                          "stance": "doubt",
-                          "you": "Rules exist for reasons. Ignoring three notices isn't nothing."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "The county saw paperwork. The family saw a home. Both are real.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The county office",
-                          "held": "Unpermitted structures and an unlicensed school, three notices unanswered.",
-                          "stance": "open",
-                          "you": "The county saw paperwork. The family saw a home. Both are real."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ]
     },
@@ -2997,77 +2805,7 @@
           "inc": "voices"
         },
         {
-          "choice": {
-            "prompt": "Faith or foolishness. What do you make of it?",
-            "options": [
-              {
-                "text": "Faith. They'd prepared for exactly this.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Hal, the neighbor",
-                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
-                          "stance": "trust",
-                          "you": "Faith. They'd prepared for exactly this."
-                        }
-                      },
-                      {
-                        "unset": "echo_hal"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Foolishness. Staying up here with a child was a gamble.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Hal, the neighbor",
-                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
-                          "stance": "doubt",
-                          "you": "Foolishness. Staying up here with a child was a gamble."
-                        }
-                      },
-                      {
-                        "unset": "echo_hal"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "From the outside, faith and foolishness look the same.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Hal, the neighbor",
-                          "held": "Faith or foolishness, and seventy years hadn't taught him the difference.",
-                          "stance": "open",
-                          "you": "From the outside, faith and foolishness look the same."
-                        }
-                      },
-                      {
-                        "unset": "echo_hal"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "unset": "echo_hal"
         }
       ]
     },
@@ -3097,77 +2835,7 @@
           "inc": "voices"
         },
         {
-          "choice": {
-            "prompt": "\"A cult of compost, maybe.\" What do you make of it?",
-            "options": [
-              {
-                "text": "Nobody kept Wren there. That's not a cult; that's a home.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Wren, who stayed one summer",
-                          "held": "A cult of compost, maybe. Nobody made them stay.",
-                          "stance": "trust",
-                          "you": "Nobody kept Wren there. That's not a cult; that's a home."
-                        }
-                      },
-                      {
-                        "unset": "echo_wren"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Someone who talks for hours about the land speaking can pull people in.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Wren, who stayed one summer",
-                          "held": "A cult of compost, maybe. Nobody made them stay.",
-                          "stance": "doubt",
-                          "you": "Someone who talks for hours about the land speaking can pull people in."
-                        }
-                      },
-                      {
-                        "unset": "echo_wren"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "It was both, the way most families are.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Wren, who stayed one summer",
-                          "held": "A cult of compost, maybe. Nobody made them stay.",
-                          "stance": "open",
-                          "you": "It was both, the way most families are."
-                        }
-                      },
-                      {
-                        "unset": "echo_wren"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "unset": "echo_wren"
         }
       ]
     },
@@ -3194,70 +2862,6 @@
         },
         {
           "inc": "voices"
-        },
-        {
-          "choice": {
-            "prompt": "\"What if the answer isn't in you?\" What do you make of it?",
-            "options": [
-              {
-                "text": "They were honest that they didn't have his answers. That's rare.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The unsigned letter",
-                          "held": "Quietly dangerous: telling people the answer is in them.",
-                          "stance": "trust",
-                          "you": "They were honest that they didn't have his answers. That's rare."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "They have a point. \"The answer is in you\" can be a way to dodge responsibility.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The unsigned letter",
-                          "held": "Quietly dangerous: telling people the answer is in them.",
-                          "stance": "doubt",
-                          "you": "They have a point. \"The answer is in you\" can be a way to dodge responsibility."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Some people need a shovel. Some need a map. Both are fair.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "The unsigned letter",
-                          "held": "Quietly dangerous: telling people the answer is in them.",
-                          "stance": "open",
-                          "you": "Some people need a shovel. Some need a map. Both are fair."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ]
     },
@@ -3287,77 +2891,7 @@
           "inc": "voices"
         },
         {
-          "choice": {
-            "prompt": "\"Listen to the person who wants to stay.\" What do you make of it?",
-            "options": [
-              {
-                "text": "The family stayed when it was hard. Maybe that's the whole thing.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Walt, who farmed here before",
-                          "held": "Listen to the person who wants to stay.",
-                          "stance": "trust",
-                          "you": "The family stayed when it was hard. Maybe that's the whole thing."
-                        }
-                      },
-                      {
-                        "unset": "echo_walt"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Staying isn't always wise. Walt might have saved his family by leaving.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Walt, who farmed here before",
-                          "held": "Listen to the person who wants to stay.",
-                          "stance": "doubt",
-                          "you": "Staying isn't always wise. Walt might have saved his family by leaving."
-                        }
-                      },
-                      {
-                        "unset": "echo_walt"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Everyone who's lived here has had to answer that for themselves.",
-                "echo": true,
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Walt, who farmed here before",
-                          "held": "Listen to the person who wants to stay.",
-                          "stance": "open",
-                          "you": "Everyone who's lived here has had to answer that for themselves."
-                        }
-                      },
-                      {
-                        "unset": "echo_walt"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "unset": "echo_walt"
         }
       ]
     },
@@ -4173,9 +3707,6 @@
         },
         {
           "mark": "stagDay"
-        },
-        {
-          "pause": "life"
         },
         {
           "choice": {
@@ -5134,7 +4665,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The land will show you more as you learn it. When the pail is full, you turn the does out to pasture. They trot off, complaining the whole way.",
+      "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. When the pail is full you turn the does out to pasture. They trot off, complaining the whole way.",
       "do": [
         {
           "set": "barnAwake"
@@ -6627,52 +6158,6 @@
       ]
     },
     {
-      "id": "vision_asking",
-      "room": "barn",
-      "if": {
-        "flag": "goatAsked"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "asking"
-        }
-      ]
-    },
-    {
-      "id": "vision_kingdom",
-      "room": "micro_compost",
-      "if": {
-        "any": [
-          {
-            "seen": "micro_compost"
-          },
-          {
-            "flag": "microCompostDone"
-          }
-        ]
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "kingdom"
-        }
-      ]
-    },
-    {
-      "id": "vision_hail",
-      "room": "garden",
-      "if": {
-        "flag": "hailDone"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "hail"
-        }
-      ]
-    },
-    {
       "id": "vision_taking",
       "if": {
         "any": [
@@ -6691,19 +6176,6 @@
       "do": [
         {
           "vision": "taking"
-        }
-      ]
-    },
-    {
-      "id": "vision_coyote",
-      "room": "land",
-      "if": {
-        "flag": "coyoteKin"
-      },
-      "tag": "visions",
-      "do": [
-        {
-          "vision": "coyote"
         }
       ]
     },
@@ -7673,6 +7145,137 @@
       ],
       "text": "Someone's in the barn: a tall man in a wide-brimmed hat, filling the trough as if he's done it a thousand times. \"Trevor,\" he says, not stopping. \"I was the first apprentice up here. I come by to check on the animals.\" Juniper already has her chin on his arm.",
       "tag": "deepen"
+    },
+    {
+      "id": "visitArrives",
+      "if": {
+        "all": [
+          {
+            "phaseIs": [
+              "Late Summer",
+              "Early Fall"
+            ]
+          },
+          {
+            "room": [
+              "gate",
+              "land"
+            ]
+          },
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "notFlag": "visitDone"
+          }
+        ]
+      },
+      "text": "A dusty pickup idles at the gate. An older woman in a denim jacket climbs down slowly, and a teenage boy comes around to take her arm. \"Don't mind us,\" she says. \"I'm Ruth. This is my grandson, Eli. My grandmother's people camped along this creek, a long time before there was a road. I wanted him to see it.\"",
+      "do": [
+        {
+          "set": "visitNow"
+        },
+        {
+          "choice": {
+            "prompt": "Ruth looks past you, up at the hills. What do you do?",
+            "options": [
+              {
+                "text": "Walk with them.",
+                "then": [
+                  {
+                    "text": "You go down toward the creek together. Ruth takes her time, and so do you. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
+                    "do": [
+                      {
+                        "set": "visitDone"
+                      },
+                      {
+                        "unset": "visitNow"
+                      },
+                      {
+                        "mark": "visitAt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Offer them water from the spring.",
+                "then": [
+                  {
+                    "text": "Eli drinks two cups and fills a jar. \"Tastes like rock,\" he says. Ruth laughs. \"That's how you know it's good.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
+                    "do": [
+                      {
+                        "set": "visitDone"
+                      },
+                      {
+                        "unset": "visitNow"
+                      },
+                      {
+                        "mark": "visitAt"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Send them home with something you grew.",
+                "then": [
+                  {
+                    "text": "You fill a bag. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
+                    "do": [
+                      {
+                        "set": "visitDone"
+                      },
+                      {
+                        "unset": "visitNow"
+                      },
+                      {
+                        "mark": "visitAt"
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "hasAny": [
+                    "tomatoes",
+                    "squash",
+                    "bread",
+                    "eggs",
+                    "potatoes",
+                    "cured_potatoes",
+                    "onions",
+                    "cured_onions",
+                    "cabbage",
+                    "apples",
+                    "cheese",
+                    "butter"
+                  ]
+                }
+              },
+              {
+                "text": "Let them be.",
+                "then": [
+                  {
+                    "text": "You nod and go back to your work. A while later you look up. They're down by the creek, and Ruth is waving you over. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
+                    "do": [
+                      {
+                        "set": "visitDone"
+                      },
+                      {
+                        "unset": "visitNow"
+                      },
+                      {
+                        "mark": "visitAt"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "visit"
     }
   ],
   "verbs": [
@@ -14334,35 +13937,20 @@
   },
   "glimmers": {
     "1": [
-      "Your hands are learning faster than you are.",
-      "For a moment the work does itself, and you just watch.",
       "You catch yourself humming something you don't know."
     ],
     "2": [
-      "For a second you forget whose hands these are.",
-      "The goat breathes out as you breathe in. It feels arranged.",
-      "You meant to think about the problem. Instead you just knew.",
-      "Someone is doing this. You're less sure it's you."
+      "The goat breathes out as you breathe in."
     ],
     "3": [
-      "The pile breathes. So do you. For a moment it's the same breath.",
-      "You look up from the work and the whole hill is paying attention.",
-      "Where does the fork end and the arm begin? You check. Twice.",
-      "Somewhere in the middle of the task, you went missing. Nobody minded."
+      "Where does the fork end and the arm begin? You check. Twice."
     ],
     "4": [
-      "You look for the edge of yourself and can't quite find it.",
-      "The thought 'I did that' arrives late, like a guest who missed dinner.",
-      "Everything you touch is touching back.",
-      "You're not alone up here. You're not sure you were ever only one."
+      "The thought 'I did that' arrives late, like a guest who missed dinner."
     ],
-    "5": [
-      "Nobody is doing this. It is being done.",
-      "The hands, the bread, the hill, the one watching: the same thing, wearing different clothes.",
-      "You were never the one carrying it."
-    ]
+    "5": []
   },
-  "glimmerEvery": 3,
+  "glimmerEvery": 6,
   "puzzles": [
     {
       "id": "drypile",

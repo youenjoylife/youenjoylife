@@ -908,12 +908,12 @@
                         "act": 4
                       }
                     },
-                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck.",
                     "do": [
                       {
                         "rules": [
                           {
-                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                            "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                             "do": [
                               {
                                 "swap": [
@@ -958,7 +958,7 @@
                               "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                               "then": [
                                 {
-                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                                   "do": [
                                     {
                                       "swap": [
@@ -1307,12 +1307,12 @@
                 "act": 4
               }
             },
-            "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+            "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck.",
             "do": [
               {
                 "rules": [
                   {
-                    "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                    "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                     "do": [
                       {
                         "swap": [
@@ -1357,7 +1357,7 @@
                       "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                          "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                           "do": [
                             {
                               "swap": [
@@ -1561,12 +1561,12 @@
                         "act": 4
                       }
                     },
-                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck. Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                    "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck.",
                     "do": [
                       {
                         "rules": [
                           {
-                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                            "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                             "do": [
                               {
                                 "swap": [
@@ -1611,7 +1611,7 @@
                               "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                               "then": [
                                 {
-                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
+                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
                                   "do": [
                                     {
                                       "swap": [
@@ -2331,9 +2331,6 @@
           {
             "text": "",
             "do": [
-              {
-                "pause": "life"
-              },
               {
                 "choice": {
                   "prompt": "Is it time?",

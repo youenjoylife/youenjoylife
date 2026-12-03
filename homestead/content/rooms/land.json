@@ -1252,6 +1252,38 @@
         "notFlag": "gateOpen"
       },
       "tag": "fixes2"
+    },
+    {
+      "if": {
+        "flag": "visitNow"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 570,
+          "y": 1005,
+          "s": 0.9,
+          "seed": 61,
+          "skin": "#b98458",
+          "coat": "#4a6a8a",
+          "pants": "#3a3a48",
+          "hairStyle": "long",
+          "hair": "#c8c4bc"
+        },
+        {
+          "brush": "person",
+          "x": 665.0,
+          "y": 1009,
+          "s": 0.82,
+          "seed": 62,
+          "skin": "#b07a50",
+          "coat": "#8a3a32",
+          "pants": "#2e3440",
+          "hair": "#1e1610",
+          "flip": true
+        }
+      ],
+      "tag": "visit"
     }
   ],
   "hotspots": [
@@ -1571,7 +1603,7 @@
                 }
               ]
             },
-            "text": "Water comes down the ditch in a bright rush and fans across the pasture. Past your fence it goes on, to fields that aren't yours, to the river again, to the sea, to rain on this hill. At no point can you point to it and say, that's the river. Every farm along it is you, drinking.",
+            "text": "Water comes down the ditch in a bright rush and fans across the pasture. Past your fence it goes on, to fields that aren't yours, to the river again, to the sea, to rain on this hill. At no point can you point to it and say, that's the river.",
             "do": [
               {
                 "set": [
@@ -1595,7 +1627,7 @@
               },
               {
                 "ripple": {
-                  "text": "You notched the beaver dam and the ditch ran again. Every farm along it is you, drinking.",
+                  "text": "You notched the beaver dam and the ditch ran again.",
                   "thread": "headgate"
                 }
               }
@@ -2593,6 +2625,28 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "visitDone"
+                },
+                {
+                  "notFlag": "deepTimeSeen"
+                }
+              ]
+            },
+            "text": "You sit at the edge of the pasture and let it go quiet. The fence goes first. Then the ditch, the barn, the house. The grass comes up thick and gold, short on the hills, tall in the bottoms. The creek spreads wide and shallow through the willows, three channels, four. A dark line of bison drifts along the far slope, grazing. Down at the foot of the hills, thin smoke from camps, and a dog barking, far off. The year is turning here too. People are getting ready for winter, the way they always have. Then a goat calls, and the fence is back, and the barn. You look at the fence for a long time. It looks very new.",
+            "do": [
+              {
+                "set": "deepTimeSeen"
+              },
+              {
+                "skill": "visit_page"
+              }
+            ],
+            "tag": "visit"
+          },
+          {
+            "if": {
               "flag": "goatsOut"
             },
             "text": "The goats are out, browsing the edges more than the grass."
@@ -2611,8 +2665,54 @@
         ],
         "listen": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitDone"
+                },
+                {
+                  "notFlag": "deepTimeSeen"
+                }
+              ]
+            },
+            "text": "You sit at the edge of the pasture and let it go quiet. The fence goes first. Then the ditch, the barn, the house. The grass comes up thick and gold, short on the hills, tall in the bottoms. The creek spreads wide and shallow through the willows, three channels, four. A dark line of bison drifts along the far slope, grazing. Down at the foot of the hills, thin smoke from camps, and a dog barking, far off. The year is turning here too. People are getting ready for winter, the way they always have. Then a goat calls, and the fence is back, and the barn. You look at the fence for a long time. It looks very new.",
+            "do": [
+              {
+                "set": "deepTimeSeen"
+              },
+              {
+                "skill": "visit_page"
+              }
+            ],
+            "tag": "visit"
+          },
+          {
             "text": "Teeth tearing grass, a steady rip and chew. Somewhere in it a bell that isn't on any goat.",
             "tag": "deepen"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitDone"
+                },
+                {
+                  "notFlag": "deepTimeSeen"
+                }
+              ]
+            },
+            "text": "You sit at the edge of the pasture and let it go quiet. The fence goes first. Then the ditch, the barn, the house. The grass comes up thick and gold, short on the hills, tall in the bottoms. The creek spreads wide and shallow through the willows, three channels, four. A dark line of bison drifts along the far slope, grazing. Down at the foot of the hills, thin smoke from camps, and a dog barking, far off. The year is turning here too. People are getting ready for winter, the way they always have. Then a goat calls, and the fence is back, and the barn. You look at the fence for a long time. It looks very new.",
+            "do": [
+              {
+                "set": "deepTimeSeen"
+              },
+              {
+                "skill": "visit_page"
+              }
+            ],
+            "tag": "visit"
           }
         ]
       },
@@ -2621,6 +2721,9 @@
       ],
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_visit": [
+        "stay"
       ]
     },
     {
@@ -4670,7 +4773,7 @@
             "if": {
               "notFlag": "sun_done"
             },
-            "text": "You sit with your back to the tall stone all night. The cold comes, and the stars wheel over, and you don't sleep. At dawn the sun lifts exactly behind the pale stone on the ridge and pours through the notch, and a line of light runs across the ring, across the field, to the kitchen door. For a moment every ring there ever was is this ring, and everyone who ever sat up waiting is sitting here. What if there is no out there so much as there is an in here?",
+            "text": "You sit with your back to the tall stone all night. At dawn the sun lifts exactly behind the pale stone on the ridge and pours through the notch, and a line of light runs across the ring and the field to the kitchen door. Everyone who ever sat up waiting is sitting here. What if there is no out there so much as there is an in here?",
             "do": [
               {
                 "set": "sun_done"
@@ -6035,7 +6138,7 @@
             ]
           },
           {
-            "text": "You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. Somewhere in the middle of it you stop being the one who is sitting, and there's just the sitting, and the sun moving over all of it. Thank you master Bigu.",
+            "text": "You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. The sun moves over all of it. Thank you master Bigu.",
             "do": [
               {
                 "set": "bigu_done"
@@ -6879,6 +6982,20 @@
     "goats"
   ],
   "hint": [
+    {
+      "tag": "visit",
+      "text": "The pasture. Ruth looked at it a long time.",
+      "if": {
+        "all": [
+          {
+            "flag": "visitDone"
+          },
+          {
+            "notFlag": "deepTimeSeen"
+          }
+        ]
+      }
+    },
     {
       "tag": "chains",
       "text": "Past the pasture, something hums, low, like the trees are humming.",

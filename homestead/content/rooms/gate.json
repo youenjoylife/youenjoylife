@@ -1757,7 +1757,7 @@
       "if": {
         "flag": "unlocked"
       },
-      "blocked": "The padlock holds the gate shut.",
+      "blocked": "The padlock holds the gate shut. A key would turn it.",
       "via": [
         "gate"
       ]

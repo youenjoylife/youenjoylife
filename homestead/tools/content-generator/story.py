@@ -425,6 +425,16 @@ rg['hotspots'].append({"tag": T, "id": "northfield", "name": "The North Field", 
                          R("Grass, and a salt lick where the pale one stood. A trail runs north into the trees.")],
                 "stay": [R("You stand in the grass a long time. Nothing comes. Not yet. The field doesn't mind waiting.", i=NF('stagDone')),
                          R("You stand where it stood. The trail north is still there, faint, the way a thought stays after you've had it.")]}})
+# the gate: holding the key, Open turns it; the road says a key would
+g = K.hs('gate', 'gate')
+for r_ in g['actions']['open']:
+    if r_.get('if') == {"has": "key"}:
+        r_.pop('text', None)
+        r_['text'] = "The key turns stiffly, then all at once. The padlock drops open in your hand. You unhook the chain and the gate swings wide with a long, dry creak."
+        r_['do'] = [{"take": "key"}, {"set": ["unlocked", "gateOpen"]}, {"nameFriend": True}]
+for e in K.room('gate')['exits']:
+    if e.get('to') == 'land':
+        e['blocked'] = "The padlock holds the gate shut. A key would turn it."
 K.save()
 _save('skills.json', skills)
 print('story ok:', len(cfg['puzzles']), 'puzzles;', len(HIDDEN), 'hiddenTo;', len(cfg['patterns']), 'patterns')

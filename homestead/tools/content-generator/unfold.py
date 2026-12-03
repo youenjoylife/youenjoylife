@@ -83,7 +83,7 @@ WAKE = [
    "text": "The stove ticks and settles. You sleep in its warmth, Bigu against your leg.<br><br><span class=\"found\">✦</span> You wake to color: red chiles, blue jars, gold honey. On the table, a child's pencil drawing of this kitchen, only the stove colored in, orange. Outside, the barn has gone red. The goats are calling.",
    "do": [{"set": "dawnDone"}, {"skill": "page_pencil"}, {"dayOne": True}, {"meter": {"spirit": 1}}]},
   {"id": "barnWakes", "tag": TAG, "room": "barn", "if": {"all": [{"marked": "milkedAt"}, {"notFlag": "barnAwake"}]},
-   "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The road to town is open again. The land will show you more as you learn it.",
+   "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The land will show you more as you learn it.",
    "do": [{"set": "barnAwake"}]},
 ]
 ids = {e['id'] for e in WAKE}

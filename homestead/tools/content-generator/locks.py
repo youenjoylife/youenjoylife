@@ -74,7 +74,7 @@ LOCKS = {
              "Pale, leggy seedlings lean at the cold frame's glass. Plants raised indoors must be toughened before they go out."),
   'dairy': (["cooler", "crocks"],
             {"any": [{"flag": "milkChilling"}, ph("High Summer")]},
-            "Cold water runs through a stone trough. Fresh milk turns fast. What does it want, the moment it leaves the goat?"),
+            "Cold water runs through a stone trough. Fresh milk thickens fast. What does it want, the moment it leaves the goat?"),
   'orchard': (["berries", "screen"],
               {"any": [{"flag": "berriesDrying"}, ph("Late Summer")]},
               "Serviceberries along the draw, a screen on sawhorses. What the birds don't take, the sun could keep."),

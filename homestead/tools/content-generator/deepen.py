@@ -280,7 +280,7 @@ add_missing('land', 'ducks', 'listen', R("Three ducks, talking about it. The dra
 NOTE_REPL = [("Start with the compost. The key is where the rain would go, if it ever rained enough.", "Start at the end. The beginning never was. The key is where the rain once went."),
              ("The key is where the rain would go, if it ever rained enough.", "The key is where the rain once went."),
              ("Where the rain would go, if it ever rained enough...", "Where the rain once went..."),
-             ("Start with the compost.", "Start at the end. The beginning never was.")]
+             ("Start with the compost. I like", "Start at the end. The beginning never was. I like"), ("feed it first. Start with the compost.", "feed it first. Start at the end. The beginning never was.")]
 def _note(v):
     if isinstance(v, str):
         for a, b in NOTE_REPL: v = v.replace(a, b)
@@ -297,6 +297,23 @@ _sp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'c
 _sk = _json.load(open(_sp)); _sk2 = _note(_sk)
 if _sk2 != _sk:
     with open(_sp, 'w') as _f: _json.dump(_sk2, _f, indent=2, ensure_ascii=False); _f.write('\n')
+
+# one vinegar: Yoshua's last batch sits in the crock; take a jug from it, then start your own
+for h in K.room('pantry')['hotspots']:
+    if h['id'] == 'vinegarjug': h['if'] = {"flag": "__never"}
+K.rules('pantry', 'vinegarcrock', 'look',
+    R("Yoshua's last batch under a cloth, cloudy and alive, a rubbery mother floating on top. Chalked on the lid: SCRAPS + WATER + TIME = VINEGAR. A SPLASH OF THE OLD MOTHER HELPS.",
+      i=ALL(NF('vinegarTaken'), NF('vinegarStarted'))))
+K.rules('pantry', 'vinegarcrock', 'take',
+    R("You fill a jug from Yoshua's last batch and leave the mother in the crock, for the next one.", give('vinegar'), sset('vinegarTaken'),
+      i=ALL(NF('vinegarTaken'), NF('vinegarStarted'), {"notHas": "vinegar"})))
+START = "You draw off a jug of Yoshua's batch and keep the mother. Then your scraps go in, water sweetened a little, a tablespoon of honey to the cup, a cloth tied over the top. Four to six weeks, stirring now and then."
+for w in ('scraps', 'apples'):
+    K.rules('pantry', 'vinegarcrock', 'use',
+        R(START, take(w), give('vinegar'), sset('vinegarTaken', 'vinegarStarted'), mark('vinegarAt'), skill('wild_vinegar'), w=w, i=ALL(NF('vinegarTaken'), NF('vinegarStarted'))))
+K.rules('pantry', 'vinegarcrock', 'take',
+    R(START, take('scraps'), give('vinegar'), sset('vinegarTaken', 'vinegarStarted'), mark('vinegarAt'), skill('wild_vinegar'),
+      i=ALL(NF('vinegarTaken'), NF('vinegarStarted'), {"has": "scraps"})))
 
 K.save()
 json.dump(SK, open(os.path.join(C, 'skills.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'skills.json'), 'a').write('\n')

@@ -16,9 +16,9 @@ HAND = {"Y": "Yoshua's quick, slanting hand", "A": "Aja's round, looping hand", 
 # id, room, when it turns up, where you find it, who wrote it, the note, short clue for the Quest screen
 NOTES = [
   ("th1", "barn", {"marked": "milkedAt"}, "Under a stone in the empty feed tray, a scrap of paper", "Y",
-   "WARM MILK TURNS. COLD KEEPS. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.", "Warm milk turns. The dairy trough runs cold all year."),
+   "WARM MILK THICKENS BY TOMORROW. COLD KEEPS IT SWEET. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.", "Warm milk thickens by tomorrow. The dairy trough runs cold all year."),
   ("th2", "dairy", {"flag": "milkChilling"}, "Folded into a jar lid on the cooler's ledge, a note", "A",
-   "WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.", "What the goats don't eat, the pile does. Feed the land first."),
+   "WHAT THE GOATS DON'T EAT, THE PILE DOES. START WITH THE COMPOST. THE YARD IS UPHILL OF THE GARDEN.", "What the goats don't eat, the pile does. Start with the compost."),
   ("th3", "compost", {"skill": "compost_ratio"}, "In the split handle of the old fork, a note", "Y",
    "GOOD. LET IT COOK. TURN IT WHEN IT'S HOT. DIG IN THE OLD FINISHED HEAP: SOMETHING OF OURS IS WAITING.", "Dig in the old finished heap. Something of theirs is waiting."),
   ("th4", "cellar", {"flag": "cellarKey"}, "On the underside of the trapdoor, where only someone coming down would see it, a note", "A",

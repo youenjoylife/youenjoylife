@@ -859,7 +859,7 @@
                       {
                         "rules": [
                           {
-                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                             "do": [
                               {
                                 "swap": [
@@ -904,7 +904,7 @@
                               "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                               "then": [
                                 {
-                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                                   "do": [
                                     {
                                       "swap": [
@@ -1258,7 +1258,7 @@
               {
                 "rules": [
                   {
-                    "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                    "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                     "do": [
                       {
                         "swap": [
@@ -1303,7 +1303,7 @@
                       "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                          "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                           "do": [
                             {
                               "swap": [
@@ -1512,7 +1512,7 @@
                       {
                         "rules": [
                           {
-                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                            "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                             "do": [
                               {
                                 "swap": [
@@ -1557,7 +1557,7 @@
                               "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                               "then": [
                                 {
-                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk turns. Get it to the cold trough in the dairy.",
+                                  "text": "Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. (The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.",
                                   "do": [
                                     {
                                       "swap": [
@@ -2952,7 +2952,7 @@
       "if": {
         "has": "milk"
       },
-      "text": "Warm milk turns fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."
+      "text": "Warm milk thickens fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."
     },
     {
       "text": "Two does with tight, full udders, calling. A pail hangs on its hook.",

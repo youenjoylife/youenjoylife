@@ -27,7 +27,7 @@ V = {
     "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
     "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
     "And something is watching. Not from the trees. From everywhere at once, the way warmth watches. It is kind. It has been waiting for you to notice.",
-    "Fire burns. Illusion burns. What is left is warm.",
+    "Fire burns. Illusion burns.",
   ], "Tend the fire"),
   'asking': ("milk", [
     "You let go of the collar. Your palm rests on her flank, and the flank is warm, and it rises.",

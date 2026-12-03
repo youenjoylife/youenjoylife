@@ -55,7 +55,7 @@ NAIVE = {
 }
 MILK_DONE = ("Juniper eats. A few first squirts go into the dark strip cup: clean milk, no clots. Then close, squeeze, release. The milk rings on the pail, then softens as it froths. "
              "(The family stopped stripping later: some say you want that wild bacteria for kraut and cheese.) Bramble next. You strain it through cloth. "
-             "Warm milk turns. Get it to the cold trough in the dairy.")
+             "Warm milk thickens to clabber by tomorrow. For sweet milk, the cold trough in the dairy.")
 
 def convert(ch):
     """Leave one way: the book's (the old good option), plus the Act IV ceremony, which is a story, not a quiz."""

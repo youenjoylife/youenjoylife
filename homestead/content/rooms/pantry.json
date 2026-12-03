@@ -1581,7 +1581,11 @@
         740.0,
         52.0,
         12.0
-      ]
+      ],
+      "if": {
+        "flag": "__never"
+      },
+      "tag": "pickups2"
     },
     {
       "path": "M1210.0 640 Q1200.0 710.0 1220.0 740.0 L1280.0 740.0 Q1300.0 710.0 1290.0 640 Z",
@@ -1606,7 +1610,11 @@
         42.0,
         10.0
       ],
-      "fill": "#8a7a5a"
+      "fill": "#8a7a5a",
+      "if": {
+        "flag": "__never"
+      },
+      "tag": "pickups2"
     },
     {
       "ellipse": [
@@ -1615,7 +1623,11 @@
         36.0,
         7.0
       ],
-      "fill": "#6a5a42"
+      "fill": "#6a5a42",
+      "if": {
+        "flag": "__never"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -1626,7 +1638,11 @@
       ],
       "fill": "#4a5a7a",
       "opacity": 0.55,
-      "noEdge": true
+      "noEdge": true,
+      "if": {
+        "flag": "__never"
+      },
+      "tag": "pickups2"
     },
     {
       "rect": [
@@ -1637,7 +1653,11 @@
       ],
       "fill": "#4a5a7a",
       "opacity": 0.4,
-      "noEdge": true
+      "noEdge": true,
+      "if": {
+        "flag": "__never"
+      },
+      "tag": "pickups2"
     },
     {
       "brush": "shadow",
@@ -2139,6 +2159,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "__never"
       }
     },
     {
@@ -2465,6 +2488,20 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "vinegarTaken"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                }
+              ]
+            },
+            "text": "Yoshua's last batch under a cloth, cloudy and alive, a rubbery mother floating on top. Chalked on the lid: SCRAPS + WATER + TIME = VINEGAR. A SPLASH OF THE OLD MOTHER HELPS.",
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "vinegarStarted"
                 },
                 {
@@ -2488,6 +2525,76 @@
           }
         ],
         "use": [
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "vinegarTaken"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                }
+              ]
+            },
+            "text": "You draw off a jug of Yoshua's batch and keep the mother. Then your scraps go in, water sweetened a little, a tablespoon of honey to the cup, a cloth tied over the top. Four to six weeks, stirring now and then.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "give": "vinegar"
+              },
+              {
+                "set": [
+                  "vinegarTaken",
+                  "vinegarStarted"
+                ]
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ],
+            "tag": "deepen"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "vinegarTaken"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                }
+              ]
+            },
+            "text": "You draw off a jug of Yoshua's batch and keep the mother. Then your scraps go in, water sweetened a little, a tablespoon of honey to the cup, a cloth tied over the top. Four to six weeks, stirring now and then.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "give": "vinegar"
+              },
+              {
+                "set": [
+                  "vinegarTaken",
+                  "vinegarStarted"
+                ]
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ],
+            "tag": "deepen"
+          },
           {
             "with": "scraps",
             "if": {
@@ -2536,6 +2643,68 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "vinegarTaken"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                },
+                {
+                  "has": "scraps"
+                }
+              ]
+            },
+            "text": "You draw off a jug of Yoshua's batch and keep the mother. Then your scraps go in, water sweetened a little, a tablespoon of honey to the cup, a cloth tied over the top. Four to six weeks, stirring now and then.",
+            "do": [
+              {
+                "take": "scraps"
+              },
+              {
+                "give": "vinegar"
+              },
+              {
+                "set": [
+                  "vinegarTaken",
+                  "vinegarStarted"
+                ]
+              },
+              {
+                "mark": "vinegarAt"
+              },
+              {
+                "skill": "wild_vinegar"
+              }
+            ],
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "vinegarTaken"
+                },
+                {
+                  "notFlag": "vinegarStarted"
+                },
+                {
+                  "notHas": "vinegar"
+                }
+              ]
+            },
+            "text": "You fill a jug from Yoshua's last batch and leave the mother in the crock, for the next one.",
+            "do": [
+              {
+                "give": "vinegar"
+              },
+              {
+                "set": "vinegarTaken"
+              }
+            ],
+            "tag": "deepen"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "vinegarStarted"
                 },
                 {
@@ -2569,6 +2738,48 @@
               "flag": "vinegarStarted"
             },
             "text": "Weeks, not days."
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "apples"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "vinegarTaken"
+                    },
+                    {
+                      "notFlag": "vinegarStarted"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Yoshua's batch is still in there. Draw off a jug of it first (Take), and keep the mother for yours."
+          },
+          {
+            "tag": "fixes2",
+            "if": {
+              "all": [
+                {
+                  "has": "scraps"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "vinegarTaken"
+                    },
+                    {
+                      "notFlag": "vinegarStarted"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Yoshua's batch is still in there. Draw off a jug of it first (Take), and keep the mother for yours."
           },
           {
             "tag": "fixes2",

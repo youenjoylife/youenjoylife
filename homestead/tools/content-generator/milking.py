@@ -32,6 +32,6 @@ json.dump(b, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n
 # leaving the barn with warm milk: say where it goes
 b = json.load(open(p))
 b['hint'] = [h for h in b.get('hint', []) if not (isinstance(h, dict) and h.get('tag') == 'milking')]
-b['hint'].insert(0, {"tag": "milking", "urgent": 1, "if": {"has": "milk"}, "text": "Warm milk turns fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."})
+b['hint'].insert(0, {"tag": "milking", "urgent": 1, "if": {"has": "milk"}, "text": "Warm milk thickens fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."})
 json.dump(b, open(p, 'w'), indent=2, ensure_ascii=False); open(p, 'a').write('\n')
 print('milking: just start milking, or the careful way; squeeze, don\'t pull')

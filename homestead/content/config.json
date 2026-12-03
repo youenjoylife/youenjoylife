@@ -5134,7 +5134,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The road to town is open again. The land will show you more as you learn it. When the pail is full, you turn the does out to pasture. They trot off, complaining the whole way.",
+      "text": "<span class=\"found\">✦</span> The barn fills with color while the milk foams. Things you somehow missed appear: a loft ladder, a bell on the beam, pigs behind the back gate. The land will show you more as you learn it. When the pail is full, you turn the does out to pasture. They trot off, complaining the whole way.",
       "do": [
         {
           "set": "barnAwake"
@@ -5437,7 +5437,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's quick, slanting hand: <b>WARM MILK TURNS. COLD KEEPS. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.</b>",
+      "text": "<span class=\"found\">✦</span> Under a stone in the empty feed tray, a scrap of paper, in Yoshua's quick, slanting hand: <b>WARM MILK THICKENS BY TOMORROW. COLD KEEPS IT SWEET. THE TROUGH IN THE DAIRY RUNS COLD ALL YEAR.</b>",
       "do": [
         {
           "set": "th1"
@@ -5464,7 +5464,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Folded into a jar lid on the cooler's ledge, a note, in Aja's round, looping hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. FEED THE LAND FIRST. THE YARD IS UPHILL OF THE GARDEN.</b>",
+      "text": "<span class=\"found\">✦</span> Folded into a jar lid on the cooler's ledge, a note, in Aja's round, looping hand: <b>WHAT THE GOATS DON'T EAT, THE PILE DOES. START WITH THE COMPOST. THE YARD IS UPHILL OF THE GARDEN.</b>",
       "do": [
         {
           "set": "th2"
@@ -8024,7 +8024,7 @@
       "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
         {
-          "t": "\"Warm milk turns. The dairy trough runs cold all year.\"",
+          "t": "\"Warm milk thickens by tomorrow. The dairy trough runs cold all year.\"",
           "show": {
             "flag": "th1"
           },
@@ -8038,7 +8038,7 @@
           ]
         },
         {
-          "t": "\"What the goats don't eat, the pile does. Feed the land first.\"",
+          "t": "\"What the goats don't eat, the pile does. Start with the compost.\"",
           "show": {
             "flag": "th2"
           },
@@ -14001,7 +14001,7 @@
         "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
         "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
         "And something is watching. Not from the trees. From everywhere at once, the way warmth watches. It is kind. It has been waiting for you to notice.",
-        "Fire burns. Illusion burns. What is left is warm."
+        "Fire burns. Illusion burns."
       ],
       "back": "Tend the fire"
     },

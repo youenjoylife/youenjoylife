@@ -977,6 +977,72 @@
       "o": 0.45,
       "id": "st_outline_glow",
       "tag": "story"
+    },
+    {
+      "if": {
+        "notFlag": "r9_coatSeen"
+      },
+      "group": [
+        {
+          "ellipse": [
+            955,
+            640,
+            62,
+            95
+          ],
+          "fill": "#1e1812",
+          "opacity": 0.8
+        },
+        {
+          "ellipse": [
+            955,
+            540,
+            30,
+            34
+          ],
+          "fill": "#1e1812",
+          "opacity": 0.8
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "if": {
+        "flag": "r9_coatSeen"
+      },
+      "group": [
+        {
+          "rect": [
+            905,
+            520,
+            100,
+            220
+          ],
+          "fill": "#3a3a48",
+          "r": 18,
+          "opacity": 0.85
+        },
+        {
+          "rect": [
+            920,
+            500,
+            70,
+            22
+          ],
+          "fill": "#2a2a2a",
+          "r": 6
+        },
+        {
+          "rect": [
+            948,
+            486,
+            14,
+            14
+          ],
+          "fill": "#7a6a4a"
+        }
+      ],
+      "tag": "r9verbs"
     }
   ],
   "hotspots": [
@@ -2963,12 +3029,12 @@
                 },
                 {
                   "not": {
-                    "gripGone": "take"
+                    "gripLoose": "take"
                   }
                 }
               ]
             },
-            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. Over it, five small hollows. Four are clean. One is still packed with dust in the shape of a word: TAKE. Beside it, scratched small, a goat on a milking stand. No rope. No hand on her.",
+            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. Over it, five small hollows. Four are clean. One is still packed with dust in the shape of a word: TAKE. Beside it, scratched small, a goat on a milking stand. No rope. No hand on her. Under it, smaller: a hand, open, over a little pile of things set down.",
             "tag": "r8grip"
           },
           {
@@ -2981,13 +3047,20 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
                   "not": {
-                    "verbsLeft": [
-                      "<=",
-                      2
+                    "any": [
+                      {
+                        "verbsLeft": [
+                          "<",
+                          3
+                        ]
+                      },
+                      {
+                        "gripLoose": "make"
+                      }
                     ]
                   }
                 }
@@ -3006,12 +3079,19 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
-                  "verbsLeft": [
-                    "<=",
-                    2
+                  "any": [
+                    {
+                      "verbsLeft": [
+                        "<",
+                        3
+                      ]
+                    },
+                    {
+                      "gripLoose": "make"
+                    }
                   ]
                 }
               ]
@@ -3093,18 +3173,31 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
-                  "verbsLeft": [
-                    "<=",
-                    2
+                  "any": [
+                    {
+                      "verbsLeft": [
+                        "<",
+                        3
+                      ]
+                    },
+                    {
+                      "gripLoose": "make"
+                    }
                   ]
                 }
               ]
             },
             "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
             "do": [
+              {
+                "gripGo": [
+                  "take",
+                  "make"
+                ]
+              },
               {
                 "set": "deepOpen"
               },
@@ -3125,7 +3218,7 @@
                 },
                 {
                   "not": {
-                    "gripGone": "take"
+                    "gripLoose": "take"
                   }
                 }
               ]
@@ -3148,13 +3241,20 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
                   "not": {
-                    "verbsLeft": [
-                      "<=",
-                      2
+                    "any": [
+                      {
+                        "verbsLeft": [
+                          "<",
+                          3
+                        ]
+                      },
+                      {
+                        "gripLoose": "make"
+                      }
                     ]
                   }
                 }
@@ -3216,18 +3316,31 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
-                  "verbsLeft": [
-                    "<=",
-                    2
+                  "any": [
+                    {
+                      "verbsLeft": [
+                        "<",
+                        3
+                      ]
+                    },
+                    {
+                      "gripLoose": "make"
+                    }
                   ]
                 }
               ]
             },
             "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
             "do": [
+              {
+                "gripGo": [
+                  "take",
+                  "make"
+                ]
+              },
               {
                 "set": "deepOpen"
               },
@@ -3248,7 +3361,7 @@
                 },
                 {
                   "not": {
-                    "gripGone": "take"
+                    "gripLoose": "take"
                   }
                 }
               ]
@@ -3271,13 +3384,20 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
                   "not": {
-                    "verbsLeft": [
-                      "<=",
-                      2
+                    "any": [
+                      {
+                        "verbsLeft": [
+                          "<",
+                          3
+                        ]
+                      },
+                      {
+                        "gripLoose": "make"
+                      }
                     ]
                   }
                 }
@@ -3340,12 +3460,19 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
-                  "verbsLeft": [
-                    "<=",
-                    2
+                  "any": [
+                    {
+                      "verbsLeft": [
+                        "<",
+                        3
+                      ]
+                    },
+                    {
+                      "gripLoose": "make"
+                    }
                   ]
                 }
               ]
@@ -3388,18 +3515,31 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
-                  "verbsLeft": [
-                    "<=",
-                    2
+                  "any": [
+                    {
+                      "verbsLeft": [
+                        "<",
+                        3
+                      ]
+                    },
+                    {
+                      "gripLoose": "make"
+                    }
                   ]
                 }
               ]
             },
             "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
             "do": [
+              {
+                "gripGo": [
+                  "take",
+                  "make"
+                ]
+              },
               {
                 "set": "deepOpen"
               },
@@ -3420,7 +3560,7 @@
                 },
                 {
                   "not": {
-                    "gripGone": "take"
+                    "gripLoose": "take"
                   }
                 }
               ]
@@ -3443,13 +3583,20 @@
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": "take"
+                  "gripLoose": "take"
                 },
                 {
                   "not": {
-                    "verbsLeft": [
-                      "<=",
-                      2
+                    "any": [
+                      {
+                        "verbsLeft": [
+                          "<",
+                          3
+                        ]
+                      },
+                      {
+                        "gripLoose": "make"
+                      }
                     ]
                   }
                 }
@@ -3594,7 +3741,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's quick, slanting hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -3624,7 +3771,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's quick, slanting hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -3815,6 +3962,183 @@
         "listen": "It's breathing too. Everything down here is."
       },
       "tag": "story"
+    },
+    {
+      "id": "r9_shape",
+      "name": "Shape Past the Bins",
+      "rect": [
+        880,
+        480,
+        150,
+        250
+      ],
+      "if": {
+        "notFlag": "r9_coatSeen"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Past the last bin, where the lantern doesn't reach: a shape, crouched, about the height of a man sitting. It hasn't moved. You don't look at it long.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "take": [
+          {
+            "text": "You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "open": [
+          {
+            "text": "You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "text": "You reach toward it and stop. Your hand doesn't want to.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "with": "*",
+            "text": "You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "make": [
+          {
+            "text": "You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "close": [
+          {
+            "text": "You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "listen": [
+          {
+            "text": "Nothing. Not even breathing. That's worse.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask who's there. Your voice goes into the dirt walls and doesn't come back.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "text": "You try to let go of being afraid of it. You can't let go of something you're still holding this hard. It's still there, crouched.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop bracing. You let your eyes go soft, the way they go at the river in the dark, and the shape changes without moving. It isn't crouched. It's a long coat hung on a peg over the potato sacks, its hem on the floor, a wide hat on the peg above it. Just a coat. The coat from the north field. In its pocket your fingers find a pencil stub and a page folded small.",
+            "do": [
+              {
+                "set": "r9_coatSeen"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "y_r9pocket"
+              },
+              {
+                "ripple": {
+                  "text": "The thing crouched in the cellar was a coat on a peg.",
+                  "thread": "cellar"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ]
+      },
+      "tag": "r9verbs",
+      "_verbs_r9verbs": [
+        "look",
+        "take",
+        "open",
+        "use",
+        "make",
+        "close",
+        "stay",
+        "listen",
+        "ask",
+        "release",
+        "soften"
+      ]
     }
   ],
   "exits": [
@@ -3933,7 +4257,8 @@
     "eggcrock",
     "krautcrock",
     "limeshelf",
-    "watercrocks"
+    "watercrocks",
+    "r9_shape"
   ],
   "earlyExits": [
     "kitchen",

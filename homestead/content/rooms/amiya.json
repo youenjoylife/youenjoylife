@@ -898,6 +898,118 @@
           },
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "seen": "orchard"
+                    },
+                    {
+                      "act": 2
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_bees"
+                  }
+                }
+              ]
+            },
+            "text": "Pinned low, one you haven't seen: a brown beard of bees on a branch, a box underneath, and a tall man shaking the branch so hard his hat flies off. HURRY PAPA. The paper is yellow with age.",
+            "do": [
+              {
+                "skill": "r9_d_bees"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_jar"
+                  }
+                }
+              ]
+            },
+            "text": "A new one, pinned crooked: a fist in a jar, scribbled red, STUK; beside it the same hand out of the jar, open, and the jar on its side. NOT STUK. The paper is yellow with age.",
+            "do": [
+              {
+                "skill": "r9_d_jar"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_kite"
+                  }
+                }
+              ]
+            },
+            "text": "One you missed, up high: a red kite with no string at all, three stick people on a hill with their arms up, and one big open hand with nothing in it. THE KITE KNOWS THE WAY UP. The paper is yellow with age.",
+            "do": [
+              {
+                "skill": "r9_d_kite"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_deer"
+                  }
+                }
+              ]
+            },
+            "text": "Pinned at her eye height, newer than the rest: a deer walking past a tall brown shape with leaves on its head and its eyes shut. THE DEER DOES NOT SEE PAPA. PAPA IS BEING A TREE. The paper is yellow with age.",
+            "do": [
+              {
+                "skill": "r9_d_deer"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_table"
+                  }
+                }
+              ]
+            },
+            "text": "The last one in the row: the long table from above, four plates, three people, and the fourth chair drawn very lightly, just a smile floating over it. FOUR AT THE TABLE. ONE IS NOBODY YET. The paper is yellow with age.",
+            "do": [
+              {
+                "skill": "r9_d_table"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
               "flag": "ajaClue1"
             },
             "text": "Goats, the sun, the house with smoke coming out, three people holding hands, a fourth small one drawn in later in a different crayon. Every sky is blue."

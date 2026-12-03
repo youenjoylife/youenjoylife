@@ -1507,6 +1507,13 @@
         "look": [
           {
             "if": {
+              "flag": "r9_noteLeft"
+            },
+            "text": "The flag is up. Your letter is inside, TO WHOEVER COMES NEXT, in your hand.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "crayon_gap"
@@ -1538,6 +1545,123 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "flag": "gotLetter"
+                },
+                {
+                  "notFlag": "r9_noteLeft"
+                },
+                {
+                  "notFlag": "r9_noteDeclined"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "crayon_gap"
+                      },
+                      {
+                        "notFlag": "crayon_got"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 0
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Don't look for me. You'll understand later.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 1
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"The key is where the rain once went.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 2
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it empty. They'll find their own way.",
+                      "then": [
+                        {
+                          "text": "You put the flag down and leave it empty. The road is quiet.",
+                          "do": [
+                            {
+                              "set": "r9_noteDeclined"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "if": {
               "all": [
@@ -1614,6 +1738,244 @@
             "text": "You wait by the mailbox the way you'd wait for the post. The flag twitches in the wind and settles.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "flag": "gotLetter"
+                },
+                {
+                  "notFlag": "r9_noteLeft"
+                },
+                {
+                  "notFlag": "r9_noteDeclined"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "crayon_gap"
+                      },
+                      {
+                        "notFlag": "crayon_got"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 0
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Don't look for me. You'll understand later.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 1
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"The key is where the rain once went.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 2
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it empty. They'll find their own way.",
+                      "then": [
+                        {
+                          "text": "You put the flag down and leave it empty. The road is quiet.",
+                          "do": [
+                            {
+                              "set": "r9_noteDeclined"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "flag": "gotLetter"
+                },
+                {
+                  "notFlag": "r9_noteLeft"
+                },
+                {
+                  "notFlag": "r9_noteDeclined"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "crayon_gap"
+                      },
+                      {
+                        "notFlag": "crayon_got"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 0
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Don't look for me. You'll understand later.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 1
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"The key is where the rain once went.\"",
+                      "then": [
+                        {
+                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+                          "do": [
+                            {
+                              "leaveNote": 2
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Leave it empty. They'll find their own way.",
+                      "then": [
+                        {
+                          "text": "You put the flag down and leave it empty. The road is quiet.",
+                          "do": [
+                            {
+                              "set": "r9_noteDeclined"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
         ]
       },
       "art": [
@@ -1656,6 +2018,10 @@
       "_verbs_r8grip": [
         "listen",
         "stay"
+      ],
+      "_verbs_r9verbs": [
+        "ask",
+        "use"
       ]
     },
     {

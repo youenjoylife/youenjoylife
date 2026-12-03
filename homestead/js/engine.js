@@ -145,7 +145,8 @@ function give(id) {
   if (has(id) && !item(id).stack) return true;
   const need = item(id).size || 1;
   if (slotsUsed() + need > cfg().inventorySlots) {
-    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
+    if (typeof gripState === 'function' && gripState('take') === 'ghost' && !G.S.flags.r9_hoardTold) { G.S.flags.r9_hoardTold = true; gripGrasp('take'); } // r9: hoarding grips Take again, once
+  say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
     return false;
   }
   G.S.inv.push(id);
@@ -200,7 +201,7 @@ function alone(t) {
 }
 function fill(t) {
   if (!t) return t;
-  return (typeof gripWords === 'function' ? gripWords(alone(String(t))) : alone(String(t)))
+  return (typeof gripWords === 'function' ? gripWords(loopWords(alone(String(t)))) : alone(String(t)))
     .replace(/\{wallYou\}/g, () => wallYou())
     .replace(/\{lastFriend\}/g, () => lastYear('friend'))
     .replace(/\{lastDeed\}/g, () => lastYear('deed'))
@@ -274,6 +275,10 @@ function test(c) {
       case 'gripGhost': ok = arr(v).every((x) => gripState(x) === 'ghost'); break;
       case 'gripHeld': ok = arr(v).every((x) => gripState(x) === 'held'); break;
       case 'verbsLeft': ok = OPS[v[0]](doingLeft().length, v[1]); break;
+      case 'gripLoose': ok = arr(v).every((x) => gripState(x) !== 'held'); break; // r9: ghost or gone
+      case 'letgo': ok = lgPoints(v[0]) >= v[1]; break;
+      case 'stepsSince': ok = (S.stepMarks || {})[v[0]] !== undefined && OPS[v[1]]((S.counts.steps || 0) - S.stepMarks[v[0]], v[2]); break;
+      case 'replied': ok = replyVisible(v); break;
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -354,6 +359,13 @@ function apply(k, v) {
     case 'end': G.ui.overlay = { kind: 'end' }; break;
     case 'grip': arr(v).forEach(gripRestore); break;
     case 'tighten': arr(v).forEach(gripTighten); break;
+    case 'letgo': { const [verb, key] = arr(v); gripLetgo(verb, key); break; } // r9: an act of letting go, counted once per key
+    case 'grasp': arr(v).forEach(gripGrasp); break; // r9: grasping tightens
+    case 'gripGo': arr(v).forEach(gripGo); break; // r9: a loosened verb lets go now
+    case 'markStep': arr(v).forEach((m) => { (S.stepMarks = S.stepMarks || {})[m] = S.counts.steps || 0; }); break; // r9: windows measured in actions
+    case 'reply': writeReply(v[0], v[1]); break; // r9: a reply in the margin
+    case 'leaveNote': S.leftNote = v; S.flags.r9_noteLeft = true; break; // r9: a letter for whoever comes next
+    case 'unread': arr(v).forEach((id) => { if (S.nbRead) delete S.nbRead[id]; }); break;
     default: console.warn('Unknown effect', k);
   }
 }
@@ -527,6 +539,7 @@ function releaseItem(id) {
   if (it.keep) { say(`You try to let go of ${ref(it.name)}. Your hand opens, and it stays, lighter somehow. Not this. Not yet.`); return; }
   drop(id);
   say(`You open your hand and let ${ref(it.name)} go. It returns to where it came from. One less thing to carry.`);
+  if (typeof gripLetgo === 'function' && Object.keys(((G.S.lg || {}).take) || {}).filter((k) => /^rel_/.test(k)).length < 2) gripLetgo('take', 'rel_' + id); // r9: letting go of what you carry loosens Take (twice at most)
   meter('spirit', 1); evolve(1);
 }
 
@@ -556,6 +569,7 @@ function roomFor(effects) {
     if (e.swap && has(e.swap[0])) need += sz(e.swap[1]) - sz(e.swap[0]);
   }
   if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
+  if (typeof gripState === 'function' && gripState('take') === 'ghost' && !G.S.flags.r9_hoardTold) { G.S.flags.r9_hoardTold = true; gripGrasp('take'); } // r9: hoarding grips Take again, once
   say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: ${typeof gripState === 'function' && gripState('take') === 'gone' ? 'choose Use, then tap something you carry twice' : 'choose Take, then tap something you carry'}. It waits in a pile here.</span>`);
   return false;
 }

@@ -1996,10 +1996,13 @@
       "if": {
         "all": [
           {
-            "flag": "__never"
+            "flag": "r9_swarmHang"
           },
           {
             "notFlag": "swarm_boxed"
+          },
+          {
+            "notFlag": "r9_swarmGone"
           }
         ]
       },
@@ -2088,9 +2091,39 @@
         ],
         "speak": {
           "text": "\"Where are you going?\" The hum shifts a half-step. You wonder who asked first."
-        }
+        },
+        "ask": [
+          {
+            "text": "You ask them to stay. The hum climbs a half step. Not a no. A hurry. Scouts are coming and going on the surface of the beard, dancing. They've almost chosen, and it isn't here.",
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand and watch them. Scouts land on the beard and dance and leave and come back. The hum climbs. They're deciding, right now, and all you're doing is watching.",
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let them go where they're going. They will. It's only that you could have given them somewhere to go.",
+            "tag": "r9verbs"
+          }
+        ],
+        "soften": [
+          {
+            "text": "Up close they aren't angry. They're full of honey, gentle, homeless, deciding. A home would do it. They'd take one, if one were under them.",
+            "tag": "r9verbs"
+          }
+        ]
       },
-      "tag": "chains"
+      "tag": "chains",
+      "_verbs_r9verbs": [
+        "ask",
+        "stay",
+        "release",
+        "soften"
+      ]
     },
     {
       "id": "swarm_box",
@@ -2256,14 +2289,19 @@
             }
           ]
         },
-        "take": {
-          "text": "You chase. They circle. Pigs are smarter than you and have more time.",
-          "do": [
-            {
-              "set": "pigs_found"
-            }
-          ]
-        },
+        "take": [
+          {
+            "text": "You chase. They circle. Pigs are smarter than you and have more time.",
+            "do": [
+              {
+                "set": "pigs_found"
+              },
+              {
+                "grasp": "take"
+              }
+            ]
+          }
+        ],
         "use": [
           {
             "with": "scraps",
@@ -2416,7 +2454,9 @@
   },
   "early": [
     "berries",
-    "screen"
+    "screen",
+    "swarm",
+    "swarm_box"
   ],
   "earlyExits": [
     "land"

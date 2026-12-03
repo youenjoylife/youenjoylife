@@ -4,7 +4,9 @@
    turns ghost: drawn as an outline, still usable. After the next puzzle you solve (or three
    actions) it is gone. Being verbs grow in the gaps (config.verbsGrow). Look becomes See, and
    is gone only in the last Act. Gone is for good, unless content restores it with {"grip": verb}.
-   Content interface: README "The Grip". */
+   Content interface: README "The Grip".
+   r9: a grip with `earn` loosens through acts of letting go the player chooses, and grasping
+   tightens it again (gripOf, lgPoints below). */
 const DOING = ['take', 'use', 'open', 'make', 'close'];
 const GLYPH = { hand: '✋', circle: '◯', eye: '👁', palm: '🖐', ring: '⊙' };
 function gripList() { return cfg().grip || []; }
@@ -31,6 +33,50 @@ function gripTighten(v) {
 }
 // effect {"grip": verb}: the verb comes back to your hands
 function gripRestore(v) { if (G.S) { gripSet(v, 'held'); (G.S.gripKept = G.S.gripKept || {})[v] = true; } } // kept: it won't loosen again on its own
+/* r9: letting go is earned by how you play, not by a clock. A grip with `earn: [ghost, gone]`
+   counts points: each of its `letgo` conditions that holds, plus each distinct {"letgo": verb} act
+   (keyed, once each), minus the times you grasped ({"grasp": verb}, at most 3). Grasping while the
+   verb is a ghost can grip it again. `fallback` (late in the year) only cleans up; nothing waits on it. */
+function gripOf(v) { return gripList().find((g) => g.verb === v) || null; }
+function lgPoints(v) {
+  const g = gripOf(v); const S = G.S; if (!g || !S) return 0;
+  const keys = Object.keys(((S.lg || {})[v]) || {}).length;
+  return (g.letgo || []).filter((c) => test(c)).length + keys - Math.min(3, (S.counts || {})['gr_' + v] || 0);
+}
+function gripLetgo(v, key) {
+  const S = G.S; if (!S) return;
+  const lg = (S.lg = S.lg || {}); const m = (lg[v] = lg[v] || {});
+  m[key || ('n' + Object.keys(m).length)] = S.counts.steps || 0;
+}
+function gripGrasp(v) {
+  const S = G.S; if (!S) return;
+  S.counts['gr_' + v] = (S.counts['gr_' + v] || 0) + 1;
+  G.ui.colorRecede = (G.ui.colorRecede || 0) + 1;
+  const g = gripOf(v);
+  if (g && g.earn && gripState(v) === 'ghost' && lgPoints(v) < g.earn[0] && !(g.fallback && test(g.fallback))) {
+    gripSet(v, 'held'); gripFx(v, 'loosen');
+    say(`<span class="newverb grip tighten">${fill(g.tightenText || `${v.toUpperCase()} darkens on your list again. Your hand closed before you decided to.`)}</span>`);
+  }
+}
+// a ghost verb crumbles: its heir glows, and its work passes on
+function gripGoNow(g) {
+  const v = g.verb;
+  gripSet(v, 'gone'); gripFx(v, 'crumble');
+  const heir = g.heir && verbsNow().some((x) => x.id === g.heir) ? g.heir : null;
+  if (heir) G.ui.verbFlash = heir;
+  if (G.ui.verb === v) G.ui.verb = heir || 'look';
+  if (v === 'look' && G.ui.verb === 'look') G.ui.verb = 'stay';
+  say(`<span class="newverb grip gone">${fill(g.goneText || (v === 'clock' ? 'The days stop needing to be counted.' : `${cap1(v)} is gone from your hands. You don't miss it.`))}</span>`);
+  if (g.heirText) say(`<span class="newverb grip heir">${fill(g.heirText)}</span>`);
+}
+// effect {"gripGo": verb}: a verb you have already loosened lets go now (the low door finishes it)
+function gripGo(v) { const g = gripOf(v); if (g && G.S && gripState(v) === 'ghost') gripGoNow(g); }
+function gripLoosenNow(g) {
+  const v = g.verb;
+  gripSet(v, 'ghost'); gripFx(v, 'loosen');
+  say(`<span class="newverb grip">${fill(g.ghostText || (v === 'look' ? 'You stop looking at things and start seeing them.' : v === 'clock' ? 'You stop counting the days.' : `You reach for ${cap1(v)} less than you used to.`))}</span>`);
+  if (v === 'take' && !G.S.flags.takeFadeTold) { G.S.flags.takeFadeTold = true; say('<span class="crayon">YOU DONT NEED THAT ONE ANYMORE.</span>'); }
+}
 function gripTick() {
   const S = G.S; if (!S || !S.started) return;
   S.grip = S.grip || {}; S.gripAt = S.gripAt || {};
@@ -38,21 +84,68 @@ function gripTick() {
   for (const g of gripList()) {
     const v = g.verb, st = gripState(v), at = S.gripAt[v] || { steps: 0, solved: 0 };
     const tight = (S.gripTight || {})[v];
+    if (g.earn) { // r9: earned, not timed
+      if ((S.gripKept || {})[v]) continue;
+      const pts = lgPoints(v), fb = !!(g.fallback && test(g.fallback));
+      if (st === 'held' && (pts >= g.earn[0] || fb)) gripLoosenNow(g);
+      else if (st === 'ghost' && (pts >= g.earn[1] || fb)) gripGoNow(g);
+      continue;
+    }
     if (st === 'held' && !(S.gripKept || {})[v] && test(g.loosen) && (tight === undefined || now - tight >= 5)) {
-      gripSet(v, 'ghost'); gripFx(v, 'loosen');
-      say(`<span class="newverb grip">${fill(g.ghostText || (v === 'look' ? 'You stop looking at things and start seeing them.' : v === 'clock' ? 'You stop counting the days.' : `You reach for ${cap1(v)} less than you used to.`))}</span>`);
-      if (v === 'take' && !S.flags.takeFadeTold) { S.flags.takeFadeTold = true; say('<span class="crayon">YOU DONT NEED THAT ONE ANYMORE.</span>'); }
+      gripLoosenNow(g);
     } else if (st === 'ghost' && (v !== 'look' || (S.act || 1) >= 5) && ((S.counts.solved || 0) > at.solved || now - at.steps >= 3)) {
-      gripSet(v, 'gone'); gripFx(v, 'crumble');
-      const heir = g.heir && verbsNow().some((x) => x.id === g.heir) ? g.heir : null;
-      if (heir) G.ui.verbFlash = heir;
-      if (G.ui.verb === v) G.ui.verb = heir || 'look';
-      if (v === 'look' && G.ui.verb === 'look') G.ui.verb = 'stay';
-      say(`<span class="newverb grip gone">${fill(g.goneText || (v === 'clock' ? 'The days stop needing to be counted.' : `${cap1(v)} is gone from your hands. You don't miss it.`))}</span>`);
-      if (g.heirText) say(`<span class="newverb grip heir">${fill(g.heirText)}</span>`);
+      gripGoNow(g);
     }
   }
-  hiddenToTick(); patternTick();
+  hiddenToTick(); patternTick(); loopTick();
+}
+/* r9: Ask, carrying Take, never reads as taking: "You take the crock" becomes "You ask, and are given the crock". */
+function askWords(t) {
+  return String(t).replace(/\bYou take down\b/g, 'You ask, and lift down').replace(/\bYou take\b/g, 'You ask, and are given')
+    .replace(/\byou take\b/g, 'you are given').replace(/\bYou pocket\b/g, 'You ask, and pocket').replace(/\bYou grab\b/g, 'You ask');
+}
+/* r9: the loop made mechanical. A reply you write in the margin of one of Yoshua's pages
+   (effect {"reply": [page, option]}) shows on the page before it, in the family's hand, once the
+   season has turned. config.replies[page] = {on: earlier page, options: [{text, past}]}. */
+function replyVisible(page) {
+  const r = ((G.S && G.S.replies) || {})[page];
+  return !!(r && typeof phaseIndex === 'function' && phaseIndex() > r.ph);
+}
+function replyHtml(page) {
+  const r = ((G.S && G.S.replies) || {})[page]; const c = ((cfg().replies || {})[page]) || null;
+  if (!r || !c || !replyVisible(page)) return '';
+  const o = (c.options || [])[r.i]; if (!o || !o.past) return '';
+  return `<span class="pastreply">${o.past}</span>`;
+}
+function writeReply(page, i) {
+  const S = G.S; S.replies = S.replies || {};
+  if (S.replies[page]) return;
+  S.replies[page] = { i, ph: typeof phaseIndex === 'function' ? phaseIndex() : 0 };
+  S.flags['wrote_' + page] = true; S.flags.r9_wrote = true;
+  S.counts.r9_replies = (S.counts.r9_replies || 0) + 1;
+}
+function loopTick() {
+  const S = G.S; const R = cfg().replies || {};
+  S.replyTold = S.replyTold || {};
+  Object.keys(S.replies || {}).forEach((page) => {
+    if (S.replyTold[page] || !replyVisible(page)) return;
+    S.replyTold[page] = true; S.flags['shown_' + page] = true;
+    const c = R[page]; const on = c && c.on;
+    if (!on) return;
+    if (S.skills.includes(on)) {
+      if (S.nbRead) delete S.nbRead[on];
+      say(`<span class="skill page" data-skill="${on}">✎ An older page in Yoshua's journal has a line on it you don't remember writing. Not your handwriting. Your words.</span>`);
+    }
+  });
+}
+// text tokens: {when flag,flag}...{/when}, {unless flag}...{/unless}, {reply:page}, {leftNote}
+function loopWords(t) {
+  if (!G.S || String(t).indexOf('{') < 0) return t;
+  return String(t)
+    .replace(/\{when ([\w,]+)\}([\s\S]*?)\{\/when\}/g, (m, f, x) => (f.split(',').every((k) => G.S.flags[k]) ? x : ''))
+    .replace(/\{unless ([\w,]+)\}([\s\S]*?)\{\/unless\}/g, (m, f, x) => (f.split(',').some((k) => G.S.flags[k]) ? '' : x))
+    .replace(/\{reply:(\w+)\}/g, (m, p) => replyHtml(p))
+    .replace(/\{leftNote\}/g, () => { const n = (cfg().leaveNotes || [])[G.S.leftNote]; return n ? n.text : ''; });
 }
 /* Visible letting go: a verb that loosens shivers into an outline on the bar; a verb that goes
    crumbles there for a moment before it leaves, and the verb that carries its work now glows.
@@ -111,7 +204,8 @@ function fireCarried(verb, acts) {
     const r = firstRule(acts[m]); const gives = r && JSON.stringify(r.do || []).includes('"give"');
     if (lead && gripState(m) === 'gone' && (m !== 'take' || gives) && !(m === 'open' && openToggles(acts)) && does(m) && (G.S.counts['heir_' + m] = (G.S.counts['heir_' + m] || 0) + 1) <= 3) say(`<span class="dim">${fill(lead)}</span>`);
     if (m === 'open' && openToggles(acts) && fire(acts.close)) return true;
-    if (fire(acts[m])) return true;
+    const n0 = G.out.length;
+    if (fire(acts[m])) { if (m === 'take' && verb === 'ask') for (let i = n0; i < G.out.length; i++) G.out[i] = askWords(G.out[i]); return true; }
   }
   return false;
 }

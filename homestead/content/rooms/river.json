@@ -808,6 +808,40 @@
       "o": 0.45,
       "id": "st_late_glow",
       "tag": "story"
+    },
+    {
+      "if": {
+        "notFlag": "r9_kiteFree"
+      },
+      "group": [
+        {
+          "poly": "295,55 345,110 295,165 245,110",
+          "fill": "#c8504a",
+          "opacity": 0.9
+        },
+        {
+          "line": [
+            295,
+            165,
+            250,
+            260
+          ],
+          "stroke": "#efe3c4",
+          "width": 2
+        },
+        {
+          "line": [
+            295,
+            165,
+            200,
+            520
+          ],
+          "stroke": "#efe3c4",
+          "width": 1,
+          "opacity": 0.7
+        }
+      ],
+      "tag": "r9verbs"
     }
   ],
   "hotspots": [
@@ -1306,6 +1340,34 @@
             "if": {
               "all": [
                 {
+                  "gripGhost": "take"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "plumsPicked"
+                },
+                {
+                  "notFlag": "r9_plumsLost"
+                }
+              ]
+            },
+            "text": "You grab the branch to pull it down to you. It whips, and half the plums let go at once, all together, into the river. You watch them ride the current away, bright as floats. The ones left on the branch are the ones that weren't ready.",
+            "do": [
+              {
+                "grasp": "take"
+              },
+              {
+                "set": "r9_plumsLost"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -1367,8 +1429,55 @@
               }
             ]
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "plumsPicked"
+                }
+              ]
+            },
+            "text": "You cup your palm under the lowest branch and wait. One plum lets go into your hand, warm and whole, then another. The ones that don't come aren't ready, and you leave them. Ripe fruit is the fruit that lets go.",
+            "do": [
+              {
+                "set": "plumsPicked"
+              },
+              {
+                "give": "plums"
+              },
+              {
+                "skill": "wild_fruit"
+              },
+              {
+                "letgo": [
+                  "take",
+                  "plum"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "before": "Late Summer"
+            },
+            "text": "You hold your palm under them. None of them comes. Hard as knuckles, green, no bigger than marbles. Not done being plums.",
+            "tag": "r9verbs"
+          },
+          {
+            "text": "The ripe ones already came to you. The rest are for the birds.",
+            "tag": "r9verbs"
+          }
         ]
-      }
+      },
+      "_verbs_r9verbs": [
+        "ask"
+      ]
     },
     {
       "id": "chokecherry",
@@ -2465,6 +2574,9 @@
               },
               {
                 "focus": "trout"
+              },
+              {
+                "grasp": "take"
               }
             ]
           },
@@ -2532,6 +2644,189 @@
         "listen": "You smile back. You're not sure who started."
       },
       "tag": "story"
+    },
+    {
+      "id": "r9_kite",
+      "name": "Kite in the Cottonwood",
+      "rect": [
+        230,
+        40,
+        130,
+        130
+      ],
+      "if": {
+        "notFlag": "r9_kiteFree"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "High in the cottonwood, a kite: red paper gone pink with sun, its tail wound three times around a branch. The string comes all the way down to a low limb, where someone tied it off, tight, with a lot of knots.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "take": [
+          {
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "with": "*",
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "open": [
+          {
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "make": [
+          {
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "close": [
+          {
+            "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You wait for the wind to do it. The wind comes; the tail only tightens on the branch. Waiting with the string still tied off is still holding on.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask it to come down. It strains toward you on the string, and can't, and pulls the other way, up.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing a snag. You see a kite doing what kites do: leaning into the wind, as hard as it can, with nothing to go on but the string.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "text": "You untie the string from the low limb, knot by knot, and open your hand. For a breath nothing happens. Then the wind takes the slack, the kite lifts, and the tail unwinds itself from the branch, once, twice, three times, as easily as it went on. It goes up. It doesn't come down. The string runs out through your fingers, and you let it.",
+            "do": [
+              {
+                "set": "r9_kiteFree"
+              },
+              {
+                "letgo": [
+                  "take",
+                  "kite"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You untied Amiya's kite from the cottonwood and let it go up. It didn't come down.",
+                  "thread": "kite"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ]
+      },
+      "tag": "r9verbs",
+      "_verbs_r9verbs": [
+        "look",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "stay",
+        "ask",
+        "soften",
+        "release"
+      ]
     }
   ],
   "exits": [
@@ -2598,7 +2893,8 @@
     "water",
     "tracks",
     "stones",
-    "nettles"
+    "nettles",
+    "r9_kite"
   ],
   "earlyExits": [
     "land"

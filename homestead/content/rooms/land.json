@@ -1297,6 +1297,26 @@
       "o": 0.45,
       "id": "st_dew_glow",
       "tag": "story"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "notFlag": "r9_doeDone"
+          }
+        ]
+      },
+      "brush": "muledeer",
+      "x": 1270,
+      "y": 500,
+      "s": 1.0,
+      "color": "#a08a6a",
+      "antlers": false,
+      "flip": true,
+      "tag": "r9verbs"
     }
   ],
   "hotspots": [
@@ -2258,7 +2278,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
+            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
             "do": [
               {
                 "set": [
@@ -2361,7 +2381,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
+            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
             "do": [
               {
                 "set": [
@@ -2929,6 +2949,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3063,6 +3089,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3155,6 +3187,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3271,6 +3309,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3387,6 +3431,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3503,6 +3553,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -3644,6 +3700,12 @@
                                 "text": "You let the swifts finish growing up in your chimney.",
                                 "thread": "swifts"
                               }
+                            },
+                            {
+                              "letgo": [
+                                "make",
+                                "ruth"
+                              ]
                             }
                           ]
                         }
@@ -4328,6 +4390,9 @@
                   "text": "The crows learned the scarecrow in nine days.",
                   "thread": "crows"
                 }
+              },
+              {
+                "grasp": "make"
               }
             ],
             "tag": "r8story"
@@ -4470,7 +4535,12 @@
               "flag": "crowsHere"
             },
             "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
-            "tag": "r8story"
+            "tag": "r8story",
+            "do": [
+              {
+                "grasp": "take"
+              }
+            ]
           }
         ],
         "use": [
@@ -4479,7 +4549,12 @@
               "flag": "crowsHere"
             },
             "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
-            "tag": "r8story"
+            "tag": "r8story",
+            "do": [
+              {
+                "grasp": "take"
+              }
+            ]
           }
         ],
         "open": [
@@ -4488,7 +4563,12 @@
               "flag": "crowsHere"
             },
             "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
-            "tag": "r8story"
+            "tag": "r8story",
+            "do": [
+              {
+                "grasp": "take"
+              }
+            ]
           }
         ],
         "close": [
@@ -4497,7 +4577,12 @@
               "flag": "crowsHere"
             },
             "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
-            "tag": "r8story"
+            "tag": "r8story",
+            "do": [
+              {
+                "grasp": "take"
+              }
+            ]
           }
         ]
       },
@@ -5356,7 +5441,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
+            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
             "do": [
               {
                 "set": [
@@ -5433,7 +5518,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
+            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
             "do": [
               {
                 "set": [
@@ -5469,7 +5554,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
+            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
             "do": [
               {
                 "set": [
@@ -7687,6 +7772,473 @@
         "listen": "You knock the block with your knuckle. Dense, dry, and old."
       },
       "tag": "r8bugs"
+    },
+    {
+      "id": "r9_hens",
+      "name": "Hens in the Yard",
+      "rect": [
+        690,
+        505,
+        170,
+        80
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r9_hawkHere"
+          },
+          {
+            "notFlag": "r9_hawkSaved"
+          },
+          {
+            "notFlag": "r9_hawkTook"
+          }
+        ]
+      },
+      "actions": {
+        "take": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "with": "*",
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "open": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "make": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "close": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "look": [
+          {
+            "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble.",
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you.",
+            "tag": "r9verbs"
+          }
+        ],
+        "listen": [
+          {
+            "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning.",
+            "tag": "r9verbs"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask them to go in. They can't hear you. They can only hear the sky.",
+            "tag": "r9verbs"
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. It doesn't help the frozen one.",
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let it be what it is. The shape tightens its circle.",
+            "tag": "r9verbs"
+          }
+        ]
+      },
+      "tag": "r9verbs",
+      "_verbs_r9verbs": [
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "look",
+        "stay",
+        "listen",
+        "ask",
+        "soften",
+        "release"
+      ]
+    },
+    {
+      "id": "r9_doe",
+      "name": "Doe at the Frost Line",
+      "rect": [
+        1190,
+        440,
+        160,
+        120
+      ],
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "notFlag": "r9_doeDone"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "At the frost line along the pasture fence, a doe, gray-brown, her breath smoking. She watches you. She'll go the moment you want anything from her.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "take": [
+          {
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back at the frost line, watching, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "with": "*",
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back at the frost line, watching, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "open": [
+          {
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back at the frost line, watching, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "make": [
+          {
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back at the frost line, watching, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "close": [
+          {
+            "text": "You take one step toward her. She's gone, three bounds and over the fence. A minute later she's back at the frost line, watching, exactly as far away as before.",
+            "do": [
+              {
+                "set": "r9_doeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r9_beGrown"
+            },
+            "text": "You stay very still and wait for her to come closer. She can feel the waiting. She stays exactly where she is.",
+            "do": [
+              {
+                "set": [
+                  "r9_doe_stay",
+                  "r9_doeSeen"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You stay very still and wait for her to come closer. She can feel the waiting. She stays exactly where she is.",
+            "tag": "r9verbs"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "notFlag": "r9_beGrown"
+            },
+            "text": "You soften your eyes, and your shoulders, and your breath. She lowers her head to the frosted grass, then lifts it again to check on you. You are still someone checking on her.",
+            "do": [
+              {
+                "set": [
+                  "r9_doe_soften",
+                  "r9_doeSeen"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You soften your eyes, and your shoulders, and your breath. She lowers her head to the frosted grass, then lifts it again to check on you. You are still someone checking on her.",
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "r9_beGrown"
+            },
+            "text": "You let go of wanting her closer. Nearly. Some of the wanting is still there, under the letting go, and she knows.",
+            "do": [
+              {
+                "set": [
+                  "r9_doe_release",
+                  "r9_doeSeen"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You let go of wanting her closer. Nearly. Some of the wanting is still there, under the letting go, and she knows.",
+            "tag": "r9verbs"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r9_beGrown"
+            },
+            "text": "You ask her, without words, to come. She flicks one ear. A request is still a pull.",
+            "do": [
+              {
+                "set": [
+                  "r9_doe_ask",
+                  "r9_doeSeen"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You ask her, without words, to come. She flicks one ear. A request is still a pull.",
+            "tag": "r9verbs"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "r9_beGrown"
+            },
+            "text": "Her breath, and the grass creaking under her hooves as it thaws. Your own heart, louder than either.",
+            "do": [
+              {
+                "set": [
+                  "r9_doe_listen",
+                  "r9_doeSeen"
+                ]
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "Her breath, and the grass creaking under her hooves as it thaws. Your own heart, louder than either.",
+            "tag": "r9verbs"
+          }
+        ],
+        "be": [
+          {
+            "text": "There is the frost, and the fence, and the doe, and no one standing apart from it, watching. She crosses the pasture. She passes close enough to touch, and doesn't stop, and doesn't need to. Where she passed, the frost on the grass has melted in the shape of four small hooves, and one bare hand.",
+            "do": [
+              {
+                "set": "r9_doeDone"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "At first frost a doe walked past you close enough to touch.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ]
+      },
+      "tag": "r9verbs",
+      "_verbs_r9verbs": [
+        "look",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "stay",
+        "soften",
+        "release",
+        "ask",
+        "listen",
+        "be"
+      ]
     }
   ],
   "exits": [
@@ -8129,7 +8681,9 @@
     "pond",
     "hillside",
     "seasoned",
-    "kindlingbox"
+    "kindlingbox",
+    "r9_hens",
+    "r9_doe"
   ],
   "earlyExits": [
     "kitchen",

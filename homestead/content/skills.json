@@ -2888,8 +2888,7 @@
     "part": "How It Began",
     "title": "Five acres",
     "text": [
-      "Building from scratch: try, fail, and try again a million times over.",
-      "A million is not an exaggeration. I've been counting."
+      "I failed at most of it at least once. Some of it I'm still failing at. I keep a list."
     ],
     "source": "story",
     "tag": "voices",
@@ -3176,10 +3175,10 @@
     "part": "Yoshua's Journal",
     "title": "Me and You",
     "text": [
-      "<b>Me:</b> Everything up here wants something.<br><b>You:</b> And you?<br><b>Me:</b> To not be scared of all of it.<br><b>You:</b> Put it on the list. Under goats."
+      "<b>Me:</b> Everything up here wants something.<br><b>You:</b> And you?<br><b>Me:</b> To not be scared of all of it.<br><b>You:</b> Put it on the list. Under goats.{reply:y_me2}"
     ],
     "source": "story",
-    "hand": "Written as a conversation, Me and You, the way he argued with himself. Pencil, on the back of a feed tag. (Draft fragment, after Yoshua's books.)",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. Pencil, on the back of a feed tag. (Draft fragment, after Yoshua's books.) Some lines in the margin are in a rounder hand.",
     "tag": "yoshua"
   },
   "y_unlearn": {
@@ -3219,10 +3218,10 @@
     "part": "Yoshua's Journal",
     "title": "Which one",
     "text": [
-      "<b>Me:</b> Aja asked who I'm talking to. I said myself. She said, which one?<br><b>You:</b> I'm just reading.<br><b>Me:</b> Reading what?<br><b>You:</b> This."
+      "<b>Me:</b> Aja asked who I'm talking to. I said myself. She said, which one?<br><b>You:</b> I'm just reading.<br><b>Me:</b> Reading what?<br><b>You:</b> This.{reply:y_me3}"
     ],
     "source": "story",
-    "hand": "Written as a conversation, Me and You, the way he argued with himself. On a page torn from a goat-kidding log. (Draft fragment, after Yoshua's books.)",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. On a page torn from a goat-kidding log. (Draft fragment, after Yoshua's books.) Some lines in the margin are in a rounder hand.",
     "tag": "yoshua"
   },
   "y_bigu": {
@@ -3272,10 +3271,10 @@
     "part": "Yoshua's Journal",
     "title": "Somebody is",
     "text": [
-      "<b>Me:</b> I keep writing like somebody's going to find these.<br><b>You:</b> Somebody is. I'm reading this by the river.<br><b>Me:</b> I know. Look at the tracks. Then look up."
+      "<b>Me:</b> I keep writing like somebody's going to find these.<br><b>You:</b> Somebody is. I'm reading this by the river.<br><b>Me:</b> I know. Look at the tracks. Then look up.{reply:y_me4}"
     ],
     "source": "story",
-    "hand": "Written as a conversation, Me and You, the way he argued with himself. The page has been folded into quarters and opened many times. (Draft fragment, after Yoshua's books.)",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. The page has been folded into quarters and opened many times. (Draft fragment, after Yoshua's books.) Some lines in the margin are in a rounder hand.",
     "tag": "yoshua"
   },
   "y_hands": {
@@ -3387,7 +3386,8 @@
     "part": "Yoshua's Journal",
     "title": "Whoever's reading",
     "text": [
-      "<b>Me:</b> Last one, probably.<br><b>You:</b> Who are you?<br><b>Me:</b> Whoever's reading. Hi. I've been writing to you the whole time."
+      "<b>Me:</b> Last one, probably.<br><b>You:</b> Who are you?<br><b>Me:</b> Whoever's reading. Hi. I've been writing to you the whole time.",
+      "{when r9_wrote}<span class=\"pastreply\"><b>Me:</b> You wrote back. I've got your answers here, in the margins, in our hands, from before you wrote them.</span>{/when}"
     ],
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. The last of them, on good paper, written slowly. (Draft fragment, after Yoshua's books.)",
@@ -3492,10 +3492,10 @@
     "part": "Yoshua's Journal",
     "title": "Long coat",
     "text": [
-      "<b>Me:</b> There's someone in the north field at dawn. Long coat. Just standing.<br><b>You:</b> Did you go out to him?<br><b>Me:</b> He waved. I waved back. He looked so relieved.<br><b>You:</b> Who was it?<br><b>Me:</b> Ask me in a year."
+      "<b>Me:</b> There's someone in the north field at dawn. Long coat. Just standing.<br><b>You:</b> Did you go out to him?<br><b>Me:</b> He waved. I waved back. He looked so relieved.<br><b>You:</b> Who was it?<br><b>Me:</b> Ask me in a year.{reply:y_r9pocket}"
     ],
     "source": "story",
-    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.) Some lines in the margin are in a rounder hand."
   },
   "y_meknock": {
     "tag": "r8story",
@@ -3526,5 +3526,459 @@
     ],
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
+  },
+  "r9_d_hen": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "SPECKLE SAYS YES",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "Stuck to the refrigerator door with a magnet shaped like a pear: a fat hen on a nest, a little blue cup drawn right by her beak, and a girl crouching beside her with both hands open on her knees. Under it: SPECKLE SAYS YES. {when r9_henDone}Someone has drawn small yellow scribbles all around the hen's feet. Chicks. They weren't there before.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "ellipse": [
+          400,
+          300,
+          150,
+          100
+        ],
+        "fill": "#d8d8d4"
+      },
+      {
+        "ellipse": [
+          300,
+          230,
+          50,
+          45
+        ],
+        "fill": "#d8d8d4"
+      },
+      {
+        "poly": "255,235 230,245 255,250",
+        "fill": "#e0a020"
+      },
+      {
+        "rect": [
+          200,
+          280,
+          50,
+          50
+        ],
+        "fill": "#3b6fb0",
+        "r": 6
+      },
+      {
+        "rect": [
+          560,
+          260,
+          60,
+          140
+        ],
+        "fill": "#c0504a",
+        "r": 20
+      },
+      {
+        "ellipse": [
+          590,
+          230,
+          30,
+          30
+        ],
+        "fill": "#e8c8a0"
+      }
+    ]
+  },
+  "r9_d_bees": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "HURRY PAPA",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A brown beard of bees on a branch, a box underneath with no lid, and a tall man shaking the branch so hard his hat flies off. Under it, in big letters going downhill: HURRY PAPA. {when swarm_boxed}Someone has drawn a lid on the box, very carefully, in the same brown.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          150,
+          140,
+          500,
+          18
+        ],
+        "fill": "#6a4a2a"
+      },
+      {
+        "ellipse": [
+          380,
+          210,
+          60,
+          80
+        ],
+        "fill": "#8a6a2a"
+      },
+      {
+        "rect": [
+          320,
+          360,
+          120,
+          90
+        ],
+        "fill": "#c8a060"
+      },
+      {
+        "rect": [
+          560,
+          180,
+          50,
+          200
+        ],
+        "fill": "#3a4a6a",
+        "r": 16
+      },
+      {
+        "ellipse": [
+          585,
+          150,
+          28,
+          28
+        ],
+        "fill": "#e8c8a0"
+      },
+      {
+        "rect": [
+          610,
+          80,
+          50,
+          18
+        ],
+        "fill": "#3a3a3a"
+      }
+    ]
+  },
+  "y_r9pocket": {
+    "tag": "r9verbs",
+    "part": "Yoshua's Journal",
+    "title": "In the pocket",
+    "source": "story",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. Pencil, folded into the coat pocket.",
+    "text": [
+      "<b>Me:</b> Amiya won't go in the cellar. She says there's a man down there.<br><b>You:</b> Is there?<br><b>Me:</b> My coat. I hung it there so she'd learn to look twice.<br><b>You:</b> Did she?<br><b>Me:</b> She looked once and saw a coat. I looked twice and saw a man. We're working on it."
+    ]
+  },
+  "r9_d_kite": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "THE KITE KNOWS THE WAY UP",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A red kite very high, with no string at all, and three stick people on a hill with their arms up, and one hand drawn very big, open, with nothing in it. Under it: THE KITE KNOWS THE WAY UP. {when r9_kiteFree}Someone has drawn a fourth person on the hill, small, arms up too.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "poly": "400,60 450,120 400,180 350,120",
+        "fill": "#c8504a"
+      },
+      {
+        "rect": [
+          0,
+          400,
+          800,
+          120
+        ],
+        "fill": "#8aa860"
+      },
+      {
+        "rect": [
+          250,
+          300,
+          16,
+          100
+        ],
+        "fill": "#3a3a3a"
+      },
+      {
+        "rect": [
+          300,
+          290,
+          16,
+          110
+        ],
+        "fill": "#3a3a3a"
+      },
+      {
+        "rect": [
+          350,
+          310,
+          14,
+          90
+        ],
+        "fill": "#3a3a3a"
+      },
+      {
+        "ellipse": [
+          620,
+          300,
+          70,
+          90
+        ],
+        "fill": "#e8c8a0"
+      }
+    ]
+  },
+  "y_r9crock": {
+    "tag": "r9verbs",
+    "part": "Yoshua's Journal",
+    "title": "The pickle crock",
+    "source": "story",
+    "hand": "Written as a conversation, Me and You. Rolled tight, tied with kite string.",
+    "text": [
+      "<b>Me:</b> Amiya got her hand stuck in the pickle crock today. Screamed the house down.<br><b>You:</b> How did she get it out?<br><b>Me:</b> She let go of the pickle.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. Took me forty years."
+    ]
+  },
+  "r9_d_jar": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "A HAND IN A JAR",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "Two drawings side by side. On the left a hand inside a jar, a fist, scribbled hard, red. On the right the same hand outside the jar, open, all five fingers, and the jar lying on its side. Under the left one: STUK. Under the right one: NOT STUK. {when r9_crockDone}Under NOT STUK, someone has added, in pencil: ME TOO.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          120,
+          140,
+          200,
+          260
+        ],
+        "fill": "#c8b090",
+        "r": 40,
+        "opacity": 0.6
+      },
+      {
+        "ellipse": [
+          220,
+          330,
+          45,
+          40
+        ],
+        "fill": "#c0504a"
+      },
+      {
+        "rect": [
+          470,
+          330,
+          260,
+          100
+        ],
+        "fill": "#c8b090",
+        "r": 40,
+        "opacity": 0.6
+      },
+      {
+        "ellipse": [
+          560,
+          200,
+          55,
+          60
+        ],
+        "fill": "#e8c8a0"
+      }
+    ]
+  },
+  "r9_d_deer": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "PAPA IS BEING A TREE",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A deer, very carefully, every leg, walking past a tall brown shape with leaves on its head and two eyes shut. Under it: THE DEER DOES NOT SEE PAPA. PAPA IS BEING A TREE. {when r9_doeDone}There are two trees now. The second one is smaller, and its eyes are shut too.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          0,
+          420,
+          800,
+          100
+        ],
+        "fill": "#e8ecf0"
+      },
+      {
+        "ellipse": [
+          300,
+          330,
+          90,
+          45
+        ],
+        "fill": "#a08a6a"
+      },
+      {
+        "rect": [
+          230,
+          360,
+          10,
+          70
+        ],
+        "fill": "#a08a6a"
+      },
+      {
+        "rect": [
+          360,
+          360,
+          10,
+          70
+        ],
+        "fill": "#a08a6a"
+      },
+      {
+        "rect": [
+          560,
+          180,
+          60,
+          250
+        ],
+        "fill": "#6a4a2a"
+      },
+      {
+        "ellipse": [
+          590,
+          160,
+          90,
+          70
+        ],
+        "fill": "#5a8a4a"
+      }
+    ]
+  },
+  "r9_d_table": {
+    "tag": "r9verbs",
+    "part": "Amiya's Drawings",
+    "title": "FOUR AT THE TABLE",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "The long table from above, four plates, three people with round heads, and the fourth chair drawn in very lightly, nobody in it yet, just a smile floating where a face would be. Under it: FOUR AT THE TABLE. ONE IS NOBODY YET. {when r9_chairDone}The floating smile has a face around it now, drawn in pencil, not crayon.{/when}"
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          150,
+          180,
+          500,
+          160
+        ],
+        "fill": "#c8a070",
+        "r": 10
+      },
+      {
+        "ellipse": [
+          230,
+          260,
+          30,
+          30
+        ],
+        "fill": "#f0f0f0"
+      },
+      {
+        "ellipse": [
+          400,
+          260,
+          30,
+          30
+        ],
+        "fill": "#f0f0f0"
+      },
+      {
+        "ellipse": [
+          570,
+          260,
+          30,
+          30
+        ],
+        "fill": "#f0f0f0"
+      },
+      {
+        "ellipse": [
+          400,
+          400,
+          40,
+          40
+        ],
+        "fill": "#f0f0f0",
+        "opacity": 0.5
+      }
+    ]
   }
 }

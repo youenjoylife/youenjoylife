@@ -2628,7 +2628,12 @@
               ]
             },
             "text": "You watch it. Not a bubble while you look. You watch harder. Nothing. Somewhere you read that bread is mostly waiting.",
-            "tag": "r8grip"
+            "tag": "r8grip",
+            "do": [
+              {
+                "grasp": "make"
+              }
+            ]
           },
           {
             "if": {
@@ -2887,6 +2892,64 @@
             "text": "Silence in the crock. It's waiting to be fed.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "starterFed"
+                },
+                {
+                  "notFlag": "starter_risen"
+                }
+              ]
+            },
+            "text": "You ask it for bread. It sits flat and gray in its crock and gives you nothing, the way a hungry thing does when you ask it for something first.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                }
+              ]
+            },
+            "text": "You ask. Nothing stirs. The crock is cold to your hand, pressed against the stone wall. It isn't refusing you. It can't, from there.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notFlag": "st_starterLeft"
+                }
+              ]
+            },
+            "text": "You ask it to hurry. One bubble rises, slow as a thought, and breaks. Nothing else does. It won't be hurried, and asking is a kind of hurrying.",
+            "do": [
+              {
+                "set": "r9_starterAsked"
+              }
+            ],
+            "tag": "r9verbs"
+          }
         ]
       },
       "secret": {
@@ -2903,6 +2966,9 @@
         "stay",
         "release",
         "listen"
+      ],
+      "_verbs_r9verbs": [
+        "ask"
       ]
     },
     {
@@ -2945,6 +3011,25 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "r9_chairDone"
+                }
+              ]
+            },
+            "text": "Four chairs. Three are worn pale where someone sat every day. The fourth is new wood, never sat in, pulled out a little from the table, the way you'd pull it out for someone.",
+            "do": [
+              {
+                "set": "r9_chairSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "if": {
               "all": [
@@ -3269,20 +3354,115 @@
         ],
         "soften": [
           {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "r9_chairDone"
+                }
+              ]
+            },
+            "text": "You stop seeing an empty chair. It's a chair. It's only empty if you're waiting for someone.",
+            "do": [
+              {
+                "set": "r9_chairSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
             "text": "Knife scars, a burn ring, a child's initials gouged in a corner. Somebody let this table be used.",
             "tag": "r8grip"
           }
         ],
         "stay": [
           {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "r9_chairDone"
+                }
+              ]
+            },
+            "text": "You sit in the new chair and wait. For someone to come in, for the kettle, for a reason. Nobody comes. Waiting is a way of being somewhere else.",
+            "do": [
+              {
+                "set": "r9_chairSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
             "text": "You sit at the table. Four chairs. You take the one with the least wear, and it creaks as if it's surprised.",
             "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "r9_chairDone"
+                }
+              ]
+            },
+            "text": "You let go of whoever the chair is for. It doesn't feel emptier. It doesn't feel fuller.",
+            "do": [
+              {
+                "set": "r9_chairSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "be": [
+          {
+            "text": "You sit in the new chair, and there is nothing you're waiting for. The table, the light on it, the stove ticking, and no one at the table who is missing anyone. When you get up, there are four plates set, and four cups, and the cup at your place is warm.",
+            "do": [
+              {
+                "set": "r9_chairDone"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "At first frost you sat in the fourth chair, and nobody was missing.",
+                  "thread": "year"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_chairDone"
+            },
+            "text": "Four chairs, four plates. Nothing to do. Nobody doing it.",
+            "tag": "r9verbs"
           }
         ]
       },
       "_verbs_r8grip": [
         "soften",
         "stay"
+      ],
+      "_verbs_r9verbs": [
+        "release",
+        "be"
       ]
     },
     {
@@ -5230,7 +5410,19 @@
             "text": "Bigu does not take questions at this time."
           }
         ],
-        "take": "You pick up Bigu. Bigu becomes liquid and pours back onto the woodbox.",
+        "take": [
+          {
+            "text": "You pick up Bigu. Bigu becomes liquid and pours back onto the woodbox.",
+            "do": [
+              {
+                "grasp": "take"
+              },
+              {
+                "mark": "r9_catGrab"
+              }
+            ]
+          }
+        ],
         "eat": "No. Absolutely not. Bigu heard that.",
         "use": [
           {
@@ -5270,6 +5462,45 @@
             "text": "You let her be a cat. She lets you be whatever you are.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notElapsed": [
+                "r9_catGrab",
+                1
+              ]
+            },
+            "text": "Bigu looks at you, then at the hand you grabbed her with, and turns to face the wall. Not today.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "notFlag": "r9_catCame"
+            },
+            "text": "You ask her to come. She considers it, the way she considers everything. Then she gets up, stretches front and back, and comes, and sits on your foot, which is her answer.",
+            "do": [
+              {
+                "letgo": [
+                  "take",
+                  "cat"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r9_catCame"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "She comes when she likes. Today she likes.",
+            "tag": "r9verbs"
+          }
         ]
       },
       "art": [
@@ -5284,6 +5515,9 @@
       "_verbs_r8grip": [
         "soften",
         "release"
+      ],
+      "_verbs_r9verbs": [
+        "ask"
       ]
     },
     {
@@ -5908,7 +6142,39 @@
         340
       ],
       "actions": {
-        "look": "The refrigerator, silent since the lights went out, its door shut tight.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_brood"
+                },
+                {
+                  "not": {
+                    "skill": "r9_d_hen"
+                  }
+                }
+              ]
+            },
+            "text": "The refrigerator, silent since the lights went out. Stuck to the door with a pear-shaped magnet: one of Amiya's drawings. A fat hen on a nest, a blue cup by her beak, and a girl crouching beside her with her hands open on her knees. SPECKLE SAYS YES.",
+            "do": [
+              {
+                "skill": "r9_d_hen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "skill": "r9_d_hen"
+            },
+            "text": "The refrigerator, silent since the lights went out. On the door, the hen drawing: SPECKLE SAYS YES.",
+            "tag": "r9verbs"
+          },
+          {
+            "text": "The refrigerator, silent since the lights went out, its door shut tight."
+          }
+        ],
         "open": {
           "text": "You take a breath and pull.",
           "do": [

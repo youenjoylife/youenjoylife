@@ -550,6 +550,28 @@
             "if": {
               "all": [
                 {
+                  "flag": "milkLearned"
+                },
+                {
+                  "notFlag": "r9_bramLooked"
+                },
+                {
+                  "notFlag": "goatsOut"
+                }
+              ]
+            },
+            "text": "Juniper chews. Bramble grinds her neck against the post, and again, until the hair there is worn to skin. When you reach for her she swings her head at your hand. She's done that all summer.",
+            "do": [
+              {
+                "set": "r9_bramLooked"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "barnAwake"
                 },
                 {
@@ -680,6 +702,64 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bramLooked"
+                },
+                {
+                  "notFlag": "r9_burrSeen"
+                },
+                {
+                  "notFlag": "r9_burrDone"
+                },
+                {
+                  "not": {
+                    "notElapsed": [
+                      "r9_collar",
+                      1
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Bramble swings her head at your hand, hard. Not you. Not there.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_burrSeen"
+                },
+                {
+                  "notFlag": "r9_burrDone"
+                }
+              ]
+            },
+            "text": "You slip two fingers under her collar and work the burr out, slow, a hair at a time. She stands for it, shaking. When it comes free she shakes her whole body like a wet dog, then leans every pound she has against your leg and stays there.",
+            "do": [
+              {
+                "set": "r9_burrDone"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble had a burr under her collar all summer. Now she leans on you.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "if": {
               "all": [
@@ -816,6 +896,39 @@
         ],
         "use": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_burrSeen"
+                },
+                {
+                  "notFlag": "r9_burrDone"
+                }
+              ]
+            },
+            "text": "You slip two fingers under her collar and work the burr out, slow, a hair at a time. She stands for it, shaking. When it comes free she shakes her whole body like a wet dog, then leans every pound she has against your leg and stays there.",
+            "do": [
+              {
+                "set": "r9_burrDone"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble had a burr under her collar all summer. Now she leans on you.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
             "with": "bucket",
             "if": {
               "all": [
@@ -886,6 +999,39 @@
             "if": {
               "all": [
                 {
+                  "flag": "r9_burrSeen"
+                },
+                {
+                  "notFlag": "r9_burrDone"
+                }
+              ]
+            },
+            "text": "You slip two fingers under her collar and work the burr out, slow, a hair at a time. She stands for it, shaking. When it comes free she shakes her whole body like a wet dog, then leans every pound she has against your leg and stays there.",
+            "do": [
+              {
+                "set": "r9_burrDone"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble had a burr under her collar all summer. Now she leans on you.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "__never"
@@ -952,6 +1098,56 @@
             "if": {
               "all": [
                 {
+                  "flag": "r9_burrSeen"
+                },
+                {
+                  "notFlag": "r9_burrDone"
+                }
+              ]
+            },
+            "text": "You slip two fingers under her collar and work the burr out, slow, a hair at a time. She stands for it, shaking. When it comes free she shakes her whole body like a wet dog, then leans every pound she has against your leg and stays there.",
+            "do": [
+              {
+                "set": "r9_burrDone"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble had a burr under her collar all summer. Now she leans on you.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notElapsed": [
+                    "r9_collar",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Juniper turns her head away from your hand. She remembers the collar. Not yet; give her the day.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "barnAwake"
                 },
                 {
@@ -973,6 +1169,28 @@
           }
         ],
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bramLooked"
+                },
+                {
+                  "notFlag": "r9_burrSeen"
+                }
+              ]
+            },
+            "text": "You stop seeing Bramble as the difficult one, and just look at her. She shakes her head, and shakes it again. She rubs the same spot on the post. Under the collar, where she rubs, the hair is matted around something hard: a burr, worked deep, the size of a knuckle. All summer. Nobody was looking at her. Only at what she did.",
+            "do": [
+              {
+                "set": "r9_burrSeen"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "if": {
               "all": [
@@ -1202,6 +1420,12 @@
                             },
                             {
                               "set": "st_juniperBalk"
+                            },
+                            {
+                              "grasp": "take"
+                            },
+                            {
+                              "mark": "r9_collar"
                             }
                           ]
                         }
@@ -1724,6 +1948,12 @@
                                     },
                                     {
                                       "set": "st_juniperBalk"
+                                    },
+                                    {
+                                      "grasp": "take"
+                                    },
+                                    {
+                                      "mark": "r9_collar"
                                     }
                                   ]
                                 }
@@ -2093,7 +2323,60 @@
         220
       ],
       "actions": {
-        "look": "The coop: nest boxes, a roost bar, six hens of strong opinions. A fifth-generation cross Yoshua bred for this land, plus one barred hen from the old hatchery stock. Eggs in the straw, and always one hidden under it.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "The barred hen sits flat in the corner box, feathers puffed out to the walls. Her water dish by the door is bone dry, and she hasn't once looked toward it. She looks at you instead.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "The barred hen sits flat in the corner box, calm now, her eyes open. A full dish of water at her elbow.",
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_henDone"
+            },
+            "text": "The barred hen walks the barn floor with her chicks pouring after her like spilled seed. She shows them a beetle. They are not impressed. She shows them again.",
+            "tag": "r9verbs"
+          },
+          {
+            "text": "The coop: nest boxes, a roost bar, six hens of strong opinions. A fifth-generation cross Yoshua bred for this land, plus one barred hen from the old hatchery stock. Eggs in the straw, and always one hidden under it."
+          }
+        ],
         "open": [
           {
             "if": {
@@ -2140,6 +2423,73 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henPecked"
+                },
+                {
+                  "notHas": "eggs"
+                },
+                {
+                  "not": {
+                    "notElapsed": [
+                      "eggsAt",
+                      4
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You slide a hand under the barred hen. She strikes twice, fast, and the egg you come away with is cracked in your palm, warm, and not yours. You take the others' eggs from the other boxes. Hers stay under her.",
+            "do": [
+              {
+                "give": "eggs"
+              },
+              {
+                "mark": "eggsAt"
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "set": "r9_henPecked"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r9_henPecked"
+                }
+              ]
+            },
+            "text": "Your hand goes toward the corner box and stops. You remember the beak.",
+            "tag": "r9verbs"
+          },
           {
             "if": {
               "all": [
@@ -2347,6 +2697,27 @@
         ],
         "stay": [
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You sit by the corner box a long while. She doesn't move, and nothing under her moves. Watching her is not the thing she needs.",
+            "tag": "r9verbs"
+          },
+          {
             "text": "You stay until dusk. One by one the hens file in and hop up to the roost bar, shuffling, settling, arguing about places. They count the daylight: long days, lots of eggs; short days, they rest. Lock the door now. Coyotes were hunting here before there were chickens.",
             "do": [
               {
@@ -2377,6 +2748,60 @@
         ],
         "use": [
           {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You fill her dish and set it right by the nest box, where she can reach without standing. She drinks without getting up, a long time, her eyes closing between swallows.",
+            "do": [
+              {
+                "set": "r9_henWater"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You fill her dish and set it right by the nest box, where she can reach without standing. She drinks without getting up, a long time, her eyes closing between swallows.",
+            "do": [
+              {
+                "set": "r9_henWater"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
             "with": "cl_rushlight",
             "if": {
               "notFlag": "cl_lit"
@@ -2397,6 +2822,87 @@
             "text": "It's burning there already, every dawn.",
             "tag": "chains_b"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "The barred hen flattens over the nest and makes a sound like a kettle just before it sings. Not a no to you. A no to the whole world. Her eye goes to the dry dish by the door, and comes back to you.",
+            "do": [
+              {
+                "set": "r9_henRefused"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You crouch by the box and ask her, the way you'd ask anyone. She shifts. Just enough. Under her, one egg is pipping: a crack, a wet beak, working. Then she settles back over it, and over your hand, warm, as if you were one of hers. When you take your hand out there's an egg in it, a cold one, one that was never going to hatch. She gave you that one.",
+            "do": [
+              {
+                "set": "r9_henDone"
+              },
+              {
+                "letgo": [
+                  "take",
+                  "hen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You asked the brooding hen instead of reaching under her. She gave you the egg that wasn't going to hatch.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_henDone"
+            },
+            "text": "The barred hen clucks once at you from the floor, her chicks around her feet, and goes back to teaching them.",
+            "tag": "r9verbs"
+          }
         ]
       },
       "anim": {
@@ -2406,6 +2912,9 @@
       },
       "_verbs_chains_b": [
         "use"
+      ],
+      "_verbs_r9verbs": [
+        "ask"
       ]
     },
     {
@@ -2447,7 +2956,11 @@
         220
       ],
       "actions": {
-        "look": "Winter hay. Behind the bales, the corner of a wooden chest.",
+        "look": [
+          {
+            "text": "Winter hay. Behind the bales, the corner of a wooden chest, and a stack of empty hive boxes with frames hung inside, smelling of old wax."
+          }
+        ],
         "open": [
           {
             "if": {
@@ -2476,14 +2989,7 @@
         "take": [
           {
             "if": {
-              "all": [
-                {
-                  "flag": "__never"
-                },
-                {
-                  "notFlag": "swarm_box"
-                }
-              ]
+              "notFlag": "swarm_box"
             },
             "text": "Behind the hay: a stack of empty hive boxes, frames hung inside. You take one.",
             "do": [

@@ -4551,6 +4551,9 @@
                   "text": "You chased off the night-digger.",
                   "thread": "digger"
                 }
+              },
+              {
+                "grasp": "take"
               }
             ],
             "tag": "r8story"
@@ -4576,6 +4579,9 @@
                   "text": "You chased off the night-digger.",
                   "thread": "digger"
                 }
+              },
+              {
+                "grasp": "take"
               }
             ],
             "tag": "r8story"
@@ -4601,6 +4607,9 @@
                   "text": "You chased off the night-digger.",
                   "thread": "digger"
                 }
+              },
+              {
+                "grasp": "take"
               }
             ],
             "tag": "r8story"
@@ -4626,6 +4635,9 @@
                   "text": "You chased off the night-digger.",
                   "thread": "digger"
                 }
+              },
+              {
+                "grasp": "take"
               }
             ],
             "tag": "r8story"
@@ -4651,6 +4663,9 @@
                   "text": "You chased off the night-digger.",
                   "thread": "digger"
                 }
+              },
+              {
+                "grasp": "take"
               }
             ],
             "tag": "r8story"
@@ -4676,16 +4691,6 @@
         140,
         150
       ],
-      "if": {
-        "any": [
-          {
-            "flag": "__never"
-          },
-          {
-            "flag": "swarm_hived"
-          }
-        ]
-      },
       "art": [
         {
           "rect": [

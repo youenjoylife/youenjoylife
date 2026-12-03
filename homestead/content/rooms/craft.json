@@ -2839,7 +2839,15 @@
         80
       ],
       "actions": {
-        "look": "Spun wool, traded for eggs in better years.",
+        "look": [
+          {
+            "text": "Spun wool, traded for eggs in better years. On top, a carded tuft of tan goat hair with a burr still caught in it, tight as a fist. Pinned to it, in Aja's hand: B. NEVER SAYS.",
+            "tag": "r9verbs"
+          },
+          {
+            "text": "Spun wool, traded for eggs in better years."
+          }
+        ],
         "use": [
           {
             "with": "rug_rags",

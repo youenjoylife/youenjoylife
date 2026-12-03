@@ -846,6 +846,8 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 #game.noclock #b-wait, #game.noclock #clock .clock-head span, #game.noclock #clock .clock-bar { display: none; }
 #game.clockghost #b-wait, #game.clockghost #clock .clock-head span { opacity: .45; }
 .crayon { font-family: var(--font-display); font-weight: 700; letter-spacing: .08em; color: #3b6fb0; }
+.pastreply { display: block; margin-top: .4em; font-style: italic; opacity: .78; color: #6a5236; }
+.newverb.grip.tighten { color: #8a4a3a; }
 .notice.hidden-to { font-style: italic; }
 .glyphs span { font-size: 26px; margin-right: 10px; }
 .glyphs small { font-size: 12px; }

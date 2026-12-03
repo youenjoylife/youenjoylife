@@ -1923,6 +1923,52 @@
       "fill": "#9a9a98",
       "r": 3,
       "tag": "chains_a"
+    },
+    {
+      "if": {
+        "notFlag": "r9_crockDone"
+      },
+      "group": [
+        {
+          "rect": [
+            715,
+            600,
+            90,
+            150
+          ],
+          "fill": "#8a6a4a",
+          "r": 30
+        },
+        {
+          "rect": [
+            742,
+            572,
+            36,
+            34
+          ],
+          "fill": "#7a5a3a",
+          "r": 6
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "if": {
+        "flag": "r9_crockDone"
+      },
+      "group": [
+        {
+          "rect": [
+            700,
+            690,
+            150,
+            60
+          ],
+          "fill": "#8a6a4a",
+          "r": 30
+        }
+      ],
+      "tag": "r9verbs"
     }
   ],
   "hotspots": [
@@ -3098,6 +3144,238 @@
         "take": "It's a hole. It's very attached to the wall."
       },
       "tag": "chains_a"
+    },
+    {
+      "id": "r9_crock",
+      "name": "Narrow-Necked Crock",
+      "rect": [
+        700,
+        560,
+        120,
+        200
+      ],
+      "if": {
+        "notFlag": "r9_crockDone"
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "A tall stoneware crock with a neck so narrow you'd have to squeeze your hand to get it in. At the bottom, something catches the light: a roll of paper, tied with string.",
+            "do": [
+              {
+                "set": "r9_crockSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notFlag": "r9_crockStuck"
+            },
+            "text": "You squeeze your hand in through the neck and close it on the roll at the bottom. Now your fist won't come back out. You pull. The crock comes with you, heavy, and knocks the shelf. You're caught, and the only thing holding you is your own hand.",
+            "do": [
+              {
+                "set": [
+                  "r9_crockSeen",
+                  "r9_crockStuck"
+                ]
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "Your fist is still in the crock. Pulling harder only makes the fist bigger.",
+            "tag": "r9verbs"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "r9_crockStuck"
+            },
+            "text": "You squeeze your hand in through the neck and close it on the roll at the bottom. Now your fist won't come back out. You pull. The crock comes with you, heavy, and knocks the shelf. You're caught, and the only thing holding you is your own hand.",
+            "do": [
+              {
+                "set": [
+                  "r9_crockSeen",
+                  "r9_crockStuck"
+                ]
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "Your fist is still in the crock. Pulling harder only makes the fist bigger.",
+            "tag": "r9verbs"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "notFlag": "r9_crockStuck"
+            },
+            "text": "You squeeze your hand in through the neck and close it on the roll at the bottom. Now your fist won't come back out. You pull. The crock comes with you, heavy, and knocks the shelf. You're caught, and the only thing holding you is your own hand.",
+            "do": [
+              {
+                "set": [
+                  "r9_crockSeen",
+                  "r9_crockStuck"
+                ]
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "Your fist is still in the crock. Pulling harder only makes the fist bigger.",
+            "tag": "r9verbs"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "notFlag": "r9_crockStuck"
+            },
+            "text": "You squeeze your hand in through the neck and close it on the roll at the bottom. Now your fist won't come back out. You pull. The crock comes with you, heavy, and knocks the shelf. You're caught, and the only thing holding you is your own hand.",
+            "do": [
+              {
+                "set": [
+                  "r9_crockSeen",
+                  "r9_crockStuck"
+                ]
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "Your fist is still in the crock. Pulling harder only makes the fist bigger.",
+            "tag": "r9verbs"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "Nothing you're holding fits through that neck.",
+            "tag": "r9verbs"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "You stand there with your hand in a crock. Nothing changes. Nothing is going to, while you hold on.",
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You sit with the crock a while. The roll at the bottom doesn't come any closer.",
+            "do": [
+              {
+                "set": "r9_crockSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the crock for it. It's a crock. Its whole nature is to keep things.",
+            "do": [
+              {
+                "set": "r9_crockSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "r9_crockStuck"
+            },
+            "text": "You open your hand. Your fingers slide out easy, empty. Then, because there's nothing to hold anymore, you just tip the crock on its side, and the roll of paper slides out across the shelf to you on its own.",
+            "do": [
+              {
+                "set": "r9_crockDone"
+              },
+              {
+                "unset": "r9_crockStuck"
+              },
+              {
+                "letgo": [
+                  "take",
+                  "crock"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "skill": "y_r9crock"
+              }
+            ],
+            "tag": "r9verbs"
+          },
+          {
+            "text": "You let go of wanting what's in it. Then it's easy: you don't reach in at all. You tip the crock on its side, and the roll of paper slides out across the shelf to you on its own.",
+            "do": [
+              {
+                "set": "r9_crockDone"
+              },
+              {
+                "letgo": [
+                  "take",
+                  "crock"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "skill": "y_r9crock"
+              }
+            ],
+            "tag": "r9verbs"
+          }
+        ]
+      },
+      "tag": "r9verbs",
+      "_verbs_r9verbs": [
+        "look",
+        "take",
+        "open",
+        "make",
+        "close",
+        "use",
+        "stay",
+        "ask",
+        "release"
+      ]
     }
   ],
   "exits": [
@@ -3157,7 +3435,8 @@
   "early": [
     "tally",
     "spices",
-    "beansack"
+    "beansack",
+    "r9_crock"
   ],
   "earlyExits": [
     "kitchen"

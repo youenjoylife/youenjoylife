@@ -2930,6 +2930,12 @@
                           "text": "After the hail, you waited.",
                           "thread": "hail"
                         }
+                      },
+                      {
+                        "letgo": [
+                          "make",
+                          "hail"
+                        ]
                       }
                     ]
                   }
@@ -3659,6 +3665,9 @@
                           "text": "Your arrow missed the stag and hit a wild hive.",
                           "thread": "stag"
                         }
+                      },
+                      {
+                        "grasp": "take"
                       }
                     ]
                   },
@@ -3684,6 +3693,9 @@
                           "text": "The pale stag was an old buck. He fed you all winter.",
                           "thread": "stag"
                         }
+                      },
+                      {
+                        "grasp": "take"
                       }
                     ]
                   }
@@ -3717,6 +3729,12 @@
                           "text": "You stood still, and the pale stag waited for you up the draw.",
                           "thread": "stag"
                         }
+                      },
+                      {
+                        "letgo": [
+                          "take",
+                          "stag"
+                        ]
                       }
                     ]
                   }
@@ -3750,6 +3768,12 @@
                           "text": "You stood still, and the pale stag waited for you up the draw.",
                           "thread": "stag"
                         }
+                      },
+                      {
+                        "letgo": [
+                          "take",
+                          "stag"
+                        ]
                       }
                     ]
                   }
@@ -3775,6 +3799,9 @@
                           "text": "The pale stag left when it was ready.",
                           "thread": "stag"
                         }
+                      },
+                      {
+                        "grasp": "take"
                       }
                     ]
                   }
@@ -5294,6 +5321,12 @@
                     "do": [
                       {
                         "skill": "goats"
+                      },
+                      {
+                        "letgo": [
+                          "take",
+                          "bramble"
+                        ]
                       }
                     ]
                   }
@@ -5315,6 +5348,9 @@
                           "text": "A sag in the fence, and a goat in the beans.",
                           "thread": "goats"
                         }
+                      },
+                      {
+                        "grasp": "take"
                       }
                     ]
                   }
@@ -7091,6 +7127,12 @@
                       },
                       {
                         "mark": "visitAt"
+                      },
+                      {
+                        "letgo": [
+                          "make",
+                          "ruth"
+                        ]
                       }
                     ]
                   }
@@ -7743,12 +7785,19 @@
                 "notFlag": "deepOpen"
               },
               {
-                "gripGone": "take"
+                "gripLoose": "take"
               },
               {
-                "verbsLeft": [
-                  "<=",
-                  2
+                "any": [
+                  {
+                    "verbsLeft": [
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "gripLoose": "make"
+                  }
                 ]
               }
             ]
@@ -7813,6 +7862,782 @@
       },
       "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're ready for the beds.",
       "tag": "r8bugs"
+    },
+    {
+      "id": "r9_beCircle",
+      "room": "circle",
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "notFlag": "r9_beGrown"
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": "r9_beGrown"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_brood",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "act": 2
+          },
+          {
+            "phaseIs": [
+              "High Summer",
+              "Late Summer"
+            ]
+          },
+          {
+            "notFlag": "r9_brood"
+          }
+        ]
+      },
+      "text": "In the corner nest box the barred hen has gone flat and wide, twice her size, and she doesn't get up when you come in. Her eyes are half shut. She's counting something.",
+      "do": [
+        {
+          "set": "r9_brood"
+        },
+        {
+          "mark": "r9_broodAt"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_swarm",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "phaseIs": [
+              "High Summer",
+              "Late Summer"
+            ]
+          },
+          {
+            "notFlag": "r9_swarmHang"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          }
+        ]
+      },
+      "text": "A roar in the orchard like rain coming, though the sky is clear. Bees, thousands, pouring out of nowhere in a slow brown cloud, and settling, settling, into a hanging beard on the low apple limb. It hums. It won't hang there long.",
+      "do": [
+        {
+          "set": "r9_swarmHang"
+        },
+        {
+          "markStep": "r9_swarmAt"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_swarmGo",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_swarmHang"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "notFlag": "r9_swarmGone"
+          },
+          {
+            "stepsSince": [
+              "r9_swarmAt",
+              ">=",
+              12
+            ]
+          }
+        ]
+      },
+      "text": "From the orchard, the roar again, rising. The swarm lifts off the apple limb all at once, a dark coil turning in the air, and goes over the hill toward the cottonwoods. Wherever it settles now, it won't be here.",
+      "quiet": true,
+      "do": [
+        {
+          "set": "r9_swarmGone"
+        },
+        {
+          "mark": "r9_swarmGoneAt"
+        },
+        {
+          "ripple": {
+            "text": "The swarm hung in the orchard while you were busy, and then it left.",
+            "thread": "swarm"
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_swarm2",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_swarmGone"
+          },
+          {
+            "notFlag": "r9_swarm2"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "elapsed": [
+              "r9_swarmGoneAt",
+              5
+            ]
+          },
+          {
+            "not": {
+              "phase": "First Frost"
+            }
+          }
+        ]
+      },
+      "text": "A smaller roar. A second swarm, half the size of the first, a late daughter of some hive in the hills, settling on the same low limb. Same hum. Same hurry.",
+      "do": [
+        {
+          "set": "r9_swarm2"
+        },
+        {
+          "unset": "r9_swarmGone"
+        },
+        {
+          "markStep": "r9_swarmAt"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_hawk",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "phaseIs": [
+              "High Summer",
+              "Late Summer"
+            ]
+          },
+          {
+            "seen": "garden"
+          },
+          {
+            "notFlag": "r9_hawkHere"
+          }
+        ]
+      },
+      "text": "The hens are out, scratching along the barn wall. Then the sparrows in the hedge go silent, all at once. Every hen freezes. High over the pasture, a shape turns one slow circle.",
+      "do": [
+        {
+          "set": "r9_hawkHere"
+        },
+        {
+          "markStep": "r9_hawkAt"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_hawkTakes",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_hawkHere"
+          },
+          {
+            "notFlag": "r9_hawkSaved"
+          },
+          {
+            "notFlag": "r9_hawkTook"
+          },
+          {
+            "stepsSince": [
+              "r9_hawkAt",
+              ">=",
+              2
+            ]
+          }
+        ]
+      },
+      "text": "From the yard, a burst of feathers by the barn wall, and a shadow going up heavy. When you get there the hens are under the coop, all but one red one. A few feathers turn over in the dust. You were watching. Watching was the wrong thing.",
+      "quiet": true,
+      "do": [
+        {
+          "set": "r9_hawkTook"
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "A hawk took a red hen from the yard while you watched it circle.",
+            "thread": "hens"
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_beGrows",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "notFlag": "r9_beGrown"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_release"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_release"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_release"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  },
+                  {
+                    "flag": "r9_doe_release"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_release"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_stay"
+                  },
+                  {
+                    "flag": "r9_doe_release"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r9_doe_soften"
+                  },
+                  {
+                    "flag": "r9_doe_ask"
+                  },
+                  {
+                    "flag": "r9_doe_listen"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "text": "<span class=\"newverb\">You've tried every way of being still that you know, and every one of them was still a way of wanting something. So you stop. Not trying to stop. Just stopping. BE grows in your hands, the last one.</span>",
+      "do": [
+        {
+          "set": "r9_beGrown"
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_rep_y_me2",
+      "if": {
+        "all": [
+          {
+            "skill": "y_me2"
+          },
+          {
+            "notFlag": "wrote_y_me2"
+          }
+        ]
+      },
+      "do": [
+        {
+          "choice": {
+            "prompt": "You're still thinking about the page from the kidding board. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
+            "options": [
+              {
+                "text": "\"Both of us.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me2",
+                          0
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"Tell Aja I said hi.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me2",
+                          1
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"I'm not sure I'm the one reading.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me2",
+                          2
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave the margin blank.",
+                "then": [
+                  {
+                    "text": "You leave it. Some pages are for reading.",
+                    "do": [
+                      {
+                        "set": "wrote_y_me2"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "always": true
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_rep_y_me3",
+      "if": {
+        "all": [
+          {
+            "skill": "y_me3"
+          },
+          {
+            "notFlag": "wrote_y_me3"
+          }
+        ]
+      },
+      "do": [
+        {
+          "choice": {
+            "prompt": "You're still thinking about the page from the cottonwood roots. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
+            "options": [
+              {
+                "text": "\"I'm scared up here.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me3",
+                          0
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"I looked up. What was I supposed to see?\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me3",
+                          1
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"Who are you writing to?\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me3",
+                          2
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave the margin blank.",
+                "then": [
+                  {
+                    "text": "You leave it. Some pages are for reading.",
+                    "do": [
+                      {
+                        "set": "wrote_y_me3"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "always": true
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_rep_y_me4",
+      "if": {
+        "all": [
+          {
+            "skill": "y_me4"
+          },
+          {
+            "notFlag": "wrote_y_me4"
+          }
+        ]
+      },
+      "do": [
+        {
+          "choice": {
+            "prompt": "You're still thinking about the page from the woodbox. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
+            "options": [
+              {
+                "text": "\"I keep your fire going.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me4",
+                          0
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"Where did you go?\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me4",
+                          1
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"It feels like you're talking to me.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_me4",
+                          2
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave the margin blank.",
+                "then": [
+                  {
+                    "text": "You leave it. Some pages are for reading.",
+                    "do": [
+                      {
+                        "set": "wrote_y_me4"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "always": true
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_rep_y_r9pocket",
+      "if": {
+        "all": [
+          {
+            "skill": "y_r9pocket"
+          },
+          {
+            "notFlag": "wrote_y_r9pocket"
+          }
+        ]
+      },
+      "do": [
+        {
+          "choice": {
+            "prompt": "You're still thinking about the page from the coat pocket. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
+            "options": [
+              {
+                "text": "\"I saw a man too.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_r9pocket",
+                          0
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"Tell Amiya it's only a coat.\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_r9pocket",
+                          1
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "\"Was it you, in the north field?\"",
+                "then": [
+                  {
+                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
+                    "do": [
+                      {
+                        "reply": [
+                          "y_r9pocket",
+                          2
+                        ]
+                      },
+                      {
+                        "evo": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Leave the margin blank.",
+                "then": [
+                  {
+                    "text": "You leave it. Some pages are for reading.",
+                    "do": [
+                      {
+                        "set": "wrote_y_r9pocket"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "always": true
+          }
+        }
+      ],
+      "tag": "r9verbs"
     }
   ],
   "verbs": [
@@ -8156,6 +8981,7 @@
     "<b>You begin at the gate</b>, at the end of a long walk up from the empty town. Look, touch, and listen. The homestead shows itself to people who pay attention.",
     "<b>Pick a verb, then a thing.</b> Tap a verb, then something in the scene or your pack.",
     "<b>Your verbs are your mind.</b> Open something open and it closes. Tap food twice with Use to eat it. As you learn, doing verbs crumble off the bar and being verbs grow; whatever left hands its work on, and the game says to whom.",
+    "<b>Letting go is earned.</b> A doing verb fades when you choose the softer way, again and again, and grips back when you grab. Ask can be refused: a no is an answer, and it tells you something.",
     "<b>Zoom</b> by pinching, or with + and −. Drag to look around. Double-tap or double-click to jump in or out.",
     "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on someone to share it.",
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
@@ -14834,8 +15660,7 @@
         "Smoke thickens in the notch and curls toward you. Down in the black dust a coal is breathing, small as a seed and as old as the sun.",
         "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
         "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
-        "And the whole clearing is listening, the way a held breath listens. Not to you. With you.",
-        "Fire burns. Illusion burns."
+        "And the whole clearing is listening, the way a held breath listens. Not to you. With you."
       ],
       "back": "Tend the fire"
     },
@@ -16553,6 +17378,223 @@
         }
       ],
       "tag": "chains_g"
+    },
+    {
+      "id": "r9_hen",
+      "order": 61,
+      "title": "The Broody Hen",
+      "where": "barn",
+      "line": "The barred hen won't get off the nest, and won't let you near it.",
+      "opens": {
+        "any": [
+          {
+            "flag": "r9_henRefused"
+          },
+          {
+            "flag": "r9_henPecked"
+          }
+        ]
+      },
+      "done": {
+        "flag": "r9_henDone"
+      },
+      "nudge": [
+        "\"A hen sitting tight doesn't leave for anything. Not even for what she needs.\"",
+        "\"What has she gone without, sitting there?\""
+      ],
+      "hints": {
+        "barn": "The barred hen sits tight in the corner box."
+      },
+      "steps": [
+        {
+          "t": "Find out what she's going without.",
+          "done": {
+            "flag": "r9_henWater"
+          }
+        },
+        {
+          "t": "Ask her.",
+          "show": {
+            "flag": "r9_henWater"
+          },
+          "done": {
+            "flag": "r9_henDone"
+          }
+        }
+      ],
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_swarm",
+      "order": 62,
+      "title": "The Swarm",
+      "where": "orchard",
+      "line": "A beard of bees hangs from the apple limb. Not for long.",
+      "opens": {
+        "flag": "r9_swarmHang"
+      },
+      "done": {
+        "flag": "swarm_boxed"
+      },
+      "fades": {
+        "all": [
+          {
+            "flag": "r9_swarmGone"
+          },
+          {
+            "flag": "r9_swarm2"
+          }
+        ]
+      },
+      "fadeText": "The swarms are gone over the hill. Somewhere a hollow cottonwood hums.",
+      "nudge": [
+        "\"A swarm is a hive between homes. It hangs while it decides.\"",
+        "\"What would it take to be the place they choose?\""
+      ],
+      "hints": {
+        "orchard": "The swarm hums on the apple limb."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_shape",
+      "order": 63,
+      "title": "Something in the Cellar",
+      "where": "cellar",
+      "line": "Past the bins, something crouched. It hasn't moved.",
+      "opens": {
+        "all": [
+          {
+            "flag": "r9_shapeSeen"
+          },
+          {
+            "act": 2
+          }
+        ]
+      },
+      "done": {
+        "flag": "r9_coatSeen"
+      },
+      "nudge": [
+        "\"Fear has very sharp eyes and sees nothing.\"",
+        "\"Have you seen anyone in a long coat lately?\""
+      ],
+      "hints": {
+        "cellar": "The shape past the bins hasn't moved."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_bramble",
+      "order": 64,
+      "title": "Bramble's Bad Days",
+      "where": "barn",
+      "line": "Bramble swings her head at every hand. She has all summer.",
+      "opens": {
+        "flag": "r9_bramLooked"
+      },
+      "done": {
+        "flag": "r9_burrDone"
+      },
+      "nudge": [
+        "\"A goat that's difficult every day isn't being difficult.\"",
+        "\"Stop looking at what she does. Look at her.\""
+      ],
+      "hints": {
+        "barn": "Bramble rubs her neck on the post."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_kite",
+      "order": 65,
+      "title": "The Kite in the Cottonwood",
+      "where": "river",
+      "line": "A red kite caught high in the cottonwood, its string tied off below.",
+      "opens": {
+        "flag": "r9_kiteSeen"
+      },
+      "done": {
+        "flag": "r9_kiteFree"
+      },
+      "nudge": [
+        "\"What holds a kite in a tree? Not the tree.\"",
+        "\"Who tied that string, and why are you still holding it?\""
+      ],
+      "hints": {
+        "river": "The kite's string is tied off on a low limb."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_crock",
+      "order": 66,
+      "title": "The Narrow Crock",
+      "where": "pantry",
+      "line": "Something rolled up at the bottom of a crock with a neck as narrow as a wrist.",
+      "opens": {
+        "flag": "r9_crockSeen"
+      },
+      "done": {
+        "flag": "r9_crockDone"
+      },
+      "nudge": [
+        "\"How do you catch a monkey? You let it catch itself.\"",
+        "\"What's holding your hand in there?\""
+      ],
+      "hints": {
+        "pantry": "The narrow crock sits on the low shelf."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_doe",
+      "order": 67,
+      "title": "The Doe at First Frost",
+      "where": "land",
+      "line": "A doe at the frost line. She goes the moment you want anything.",
+      "opens": {
+        "flag": "r9_doeSeen"
+      },
+      "done": {
+        "flag": "r9_doeDone"
+      },
+      "nudge": [
+        "\"Every way of reaching for her is still reaching.\"",
+        "\"What's left when you've stopped trying not to try?\""
+      ],
+      "hints": {
+        "land": "The doe waits at the frost line."
+      },
+      "tag": "r9verbs"
+    },
+    {
+      "id": "r9_chair",
+      "order": 68,
+      "title": "The Fourth Chair",
+      "where": "kitchen",
+      "line": "Three worn chairs and one new one, pulled out a little.",
+      "opens": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "flag": "r9_chairSeen"
+          }
+        ]
+      },
+      "done": {
+        "flag": "r9_chairDone"
+      },
+      "nudge": [
+        "\"A chair you're waiting in is not a chair you're sitting in.\"",
+        "\"Who is it for, if nobody's coming?\""
+      ],
+      "hints": {
+        "kitchen": "The fourth chair is pulled out a little."
+      },
+      "tag": "r9verbs"
     }
   ],
   "puzzleCap": 2,
@@ -16585,48 +17627,66 @@
     {
       "verb": "take",
       "heir": "ask",
-      "loosen": {
-        "any": [
-          {
-            "flag": "goatAsked"
-          },
-          {
-            "flag": "crow_done"
-          },
-          {
-            "act": 3
-          }
-        ]
-      },
-      "ghostText": "TAKE goes faint on your list. Things have started coming to you without your reaching. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
+      "ghostText": "TAKE goes faint on your list. You let something go, and it came anyway. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
       "goneText": "TAKE crumbles off your list, letter by letter.",
-      "heirText": "From now on you Ask, and what you need comes to your hand. (Ask carries Take now.)"
+      "heirText": "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now.)",
+      "earn": [
+        1,
+        2
+      ],
+      "letgo": [
+        {
+          "flag": "goatAsked"
+        },
+        {
+          "flag": "st_crowWatch"
+        },
+        {
+          "flag": "st_troutDrift"
+        },
+        {
+          "flag": "oldOneFree"
+        },
+        {
+          "flag": "diggerWatched"
+        },
+        {
+          "flag": "crowsFed"
+        }
+      ],
+      "fallback": {
+        "act": 5
+      },
+      "tightenText": "TAKE darkens on your list again. Your hand closed before you decided to."
     },
     {
       "verb": "make",
       "heir": "use",
-      "loosen": {
-        "any": [
-          {
-            "flag": "st_starterLeft"
-          },
-          {
-            "flag": "starter_risen"
-          },
-          {
-            "pzDone": "drypile"
-          },
-          {
-            "flag": "winterFireLaid"
-          },
-          {
-            "act": 4
-          }
-        ]
-      },
-      "ghostText": "MAKE goes faint. The dough rose while nobody watched it. The pile heats itself. Things become without you.",
+      "ghostText": "MAKE goes faint. Something became, this time, without your hands in it.",
       "goneText": "MAKE crumbles off your list.",
-      "heirText": "Your hands still know the work. Use, with nothing in them, and it gets done. (Use carries Make now.)"
+      "heirText": "Your hands still know the work. Use, with nothing in them, and it gets done. (Use carries Make now.)",
+      "earn": [
+        1,
+        2
+      ],
+      "letgo": [
+        {
+          "flag": "st_starterLeft"
+        },
+        {
+          "flag": "smoke_nest"
+        },
+        {
+          "pzDone": "drypile"
+        },
+        {
+          "flag": "hailSit"
+        }
+      ],
+      "fallback": {
+        "act": 5
+      },
+      "tightenText": "MAKE darkens on your list again. You stood over it until it was yours to fix."
     },
     {
       "verb": "open",
@@ -16748,12 +17808,19 @@
     {
       "verb": "be",
       "when": {
-        "all": [
+        "any": [
           {
-            "act": 5
+            "all": [
+              {
+                "act": 5
+              },
+              {
+                "room": "circle"
+              }
+            ]
           },
           {
-            "room": "circle"
+            "flag": "r9_beGrown"
           }
         ]
       }
@@ -16878,6 +17945,130 @@
       "title": "They come when you stop watching",
       "when": {
         "flag": "st_crowWatch"
+      }
+    },
+    {
+      "tag": "r9verbs",
+      "id": "r9_drawn",
+      "glyph": "ring",
+      "title": "She drew it before you did it",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "skill": "r9_d_hen"
+              },
+              {
+                "flag": "r9_henDone"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "skill": "r9_d_bees"
+              },
+              {
+                "flag": "swarm_boxed"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "skill": "r9_d_jar"
+              },
+              {
+                "flag": "r9_crockDone"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "skill": "r9_d_kite"
+              },
+              {
+                "flag": "r9_kiteFree"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "skill": "r9_d_deer"
+              },
+              {
+                "flag": "r9_doeDone"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "skill": "r9_d_table"
+              },
+              {
+                "flag": "r9_chairDone"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r9verbs",
+      "id": "r9_window",
+      "glyph": "hand",
+      "title": "Some moments want your hands, now",
+      "when": {
+        "any": [
+          {
+            "flag": "swarm_boxed"
+          },
+          {
+            "flag": "r9_hawkSaved"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r9verbs",
+      "id": "r9_refused",
+      "glyph": "hand",
+      "title": "A no is an answer",
+      "when": {
+        "any": [
+          {
+            "flag": "r9_henRefused"
+          },
+          {
+            "flag": "r9_starterAsked"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r9verbs",
+      "id": "r9_wrote",
+      "glyph": "circle",
+      "title": "You wrote back, and it was already written",
+      "when": {
+        "any": [
+          {
+            "flag": "shown_y_me2"
+          },
+          {
+            "flag": "shown_y_me3"
+          },
+          {
+            "flag": "shown_y_me4"
+          },
+          {
+            "flag": "shown_y_r9pocket"
+          }
+        ]
       }
     }
   ],
@@ -17016,7 +18207,15 @@
     "crayonwall": "On the crayon wall, an outline holding the small girl's hand. You filled it in.",
     "sourcrock": "A sour, wrong smell. You scooped off the slimy top, weighted a fresh leaf, and kept everything under the brine.",
     "sunclock": "A stick, its shadow, and a stone at noon, like Amiya's drawing. The shadow grew past the stone: the sun on its way back down the year.",
-    "echowell": "The cistern said your name in a child's voice. You stayed until near dawn, and it spoke first."
+    "echowell": "The cistern said your name in a child's voice. You stayed until near dawn, and it spoke first.",
+    "r9_hen": "The brooding hen struck at a reaching hand and refused an asking one, until she had water where she sat. Then she let you see, and gave you the egg that wasn't going to hatch.",
+    "r9_swarm": "A swarm hung from the apple limb, deciding. Watching it was the wrong thing. You fetched a box, shook the branch over it, and gave them a home before they chose one over the hill.",
+    "r9_shape": "Something crouched past the cellar bins. Reaching, staying and asking only made it more of a man. Softening your eyes made it a coat.",
+    "r9_bramble": "Bramble butted every hand all summer. Softened, you saw why: a burr under her collar. Then it was easy.",
+    "r9_kite": "A kite was caught in the cottonwood. Pulling cracked it, waiting did nothing, because the string was still tied. Untied and let go, the wind unwound it.",
+    "r9_crock": "A roll of paper at the bottom of a narrow crock. A fist on it couldn't come out. An open hand could, and then the crock gave it up.",
+    "r9_doe": "A doe at first frost. Every verb, even the quiet ones, was a way of wanting her closer. When there was no one left wanting, she walked past close enough to touch.",
+    "r9_chair": "The fourth chair was only empty while you waited in it. When you were simply there, the table was set for four."
   },
   "verbMerge": {
     "speak": "ask",
@@ -17024,7 +18223,6 @@
     "close": "open"
   },
   "heirLead": {
-    "from_take": "You ask. It comes to your hand.",
     "from_make": "Empty-handed, your hands remember the work.",
     "from_open": "You ask, and it opens."
   },
@@ -17578,5 +18776,86 @@
         "A meadowlark, and the grass hissing."
       ]
     }
-  }
+  },
+  "replies": {
+    "y_me2": {
+      "on": "y_me1",
+      "options": [
+        {
+          "text": "\"Both of us.\"",
+          "past": "<b>You:</b> Both of us.<br><b>Me:</b> Aja says that's the right answer. She says it like she's heard it before."
+        },
+        {
+          "text": "\"Tell Aja I said hi.\"",
+          "past": "<b>You:</b> Tell Aja I said hi.<br><b>Aja:</b> Hi back. (He doesn't know I write in here.)"
+        },
+        {
+          "text": "\"I'm not sure I'm the one reading.\"",
+          "past": "<b>You:</b> I'm not sure I'm the one reading.<br><b>Me:</b> Neither am I. Keep going anyway."
+        }
+      ]
+    },
+    "y_me3": {
+      "on": "y_me2",
+      "options": [
+        {
+          "text": "\"I'm scared up here.\"",
+          "past": "<b>You:</b> I'm scared up here.<br><b>Me:</b> Good. So was I. It passes. Not all at once."
+        },
+        {
+          "text": "\"I looked up. What was I supposed to see?\"",
+          "past": "<b>You:</b> I looked up. What was I supposed to see?<br><b>Me:</b> Who was looking."
+        },
+        {
+          "text": "\"Who are you writing to?\"",
+          "past": "<b>You:</b> Who are you writing to?<br><b>Me:</b> You keep asking that. I keep writing it down."
+        }
+      ]
+    },
+    "y_me4": {
+      "on": "y_me3",
+      "options": [
+        {
+          "text": "\"I keep your fire going.\"",
+          "past": "<b>You:</b> I keep your fire going.<br><b>Me:</b> I know. Some nights the coals are still warm when I come down, and I never banked them."
+        },
+        {
+          "text": "\"Where did you go?\"",
+          "past": "<b>You:</b> Where did you go?<br><b>Me:</b> Not far. About as far as the other side of this page."
+        },
+        {
+          "text": "\"It feels like you're talking to me.\"",
+          "past": "<b>You:</b> It feels like you're talking to me.<br><b>Me:</b> It feels like you're answering."
+        }
+      ]
+    },
+    "y_r9pocket": {
+      "on": "y_mecoat",
+      "options": [
+        {
+          "text": "\"I saw a man too.\"",
+          "past": "<b>You:</b> I saw a man too.<br><b>Me:</b> Then you've met him. He's been waiting for you to see a coat."
+        },
+        {
+          "text": "\"Tell Amiya it's only a coat.\"",
+          "past": "<b>Amiya:</b> I KNOW ITS A COAT. ITS ALSO A MAN."
+        },
+        {
+          "text": "\"Was it you, in the north field?\"",
+          "past": "<b>You:</b> Was it you, in the north field?<br><b>Me:</b> Ask me in a year."
+        }
+      ]
+    }
+  },
+  "leaveNotes": [
+    {
+      "text": "Juniper is kind and Bramble is not. Ask before you take. Something always says no first."
+    },
+    {
+      "text": "Don't look for me. You'll understand later."
+    },
+    {
+      "text": "The key is where the rain once went."
+    }
+  ]
 }

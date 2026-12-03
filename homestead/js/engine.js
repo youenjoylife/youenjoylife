@@ -200,7 +200,7 @@ function alone(t) {
 }
 function fill(t) {
   if (!t) return t;
-  return alone(String(t))
+  return (typeof gripWords === 'function' ? gripWords(alone(String(t))) : alone(String(t)))
     .replace(/\{wallYou\}/g, () => wallYou())
     .replace(/\{lastFriend\}/g, () => lastYear('friend'))
     .replace(/\{lastDeed\}/g, () => lastYear('deed'))
@@ -443,34 +443,51 @@ function placeSounds(key) {
   const second = pool[j].charAt(0).toLowerCase() + pool[j].slice(1);
   return [pool[i], second];
 }
-// Defaults for the inner verbs, so every thing in the world answers them.
+// Defaults for the inner verbs, so every thing in the world answers them: each place has its own
+// lines (config.beingLines[room][verb], {the} is the thing), the same line for the same thing.
+function beingLine(verb, h, key) {
+  const L = cfg().beingLines || {}; const pool = ((L[G.S.room] || {})[verb]) || ((L['*'] || {})[verb]) || [];
+  if (!pool.length) return '';
+  return pool[hashKey(key) % pool.length].replace(/\{the\}/g, ref(h.name)).replace(/\{The\}/g, cap1(ref(h.name)));
+}
 function innerVerb(verb, h) {
-  const S = G.S; const act = S.act || 1; const key = `${verb}_${S.room}_${h.id}`;
+  const S = G.S; const key = `${verb}_${S.room}_${h.id}`;
   const first = !S.flags[key]; S.flags[key] = true;
-  const name = ref(h.name).replace(/^the /, '');
   const the = ref(h.name);
+  const own = beingLine(verb, h, key);
   if (verb === 'listen') {
-    const snd = placeSounds(key);
-    say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`);
+    if (own) say(cap1(own));
+    else { const snd = placeSounds(key); say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`); }
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
     const SMALL = ['A beetle crosses the ground in front of you and takes its time about it', 'The light moves an inch', 'A fly lands, considers, and leaves', 'The wind drops, then comes back from somewhere else', 'Your breathing slows down to the speed of the place', 'A bird you can\'t see starts and stops'];
-    say(`You stay with ${the} a while, and just watch. Nothing happens. Then small things do. ${SMALL[hashKey(key) % SMALL.length]}.`);
+    say(own ? cap1(own) : `You stay with ${the} a while, and just watch. ${SMALL[hashKey(key) % SMALL.length]}.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
-    say(`You loosen your grip on how ${the} should be. It doesn't change. You do, a little.`);
+    say(own ? cap1(own) : `You stop holding ${the} to what it should be. It looks different at once: older, and more itself.`);
     if (first) evolve(0.5);
   } else if (verb === 'release') {
-    say(`You let go of whatever you wanted from ${the}. It goes on being exactly itself.`);
+    say(own ? cap1(own) : `You let go of whatever you wanted from ${the}. What's left is just ${the}, and it's enough.`);
     if (first) evolve(0.5);
   } else if (verb === 'ask') {
-    const ANS = ['The answer is how it already is', 'It answers by going on doing what it does', 'You wait. The answer is in the waiting', 'It shows you, if you keep watching'];
-    say(`You ask ${the}, without words, what it needs. ${ANS[hashKey(key) % ANS.length]}.`);
+    say(own ? cap1(own) : `You ask ${the}, without words, what it needs. You wait. It shows you, if you keep watching.`);
     if (first) evolve(0.5);
   } else if (verb === 'be') {
-    say(`You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
+    say(own ? cap1(own) : `You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
     if (first) evolve(1);
   }
+}
+// the inner verbs on something you carry
+function itemBeing(verb, it) {
+  const n = ref(it.name); const k = hashKey(verb + it.name);
+  const L = {
+    ask: [`You hold ${n} and ask it where it wants to go. It gets a little heavier toward one place. You'll know it when you're there.`, `You ask ${n} what it's for. It's for something, here. Not in your pack.`],
+    stay: [`You hold ${n} in your open hand a while. You notice its weight, its warmth, the way it was made.`, `You sit with ${n} in your lap. It was made by somebody's hands, for somebody's hands.`],
+    listen: [`You hold ${n} to your ear. Your own pulse, and under it, faintly, the place it came from.`],
+    soften: [`You loosen your fingers around ${n}. It doesn't fall. It was never going to.`],
+    be: [`${cap1(n)}, and your hand, and nothing between them that needs doing.`],
+  }[verb] || [`${cap1(n)}.`];
+  say(L[k % L.length]);
 }
 const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself' };
 function actPlace(verb) {
@@ -527,7 +544,7 @@ function roomFor(effects) {
     if (e.swap && has(e.swap[0])) need += sz(e.swap[1]) - sz(e.swap[0]);
   }
   if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
-  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
+  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: ${typeof gripState === 'function' && gripState('take') === 'gone' ? 'choose Use, then tap something you carry twice' : 'choose Take, then tap something you carry'}. It waits in a pile here.</span>`);
   return false;
 }
 function runAll(rules) {
@@ -675,7 +692,7 @@ function pickUp(id) {
 }
 function pileAction(verb) {
   const items = pileItems();
-  if (verb === 'take' || verb === 'open') {
+  if (['take', 'open', 'ask'].includes(verb) || (verb === 'use' && typeof gripState === 'function' && gripState('take') === 'gone')) {
     G.ui.choice = { prompt: 'Pick up what?', options: items.map((id) => ({ text: item(id).name, echo: false, then: [{ do: [{ pickup: id }] }] })).concat([{ text: 'Leave it all here.', echo: false, then: [{ text: 'You leave the pile where it is.' }] }]) };
   } else say(`Your things, set down here: ${items.map((id) => item(id).name.toLowerCase()).join(', ')}.`);
 }
@@ -954,8 +971,12 @@ function actHotspot(id) {
     done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
     if (!done) say(refIn(dflt('useOn', h.name), 'item', item(sel).name));
   } else {
-    done = fire(acts[verb]);
-    if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> thinks about it. ${fill(pn)}`); }
+    // Open on something already open closes it; then the verb's own rules, then the ones it carries
+    // (Ask carries Speak, and Take once Take lets go; Use carries Eat, and Make once Make lets go)
+    if (verb === 'open' && typeof openToggles === 'function' && openToggles(acts)) done = fire(acts.close);
+    else done = fire(acts[verb]);
+    if (!done && typeof fireCarried === 'function') done = fireCarried(verb, acts);
+    if (['speak', 'ask'].includes(verb) && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> thinks about it. ${fill(pn)}`); }
     if (!done && verb === 'ask' && (cfg().people || []).includes(id) && acts.speak) done = fire(acts.speak); // asking a person is speaking with them
     if (!done && ['listen', 'stay', 'soften', 'release', 'ask', 'be'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
@@ -998,10 +1019,15 @@ function actItem(id) {
     if (!combine(a, id)) say(refIn(dflt('combine', it.name), 'item', item(a).name));
   } else if (verb === 'use' && G.ui.sel === id) {
     G.ui.sel = null;
-    if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
+    // Eat lives inside Use: a second tap on food eats it; once Take has let go, a second tap sets a thing down
+    if (!fire(acts.use) && !(acts.eat && fire(acts.eat))) {
+      if (typeof gripState === 'function' && gripState('take') === 'gone') setDown(id);
+      else say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
+    }
   } else if (verb === 'use') {
     G.ui.sel = id;
-    say(`Use the ${it.name.toLowerCase()} on what?${(G.S.counts.useTips = (G.S.counts.useTips || 0) + 1) <= 3 ? ` <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} again.</span>` : ''}`);
+    const again = acts.eat && !acts.use && mergedInto('eat') ? 'again to eat it' : typeof gripState === 'function' && gripState('take') === 'gone' ? 'again to set it down here' : 'again';
+    say(`Use the ${it.name.toLowerCase()} on what?${(G.S.counts.useTips = (G.S.counts.useTips || 0) + 1) <= 3 || again === 'again to eat it' ? ` <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} ${again}.</span>` : ''}`);
   } else if (verb === 'look') {
     if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {
@@ -1013,7 +1039,11 @@ function actItem(id) {
     else { G.ui.confirmDrop = id; G.ui.sel = id; say(`The ${it.name.toLowerCase()} in your hand. Tap what to use it on. <span class="dim">(Tap it again to set it down here.)</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
-  } else if (!fire(acts[verb])) say(dflt(verb, it.name));
+  } else if (!fire(acts[verb])) {
+    if (verb === 'ask' && typeof gripState === 'function' && gripState('open') === 'gone' && fire(acts.open)) { /* Ask carries Open */ }
+    else if (['ask', 'stay', 'listen', 'soften', 'be'].includes(verb)) itemBeing(verb, it);
+    else say(dflt(verb, it.name));
+  }
   finish();
 }
 function combine(a, b) {
@@ -1081,7 +1111,7 @@ function actFriend() {
   const sel = G.ui.sel;
   G.ui.sel = null;
   if (G.S.flags.friendAway) { say(fill(cfg().friendAwayText || '{Friend} is away in town.')); return finish(); }
-  if (verb === 'speak') {
+  if (verb === 'speak' || verb === 'ask') {
     const lines = (r.friend || []).filter((l) => test(l.if));
     G.nudgeFresh = false;
     const nudge = friendNudge(); const tn = G.S.counts.talk_all || 0; G.S.counts.talk_all = tn + 1;

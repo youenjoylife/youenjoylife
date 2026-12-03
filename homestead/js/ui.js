@@ -195,7 +195,7 @@ function ripplesHtml(title) {
 /* Verbs arrive as you need them, the way the game teaches. */
 function verbsNow() {
   const f = fadedVerbs(); const grow = {}; (cfg().verbsGrow || []).forEach((g) => { grow[g.verb] = g; });
-  return cfg().verbs.filter((v) => (grow[v.id] ? test(grow[v.id].when) : (!v.act || (G.S.act || 1) >= v.act) && test(v.if)) && !(f.gone && f.has(v.id)) && !(typeof gripState === 'function' && gripState(v.id) === 'gone'));
+  return cfg().verbs.filter((v) => (grow[v.id] ? test(grow[v.id].when) : (!v.act || (G.S.act || 1) >= v.act) && test(v.if)) && !(f.gone && f.has(v.id)) && !(typeof gripState === 'function' && gripState(v.id) === 'gone') && !(typeof mergedInto === 'function' && mergedInto(v.id)));
 }
 // the label a verb wears now: Look becomes See once you stop looking at things
 function verbLabel(v) { return v.id === 'look' && typeof gripState === 'function' && gripState('look') === 'ghost' ? 'See' : v.label; }
@@ -229,9 +229,10 @@ function newVerbs() {
   fresh.forEach((v) => { G.S.verbsKnown[v.id] = true; });
   if (!first && fresh.length) {
     const v = fresh[fresh.length - 1];
-    G.out.push(`<span class="newverb">New: <b>${esc(v.label)}</b>. ${v.learn || ''}</span>`);
+    fresh.forEach((f) => G.out.push(`<span class="newverb">New: <b>${esc(f.label)}</b>. ${f.learn || ''}</span>`));
     if (typeof toast === 'function') setTimeout(() => toast(`New: ${v.label}. ${v.learn || ''}`), 50);
     G.ui.verbFlash = v.id;
+    if (typeof gripSfx === 'function') gripSfx('grow');
   }
 }
 
@@ -332,7 +333,7 @@ function render() {
 
   // verbs
   newVerbs();
-  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}${fadedVerbs().has(v.id) ? ' ghost' : ''}${verbClass(v)}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${verbLabel(v)}</button>`).join('');
+  $('#verbs').innerHTML = verbsNow().map((v) => `<button class="verb${G.ui.verb === v.id ? ' on' : ''}${G.ui.verbFlash === v.id ? ' fresh' : ''}${fadedVerbs().has(v.id) ? ' ghost' : ''}${verbClass(v)}${typeof gripFxClass === 'function' ? gripFxClass(v.id) : ''}" data-verb="${v.id}" aria-pressed="${G.ui.verb === v.id}">${verbLabel(v)}</button>`).join('') + (typeof gripFxCrumble === 'function' ? gripFxCrumble() : '');
 
   // inventory: config.inventorySlots, heavy items span two
   let used = 0;
@@ -522,7 +523,7 @@ function openRing(cx, cy, hsId, sub) {
     list = knownExits(room()).map((x) => `<button class="ring-row${test(x.if) ? '' : ' locked'}" data-ring="go" data-ring-to="${x.to}"><span>${esc(x.label)}</span></button>`).join('');
   } else if (h) {
     title = h.name;
-    petals = verbs.filter((v) => v.id !== 'use').map((v) => `<button class="petal" data-ring="verb" data-ring-verb="${v.id}" data-ring-hs="${hsId}">${v.label}</button>`);
+    petals = verbs.filter((v) => v.id !== 'use' || (typeof gripState === 'function' && gripState('make') === 'gone')).map((v) => `<button class="petal" data-ring="verb" data-ring-verb="${v.id}" data-ring-hs="${hsId}">${v.label}</button>`);
     petals.push(`<button class="petal alt" data-ring="sub" data-ring-sub="items" data-ring-hs="${hsId}">Use item…</button>`);
   } else {
     title = room().name;

@@ -1549,11 +1549,34 @@
             ],
             "tag": "deepen"
           }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing the scum on the pond and see the frogs under it, and the dragonflies over it.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You drop a pebble and let the rings go where they go. They reach every edge of the pond.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the pond what it's for. A heron flies over without stopping. Ducks, it says. Frogs. Rain, held.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "ask"
       ]
     },
     {
@@ -2015,6 +2038,10 @@
             },
             "text": "Water, far down. It's waiting for you to be quiet longer than you can. Sit with it.",
             "tag": "chains_g"
+          },
+          {
+            "text": "You lean over the cistern lip. Your breath comes back to you a little late, a little bigger.",
+            "tag": "r8grip"
           }
         ],
         "stay": [
@@ -2743,6 +2770,12 @@
             ],
             "tag": "visit"
           }
+        ],
+        "release": [
+          {
+            "text": "You let go of wanting it to be greener. The grass goes on growing at exactly its own speed.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_chains_e": [
@@ -2753,6 +2786,9 @@
       ],
       "_verbs_visit": [
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "release"
       ]
     },
     {
@@ -3561,6 +3597,31 @@
             "if": {
               "all": [
                 {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                }
+              ]
+            },
+            "text": "From the top of the chimney, faint and constant: cheeping. Something is living in your flue.",
+            "do": [
+              {
+                "set": "r8_heardSwifts"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_nest"
                 },
                 {
@@ -3671,6 +3732,160 @@
             "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
             "tag": "chains_a"
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_warm",
+                    "r8_heardSwifts"
+                  ]
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "You watch the chimney a while. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue, and you haven't heard it yet.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "flag": "r8_heardSwifts"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "You sit on the chopping block and watch the chimney until dusk. Small dark birds circle it, closer and closer, and then they pour into the flue like smoke going backward. Swifts, nesting in your chimney. There's nothing to fix. Suppers at the fire circle, then, until they fly.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              },
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": [
+                    "smoke_warm",
+                    "r8_heardSwifts"
+                  ]
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "You watch the chimney a while. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue, and you haven't heard it yet.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "flag": "r8_heardSwifts"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                }
+              ]
+            },
+            "text": "You sit on the chopping block and watch the chimney until dusk. Small dark birds circle it, closer and closer, and then they pour into the flue like smoke going backward. Swifts, nesting in your chimney. There's nothing to fix. Suppers at the fire circle, then, until they fly.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              },
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_chains_a": [
@@ -3679,6 +3894,10 @@
         "take",
         "speak",
         "listen"
+      ],
+      "_verbs_r8grip": [
+        "stay",
+        "release"
       ]
     },
     {
@@ -3793,10 +4012,19 @@
             ],
             "tag": "story"
           }
+        ],
+        "release": [
+          {
+            "text": "You stop waiting for whatever comes here to come. The grass leans all one way, like a bow.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_story": [
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "release"
       ]
     },
     {
@@ -4104,8 +4332,20 @@
           },
           "It tilts its head the other way. Not yet."
         ],
-        "listen": "A soft clicking, mostly to itself."
-      }
+        "listen": "A soft clicking, mostly to itself.",
+        "release": [
+          {
+            "if": {
+              "flag": "crowsFed"
+            },
+            "text": "You stop needing the crow to like you. It hops one step closer along the post.",
+            "tag": "r8grip"
+          }
+        ]
+      },
+      "_verbs_r8grip": [
+        "release"
+      ]
     },
     {
       "tag": "spine",
@@ -5115,9 +5355,18 @@
             "text": "Leave it to the air."
           }
         ],
-        "speak": "\"Take your time.\" It will."
+        "speak": "\"Take your time.\" It will.",
+        "stay": [
+          {
+            "text": "You sit by your stack in the wind. The pale ends are a shade paler than this morning. It's drying while you sit. It was always going to.",
+            "tag": "r8grip"
+          }
+        ]
       },
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "_verbs_r8grip": [
+        "stay"
+      ]
     },
     {
       "id": "crow_stone",
@@ -5140,6 +5389,31 @@
       },
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "notElapsed": [
+                    "crow_at",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "st_crowWatch"
+                }
+              ]
+            },
+            "text": "You sit by the post to see them come. They don't. The whole flock waits in the cottonwood exactly as long as you do, and their patience is longer. You get up and walk away without looking back. Behind you, wings.",
+            "do": [
+              {
+                "set": "st_crowWatch"
+              }
+            ],
+            "tag": "r8grip"
+          },
           {
             "if": {
               "flag": "crow_done"
@@ -6124,9 +6398,39 @@
         ],
         "speak": {
           "text": "You say thank you, out loud, to a stone. The crow on the post answers with the sound of a gate opening."
-        }
+        },
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crow_left"
+                },
+                {
+                  "notElapsed": [
+                    "crow_at",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "st_crowWatch"
+                }
+              ]
+            },
+            "text": "You sit by the post to see them come. They don't. The whole flock waits in the cottonwood exactly as long as you do, and their patience is longer. You get up and walk away without looking back. Behind you, wings.",
+            "do": [
+              {
+                "set": "st_crowWatch"
+              }
+            ],
+            "tag": "r8grip"
+          }
+        ]
       },
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "_verbs_r8grip": [
+        "stay"
+      ]
     },
     {
       "id": "bigu_walk",

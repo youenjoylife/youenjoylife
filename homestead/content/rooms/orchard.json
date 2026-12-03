@@ -1589,10 +1589,19 @@
             "text": "A wasp. A thud in the long grass. Another. The trees letting go, one at a time.",
             "tag": "deepen"
           }
+        ],
+        "release": [
+          {
+            "text": "You let go of the apple you were reaching for. A breath later it drops into the grass by your foot.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r8grip": [
+        "release"
       ]
     },
     {

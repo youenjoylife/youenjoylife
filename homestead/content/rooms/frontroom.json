@@ -879,7 +879,71 @@
             "tag": "chains"
           },
           {
-            "text": "It lives on that peg. Play it here."
+            "text": "It lives on that peg. Play it here: Use it, with empty hands."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_strung"
+                }
+              ]
+            },
+            "text": "You pluck each string and listen. Three agree. The fourth is a hole in the air where a note should be.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "flag": "chord_strung"
+            },
+            "text": "You pluck each string and let it ring. They agree with each other, and with the stove ticking, and with the wind at the window.",
+            "tag": "r8grip"
+          },
+          {
+            "text": "You pluck a string. It hangs in the room a long time. Somebody tuned this by ear, and well.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "chord_drying"
+                },
+                {
+                  "not": {
+                    "notElapsed": [
+                      "fiddleAt",
+                      5
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You take it down and ask it for a tune. It gives you an old one your fingers almost know. The goats complain from the barn. Best night in weeks.",
+            "do": [
+              {
+                "mark": "fiddleAt"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "clock": 0.25
+              },
+              {
+                "sound": "fiddle"
+              }
+            ],
+            "tag": "r8grip"
           }
         ]
       },
@@ -1035,7 +1099,11 @@
           "opacity": 0.8
         }
       ],
-      "home": "kitchen"
+      "home": "kitchen",
+      "_verbs_r8grip": [
+        "listen",
+        "ask"
+      ]
     },
     {
       "id": "lamp",
@@ -1343,6 +1411,12 @@
             ],
             "tag": "chains_d"
           }
+        ],
+        "release": [
+          {
+            "text": "You let go of wanting it to speak. The dial glows, very faint, for a second, though there's no power to anything.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -1383,7 +1457,10 @@
       "_verbs_chains_d": [
         "open"
       ],
-      "home": "kitchen"
+      "home": "kitchen",
+      "_verbs_r8grip": [
+        "release"
+      ]
     },
     {
       "id": "carveddoor",
@@ -1528,6 +1605,12 @@
           {
             "text": "No keyhole, no handle. Three hollows and the words."
           }
+        ],
+        "listen": [
+          {
+            "text": "Behind the carved door, nothing. Then, very faint, the house breathing in.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -1654,7 +1737,10 @@
         "hinge": "left",
         "inside": "warm"
       },
-      "home": "kitchen"
+      "home": "kitchen",
+      "_verbs_r8grip": [
+        "listen"
+      ]
     }
   ],
   "early": [

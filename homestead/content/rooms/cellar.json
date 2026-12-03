@@ -1051,8 +1051,24 @@
             ],
             "tag": "chains_c"
           }
+        ],
+        "listen": [
+          {
+            "text": "Earth all around you, so close the quiet has a texture. Something settles in a bin of potatoes.",
+            "tag": "r8grip"
+          }
+        ],
+        "soften": [
+          {
+            "text": "Bins of dirt and roots. Nothing here is pretty. Everything here is winter, and eating.",
+            "tag": "r8grip"
+          }
         ]
-      }
+      },
+      "_verbs_r8grip": [
+        "listen",
+        "soften"
+      ]
     },
     {
       "id": "shelves",
@@ -2316,6 +2332,18 @@
             "text": "Scooped already. It needs a weight now, flat and clean.",
             "tag": "chains_g"
           }
+        ],
+        "listen": [
+          {
+            "text": "You put your ear to the crock. A faint, steady fizz, and now and then a gulp of gas finding its way out. It's alive in there.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You leave it be. Under the cloth it goes on souring without you, the way it's supposed to.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_chains_b": [
@@ -2324,6 +2352,10 @@
       ],
       "_verbs_chains_g": [
         "take"
+      ],
+      "_verbs_r8grip": [
+        "listen",
+        "stay"
       ]
     },
     {
@@ -2805,6 +2837,18 @@
             "text": "It stays on its hook, where it lights the most. Bring the light to it.",
             "tag": "fixes3"
           }
+        ],
+        "listen": [
+          {
+            "text": "The wick hisses softly. Beyond the light, the earth walls swallow every other sound.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit with the lantern until your eyes open to the dark around it. The cellar is bigger in the dark than in the light.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -2834,6 +2878,10 @@
       "_verbs_fixes3": [
         "take",
         "open"
+      ],
+      "_verbs_r8grip": [
+        "listen",
+        "stay"
       ]
     },
     {
@@ -2864,7 +2912,7 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "flag": "st_force"
@@ -2884,13 +2932,80 @@
           },
           {
             "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "not": {
+                    "gripGone": "take"
+                  }
+                }
+              ]
+            },
+            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. Over it, five small hollows. Four are clean. One is still packed with dust in the shape of a word: TAKE. Beside it, scratched small, a goat on a milking stand. No rope. No hand on her.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "not": {
+                    "verbsLeft": [
+                      "<=",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. Over it, five small hollows. One is still packed with dust in the shape of a word: MAKE. Beside it, scratched small, a crock with a sun over it, and a little figure walking away.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "verbsLeft": [
+                    "<=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "The hollows over the low door are clean. The wood is warm under your hand, and it isn't waiting for a push. It's waiting for you to stop pushing.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
               "flag": "deepOpen"
             },
             "text": "The low door stands open. Earth-warm light beyond."
           },
           {
             "if": {
-              "act": 4
+              "act": 3
             },
             "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. On the lintel: MAY WE BE MALLEABLE. You push. Nothing.",
             "do": [
@@ -2908,7 +3023,7 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
@@ -2934,7 +3049,7 @@
           },
           {
             "if": {
-              "act": 4
+              "act": 3
             },
             "text": "You push, pull, heave. The harder you push, the more solid it gets."
           },
@@ -2950,20 +3065,23 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": [
-                    "take",
-                    "use"
+                  "gripGone": "take"
+                },
+                {
+                  "verbsLeft": [
+                    "<=",
+                    2
                   ]
                 }
               ]
             },
-            "text": "Nothing in you is reaching for anything. You rest a palm on the wood. It was never shut.",
+            "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
             "do": [
               {
                 "set": "deepOpen"
@@ -2972,36 +3090,61 @@
                 "evo": 5
               }
             ],
-            "tag": "story"
+            "tag": "r8grip"
           },
           {
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
                 },
                 {
-                  "any": [
-                    {
-                      "gripHeld": "take"
-                    },
-                    {
-                      "gripHeld": "use"
-                    }
-                  ]
+                  "not": {
+                    "gripGone": "take"
+                  }
                 }
               ]
             },
-            "text": "Your mind is still full: TAKE, USE, still in it, still reaching. The door waits.",
+            "text": "Your mind is still full: TAKE is still in it, still reaching. You rest your hand on the wood and it feels like pushing, even though you aren't. The door waits. One of the hollows over it is still full of dust.",
             "do": [
               {
                 "set": "st_doorTold"
               }
             ],
-            "tag": "story"
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "not": {
+                    "verbsLeft": [
+                      "<=",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Your mind is still full: MAKE is still in it, still busy. Even resting your palm on the wood, part of you is building a way through. The door waits. One of the hollows over it is still full of dust.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "r8grip"
           },
           {
             "if": {
@@ -3013,7 +3156,7 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "handsEmpty": false
@@ -3024,7 +3167,7 @@
           },
           {
             "if": {
-              "act": 4
+              "act": 3
             },
             "text": "You set everything down, stop pushing, stop wanting, and rest an open palm on the wood. It's warm. The door swings inward, silent. The key was the hand you stopped clenching.",
             "do": [
@@ -3045,20 +3188,23 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
                 },
                 {
-                  "gripGone": [
-                    "take",
-                    "use"
+                  "gripGone": "take"
+                },
+                {
+                  "verbsLeft": [
+                    "<=",
+                    2
                   ]
                 }
               ]
             },
-            "text": "Nothing in you is reaching for anything. You rest a palm on the wood. It was never shut.",
+            "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
             "do": [
               {
                 "set": "deepOpen"
@@ -3067,42 +3213,67 @@
                 "evo": 5
               }
             ],
-            "tag": "story"
+            "tag": "r8grip"
           },
           {
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
                 },
                 {
-                  "any": [
-                    {
-                      "gripHeld": "take"
-                    },
-                    {
-                      "gripHeld": "use"
-                    }
-                  ]
+                  "not": {
+                    "gripGone": "take"
+                  }
                 }
               ]
             },
-            "text": "Your mind is still full: TAKE, USE, still in it, still reaching. The door waits.",
+            "text": "Your mind is still full: TAKE is still in it, still reaching. You rest your hand on the wood and it feels like pushing, even though you aren't. The door waits. One of the hollows over it is still full of dust.",
             "do": [
               {
                 "set": "st_doorTold"
               }
             ],
-            "tag": "story"
+            "tag": "r8grip"
           },
           {
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "not": {
+                    "verbsLeft": [
+                      "<=",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Your mind is still full: MAKE is still in it, still busy. Even resting your palm on the wood, part of you is building a way through. The door waits. One of the hollows over it is still full of dust.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
                 },
                 {
                   "handsEmpty": true
@@ -3126,7 +3297,7 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "act": 3
                 },
                 {
                   "notFlag": "deepOpen"
@@ -3138,8 +3309,125 @@
         ],
         "listen": [
           {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "verbsLeft": [
+                    "<=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Behind the low door, the knock again. Then a pause, like someone on the other side holding a door for you. You don't have to do anything. That's the whole trick.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "flag": "deepOpen"
+            },
+            "text": "Warm air moves through the open door, slow, in and out, like the hill breathing.",
+            "tag": "r8grip"
+          },
+          {
             "text": "From behind the far wall, very faint, something like a knock, patient, not asking to be let in.",
             "tag": "deepen"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "verbsLeft": [
+                    "<=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You stop wanting it open. You only rest your palm on the wood, the way you'd rest it on a goat's warm side. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
+            "do": [
+              {
+                "set": "deepOpen"
+              },
+              {
+                "evo": 5
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "not": {
+                    "gripGone": "take"
+                  }
+                }
+              ]
+            },
+            "text": "Your mind is still full: TAKE is still in it, still reaching. You rest your hand on the wood and it feels like pushing, even though you aren't. The door waits. One of the hollows over it is still full of dust.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "not": {
+                    "verbsLeft": [
+                      "<=",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Your mind is still full: MAKE is still in it, still busy. Even resting your palm on the wood, part of you is building a way through. The door waits. One of the hollows over it is still full of dust.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "r8grip"
           }
         ]
       },
@@ -3204,6 +3492,9 @@
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r8grip": [
+        "release"
       ]
     },
     {

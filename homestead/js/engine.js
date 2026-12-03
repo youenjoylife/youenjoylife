@@ -321,7 +321,8 @@ function apply(k, v) {
         if (o.text && o.echo !== false && o.text.length <= 70) say(`<i>${fill(o.text)}</i>`);
         fire(o.then); break;
       }
-      G.ui.choice = v; break;
+      G.ui.choice = v; if (G.ui.overlay && ['vision', 'pause'].includes(G.ui.overlay.kind)) G.ui.overlay = null; // never both at once: the question wins
+      break;
     }
     case 'hands': if (handsOn()) G.ui.hands = { kind: v }; break;
     case 'ripple': addRipple(v); break;
@@ -329,8 +330,8 @@ function apply(k, v) {
     case 'storesCheck': storesCheck(); break;
     case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
-    case 'vision': if ((!navigator.webdriver || window.HG_VISIONS) && (cfg().visions || {})[v]) { (G.S.visions = G.S.visions || {})[v] = true; G.ui.overlay = { kind: 'vision', id: v, step: 0 }; } break;
-    case 'pause': if (!G.S.flags['pause_' + v] && (!navigator.webdriver || window.HG_VISIONS)) { G.S.flags['pause_' + v] = true; G.ui.overlay = { kind: 'pause', id: v }; } break;
+    case 'vision': if (!G.ui.choice && (!navigator.webdriver || window.HG_VISIONS) && (cfg().visions || {})[v]) { (G.S.visions = G.S.visions || {})[v] = true; G.ui.overlay = { kind: 'vision', id: v, step: 0 }; } break;
+    case 'pause': if (!G.ui.choice && !G.S.flags['pause_' + v] && (!navigator.webdriver || window.HG_VISIONS)) { G.S.flags['pause_' + v] = true; G.ui.overlay = { kind: 'pause', id: v }; } break;
     case 'focus': if ((G.S.pz || {})[v] === 'open' && !G.S.focus) G.S.focus = v; break; // your mind doesn't jump while it's on something
     case 'companion': if (!G.S.friend) G.S.friend = v; break;
     case 'nameFriend': if (G.S.friend) fire(cfg().friendJoins); else { G.S.flags.askName = true; G.ui.overlay = { kind: 'name' }; } break;
@@ -364,6 +365,8 @@ function learn(id) {
   evolve(sk.source === 'story' || sk.source === 'teaching' ? 2 : 1, true);
   // pages say what they are and where they went; skills say what you learned
   const whose = { "Yoshua's Journal": "a page from Yoshua's journal", "Aja's Notes": "a page of Aja's notes", "Amiya's Drawings": "one of Amiya's drawings", 'How It Began': "a page about how it all began", 'Their Mistakes': "a page about the family's mistakes", 'Voices': "someone's account of the family" }[sk.part];
+  // one page per step is announced; more pages in the same step are counted, and told once at the end
+  if (['story', 'voice', 'teaching'].includes(sk.source)) { if (G.quietPages || G.pageStep) { G.morePages = (G.morePages || 0) + 1; return; } G.pageStep = true; }
   // the first few say where things go; after that, just the thing itself
   const tip = (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -417,6 +420,18 @@ function setAct(n) {
 function rememberCycle() {
   try { const c = JSON.parse(localStorage.getItem('homestead_cycle') || '{}'); localStorage.setItem('homestead_cycle', JSON.stringify({ n: (c.n || 0) + 1, friend: G.S.friend })); } catch (e) { /* ignore */ }
 }
+// what a place sounds like, for a plain Listen: two of its own sounds, the same two for the same thing
+function hashKey(k) { let h = 7; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h; }
+function placeSounds(key) {
+  const r = room(); const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : [])).map((a) => (typeof a === 'string' ? a : (test(a.if) ? a.sound : ''))).filter(Boolean);
+  const BY = { fire: ['The stove ticks', 'a log settles in the firebox'], wood: ['The floorboards creak once', 'the house settles around you'], room: ['Somewhere a clock ticks', 'a fly bumps the window'], wind: ['Wind moves through the dry grass', 'a fence wire hums'], birds: ['A meadowlark calls from the pasture', 'swallows chatter overhead'], creek: ['Water runs over stones', 'a frog plops into the shallows'], river: ['The river talks to itself over the gravel', 'a fish jumps'], bees: ['Bees work the blossoms', 'a hummingbird buzzes past'], hens: ['The hens mutter', 'a goat sighs in the straw'], drip: ['Water drips somewhere in the dark', 'the stone ticks as it cools'] };
+  const pool = []; amb.forEach((a) => (BY[a] || []).forEach((x) => pool.push(x)));
+  if (G.S.room === 'barn') pool.push('A goat chews, slow and steady', 'straw rustles under a hoof');
+  if (pool.length < 2) pool.push('Your own breath', 'the far-off wind');
+  const i = hashKey(key) % pool.length; let j = (i + 1 + (hashKey(key + 'b') % (pool.length - 1))) % pool.length; if (j === i) j = (i + 1) % pool.length;
+  const second = pool[j].charAt(0).toLowerCase() + pool[j].slice(1);
+  return [pool[i], second];
+}
 // Defaults for the inner verbs, so every thing in the world answers them.
 function innerVerb(verb, h) {
   const S = G.S; const act = S.act || 1; const key = `${verb}_${S.room}_${h.id}`;
@@ -424,10 +439,12 @@ function innerVerb(verb, h) {
   const name = ref(h.name).replace(/^the /, '');
   const the = ref(h.name);
   if (verb === 'listen') {
-    say(act >= 4 ? `You listen to ${the}, and it is listening back.` : act >= 3 ? `You listen to ${the}. Under the ordinary sounds, something slow and patient, like breathing.` : `You listen. Wind, birds, the tick of your own heart.`);
+    const snd = placeSounds(key);
+    say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`);
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
-    say(act >= 4 ? `You stay with ${the} until there's no line between you and it. Time does something soft.` : `You stay with ${the} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
+    const SMALL = ['A beetle crosses the ground in front of you and takes its time about it', 'The light moves an inch', 'A fly lands, considers, and leaves', 'The wind drops, then comes back from somewhere else', 'Your breathing slows down to the speed of the place', 'A bird you can\'t see starts and stops'];
+    say(`You stay with ${the} a while, and just watch. Nothing happens. Then small things do. ${SMALL[hashKey(key) % SMALL.length]}.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
     say(`You loosen your grip on how ${the} should be. It doesn't change. You do, a little.`);
@@ -670,7 +687,7 @@ function offerOutside(stopping) {
   if (due) { (G.S.outside = G.S.outside || {})[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id, stopping: !!stopping }; }
   else G.ui.overlay = { kind: 'outside', id: 'break', stopping: !!stopping };
 }
-function begin() { G.out = []; G.ui.noticed = null; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
+function begin() { G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePages = 0; G.foundStep = false; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
   if (INDOOR.includes(G.S.room)) return false; // never indoors
@@ -702,9 +719,21 @@ async function runHands() {
 // a big moment: a question, a vision, a pause, someone arriving, a change in who you are, or a long passage
 function bigEvent(ev) { const s = JSON.stringify(ev.do || ''); return /"(choice|vision|pause|act|companion|nameFriend|go)"/.test(s) || (ev.text || '').length >= 160; }
 const OPINION = /make of it|would you call it|who were they/i;
+// a vision belongs to its moment: it shows in the step its moment happens, or on the next visit
+// to its place within a day. Never later, as a catch-up (an old save's past moments are let go).
+function visionEvent(ev) { return /"(vision|pause)"/.test(JSON.stringify(ev.do || '')); }
+function visionStale(ev) {
+  const S = G.S;
+  if (S.vReady[ev.id] === undefined) S.vReady[ev.id] = S.tick || 0;
+  return (S.tick || 0) - S.vReady[ev.id] > 1;
+}
+// a page found with nothing else to it: after the first in a step, it goes quietly into the Notebook
+function quietFind(ev) { return ev.room && ev.tag !== 'thread' && /class=\"found\"|class="found"/.test(ev.text || '') && !/"(choice|vision|pause|go|companion)"/.test(JSON.stringify(ev.do || '')) && /"skill"/.test(JSON.stringify(ev.do || '')); }
 function checkEvents() {
   const S = G.S; const step = S.counts.steps || 0;
+  if (!S.vReady) { S.vReady = {}; (cfg().events || []).forEach((e) => { if (visionEvent(e) && !(S.fired || {})[e.id] && test(e.if)) (S.fired = S.fired || {})[e.id] = true; }); } // an old save: moments already past stay past
   for (const ev of cfg().events || []) {
+    if (visionEvent(ev) && !(S.fired || {})[ev.id] && test(ev.if) && visionStale(ev)) { (S.fired = S.fired || {})[ev.id] = true; continue; }
     if (G.ui.choice || G.ui.overlay || G.ui.hands) break; // one question at a time; the rest wait for the next step
     G.S.fired = G.S.fired || {};
     if (G.S.fired[ev.id]) continue;
@@ -717,11 +746,13 @@ function checkEvents() {
     if (big && G.bigThisStep) continue; // something big already happened this step; this one waits
     const ask = JSON.stringify(ev.do || '').match(/"prompt":\s*"((?:[^"\\]|\\.)*)"/);
     if (ask) {
-      if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 3) continue; // questions don't come back to back
+      if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 4) continue; // questions don't come back to back: four steps apart
       const lastOp = S.marks.lastOpinion !== undefined ? S.marks.lastOpinion : -99;
       if (OPINION.test(ask[1]) && (step - (S.counts.lastOpinion !== undefined ? S.counts.lastOpinion : -99) < 8 || (S.tick || 0) - lastOp < 2)) continue; // and opinions are asked rarely
     }
     G.S.fired[ev.id] = true;
+    if (quietFind(ev) && G.foundStep) { G.quietPages = true; run(ev.do); G.quietPages = false; continue; } // one find per step is told; the rest go quietly into the Notebook
+    if (quietFind(ev)) G.foundStep = true;
     if (ev.text) say(ev.text);
     run(ev.do);
     if (ask && G.ui.choice) { S.counts.lastAsk = step; if (OPINION.test(ask[1])) { S.counts.lastOpinion = step; S.marks.lastOpinion = S.tick || 0; } }
@@ -813,7 +844,9 @@ function finish() {
   const season0 = G.S ? G.S.season : 0;
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
   G.seasonTurned = !!(G.S && G.S.season !== season0);
+  if (G.S && G.ui.choice) G.S.counts.lastAsk = G.S.counts.steps || 0; // a question from the step itself counts toward the spacing too
   if (G.S && !G.ui.overlay) checkEvents();
+  if (G.S && G.morePages) { say(`<span class="skill page">✎ ${G.morePages === 1 ? 'Another page' : G.morePages + ' more pages'} added to your Notebook.</span>`); G.morePages = 0; }
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();

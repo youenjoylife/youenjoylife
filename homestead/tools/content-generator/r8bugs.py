@@ -394,9 +394,16 @@ for hid in ('finished', 'agebay'):
 ITEMS['loupe']['actions']['use'] = [R("Your own hand through the loupe: plowed ridges, something tiny moving in the furrows. Everything here is alive. Hold it to something living.")]
 
 # --- Green Wood: listening to the stacks is not the knock. The knock is a piece of the old stack in your hand.
-for r in acts('land', 'seasoned', 'listen'):
-    if r.get('tag') == 'chains_e' and 'wood_knock' in json.dumps(r.get('do', '')):
-        r['text'] = "Two stacks side by side, yours pale, theirs gray. They keep quiet until they're knocked together. You'd need a piece of theirs in your hand."
+for hid in ('seasoned', 'wood_stack'):
+    for r in acts('land', hid, 'listen'):
+        if 'wood_knock' in json.dumps(r.get('do', '')) and 'set' in json.dumps(r.get('do', '')):
+            r['text'] = "Two stacks side by side, yours pale, theirs gray. They keep quiet until they're knocked together. You'd need a piece of theirs in your hand."
+            r.pop('do', None)
+
+# --- the cistern: at dawn you hear it by listening or by sitting on. A glance at the water isn't that.
+for r in acts('land', 'cistern', 'look'):
+    if 'echo_done' in json.dumps(r.get('do', '')):
+        r['text'] = "Black water under the lid, very still, and lighter at the edges now. It's near dawn. Whatever is down there, you won't see it. You might hear it."
         r.pop('do', None)
 
 # --- the smoky stove says what's wrong, not what to do about it

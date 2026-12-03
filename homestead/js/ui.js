@@ -229,7 +229,8 @@ function newVerbs() {
   fresh.forEach((v) => { G.S.verbsKnown[v.id] = true; });
   if (!first && fresh.length) {
     const v = fresh[fresh.length - 1];
-    fresh.forEach((f) => G.out.push(`<span class="newverb">New: <b>${esc(f.label)}</b>. ${f.learn || ''}</span>`));
+    if (fresh.length <= 2) fresh.forEach((f) => G.out.push(`<span class="newverb">New: <b>${esc(f.label)}</b>. ${f.learn || ''}</span>`));
+    else G.out.push(`<span class="newverb">New: ${fresh.map((f) => `<b>${esc(f.label)}</b>`).join(', ')}.</span>`);
     if (typeof toast === 'function') setTimeout(() => toast(`New: ${v.label}. ${v.learn || ''}`), 50);
     G.ui.verbFlash = v.id;
     if (typeof gripSfx === 'function') gripSfx('grow');

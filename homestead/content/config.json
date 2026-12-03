@@ -6255,7 +6255,7 @@
     {
       "id": "aja1",
       "tag": "community",
-      "room": "kitchen",
+      "room": "frontroom",
       "if": {
         "all": [
           {
@@ -6263,6 +6263,9 @@
           },
           {
             "flag": "stoveLit"
+          },
+          {
+            "notFlag": "ajaClue1"
           }
         ]
       },
@@ -8279,7 +8282,7 @@
     },
     {
       "title": "The Way",
-      "text": "Five hollows over a low door under the hill. Five lessons, learned the slow way. (Not the narrow door in the kitchen: that one has three.)",
+      "text": "Five hollows over a low door under the hill. Five lessons, learned the slow way. (Not the narrow door in the front room: that one has three.)",
       "steps": [
         {
           "t": "✋ Ask. Don't take.",
@@ -14647,14 +14650,14 @@
           4
         ]
       },
-      "where": "kitchen",
+      "where": "frontroom",
       "doneText": "The last note doesn't stop. It goes on under everything, the way it was going before you started.",
       "nudge": [
         "\"Strings were animals once. What did the butchery keep, salted, that wasn't meat?\"",
         "\"A coil of dried gut in the salt barrel. Soften it in warm water, dry it taut, string it, and play where you worked.\""
       ],
       "hints": {
-        "kitchen": "On its peg, the fiddle has a gap where a string should be.",
+        "frontroom": "On its peg, the fiddle has a gap where a string should be.",
         "butchery": "Something coiled, deep in the salt."
       },
       "steps": [
@@ -14712,7 +14715,7 @@
               }
             ]
           },
-          "text": "In the kitchen, the string on the window latch has dried taut. It sings when the door opens."
+          "text": "In the front room, the string on the window latch has dried taut. It sings when the door opens."
         }
       ],
       "waiting": {
@@ -15418,7 +15421,7 @@
         "\"Open it. Crank it. Then give it a long wire, high up, and wait for dark.\""
       ],
       "hints": {
-        "kitchen": "The old radio on the counter. Something folded flat on its back.",
+        "frontroom": "The old radio on the side table. Something folded flat on its back.",
         "icebox": "The dead fridge's cord, coiled on the floor. Copper inside."
       },
       "steps": [

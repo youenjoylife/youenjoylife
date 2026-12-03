@@ -1,0 +1,700 @@
+{
+  "id": "bedroom",
+  "name": "Aja and Yoshua's Room",
+  "tag": "house",
+  "first": "A quiet room. A wide bed under a blue quilt stitched with waves. Work clothes on pegs. A washstand and a little mirror. A basket of knitting on the floor by the bed, as if someone set it down a minute ago.",
+  "desc": [
+    {
+      "text": "The big bed, the pegs, the washstand, the knitting basket, the curtained window."
+    }
+  ],
+  "art": [
+    {
+      "brush": "plaster",
+      "area": [
+        0,
+        0,
+        1536,
+        760
+      ],
+      "color": "#d4b48a"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "dir": "h",
+      "w": 44,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.9,
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "brush": "planks",
+      "area": [
+        200,
+        60,
+        34,
+        680
+      ],
+      "dir": "v",
+      "w": 34,
+      "color": "#5a3d28"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1300,
+        60,
+        34,
+        680
+      ],
+      "dir": "v",
+      "w": 34,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        1340,
+        150,
+        170,
+        230
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "rect": [
+        1352,
+        162,
+        146,
+        206
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1364,
+        174,
+        122,
+        182
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "rect": [
+        1364,
+        174,
+        122,
+        91.0
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M1364 292.6 q47.6 -30 85.0 -10 t37.0 6 L1486 356 L1364 356 Z",
+      "fill": "#8a9a6a",
+      "noEdge": true
+    },
+    {
+      "line": [
+        1425.0,
+        174,
+        1425.0,
+        356
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1364,
+        265.0,
+        1486,
+        265.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1376,
+        186,
+        1412,
+        222
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        1330,
+        376,
+        190,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "path": "M1316 140 L1380 140 Q1350 265.0 1370 410 L1316 410 Z",
+      "fill": "#7a8a9a"
+    },
+    {
+      "path": "M1534 140 L1470 140 Q1500 265.0 1480 410 L1534 410 Z",
+      "fill": "#7a8a9a"
+    },
+    {
+      "rect": [
+        1306,
+        132,
+        238,
+        10
+      ],
+      "fill": "#4a3020",
+      "r": 4
+    },
+    {
+      "brush": "rays",
+      "x": 1364,
+      "y": 370,
+      "w": 122,
+      "len": 420,
+      "dx": -0.35,
+      "o": 0.22
+    },
+    {
+      "brush": "motes",
+      "x": 1000,
+      "y": 380,
+      "w": 440,
+      "h": 300,
+      "n": 14
+    },
+    {
+      "rect": [
+        250,
+        300,
+        120,
+        150
+      ],
+      "fill": "#6a4a30",
+      "r": 8
+    },
+    {
+      "rect": [
+        262,
+        312,
+        96,
+        126
+      ],
+      "fill": "#cfd8dc",
+      "r": 6
+    },
+    {
+      "line": [
+        276,
+        330,
+        300,
+        360
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        230,
+        520,
+        160,
+        20
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        240,
+        540,
+        140,
+        206
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "ellipse": [
+        310,
+        512,
+        66,
+        16
+      ],
+      "fill": "#e8e0d0"
+    },
+    {
+      "path": "M286 512 q-8 -40 10 -60 h28 q18 20 10 60 Z",
+      "fill": "#e8e0d0"
+    },
+    {
+      "path": "M334 470 q22 6 10 30",
+      "stroke": "#c8c0b0",
+      "width": 5
+    },
+    {
+      "rect": [
+        250,
+        600,
+        120,
+        4
+      ],
+      "fill": "#4a3020",
+      "noEdge": true
+    },
+    {
+      "circle": [
+        310,
+        640,
+        6
+      ],
+      "fill": "#c8a040"
+    },
+    {
+      "rect": [
+        640,
+        186,
+        320,
+        14
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "circle": [
+        690,
+        206,
+        7
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "circle": [
+        800,
+        206,
+        7
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "circle": [
+        910,
+        206,
+        7
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "path": "M690 210 l-46 30 l10 110 h72 l10 -110 Z",
+      "fill": "#5a6a8a"
+    },
+    {
+      "path": "M672 222 l18 26 l18 -26",
+      "stroke": "#3a4a6a",
+      "width": 3
+    },
+    {
+      "path": "M800 210 q-60 40 -40 170 l40 -30 l40 30 q20 -130 -40 -170 Z",
+      "fill": "#a85a4a"
+    },
+    {
+      "path": "M766 360 l-6 24 M786 364 l-2 24 M814 364 l2 24 M834 360 l6 24",
+      "stroke": "#a85a4a",
+      "width": 3
+    },
+    {
+      "path": "M910 210 q-12 30 -6 90 q6 10 12 0 q6 -60 -6 -90",
+      "fill": "#d8b060"
+    },
+    {
+      "rect": [
+        500,
+        400,
+        600,
+        150
+      ],
+      "fill": "#7a5034",
+      "r": 14
+    },
+    {
+      "rect": [
+        520,
+        418,
+        560,
+        10
+      ],
+      "fill": "#5a3a20",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        500,
+        540,
+        600,
+        210
+      ],
+      "fill": "#efe6d0",
+      "r": 10
+    },
+    {
+      "ellipse": [
+        640,
+        552,
+        90,
+        26
+      ],
+      "fill": "#f8f0e0"
+    },
+    {
+      "ellipse": [
+        960,
+        552,
+        90,
+        26
+      ],
+      "fill": "#f8f0e0"
+    },
+    {
+      "rect": [
+        500,
+        590,
+        600,
+        160
+      ],
+      "fill": "#4a6a8a",
+      "r": 8
+    },
+    {
+      "rect": [
+        500,
+        590,
+        600,
+        22
+      ],
+      "fill": "#efe6d0",
+      "r": 6
+    },
+    {
+      "path": "M540 640 q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0",
+      "stroke": "#d8b060",
+      "width": 3
+    },
+    {
+      "path": "M540 690 q30 -20 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0",
+      "stroke": "#c87a5a",
+      "width": 3
+    },
+    {
+      "rect": [
+        504,
+        740,
+        18,
+        16
+      ],
+      "fill": "#5a3a20"
+    },
+    {
+      "rect": [
+        1078,
+        740,
+        18,
+        16
+      ],
+      "fill": "#5a3a20"
+    },
+    {
+      "path": "M1150 690 h120 l-12 62 h-96 Z",
+      "fill": "#a8844a"
+    },
+    {
+      "path": "M1158 706 h104 M1162 724 h96",
+      "stroke": "#7a5a30",
+      "width": 3
+    },
+    {
+      "circle": [
+        1190,
+        684,
+        20
+      ],
+      "fill": "#f0d070"
+    },
+    {
+      "circle": [
+        1228,
+        688,
+        16
+      ],
+      "fill": "#e8c060"
+    },
+    {
+      "line": [
+        1196,
+        690,
+        1252,
+        630
+      ],
+      "stroke": "#8a6a4a",
+      "width": 4
+    },
+    {
+      "line": [
+        1206,
+        694,
+        1266,
+        640
+      ],
+      "stroke": "#8a6a4a",
+      "width": 4
+    },
+    {
+      "rect": [
+        1230,
+        640,
+        30,
+        26
+      ],
+      "fill": "#f0d070",
+      "r": 4
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        800,
+        754,
+        330,
+        14
+      ]
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        310,
+        752,
+        100,
+        10
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "bigbed",
+      "name": "The Big Bed",
+      "rect": [
+        490,
+        392,
+        620,
+        360
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A wide bed with a carved headboard, made up tight under a blue quilt stitched with waves. Two pillows, one with a dent in it still."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit on the end of the bed. It creaks once and settles. The room smells like cedar and wool and, faintly, a person."
+          }
+        ],
+        "take": [
+          {
+            "text": "You smooth the quilt where you sat."
+          }
+        ]
+      }
+    },
+    {
+      "id": "knitting",
+      "name": "Knitting Basket",
+      "rect": [
+        1136,
+        620,
+        150,
+        136
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "ajaClue2"
+            },
+            "text": "Yellow wool on two needles, a few inches done. A tiny sleeve. You know who it's for now."
+          },
+          {
+            "text": "Yellow wool on two needles, a few inches done. Small. Too small to tell what it will be."
+          }
+        ],
+        "take": [
+          {
+            "text": "You leave it on the needles. Someone will want to pick up where it stopped."
+          }
+        ],
+        "listen": [
+          {
+            "text": "The needles tick together when you touch the basket, like a clock that only runs when somebody's knitting."
+          }
+        ]
+      }
+    },
+    {
+      "id": "washstand",
+      "name": "Washstand and Mirror",
+      "rect": [
+        230,
+        290,
+        170,
+        460
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "act": 2
+            },
+            "text": "A pitcher and a bowl on a washstand, a little mirror above. In the mirror, you, a little more brown from the sun than you remember."
+          },
+          {
+            "text": "A pitcher and a bowl on a washstand, a little mirror above. In the mirror: you, standing in somebody else's house."
+          }
+        ],
+        "use": [
+          {
+            "text": "You pour a little water and wash your face. Cold, and good."
+          }
+        ]
+      }
+    },
+    {
+      "id": "pegs",
+      "name": "Pegs by the Bed",
+      "rect": [
+        630,
+        180,
+        340,
+        210
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "Three pegs. A blue work shirt worn white at the elbows, a red wool shawl, a yellow scarf. Hung up as if somebody meant to wear them tomorrow."
+          }
+        ],
+        "take": [
+          {
+            "text": "You leave them on their pegs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "curtains",
+      "name": "Curtained Window",
+      "rect": [
+        1306,
+        132,
+        230,
+        290
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "Gray-blue curtains, tied back. The window looks east, over the barn roof. Whoever slept here woke up with the goats."
+          }
+        ],
+        "open": [
+          {
+            "text": "You untie the curtains and let them fall. The room goes dim and soft. You tie them back again."
+          }
+        ]
+      }
+    }
+  ],
+  "early": [
+    "bigbed",
+    "knitting",
+    "pegs",
+    "washstand"
+  ],
+  "exits": [
+    {
+      "to": "frontroom",
+      "label": "Back to the front room"
+    }
+  ],
+  "friend": [
+    {
+      "text": "{Friend} stops in the doorway. \"Feels like we ought to knock.\""
+    },
+    {
+      "text": "{Friend} touches the shawl on its peg, very lightly, and doesn't say anything."
+    }
+  ],
+  "hint": [
+    {
+      "text": "A basket of knitting by the bed, set down a minute ago."
+    },
+    {
+      "text": "Work clothes on the pegs, ready for tomorrow."
+    }
+  ],
+  "ambient": [
+    "room"
+  ]
+}

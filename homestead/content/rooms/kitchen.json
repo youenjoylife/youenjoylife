@@ -7,7 +7,7 @@
       "if": {
         "flag": "stoveLit"
       },
-      "text": "Cookstove, starter, table, fiddle, cob oven, cellar trapdoor, calendar room."
+      "text": "Cookstove, starter, table, cob oven, cellar trapdoor, the front room."
     },
     {
       "text": "A cold cookstove, a long table, the woodbox, a cat who isn't sure about you."
@@ -335,20 +335,6 @@
         310
       ],
       "fill": "#6a4a30"
-    },
-    {
-      "path": "M900 360 q20 -60 50 -80 l10 10 q-30 20 -50 80 Z",
-      "fill": "#8a4a2a"
-    },
-    {
-      "rect": [
-        880,
-        360,
-        60,
-        100
-      ],
-      "fill": "#8a4a2a",
-      "r": 20
     },
     {
       "brush": "shadow",
@@ -926,6 +912,157 @@
       "opacity": 0.3,
       "noEdge": true,
       "tag": "chains_a"
+    },
+    {
+      "rect": [
+        852,
+        470,
+        136,
+        12
+      ],
+      "fill": "#6a4a30",
+      "tag": "house"
+    },
+    {
+      "path": "M872 482 l14 18 M968 482 l-14 18",
+      "stroke": "#6a4a30",
+      "width": 5,
+      "tag": "house"
+    },
+    {
+      "poly": "880,352 962,352 944,404 898,404",
+      "fill": "#4a4a50",
+      "tag": "house"
+    },
+    {
+      "ellipse": [
+        921,
+        354,
+        41,
+        7
+      ],
+      "fill": "#d8b860",
+      "tag": "house"
+    },
+    {
+      "rect": [
+        892,
+        402,
+        58,
+        66
+      ],
+      "fill": "#3a3a3e",
+      "r": 10,
+      "tag": "house"
+    },
+    {
+      "rect": [
+        906,
+        456,
+        30,
+        14
+      ],
+      "fill": "#2a2a2e",
+      "r": 3,
+      "tag": "house"
+    },
+    {
+      "line": [
+        950,
+        424,
+        984,
+        398
+      ],
+      "stroke": "#2a2a2e",
+      "width": 5,
+      "tag": "house"
+    },
+    {
+      "circle": [
+        986,
+        396,
+        8
+      ],
+      "fill": "#8a5a2a",
+      "tag": "house"
+    },
+    {
+      "ellipse": [
+        921,
+        420,
+        12,
+        12
+      ],
+      "fill": "#4a4a50",
+      "tag": "house"
+    },
+    {
+      "rect": [
+        1124,
+        318,
+        142,
+        14
+      ],
+      "fill": "#8a6040",
+      "r": 4,
+      "tag": "house"
+    },
+    {
+      "rect": [
+        1130,
+        330,
+        130,
+        90
+      ],
+      "fill": "#a8784a",
+      "r": 6,
+      "tag": "house"
+    },
+    {
+      "rect": [
+        1164,
+        356,
+        62,
+        24
+      ],
+      "fill": "#efe6d0",
+      "r": 3,
+      "tag": "house"
+    },
+    {
+      "rect": [
+        1172,
+        364,
+        46,
+        3
+      ],
+      "fill": "#6a4a30",
+      "opacity": 0.7,
+      "noEdge": true,
+      "tag": "house"
+    },
+    {
+      "rect": [
+        1172,
+        371,
+        34,
+        3
+      ],
+      "fill": "#6a4a30",
+      "opacity": 0.7,
+      "noEdge": true,
+      "tag": "house"
+    },
+    {
+      "path": "M1280 420 q-6 -50 12 -78 q18 -8 30 0 q14 30 6 78 Z",
+      "fill": "#d8c8a0",
+      "tag": "house"
+    },
+    {
+      "path": "M1294 344 q12 -10 24 0",
+      "stroke": "#a89878",
+      "width": 4,
+      "tag": "house"
     }
   ],
   "hotspots": [
@@ -2802,172 +2939,6 @@
         "make",
         "open"
       ]
-    },
-    {
-      "id": "fiddlepeg",
-      "name": "Fiddle on the Peg",
-      "rect": [
-        850,
-        260,
-        120,
-        220
-      ],
-      "actions": {
-        "look": [
-          {
-            "if": {
-              "flag": "chord_strung"
-            },
-            "text": "Four strings, all agreeing.",
-            "tag": "chains"
-          },
-          {
-            "if": {
-              "pz": "chord"
-            },
-            "text": "Yoshua's fiddle. The A string has snapped and curled back on itself. Three strings, and a hole in every tune.",
-            "do": [
-              {
-                "set": "chord_seen"
-              },
-              {
-                "focus": "chord"
-              }
-            ],
-            "tag": "chains"
-          },
-          {
-            "text": "Yoshua's fiddle. One string slightly out, as is tradition."
-          }
-        ],
-        "use": [
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "chord"
-                },
-                {
-                  "notFlag": "chord_strung"
-                }
-              ]
-            },
-            "text": "You saw out a tune on three strings. Every time it reaches for the fourth, it falls through.",
-            "do": [
-              {
-                "set": "chord_seen"
-              }
-            ],
-            "tag": "chains"
-          },
-          {
-            "with": "chord_gut",
-            "text": "Still soft. Twist it, and let it dry taut.",
-            "tag": "chains"
-          },
-          {
-            "with": "chord_soft",
-            "text": "You twist it tight from the tailpiece to the window latch and leave it overnight to dry, singing faintly when the door opens.",
-            "do": [
-              {
-                "take": "chord_soft"
-              },
-              {
-                "set": "chord_drying"
-              },
-              {
-                "clock": 1
-              },
-              {
-                "mark": "chordAt"
-              }
-            ],
-            "tag": "chains"
-          },
-          {
-            "if": {
-              "notElapsed": [
-                "fiddleAt",
-                5
-              ]
-            },
-            "text": "You've played already. Your fingers are sore and happy."
-          },
-          {
-            "text": "You saw out three half-known tunes. {Friend} keeps time with a spoon. The goats complain. Best night in weeks.",
-            "do": [
-              {
-                "mark": "fiddleAt"
-              },
-              {
-                "meter": {
-                  "spirit": 2
-                }
-              },
-              {
-                "clock": 0.25
-              },
-              {
-                "sound": "fiddle"
-              }
-            ]
-          }
-        ],
-        "take": [
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "chord_drying"
-                },
-                {
-                  "notFlag": "chord_strung"
-                },
-                {
-                  "elapsed": [
-                    "chordAt",
-                    1
-                  ]
-                }
-              ]
-            },
-            "text": "Dry, hard, round as a pencil line. You string it and tune it by ear until the four strings agree. Then you take the fiddle down. Play it where you worked.",
-            "do": [
-              {
-                "give": "fiddle"
-              },
-              {
-                "set": "chord_strung"
-              }
-            ],
-            "tag": "chains"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "chord_drying"
-                },
-                {
-                  "notFlag": "chord_strung"
-                }
-              ]
-            },
-            "text": "The string is still drying. Leave it the night.",
-            "tag": "chains"
-          },
-          {
-            "if": {
-              "flag": "chord_strung"
-            },
-            "text": "The fiddle's with you. The peg can wait.",
-            "tag": "chains"
-          },
-          {
-            "text": "It lives on that peg. Play it here."
-          }
-        ]
-      }
     },
     {
       "id": "oven",
@@ -5333,509 +5304,6 @@
       }
     },
     {
-      "id": "carveddoor",
-      "name": "Carved Door",
-      "rect": [
-        1360,
-        120,
-        150,
-        180
-      ],
-      "actions": {
-        "look": [
-          {
-            "if": {
-              "flag": "calendarOpen"
-            },
-            "text": "The carved door stands open on the calendar room."
-          },
-          {
-            "text": "A narrow door, no keyhole. Three small hollows: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF."
-          }
-        ],
-        "use": [
-          {
-            "with": "crow_bead",
-            "if": {
-              "flag": "tokStone"
-            },
-            "text": "It's full already.",
-            "tag": "fixes3"
-          },
-          {
-            "with": "crow_bead",
-            "if": {
-              "notFlag": "tokStone"
-            },
-            "text": "The blue bead, the blue of the sky right after rain, settles into the wavy hollow. Click.",
-            "do": [
-              {
-                "take": "crow_bead"
-              },
-              {
-                "set": "tokStone"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "with": "water_bucket",
-            "if": {
-              "notFlag": "tokStone"
-            },
-            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
-            "do": [
-              {
-                "swap": [
-                  "water_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "set": "tokStone"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "with": "spring_water",
-            "if": {
-              "notFlag": "tokStone"
-            },
-            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
-            "do": [
-              {
-                "swap": [
-                  "spring_water",
-                  "bucket"
-                ]
-              },
-              {
-                "set": "tokStone"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "with": "bucket",
-            "if": {
-              "notFlag": "tokStone"
-            },
-            "text": "An empty bucket. The hollow is shaped like water.",
-            "tag": "fixes3"
-          },
-          {
-            "with": "stone",
-            "text": "It fits the wavy hollow, vein and all. Click.",
-            "do": [
-              {
-                "take": "stone"
-              },
-              {
-                "set": "tokStone"
-              }
-            ]
-          },
-          {
-            "with": "oldseed",
-            "text": "The bean fits the seed hollow as if carved for it. Click.",
-            "do": [
-              {
-                "take": "oldseed"
-              },
-              {
-                "set": "tokSeed"
-              }
-            ]
-          },
-          {
-            "with": "feather",
-            "text": "The feather lies along the wing, quill to tip. Click.",
-            "do": [
-              {
-                "take": "feather"
-              },
-              {
-                "set": "tokFeather"
-              }
-            ]
-          },
-          {
-            "with": "*",
-            "text": "That doesn't fit any of the hollows."
-          }
-        ],
-        "open": [
-          {
-            "if": {
-              "flag": "calendarOpen"
-            },
-            "text": "It's open."
-          },
-          {
-            "text": "No keyhole, no handle. Three hollows and the words."
-          }
-        ]
-      },
-      "art": [
-        {
-          "rect": [
-            1370,
-            130,
-            130,
-            160
-          ],
-          "fill": "#7a5034",
-          "r": 8
-        },
-        {
-          "path": "M1390 170 q10 -10 20 0 t20 0",
-          "stroke": "#3a2414",
-          "width": 4
-        },
-        {
-          "ellipse": [
-            1450,
-            170,
-            9,
-            13
-          ],
-          "fill": "#3a2414"
-        },
-        {
-          "path": "M1405 230 q30 -30 70 -10 q-30 0 -70 10",
-          "fill": "#3a2414"
-        }
-      ],
-      "anim": {
-        "type": "door",
-        "hinge": "left",
-        "inside": "warm"
-      }
-    },
-    {
-      "id": "lamp",
-      "name": "Oil Lamp",
-      "rect": [
-        920,
-        180,
-        70,
-        90
-      ],
-      "actions": {
-        "look": [
-          {
-            "if": {
-              "act": 4
-            },
-            "text": "The lamp glows on its own, no oil in it. You've stopped asking."
-          },
-          {
-            "text": "An oil lamp, its chimney warm. Nobody lit it. The reservoir is dry."
-          }
-        ],
-        "listen": {
-          "text": "Humming in the next room, just below hearing.",
-          "do": [
-            {
-              "evo": 1
-            }
-          ]
-        },
-        "use": "There's no oil. It's warm anyway."
-      },
-      "art": [
-        {
-          "path": "M935 260 q20 -50 40 0 Z",
-          "fill": "#c8a040"
-        },
-        {
-          "rect": [
-            945,
-            190,
-            20,
-            45
-          ],
-          "fill": "#e8f0f0",
-          "opacity": 0.7,
-          "r": 8
-        },
-        {
-          "if": {
-            "act": 3
-          },
-          "brush": "glow",
-          "x": 955,
-          "y": 215,
-          "r": 60,
-          "color": "#ffd890",
-          "o": 0.5,
-          "id": "lampglow"
-        }
-      ]
-    },
-    {
-      "id": "radio",
-      "name": "Old Radio",
-      "rect": [
-        960,
-        470,
-        90,
-        70
-      ],
-      "actions": {
-        "look": [
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "notFlag": "radio_crank"
-                }
-              ]
-            },
-            "text": "Batteries long dead. On its back, something brass folded flat, and a screw marked ANT with nothing on it.",
-            "do": [
-              {
-                "focus": "radio"
-              }
-            ],
-            "tag": "chains_d"
-          },
-          {
-            "text": "A wooden battery radio, batteries long dead, plugged into nothing."
-          }
-        ],
-        "use": [
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "notFlag": "radio_crank"
-                }
-              ]
-            },
-            "text": "Dead as a stone. No batteries. On its back, something folded flat.",
-            "tag": "chains_d"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "notFlag": "radio_ant"
-                }
-              ]
-            },
-            "text": "You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold.",
-            "tag": "chains_d"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "notFlag": "radio_dusk"
-                }
-              ]
-            },
-            "text": "You crank. The wire on the roof hums. Daylight, and the hiss is thick as fog, a voice somewhere far under it. The old ones said static thins after dark.",
-            "do": [
-              {
-                "set": "radio_dusk"
-              }
-            ],
-            "tag": "chains_d"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "flag": "radio_dusk"
-                }
-              ]
-            },
-            "text": "Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water. Between stations, only noise. Turn the knob, and everything starts to get clear.",
-            "do": [
-              {
-                "set": "radio_done"
-              },
-              {
-                "clock": 0.5
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "On the night radio you heard your own voice reading something you haven't written yet.",
-                  "thread": "radio"
-                }
-              }
-            ],
-            "tag": "chains_d"
-          },
-          {
-            "with": "radio_wire",
-            "if": {
-              "pz": "radio"
-            },
-            "text": "The coil sits on the counter and catches nothing. Wire indoors, low down, hears only the walls. It wants to be high, and outside.",
-            "tag": "chains_d"
-          },
-          {
-            "with": "*",
-            "if": {
-              "pz": "radio"
-            },
-            "text": "Nothing goes in there but a hand on the crank.",
-            "tag": "chains_d"
-          },
-          {
-            "if": {
-              "actIs": [
-                1,
-                2,
-                3
-              ]
-            },
-            "text": "Static. Then, far away, a woman reading slowly: \"...we... are... not...\" There are no batteries.",
-            "do": [
-              {
-                "set": "radio3"
-              }
-            ]
-          },
-          {
-            "if": {
-              "actIs": [
-                4
-              ]
-            },
-            "text": "Closer: \"...we... are... not... leaving.\" The fourth word. You've waited all summer for it.",
-            "do": [
-              {
-                "set": "radio4"
-              },
-              {
-                "evo": 2
-              }
-            ]
-          },
-          {
-            "if": {
-              "act": 5
-            },
-            "text": "No static. Her voice, warm, at your shoulder: \"We are not leaving. We are arriving.\"",
-            "do": [
-              {
-                "evo": 1
-              }
-            ]
-          }
-        ],
-        "listen": [
-          {
-            "if": {
-              "actIs": [
-                1,
-                2,
-                3
-              ]
-            },
-            "text": "\"...we... are... not...\" Then breathing, maybe, or wind."
-          },
-          {
-            "if": {
-              "act": 4
-            },
-            "text": "\"...leaving,\" it says, so softly. \"We are not leaving.\"",
-            "do": [
-              {
-                "set": "radio4"
-              },
-              {
-                "evo": 2
-              }
-            ]
-          }
-        ],
-        "open": [
-          {
-            "if": {
-              "all": [
-                {
-                  "pz": "radio"
-                },
-                {
-                  "notFlag": "radio_crank"
-                }
-              ]
-            },
-            "text": "You unfold the brass thing on its back. A crank. Someone built this for a world without batteries.",
-            "do": [
-              {
-                "set": "radio_crank"
-              },
-              {
-                "focus": "radio"
-              }
-            ],
-            "tag": "chains_d"
-          }
-        ]
-      },
-      "art": [
-        {
-          "rect": [
-            965,
-            480,
-            80,
-            56
-          ],
-          "fill": "#7a5034",
-          "r": 10
-        },
-        {
-          "circle": [
-            990,
-            508,
-            14
-          ],
-          "fill": "#3a2a1a"
-        },
-        {
-          "rect": [
-            1012,
-            494,
-            24,
-            8
-          ],
-          "fill": "#e8d8a0"
-        }
-      ],
-      "_verbs_chains_d": [
-        "open"
-      ]
-    },
-    {
       "id": "door",
       "name": "Door Out to the Land",
       "rect": [
@@ -5990,6 +5458,10 @@
       ]
     },
     {
+      "to": "frontroom",
+      "label": "The front room"
+    },
+    {
       "to": "pantry",
       "label": "The pantry",
       "hidden": {
@@ -6043,7 +5515,6 @@
       "hidden": {
         "by": [
           "sill",
-          "lamp",
           "kettle"
         ],
         "text": "A narrow cabinet door you took for a panel. It smells of sage."
@@ -6085,26 +5556,6 @@
           }
         ]
       }
-    },
-    {
-      "to": "calendar",
-      "label": "The calendar room",
-      "if": {
-        "flag": "calendarOpen"
-      },
-      "blocked": "It won't open. Three hollows, a wavy line, a seed, a wing, over BRING WHAT THE LAND IS MADE OF.",
-      "hidden": {
-        "by": [
-          "carveddoor"
-        ],
-        "text": "A real door, narrow, no keyhole. Something is kept behind it.",
-        "if": {
-          "flag": "calendarOpen"
-        }
-      },
-      "via": [
-        "carveddoor"
-      ]
     }
   ],
   "friend": [
@@ -6125,15 +5576,6 @@
     },
     {
       "text": "\"Nixtamal: ash and water, let it settle, pour off just the clear.\""
-    },
-    {
-      "if": {
-        "elapsed": [
-          "fiddleAt",
-          5
-        ]
-      },
-      "text": "\"Play something?\" {Friend} nods at the fiddle."
     }
   ],
   "ambient": [
@@ -6280,5 +5722,5 @@
       430
     ]
   ],
-  "firstAwake": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. A fiddle on a peg. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a narrow door to the calendar room. A gray cat asleep on the woodbox, who clearly considers all of this hers."
+  "firstAwake": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a doorway through to the front room. A gray cat asleep on the woodbox, who clearly considers all of this hers."
 }

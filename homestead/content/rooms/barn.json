@@ -465,6 +465,60 @@
       "seed": 11,
       "nubian": true,
       "earColor": "#a88a68"
+    },
+    {
+      "ellipse": [
+        750,
+        872,
+        236,
+        56
+      ],
+      "fill": "#7a5a30",
+      "opacity": 0.75,
+      "tag": "house"
+    },
+    {
+      "brush": "straw",
+      "area": [
+        540,
+        826,
+        420,
+        96
+      ],
+      "n": 130,
+      "seed": 19,
+      "color": "#a8884a",
+      "tag": "house"
+    },
+    {
+      "ellipse": [
+        660,
+        880,
+        18,
+        9
+      ],
+      "fill": "#4a3a20",
+      "tag": "house"
+    },
+    {
+      "ellipse": [
+        820,
+        862,
+        14,
+        8
+      ],
+      "fill": "#4a3a20",
+      "tag": "house"
+    },
+    {
+      "ellipse": [
+        890,
+        890,
+        16,
+        8
+      ],
+      "fill": "#4a3a20",
+      "tag": "house"
     }
   ],
   "hotspots": [

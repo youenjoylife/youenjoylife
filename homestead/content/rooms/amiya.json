@@ -1,0 +1,931 @@
+{
+  "id": "amiya",
+  "name": "Amiya's Room",
+  "tag": "house",
+  "first": "A small room that smells of crayon and dust and sun. Drawings pinned up crooked on every wall. A little bed under a patchwork quilt. A red tin of crayons on a low table. A row of treasures on the windowsill.",
+  "desc": [
+    {
+      "text": "The drawings, the bed, the crayon tin, the treasures on the sill."
+    }
+  ],
+  "art": [
+    {
+      "brush": "plaster",
+      "area": [
+        0,
+        0,
+        1536,
+        760
+      ],
+      "color": "#e0c8a0"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "dir": "h",
+      "w": 44,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.9,
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1420,
+        60,
+        34,
+        680
+      ],
+      "dir": "v",
+      "w": 34,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        1000,
+        150,
+        230,
+        210
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "rect": [
+        1012,
+        162,
+        206,
+        186
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        1024,
+        174,
+        182,
+        162
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "rect": [
+        1024,
+        174,
+        182,
+        81.0
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M1024 280.2 q64.4 -30 115.0 -10 t67.0 6 L1206 336 L1024 336 Z",
+      "fill": "#9aaa6a",
+      "noEdge": true
+    },
+    {
+      "line": [
+        1115.0,
+        174,
+        1115.0,
+        336
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1024,
+        255.0,
+        1206,
+        255.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        1036,
+        186,
+        1072,
+        222
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        990,
+        356,
+        250,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "path": "M976 140 L1040 140 Q1010 255.0 1030 390 L976 390 Z",
+      "fill": "#e8a0a0"
+    },
+    {
+      "path": "M1254 140 L1190 140 Q1220 255.0 1200 390 L1254 390 Z",
+      "fill": "#e8a0a0"
+    },
+    {
+      "rect": [
+        966,
+        132,
+        298,
+        10
+      ],
+      "fill": "#4a3020",
+      "r": 4
+    },
+    {
+      "brush": "rays",
+      "x": 1024,
+      "y": 350,
+      "w": 182,
+      "len": 440,
+      "dx": -0.2,
+      "o": 0.24
+    },
+    {
+      "brush": "motes",
+      "x": 880,
+      "y": 360,
+      "w": 380,
+      "h": 320,
+      "n": 16
+    },
+    {
+      "rect": [
+        300,
+        160,
+        130,
+        100
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "path": "M312 236 q30 -40 60 -6 q20 -24 46 4",
+      "stroke": "#3a9a5a",
+      "width": 4
+    },
+    {
+      "circle": [
+        400,
+        186,
+        14
+      ],
+      "fill": "#f0b030"
+    },
+    {
+      "rect": [
+        450,
+        150,
+        110,
+        130
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "path": "M470 262 v-40 l24 -22 l24 22 v40 z",
+      "fill": "none",
+      "stroke": "#c0402a",
+      "width": 4
+    },
+    {
+      "path": "M480 200 l-4 -10 M528 214 l14 -6",
+      "stroke": "#3a6ad0",
+      "width": 3
+    },
+    {
+      "rect": [
+        585,
+        170,
+        140,
+        96
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "path": "M600 240 q14 -20 26 0 M640 244 q12 -26 24 0 M680 240 q10 -16 22 0",
+      "stroke": "#8a4ac8",
+      "width": 4
+    },
+    {
+      "circle": [
+        612,
+        222,
+        6
+      ],
+      "fill": "#d94a3a"
+    },
+    {
+      "circle": [
+        652,
+        222,
+        6
+      ],
+      "fill": "#e8902a"
+    },
+    {
+      "circle": [
+        690,
+        224,
+        5
+      ],
+      "fill": "#3a9a5a"
+    },
+    {
+      "rect": [
+        360,
+        300,
+        120,
+        110
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "path": "M378 384 q40 -60 84 0 q-42 22 -84 0",
+      "fill": "none",
+      "stroke": "#e05aa0",
+      "width": 4
+    },
+    {
+      "rect": [
+        520,
+        296,
+        150,
+        100
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "path": "M536 372 h118 M560 372 v-34 l14 -12 l14 12 v34 M612 372 v-24 q10 -14 20 0 v24",
+      "stroke": "#4a4038",
+      "width": 3
+    },
+    {
+      "path": "M308 172 q30 -6 60 0 t52 0",
+      "stroke": "#3a6ad0",
+      "width": 5,
+      "opacity": 0.85
+    },
+    {
+      "path": "M458 160 q24 -6 48 0 t46 0",
+      "stroke": "#3a6ad0",
+      "width": 5,
+      "opacity": 0.85
+    },
+    {
+      "path": "M594 180 q30 -6 60 0 t60 0",
+      "stroke": "#3a6ad0",
+      "width": 5,
+      "opacity": 0.85
+    },
+    {
+      "path": "M528 310 q30 -6 60 0 t74 0",
+      "stroke": "#3a6ad0",
+      "width": 5,
+      "opacity": 0.85
+    },
+    {
+      "circle": [
+        366,
+        166,
+        4
+      ],
+      "fill": "#c0402a"
+    },
+    {
+      "circle": [
+        505,
+        156,
+        4
+      ],
+      "fill": "#3a6ad0"
+    },
+    {
+      "circle": [
+        655,
+        176,
+        4
+      ],
+      "fill": "#3a9a5a"
+    },
+    {
+      "circle": [
+        420,
+        306,
+        4
+      ],
+      "fill": "#e8902a"
+    },
+    {
+      "circle": [
+        595,
+        302,
+        4
+      ],
+      "fill": "#c0402a"
+    },
+    {
+      "rect": [
+        120,
+        560,
+        200,
+        18
+      ],
+      "fill": "#a8784a"
+    },
+    {
+      "rect": [
+        134,
+        578,
+        14,
+        168
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        292,
+        578,
+        14,
+        168
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        160,
+        522,
+        110,
+        38
+      ],
+      "fill": "#c8402a",
+      "r": 6
+    },
+    {
+      "rect": [
+        160,
+        522,
+        110,
+        8
+      ],
+      "fill": "#e8d8a0",
+      "r": 3
+    },
+    {
+      "rect": [
+        172,
+        506,
+        8,
+        20
+      ],
+      "fill": "#d94a3a"
+    },
+    {
+      "rect": [
+        184,
+        504,
+        8,
+        22
+      ],
+      "fill": "#e8902a"
+    },
+    {
+      "rect": [
+        196,
+        507,
+        8,
+        19
+      ],
+      "fill": "#f0d030"
+    },
+    {
+      "rect": [
+        208,
+        505,
+        8,
+        21
+      ],
+      "fill": "#3a9a5a"
+    },
+    {
+      "rect": [
+        220,
+        506,
+        8,
+        20
+      ],
+      "fill": "#8a4ac8"
+    },
+    {
+      "rect": [
+        232,
+        504,
+        8,
+        22
+      ],
+      "fill": "#e05aa0"
+    },
+    {
+      "rect": [
+        244,
+        509,
+        8,
+        17
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        150,
+        548,
+        70,
+        10
+      ],
+      "fill": "#f4ecd8",
+      "r": 1
+    },
+    {
+      "circle": [
+        1050,
+        352,
+        9
+      ],
+      "fill": "#a8a29a"
+    },
+    {
+      "circle": [
+        1076,
+        354,
+        7
+      ],
+      "fill": "#d8d0c0"
+    },
+    {
+      "path": "M1110 354 q6 -34 20 -40 q-4 20 -20 40",
+      "fill": "#5a6a8a"
+    },
+    {
+      "rect": [
+        1146,
+        330,
+        26,
+        26
+      ],
+      "fill": "#cfe0e4",
+      "opacity": 0.7,
+      "r": 6
+    },
+    {
+      "circle": [
+        1159,
+        344,
+        6
+      ],
+      "fill": "#e8a030"
+    },
+    {
+      "ellipse": [
+        1196,
+        352,
+        14,
+        6
+      ],
+      "fill": "#e8e0d0"
+    },
+    {
+      "rect": [
+        1290,
+        420,
+        70,
+        330
+      ],
+      "fill": "#8a6040",
+      "r": 8
+    },
+    {
+      "rect": [
+        880,
+        560,
+        420,
+        110
+      ],
+      "fill": "#efe6d0",
+      "r": 10
+    },
+    {
+      "rect": [
+        880,
+        600,
+        400,
+        140
+      ],
+      "fill": "#c87a5a",
+      "r": 8
+    },
+    {
+      "rect": [
+        880,
+        600,
+        100,
+        70
+      ],
+      "fill": "#e8b060",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        980,
+        670,
+        100,
+        70
+      ],
+      "fill": "#5a8aa0",
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1080,
+        600,
+        100,
+        70
+      ],
+      "fill": "#e05aa0",
+      "opacity": 0.8,
+      "noEdge": true
+    },
+    {
+      "rect": [
+        1180,
+        670,
+        100,
+        70
+      ],
+      "fill": "#8aaa5a",
+      "noEdge": true
+    },
+    {
+      "ellipse": [
+        1220,
+        560,
+        56,
+        26
+      ],
+      "fill": "#f8f0e0"
+    },
+    {
+      "rect": [
+        880,
+        736,
+        16,
+        20
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1270,
+        736,
+        16,
+        20
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "ellipse": [
+        1140,
+        552,
+        26,
+        16
+      ],
+      "fill": "#d8d0c0"
+    },
+    {
+      "circle": [
+        1164,
+        540,
+        10
+      ],
+      "fill": "#d8d0c0"
+    },
+    {
+      "rect": [
+        1124,
+        562,
+        5,
+        12
+      ],
+      "fill": "#d8d0c0"
+    },
+    {
+      "rect": [
+        1150,
+        562,
+        5,
+        12
+      ],
+      "fill": "#d8d0c0"
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        1090,
+        752,
+        230,
+        12
+      ]
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        220,
+        752,
+        110,
+        10
+      ]
+    },
+    {
+      "ellipse": [
+        560,
+        880,
+        170,
+        42
+      ],
+      "fill": "#c87a8a",
+      "opacity": 0.85
+    },
+    {
+      "ellipse": [
+        560,
+        880,
+        120,
+        28
+      ],
+      "fill": "none",
+      "stroke": "#f0d070",
+      "width": 5
+    },
+    {
+      "rect": [
+        520,
+        820,
+        70,
+        26
+      ],
+      "fill": "#b8844a",
+      "r": 10
+    },
+    {
+      "circle": [
+        596,
+        812,
+        14
+      ],
+      "fill": "#b8844a"
+    },
+    {
+      "line": [
+        530,
+        846,
+        524,
+        872
+      ],
+      "stroke": "#8a6040",
+      "width": 6
+    },
+    {
+      "line": [
+        580,
+        846,
+        586,
+        872
+      ],
+      "stroke": "#8a6040",
+      "width": 6
+    },
+    {
+      "path": "M520 826 q-16 4 -18 22",
+      "stroke": "#5a3a20",
+      "width": 4
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "drawings",
+      "name": "Amiya's Drawings",
+      "rect": [
+        290,
+        140,
+        450,
+        280
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "ajaClue1"
+            },
+            "text": "Goats, the sun, the house with smoke coming out, three people holding hands, a fourth small one drawn in later in a different crayon. Every sky is blue."
+          },
+          {
+            "text": "Goats, the sun, the house with smoke coming out, three people holding hands. Every sky is the same bright blue."
+          }
+        ],
+        "take": [
+          {
+            "text": "You leave them where she pinned them. They're doing their job."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand in front of the drawings a long time. The goats in them are very sure of themselves."
+          }
+        ]
+      }
+    },
+    {
+      "id": "crayons",
+      "name": "Crayon Tin",
+      "rect": [
+        140,
+        496,
+        150,
+        70
+      ],
+      "tag": "house",
+      "anim": {
+        "type": "lid",
+        "inside": "dark"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "crow_done"
+            },
+            "text": "A red tin of crayons, sorted by color. Every color but blue. You know where the blue went."
+          },
+          {
+            "text": "A red tin of crayons, sorted by color, and a slot for blue with nothing in it. The blue is the one that runs out first, when every sky is that color."
+          }
+        ],
+        "open": [
+          {
+            "text": "Red, orange, yellow, green, purple, pink, brown, and an empty slot. You close the lid gently."
+          }
+        ],
+        "take": [
+          {
+            "text": "They're hers. You leave them sorted."
+          }
+        ]
+      }
+    },
+    {
+      "id": "treasures",
+      "name": "Treasures on the Sill",
+      "rect": [
+        1020,
+        300,
+        210,
+        70
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A row on the sill: a gray stone with a white ring all the way around, a smooth white one, a jay feather, a jar with a marble in it, a snail shell. Lined up by size."
+          }
+        ],
+        "take": [
+          {
+            "text": "You pick up the ringed stone. It's warm from the window. You put it back in its place in the row."
+          }
+        ],
+        "listen": [
+          {
+            "text": "You hold the snail shell to your ear. Something like wind, or the creek, or blood. You put it back."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amiyabed",
+      "name": "Amiya's Bed",
+      "rect": [
+        870,
+        420,
+        500,
+        330
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A small bed under a patchwork quilt, the squares cut from somebody's old shirts. A knitted goat lies on the pillow, missing one ear, much loved."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit on the edge of the bed. The quilt is cool and a little dusty. The room is very quiet, the way a room is when someone is coming back to it."
+          }
+        ],
+        "take": [
+          {
+            "text": "You straighten the quilt and set the goat back on the pillow."
+          }
+        ]
+      }
+    }
+  ],
+  "early": [
+    "drawings",
+    "amiyabed",
+    "crayons",
+    "treasures"
+  ],
+  "exits": [
+    {
+      "to": "frontroom",
+      "label": "Back to the front room"
+    }
+  ],
+  "friend": [
+    {
+      "text": "{Friend} picks up a drawing that has come unpinned and pins it back, exactly where it was."
+    },
+    {
+      "text": "\"Every sky,\" {Friend} says. \"Same blue. She knew what she liked.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "Drawings on every wall. Every sky the same blue."
+    },
+    {
+      "text": "A row of small treasures on the sill, lined up by size."
+    }
+  ],
+  "ambient": [
+    "room"
+  ]
+}

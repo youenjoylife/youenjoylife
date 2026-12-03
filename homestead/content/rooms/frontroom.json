@@ -1,0 +1,1736 @@
+{
+  "id": "frontroom",
+  "name": "The Front Room",
+  "tag": "house",
+  "first": "Through the doorway from the kitchen, the front room: a deep window with a seat built under it, a fiddle on a peg, an oil lamp and an old radio on a side table, a braided rug. In the far wall, a narrow carved door. Two more doors: one with a crayon sun taped to it, one plain.",
+  "desc": [
+    {
+      "text": "The window seat, the fiddle, the lamp and the radio, the carved door, two bedroom doors."
+    }
+  ],
+  "art": [
+    {
+      "brush": "plaster",
+      "area": [
+        0,
+        0,
+        1536,
+        760
+      ],
+      "color": "#dcc090"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        760,
+        1536,
+        264
+      ],
+      "dir": "h",
+      "w": 44,
+      "color": "#7a5a3a"
+    },
+    {
+      "rect": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "fill": "#5a3d28",
+      "r": 0
+    },
+    {
+      "brush": "planks",
+      "area": [
+        0,
+        0,
+        1536,
+        60
+      ],
+      "dir": "h",
+      "w": 30,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        0,
+        740,
+        1536,
+        24
+      ],
+      "fill": "#5a3d28",
+      "opacity": 0.9,
+      "r": 0
+    },
+    {
+      "rect": [
+        0,
+        960,
+        1536,
+        64
+      ],
+      "fill": "#2a1c10",
+      "opacity": 0.18,
+      "r": 0,
+      "noEdge": true
+    },
+    {
+      "brush": "planks",
+      "area": [
+        222,
+        60,
+        34,
+        680
+      ],
+      "dir": "v",
+      "w": 34,
+      "color": "#5a3d28"
+    },
+    {
+      "brush": "planks",
+      "area": [
+        1124,
+        60,
+        34,
+        680
+      ],
+      "dir": "v",
+      "w": 34,
+      "color": "#5a3d28"
+    },
+    {
+      "rect": [
+        340,
+        120,
+        300,
+        290
+      ],
+      "fill": "#4a3020"
+    },
+    {
+      "rect": [
+        352,
+        132,
+        276,
+        266
+      ],
+      "fill": "#5a3d28"
+    },
+    {
+      "rect": [
+        364,
+        144,
+        252,
+        242
+      ],
+      "fill": "#cfe0e4"
+    },
+    {
+      "rect": [
+        364,
+        144,
+        252,
+        121.0
+      ],
+      "fill": "#b8d4e0",
+      "noEdge": true
+    },
+    {
+      "path": "M364 299.8 q84.00000000000001 -30 150.0 -10 t102.0 6 L616 386 L364 386 Z",
+      "fill": "#8a9a6a",
+      "noEdge": true
+    },
+    {
+      "line": [
+        490.0,
+        144,
+        490.0,
+        386
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        364,
+        265.0,
+        616,
+        265.0
+      ],
+      "stroke": "#5a3d28",
+      "width": 8
+    },
+    {
+      "line": [
+        376,
+        156,
+        412,
+        192
+      ],
+      "stroke": "#ffffff",
+      "width": 4,
+      "opacity": 0.5
+    },
+    {
+      "rect": [
+        330,
+        406,
+        320,
+        16
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "path": "M316 110 L380 110 Q350 265.0 370 440 L316 440 Z",
+      "fill": "#b8784a"
+    },
+    {
+      "path": "M664 110 L600 110 Q630 265.0 610 440 L664 440 Z",
+      "fill": "#b8784a"
+    },
+    {
+      "rect": [
+        306,
+        102,
+        368,
+        10
+      ],
+      "fill": "#4a3020",
+      "r": 4
+    },
+    {
+      "brush": "rays",
+      "x": 364,
+      "y": 400,
+      "w": 252,
+      "len": 520,
+      "dx": 0.25,
+      "o": 0.28
+    },
+    {
+      "brush": "motes",
+      "x": 340,
+      "y": 410,
+      "w": 480,
+      "h": 340,
+      "n": 22
+    },
+    {
+      "rect": [
+        302,
+        470,
+        386,
+        276
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        294,
+        452,
+        402,
+        26
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        312,
+        430,
+        366,
+        28
+      ],
+      "fill": "#a8584a",
+      "r": 12
+    },
+    {
+      "ellipse": [
+        352,
+        418,
+        36,
+        22
+      ],
+      "fill": "#d8b060"
+    },
+    {
+      "rect": [
+        572,
+        410,
+        86,
+        24
+      ],
+      "fill": "#5a7a9a",
+      "r": 6
+    },
+    {
+      "rect": [
+        350,
+        520,
+        290,
+        70
+      ],
+      "fill": "#7a5434",
+      "r": 4
+    },
+    {
+      "circle": [
+        495,
+        555,
+        8
+      ],
+      "fill": "#c8a040"
+    },
+    {
+      "rect": [
+        350,
+        620,
+        290,
+        100
+      ],
+      "fill": "#7a5434",
+      "r": 4
+    },
+    {
+      "rect": [
+        862,
+        470,
+        248,
+        20
+      ],
+      "fill": "#8a6040"
+    },
+    {
+      "rect": [
+        876,
+        490,
+        16,
+        256
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        1080,
+        490,
+        16,
+        256
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        876,
+        640,
+        220,
+        12
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        896,
+        596,
+        26,
+        44
+      ],
+      "fill": "#5a6a8a"
+    },
+    {
+      "rect": [
+        924,
+        604,
+        22,
+        36
+      ],
+      "fill": "#8a3a2a"
+    },
+    {
+      "rect": [
+        948,
+        592,
+        30,
+        48
+      ],
+      "fill": "#4a6a4a"
+    },
+    {
+      "rect": [
+        980,
+        610,
+        60,
+        30
+      ],
+      "fill": "#c8a868"
+    },
+    {
+      "ellipse": [
+        770,
+        878,
+        250,
+        62
+      ],
+      "fill": "#8a5a4a",
+      "opacity": 0.9
+    },
+    {
+      "ellipse": [
+        770,
+        878,
+        196,
+        46
+      ],
+      "fill": "none",
+      "stroke": "#c8905a",
+      "width": 6
+    },
+    {
+      "ellipse": [
+        770,
+        878,
+        140,
+        32
+      ],
+      "fill": "none",
+      "stroke": "#5a7a8a",
+      "width": 6
+    },
+    {
+      "ellipse": [
+        770,
+        878,
+        80,
+        18
+      ],
+      "fill": "none",
+      "stroke": "#d8b060",
+      "width": 6
+    },
+    {
+      "rect": [
+        52,
+        292,
+        156,
+        458
+      ],
+      "fill": "#4a3020",
+      "r": 4
+    },
+    {
+      "rect": [
+        60,
+        300,
+        140,
+        450
+      ],
+      "fill": "#8a5a3a",
+      "r": 4
+    },
+    {
+      "rect": [
+        76,
+        318,
+        108,
+        180.0
+      ],
+      "fill": "none",
+      "stroke": "#4a3020",
+      "width": 3,
+      "r": 4,
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        76,
+        525.0,
+        108,
+        198.0
+      ],
+      "fill": "none",
+      "stroke": "#4a3020",
+      "width": 3,
+      "r": 4,
+      "opacity": 0.6
+    },
+    {
+      "circle": [
+        182,
+        534.0,
+        7
+      ],
+      "fill": "#c8a040"
+    },
+    {
+      "rect": [
+        92,
+        360,
+        76,
+        64
+      ],
+      "fill": "#f4ecd8",
+      "r": 2
+    },
+    {
+      "circle": [
+        130,
+        392,
+        15
+      ],
+      "fill": "#f0b030"
+    },
+    {
+      "path": "M130 368 v-6 M130 416 v6 M106 392 h-6 M154 392 h6 M113 375 l-4 -4 M147 409 l4 4 M147 375 l4 -4 M113 409 l-4 4",
+      "stroke": "#e8802a",
+      "width": 3
+    },
+    {
+      "rect": [
+        1362,
+        292,
+        146,
+        458
+      ],
+      "fill": "#4a3020",
+      "r": 4
+    },
+    {
+      "rect": [
+        1370,
+        300,
+        130,
+        450
+      ],
+      "fill": "#7a5034",
+      "r": 4
+    },
+    {
+      "rect": [
+        1386,
+        318,
+        98,
+        180.0
+      ],
+      "fill": "none",
+      "stroke": "#4a3020",
+      "width": 3,
+      "r": 4,
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        1386,
+        525.0,
+        98,
+        198.0
+      ],
+      "fill": "none",
+      "stroke": "#4a3020",
+      "width": 3,
+      "r": 4,
+      "opacity": 0.6
+    },
+    {
+      "circle": [
+        1388,
+        534.0,
+        7
+      ],
+      "fill": "#c8a040"
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        985,
+        752,
+        150,
+        12
+      ]
+    },
+    {
+      "brush": "shadow",
+      "ellipse": [
+        495,
+        752,
+        210,
+        12
+      ]
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "windowseat",
+      "name": "Window Seat",
+      "rect": [
+        294,
+        412,
+        402,
+        336
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A seat built into the thick wall under the window, a long cushion, a pillow worn soft. A drawer under it that sticks."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "ajaClue1"
+                }
+              ]
+            },
+            "text": "In the window-seat drawer, folded flannel squares and a knitted cap no bigger than your fist, washed and stacked. Amiya is six. These are for someone smaller.",
+            "do": [
+              {
+                "set": "ajaClue1"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "ajaClue1"
+            },
+            "text": "Folded flannel squares, and the little knitted cap. You put them back the way they were."
+          },
+          {
+            "text": "The drawer sticks, then gives. Folded flannel, soft from washing. You close it again."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit in the window seat with your knees up. The glass is cool. Somebody built this for watching weather, and you watch it."
+          }
+        ],
+        "listen": [
+          {
+            "text": "The wall around the window is two feet of earth. Outside sounds come in slow and soft, like they've walked a long way."
+          }
+        ]
+      }
+    },
+    {
+      "id": "frontwindow",
+      "name": "Deep Window",
+      "rect": [
+        330,
+        110,
+        320,
+        300
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "The walls are so thick the window is a little room of its own. Through it: the land, the pasture, the line of the hills."
+          },
+          {
+            "text": "The walls are so thick the window is a little room of its own. Through it, the land going gold."
+          }
+        ],
+        "open": [
+          {
+            "text": "The latch is stiff. Air comes in smelling of whatever the land is doing today."
+          }
+        ]
+      }
+    },
+    {
+      "id": "braidrug",
+      "name": "Braided Rug",
+      "rect": [
+        520,
+        810,
+        500,
+        136
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "Braided from old shirts and dresses, round and round. You can find the same blue plaid three times, smaller each time."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You lie on the rug and look at the ceiling beams. Someone carved a small bird into one of them, where only a person lying here would see it."
+          }
+        ],
+        "take": [
+          {
+            "text": "It belongs where it is."
+          }
+        ]
+      }
+    },
+    {
+      "id": "amiyadoor",
+      "name": "Door with a Crayon Sun",
+      "rect": [
+        52,
+        292,
+        156,
+        466
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A crayon sun taped to the door at a child's height, the rays going every way at once. Amiya's room."
+          }
+        ],
+        "open": [
+          {
+            "text": "It opens on a small room full of drawings."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bedroomdoor",
+      "name": "Plain Door",
+      "rect": [
+        1362,
+        292,
+        146,
+        466
+      ],
+      "tag": "house",
+      "actions": {
+        "look": [
+          {
+            "text": "A plain plank door, the latch worn bright. Aja and Yoshua's room."
+          }
+        ],
+        "open": [
+          {
+            "text": "It opens on a quiet room with a big bed."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fiddlepeg",
+      "name": "Fiddle on the Peg",
+      "rect": [
+        700,
+        170,
+        170,
+        320
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "chord_strung"
+            },
+            "text": "Four strings, all agreeing.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "pz": "chord"
+            },
+            "text": "Yoshua's fiddle. The A string has snapped and curled back on itself. Three strings, and a hole in every tune.",
+            "do": [
+              {
+                "set": "chord_seen"
+              },
+              {
+                "focus": "chord"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "text": "Yoshua's fiddle. One string slightly out, as is tradition."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_strung"
+                }
+              ]
+            },
+            "text": "You saw out a tune on three strings. Every time it reaches for the fourth, it falls through.",
+            "do": [
+              {
+                "set": "chord_seen"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "with": "chord_gut",
+            "text": "Still soft. Twist it, and let it dry taut.",
+            "tag": "chains"
+          },
+          {
+            "with": "chord_soft",
+            "text": "You twist it tight from the tailpiece to the window latch and leave it overnight to dry, singing faintly when the door opens.",
+            "do": [
+              {
+                "take": "chord_soft"
+              },
+              {
+                "set": "chord_drying"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "mark": "chordAt"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "notElapsed": [
+                "fiddleAt",
+                5
+              ]
+            },
+            "text": "You've played already. Your fingers are sore and happy."
+          },
+          {
+            "text": "You saw out three half-known tunes. {Friend} keeps time with a spoon. The goats complain. Best night in weeks.",
+            "do": [
+              {
+                "mark": "fiddleAt"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "clock": 0.25
+              },
+              {
+                "sound": "fiddle"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "chord_drying"
+                },
+                {
+                  "notFlag": "chord_strung"
+                },
+                {
+                  "elapsed": [
+                    "chordAt",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Dry, hard, round as a pencil line. You string it and tune it by ear until the four strings agree. Then you take the fiddle down. Play it where you worked.",
+            "do": [
+              {
+                "give": "fiddle"
+              },
+              {
+                "set": "chord_strung"
+              }
+            ],
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "chord_drying"
+                },
+                {
+                  "notFlag": "chord_strung"
+                }
+              ]
+            },
+            "text": "The string is still drying. Leave it the night.",
+            "tag": "chains"
+          },
+          {
+            "if": {
+              "flag": "chord_strung"
+            },
+            "text": "The fiddle's with you. The peg can wait.",
+            "tag": "chains"
+          },
+          {
+            "text": "It lives on that peg. Play it here."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            753,
+            184,
+            14,
+            12
+          ],
+          "fill": "#3a2414",
+          "r": 3
+        },
+        {
+          "circle": [
+            760,
+            206,
+            9
+          ],
+          "fill": "#6a3418"
+        },
+        {
+          "rect": [
+            753,
+            210,
+            14,
+            110
+          ],
+          "fill": "#2a1a10",
+          "r": 3
+        },
+        {
+          "ellipse": [
+            760,
+            358,
+            40,
+            44
+          ],
+          "fill": "#8a4a2a"
+        },
+        {
+          "ellipse": [
+            760,
+            428,
+            50,
+            54
+          ],
+          "fill": "#8a4a2a"
+        },
+        {
+          "ellipse": [
+            760,
+            393,
+            30,
+            18
+          ],
+          "fill": "#8a4a2a",
+          "noEdge": true
+        },
+        {
+          "rect": [
+            754,
+            310,
+            12,
+            96
+          ],
+          "fill": "#2a1a10",
+          "r": 3
+        },
+        {
+          "path": "M738 380 q-6 14 0 28",
+          "stroke": "#2a1a10",
+          "width": 3
+        },
+        {
+          "path": "M782 380 q6 14 0 28",
+          "stroke": "#2a1a10",
+          "width": 3
+        },
+        {
+          "rect": [
+            744,
+            416,
+            32,
+            6
+          ],
+          "fill": "#e8d8a8",
+          "r": 2
+        },
+        {
+          "rect": [
+            750,
+            460,
+            20,
+            18
+          ],
+          "fill": "#2a1a10",
+          "r": 4
+        },
+        {
+          "line": [
+            757,
+            216,
+            755,
+            462
+          ],
+          "stroke": "#e8e0c8",
+          "width": 1.2,
+          "opacity": 0.8
+        },
+        {
+          "line": [
+            763,
+            216,
+            765,
+            462
+          ],
+          "stroke": "#e8e0c8",
+          "width": 1.2,
+          "opacity": 0.8
+        },
+        {
+          "ellipse": [
+            746,
+            350,
+            10,
+            22
+          ],
+          "fill": "#b8784a",
+          "opacity": 0.35,
+          "noEdge": true
+        },
+        {
+          "line": [
+            822,
+            194,
+            844,
+            480
+          ],
+          "stroke": "#5a3a20",
+          "width": 5
+        },
+        {
+          "line": [
+            828,
+            200,
+            848,
+            470
+          ],
+          "stroke": "#efe6d0",
+          "width": 2,
+          "opacity": 0.8
+        }
+      ],
+      "home": "kitchen"
+    },
+    {
+      "id": "lamp",
+      "name": "Oil Lamp",
+      "rect": [
+        890,
+        380,
+        70,
+        90
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "The lamp glows on its own, no oil in it. You've stopped asking."
+          },
+          {
+            "text": "An oil lamp, its chimney warm. Nobody lit it. The reservoir is dry."
+          }
+        ],
+        "listen": {
+          "text": "Humming in the next room, just below hearing.",
+          "do": [
+            {
+              "evo": 1
+            }
+          ]
+        },
+        "use": "There's no oil. It's warm anyway."
+      },
+      "art": [
+        {
+          "group": [
+            {
+              "path": "M935 260 q20 -50 40 0 Z",
+              "fill": "#c8a040"
+            },
+            {
+              "rect": [
+                945,
+                190,
+                20,
+                45
+              ],
+              "fill": "#e8f0f0",
+              "opacity": 0.7,
+              "r": 8
+            },
+            {
+              "if": {
+                "act": 3
+              },
+              "brush": "glow",
+              "x": 955,
+              "y": 215,
+              "r": 60,
+              "color": "#ffd890",
+              "o": 0.5,
+              "id": "lampglow"
+            }
+          ],
+          "dx": -30,
+          "dy": 200
+        }
+      ],
+      "home": "kitchen"
+    },
+    {
+      "id": "radio",
+      "name": "Old Radio",
+      "rect": [
+        985,
+        404,
+        90,
+        70
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "Batteries long dead. On its back, something brass folded flat, and a screw marked ANT with nothing on it.",
+            "do": [
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "text": "A wooden battery radio, batteries long dead, plugged into nothing."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "Dead as a stone. No batteries. On its back, something folded flat.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_ant"
+                }
+              ]
+            },
+            "text": "You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_dusk"
+                }
+              ]
+            },
+            "text": "You crank. The wire on the roof hums. Daylight, and the hiss is thick as fog, a voice somewhere far under it. The old ones said static thins after dark.",
+            "do": [
+              {
+                "set": "radio_dusk"
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "flag": "radio_dusk"
+                }
+              ]
+            },
+            "text": "Full dark, the lamp out. You crank, and turn the dial slowly, slowly. The hiss thins. A man laughing. A girl counting, in a whisper, to ten. A woman humming in a kitchen, maybe this kitchen. Then a voice reading aloud, slow and careful, and it's yours: \"...we planted the oldest bean where the footprints stop...\" From a journal you haven't written yet. The static closes over it like water. Between stations, only noise. Turn the knob, and everything starts to get clear.",
+            "do": [
+              {
+                "set": "radio_done"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "On the night radio you heard your own voice reading something you haven't written yet.",
+                  "thread": "radio"
+                }
+              }
+            ],
+            "tag": "chains_d"
+          },
+          {
+            "with": "radio_wire",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "The coil sits on the side table and catches nothing. Wire indoors, low down, hears only the walls. It wants to be high, and outside.",
+            "tag": "chains_d"
+          },
+          {
+            "with": "*",
+            "if": {
+              "pz": "radio"
+            },
+            "text": "Nothing goes in there but a hand on the crank.",
+            "tag": "chains_d"
+          },
+          {
+            "if": {
+              "actIs": [
+                1,
+                2,
+                3
+              ]
+            },
+            "text": "Static. Then, far away, a woman reading slowly: \"...we... are... not...\" There are no batteries.",
+            "do": [
+              {
+                "set": "radio3"
+              }
+            ]
+          },
+          {
+            "if": {
+              "actIs": [
+                4
+              ]
+            },
+            "text": "Closer: \"...we... are... not... leaving.\" The fourth word. You've waited all summer for it.",
+            "do": [
+              {
+                "set": "radio4"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          },
+          {
+            "if": {
+              "act": 5
+            },
+            "text": "No static. Her voice, warm, at your shoulder: \"We are not leaving. We are arriving.\"",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "actIs": [
+                1,
+                2,
+                3
+              ]
+            },
+            "text": "\"...we... are... not...\" Then breathing, maybe, or wind."
+          },
+          {
+            "if": {
+              "act": 4
+            },
+            "text": "\"...leaving,\" it says, so softly. \"We are not leaving.\"",
+            "do": [
+              {
+                "set": "radio4"
+              },
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_crank"
+                }
+              ]
+            },
+            "text": "You unfold the brass thing on its back. A crank. Someone built this for a world without batteries.",
+            "do": [
+              {
+                "set": "radio_crank"
+              },
+              {
+                "focus": "radio"
+              }
+            ],
+            "tag": "chains_d"
+          }
+        ]
+      },
+      "art": [
+        {
+          "group": [
+            {
+              "rect": [
+                965,
+                480,
+                80,
+                56
+              ],
+              "fill": "#7a5034",
+              "r": 10
+            },
+            {
+              "circle": [
+                990,
+                508,
+                14
+              ],
+              "fill": "#3a2a1a"
+            },
+            {
+              "rect": [
+                1012,
+                494,
+                24,
+                8
+              ],
+              "fill": "#e8d8a0"
+            }
+          ],
+          "dx": 20,
+          "dy": -66
+        }
+      ],
+      "_verbs_chains_d": [
+        "open"
+      ],
+      "home": "kitchen"
+    },
+    {
+      "id": "carveddoor",
+      "name": "Carved Door",
+      "rect": [
+        1172,
+        292,
+        156,
+        466
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "calendarOpen"
+            },
+            "text": "The carved door stands open on the calendar room."
+          },
+          {
+            "text": "A narrow door, no keyhole. Three small hollows: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF."
+          }
+        ],
+        "use": [
+          {
+            "with": "crow_bead",
+            "if": {
+              "flag": "tokStone"
+            },
+            "text": "It's full already.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "crow_bead",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "The blue bead, the blue of the sky right after rain, settles into the wavy hollow. Click.",
+            "do": [
+              {
+                "take": "crow_bead"
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "You pour a little along the carved line. It runs the channel, gathers in the wavy hollow and doesn't spill. Click.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "tokStone"
+              }
+            ],
+            "tag": "fixes3"
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "notFlag": "tokStone"
+            },
+            "text": "An empty bucket. The hollow is shaped like water.",
+            "tag": "fixes3"
+          },
+          {
+            "with": "stone",
+            "text": "It fits the wavy hollow, vein and all. Click.",
+            "do": [
+              {
+                "take": "stone"
+              },
+              {
+                "set": "tokStone"
+              }
+            ]
+          },
+          {
+            "with": "oldseed",
+            "text": "The bean fits the seed hollow as if carved for it. Click.",
+            "do": [
+              {
+                "take": "oldseed"
+              },
+              {
+                "set": "tokSeed"
+              }
+            ]
+          },
+          {
+            "with": "feather",
+            "text": "The feather lies along the wing, quill to tip. Click.",
+            "do": [
+              {
+                "take": "feather"
+              },
+              {
+                "set": "tokFeather"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "That doesn't fit any of the hollows."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "calendarOpen"
+            },
+            "text": "It's open."
+          },
+          {
+            "text": "No keyhole, no handle. Three hollows and the words."
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1172,
+            292,
+            156,
+            466
+          ],
+          "fill": "#4a3020",
+          "r": 6
+        },
+        {
+          "rect": [
+            1180,
+            300,
+            140,
+            458
+          ],
+          "fill": "#7a5034",
+          "r": 6
+        },
+        {
+          "rect": [
+            1194,
+            316,
+            112,
+            150
+          ],
+          "fill": "#6a4428",
+          "r": 6
+        },
+        {
+          "circle": [
+            1214,
+            368,
+            17
+          ],
+          "fill": "#3a2010"
+        },
+        {
+          "circle": [
+            1250,
+            368,
+            17
+          ],
+          "fill": "#3a2010"
+        },
+        {
+          "circle": [
+            1286,
+            368,
+            17
+          ],
+          "fill": "#3a2010"
+        },
+        {
+          "path": "M1203 369 q5 -7 11 0 t11 0",
+          "stroke": "#a87850",
+          "width": 3
+        },
+        {
+          "ellipse": [
+            1250,
+            368,
+            5,
+            9
+          ],
+          "fill": "#a87850"
+        },
+        {
+          "path": "M1277 374 q10 -18 18 -9 q-7 3 -18 9",
+          "fill": "#a87850"
+        },
+        {
+          "rect": [
+            1204,
+            404,
+            92,
+            4
+          ],
+          "fill": "#2a1608",
+          "opacity": 0.6,
+          "noEdge": true
+        },
+        {
+          "rect": [
+            1210,
+            416,
+            80,
+            4
+          ],
+          "fill": "#2a1608",
+          "opacity": 0.6,
+          "noEdge": true
+        },
+        {
+          "circle": [
+            1250,
+            600,
+            40
+          ],
+          "fill": "none",
+          "stroke": "#4a2a14",
+          "width": 4
+        },
+        {
+          "circle": [
+            1250,
+            600,
+            12
+          ],
+          "fill": "#4a2a14"
+        },
+        {
+          "path": "M1250 548 v18 M1250 634 v18 M1198 600 h18 M1284 600 h18 M1213 563 l13 13 M1274 624 l13 13 M1287 563 l-13 13 M1226 624 l-13 13",
+          "stroke": "#4a2a14",
+          "width": 4
+        }
+      ],
+      "anim": {
+        "type": "door",
+        "hinge": "left",
+        "inside": "warm"
+      },
+      "home": "kitchen"
+    }
+  ],
+  "early": [
+    "windowseat",
+    "fiddlepeg",
+    "amiyadoor",
+    "bedroomdoor"
+  ],
+  "exits": [
+    {
+      "to": "kitchen",
+      "label": "Back to the kitchen"
+    },
+    {
+      "to": "calendar",
+      "label": "The calendar room",
+      "if": {
+        "flag": "calendarOpen"
+      },
+      "blocked": "It won't open. Three hollows, a wavy line, a seed, a wing, over BRING WHAT THE LAND IS MADE OF.",
+      "hidden": {
+        "by": [
+          "carveddoor"
+        ],
+        "text": "A real door, narrow, no keyhole. Something is kept behind it.",
+        "if": {
+          "flag": "calendarOpen"
+        }
+      },
+      "via": [
+        "carveddoor"
+      ]
+    },
+    {
+      "to": "amiya",
+      "label": "Amiya's room",
+      "via": [
+        "amiyadoor"
+      ]
+    },
+    {
+      "to": "bedroom",
+      "label": "Aja and Yoshua's room",
+      "via": [
+        "bedroomdoor"
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "if": {
+        "elapsed": [
+          "fiddleAt",
+          5
+        ]
+      },
+      "text": "\"Play something?\" {Friend} nods at the fiddle."
+    },
+    {
+      "text": "{Friend} sits in the window seat, knees up. \"Best seat in the house. Somebody built it for watching weather.\""
+    },
+    {
+      "text": "\"Somebody braided this whole rug out of old clothes,\" {Friend} says. \"That's a whole family on the floor.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "The window seat has a drawer that sticks.",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "notFlag": "ajaClue1"
+          }
+        ]
+      }
+    },
+    {
+      "text": "The window seat, the fiddle, the lamp and the radio."
+    },
+    {
+      "text": "A crayon sun on one door. A plain latch on the other."
+    }
+  ],
+  "ambient": [
+    "room",
+    "wood"
+  ]
+}

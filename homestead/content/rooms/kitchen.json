@@ -1094,6 +1094,34 @@
             "if": {
               "all": [
                 {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold and quiet. The flue is empty now; it only needs warming to draw.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold. Up the flue, faint, the swifts. You're cooking at the fire circle until they fly.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -1122,7 +1150,7 @@
                 }
               ]
             },
-            "text": "Smoke seeps from every seam and hangs under the ceiling. A cold flue won't pull. A quick little flame by the pipe would warm it: a twist of straw from the bales in the compost yard. Maybe something more than cold, too.",
+            "text": "Smoke seeps from every seam and hangs under the ceiling. The flue won't pull. Cold air sits in a cold pipe like a cork. Maybe something more than cold, too.",
             "do": [
               {
                 "focus": "smoke"
@@ -1141,6 +1169,68 @@
           }
         ],
         "use": [
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You light a twist of it and hold it up in the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You light a twist of it and hold it up in the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8bugs"
+          },
           {
             "with": "water_bucket",
             "text": "Water on a cold stove does nothing. On a hot one it would crack the iron.",
@@ -1743,7 +1833,7 @@
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.",
+            "text": "More fuel, more smoke. The flue is cold, and a cold flue won't pull. Something quick and bright, up by the pipe, might wake it.",
             "tag": "chains_a"
           },
           {
@@ -1765,7 +1855,7 @@
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold. Warm the air in it first: a quick little flame, up by the pipe. A twist of straw. The bales are in the compost yard.",
+            "text": "More fuel, more smoke. The flue is cold, and a cold flue won't pull. Something quick and bright, up by the pipe, might wake it.",
             "tag": "chains_a"
           },
           {
@@ -2045,7 +2135,7 @@
             "if": {
               "before": "Late Summer"
             },
-            "text": "Lay the winter fire from Late Summer on, once the nights turn."
+            "text": "A fire for cooking, it's lit with embers. The other kind, the one laid ahead for a cold night, can wait until the nights turn."
           },
           {
             "if": {
@@ -2115,11 +2205,84 @@
             "tag": "story"
           },
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "flag": "smoke_nest"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "Up the pipe, faint and steady: cheeping.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Nothing up the pipe now. Just the cold iron ticking.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "No crackle, no tick. A sullen hiss, and smoke leaking at every seam. The fire isn't talking; it's choking.",
+            "tag": "r8bugs"
+          },
+          {
             "text": "Tick, tick, as the iron warms. The fire talking to itself.",
             "tag": "deepen"
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You sit by the cold, smoky stove until your eyes sting. It won't draw while the flue is like this.",
+            "tag": "r8bugs"
+          },
           {
             "text": "You sit with your back to the warm iron. The kettle starts to talk, stops, starts again.",
             "do": [
@@ -2131,11 +2294,50 @@
             ],
             "tag": "deepen"
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "You swing the firebox door. Ash, and the smell of old fires.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You open the firebox. Heat in your face, the coals breathing. You close it again.",
+            "tag": "r8bugs"
+          },
+          {
+            "text": "Smoke rolls out of the firebox and you shut it fast, coughing.",
+            "tag": "r8bugs"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r8bugs": [
+        "open"
       ]
     },
     {
@@ -3241,7 +3443,7 @@
             "if": {
               "has": "dry_wood"
             },
-            "text": "Dry wood in the oven's mouth for hours, until the dome glows. Rake out the coals, swab the floor.",
+            "text": "You tip the embers in and feed them your armload of dry wood, in the oven's mouth, for hours, until the dome glows. The ember pot and the wood are spent. Rake out the coals, swab the floor.",
             "do": [
               {
                 "take": "ember_pot"
@@ -3283,7 +3485,7 @@
           },
           {
             "with": "ember_pot",
-            "text": "Dry wood in the oven's mouth for hours, until the dome glows. Rake out the coals, swab the floor.",
+            "text": "You tip the embers in and feed them your armload of dry wood, in the oven's mouth, for hours, until the dome glows. The ember pot and the wood are spent. Rake out the coals, swab the floor.",
             "do": [
               {
                 "take": [
@@ -3773,6 +3975,51 @@
           }
         ],
         "use": [
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You fill the kettle from the bucket. It sits on the stove and starts, after a while, to talk.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "water_bucket",
+            "text": "You fill the kettle. Cold stove, cold kettle. It'll wait.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "r8bugs"
+          },
           {
             "with": "milk",
             "if": {
@@ -4416,6 +4663,42 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "nettles",
+            "if": {
+              "all": [
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "A handful wilted in the hot pan with a little salt. Like spinach, only wilder. Cooked, every leaf is food.",
+            "do": [
+              {
+                "take": "nettles"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "nettles",
+            "text": "Cold iron. The stove has to be lit first.",
+            "tag": "r8bugs"
+          }
         ]
       },
       "if": {
@@ -4439,6 +4722,9 @@
           ],
           "fill": "#2a2a2e"
         }
+      ],
+      "_verbs_r8bugs": [
+        "use"
       ]
     },
     {
@@ -5636,7 +5922,23 @@
     {
       "sound": "fire",
       "if": {
-        "flag": "stoveLit"
+        "all": [
+          {
+            "flag": "stoveLit"
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            }
+          }
+        ]
       }
     }
   ],

@@ -96,7 +96,7 @@
     },
     "manure_bucket": {
       "name": "Bucket of Fresh Manure",
-      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Open it to tip it out.)",
+      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -129,6 +129,19 @@
             ],
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "text": "You tip the manure out at the edge of the yard. The pile can have it later. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -154,7 +167,7 @@
     },
     "compost_bucket": {
       "name": "Bucket of Compost",
-      "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Open it to tip it out.)",
+      "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -187,12 +200,25 @@
             ],
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "text": "You scatter the compost along a bed. Nothing is wasted. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
     "water_bucket": {
       "name": "Bucket of Water",
-      "look": "A full bucket. Heavy. Every drop counts. (Open it to tip it out.)",
+      "look": "A full bucket. Heavy. Every drop counts. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -223,6 +249,19 @@
               }
             ],
             "tag": "loops"
+          }
+        ],
+        "use": [
+          {
+            "text": "You tip the water out onto the thirstiest plant you can see. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ]
           }
         ]
       }
@@ -333,7 +372,10 @@
         "shape": "squash",
         "color": "#d08a3a"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "eat": "Not raw. Roasted, it's a whole supper; for now, it keeps."
+      }
     },
     "cabbage": {
       "name": "Cabbages",
@@ -557,7 +599,8 @@
             "text": "Flat. Cold to the touch, like the wall it sat against.",
             "tag": "chains_a"
           }
-        ]
+        ],
+        "eat": "A fingertip taste: sour, alive. It's for bread."
       }
     },
     "flour": {
@@ -817,6 +860,556 @@
             ],
             "tag": "mind"
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "fire_plough"
+                        },
+                        {
+                          "notFlag": "fireMade"
+                        },
+                        {
+                          "notFlag": "ringKilled"
+                        },
+                        {
+                          "any": [
+                            {
+                              "has": "tinder_bundle"
+                            },
+                            {
+                              "all": [
+                                {
+                                  "has": "dry_grass"
+                                },
+                                {
+                                  "has": "cattail"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "drillGlazed"
+                    },
+                    {
+                      "notFlag": "drillRough"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You spin until your palms burn. Smoke curls up, thin, but the spindle starts to skate in the socket with a high squeak, and the dust that spills is pale and goes cold in the dirt. No coal.",
+            "do": [
+              {
+                "set": "drillGlazed"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "fire_plough"
+                        },
+                        {
+                          "notFlag": "fireMade"
+                        },
+                        {
+                          "notFlag": "ringKilled"
+                        },
+                        {
+                          "any": [
+                            {
+                              "has": "tinder_bundle"
+                            },
+                            {
+                              "all": [
+                                {
+                                  "has": "dry_grass"
+                                },
+                                {
+                                  "has": "cattail"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "drillGlazed"
+                    },
+                    {
+                      "notFlag": "drillRough"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The spindle skates again, squeaking, polishing instead of biting. Something about the wood has changed since your first try. Look at the drill.",
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "ringKilled"
+                    },
+                    {
+                      "has": [
+                        "fire_plough",
+                        "tinder_bundle"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You scrape the dirt off the old ashes, set the hearth board, and spin. A coal; the nest; your breath. Fire again, in a ring that knows the wind now.",
+            "do": [
+              {
+                "unset": "ringKilled"
+              },
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "flag": "ringKilled"
+                }
+              ]
+            },
+            "text": "The ring is dead under the dirt. A new fire wants the hand drill and a tinder bundle, the same as the first.",
+            "tag": "loops"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "flag": "fireMade"
+                }
+              ]
+            },
+            "text": "The fire's going."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "notHas": "fire_plough"
+                }
+              ]
+            },
+            "text": "You need something to make a coal. Under the flat rock by the benches: the hand drill."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "wet_grass"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You spin and spin until your palms burn. A coal glows, you tip it into the damp nest... and it hisses out. Wet tinder fails. You need a dry tinder bundle.",
+            "do": [
+              {
+                "clock": 0.25
+              },
+              {
+                "skill": "fire_plough"
+              }
+            ]
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notHas": "kindling"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."
+          },
+          {
+            "tag": "fixes3",
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "First the nest: dry grass folded loose, cattail fluff tucked in its heart. A tinder bundle. The hearth board under your foot, the spindle's tip in a socket by the notch. You spin it between flat palms, pressing down hard, hands working down the shaft, then quick back to the top.",
+            "do": [
+              {
+                "take": [
+                  "dry_grass",
+                  "cattail"
+                ]
+              },
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "rules": [
+                  {
+                    "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
+                    "do": [
+                      {
+                        "take": "tinder_bundle"
+                      },
+                      {
+                        "take": "kindling"
+                      },
+                      {
+                        "set": "fireMade"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "fire_plough"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "hands": "handdrill"
+              }
+            ]
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "First the nest: dry grass folded loose, cattail fluff tucked in its heart. A tinder bundle.",
+            "do": [
+              {
+                "take": [
+                  "dry_grass",
+                  "cattail"
+                ]
+              },
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "choice": {
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
+                  "options": [
+                    {
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "hands": "handdrill",
+                  "good": 0
+                }
+              }
+            ]
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "dry_grass"
+                    },
+                    {
+                      "notHas": "cattail"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Dry grass for the nest, but the coal needs something finer at its heart: cattail fluff, from the creek bend in the hills."
+          },
+          {
+            "tag": "handdrill",
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "all": [
+                    {
+                      "has": "cattail"
+                    },
+                    {
+                      "notHas": "dry_grass"
+                    },
+                    {
+                      "notHas": "tinder_bundle"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Cattail fluff for the heart, but nothing to build the nest from. Dry grass rattles all over the hills."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend."
+          },
+          {
+            "tag": "fixes3",
+            "text": "The hearth board under your foot, the spindle's tip in a socket by the notch. You spin it between flat palms, pressing down hard, hands working down the shaft, then quick back to the top.",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
+                    "do": [
+                      {
+                        "take": "tinder_bundle"
+                      },
+                      {
+                        "take": "kindling"
+                      },
+                      {
+                        "set": "fireMade"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "fire_plough"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "hands": "handdrill"
+              }
+            ],
+            "if": {
+              "room": "fire"
+            }
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "The hearth board under your foot, the spindle's tip in a socket by the notch. This time, weight on it.",
+                  "options": [
+                    {
+                      "text": "Spin the spindle between flat palms, pressing down hard, hands working down the shaft, then quick back to the top. Keep going until the dust in the notch smokes on its own. Tip the coal into the tinder nest and breathe on it gently.",
+                      "then": [
+                        {
+                          "text": "Down the shaft, back to the top, again. Your palms burn. Dark dust piles in the notch, and then it's smoking without you. A coal. Into the nest; you blow, soft, then steady. Flame. A tent of kindling over it. Fire, from wood and your own two hands.",
+                          "do": [
+                            {
+                              "take": "tinder_bundle"
+                            },
+                            {
+                              "take": "kindling"
+                            },
+                            {
+                              "set": "fireMade"
+                            },
+                            {
+                              "clock": 0.5
+                            },
+                            {
+                              "skill": "fire_plough"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "hands": "handdrill",
+                  "good": 0
+                }
+              }
+            ],
+            "if": {
+              "room": "fire"
+            }
+          },
+          {
+            "text": "A fire wants the ring at the fire circle, where the old ashes are."
+          }
         ]
       }
     },
@@ -830,7 +1423,7 @@
     },
     "clay_soil": {
       "name": "Bucket of Subsoil",
-      "look": "Heavy subsoil, sticky when wet. (Open it to tip it out.)",
+      "look": "Heavy subsoil, sticky when wet. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -862,6 +1455,19 @@
             ],
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "text": "You tip the subsoil out in a heap. The hill can have it back. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "clay_soil",
+                  "bucket"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -872,6 +1478,9 @@
         "shape": "leaves",
         "color": "#8ab05a",
         "color2": "#e8a030"
+      },
+      "actions": {
+        "eat": "You chew a leaf of mint. Bright, then gone. The rest are for tea and the medicine shelf."
       }
     },
     "dried_herbs": {
@@ -1062,7 +1671,7 @@
     },
     "spring_water": {
       "name": "Bucket of Spring Water",
-      "look": "Cold, clear spring water. Drinking water. (Open it to tip it out.)",
+      "look": "Cold, clear spring water. Drinking water. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -1093,6 +1702,19 @@
               }
             ],
             "tag": "loops"
+          }
+        ],
+        "use": [
+          {
+            "text": "You pour the spring water out. It runs downhill, the way it wanted to. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              }
+            ]
           }
         ]
       }
@@ -1204,7 +1826,7 @@
       "actions": {
         "use": [
           {
-            "text": "Your hand through the loupe: plowed ridges, something tiny moving in the furrows. Try something alive: compost, kraut, starter, milk, soil."
+            "text": "Your own hand through the loupe: plowed ridges, something tiny moving in the furrows. Everything here is alive. Hold it to something living."
           }
         ]
       },
@@ -1220,7 +1842,7 @@
     },
     "stone": {
       "name": "River Stone",
-      "look": "A smooth gray stone from the spring, veined white like running water.",
+      "look": "A smooth gray stone from the spring, worn round by running water.",
       "glyph": {
         "shape": "potato",
         "color": "#9a9a98",
@@ -1260,7 +1882,7 @@
     "pig_manure": {
       "name": "Bucket of Pig Bedding",
       "size": 2,
-      "look": "Steaming pig-pen straw and manure: nitrogen and carbon together. For the compost bay. (Open it to tip it out.)",
+      "look": "Steaming pig-pen straw and manure: nitrogen and carbon together. For the compost bay. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -1291,6 +1913,19 @@
             ],
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "text": "You tip the pig bedding out by the compost bays. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "pig_manure",
+                  "bucket"
+                ]
+              }
+            ]
+          }
         ]
       }
     },
@@ -1301,7 +1936,7 @@
         "color": "#efe4cc",
         "color2": "#a89878"
       },
-      "look": "A bone whistle. On open ground, the land answers: paths you missed show themselves.",
+      "look": "A bone whistle. On open ground, the land answers: paths you missed show themselves. (Use it on itself, or on anything, to blow it.)",
       "mystery": {
         "name": "Hollow Bone",
         "look": "Smooth, finger-long, bored through one end and notched. Someone patient made this.",
@@ -1350,7 +1985,9 @@
                 "fire",
                 "range",
                 "build",
-                "gate"
+                "gate",
+                "river",
+                "trailhead"
               ]
             },
             "text": "The note comes back changed, as if the land turned to listen.",
@@ -1372,7 +2009,8 @@
             ]
           }
         ]
-      }
+      },
+      "anyUse": true
     },
     "warmstone": {
       "name": "Hearthstone",
@@ -2275,6 +2913,74 @@
       "actions": {
         "eat": [
           {
+            "if": {
+              "all": [
+                {
+                  "room": "fire"
+                },
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "notFlag": "ringKilled"
+                }
+              ]
+            },
+            "text": "Cleaned at the river, then over the heat, skin crackling. Supper, and some to spare.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "kitchen"
+                },
+                {
+                  "flag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      },
+                      {
+                        "notFlag": "smoke_wait"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cleaned at the river, then over the heat, skin crackling. Supper, and some to spare.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
             "text": "Not raw. But at the fire it's supper.",
             "do": []
           }
@@ -2325,6 +3031,59 @@
         ]
       },
       "tag": "loops"
+    },
+    "maul": {
+      "name": "Splitting Maul",
+      "look": "An old maul: a heavy wedge of a head on a long hickory handle, the grip worn pale. For splitting, not chopping.",
+      "glyph": {
+        "shape": "straw",
+        "color": "#8a6a4a",
+        "color2": "#5a5a60"
+      },
+      "size": 2,
+      "on": {
+        "fresh": [
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "Split already. Now it needs the air."
+          },
+          {
+            "if": {
+              "pz": "woodpile"
+            },
+            "text": "You stand a round on the chopping block and bring the maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": [
+                  "wood_split",
+                  "wood_seen"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "woodpile"
+              },
+              {
+                "take": "maul"
+              }
+            ]
+          },
+          {
+            "text": "They're not yours to split yet. Something about them will tell you when."
+          }
+        ]
+      },
+      "tag": "r8bugs"
     }
   },
   "recipes": [
@@ -2749,6 +3508,58 @@
     }
   ],
   "combos": [
+    {
+      "tag": "r8bugs",
+      "items": [
+        "loupe",
+        "compost_bucket"
+      ],
+      "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+      "do": [
+        {
+          "shrink": "micro_compost"
+        }
+      ]
+    },
+    {
+      "tag": "r8bugs",
+      "items": [
+        "loupe",
+        "cold_milk"
+      ],
+      "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+      "do": [
+        {
+          "shrink": "micro_milk"
+        }
+      ]
+    },
+    {
+      "tag": "r8bugs",
+      "items": [
+        "loupe",
+        "milk"
+      ],
+      "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+      "do": [
+        {
+          "shrink": "micro_milk"
+        }
+      ]
+    },
+    {
+      "tag": "r8bugs",
+      "items": [
+        "loupe",
+        "starter"
+      ],
+      "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+      "do": [
+        {
+          "shrink": "micro_starter"
+        }
+      ]
+    },
     {
       "tag": "mind",
       "items": [

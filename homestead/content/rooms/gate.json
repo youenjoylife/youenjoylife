@@ -1814,7 +1814,26 @@
       "urgent": 1
     },
     "The roofs up the road are waiting for someone. Maybe you.",
-    "A chained gate, an upturned bucket, a note. Things left on purpose."
+    {
+      "text": "A chained gate, an upturned bucket, a note. Things left on purpose.",
+      "if": {
+        "notFlag": "bucketLifted"
+      }
+    },
+    {
+      "text": "A chained gate and a note. Things left on purpose.",
+      "if": {
+        "all": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "notFlag": "unlocked"
+          }
+        ]
+      },
+      "tag": "r8bugs"
+    }
   ],
   "wake": {
     "flag": "unlocked"

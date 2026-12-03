@@ -1695,6 +1695,38 @@
         ],
         "use": [
           {
+            "with": "seedlings",
+            "if": {
+              "notFlag": "gotPots"
+            },
+            "text": "You take the stack of bigger pots off the shelf, for the seedlings.",
+            "do": [
+              {
+                "set": "gotPots"
+              },
+              {
+                "give": "pots"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "bumped",
+            "if": {
+              "notFlag": "gotPots"
+            },
+            "text": "You take the stack of bigger pots off the shelf.",
+            "do": [
+              {
+                "set": "gotPots"
+              },
+              {
+                "give": "pots"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
             "with": "bean_pod",
             "text": "You tip the beans out of the pod into the oldest jar. They click against the three, or the three you took, or all the ones before. Around the jar, in a spiral of hands, the names of everyone who saved them. The newest name, at the bottom, is still wet. It's in your writing.",
             "do": [
@@ -1776,7 +1808,7 @@
             "if": {
               "has": "seedlings"
             },
-            "text": "They need bigger pots. Try the seed shelf."
+            "text": "They need bigger pots. There's a stack of them on the seed shelf."
           },
           {
             "text": "Bring seedlings, pots and compost here."
@@ -2513,6 +2545,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "hardening"
+                },
+                {
+                  "notFlag": "tomatoesPlanted"
+                }
+              ]
+            },
+            "text": "Not yet. The tomatoes are still learning the weather on the table.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "tomatoesPlanted"
@@ -2673,7 +2719,10 @@
             "text": "Nothing ready to pick."
           },
           {
-            "text": "Nothing growing here yet."
+            "text": "Nothing growing here yet.",
+            "if": {
+              "notFlag": "hardening"
+            }
           }
         ],
         "speak": [
@@ -2720,7 +2769,182 @@
               "evo": 2
             }
           ]
-        }
+        },
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bedsAmended"
+                },
+                {
+                  "has": "hardened"
+                }
+              ]
+            },
+            "text": "Each tomato set deep in composted soil. Seed starting, bumping up, hardening off, transplanting: done, in order. The late frost is behind you.",
+            "do": [
+              {
+                "take": "hardened"
+              },
+              {
+                "set": "tomatoesPlanted"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": [
+                  "seed_sequence",
+                  "site"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "mark": "plantedAt"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "text": "Into bare, pale soil. They'll grow, but hungry. Compost would have given them a better start.",
+            "do": [
+              {
+                "take": "hardened"
+              },
+              {
+                "set": [
+                  "tomatoesPlanted",
+                  "poorBeds"
+                ]
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "seed_sequence"
+              },
+              {
+                "mark": "plantedAt"
+              }
+            ],
+            "if": {
+              "has": "hardened"
+            },
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "hardening"
+                },
+                {
+                  "elapsed": [
+                    "hardenStart",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "tomatoesPlanted"
+                }
+              ]
+            },
+            "text": "You lift the hardened tomatoes off the table, pot by pot.",
+            "do": [
+              {
+                "unset": "hardening"
+              },
+              {
+                "set": "hardened_done"
+              },
+              {
+                "give": "hardened"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "cloth_on_table"
+                    },
+                    "text": "",
+                    "do": [
+                      {
+                        "unset": "cloth_on_table"
+                      },
+                      {
+                        "give": "hailcloth"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "bedsAmended"
+                    },
+                    "text": "Each tomato set deep in composted soil. Seed starting, bumping up, hardening off, transplanting: done, in order. The late frost is behind you.",
+                    "do": [
+                      {
+                        "take": "hardened"
+                      },
+                      {
+                        "set": "tomatoesPlanted"
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": [
+                          "seed_sequence",
+                          "site"
+                        ]
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "mark": "plantedAt"
+                      }
+                    ]
+                  },
+                  {
+                    "text": "Into bare, pale soil. They'll grow, but hungry. Compost would have given them a better start.",
+                    "do": [
+                      {
+                        "take": "hardened"
+                      },
+                      {
+                        "set": [
+                          "tomatoesPlanted",
+                          "poorBeds"
+                        ]
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": "seed_sequence"
+                      },
+                      {
+                        "mark": "plantedAt"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r8bugs"
+          }
+        ]
       },
       "secret": {
         "verb": "look",
@@ -2728,7 +2952,10 @@
         "skill": "page_feet",
         "evo": 1,
         "text": "Pressed into the soil at the end of a bed, under a stone: a drawing."
-      }
+      },
+      "_verbs_r8bugs": [
+        "make"
+      ]
     },
     {
       "id": "garlicbed",
@@ -3584,7 +3811,7 @@
                 }
               ]
             },
-            "text": "Snow still on the north faces. Last frost comes mid-May here, and can sneak into June. June 1st is a safe bet.",
+            "text": "Last frost comes mid-May here, and can sneak into June. June 1st is a safe bet.",
             "do": [
               {
                 "set": "calendar_k2"
@@ -3677,7 +3904,7 @@
                 }
               ]
             },
-            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night. Who's up at first light, hungry, before the slugs have gone to bed? The ducks, out on the land.",
+            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night. Who's up at first light, hungry, before the slugs have gone to bed?",
             "do": [
               {
                 "set": "duck_lace"
@@ -3699,26 +3926,7 @@
                 }
               ]
             },
-            "text": "At first light three ducks file in through the gate, the drake in front, and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden. The drake looks at you as if it was all his idea. You let him have it.",
-            "do": [
-              {
-                "set": "duck_done"
-              },
-              {
-                "meter": {
-                  "food": 1
-                }
-              },
-              {
-                "evo": 1
-              },
-              {
-                "ripple": {
-                  "text": "You walked the ducks through the cabbage at first light.",
-                  "thread": "ducks"
-                }
-              }
-            ],
+            "text": "The ducks mill about the cabbage in the bright of the day, nosing under leaves and finding nothing. The slugs are deep in the cool soil, asleep. The drake gives up first and waddles off to the shade.",
             "tag": "chains_e"
           },
           {
@@ -3749,26 +3957,7 @@
                 }
               ]
             },
-            "text": "You don't have to. At first light the ducks file in behind you and go down the cabbage row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden.",
-            "do": [
-              {
-                "set": "duck_done"
-              },
-              {
-                "meter": {
-                  "food": 1
-                }
-              },
-              {
-                "evo": 1
-              },
-              {
-                "ripple": {
-                  "text": "You walked the ducks through the cabbage at first light.",
-                  "thread": "ducks"
-                }
-              }
-            ],
+            "text": "Pick slugs at noon? They're asleep under the soil. The ducks look at you, then at the shade.",
             "tag": "chains_e"
           },
           {
@@ -3839,6 +4028,44 @@
             "text": "They'd love the eggs. They're not the ones eating the cabbage.",
             "tag": "chains_e"
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "duck_called"
+                },
+                {
+                  "notFlag": "duck_done"
+                }
+              ]
+            },
+            "text": "You bed down by the cabbage row with the ducks muttering beside you. The dark comes, and with it the slugs: you hear them, almost, a wet patience in the leaves. At first light the ducks are up before you, and file down the row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden. The drake looks at you as if it was all his idea. You let him have it.",
+            "do": [
+              {
+                "set": "duck_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You sat up with the ducks and walked them through the cabbage at first light.",
+                  "thread": "ducks"
+                }
+              },
+              {
+                "clock": 1
+              }
+            ],
+            "tag": "r8bugs"
+          }
         ]
       },
       "art": [
@@ -3892,6 +4119,9 @@
       ],
       "_verbs_chains_e": [
         "use"
+      ],
+      "_verbs_r8bugs": [
+        "stay"
       ]
     },
     {
@@ -4343,6 +4573,95 @@
         "listen": "You don't step inside it. You don't need to."
       },
       "tag": "story"
+    },
+    {
+      "id": "duckline",
+      "name": "Ducks",
+      "rect": [
+        1030,
+        860,
+        200,
+        100
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "duck_called"
+          },
+          {
+            "notFlag": "duck_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            1070,
+            925,
+            22,
+            13
+          ],
+          "fill": "#e8e2d0"
+        },
+        {
+          "ellipse": [
+            1120,
+            932,
+            22,
+            13
+          ],
+          "fill": "#e8e2d0"
+        },
+        {
+          "ellipse": [
+            1170,
+            926,
+            24,
+            14
+          ],
+          "fill": "#3f6a4a"
+        }
+      ],
+      "actions": {
+        "look": "The ducks mill about the cabbage in the bright of the day, nosing under leaves and finding nothing. The slugs are deep in the cool soil, asleep. The drake gives up first and waddles off to the shade. Slugs feed in the dark. Ducks are up before the sun.",
+        "speak": "\"Not now,\" you tell them, and they agree loudly. It's broad day; the slugs won't be up until dark.",
+        "take": "Ducks are walked, not carried. And it's the wrong hour for this anyway.",
+        "use": [
+          {
+            "with": "*",
+            "text": "They'd rather have slugs. The slugs come up in the dark."
+          }
+        ],
+        "listen": "Low, conversational quacking. They're waiting for something, or nothing.",
+        "stay": [
+          {
+            "text": "You bed down by the cabbage row with the ducks muttering beside you. The dark comes, and with it the slugs: you hear them, almost, a wet patience in the leaves. At first light the ducks are up before you, and file down the row like a work crew. Dabble, gulp, dabble. In an hour there isn't a slug in the garden. The drake looks at you as if it was all his idea. You let him have it.",
+            "do": [
+              {
+                "set": "duck_done"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You sat up with the ducks and walked them through the cabbage at first light.",
+                  "thread": "ducks"
+                }
+              },
+              {
+                "clock": 1
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r8bugs"
     }
   ],
   "exits": [

@@ -2158,7 +2158,7 @@
         ]
       },
       "if": {
-        "flag": "__never"
+        "notFlag": "yearTwo"
       }
     },
     {

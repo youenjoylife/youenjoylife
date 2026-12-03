@@ -365,7 +365,7 @@ function render() {
   const ch = G.ui.choice;
   if (ch) {
     const opts = ch.options.filter((o) => test(o.if));
-    html += `<p class="ask">${fill(ch.prompt)}</p><div class="choices">${opts.map((o, i) => `<button class="choice" data-choice="${i}">${fill(o.text)}</button>`).join('')}</div>`;
+    html += `<p class="ask">${fill(ch.prompt)}</p><div class="choices">${opts.map((o, i) => `<button class="choice" data-choice="${i}">${fill(o.text)}</button>`).join(' ')}</div>`;
   }
   typeOut($('#text'), html || '<p class="dim">…</p>');
   textFold(!!ch);
@@ -808,7 +808,7 @@ function glyph(it) {
 }
 function bookRef(ref) {
   // "Part Three: ..." is Book 1; "Book 2: ..." is the fermenting book.
-  return String(ref).replace(/,?\s*PDF pp?\.\s*[\d\-–, ]+/g, '').replace(/\s*\("[^)]*"\)/g, '').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
+  return String(ref).replace(/\s*(?:,|\band\b)?\s*PDF pp?\.\s*[\d\-–]+(?:\s*,\s*[\d\-–]+)*/g, '').replace(/;\s*;/g, ';').replace(/[;,]\s*$/, '').replace(/\s*\("[^)]*"\)/g, '').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
 }
 function meterIcon(k) {
   return { food: '<svg viewBox="0 0 24 24"><path d="M5 9h14l-2 11H7z" fill="currentColor"/><path d="M8 9c0-3 8-3 8 0" stroke="currentColor" fill="none" stroke-width="2"/></svg>',
@@ -1036,13 +1036,15 @@ function wire() {
     if (id === 'b-portal-back') {
       const dz = G.C.deaths[G.ui.overlay.id] || {};
       let undo = G.ui.overlay.undo || G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ }
+      const did = G.ui.overlay.id;
       if (undo) G.S = JSON.parse(undo);
       G.undo = null; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       begin();
       say('<i>You come back all at once, gasping, a moment before it happened. The light is ordinary light again. Your hands are shaking, and they are yours.</i>');
       if (dz.skill) learn(dz.skill);
       if (dz.lesson) say(`<span class="dim"><b>The land's lesson:</b> ${fill(dz.lesson)}</span>`);
-      G.S.flags.crossedOnce = true; G.S.counts.crossings = (G.S.counts.crossings || 0) + 1; evolve(3);
+      const again = G.S.flags['died_' + did]; G.S.flags['died_' + did] = true; // the body remembers: the same death teaches once
+      G.S.flags.crossedOnce = true; G.S.counts.crossings = (G.S.counts.crossings || 0) + 1; if (!again) evolve(3);
       save(); return finish();
     }
     if (id === 'b-stop') { save(); G.ui.overlay = null; offerOutside(true); return renderOverlay(); }
@@ -1057,7 +1059,8 @@ function wire() {
     let undo = G.undo; try { undo = undo || localStorage.getItem('homestead_undo'); } catch (err) { /* storage blocked */ }
     if (id === 'b-retry' && undo) {
       // a death is a lesson, not a reset: back to the moment before
-      G.S = JSON.parse(undo); G.undo = null; try { localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ } G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
+      const did = G.ui.overlay && G.ui.overlay.id;
+      G.S = JSON.parse(undo); if (did) G.S.flags['died_' + did] = true; G.undo = null; try { localStorage.removeItem('homestead_undo'); } catch (err) { /* storage blocked */ } G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       G.out = ['<i>A moment earlier. The lesson stays with you.</i>'];
       return render();
     }

@@ -4,6 +4,12 @@
   "first": "A mown lane to straw bales and an earthen backstop. Carved rules: KNOW WHAT'S BEHIND IT. NEVER DOWNRANGE TILL ALL BOWS ARE DOWN. PRACTICE UNTIL IT'S BORING. THEN PRACTICE MORE.",
   "desc": [
     {
+      "if": {
+        "notFlag": "yearTwo"
+      },
+      "text": "A mown lane to gray straw bales and an earthen backstop, the bow rack empty. Past it, the north field."
+    },
+    {
       "text": "Bow rack, lane, target bales, rules board."
     }
   ],
@@ -1012,22 +1018,41 @@
     {
       "text": "A rack of bows and a board of carved rules. Read the board before you loose an arrow.",
       "if": {
-        "not": {
-          "any": [
-            {
-              "flag": "readRules"
-            },
-            {
-              "phase": "Late Summer"
+        "all": [
+          {
+            "not": {
+              "any": [
+                {
+                  "flag": "readRules"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "flag": "yearTwo"
+          }
+        ]
       },
       "tag": "locks",
       "urgent": 1
     },
     "A long quiet lane. Here, patience is the whole lesson.",
-    "Know what's behind it. The board says so."
+    {
+      "text": "Know what's behind it. The board says so.",
+      "if": {
+        "flag": "yearTwo"
+      }
+    },
+    {
+      "text": "The lane is empty. Out past the backstop, the north field waits.",
+      "if": {
+        "notFlag": "yearTwo"
+      },
+      "tag": "r8bugs"
+    }
   ],
   "wake": {
     "any": [
@@ -1041,7 +1066,8 @@
   },
   "early": [
     "rules",
-    "rack"
+    "rack",
+    "northfield"
   ],
   "earlyExits": [
     "land"

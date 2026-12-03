@@ -4,6 +4,12 @@
   "first": "A ring of blackened stones, log benches on two sides. Under a flat rock, in oilcloth: a notched cottonwood hearth board and a dry mullein stalk. A hand drill. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. Start with the hand drill. It's the oldest, and it teaches the most.\"",
   "desc": [
     {
+      "if": {
+        "has": "fire_plough"
+      },
+      "text": "The fire ring, the benches, the flat rock where the hand drill was, a clay pot for carrying embers."
+    },
+    {
       "text": "The fire ring, the benches, the hand drill under its rock, a clay pot for carrying embers."
     }
   ],

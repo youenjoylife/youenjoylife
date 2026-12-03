@@ -1408,6 +1408,11 @@
         ],
         "use": [
           {
+            "with": "warmstone",
+            "text": "Warm in your palm, and wrong for the hollow. This one wants to stay with you. The wavy hollow wants a stone the water wore smooth.",
+            "tag": "r8bugs"
+          },
+          {
             "with": "crow_bead",
             "if": {
               "flag": "tokStone"
@@ -1479,7 +1484,7 @@
           },
           {
             "with": "stone",
-            "text": "It fits the wavy hollow, vein and all. Click.",
+            "text": "It fits the wavy hollow as if the water had worn it for this. Click.",
             "do": [
               {
                 "take": "stone"

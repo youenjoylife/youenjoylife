@@ -2329,22 +2329,24 @@
             ]
           }
         ],
-        "stay": {
-          "text": "You sit in the low autumn sun and rest. Not planning, not counting. The hardest chore on the place.",
-          "do": [
-            {
-              "evo": 2
-            },
-            {
-              "meter": {
-                "spirit": 1
+        "stay": [
+          {
+            "text": "You sit in the sun by the woodpile and rest. Not planning, not counting. The hardest chore on the place.",
+            "do": [
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "clock": 1
               }
-            },
-            {
-              "clock": 1
-            }
-          ]
-        },
+            ]
+          }
+        ],
         "use": [
           {
             "if": {
@@ -2423,29 +2425,7 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter. To think about your future is to live in your present.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
+            "text": "Two stacks side by side, yours pale, theirs gray. They keep quiet until they're knocked together. You'd need a piece of theirs in your hand.",
             "tag": "chains_e"
           },
           {
@@ -2531,6 +2511,13 @@
         "look": [
           {
             "if": {
+              "flag": "wood_split"
+            },
+            "text": "The rounds you didn't need, still weeping sap. Your quarters are split and gone to the rails.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "pz": "woodpile"
@@ -2540,7 +2527,7 @@
                 }
               ]
             },
-            "text": "Rounds downed in the spring wind. Sap beads on the cut ends like sweat. You knock two together: a dull, wet thud.",
+            "text": "Rounds downed in the spring wind. Sap beads on the cut ends like sweat. You knock two together: a dull, wet thud. A chopping block stands beside them, a maul leaning on it.",
             "do": [
               {
                 "set": "wood_seen"
@@ -2847,6 +2834,18 @@
               }
             ]
           }
+        ],
+        "use": [
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+            "do": [
+              {
+                "shrink": "micro_soil"
+              }
+            ],
+            "tag": "r8bugs"
+          }
         ]
       },
       "secret": {
@@ -2855,7 +2854,10 @@
         "skill": "page_ants",
         "evo": 1,
         "text": "Under a pebble on the ditch bank: a crayon drawing."
-      }
+      },
+      "_verbs_r8bugs": [
+        "use"
+      ]
     },
     {
       "id": "house",
@@ -3870,7 +3872,7 @@
                 }
               ]
             },
-            "text": "You try to carry a duck. The duck has opinions. Ducks are walked, not carried. So you walk, and they come after you in a line, talking about it. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "You try to carry a duck. The duck has opinions. Ducks are walked, not carried. So you walk, and they come after you in a line, talking about it. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -3929,7 +3931,7 @@
                 }
               ]
             },
-            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -3960,7 +3962,7 @@
                 }
               ]
             },
-            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -3986,7 +3988,7 @@
                 }
               ]
             },
-            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -4012,7 +4014,7 @@
                 }
               ]
             },
-            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -4038,7 +4040,7 @@
                 }
               ]
             },
-            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. They'll follow you to the cabbage at first light. Go and look.",
+            "text": "\"Come on, then.\" They come at once, in a line, the drake in front, talking about it the whole way. Ducks go where you go, as long as you walk slow.",
             "do": [
               {
                 "set": [
@@ -5317,6 +5319,230 @@
         ],
         "use": [
           {
+            "with": "potatoes",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "dried_apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "beans"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "greens",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "greens"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "flour",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "crow_left"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "crow_gift"
+                }
+              ]
+            },
+            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "set": "crow_left"
+              },
+              {
+                "mark": "crow_at"
+              },
+              {
+                "focus": "crows"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
             "with": "soft_cheese",
             "if": {
               "flag": "crow_gift"
@@ -5932,7 +6158,7 @@
           },
           {
             "with": "*",
-            "text": "They want something to eat. Not that."
+            "text": "They want something to eat. Not that. Kitchen scraps would do, or a pinch of grain."
           }
         ],
         "take": [
@@ -6265,7 +6491,7 @@
             ]
           },
           {
-            "text": "You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. The sun moves over all of it. Thank you master Bigu.",
+            "text": "You sit. You don't do anything. A dragonfly lands on your knee and leaves. The pond does its work. The grass does its work. Bigu breathes. The sun moves over all of it.",
             "do": [
               {
                 "set": "bigu_done"
@@ -6854,6 +7080,167 @@
         "listen": "They don't go anywhere. They just stop being footprints."
       },
       "tag": "story"
+    },
+    {
+      "id": "maul",
+      "name": "Chopping Block",
+      "rect": [
+        515,
+        540,
+        95,
+        85
+      ],
+      "if": {
+        "any": [
+          {
+            "pz": "woodpile"
+          },
+          {
+            "flag": "wood_split"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            560,
+            600,
+            34,
+            14
+          ],
+          "fill": "#8a6a4a"
+        },
+        {
+          "rect": [
+            528,
+            585,
+            64,
+            16
+          ],
+          "fill": "#7a5a3c"
+        },
+        {
+          "line": [
+            575,
+            585,
+            600,
+            548
+          ],
+          "stroke": "#a8885a",
+          "width": 5
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "The block, scarred fresh, and a scatter of pale chips around it."
+          },
+          {
+            "text": "A chopping block, scarred, and leaning on it an old splitting maul: a heavy wedge of a head on a long hickory handle."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "You leave it by the block. The splitting's done."
+          },
+          {
+            "if": {
+              "notFlag": "wood_split"
+            },
+            "text": "You heft the old maul. Heavy in the head, the way a splitting maul should be.",
+            "do": [
+              {
+                "give": "maul"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "Split already. Now it needs the air."
+          },
+          {
+            "if": {
+              "pz": "woodpile"
+            },
+            "text": "You stand a round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": [
+                  "wood_split",
+                  "wood_seen"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "woodpile"
+              }
+            ]
+          },
+          {
+            "text": "Nothing to split that wants splitting."
+          }
+        ],
+        "use": [
+          {
+            "with": "wet_wood",
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "Split already. Now it needs the air."
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "pz": "woodpile"
+            },
+            "text": "You stand a round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside, darker toward the bark. Then another. A barrow of quarters.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": [
+                  "wood_split",
+                  "wood_seen"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "focus": "woodpile"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "Not on the block."
+          }
+        ],
+        "listen": "You knock the block with your knuckle. Dense, dry, and old."
+      },
+      "tag": "r8bugs"
     }
   ],
   "exits": [

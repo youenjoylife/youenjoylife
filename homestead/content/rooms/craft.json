@@ -4,6 +4,12 @@
   "first": "A bright room smelling of wax, wool and wood smoke. A hide frame, a dye vat, a candle rack, spun wool, a soap mold. Here, leftovers become things you need.",
   "desc": [
     {
+      "if": {
+        "notFlag": "yearTwo"
+      },
+      "text": "A basket of wool, a rag bag, and empty pegs and racks for work that waits for another year."
+    },
+    {
       "text": "The hide frame, dye vat, candle rack, soap mold and wool."
     }
   ],
@@ -3091,7 +3097,7 @@
   ],
   "hint": [
     {
-      "text": "An empty candle rack and a basket of wool. This room turns leftovers into needs. What's left over from the butchery?",
+      "text": "Empty racks and a basket of wool. This room turns leftovers into needs.",
       "if": {
         "not": {
           "any": [

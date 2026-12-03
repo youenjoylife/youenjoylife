@@ -853,41 +853,109 @@
                 }
               ]
             },
-            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "text": "",
             "do": [
               {
-                "reset": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "take": [
-                  "leaves",
-                  "straw",
-                  "scraps"
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "The last layer. About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      },
+                      {
+                        "hands": "compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        "==",
+                        1
+                      ]
+                    },
+                    "text": "Another thick brown layer, another thinner green one. Waist-high now, and still short of 3 by 3 by 3 feet. One more.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A thick layer of leaves and straw, then a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat. More browns, more greens.",
+                    "do": [
+                      {
+                        "reset": "layers"
+                      },
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  }
                 ]
-              },
-              {
-                "swapIf": [
-                  "manure_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "compost_ratio"
-              },
-              {
-                "hands": "compost"
               }
             ],
             "tag": "fixes3"
@@ -1110,41 +1178,109 @@
                 }
               ]
             },
-            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "text": "",
             "do": [
               {
-                "reset": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "take": [
-                  "leaves",
-                  "straw",
-                  "scraps"
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "The last layer. About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      },
+                      {
+                        "hands": "compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        "==",
+                        1
+                      ]
+                    },
+                    "text": "Another thick brown layer, another thinner green one. Waist-high now, and still short of 3 by 3 by 3 feet. One more.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A thick layer of leaves and straw, then a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat. More browns, more greens.",
+                    "do": [
+                      {
+                        "reset": "layers"
+                      },
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  }
                 ]
-              },
-              {
-                "swapIf": [
-                  "manure_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "compost_ratio"
-              },
-              {
-                "hands": "compost"
               }
             ],
             "tag": "fixes3"
@@ -1191,41 +1327,109 @@
                 }
               ]
             },
-            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "text": "",
             "do": [
               {
-                "reset": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "take": [
-                  "leaves",
-                  "straw",
-                  "scraps"
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "The last layer. About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      },
+                      {
+                        "hands": "compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        "==",
+                        1
+                      ]
+                    },
+                    "text": "Another thick brown layer, another thinner green one. Waist-high now, and still short of 3 by 3 by 3 feet. One more.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A thick layer of leaves and straw, then a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat. More browns, more greens.",
+                    "do": [
+                      {
+                        "reset": "layers"
+                      },
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  }
                 ]
-              },
-              {
-                "swapIf": [
-                  "manure_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "compost_ratio"
-              },
-              {
-                "hands": "compost"
               }
             ],
             "tag": "fixes3"
@@ -1272,41 +1476,109 @@
                 }
               ]
             },
-            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "text": "",
             "do": [
               {
-                "reset": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "take": [
-                  "leaves",
-                  "straw",
-                  "scraps"
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "The last layer. About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      },
+                      {
+                        "hands": "compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        "==",
+                        1
+                      ]
+                    },
+                    "text": "Another thick brown layer, another thinner green one. Waist-high now, and still short of 3 by 3 by 3 feet. One more.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A thick layer of leaves and straw, then a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat. More browns, more greens.",
+                    "do": [
+                      {
+                        "reset": "layers"
+                      },
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  }
                 ]
-              },
-              {
-                "swapIf": [
-                  "manure_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "compost_ratio"
-              },
-              {
-                "hands": "compost"
               }
             ],
             "tag": "fixes3"
@@ -1353,41 +1625,109 @@
                 }
               ]
             },
-            "text": "A thick layer of leaves and straw, a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Over the next few days you build it up the same way, layer on layer, to about 3 by 3 by 3 feet, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "text": "",
             "do": [
               {
-                "reset": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "inc": "layers"
-              },
-              {
-                "take": [
-                  "leaves",
-                  "straw",
-                  "scraps"
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        ">=",
+                        2
+                      ]
+                    },
+                    "text": "The last layer. About 3 by 3 by 3 feet now, big enough to hold its heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      },
+                      {
+                        "hands": "compost"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "count": [
+                        "layers",
+                        "==",
+                        1
+                      ]
+                    },
+                    "text": "Another thick brown layer, another thinner green one. Waist-high now, and still short of 3 by 3 by 3 feet. One more.",
+                    "do": [
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ]
+                  },
+                  {
+                    "text": "A thick layer of leaves and straw, then a thinner one of scraps and manure: two to three parts browns to one part greens, by volume. Knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat. More browns, more greens.",
+                    "do": [
+                      {
+                        "reset": "layers"
+                      },
+                      {
+                        "inc": "layers"
+                      },
+                      {
+                        "take": [
+                          "leaves",
+                          "straw",
+                          "scraps"
+                        ]
+                      },
+                      {
+                        "swapIf": [
+                          "manure_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "compost_ratio"
+                      }
+                    ]
+                  }
                 ]
-              },
-              {
-                "swapIf": [
-                  "manure_bucket",
-                  "bucket"
-                ]
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": "compost_ratio"
-              },
-              {
-                "hands": "compost"
               }
             ],
             "tag": "fixes3"
@@ -2150,6 +2490,27 @@
             "tag": "story"
           },
           {
+            "if": {
+              "notFlag": "hotPile"
+            },
+            "text": "Nothing. Empty boards, and the wind in them.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "flag": "pileDry"
+            },
+            "text": "You put your ear right to it. Nothing: not a tick, not a seethe. A dry pile is a silent pile.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "flag": "hotDone"
+            },
+            "text": "Quieter every day. Finished compost is quiet. All the noise went into making it.",
+            "tag": "r8bugs"
+          },
+          {
             "text": "A crackle, a seethe, billions of small appetites, like distant applause. It's alive, and it knows you're there.",
             "do": [
               {
@@ -2282,6 +2643,16 @@
         ],
         "use": [
           {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+            "do": [
+              {
+                "shrink": "micro_compost"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
             "with": "bucket",
             "text": "Eggshells, a husk. Finished compost is dark, crumbly, earthy, with no recognizable original material. Look elsewhere."
           }
@@ -2354,6 +2725,16 @@
           ]
         },
         "use": [
+          {
+            "with": "loupe",
+            "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
+            "do": [
+              {
+                "shrink": "micro_compost"
+              }
+            ],
+            "tag": "r8bugs"
+          },
           {
             "with": "pitchfork",
             "if": {
@@ -2508,7 +2889,7 @@
                 "pig_manure"
               ]
             },
-            "text": "Your bucket's full. Tip it out first (Open it).",
+            "text": "Your bucket's full. Tip it out first: use it on itself.",
             "tag": "fixes"
           },
           {
@@ -2771,7 +3152,7 @@
                 "pig_manure"
               ]
             },
-            "text": "Your bucket's full. Tip it out first (Open it).",
+            "text": "Your bucket's full. Tip it out first: use it on itself.",
             "tag": "fixes"
           },
           {

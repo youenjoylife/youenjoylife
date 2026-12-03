@@ -861,6 +861,13 @@
         "look": [
           {
             "if": {
+              "flag": "crayon_home"
+            },
+            "text": "A red tin of crayons, sorted by color. For a breath, once, it was whole.",
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
               "flag": "crow_done"
             },
             "text": "A red tin of crayons, sorted by color. Every color but blue. You know where the blue went."
@@ -878,8 +885,39 @@
           {
             "text": "They're hers. You leave them sorted."
           }
+        ],
+        "use": [
+          {
+            "with": "crow_crayon",
+            "if": {
+              "notFlag": "crayon_home"
+            },
+            "text": "You set the blue stub in the empty slot. Red, orange, yellow, green, blue, purple, pink, brown. For a breath the tin is whole, and the room seems to hold still around it. Then you take the blue back out. Somewhere a sky is still waiting to be colored.",
+            "do": [
+              {
+                "set": "crayon_home"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "with": "crow_crayon",
+            "text": "The blue fits its slot. You let it rest there a breath, and take it back.",
+            "tag": "r8bugs"
+          }
         ]
-      }
+      },
+      "_verbs_r8bugs": [
+        "use"
+      ]
     },
     {
       "id": "treasures",

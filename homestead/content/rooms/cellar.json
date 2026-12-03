@@ -2647,6 +2647,28 @@
         "eat": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "died_bulging_jar"
+                },
+                {
+                  "notFlag": "badJarGone"
+                }
+              ]
+            },
+            "text": "Your hand stops on the domed lid. You've been here before, somehow, and you know how it ends. You carry it out unopened and dispose of it where nothing can get into it. Never taste to check.",
+            "do": [
+              {
+                "set": "badJarGone"
+              },
+              {
+                "skill": "food_safety"
+              }
+            ],
+            "tag": "r8bugs"
+          },
+          {
+            "if": {
               "flag": "badJarGone"
             },
             "text": "Already gone. The rest are sound."
@@ -3269,7 +3291,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's quick, slanting hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -3299,7 +3321,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's tall slanted hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper in Yoshua's quick, slanting hand: <i>As the sun sets in the distance, it dances a sweet delight, gently floating away to make room for night. I watch with open eyes, mind still, heart aligned. Suddenly all is clear, the way to exist exists right here.</i> Under it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
             "do": [
               {
                 "set": "sunclock_done"
@@ -3413,7 +3435,7 @@
             "if": {
               "notFlag": "sawSwitch"
             },
-            "text": "The main switch, thrown to OFF. Across the handle, a strip of tape, and on it in Yoshua's tall slanted hand: LEAVE IT.",
+            "text": "The main switch, thrown to OFF. Across the handle, a strip of tape, and on it in Yoshua's quick, slanting hand: LEAVE IT.",
             "do": [
               {
                 "set": "sawSwitch"

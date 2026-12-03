@@ -2805,7 +2805,7 @@
           }
         ]
       },
-      "text": "<span class=\"down\">A green-black sky, then hail: ten minutes of white marbles. Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+      "text": "<span class=\"down\">Ten minutes of white marbles, and then it stops as fast as it came. Sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
       "do": [
         {
           "set": "hailDone"
@@ -3342,7 +3342,7 @@
           }
         ]
       },
-      "text": "Crows pull up the sprouted seed in the north field. One sits apart, a white feather in its wing, and makes a sound like a question.",
+      "text": "Crows are pulling up the sprouting corn in the north field, rows someone sowed before you came. One sits apart, a white feather in its wing, and makes a sound like a question.",
       "do": [
         {
           "set": [
@@ -3355,7 +3355,7 @@
         },
         {
           "choice": {
-            "prompt": "The crows are taking your seed. What do you do?",
+            "prompt": "The crows are taking the field's seed. What do you do?",
             "options": [
               {
                 "text": "Shoot one and hang it on the fence, the old farmers' way.",
@@ -3669,7 +3669,7 @@
                       },
                       {
                         "ripple": {
-                          "text": "You followed the pale stag up the draw.",
+                          "text": "You stood still, and the pale stag waited for you up the draw.",
                           "thread": "stag"
                         }
                       }
@@ -3702,7 +3702,7 @@
                       },
                       {
                         "ripple": {
-                          "text": "You followed the pale stag up the draw.",
+                          "text": "You stood still, and the pale stag waited for you up the draw.",
                           "thread": "stag"
                         }
                       }
@@ -5524,7 +5524,28 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "if": {
+                  "flag": "riverasTurned"
+                }
+              },
+              {
+                "text": "\"I'm sorry. We can't keep anyone this year. Let us fill your pack again.\"",
+                "then": [
+                  {
+                    "text": "Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
+                    "do": [
+                      {
+                        "meter": {
+                          "spirit": -2
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "notFlag": "riverasTurned"
+                }
               }
             ]
           }
@@ -6752,18 +6773,10 @@
           }
         ]
       },
-      "text": "The chimney's gone quiet. The young swifts were half grown when you found them; after two weeks of suppers at the fire circle, they've flown. One twist of lit straw by the flue and the stove draws like a long breath out.",
+      "text": "The chimney's gone quiet. The young swifts were half grown when you found them; after two weeks of suppers at the fire circle, they've flown. The stove sits cold, its flue empty.",
       "do": [
         {
-          "set": "smoke_fixed"
-        },
-        {
-          "meter": {
-            "warmth": 1
-          }
-        },
-        {
-          "evo": 1
+          "set": "smoke_flown"
         }
       ],
       "tag": "chains_a"
@@ -6830,15 +6843,10 @@
           }
         ]
       },
-      "text": "The chimney's gone quiet. The swifts have flown south for the winter. One twist of lit straw by the flue and the stove draws like a long breath out.",
+      "text": "The chimney's gone quiet. The swifts have flown south for the winter. The stove sits cold, its flue empty.",
       "do": [
         {
-          "set": "smoke_fixed"
-        },
-        {
-          "meter": {
-            "warmth": 1
-          }
+          "set": "smoke_flown"
         }
       ],
       "tag": "fixes3"
@@ -7161,10 +7169,41 @@
                       },
                       {
                         "tighten": "use"
+                      },
+                      {
+                        "take": "hailcloth"
+                      },
+                      {
+                        "unset": "cloth_on_table"
                       }
                     ]
                   }
-                ]
+                ],
+                "if": {
+                  "notFlag": "hailCover"
+                }
+              },
+              {
+                "text": "Run. Hold the hail cloth down over the tomatoes.",
+                "then": [
+                  {
+                    "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+                    "do": [
+                      {
+                        "set": [
+                          "st_hailFaced",
+                          "st_hailRan"
+                        ]
+                      },
+                      {
+                        "tighten": "use"
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "flag": "hailCover"
+                }
               },
               {
                 "text": "Stay where you are. Watch it fall.",
@@ -7511,6 +7550,54 @@
         }
       ],
       "tag": "story"
+    },
+    {
+      "id": "r8_milk_sours",
+      "if": {
+        "all": [
+          {
+            "has": "milk"
+          },
+          {
+            "elapsed": [
+              "milkedAt",
+              3
+            ]
+          }
+        ]
+      },
+      "text": "The milk in your pail has gone thick and sour. Clabber now. Not wasted: clabber is the start of other things.",
+      "do": [
+        {
+          "swap": [
+            "milk",
+            "clabber"
+          ]
+        }
+      ],
+      "tag": "r8bugs"
+    },
+    {
+      "id": "r8_hardened",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "flag": "hardening"
+          },
+          {
+            "elapsed": [
+              "hardenStart",
+              2
+            ]
+          },
+          {
+            "notFlag": "hardened_done"
+          }
+        ]
+      },
+      "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're ready for the beds.",
+      "tag": "r8bugs"
     }
   ],
   "verbs": [
@@ -7669,8 +7756,8 @@
       "You say a few words out loud. Nothing answers, but the place seems to listen."
     ],
     "eat": [
-      "That's not food. You reconsider.",
-      "Not even in a hard winter."
+      "Not like that.",
+      "Not as it is."
     ],
     "make": [
       "You can't make anything from the {name} alone."
@@ -9213,7 +9300,7 @@
           "if": {
             "flag": "bigu_done"
           },
-          "text": "Bigu on the warm stone, eyes half closed, purring the same note as everything else. Thank you master Bigu."
+          "text": "Bigu on the warm stone, eyes half closed, purring the same note as everything else."
         },
         {
           "tag": "deepen",
@@ -14542,7 +14629,21 @@
       "title": "The Smoke That Won't Draw",
       "line": "Smoke rolls back into the kitchen. The stove won't draw.",
       "opens": {
-        "flag": "smoke_back"
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "smoke_back"
+              },
+              {
+                "notFlag": "smoke_wait"
+              }
+            ]
+          },
+          {
+            "flag": "smoke_flown"
+          }
+        ]
       },
       "done": {
         "flag": "smoke_fixed"
@@ -14582,6 +14683,23 @@
               }
             ]
           }
+        },
+        {
+          "t": "When they've flown, warm the flue.",
+          "show": {
+            "any": [
+              {
+                "flag": "smoke_wait"
+              },
+              {
+                "flag": "smoke_flown"
+              }
+            ]
+          },
+          "done": {
+            "flag": "smoke_fixed"
+          },
+          "nudge": "\"An empty flue is a cold flue. The same small flame you tried the first time.\""
         }
       ],
       "tag": "chains_a",
@@ -14589,6 +14707,9 @@
         "all": [
           {
             "flag": "smoke_wait"
+          },
+          {
+            "notFlag": "smoke_flown"
           },
           {
             "notFlag": "smoke_fixed"
@@ -14621,7 +14742,17 @@
         "\"The stove's warming shelf, once it's lit. Or a stone that holds warmth.\""
       ],
       "hints": {
-        "kitchen": "The starter crock sits against the cold stone wall."
+        "kitchen": [
+          {
+            "if": {
+              "has": "starter"
+            },
+            "text": "The starter in your hands is cold and flat."
+          },
+          {
+            "text": "The starter crock sits against the cold stone wall."
+          }
+        ]
       },
       "steps": [
         {
@@ -14998,10 +15129,6 @@
       },
       "where": "gate",
       "doneText": "Someone drew this place before you got here. Someone drew you.",
-      "fades": {
-        "phase": "Early Summer"
-      },
-      "fadeText": "The lantern on the gatepost is clear glass now. Whatever drew in it has gone on ahead of you.",
       "nudge": [
         "\"Glass fogs from the warm side. What is warm inside a cold lantern?\"",
         "\"Open the little lantern on the gatepost. Then look up at the hills.\""
@@ -15020,13 +15147,15 @@
           "t": "Open it",
           "done": {
             "flag": "win_drawn"
-          }
+          },
+          "nudge": "\"Glass fogs on the warm side. Whatever is breathing in there, you'd have to open the little door to meet it.\""
         },
         {
           "t": "Find the drawing in the world",
           "done": {
             "flag": "win_hills"
-          }
+          },
+          "nudge": "\"A drawing of a place is a kind of map. Go back to where it was drawn from, and look up.\""
         }
       ],
       "tag": "chains_e"
@@ -15063,7 +15192,23 @@
         "\"Split the fresh rounds, stack them bark up where sun and wind can reach. Then knock yours against the old stack.\""
       ],
       "hints": {
-        "land": "By the woodpile, the fresh pine rounds still weep sap."
+        "land": [
+          {
+            "if": {
+              "flag": "wood_stacked"
+            },
+            "text": "Your pale green stack, beside the old gray one."
+          },
+          {
+            "if": {
+              "flag": "wood_split"
+            },
+            "text": "By the chopping block, a barrow of pale quarters, waiting for air."
+          },
+          {
+            "text": "By the woodpile, the fresh pine rounds still weep sap."
+          }
+        ]
       },
       "steps": [
         {
@@ -15083,19 +15228,22 @@
           "t": "Split it",
           "done": {
             "flag": "wood_split"
-          }
+          },
+          "nudge": "\"Whole rounds hold their water behind the bark. There's a block and a maul by the woodpile.\""
         },
         {
           "t": "Stack it where the air moves",
           "done": {
             "flag": "wood_stacked"
-          }
+          },
+          "nudge": "\"Split wood dries from its ends, in moving air, off the ground. Not on top of the dry wood.\""
         },
         {
           "t": "The knock",
           "done": {
             "flag": "wood_knock"
-          }
+          },
+          "nudge": "\"Wood tells you when it's ready, if you knock two pieces together. Yours, and theirs.\""
         }
       ],
       "tag": "chains_e"
@@ -15125,7 +15273,7 @@
       "fadeText": "The cabbages toughen up. Whatever was eating them has moved on.",
       "nudge": [
         "\"Who eats in the dark, and who gets up earlier than they do?\"",
-        "\"Slugs feed at night. Call the ducks, and walk them to the cabbage at first light.\""
+        "\"Slugs feed at night. Bring the ducks to the cabbage, and stay with them till first light.\""
       ],
       "hints": {
         "garden": "Silver trails cross the soil by the cabbages.",
@@ -15142,13 +15290,15 @@
           "t": "Someone hungrier",
           "done": {
             "flag": "duck_called"
-          }
+          },
+          "nudge": "\"Slugs have enemies. Some of them waddle, and they're out on the land.\""
         },
         {
           "t": "First light",
           "done": {
             "flag": "duck_done"
-          }
+          },
+          "nudge": "\"Ducks at noon find nothing. The slugs come up in the dark and go down at first light. Somebody has to sit up with the ducks.\""
         }
       ],
       "tag": "chains_e"
@@ -15195,7 +15345,8 @@
                 ]
               }
             ]
-          }
+          },
+          "nudge": "\"They remember faces. Food on the flat stone, then walk away.\""
         },
         {
           "t": "A gift back",
@@ -15637,7 +15788,8 @@
                 "flag": "sunclock_done"
               }
             ]
-          }
+          },
+          "nudge": "\"A shadow needs something to cast it. Something straight, planted upright in the sun.\""
         },
         {
           "t": "Mark the noon shadow",
@@ -15650,7 +15802,8 @@
                 "flag": "sunclock_done"
               }
             ]
-          }
+          },
+          "nudge": "\"Stay with the stick. The shadow shrinks, and stops, and grows. Mark it at the stop.\""
         },
         {
           "t": "The right day",

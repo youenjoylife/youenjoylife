@@ -400,6 +400,11 @@ function advance(n) {
 function checkSeason() {
   const S = G.S; const idx = phaseIndex(); const gates = cfg().seasonGates || [];
   if (S.ended || idx >= phases().length - 1 || !gates[idx] || !test(gates[idx])) return;
+  // the year never ends by accident: the first frost is told a day ahead, and comes when you let a day go (or two days on)
+  if (idx === phases().length - 2) {
+    if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; say('<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to tend, tend it now. When you\'re ready, let a day go by.</span>'); return; }
+    if (!S.flags.frostWait && (S.tick || 0) - S.marks.frostWarn < 2) return;
+  }
   S.season = idx + 1; S.marks['season' + S.season] = S.tick;
   const t = (cfg().phaseText || [])[S.season];
   say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
@@ -435,13 +440,13 @@ function rememberCycle() {
 function hashKey(k) { let h = 7; for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return h; }
 function placeSounds(key) {
   const r = room(); const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : [])).map((a) => (typeof a === 'string' ? a : (test(a.if) ? a.sound : ''))).filter(Boolean);
-  const BY = { fire: ['The stove ticks', 'a log settles in the firebox'], wood: ['The floorboards creak once', 'the house settles around you'], room: ['Somewhere a clock ticks', 'a fly bumps the window'], wind: ['Wind moves through the dry grass', 'a fence wire hums'], birds: ['A meadowlark calls from the pasture', 'swallows chatter overhead'], creek: ['Water runs over stones', 'a frog plops into the shallows'], river: ['The river talks to itself over the gravel', 'a fish jumps'], bees: ['Bees work the blossoms', 'a hummingbird buzzes past'], hens: ['The hens mutter', 'a goat sighs in the straw'], drip: ['Water drips somewhere in the dark', 'the stone ticks as it cools'] };
+  const BY = { fire: ['The stove ticks', 'a log settles in the firebox'], wood: ['The floorboards creak once', 'the house settles around you'], room: ['Somewhere a board ticks', 'a fly circles once and settles'], wind: ['Wind moves through the dry grass', 'a fence wire hums'], birds: ['A meadowlark calls from the pasture', 'swallows chatter overhead'], creek: ['Water runs over stones', 'a frog plops into the shallows'], river: ['The river talks to itself over the gravel', 'a fish jumps'], bees: ['Bees work the blossoms', 'a hummingbird buzzes past'], hens: ['The hens mutter', 'a goat sighs in the straw'], drip: ['Water drips somewhere in the dark', 'the stone ticks as it cools'], micro: ['A hum under everything, a hundred small voices far away at once', 'something vast and tiny turns over'], aura: ['A low hum, like a held note', 'the air rings, very faintly'], bells: ['Bells, very far off, or very small', 'a held note that never quite ends'], crickets: ['Crickets in the grass', 'a long creak from the benches'], goats: ['A goat complains somewhere', 'a bell clanks once and stops'] };
   const pool = []; amb.forEach((a) => (BY[a] || []).forEach((x) => pool.push(x)));
   if (G.S.room === 'barn') pool.push('A goat chews, slow and steady', 'straw rustles under a hoof');
-  if (pool.length < 2) pool.push('Your own breath', 'the far-off wind');
+  if (pool.length < 2) pool.push('Your own breath', INDOOR.includes(G.S.room) || /^micro_/.test(G.S.room) ? 'the quiet under it' : 'the far-off wind');
   const i = hashKey(key) % pool.length; let j = (i + 1 + (hashKey(key + 'b') % (pool.length - 1))) % pool.length; if (j === i) j = (i + 1) % pool.length;
   const second = pool[j].charAt(0).toLowerCase() + pool[j].slice(1);
-  return [pool[i], second];
+  return [cap1(pool[i]), second];
 }
 // Defaults for the inner verbs, so every thing in the world answers them.
 function innerVerb(verb, h) {
@@ -454,7 +459,8 @@ function innerVerb(verb, h) {
     say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`);
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
-    const SMALL = ['A beetle crosses the ground in front of you and takes its time about it', 'The light moves an inch', 'A fly lands, considers, and leaves', 'The wind drops, then comes back from somewhere else', 'Your breathing slows down to the speed of the place', 'A bird you can\'t see starts and stops'];
+    const UNDER = ['cellar', 'underhill', 'icebox'].includes(S.room) || /^micro_/.test(S.room);
+    const SMALL = UNDER ? ['The dark settles around you like water', 'A drop falls somewhere, and you wait for the next one', 'Your breathing slows down to the speed of the place', 'The cool comes up through your feet'] : INDOOR.includes(S.room) ? ['The light moves an inch along the wall', 'A fly lands, considers, and leaves', 'Your breathing slows down to the speed of the place', 'Somewhere a board ticks as it settles', 'Dust turns over slowly in the light'] : ['A beetle crosses the ground in front of you and takes its time about it', 'The light moves an inch', 'A fly lands, considers, and leaves', 'The wind drops, then comes back from somewhere else', 'Your breathing slows down to the speed of the place', 'A bird you can\'t see starts and stops'];
     say(`You stay with ${the} a while, and just watch. Nothing happens. Then small things do. ${SMALL[hashKey(key) % SMALL.length]}.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
@@ -464,29 +470,30 @@ function innerVerb(verb, h) {
     say(`You let go of whatever you wanted from ${the}. It goes on being exactly itself.`);
     if (first) evolve(0.5);
   } else if (verb === 'ask') {
-    const ANS = ['The answer is how it already is', 'It answers by going on doing what it does', 'You wait. The answer is in the waiting', 'It shows you, if you keep watching'];
-    say(`You ask ${the}, without words, what it needs. ${ANS[hashKey(key) % ANS.length]}.`);
+    const pl = /[^s]s$/i.test(plainName(h.name).split(/\s+/).pop()); // the ducks, the berries: they
+    const ANS = pl ? ['The answer is how they already are', 'They answer by going on doing what they do', 'You wait. The answer is in the waiting', 'They show you, if you keep watching'] : ['The answer is how it already is', 'It answers by going on doing what it does', 'You wait. The answer is in the waiting', 'It shows you, if you keep watching'];
+    say(`You ask ${the}, without words, what ${pl ? 'they need' : 'it needs'}. ${ANS[hashKey(key) % ANS.length]}.`);
     if (first) evolve(0.5);
   } else if (verb === 'be') {
     say(`You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
     if (first) evolve(1);
   }
 }
-const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself' };
+const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself', drip: 'water dripping somewhere in the dark', micro: 'a hum under everything, a hundred small voices far away at once', aura: 'a low hum, like a held note', bells: 'bells, very far off, or very small', crickets: 'crickets in the grass', goats: 'a goat complaining somewhere', hens: 'hens muttering' };
 function actPlace(verb) {
   if (!['listen', 'stay', 'be'].includes(verb) || !G.S) return;
   G.paceTick = true; begin();
-  const r = room(); const name = plainName(r.name).replace(/^The /, '').toLowerCase();
-  if (verb === 'be') { if (!(r.be && fire(r.be))) say(`You stop. There is nothing to do in the ${name}, and nobody doing it.`); return finish(); }
+  const r = room(); const name0 = plainName(r.name).replace(/^The /, '').toLowerCase(); const name = /^(aja|amiya)\b/.test(name0) ? plainName(r.name) : name0; const inThe = /^(your|aja|amiya)\b/.test(name0) ? 'in ' : 'in the ';
+  if (verb === 'be') { if (!(r.be && fire(r.be))) say(`You stop. There is nothing to do ${inThe}${name}, and nobody doing it.`); return finish(); }
   if (!(r[verb] && fire(r[verb]))) {
     const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : ['room'])).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound));
     const heard = amb.map((a) => PLACE_SOUND[a]).filter(Boolean);
     const night = phaseIndex() <= 3 && (G.S.tick % 1) > 0.6;
-    if (verb === 'listen') say(`You stand still in the ${name} and listen. ${heard.length ? cap1(heard.slice(0, 3).join(', ')) + '.' : 'Quiet.'}${night ? ' Crickets, once the light goes.' : ''}`);
+    if (verb === 'listen') say(`You stand still ${inThe}${name} and listen. ${heard.length ? cap1(heard.slice(0, 3).join(', ')) + '.' : 'Quiet.'}${night && !INDOOR.includes(r.id) && !/^micro_/.test(r.id) ? ' Crickets, once the light goes.' : ''}`);
     else {
       const things = hotspots(r).filter((h) => h.id !== PILE_ID && !(cfg().people || []).includes(h.id));
       const h = things.length ? things[Math.floor(G.S.tick * 7) % things.length] : null;
-      say(`You stay a while in the ${name} and let it be what it is.${h ? ` Your eye settles on ${ref(h.name)}.` : ''} Small things move. Your breath slows.`);
+      say(`You stay a while ${inThe}${name} and let it be what it is.${h ? ` Your eye settles on ${ref(h.name)}.` : ''} Small things move. Your breath slows.`);
       advance(0.25);
     }
   }
@@ -698,14 +705,19 @@ function enter(id) {
 
 /* A one-line arrival hint. Clues (things still hidden here) come first, and alternate
    with the room's ordinary lines on later visits so it never nags. */
+function pzHint(p, rid) {
+  const h = p && p.hints && p.hints[rid]; if (!h) return '';
+  if (typeof h === 'string') return h;
+  const hit = arr(h).find((x) => test(x.if)); return hit ? hit.text : '';
+}
 function sceneHint(r = room()) {
   const all = (r.hint || []).map((h) => (typeof h === 'string' ? { text: h } : h)).filter((h) => test(h.if));
-  const fp0 = focusPuzzle(); if (!all.length && fp0 && fp0.hints && fp0.hints[r.id]) return fill(fp0.hints[r.id]);
+  const fp0 = focusPuzzle(); if (!all.length && pzHint(fp0, r.id)) return fill(pzHint(fp0, r.id));
   if (!all.length) return '';
   const n = G.S.seen[r.id] || 1;
   const urgent = all.find((h) => h.urgent);
   if (urgent) return fill(urgent.text);
-  const fp = focusPuzzle(); const fh = fp && fp.hints && fp.hints[r.id];
+  const fp = focusPuzzle(); const fh = pzHint(fp, r.id);
   if (fh && n % 2 === 1) return fill(fh);
   const clues = all.filter((h) => h.clue), plain = all.filter((h) => !h.clue);
   const seasonal = plain.filter((h) => h.if), general = plain.filter((h) => !h.if);
@@ -763,7 +775,7 @@ function begin() { G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePa
 function pour(id) {
   if (INDOOR.includes(G.S.room)) return false; // never indoors
   const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
-  if (!rule || !['water_bucket', 'spring_water'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
+  if (!rule || !['water_bucket', 'spring_water', 'manure_bucket', 'compost_bucket', 'clay_soil', 'pig_manure'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
   fire(o); return true;
 }
 /* signature skills done with your hands (js/minigame.js); tests and the Menu toggle keep the plain choice */
@@ -902,7 +914,14 @@ function threadTick() {
 function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) => test(x.show) && !test(x.done)); return st ? fill(st.t) : ''; }
 /* Let time pass: for things that take days (a drying pot, a curing squash, bees at dusk). */
 function waitAWhile() {
-  begin(); advance(1);
+  begin();
+  const S = G.S, idx = phaseIndex(), gate = (cfg().seasonGates || [])[idx];
+  if (S.marks.frostWarn !== undefined) S.flags.frostWait = true;
+  if (gate && idx < phases().length - 2 && S.waitWarned !== idx) {
+    S.tick = (S.tick || 0) + 1; const turns = test(gate); S.tick -= 1;
+    if (turns) { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now. Or wait again, and let it turn.</span>`); return finish(); }
+  }
+  advance(1);
   const inside = INDOOR.includes(G.S.room);
   say(`<span class="dim">You let the day go by, doing small things. ${inside ? 'Light moves across the floor.' : 'Shadows move across the ground.'}</span>`);
   finish();
@@ -952,10 +971,11 @@ function actHotspot(id) {
   if (verb === 'use' && sel) {
     const uses = arr(acts.use || []);
     done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
+    if (!done && item(sel).anyUse) done = fire((item(sel).actions || {}).use); // a whistle is blown wherever you are, whatever you point it at
     if (!done) say(refIn(dflt('useOn', h.name), 'item', item(sel).name));
   } else {
     done = fire(acts[verb]);
-    if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> thinks about it. ${fill(pn)}`); }
+    if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> ${PZ_VOICE[id] || 'thinks about it.'} ${fill(pn)}`); }
     if (!done && verb === 'ask' && (cfg().people || []).includes(id) && acts.speak) done = fire(acts.speak); // asking a person is speaking with them
     if (!done && ['listen', 'stay', 'soften', 'release', 'ask', 'be'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
@@ -1005,7 +1025,7 @@ function actItem(id) {
   } else if (verb === 'look') {
     if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {
-    if (!make(id)) say(dflt('make', it.name));
+    if (!fire(acts.make) && !make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
     // Tapping something you carry picks it up in your hand, ready to use on what you tap next;
     // a second tap on it sets it down. Nothing vanishes by accident (the gate key!).
@@ -1041,14 +1061,20 @@ function make(id) {
 /* what your friend would say is next: the newest Thread note, or the first open step, in their voice */
 /* About the puzzle on your mind: the riddle first, then only where to look, then (asked again) the plainer answer. */
 function puzzleNudge() {
-  const fp = focusPuzzle(); if (!fp || !fp.nudge || !fp.nudge.length) return null;
-  const key = 'pznudge_' + fp.id; const n = G.S.counts[key] || 0;
-  const tiers = [fp.nudge[0]];
-  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) { const rn = plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase(); const h = (fp.hints || {})[fp.where]; tiers.push('"Go to the ' + rn + '.' + (h ? ' ' + h : '') + '"'); }
-  if (fp.nudge[1]) tiers.push(fp.nudge[1]);
-  if (n >= tiers.length) return null;
-  G.S.counts[key] = n + 1; return tiers[n];
+  const fp = focusPuzzle(); if (!fp || !fp.nudge || !fp.nudge.length || test(fp.done)) return null;
+  const steps = (fp.steps || []).filter((x) => x.done && test(x.show));
+  const begun = steps.some((x) => test(x.done)); const cur = steps.find((x) => !test(x.done));
+  const tiers = [];
+  if (!begun) tiers.push(fp.nudge[0]); // the riddle is for the start; once you're in it, talk about where you are
+  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) { const rn = plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase(); const h = pzHint(fp, fp.where); tiers.push('"Go to the ' + rn + '.' + (h ? ' ' + fill(h) : '') + '"'); }
+  if (cur && cur.nudge) tiers.push(cur.nudge); else if (!begun && fp.nudge[1]) tiers.push(fp.nudge[1]);
+  const said = ((G.S.pzSaid = G.S.pzSaid || {})[fp.id] = G.S.pzSaid[fp.id] || []);
+  const next = tiers.find((t) => !said.includes(t));
+  if (!next) return null;
+  said.push(next); return next;
 }
+// how each person comes at a puzzle: the same thought never arrives in the same voice twice
+const PZ_VOICE = { wendall: 'turns it over like a board with a knot in it.', jeda: 'wipes her hands before she answers.', oli: 'hops from foot to foot. "I know. I know!" Then, slower:', berry: 'hums a bar, then stops.', trevor: 'tips his hat back and squints at it.', john: 'sets the steel down.', emma: 'doesn\'t look up from the ring.' };
 function friendNudge() {
   if (G.S.flags.frostCame) return '"The circle. It\'s time."';
   const pzn = puzzleNudge(); if (pzn) { G.nudgeFresh = true; return pzn; }

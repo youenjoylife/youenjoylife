@@ -744,6 +744,31 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "notFlag": "echo_fire"
+                }
+              ]
+            },
+            "text": "In the ashes, a nest you didn't make: dry grass with thistle down at its heart, not cattail. Yoshua's scrap, weighted with a stone: \"The plants available on your specific land, in that specific moment, are often the real teachers.\"",
+            "do": [
+              {
+                "set": "echo_fire"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
               "flag": "ringKilled"
             },
             "text": "Dirt over cold ashes since the chinook. A new fire wants a coal and a tinder bundle, the same as the first.",
@@ -779,6 +804,102 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "any": [
+                        {
+                          "has": "tinder_bundle"
+                        },
+                        {
+                          "all": [
+                            {
+                              "has": "dry_grass"
+                            },
+                            {
+                              "has": "cattail"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "You spin until your palms burn. Smoke curls up, thin, but the spindle starts to skate in the socket with a high squeak, and the dust that spills is pale and goes cold in the dirt. No coal.",
+            "do": [
+              {
+                "set": "drillGlazed"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "any": [
+                        {
+                          "has": "tinder_bundle"
+                        },
+                        {
+                          "all": [
+                            {
+                              "has": "dry_grass"
+                            },
+                            {
+                              "has": "cattail"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "The spindle skates again, squeaking, polishing instead of biting. Something about the wood has changed since your first try. Look at the drill.",
+            "tag": "mind"
+          },
           {
             "if": {
               "all": [
@@ -1135,6 +1256,31 @@
         "stay": [
           {
             "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "notFlag": "echo_fire"
+                }
+              ]
+            },
+            "text": "In the ashes, a nest you didn't make: dry grass with thistle down at its heart, not cattail. Yoshua's scrap, weighted with a stone: \"The plants available on your specific land, in that specific moment, are often the real teachers.\"",
+            "do": [
+              {
+                "set": "echo_fire"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
               "notFlag": "fireMade"
             },
             "text": "It's broad day. Come back when the fire's lit and you're ready to sit through the dark."
@@ -1181,6 +1327,104 @@
           ]
         },
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "any": [
+                        {
+                          "has": "tinder_bundle"
+                        },
+                        {
+                          "all": [
+                            {
+                              "has": "dry_grass"
+                            },
+                            {
+                              "has": "cattail"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "You spin until your palms burn. Smoke curls up, thin, but the spindle starts to skate in the socket with a high squeak, and the dust that spills is pale and goes cold in the dirt. No coal.",
+            "do": [
+              {
+                "set": "drillGlazed"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "with": "fire_plough",
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "fire_plough"
+                    },
+                    {
+                      "notFlag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "any": [
+                        {
+                          "has": "tinder_bundle"
+                        },
+                        {
+                          "all": [
+                            {
+                              "has": "dry_grass"
+                            },
+                            {
+                              "has": "cattail"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "The spindle skates again, squeaking, polishing instead of biting. Something about the wood has changed since your first try. Look at the drill.",
+            "with": "fire_plough",
+            "tag": "mind"
+          },
           {
             "with": "claypot_wet",
             "if": {
@@ -1849,10 +2093,35 @@
             "text": "Wind over the carved letters. It makes a low sound, like someone reading slowly.",
             "tag": "deepen"
           }
+        ],
+        "use": [
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "You scuff the glazed tip and the socket on the rough stone until it's soft, raw wood again. Your thumbnail dents it now.",
+            "do": [
+              {
+                "set": "drillRough"
+              }
+            ],
+            "tag": "mind"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_mind": [
+        "use"
       ]
     },
     {

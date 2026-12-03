@@ -2302,7 +2302,36 @@
         200
       ],
       "actions": {
-        "look": "Washed stoneware crocks: eggs, kraut, butter.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "marked": "milkedAt"
+                },
+                {
+                  "notFlag": "echo_clabber"
+                }
+              ]
+            },
+            "text": "At the back of the shelf, a crock of clabber somebody forgot has set into a soft, tangy curd on its own. Chalk on the lid: WARM OR COLD, MILK BECOMES SOMETHING. WATCH WHAT.",
+            "do": [
+              {
+                "set": "echo_clabber"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "text": "Washed stoneware crocks: eggs, kraut, butter."
+          }
+        ],
         "take": [
           {
             "if": {
@@ -2324,10 +2353,40 @@
             "text": "The cream rising makes no sound at all. You listen to it anyway.",
             "tag": "deepen"
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "marked": "milkedAt"
+                },
+                {
+                  "notFlag": "echo_clabber"
+                }
+              ]
+            },
+            "text": "At the back of the shelf, a crock of clabber somebody forgot has set into a soft, tangy curd on its own. Chalk on the lid: WARM OR COLD, MILK BECOMES SOMETHING. WATCH WHAT.",
+            "do": [
+              {
+                "set": "echo_clabber"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_mind": [
+        "stay"
       ]
     }
   ],

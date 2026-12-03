@@ -2174,23 +2174,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "starterFed"
-                },
-                {
-                  "elapsed": [
-                    "fedAt",
-                    3
-                  ]
-                }
-              ]
-            },
-            "text": "Sunk back down, a gray layer of liquid on top. Hungry again: pour off half and feed it.",
-            "tag": "loops"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "pz": "starter"
                 },
                 {
@@ -2217,29 +2200,6 @@
           }
         ],
         "use": [
-          {
-            "with": "flour",
-            "if": {
-              "all": [
-                {
-                  "flag": "starterFed"
-                },
-                {
-                  "elapsed": [
-                    "fedAt",
-                    3
-                  ]
-                }
-              ]
-            },
-            "text": "You pour off the gray liquid and half the starter, then stir in fresh flour and water. By evening it's domed again.",
-            "do": [
-              {
-                "mark": "fedAt"
-              }
-            ],
-            "tag": "loops"
-          },
           {
             "with": "flour",
             "if": {
@@ -5645,23 +5605,6 @@
   ],
   "onLeave": [],
   "hint": [
-    {
-      "tag": "loops",
-      "text": "On the shelf, the starter has sunk and gone gray. It wants feeding.",
-      "if": {
-        "all": [
-          {
-            "flag": "starterFed"
-          },
-          {
-            "elapsed": [
-              "fedAt",
-              3
-            ]
-          }
-        ]
-      }
-    },
     {
       "text": "Embers won't catch a cold firebox alone. It wants dry split wood, from the seasoned woodpile by the pond.",
       "if": {

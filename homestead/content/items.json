@@ -795,7 +795,30 @@
         "shape": "straw",
         "color": "#b8885a"
       },
-      "keep": true
+      "keep": true,
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                }
+              ]
+            },
+            "text": "The spindle's tip has gone shiny and hard, like glass, where it rubbed. So has the socket. Yoshua's scrap, tucked in the oilcloth: IF YOU CAN DENT BOTH WITH A THUMBNAIL, YOU'RE IN THE RIGHT RANGE. Your thumbnail slides right off the tip.",
+            "do": [
+              {
+                "set": "drillSeen"
+              }
+            ],
+            "tag": "mind"
+          }
+        ]
+      }
     },
     "ember_pot": {
       "name": "Ember Pot",
@@ -2744,6 +2767,29 @@
     }
   ],
   "combos": [
+    {
+      "tag": "mind",
+      "items": [
+        "fire_plough",
+        "stone"
+      ],
+      "text": "You scuff the glazed tip on a rough stone until it's raw wood again.",
+      "do": [
+        {
+          "set": "drillRough"
+        }
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "drillGlazed"
+          },
+          {
+            "notFlag": "drillRough"
+          }
+        ]
+      }
+    },
     {
       "tag": "fixes3",
       "items": [

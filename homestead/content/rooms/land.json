@@ -7038,36 +7038,6 @@
   ],
   "hint": [
     {
-      "tag": "loops",
-      "text": "From the barn, the does are calling. Milking time.",
-      "if": {
-        "all": [
-          {
-            "all": [
-              {
-                "marked": "milkedAt"
-              },
-              {
-                "elapsed": [
-                  "milkedAt",
-                  1
-                ]
-              }
-            ]
-          },
-          {
-            "notElapsed": [
-              "milkedAt",
-              3
-            ]
-          },
-          {
-            "notFlag": "goatsOut"
-          }
-        ]
-      }
-    },
-    {
       "tag": "visit",
       "text": "The pasture. Ruth looked at it a long time.",
       "if": {

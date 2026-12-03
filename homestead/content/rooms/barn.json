@@ -537,6 +537,25 @@
             "if": {
               "all": [
                 {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                }
+              ]
+            },
+            "text": "Bramble's buckling is under her, nursing. He bumps, closes his mouth around the top of the teat, and swallows. He never pulls.",
+            "do": [
+              {
+                "set": "milkWatched"
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "bramble"
                 },
                 {
@@ -1174,6 +1193,38 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "marked": "milkedAt"
+                },
+                {
+                  "notFlag": "echo_side"
+                }
+              ]
+            },
+            "text": "Taped to the stand, one of Amiya's drawings: a girl milking Bramble from the wrong side, both of them smiling. Under it: SHE LIKES THE OTHER SIDE. You try it. Bramble leans into you like you finally got the joke.",
+            "do": [
+              {
+                "set": "echo_side"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "flag": "milkWatched"
+            },
+            "text": "The stand where Juniper taught you to stop pulling.",
+            "tag": "mind"
+          },
+          {
             "text": "A raised stand with a stanchion that closes gently around a goat's neck while she eats her grain. It holds her steady, so one person can milk alone.",
             "tag": "fixes3"
           },
@@ -1331,71 +1382,94 @@
             "text": "Just milked. Morning and evening, not every hour."
           },
           {
-            "tag": "loops",
+            "tag": "mind",
             "if": {
               "all": [
                 {
                   "all": [
                     {
-                      "marked": "milkedAt"
+                      "has": "pail"
                     },
                     {
-                      "elapsed": [
-                        "milkedAt",
-                        3
-                      ]
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "pz": "bramble"
+                      }
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
                     }
                   ]
                 },
                 {
-                  "has": "pail"
+                  "notFlag": "milkTried"
                 },
                 {
-                  "not": {
-                    "act": 4
-                  }
-                },
-                {
-                  "notFlag": "goatsOut"
-                },
-                {
-                  "not": {
-                    "all": [
-                      {
-                        "act": 2
-                      },
-                      {
-                        "notFlag": "goatAsked"
-                      },
-                      {
-                        "friend": true
-                      }
-                    ]
-                  }
+                  "notFlag": "milkWatched"
                 }
               ]
             },
-            "text": "Juniper hops up for her grain, but the milk comes slow and there's less of it than there was. Skipped days tell a doe to make less. Steady milking, morning and evening, and it comes back. You strain what there is.",
+            "text": "Juniper hops up for her grain. You take hold and pull, gently, the way it looks in pictures. Nothing. Then a thin squirt straight up your sleeve. She stamps, and the pail rocks. In the straw beside her, Bramble's buckling is nursing like it's nothing.",
             "do": [
               {
-                "swap": [
-                  "pail",
-                  "milk"
-                ]
-              },
-              {
-                "unset": "dirtyMilk"
-              },
-              {
-                "clock": 0.5
-              },
-              {
-                "mark": "milkedAt"
-              },
-              {
-                "skill": "milking"
+                "set": "milkTried"
               }
             ]
+          },
+          {
+            "tag": "mind",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "pail"
+                    },
+                    {
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "pz": "bramble"
+                      }
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                }
+              ]
+            },
+            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Somebody in this barn knows how this is done, and it isn't you. The buckling, for one.",
+            "do": []
           },
           {
             "tag": "fixes3",
@@ -1406,6 +1480,29 @@
             },
             "text": "Juniper hops up onto the stand for her grain, and the stanchion closes gently around her neck.",
             "do": [
+              {
+                "rules": [
+                  {
+                    "tag": "mind",
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "milkWatched"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        }
+                      ]
+                    },
+                    "text": "Like the buckling: close the top between thumb and finger, then squeeze down with the rest. Juniper lets her milk down, and for a second you'd swear she was waiting for you to breathe out.",
+                    "do": [
+                      {
+                        "set": "milkLearned"
+                      }
+                    ]
+                  }
+                ]
+              },
               {
                 "rules": [
                   {
@@ -1532,8 +1629,123 @@
         ],
         "use": [
           {
+            "tag": "mind",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "pail"
+                    },
+                    {
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "pz": "bramble"
+                      }
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                }
+              ]
+            },
+            "text": "Juniper hops up for her grain. You take hold and pull, gently, the way it looks in pictures. Nothing. Then a thin squirt straight up your sleeve. She stamps, and the pail rocks. In the straw beside her, Bramble's buckling is nursing like it's nothing.",
+            "do": [
+              {
+                "set": "milkTried"
+              }
+            ],
+            "with": "pail"
+          },
+          {
+            "tag": "mind",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "pail"
+                    },
+                    {
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "pz": "bramble"
+                      }
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                }
+              ]
+            },
+            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Somebody in this barn knows how this is done, and it isn't you. The buckling, for one.",
+            "do": [],
+            "with": "pail"
+          },
+          {
             "with": "pail",
             "do": [
+              {
+                "rules": [
+                  {
+                    "tag": "mind",
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "milkWatched"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        }
+                      ]
+                    },
+                    "text": "Like the buckling: close the top between thumb and finger, then squeeze down with the rest. Juniper lets her milk down, and for a second you'd swear she was waiting for you to breathe out.",
+                    "do": [
+                      {
+                        "set": "milkLearned"
+                      }
+                    ]
+                  }
+                ]
+              },
               {
                 "rules": [
                   {
@@ -1836,8 +2048,38 @@
               }
             ]
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "marked": "milkedAt"
+                },
+                {
+                  "notFlag": "echo_side"
+                }
+              ]
+            },
+            "text": "Taped to the stand, one of Amiya's drawings: a girl milking Bramble from the wrong side, both of them smiling. Under it: SHE LIKES THE OTHER SIDE. You try it. Bramble leans into you like you finally got the joke.",
+            "do": [
+              {
+                "set": "echo_side"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          }
         ]
-      }
+      },
+      "_verbs_mind": [
+        "stay"
+      ]
     },
     {
       "id": "pailhook",
@@ -2396,6 +2638,25 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                }
+              ]
+            },
+            "text": "Bramble's buckling noses in under her and nurses. Watch: he bumps the udder, closes his mouth around the top of the teat, and swallows. He never pulls. The milk just comes.",
+            "do": [
+              {
+                "set": "milkWatched"
+              }
+            ],
+            "tag": "mind"
+          },
           {
             "tag": "deepen",
             "if": {
@@ -3036,7 +3297,7 @@
       "if": {
         "flag": "barnGateOpen"
       },
-      "text": "You leave the gate open behind you. The does spread out along the pasture fence, browsing. At milking time, rattle the grain can.",
+      "text": "You leave the gate open behind you. The does spread out along the pasture fence, browsing. Rattle the grain can and they come back.",
       "do": [
         {
           "unset": "barnGateOpen"
@@ -3095,52 +3356,6 @@
     "wood"
   ],
   "hint": [
-    {
-      "tag": "loops",
-      "text": "The does don't bother calling now. Their udders are hard and they shift, uncomfortable. Days without milking tell a doe to make less.",
-      "if": {
-        "all": [
-          {
-            "marked": "milkedAt"
-          },
-          {
-            "elapsed": [
-              "milkedAt",
-              3
-            ]
-          }
-        ]
-      },
-      "urgent": 1
-    },
-    {
-      "tag": "loops",
-      "text": "Juniper and Bramble call the moment you step in. Tight udders: milking time.",
-      "if": {
-        "all": [
-          {
-            "all": [
-              {
-                "marked": "milkedAt"
-              },
-              {
-                "elapsed": [
-                  "milkedAt",
-                  1
-                ]
-              }
-            ]
-          },
-          {
-            "notElapsed": [
-              "milkedAt",
-              3
-            ]
-          }
-        ]
-      },
-      "urgent": 1
-    },
     {
       "tag": "milking",
       "urgent": 1,
@@ -3207,7 +3422,8 @@
     "pailhook",
     "coop",
     "trevor",
-    "bell"
+    "bell",
+    "buckling"
   ],
   "earlyExits": [
     "land"

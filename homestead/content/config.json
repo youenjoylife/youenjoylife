@@ -60,11 +60,7 @@
     }
   },
   "win": {
-    "meters": {
-      "food": 6,
-      "water": 4,
-      "warmth": 4
-    },
+    "meters": {},
     "flags": [
       "winterFireLaid"
     ],
@@ -4860,50 +4856,6 @@
       ]
     },
     {
-      "id": "storesWarn",
-      "tag": "spine",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "friend": true
-          },
-          {
-            "phase": "Late Summer"
-          }
-        ]
-      },
-      "do": [
-        {
-          "storesCheck": true
-        }
-      ]
-    },
-    {
-      "id": "storesWarn2",
-      "tag": "spine",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "friend": true
-          },
-          {
-            "phase": "Early Fall"
-          }
-        ]
-      },
-      "do": [
-        {
-          "storesCheck": true
-        }
-      ]
-    },
-    {
       "id": "y2_hal",
       "tag": "spine",
       "room": "hills",
@@ -7866,7 +7818,7 @@
               }
             ]
           },
-          "why": "Water for the whole year runs through the river."
+          "why": "The water knows the way down. Follow it and see who's there."
         },
         {
           "t": "Something of theirs is waiting down by the river.",
@@ -7920,7 +7872,7 @@
               }
             ]
           },
-          "why": "Serviceberries ripen in early summer, apples in early fall. Pick what's ripe; dry some on the screen. In late summer nothing's ripe: look for their note on the screen anyway."
+          "why": "The old trees are giving. Take what you'll keep. Leave what isn't yours."
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -7964,7 +7916,7 @@
               }
             ]
           },
-          "why": "The deer want the apples too. And winter wants meat."
+          "why": "Read the board first. Then let the arrow go."
         },
         {
           "t": "Something of theirs is waiting at the archery range.",
@@ -7998,7 +7950,7 @@
               }
             ]
           },
-          "why": "First Frost is coming. Shelter and dry wood before it."
+          "why": "The cold comes the way it always has. Walls, a roof, dry wood. No hurry in it."
         },
         {
           "t": "Something of theirs is waiting at the build site.",
@@ -8800,66 +8752,11 @@
     },
     {
       "title": "IX. Before the Frost",
-      "text": "A full cellar, water put by, wood and walls, a laid fire, and each other.",
+      "text": "The cold comes the way it always does. One thing left to ready: a fire laid in the cookstove for the first frost night.",
       "done": {
-        "all": [
-          {
-            "meter": [
-              "food",
-              ">=",
-              7
-            ]
-          },
-          {
-            "meter": [
-              "water",
-              ">=",
-              5
-            ]
-          },
-          {
-            "meter": [
-              "warmth",
-              ">=",
-              5
-            ]
-          },
-          {
-            "flag": "winterFireLaid"
-          }
-        ]
+        "flag": "winterFireLaid"
       },
       "steps": [
-        {
-          "t": "The cellar: {foodword}",
-          "done": {
-            "meter": [
-              "food",
-              ">=",
-              6
-            ]
-          }
-        },
-        {
-          "t": "Water put by: {waterword}",
-          "done": {
-            "meter": [
-              "water",
-              ">=",
-              4
-            ]
-          }
-        },
-        {
-          "t": "Wood and walls: {warmthword}",
-          "done": {
-            "meter": [
-              "warmth",
-              ">=",
-              4
-            ]
-          }
-        },
         {
           "t": "A winter fire laid",
           "done": {
@@ -13712,27 +13609,6 @@
           "flag": "winterFireLaid"
         },
         {
-          "meter": [
-            "food",
-            ">=",
-            6
-          ]
-        },
-        {
-          "meter": [
-            "water",
-            ">=",
-            4
-          ]
-        },
-        {
-          "meter": [
-            "warmth",
-            ">=",
-            4
-          ]
-        },
-        {
           "flag": "gotApples"
         },
         {
@@ -14673,7 +14549,7 @@
         "flag": "starter_risen"
       },
       "where": "kitchen",
-      "doneText": "It rises every time now. You keep it where it's warm.",
+      "doneText": "Warm, not hot. That's the whole secret, and now you know it. The crock goes back on the shelf, and you don't have to think about it again.",
       "nudge": [
         "\"Warm, not hot. Where does this kitchen keep its gentle heat?\"",
         "\"The stove's warming shelf, once it's lit. Or a stone that holds warmth.\""
@@ -14726,7 +14602,7 @@
               }
             ]
           },
-          "text": "The starter has domed up, bubbles all the way down. Flour, and the kitchen table."
+          "text": "The starter has domed up, bubbles all the way down. It rose while nobody was watching it. Flour, and the kitchen table."
         }
       ],
       "waiting": {

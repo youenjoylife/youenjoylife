@@ -1496,6 +1496,31 @@
             "if": {
               "all": [
                 {
+                  "phase": "Late Summer"
+                },
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "notFlag": "echo_tomato"
+                }
+              ]
+            },
+            "text": "Out of the side of the old pile, a tomato vine nobody planted and nobody hardened off, sprawling and loaded with fruit. Nobody told it the rules.",
+            "do": [
+              {
+                "set": "echo_tomato"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "calendar_read"
                 },
                 {
@@ -2098,8 +2123,38 @@
               "evo": 2
             }
           ]
-        }
-      }
+        },
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "notFlag": "echo_tomato"
+                }
+              ]
+            },
+            "text": "Out of the side of the old pile, a tomato vine nobody planted and nobody hardened off, sprawling and loaded with fruit. Nobody told it the rules.",
+            "do": [
+              {
+                "set": "echo_tomato"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          }
+        ]
+      },
+      "_verbs_mind": [
+        "stay"
+      ]
     },
     {
       "id": "agebay",
@@ -2112,6 +2167,31 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "skill": "compost_turn"
+                },
+                {
+                  "notFlag": "echo_heap"
+                }
+              ]
+            },
+            "text": "At the back of the aging bay, a heap nobody ever turned. It took two years instead of two months, and it's just as dark. Aja's chalk on the boards: HOT OR COLD, IT ALL GOES BACK TO DIRT.",
+            "do": [
+              {
+                "set": "echo_heap"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
           {
             "if": {
               "all": [
@@ -2188,8 +2268,38 @@
           {
             "text": "Just slats and compost."
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "skill": "compost_turn"
+                },
+                {
+                  "notFlag": "echo_heap"
+                }
+              ]
+            },
+            "text": "At the back of the aging bay, a heap nobody ever turned. It took two years instead of two months, and it's just as dark. Aja's chalk on the boards: HOT OR COLD, IT ALL GOES BACK TO DIRT.",
+            "do": [
+              {
+                "set": "echo_heap"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          }
         ]
-      }
+      },
+      "_verbs_mind": [
+        "stay"
+      ]
     },
     {
       "id": "finished",

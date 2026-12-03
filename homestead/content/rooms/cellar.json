@@ -1056,6 +1056,38 @@
             "if": {
               "all": [
                 {
+                  "phase": "Late Summer"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "starter_risen"
+                    },
+                    {
+                      "skill": "sourdough"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "echo_starter"
+                }
+              ]
+            },
+            "text": "Behind the crocks on the bottom shelf, a second starter jar, against the coldest wall. It rose anyway: slow, sour, alive. Taped to the lid, in Aja's round hand: THERE'S NO ONE WAY. WATCH IT.",
+            "do": [
+              {
+                "set": "echo_starter"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "squash_soft"
                 },
                 {
@@ -1308,6 +1340,38 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "starter_risen"
+                    },
+                    {
+                      "skill": "sourdough"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "echo_starter"
+                }
+              ]
+            },
+            "text": "Behind the crocks on the bottom shelf, a second starter jar, against the coldest wall. It rose anyway: slow, sour, alive. Taped to the lid, in Aja's round hand: THERE'S NO ONE WAY. WATCH IT.",
+            "do": [
+              {
+                "set": "echo_starter"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "mind"
+          },
           {
             "text": "You sit on the cellar step in the cool and the dark. Everything in here is keeping. So are you.",
             "tag": "deepen"

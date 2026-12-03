@@ -18,6 +18,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const now = () => performance.now();
+  const snd = (k, v) => { try { if (typeof sfx === 'function') sfx(k, v); } catch (e) { /* quiet */ } }; // real sounds for what the hands do (audio.js)
 
   /* ------------------------------------------------------------------ styles */
   const CSS = `
@@ -349,7 +350,7 @@
           S.ang += side === 'L' ? 1 : -1;
           spin.setAttribute('transform', `translate(${side === 'L' ? -1.5 : 1.5},0)`);
         }
-        S.last = side; S.lastT = t;
+        S.last = side; S.lastT = t; snd('drill', S.heat);
         if (S.heat >= .7 && !S.smokeSaid) { S.smokeSaid = true; ctx.speak('Smoke! Keep the same rhythm. Don\'t rush now.'); }
         if (S.heat >= 1) win();
         render();
@@ -363,7 +364,7 @@
         render();
       };
       const win = () => {
-        S.done = true; render();
+        S.done = true; render(); snd('ember');
         const secs = (now() - S.start) / 1000;
         const q = R ? clamp(1 - S.erratic * .04, .6, 1) : clamp(1.15 - secs / 40 - S.erratic * .02, .55, 1);
         ctx.later(() => ctx.succeed(q, 'A coal, glowing in the notch. You tip it into the tinder and breathe on it, slow and gentle, until it catches. Fire, from your own two hands.'), R ? 0 : 900);
@@ -479,7 +480,7 @@
           }
         }
         S.lastSq = t;
-        S.fill = Math.min(1, S.fill + gain);
+        S.fill = Math.min(1, S.fill + gain); snd('squirt', S.fill);
         squirt.setAttribute('opacity', 1);
         ctx.later(() => squirt.setAttribute('opacity', 0), 160);
         render();
@@ -561,7 +562,7 @@
         gauge.set(v);
         count.textContent = S.list.length ? `${b} brown, ${g} green${g ? ` (about ${(b / g).toFixed(1)} : 1)` : ''}` : 'The bay is empty.';
       };
-      const add = x => { if (S.phase !== 'mix') return; if (S.list.length >= 30) return; S.list.push(x); render(); };
+      const add = x => { if (S.phase !== 'mix') return; if (S.list.length >= 30) return; S.list.push(x); render(); snd('forkful'); };
       const undo = () => { if (S.phase !== 'mix') return; S.list.pop(); render(); };
       bB.onclick = () => add('b'); bG.onclick = () => add('g'); bU.onclick = undo;
       const check = () => {
@@ -600,7 +601,7 @@
         const tint = () => { const v = +sl.value; pic.querySelector('.mg-layers').style.filter = `brightness(${1.1 - v / 220}) saturate(${.8 + v / 200})`; };
         sl.oninput = tint; tint();
         sq.onclick = () => {
-          const v = +sl.value;
+          const v = +sl.value; snd('handful');
           if (v < 38) { S.mistakes++; ctx.speak('It crumbles to dust in your fist. Too dry, and the life in the pile can\'t work. Add water.'); return; }
           if (v > 68) { S.mistakes++; ctx.speak('Water runs down your wrist. Too wet: it will go airless and sour. Ease off, or add a forkful of brown.'); return; }
           S.phase = 'done';
@@ -690,12 +691,12 @@
       const fold = ms => {
         if (S.done) return;
         if (!R && ms < 260) {
-          S.tears++; S.g = Math.max(0, S.g - .08);
+          S.tears++; S.g = Math.max(0, S.g - .08); snd('tear');
           ctx.speak('Rrrip. Too fast. Lift slowly, and stop when it pushes back.');
           ctx.stage.classList.remove('mg-shake'); void ctx.stage.offsetWidth; ctx.stage.classList.add('mg-shake');
           showLift(0); render(); return;
         }
-        S.folds++; S.g = Math.min(1, S.g + (R ? .135 : .125));
+        S.folds++; S.g = Math.min(1, S.g + (R ? .135 : .125)); snd('dough');
         S.side = (S.side + 1) % 4; S.rot += 90;
         showLift(0);
         ctx.speak(S.g >= .75 ? 'It holds its shape now, smooth and springy. Stretch a bit thin and light shows through.' : S.folds === 4 ? 'All four sides. It\'s already tighter. Again.' : 'Fold it over. Turn the bowl.', S.g >= .75);

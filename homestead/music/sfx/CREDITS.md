@@ -20,8 +20,7 @@ How they were prepared (the edits are released CC0 too): mixed to mono, resample
 peak-normalized, short fades, mp3 at 48 kbps. Loops are 56 kbps and made seamless with an equal-power
 crossfade; `index.json` gives each loop's period and lists the variants of each sound the game picks from.
 
-No CC0 recordings of goats, hens, crows, ducks, herons, songbirds, swifts, bees or crickets could be reached
-from the build machine, so those animals, and hail, are still synthesized in `js/audio.js`.
+The animals, birds, insects, hail and a few small cues were added later; see the last section.
 
 | File | Source (in free-sfx-library) | Author | License |
 |---|---|---|---|
@@ -275,3 +274,110 @@ from the build machine, so those animals, and hail, are still synthesized in `js
 | `loop_drips_1.mp3` | [redeclipse-ambience/water_drops.ogg](https://github.com/Robj1925/free-sfx-library/blob/main/sounds/redeclipse-ambience/water_drops.ogg) | garsipal (Red Eclipse ambience) | CC0 1.0 |
 | `loop_boil_1.mp3` | [lavender-cc0-sounds/30-cc0-sfx-loops/water_boiling.ogg](https://github.com/Robj1925/free-sfx-library/blob/main/sounds/lavender-cc0-sounds/30-cc0-sfx-loops/water_boiling.ogg) | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
 | `loop_pour_1.mp3` | [lavender-cc0-sounds/30-cc0-sfx-loops/water_flowing.ogg](https://github.com/Robj1925/free-sfx-library/blob/main/sounds/lavender-cc0-sounds/30-cc0-sfx-loops/water_flowing.ogg) | numbered CC0 pack (lavender-cc0-sounds) | CC0 1.0 |
+
+<!-- r8 -->
+## Animals, weather and small cues (added later)
+
+These come from **BigSoundBank** (https://bigsoundbank.com, sounds by Joseph Sardin and contributors; every sound
+used is marked on its page "License CC0 (public domain): Free and royalty-free", see https://bigsoundbank.com/licenses.html),
+from **Wikimedia Commons** (files marked public domain), and two more Ben Burnes clips from free-sfx-library.
+Prepared the same way as above. `hail`, `crumble` and `bloom` are mixes of the listed recordings (rice on a pan with
+ice cubes; rice and dry leaves slowed down; a singing bowl with small chimes). The `swallow` takes stand in for swifts.
+
+| File | Source | Author | License |
+|---|---|---|---|
+| `goat_1.mp3` | [BigSoundBank #0279 Bleating Goat #1](https://bigsoundbank.com/bleating-goat-1-s0279.html) | DenisChardonnet | CC0 1.0 |
+| `goat_2.mp3` | [BigSoundBank #0280 Bleating goat #2](https://bigsoundbank.com/bleating-goat-2-s0280.html) | DenisChardonnet | CC0 1.0 |
+| `goat_3.mp3` | [BigSoundBank #1380 Goat #1](https://bigsoundbank.com/goat-1-s1380.html) | Joseph Sardin | CC0 1.0 |
+| `goat_4.mp3` | [BigSoundBank #1381 Goat #2](https://bigsoundbank.com/goat-2-s1381.html) | Joseph Sardin | CC0 1.0 |
+| `goat_5.mp3` | [BigSoundBank #1378 Young goat #1](https://bigsoundbank.com/young-goat-1-s1378.html) | Joseph Sardin | CC0 1.0 |
+| `goat_6.mp3` | [BigSoundBank #1379 Young goat #2](https://bigsoundbank.com/young-goat-2-s1379.html) | Joseph Sardin | CC0 1.0 |
+| `goat_7.mp3` | [BigSoundBank #0880 Dwarf goat bleating](https://bigsoundbank.com/dwarf-goat-bleating-s0880.html) | Joseph Sardin | CC0 1.0 |
+| `goat_8.mp3` | [BigSoundBank #0880 Dwarf goat bleating](https://bigsoundbank.com/dwarf-goat-bleating-s0880.html) | Joseph Sardin | CC0 1.0 |
+| `goat_9.mp3` | [BigSoundBank #0880 Dwarf goat bleating](https://bigsoundbank.com/dwarf-goat-bleating-s0880.html) | Joseph Sardin | CC0 1.0 |
+| `loop_barn_1.mp3` | [BigSoundBank #0535 Goat stable](https://bigsoundbank.com/goat-stable-s0535.html) | Joseph Sardin | CC0 1.0 |
+| `hen_1.mp3` | [BigSoundBank #0453 Annoyed Hen](https://bigsoundbank.com/annoyed-hen-s0453.html) | Joseph Sardin | CC0 1.0 |
+| `hen_2.mp3` | [BigSoundBank #1040 Hen scared](https://bigsoundbank.com/hen-scared-s1040.html) | Joseph Sardin | CC0 1.0 |
+| `hen_3.mp3` | [BigSoundBank #1040 Hen scared](https://bigsoundbank.com/hen-scared-s1040.html) | Joseph Sardin | CC0 1.0 |
+| `hen_4.mp3` | [BigSoundBank #1040 Hen scared](https://bigsoundbank.com/hen-scared-s1040.html) | Joseph Sardin | CC0 1.0 |
+| `hen_5.mp3` | [BigSoundBank #0978 Hens Lays](https://bigsoundbank.com/hens-lays-s0978.html) | Joseph Sardin | CC0 1.0 |
+| `hen_6.mp3` | [BigSoundBank #0978 Hens Lays](https://bigsoundbank.com/hens-lays-s0978.html) | Joseph Sardin | CC0 1.0 |
+| `hen_7.mp3` | [BigSoundBank #0978 Hens Lays](https://bigsoundbank.com/hens-lays-s0978.html) | Joseph Sardin | CC0 1.0 |
+| `hen_8.mp3` | [BigSoundBank #0975 Hen lays #1](https://bigsoundbank.com/hen-lays-1-s0975.html) | Joseph Sardin | CC0 1.0 |
+| `hen_9.mp3` | [BigSoundBank #0975 Hen lays #1](https://bigsoundbank.com/hen-lays-1-s0975.html) | Joseph Sardin | CC0 1.0 |
+| `hen_10.mp3` | [BigSoundBank #0282 Henhouse](https://bigsoundbank.com/henhouse-s0282.html) | DenisChardonnet | CC0 1.0 |
+| `hen_11.mp3` | [BigSoundBank #0282 Henhouse](https://bigsoundbank.com/henhouse-s0282.html) | DenisChardonnet | CC0 1.0 |
+| `crow_1.mp3` | [BigSoundBank #3461 Carrion crow #1](https://bigsoundbank.com/carrion-crow-1-s3461.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_2.mp3` | [BigSoundBank #3462 Carrion Crow #2](https://bigsoundbank.com/carrion-crow-2-s3462.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_3.mp3` | [BigSoundBank #3463 Carrion Crow #3](https://bigsoundbank.com/carrion-crow-3-s3463.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_4.mp3` | [BigSoundBank #3465 Carrion Crow #5](https://bigsoundbank.com/carrion-crow-5-s3465.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_5.mp3` | [BigSoundBank #3464 Carrion Crow #4](https://bigsoundbank.com/carrion-crow-4-s3464.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_6.mp3` | [BigSoundBank #3464 Carrion Crow #4](https://bigsoundbank.com/carrion-crow-4-s3464.html) | Le tiroir du fond | CC0 1.0 |
+| `crow_7.mp3` | [BigSoundBank #0956 Crows #2](https://bigsoundbank.com/crows-2-s0956.html) | Joseph Sardin | CC0 1.0 |
+| `duck_1.mp3` | [BigSoundBank #0276 Ducks](https://bigsoundbank.com/ducks-s0276.html) | DenisChardonnet | CC0 1.0 |
+| `duck_2.mp3` | [BigSoundBank #0276 Ducks](https://bigsoundbank.com/ducks-s0276.html) | DenisChardonnet | CC0 1.0 |
+| `duck_3.mp3` | [BigSoundBank #0276 Ducks](https://bigsoundbank.com/ducks-s0276.html) | DenisChardonnet | CC0 1.0 |
+| `duck_4.mp3` | [BigSoundBank #0276 Ducks](https://bigsoundbank.com/ducks-s0276.html) | DenisChardonnet | CC0 1.0 |
+| `heron_1.mp3` | [Wikimedia Commons: Call of the Great Blue Heron](https://commons.wikimedia.org/wiki/File:Great_Blue_Heron.ogg) | Unknown author, via the U.S. National Park Service (Wind Cave NP bird list) | Public domain |
+| `heron_2.mp3` | [Wikimedia Commons: Call of the Great Blue Heron](https://commons.wikimedia.org/wiki/File:Great_Blue_Heron.ogg) | Unknown author, via the U.S. National Park Service (Wind Cave NP bird list) | Public domain |
+| `bird_robin_1.mp3` | [BigSoundBank #1667 Robin #1](https://bigsoundbank.com/robin-1-s1667.html) | Joseph Sardin | CC0 1.0 |
+| `bird_robin_2.mp3` | [BigSoundBank #1668 Robin #2](https://bigsoundbank.com/robin-2-s1668.html) | Joseph Sardin | CC0 1.0 |
+| `bird_robin_3.mp3` | [BigSoundBank #1670 Robin #4](https://bigsoundbank.com/robin-4-s1670.html) | Joseph Sardin | CC0 1.0 |
+| `bird_robin_4.mp3` | [BigSoundBank #1671 Robin #5](https://bigsoundbank.com/robin-5-s1671.html) | Joseph Sardin | CC0 1.0 |
+| `bird_robin_5.mp3` | [BigSoundBank #1673 Robin #7](https://bigsoundbank.com/robin-7-s1673.html) | Joseph Sardin | CC0 1.0 |
+| `bird_blackbird_1.mp3` | [BigSoundBank #3474 Common Blackbird #2](https://bigsoundbank.com/common-blackbird-2-s3474.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_blackbird_2.mp3` | [BigSoundBank #3476 Common Blackbird #3](https://bigsoundbank.com/common-blackbird-3-s3476.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_blackbird_3.mp3` | [BigSoundBank #3486 Common Blackbird #13](https://bigsoundbank.com/common-blackbird-13-s3486.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_blackbird_4.mp3` | [BigSoundBank #3494 Common Blackbird #21](https://bigsoundbank.com/common-blackbird-21-s3494.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_small_1.mp3` | [BigSoundBank #3466 Eurasian blackcap #1](https://bigsoundbank.com/eurasian-blackcap-1-s3466.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_small_2.mp3` | [BigSoundBank #3466 Eurasian blackcap #1](https://bigsoundbank.com/eurasian-blackcap-1-s3466.html) | Le tiroir du fond | CC0 1.0 |
+| `bird_small_3.mp3` | [BigSoundBank #3559 Troglodyte and other](https://bigsoundbank.com/troglodyte-and-other-s3559.html) | Joseph Sardin | CC0 1.0 |
+| `bird_small_4.mp3` | [BigSoundBank #3559 Troglodyte and other](https://bigsoundbank.com/troglodyte-and-other-s3559.html) | Joseph Sardin | CC0 1.0 |
+| `swallow_1.mp3` | [BigSoundBank #1016 Swallows #2](https://bigsoundbank.com/swallows-2-s1016.html) | Joseph Sardin | CC0 1.0 |
+| `swallow_2.mp3` | [BigSoundBank #1016 Swallows #2](https://bigsoundbank.com/swallows-2-s1016.html) | Joseph Sardin | CC0 1.0 |
+| `swallow_3.mp3` | [BigSoundBank #1015 Swallows #1](https://bigsoundbank.com/swallows-1-s1015.html) | Joseph Sardin | CC0 1.0 |
+| `swallow_4.mp3` | [BigSoundBank #1015 Swallows #1](https://bigsoundbank.com/swallows-1-s1015.html) | Joseph Sardin | CC0 1.0 |
+| `bee_1.mp3` | [BigSoundBank #1000 Bumblebee #1](https://bigsoundbank.com/bumblebee-1-s1000.html) | Joseph Sardin | CC0 1.0 |
+| `bee_2.mp3` | [BigSoundBank #1000 Bumblebee #1](https://bigsoundbank.com/bumblebee-1-s1000.html) | Joseph Sardin | CC0 1.0 |
+| `bee_3.mp3` | [BigSoundBank #1001 Bumblebee #2](https://bigsoundbank.com/bumblebee-2-s1001.html) | Joseph Sardin | CC0 1.0 |
+| `bee_4.mp3` | [BigSoundBank #1001 Bumblebee #2](https://bigsoundbank.com/bumblebee-2-s1001.html) | Joseph Sardin | CC0 1.0 |
+| `bee_5.mp3` | [BigSoundBank #0101 Solitary Bees or Flies](https://bigsoundbank.com/solitary-bees-or-flies-s0101.html) | Joseph Sardin | CC0 1.0 |
+| `loop_crickets_1.mp3` | [BigSoundBank #1020 Field cricket](https://bigsoundbank.com/field-cricket-s1020.html) | Joseph Sardin | CC0 1.0 |
+| `loop_purr_1.mp3` | [BigSoundBank #0981 Cat purring #2](https://bigsoundbank.com/cat-purring-2-s0981.html) | Joseph Sardin | CC0 1.0 |
+| `loop_purr_2.mp3` | [BigSoundBank #0981 Cat purring #2](https://bigsoundbank.com/cat-purring-2-s0981.html) | Joseph Sardin | CC0 1.0 |
+| `grind_1.mp3` | [Wikimedia Commons: Stone age mill (pdsounds.org #486)](https://commons.wikimedia.org/wiki/File:Stone_age_mill.ogg) | hokuspokus | Public domain |
+| `grind_2.mp3` | [Wikimedia Commons: Stone age mill (pdsounds.org #486)](https://commons.wikimedia.org/wiki/File:Stone_age_mill.ogg) | hokuspokus | Public domain |
+| `grind_3.mp3` | [BigSoundBank #0167 Coffee grinder](https://bigsoundbank.com/old-coffee-grinder-s0167.html) | DavidGreck | CC0 1.0 |
+| `grind_4.mp3` | [BigSoundBank #2539 Coffee grinder #3](https://bigsoundbank.com/coffee-grinder-3-s2539.html) | Joseph Sardin | CC0 1.0 |
+| `radio_1.mp3` | [BigSoundBank #0312 Crackling Radio #1](https://bigsoundbank.com/crackling-radio-1-s0312.html) | DenisChardonnet | CC0 1.0 |
+| `radio_2.mp3` | [BigSoundBank #0313 Crackling Radio #2](https://bigsoundbank.com/crackling-radio-2-s0313.html) | DenisChardonnet | CC0 1.0 |
+| `radio_3.mp3` | [BigSoundBank #0310 Radio Interference #1](https://bigsoundbank.com/radio-interference-1-s0310.html) | DenisChardonnet | CC0 1.0 |
+| `radio_4.mp3` | [BigSoundBank #2617 Radio, frequency sweep #1](https://bigsoundbank.com/radio-frequency-sweep-1-s2617.html) | Joseph Sardin | CC0 1.0 |
+| `tick_1.mp3` | [BigSoundBank #0007 Clock](https://bigsoundbank.com/clock-s0007.html) | Joseph Sardin | CC0 1.0 |
+| `tick_2.mp3` | [BigSoundBank #0007 Clock](https://bigsoundbank.com/clock-s0007.html) | Joseph Sardin | CC0 1.0 |
+| `tick_3.mp3` | [BigSoundBank #0007 Clock](https://bigsoundbank.com/clock-s0007.html) | Joseph Sardin | CC0 1.0 |
+| `tick_4.mp3` | [BigSoundBank #0007 Clock](https://bigsoundbank.com/clock-s0007.html) | Joseph Sardin | CC0 1.0 |
+| `match_1.mp3` | [BigSoundBank #0004 Match #1](https://bigsoundbank.com/match-s0004.html) | Joseph Sardin | CC0 1.0 |
+| `match_2.mp3` | [BigSoundBank #0004 Match #1](https://bigsoundbank.com/match-s0004.html) | Joseph Sardin | CC0 1.0 |
+| `match_3.mp3` | [BigSoundBank #1271 Match #2](https://bigsoundbank.com/match-2-s1271.html) | Joseph Sardin | CC0 1.0 |
+| `bite_1.mp3` | [BigSoundBank #1113 Apple crunched #1](https://bigsoundbank.com/apple-crunched-1-s1113.html) | Joseph Sardin | CC0 1.0 |
+| `bite_2.mp3` | [BigSoundBank #1114 Apple crunched #2](https://bigsoundbank.com/apple-crunched-2-s1114.html) | Joseph Sardin | CC0 1.0 |
+| `sweep_1.mp3` | [BigSoundBank #0163 Straw broom](https://bigsoundbank.com/straw-broom-s0163.html) | DavidGreck | CC0 1.0 |
+| `sweep_2.mp3` | [BigSoundBank #0163 Straw broom](https://bigsoundbank.com/straw-broom-s0163.html) | DavidGreck | CC0 1.0 |
+| `sweep_3.mp3` | [BigSoundBank #0163 Straw broom](https://bigsoundbank.com/straw-broom-s0163.html) | DavidGreck | CC0 1.0 |
+| `sweep_4.mp3` | [BigSoundBank #0024 Broom](https://bigsoundbank.com/broom-s0024.html) | Joseph Sardin | CC0 1.0 |
+| `sweep_5.mp3` | [BigSoundBank #0024 Broom](https://bigsoundbank.com/broom-s0024.html) | Joseph Sardin | CC0 1.0 |
+| `sweep_6.mp3` | [BigSoundBank #0024 Broom](https://bigsoundbank.com/broom-s0024.html) | Joseph Sardin | CC0 1.0 |
+| `blow_1.mp3` | [BigSoundBank #1602 Blow hard #1](https://bigsoundbank.com/blow-hard-1-s1602.html) | Joseph Sardin | CC0 1.0 |
+| `blow_2.mp3` | [BigSoundBank #1603 Blow Hard #2](https://bigsoundbank.com/blow-hard-2-s1603.html) | Joseph Sardin | CC0 1.0 |
+| `tear_1.mp3` | [free-sfx-library: Micro Pack - CaptSubtle - Melon/Rip and Tear 1.wav](https://github.com/Robj1925/free-sfx-library/blob/main/sounds/lavender-cc0-sounds/Micro%20Pack%20-%20CaptSubtle%20-%20Melon/Rip%20and%20Tear%201.wav) | Ben Burnes (Micro Pack) | CC0 1.0 |
+| `tear_2.mp3` | [free-sfx-library: Micro Pack - CaptSubtle - Melon/Rip and Tear 2.wav](https://github.com/Robj1925/free-sfx-library/blob/main/sounds/lavender-cc0-sounds/Micro%20Pack%20-%20CaptSubtle%20-%20Melon/Rip%20and%20Tear%202.wav) | Ben Burnes (Micro Pack) | CC0 1.0 |
+| `hail_1.mp3` | [BigSoundBank #0201 Raw rice poured into a saucepan](https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html); [BigSoundBank #2123 Ice cubes in a glass #1](https://bigsoundbank.com/ice-cubes-in-a-glass-1-s2123.html); [BigSoundBank #2124 Ice cubes in a glass #2](https://bigsoundbank.com/ice-cubes-in-a-glass-2-s2124.html); [BigSoundBank #2125 Ice cubes in a glass #3](https://bigsoundbank.com/ice-cubes-in-a-glass-3-s2125.html); [BigSoundBank #2126 Ice cubes in a glass #4](https://bigsoundbank.com/ice-cubes-in-a-glass-4-s2126.html); [BigSoundBank #2127 Ice cubes in a glass #5](https://bigsoundbank.com/ice-cubes-in-a-glass-5-s2127.html); [BigSoundBank #2128 Ice cubes in a glass #6](https://bigsoundbank.com/ice-cubes-in-a-glass-6-s2128.html) | Joseph Sardin | CC0 1.0 |
+| `hail_2.mp3` | [BigSoundBank #0201 Raw rice poured into a saucepan](https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html); [BigSoundBank #2123 Ice cubes in a glass #1](https://bigsoundbank.com/ice-cubes-in-a-glass-1-s2123.html); [BigSoundBank #2124 Ice cubes in a glass #2](https://bigsoundbank.com/ice-cubes-in-a-glass-2-s2124.html); [BigSoundBank #2125 Ice cubes in a glass #3](https://bigsoundbank.com/ice-cubes-in-a-glass-3-s2125.html); [BigSoundBank #2126 Ice cubes in a glass #4](https://bigsoundbank.com/ice-cubes-in-a-glass-4-s2126.html); [BigSoundBank #2127 Ice cubes in a glass #5](https://bigsoundbank.com/ice-cubes-in-a-glass-5-s2127.html); [BigSoundBank #2128 Ice cubes in a glass #6](https://bigsoundbank.com/ice-cubes-in-a-glass-6-s2128.html) | Joseph Sardin | CC0 1.0 |
+| `crumble_1.mp3` | [BigSoundBank #0201 Raw rice poured into a saucepan](https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html); [BigSoundBank #0137 Feet in Leaves #1](https://bigsoundbank.com/feet-in-leaves-s0137.html) | Joseph Sardin | CC0 1.0 |
+| `crumble_2.mp3` | [BigSoundBank #0201 Raw rice poured into a saucepan](https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html); [BigSoundBank #0137 Feet in Leaves #1](https://bigsoundbank.com/feet-in-leaves-s0137.html) | Joseph Sardin | CC0 1.0 |
+| `crumble_3.mp3` | [BigSoundBank #0201 Raw rice poured into a saucepan](https://bigsoundbank.com/raw-rice-poured-into-a-saucepan-s0201.html); [BigSoundBank #0137 Feet in Leaves #1](https://bigsoundbank.com/feet-in-leaves-s0137.html) | Joseph Sardin | CC0 1.0 |
+| `bloom_1.mp3` | [BigSoundBank #1109 Tibetan bowl singing](https://bigsoundbank.com/tibetan-bowl-singing-s1109.html); [BigSoundBank #2553 Tibetan bowl struck #2](https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html); [BigSoundBank #2079 Chimes "Dream" #1](https://bigsoundbank.com/chimes-dream-1-s2079.html); [BigSoundBank #2087 Chimes "butterfly" #1](https://bigsoundbank.com/chimes-butterfly-1-s2087.html); [BigSoundBank #0040 Dreamcatcher](https://bigsoundbank.com/dreamcatcher-s0040.html) | Joseph Sardin | CC0 1.0 |
+| `bloom_2.mp3` | [BigSoundBank #1109 Tibetan bowl singing](https://bigsoundbank.com/tibetan-bowl-singing-s1109.html); [BigSoundBank #2553 Tibetan bowl struck #2](https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html); [BigSoundBank #2079 Chimes "Dream" #1](https://bigsoundbank.com/chimes-dream-1-s2079.html); [BigSoundBank #2087 Chimes "butterfly" #1](https://bigsoundbank.com/chimes-butterfly-1-s2087.html); [BigSoundBank #0040 Dreamcatcher](https://bigsoundbank.com/dreamcatcher-s0040.html) | Joseph Sardin | CC0 1.0 |
+| `bloom_3.mp3` | [BigSoundBank #1109 Tibetan bowl singing](https://bigsoundbank.com/tibetan-bowl-singing-s1109.html); [BigSoundBank #2553 Tibetan bowl struck #2](https://bigsoundbank.com/tibetan-bowl-struck-2-s2553.html); [BigSoundBank #2079 Chimes "Dream" #1](https://bigsoundbank.com/chimes-dream-1-s2079.html); [BigSoundBank #2087 Chimes "butterfly" #1](https://bigsoundbank.com/chimes-butterfly-1-s2087.html); [BigSoundBank #0040 Dreamcatcher](https://bigsoundbank.com/dreamcatcher-s0040.html) | Joseph Sardin | CC0 1.0 |
+<!-- /r8 -->

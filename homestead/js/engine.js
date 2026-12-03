@@ -943,9 +943,9 @@ function actHotspot(id) {
     if (G.ui.verb === 'use' && G.ui.sel) { const it = G.ui.sel; G.ui.sel = null; setDown(it); } else pileAction(G.ui.verb);
     return finish();
   }
-  const verb = G.ui.verb;
   const sel = G.ui.sel;
-  G.ui.sel = null;
+  const verb = sel && ['take', 'open', 'close'].includes(G.ui.verb) ? 'use' : G.ui.verb; // an item in hand is used on what you tap
+  G.ui.sel = null; G.ui.confirmDrop = null;
   const acts = h.actions || {};
   let done;
   if (typeof gripUse === 'function') gripUse(verb);
@@ -1007,8 +1007,10 @@ function actItem(id) {
   } else if (verb === 'make') {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
-    // Taking something you already carry asks first, so nothing vanishes by accident.
-    G.ui.confirmDrop = null; setDown(id);
+    // Tapping something you carry picks it up in your hand, ready to use on what you tap next;
+    // a second tap on it sets it down. Nothing vanishes by accident (the gate key!).
+    if (G.ui.confirmDrop === id) { G.ui.confirmDrop = null; G.ui.sel = null; setDown(id); }
+    else { G.ui.confirmDrop = id; G.ui.sel = id; say(`The ${it.name.toLowerCase()} in your hand. Tap what to use it on. <span class="dim">(Tap it again to set it down here.)</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));

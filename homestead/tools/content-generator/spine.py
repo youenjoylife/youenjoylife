@@ -14,7 +14,7 @@ Beats, in the order a player meets them:
   7. A crayon doorway of light on the hill appears on the map after the night vigil.
   8. Under the hill, the walls show your own year, drawn the spring before you came.
   9. The calendar's last page: they built a school so they could learn to leave.
- 10. The circle: step through, or stay and tend for whoever comes next.
+ 10. The circle: let go, and go in, or stay and tend for whoever comes next.
 The key: five hollows over the door under the hill, filled one per lesson. The Way
 quest now gives riddles, not instructions.
 

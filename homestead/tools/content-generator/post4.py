@@ -133,7 +133,7 @@ cfg['events'] += [
   {"id": "aphids", "room": "garden", "if": ALL(A(3), NF("aphidsGone"), F("gotCabbage") if False else {}, NF("aphids")), "text": "The kale and the young cabbages are crawling with aphids, gray-green and clustered thick on the undersides of the leaves. Your hands itch to do something.", "do": [sset("aphids")]},
   {"id": "act4", "if": ALL(ACTIS(3), {"evo": 58}, F("nightVigil")), "text": "", "do": [{"act": 4}]},
   {"id": "figureWalks", "room": "land", "if": A(4), "text": "The long-coated figure walks beside you along the ditch for a while. It doesn't speak. Up close it's hard to see, like heat over a road. When you turn to look, there's only the ditch, and the water, and {friend} smiling at you strangely.", "do": [{"evo": 1}]},
-  {"id": "act5", "if": ALL(ACTIS(4), {"evo": 82}, F("noticedFine")), "text": "<span class=\"phase\">The map folds.</span> The land, the barn, the kitchen, the orchard, the pile, the cellar, the hills: you are standing in all of them at once, a circle of every place you've tended, and in the middle of it the light from the child's last drawing. {Friend} takes your hand.", "do": [{"act": 5}, {"go": "circle"}]},
+  {"id": "act5", "if": ALL(ACTIS(4), {"evo": 82}, F("noticedFine")), "text": "<span class=\"phase\">The map folds.</span> The land, the barn, the kitchen, the orchard, the pile, the cellar, the hills: you are standing in all of them at once, a circle of every place you've tended, and in the middle of it the light from the child's last drawing.", "do": [{"act": 5}, {"go": "circle"}]},
 ]
 cfg['help'] = [h for h in cfg['help'] if 'keeper left pages' not in h]
 cfg['help'] += ["<b>You will change.</b> As you learn, tend and pay attention, you'll find new ways of being: new verbs appear when you're ready for them. Your title is written quietly in the margin of your Notebook.",
@@ -374,11 +374,11 @@ circle = {"id": "circle", "name": "The Circle", "ambient": ["aura", "bells"], "m
       "listen": R("From inside the light, a child's voice: \"Papa, they're here. The ones with the bucket.\"", skill("page_door")),
       "use": R("You can't use the light. You can only choose.", ),
       "stay": R("", CH("The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
-          O("Step through, together.", R("", sset("ascended"), skill("t_circle"), {"ending": "through"})),
+          O("Let go, and go in.", R("", sset("ascended"), skill("t_circle"), {"ending": "through"})),
           O("Stay, and tend, for whoever comes next.", R("", sset("ascended"), skill("t_circle"), {"ending": "stay"})),
           O("Not yet. Stand here a little longer.", R("You stand in the circle a little longer. There's no hurry. There was never any hurry.")))),
       "open": R("", CH("The door is the same door. It has been in the compost, the oven, the gate, the stars. What do you do?",
-          O("Step through, together.", R("", sset("ascended"), skill("t_circle"), {"ending": "through"})),
+          O("Let go, and go in.", R("", sset("ascended"), skill("t_circle"), {"ending": "through"})),
           O("Stay, and tend, for whoever comes next.", R("", sset("ascended"), skill("t_circle"), {"ending": "stay"})),
           O("Not yet. Stand here a little longer.", R("You stand in the circle a little longer. There's no hurry. There was never any hurry."))))}),
   ],

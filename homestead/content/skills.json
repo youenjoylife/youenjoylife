@@ -1038,7 +1038,7 @@
     "title": "Wrapped with the cellar key",
     "text": [
       "The goat will not be told. I'm learning to ask, which is humbling, because she's a goat.",
-      "The cellar stays locked. It's the last thing you should open."
+      "The back of the cellar is the last thing you should open."
     ],
     "source": "story",
     "hand": "In Yoshua's quick, slanting hand, wrapped around the key and smelling of the heap. (Draft fragment, after Yoshua's books.)"
@@ -3333,10 +3333,9 @@
   },
   "y_common": {
     "part": "Yoshua's Journal",
-    "title": "Common unity",
+    "title": "Twelve at the table",
     "text": [
-      "Twelve at the table, one pot, and nobody asked what anybody used to be.",
-      "Community. Common unity. Turns out it's just what the word says."
+      "Twelve at the table, one pot, and nobody asked what anybody used to be."
     ],
     "source": "story",
     "hand": "Nailed inside the lid of the tool chest, the nail rusted through the paper. (Draft fragment, after Yoshua's books.)",
@@ -3487,5 +3486,45 @@
     ],
     "source": "story",
     "hand": "In a fourth hand. You know it. It's yours."
+  },
+  "y_mecoat": {
+    "tag": "r8story",
+    "part": "Yoshua's Journal",
+    "title": "Long coat",
+    "text": [
+      "<b>Me:</b> There's someone in the north field at dawn. Long coat. Just standing.<br><b>You:</b> Did you go out to him?<br><b>Me:</b> He waved. I waved back. He looked so relieved.<br><b>You:</b> Who was it?<br><b>Me:</b> Ask me in a year."
+    ],
+    "source": "story",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
+  },
+  "y_meknock": {
+    "tag": "r8story",
+    "part": "Yoshua's Journal",
+    "title": "Patient",
+    "text": [
+      "<b>Me:</b> Something knocks behind the cellar wall at night. Patient.<br><b>You:</b> Are you going to open it?<br><b>Me:</b> Aja says it isn't asking to come in.<br><b>You:</b> Then what's it doing?<br><b>Me:</b> She just smiled, and put her hand on her belly."
+    ],
+    "source": "story",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
+  },
+  "y_meblue": {
+    "tag": "r8story",
+    "part": "Yoshua's Journal",
+    "title": "The blue",
+    "text": [
+      "<b>Me:</b> Amiya lost her blue crayon. She cried for a whole sky.<br><b>You:</b> Where did it go?<br><b>Me:</b> She says she gave it to the white-feathered crow. To keep for someone.<br><b>You:</b> For who?<br><b>Me:</b> She said you'd ask that."
+    ],
+    "source": "story",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
+  },
+  "y_meswitch": {
+    "tag": "r8story",
+    "part": "Yoshua's Journal",
+    "title": "LEAVE IT",
+    "text": [
+      "<b>Me:</b> I threw the main switch and taped it. LEAVE IT.<br><b>You:</b> Why?<br><b>Me:</b> You can't see the light on the hill with the porch light on.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. You'll see."
+    ],
+    "source": "story",
+    "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"
   }
 }

@@ -1186,6 +1186,28 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "st8_r2"
+                },
+                {
+                  "notFlag": "st8_r5"
+                },
+                {
+                  "notFlag": "st8_dialSeen"
+                }
+              ]
+            },
+            "text": "The dial has moved since you last looked, a hair to the left, as if someone on the other end is tuning too.",
+            "do": [
+              {
+                "set": "st8_dialSeen"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
               "notFlag": "st_radio3"
             },
             "text": "Batteries long dead. You turn the knob anyway. A girl's voice, very close: \"You found it.\" Then nothing at all.",
@@ -1365,6 +1387,61 @@
         "listen": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "st8_r3"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "st8_r4"
+                }
+              ]
+            },
+            "text": "\"We are not leaving,\" she says, very close. \"Mama says we're arriving. The baby kicks when you're near the low door. Did you feel it?\"",
+            "do": [
+              {
+                "set": "st8_r4"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "st8_r1"
+                }
+              ]
+            },
+            "text": "Under the hiss, so faint you hold your breath: a girl humming. The same three notes, over and over. You know the tune. You don't know from where.",
+            "do": [
+              {
+                "set": "st8_r1"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
               "actIs": [
                 1,
                 2,
@@ -1410,6 +1487,107 @@
               }
             ],
             "tag": "chains_d"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "st8_r4"
+                    },
+                    {
+                      "any": [
+                        {
+                          "flag": "crow_done"
+                        },
+                        {
+                          "flag": "crayon_done"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "st8_r5"
+                }
+              ]
+            },
+            "text": "No static at all. \"You found it. You always find it.\" A small laugh. \"Papa says the colors come with us. They come with you too. Hi.\" Then, softer, the thing she says to the goats at night: \"Goodnight, everybody.\" The dial is warm under your hand.",
+            "do": [
+              {
+                "set": "st8_r5"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "st8_r1"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "st8_r2"
+                }
+              ]
+            },
+            "text": "You stay by it until the window goes dark. The hiss thins. \"Is somebody there?\" A girl's voice. \"Papa says somebody always comes.\"",
+            "do": [
+              {
+                "set": "st8_r2"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "st8_r2"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "st8_r3"
+                }
+              ]
+            },
+            "text": "You stop turning the dial and let it rest where it wants. Her voice, clear for a breath: \"Did you find my blue? I gave it to the crow to keep. Tell him it's okay now.\"",
+            "do": [
+              {
+                "set": "st8_r3"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8story"
           }
         ],
         "release": [
@@ -1458,6 +1636,10 @@
         "open"
       ],
       "home": "kitchen",
+      "_verbs_r8story": [
+        "stay",
+        "soften"
+      ],
       "_verbs_r8grip": [
         "release"
       ]

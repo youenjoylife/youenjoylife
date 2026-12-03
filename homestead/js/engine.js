@@ -836,6 +836,7 @@ function checkEvents() {
     const big = !ev.room && bigEvent(ev);
     if (!ev.room && G.seasonTurned) continue; // the season turning is enough for one step; the rest comes next
     if (big && G.bigThisStep) continue; // something big already happened this step; this one waits
+    if (ev.strange && typeof strangeWaits === 'function' && strangeWaits()) continue; // r8 story: one strange thing per trip or day; the rest wait
     const ask = JSON.stringify(ev.do || '').match(/"prompt":\s*"((?:[^"\\]|\\.)*)"/);
     if (ask) {
       if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 4) continue; // questions don't come back to back: four steps apart
@@ -843,6 +844,7 @@ function checkEvents() {
       if (OPINION.test(ask[1]) && (step - (S.counts.lastOpinion !== undefined ? S.counts.lastOpinion : -99) < 8 || (S.tick || 0) - lastOp < 2)) continue; // and opinions are asked rarely
     }
     G.S.fired[ev.id] = true;
+    if (ev.strange && typeof strangeMark === 'function') strangeMark(); // r8 story
     if (quietFind(ev) && G.foundStep) { G.quietPages = true; run(ev.do); G.quietPages = false; continue; } // one find per step is told; the rest go quietly into the Notebook
     if (quietFind(ev)) G.foundStep = true;
     if (ev.text) say(ev.text);
@@ -890,8 +892,8 @@ function puzzleTick() {
       S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
       (S.pzOpenedAt = S.pzOpenedAt || {})[next.id] = S.tick || 0;
       (next.steps || []).forEach((st, i) => { if (test(st.done)) ticks[next.id + ':' + i] = 1; }); // already done before it opened: no stray tick later
-      if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'Something else catches your eye, for when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
-      else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
+      if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'For when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
+      else say(`<span class="calling dim">For when you have a moment: <b>${fill(next.title)}</b>.</span>`); // r8 story: quiet
     }
   }
   if (S.focus && (S.pz[S.focus] !== 'open' || !focusPuzzle())) S.focus = null; // a puzzle that left the game (old saves) lets go too
@@ -913,7 +915,7 @@ function threadNow() {
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
-  if (S.threadAt !== undefined && at !== S.threadAt && tn && !(typeof patternsLead === 'function' && patternsLead())) {
+  if (S.threadAt !== undefined && at !== S.threadAt && tn) { // r8 story: the plain Next line leads all game long; patterns show apart
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
   }
@@ -946,6 +948,7 @@ function finish() {
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands && typeof gripTick === 'function') gripTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
+  if (G.S && G.S.started && typeof colourTick === 'function') colourTick(); // r8 story: color returns as you understand
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
   G.bigThisStep = false; G.seasonTurned = false;
@@ -1205,4 +1208,42 @@ function midwaySave() {
   S.rev = {}; // places you've been show everything they had
   Object.keys(S.seen || {}).forEach((rid) => { const r = G.C.rooms[rid]; if (r) S.rev[rid] = (r.hotspots || []).map((h) => h.id); });
   return S;
+}
+
+/* ---------------- r8 story: pacing the strange, and color as the game ----------------
+   Self-contained. Content marks an event {"strange": true}; at most one strange thing happens
+   per trip or per day: after one fires, the next waits until a new day AND you've walked
+   somewhere (or eight steps have gone by). The others stay queued (their conditions still hold).
+   Color: config.colour = {base, adds: [{when, add, text?}], perPattern, perGone, full, blue}.
+   The world starts mostly pencil; each understanding adds color. S.colour only ever rises;
+   when it rises the scene floods (ui.js colourRender) and a stop's text, if any, is said. */
+function strangeDay() { return Math.floor((G.S.tick || 0) * (cfg().daysPerTick || 3)); }
+function strangeWaits() {
+  const S = G.S, m = S.strange; if (G.strangeStep) return true;
+  if (!m) return false;
+  const steps = (S.counts.steps || 0) - m.step;
+  return !((strangeDay() > m.day && (S.strangeMoves || 0) > 0) || steps >= 8);
+}
+function strangeMark() { const S = G.S; G.strangeStep = true; S.strange = { day: strangeDay(), step: S.counts.steps || 0 }; S.strangeMoves = 0; }
+function colourCfg() { return cfg().colour || null; }
+function colourNow() {
+  const c = colourCfg(), S = G.S; if (!c || !S) return 1;
+  if (c.full && test(c.full)) return 1;
+  let v = c.base || 0.3;
+  (c.adds || []).forEach((a) => { if (test(a.when)) v += a.add || 0; });
+  v += (c.perPattern || 0) * Object.keys(S.pat || {}).length;
+  v += (c.perGone || 0) * Object.values(S.grip || {}).filter((x) => x === 'gone').length;
+  return Math.max(0, Math.min(1, Math.round(v * 100) / 100));
+}
+function colourTick() {
+  const S = G.S, c = colourCfg(); G.strangeStep = false;
+  if (S.strangeRoom !== S.room) { S.strangeMoves = (S.strangeMoves || 0) + 1; S.strangeRoom = S.room; }
+  if (!c) return;
+  const told = (S.colourTold = S.colourTold || {});
+  (c.adds || []).forEach((a, i) => { const k = a.id || String(i); if (!told[k] && test(a.when)) { told[k] = 1; if (a.text && S.colour !== undefined) say(`<span class="inkline">${fill(a.text)}</span>`); } });
+  const v = colourNow();
+  if (S.colour === undefined) { S.colour = v; return; }
+  if (v > S.colour + 0.001) { G.ui.colourFlood = v - S.colour; S.colour = v; }
+  const blue = !c.blue || test(c.blue);
+  if (blue && !S.colourBlue) { S.colourBlue = true; if (S.colourBlueAt === undefined) { S.colourBlueAt = S.counts.steps || 0; G.ui.colourFlood = 0.3; } }
 }

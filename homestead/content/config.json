@@ -1963,7 +1963,8 @@
           }
         }
       ],
-      "room": "land"
+      "room": "land",
+      "strange": true
     },
     {
       "id": "calendarOpens",
@@ -1987,86 +1988,102 @@
       "if": {
         "all": [
           {
-            "actIs": [
-              1
+            "all": [
+              {
+                "actIs": [
+                  1
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "evo": 18
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "stoveLit"
+                          },
+                          {
+                            "flag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "st_potatoes"
+                          },
+                          {
+                            "flag": "st_onions"
+                          },
+                          {
+                            "flag": "st_squash"
+                          },
+                          {
+                            "flag": "st_cheese"
+                          },
+                          {
+                            "flag": "st_eggs"
+                          },
+                          {
+                            "flag": "st_kraut"
+                          },
+                          {
+                            "flag": "st_butter"
+                          },
+                          {
+                            "flag": "st_apples"
+                          },
+                          {
+                            "flag": "st_berries"
+                          },
+                          {
+                            "flag": "st_meat"
+                          },
+                          {
+                            "flag": "st_sauce"
+                          },
+                          {
+                            "flag": "st_chile"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "flag": "barnAwake"
+                      },
+                      {
+                        "not": {
+                          "before": "Early Summer"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "any": [
               {
-                "all": [
-                  {
-                    "evo": 18
-                  },
-                  {
-                    "any": [
-                      {
-                        "flag": "stoveLit"
-                      },
-                      {
-                        "flag": "winterFireLaid"
-                      }
-                    ]
-                  },
-                  {
-                    "any": [
-                      {
-                        "flag": "st_potatoes"
-                      },
-                      {
-                        "flag": "st_onions"
-                      },
-                      {
-                        "flag": "st_squash"
-                      },
-                      {
-                        "flag": "st_cheese"
-                      },
-                      {
-                        "flag": "st_eggs"
-                      },
-                      {
-                        "flag": "st_kraut"
-                      },
-                      {
-                        "flag": "st_butter"
-                      },
-                      {
-                        "flag": "st_apples"
-                      },
-                      {
-                        "flag": "st_berries"
-                      },
-                      {
-                        "flag": "st_meat"
-                      },
-                      {
-                        "flag": "st_sauce"
-                      },
-                      {
-                        "flag": "st_chile"
-                      }
-                    ]
-                  }
-                ]
+                "skill": "y_mecoat"
               },
               {
-                "all": [
-                  {
-                    "flag": "barnAwake"
-                  },
-                  {
-                    "not": {
-                      "before": "Early Summer"
-                    }
-                  }
-                ]
+                "not": {
+                  "before": "High Summer"
+                }
               }
             ]
           }
         ]
       },
-      "text": "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
+      "text": "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat, one hand raised, the way you'd wave to someone across a field. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
       "do": [
         {
           "act": 2
@@ -2136,7 +2153,8 @@
             ]
           }
         ]
-      }
+      },
+      "strange": true
     },
     {
       "id": "dream",
@@ -2158,7 +2176,8 @@
         {
           "evo": 1
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "loopClosed",
@@ -2369,7 +2388,8 @@
         {
           "evo": 1
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "act5",
@@ -2757,7 +2777,8 @@
         {
           "unset": "echo_walt"
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "hail",
@@ -3117,8 +3138,21 @@
           }
         ]
       },
-      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic.",
+      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic. It hasn't seen you yet.",
       "do": [
+        {
+          "set": [
+            "diggerDone",
+            "diggerHere"
+          ]
+        },
+        {
+          "mark": "diggerDay"
+        }
+      ],
+      "tag": "ripples",
+      "strange": true,
+      "r8orig": [
         {
           "set": [
             "diggerDone",
@@ -3231,8 +3265,7 @@
             ]
           }
         }
-      ],
-      "tag": "ripples"
+      ]
     },
     {
       "id": "cutworms",
@@ -3342,8 +3375,21 @@
           }
         ]
       },
-      "text": "Crows pull up the sprouted seed in the north field. One sits apart, a white feather in its wing, and makes a sound like a question.",
+      "text": "Crows pull up the sprouted seed in the north field. One sits apart, a white feather in its wing, and makes a sound like a question, and looks at you.",
       "do": [
+        {
+          "set": [
+            "crowsDone",
+            "crowsHere"
+          ]
+        },
+        {
+          "mark": "crowDay"
+        }
+      ],
+      "tag": "ripples",
+      "strange": true,
+      "r8orig": [
         {
           "set": [
             "crowsDone",
@@ -3445,8 +3491,7 @@
             ]
           }
         }
-      ],
-      "tag": "ripples"
+      ]
     },
     {
       "id": "hoppers",
@@ -4798,7 +4843,8 @@
         {
           "evo": 2
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "notebookTable",
@@ -5626,7 +5672,8 @@
         {
           "set": "ajaClue3"
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "henTaken",
@@ -6051,7 +6098,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Snagged on a juniper atop the path, a feed tag with two voices.",
+      "text": "<span class=\"found mepage\">✦</span> Snagged on a juniper atop the path, a feed tag with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Everything up here wants something.<br><b>You:</b> And you?<br><b>Me:</b> To not be scared of all of it.<br><b>You:</b> Put it on the list. Under goats.</span>",
       "do": [
         {
           "skill": "y_me1"
@@ -6143,7 +6190,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned to the kidding board with a bent nail, a page.",
+      "text": "<span class=\"found mepage\">✦</span> Pinned to the kidding board with a bent nail, a page.<br><span class=\"mepage-text\"><b>Me:</b> Aja asked who I'm talking to. I said myself. She said, which one?<br><b>You:</b> I'm just reading.<br><b>Me:</b> Reading what?<br><b>You:</b> This.</span>",
       "do": [
         {
           "skill": "y_me2"
@@ -6276,14 +6323,10 @@
       "if": {
         "all": [
           {
-            "all": [
-              {
-                "flag": "tracksRead"
-              },
-              {
-                "phase": "High Summer"
-              }
-            ]
+            "flag": "th5"
+          },
+          {
+            "notFlag": "tracksRead"
           },
           {
             "not": {
@@ -6292,7 +6335,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In a jar among the cottonwood roots, a page folded in quarters.",
+      "text": "<span class=\"found mepage\">✦</span> In a jar among the cottonwood roots, a page folded in quarters.<br><span class=\"mepage-text\"><b>Me:</b> I keep writing like somebody's going to find these.<br><b>You:</b> Somebody is. I'm reading this by the river.<br><b>Me:</b> I know. Look at the tracks. Then look up.</span>",
       "do": [
         {
           "skill": "y_me3"
@@ -6396,14 +6439,13 @@
       "if": {
         "all": [
           {
-            "all": [
-              {
-                "act": 3
-              },
-              {
-                "phase": "Late Summer"
-              }
-            ]
+            "act": 3
+          },
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "nightVigil"
           },
           {
             "not": {
@@ -6412,7 +6454,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.",
+      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span>",
       "do": [
         {
           "skill": "y_me4"
@@ -6611,7 +6653,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under Amiya's drawing on the table, squared to the edge, one more page.",
+      "text": "<span class=\"found mepage\">✦</span> Under Amiya's drawing on the table, squared to the edge, one more page.<br><span class=\"mepage-text\"><b>Me:</b> Last one, probably.<br><b>You:</b> Who are you?<br><b>Me:</b> Whoever's reading. Hi. I've been writing to you the whole time.</span>",
       "do": [
         {
           "skill": "y_me5"
@@ -7071,7 +7113,8 @@
           "set": "st_lanternYou"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_coals",
@@ -7092,7 +7135,8 @@
           "set": "st_coals"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_hailFear",
@@ -7210,7 +7254,8 @@
           "set": "st_swifts"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_vigilDoor",
@@ -7230,7 +7275,8 @@
           "set": "st_vigilDoor"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_palm",
@@ -7251,7 +7297,8 @@
           "set": "st_palm"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh1",
@@ -7280,7 +7327,8 @@
           "set": "st_fh1"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh2",
@@ -7315,7 +7363,8 @@
           "set": "st_fh2"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh3",
@@ -7350,7 +7399,8 @@
           "set": "st_fh3"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh4",
@@ -7382,7 +7432,8 @@
           "set": "st_fh4"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh5",
@@ -7417,7 +7468,8 @@
           "set": "st_fh5"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_y2a",
@@ -7511,6 +7563,132 @@
         }
       ],
       "tag": "story"
+    },
+    {
+      "id": "r8_mecoat",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "y_mecoat"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Caught on the pasture fence, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> There's someone in the north field at dawn. Long coat. Just standing.<br><b>You:</b> Did you go out to him?<br><b>Me:</b> He waved. I waved back. He looked so relieved.<br><b>You:</b> Who was it?<br><b>Me:</b> Ask me in a year.</span>",
+      "do": [
+        {
+          "skill": "y_mecoat"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meknock",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "cellarKey"
+              },
+              {
+                "notFlag": "st8_knockHeard"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meknock"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> On the cellar trapdoor's ring, folded twice, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Something knocks behind the cellar wall at night. Patient.<br><b>You:</b> Are you going to open it?<br><b>Me:</b> Aja says it isn't asking to come in.<br><b>You:</b> Then what's it doing?<br><b>Me:</b> She just smiled, and put her hand on her belly.</span>",
+      "do": [
+        {
+          "skill": "y_meknock"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meblue",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "flag": "crowsFed"
+                  },
+                  {
+                    "flag": "crowsScared"
+                  },
+                  {
+                    "flag": "crowsShot"
+                  }
+                ]
+              },
+              {
+                "notFlag": "crow_done"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meblue"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Under the sugar tin, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Amiya lost her blue crayon. She cried for a whole sky.<br><b>You:</b> Where did it go?<br><b>Me:</b> She says she gave it to the white-feathered crow. To keep for someone.<br><b>You:</b> For who?<br><b>Me:</b> She said you'd ask that.</span>",
+      "do": [
+        {
+          "skill": "y_meblue"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meswitch",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "notFlag": "frostCame"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meswitch"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Taped under the main switch, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> I threw the main switch and taped it. LEAVE IT.<br><b>You:</b> Why?<br><b>Me:</b> You can't see the light on the hill with the porch light on.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. You'll see.</span>",
+      "do": [
+        {
+          "skill": "y_meswitch"
+        },
+        {
+          "set": "st8_switch_page"
+        }
+      ],
+      "tag": "r8story"
     },
     {
       "id": "r8_doorReady",
@@ -7910,9 +8088,16 @@
     {
       "title": "The Thread",
       "tag": "thread",
-      "text": "The family left a trail for whoever came next. It runs through one year: be warm, watered and fed by First Frost.",
+      "text": "The family left a trail for whoever came next. It runs through one year.",
       "done": {
-        "flag": "th9"
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "seen": "circle"
+          }
+        ]
       },
       "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
@@ -7921,12 +8106,7 @@
           "done": {
             "flag": "unlocked"
           },
-          "why": "The family's letter said the land would feed you, if you fed it first.",
-          "where": "dairy",
-          "nudge": [
-            "\"Warm milk, cold water. Where is the water always cold here?\"",
-            "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
-          ]
+          "why": "The family's letter said the land would feed you, if you fed it first."
         },
         {
           "t": "The house is cold. Find out why.",
@@ -7943,12 +8123,7 @@
               }
             ]
           },
-          "why": "The nights still freeze up here.",
-          "where": "compost",
-          "nudge": [
-            "\"Feed the land first. What does land eat?\"",
-            "\"The compost yard. Uphill of the garden.\""
-          ]
+          "why": "The nights still freeze up here."
         },
         {
           "t": "Make fire the old way, at the fire circle.",
@@ -7965,12 +8140,7 @@
           "done": {
             "flag": "fireMade"
           },
-          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it.",
-          "where": "compost",
-          "nudge": [
-            "\"Something of theirs, waiting inside something finished.\"",
-            "\"The old heap in the compost yard. Bring a bucket.\""
-          ]
+          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it."
         },
         {
           "t": "Carry the fire home to the cookstove.",
@@ -7980,12 +8150,7 @@
           "done": {
             "flag": "stoveLit"
           },
-          "why": "A warm house first. Everything else can wait a night.",
-          "where": "garden",
-          "nudge": [
-            "\"Hungry beds. You've got something dark and crumbly.\"",
-            "\"Finished compost, on the garden beds.\""
-          ]
+          "why": "A warm house first. Everything else can wait a night."
         },
         {
           "t": "The goats are calling. Milk them in the barn.",
@@ -7995,12 +8160,7 @@
           "done": {
             "marked": "milkedAt"
           },
-          "why": "Their udders are full and aching. Milk is food, every single day.",
-          "where": "river",
-          "nudge": [
-            "\"All that ditch water is going somewhere.\"",
-            "\"Follow it down past the headgate.\""
-          ]
+          "why": "Their udders are full and aching. Milk is food, every single day."
         },
         {
           "t": "Keep the milk cold, in the dairy.",
@@ -8018,11 +8178,11 @@
             ]
           },
           "why": "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet.",
-          "where": "orchard",
           "nudge": [
-            "\"Who else is watching that fruit ripen?\"",
-            "\"Pick the orchard as it ripens.\""
-          ]
+            "\"Warm milk, cold water. Where is the water always cold here?\"",
+            "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
+          ],
+          "where": "dairy"
         },
         {
           "t": "\"What the goats don't eat, the pile does. Start with the compost.\"",
@@ -8040,11 +8200,11 @@
             ]
           },
           "why": "The garden feeds the cellar, and the compost feeds the garden. Everything in the year starts there.",
-          "where": "range",
           "nudge": [
-            "\"Before you pick up a bow, read what they carved.\"",
-            "\"The range, past the north field. The board first.\""
-          ]
+            "\"Feed the land first. What does land eat?\"",
+            "\"The compost yard. Uphill of the garden.\""
+          ],
+          "where": "compost"
         },
         {
           "t": "Something of theirs is waiting at the compost yard.",
@@ -8061,12 +8221,7 @@
           "done": {
             "flag": "th3"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it.",
-          "where": "build",
-          "nudge": [
-            "\"Cold is coming. What keeps it out?\"",
-            "\"Walls at the build site, and dry wood in.\""
-          ]
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
@@ -8084,11 +8239,11 @@
             ]
           },
           "why": "Finished compost for the beds, and something of theirs buried in it.",
-          "where": "cellar",
           "nudge": [
-            "\"Where the light doesn't go.\"",
-            "\"A candle, and the back of the cellar.\""
-          ]
+            "\"Something of theirs, waiting inside something finished.\"",
+            "\"The old heap in the compost yard. Bring a bucket.\""
+          ],
+          "where": "compost"
         },
         {
           "t": "Something of theirs is waiting in the cellar.",
@@ -8122,7 +8277,12 @@
               }
             ]
           },
-          "why": "What goes in the ground now is what fills the cellar by First Frost."
+          "why": "What goes in the ground now is what fills the cellar by First Frost.",
+          "nudge": [
+            "\"Hungry beds. You've got something dark and crumbly.\"",
+            "\"Finished compost, on the garden beds.\""
+          ],
+          "where": "garden"
         },
         {
           "t": "Something of theirs is waiting in the garden.",
@@ -8156,7 +8316,12 @@
               }
             ]
           },
-          "why": "What does water know about going downhill?"
+          "why": "What does water know about going downhill?",
+          "nudge": [
+            "\"All that ditch water is going somewhere.\"",
+            "\"Follow it down past the headgate.\""
+          ],
+          "where": "river"
         },
         {
           "t": "Something of theirs is waiting down by the river.",
@@ -8210,7 +8375,12 @@
               }
             ]
           },
-          "why": "Who else is the fruit for?"
+          "why": "Who else is the fruit for?",
+          "nudge": [
+            "\"Who else is watching that fruit ripen?\"",
+            "\"Pick the orchard as it ripens.\""
+          ],
+          "where": "orchard"
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -8240,9 +8410,113 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
+          "t": "Sit up all night by the fire, at the fire circle.",
+          "show": {
+            "all": [
+              {
+                "flag": "th7"
+              },
+              {
+                "act": 3
+              },
+              {
+                "flag": "fireMade"
+              },
+              {
+                "notFlag": "nightVigil"
+              },
+              {
+                "before": "Late Summer"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "nightVigil"
+              },
+              {
+                "not": {
+                  "before": "Late Summer"
+                }
+              }
+            ]
+          },
+          "why": "Until the sky grays. The year turns at night.",
+          "tag": "r8story",
+          "nudge": [
+            "\"The fire circle, after dark. Don't leave until morning.\"",
+            "\"Light the fire at the circle and Stay there, all night.\""
+          ]
+        },
+        {
+          "t": "Lay the winter fire in the cookstove: a tinder bundle, kindling, dry wood.",
+          "show": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "before": "Early Fall"
+                    }
+                  },
+                  {
+                    "flag": "deepOpen"
+                  }
+                ]
+              },
+              {
+                "notFlag": "winterFireLaid"
+              }
+            ]
+          },
+          "done": {
+            "flag": "winterFireLaid"
+          },
+          "why": "The first cold night is coming. A fire you could light in the dark, with cold hands.",
+          "tag": "r8story",
+          "nudge": [
+            "\"What would you want ready, the first night it freezes?\"",
+            "\"Tinder from the hills, kindling and dry wood from the old stack, laid in the cookstove.\""
+          ]
+        },
+        {
+          "t": "When you're ready, light the lantern and go to the back of the cellar.",
+          "show": {
+            "all": [
+              {
+                "not": {
+                  "before": "Early Fall"
+                }
+              },
+              {
+                "act": 4
+              },
+              {
+                "notFlag": "th9"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
+          },
+          "done": {
+            "flag": "deepOpen"
+          },
+          "why": "What's at the back of the dark, when you stop reaching for the light?",
+          "tag": "r8story"
+        },
+        {
           "t": "\"Something pale comes to the north field at summer's end. Leave the bow.\"",
           "show": {
-            "flag": "th7"
+            "all": [
+              {
+                "flag": "th7"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
           },
           "done": {
             "any": [
@@ -8254,17 +8528,24 @@
               }
             ]
           },
-          "why": "What do you see when you stop aiming?"
+          "why": "What do you see when you stop aiming? (Until summer's end, the year is yours: the river, the garden, whatever calls.)"
         },
         {
           "t": "Something of theirs is waiting at the north field.",
           "show": {
             "all": [
               {
-                "flag": "th7"
+                "all": [
+                  {
+                    "flag": "th7"
+                  },
+                  {
+                    "flag": "archeryReady"
+                  }
+                ]
               },
               {
-                "flag": "archeryReady"
+                "notFlag": "deepOpen"
               }
             ]
           },
@@ -8276,7 +8557,14 @@
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
           "show": {
-            "flag": "th8"
+            "all": [
+              {
+                "flag": "th8"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
           },
           "done": {
             "any": [
@@ -8288,17 +8576,29 @@
               }
             ]
           },
-          "why": "What keeps the cold out, besides walls?"
+          "why": "What keeps the cold out, besides walls?",
+          "nudge": [
+            "\"Cold is coming. What keeps it out?\"",
+            "\"Walls at the build site, and dry wood in.\""
+          ],
+          "where": "build"
         },
         {
           "t": "Something of theirs is waiting at the build site.",
           "show": {
             "all": [
               {
-                "flag": "th8"
+                "all": [
+                  {
+                    "flag": "th8"
+                  },
+                  {
+                    "flag": "jarTested"
+                  }
+                ]
               },
               {
-                "flag": "jarTested"
+                "notFlag": "deepOpen"
               }
             ]
           },
@@ -8308,6 +8608,43 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
+          "t": "Sit up all night by the fire, at the fire circle.",
+          "show": {
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "flag": "fireMade"
+              },
+              {
+                "notFlag": "nightVigil"
+              },
+              {
+                "before": "Early Fall"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "nightVigil"
+              },
+              {
+                "not": {
+                  "before": "Early Fall"
+                }
+              }
+            ]
+          },
+          "why": "Until the sky grays. The year turns at night.",
+          "tag": "r8story",
+          "nudge": [
+            "\"The fire circle, after dark. Don't leave until morning.\"",
+            "\"Light the fire at the circle and Stay there, all night.\""
+          ]
+        },
+        {
           "t": "\"When you're ready, light the lantern and go to the back of the cellar.\"",
           "show": {
             "flag": "th9"
@@ -8315,9 +8652,91 @@
           "done": {
             "flag": "deepOpen"
           },
-          "why": "What's at the back of the dark, when you stop reaching for the light?"
+          "why": "What's at the back of the dark, when you stop reaching for the light?",
+          "nudge": [
+            "\"Where the light doesn't go.\"",
+            "\"A candle, and the back of the cellar.\""
+          ],
+          "where": "cellar"
+        },
+        {
+          "t": "Go through the low door, under the hill.",
+          "show": {
+            "flag": "deepOpen"
+          },
+          "done": {
+            "seen": "underhill"
+          },
+          "why": "It was never shut.",
+          "tag": "r8story"
+        },
+        {
+          "t": "Sit on the worn floor under the hill, and stay.",
+          "show": {
+            "seen": "underhill"
+          },
+          "done": {
+            "flag": "noticedFine"
+          },
+          "why": "Everyone who came before you sat right there.",
+          "tag": "r8story",
+          "nudge": [
+            "\"Under the hill, the floor is worn smooth in one place.\"",
+            "\"Stay on the worn floor under the hill.\""
+          ]
+        },
+        {
+          "t": "Wait for the first frost. Go where you like. Listen to things.",
+          "show": {
+            "all": [
+              {
+                "flag": "noticedFine"
+              },
+              {
+                "flag": "winterFireLaid"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "frostCame"
+              },
+              {
+                "act": 5
+              }
+            ]
+          },
+          "why": "The cellar is full, the fire is laid. The cold is coming, and you're ready.",
+          "tag": "r8story"
+        },
+        {
+          "t": "Up on the hill, the light is waiting. Go to it, and stay.",
+          "show": {
+            "any": [
+              {
+                "flag": "frostCame"
+              },
+              {
+                "act": 5
+              }
+            ]
+          },
+          "done": {
+            "all": [
+              {
+                "act": 5
+              },
+              {
+                "seen": "circle"
+              }
+            ]
+          },
+          "why": "You know the way.",
+          "tag": "r8story"
         }
-      ]
+      ],
+      "r8nudged": true
     },
     {
       "title": "The Thread, in Your Hand",
@@ -13921,23 +14340,23 @@
   "acts": [
     {
       "title": "Survivor",
-      "margin": "You made it up the hill."
+      "margin": "A small crayon gate, open."
     },
     {
       "title": "Tender",
-      "margin": "You are no longer lost."
+      "margin": "A crayon goat with a very big smile."
     },
     {
       "title": "Observer",
-      "margin": "You can stop hurrying now."
+      "margin": "A clock drawn with no hands."
     },
     {
       "title": "Unfolder",
-      "margin": "You were never as solid as you thought."
+      "margin": "A drawing of you, and the hill showing through you."
     },
     {
       "title": "Transcendent",
-      "margin": "It is your turn."
+      "margin": "The gate, drawn from the other side."
     }
   ],
   "deathTeaching": "\"Death is not avoidable at any scale... life and death are not opposites, one isn't good and one isn't bad, they are part of a circle, and feed one another.\"",
@@ -14328,7 +14747,7 @@
         "Smoke thickens in the notch and curls toward you. Down in the black dust a coal is breathing, small as a seed and as old as the sun.",
         "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
         "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
-        "And something is watching. Not from the trees. From everywhere at once, the way warmth watches. It is kind. It has been waiting for you to notice.",
+        "And the whole clearing is listening, the way a held breath listens. Not to you. With you.",
         "Fire burns. Illusion burns."
       ],
       "back": "Tend the fire"
@@ -15983,7 +16402,7 @@
       "tag": "chains_g"
     }
   ],
-  "puzzleCap": 4,
+  "puzzleCap": 2,
   "people": [
     "wendall",
     "jeda",
@@ -16309,6 +16728,114 @@
       }
     }
   ],
+  "colour": {
+    "base": 0.22,
+    "adds": [
+      {
+        "id": "fire",
+        "when": {
+          "flag": "fireMade"
+        },
+        "add": 0.14
+      },
+      {
+        "id": "stove",
+        "when": {
+          "flag": "stoveLit"
+        },
+        "add": 0.12
+      },
+      {
+        "id": "barn",
+        "when": {
+          "flag": "barnAwake"
+        },
+        "add": 0.06
+      },
+      {
+        "id": "ask",
+        "when": {
+          "flag": "goatAsked"
+        },
+        "add": 0.05
+      },
+      {
+        "id": "loop",
+        "when": {
+          "flag": "loopClosed"
+        },
+        "add": 0.05,
+        "text": "Green comes into the pile's edges and the barn's red deepens, as if someone went over them again, pressing harder."
+      },
+      {
+        "id": "vigil",
+        "when": {
+          "flag": "nightVigil"
+        },
+        "add": 0.05,
+        "text": "At first light the whole hillside comes up in color, the way it is in her drawings."
+      },
+      {
+        "id": "blue",
+        "when": {
+          "flag": "crow_done"
+        },
+        "add": 0.04,
+        "text": "You close your hand around the blue, and the sky over the land is blue again, all at once, like a page turned."
+      },
+      {
+        "id": "door",
+        "when": {
+          "flag": "deepOpen"
+        },
+        "add": 0.05
+      },
+      {
+        "id": "act2",
+        "when": {
+          "act": 2
+        },
+        "add": 0.04
+      },
+      {
+        "id": "act3",
+        "when": {
+          "act": 3
+        },
+        "add": 0.06
+      },
+      {
+        "id": "act4",
+        "when": {
+          "act": 4
+        },
+        "add": 0.05
+      },
+      {
+        "id": "radio",
+        "when": {
+          "flag": "st8_r5"
+        },
+        "add": 0.05,
+        "text": "The color goes all the way out to the edges, and stays."
+      }
+    ],
+    "perPattern": 0.02,
+    "perGone": 0.025,
+    "full": {
+      "act": 5
+    },
+    "blue": {
+      "any": [
+        {
+          "flag": "crow_done"
+        },
+        {
+          "flag": "crayon_done"
+        }
+      ]
+    }
+  },
   "nbParts": [
     "Fire and wood",
     "The ground",

@@ -323,12 +323,13 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
-  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); const pl = !G.S.ended && typeof patternsLead === 'function' && patternsLead() ? patternLine() : ''; $('#hover').dataset.mind = pl ? pl : tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : fpz ? 'On your mind: ' + fill(fpz.title) : '';
+  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); const pl = !G.S.ended && typeof patternsLead === 'function' && patternsLead() ? patternLine() : ''; $('#hover').dataset.pattern = pl && typeof patternFresh === 'function' && patternFresh() ? pl : ''; $('#hover').dataset.mind = tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : pl ? pl : fpz ? 'On your mind: ' + fill(fpz.title) : '';
   const qb = $('#b-quest'); if (qb) qb.classList.toggle('fresh', !!G.ui.threadFresh);
   const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
   $('#hover').textContent = '';
   if (typeof gripRender === 'function') gripRender();
+  if (typeof colourRender === 'function') colourRender(); // r8 story: Next line first (above), color level here
 
   // exits
   const kn = knownExits(r); const unknown = exits(r).length - kn.length;
@@ -920,7 +921,7 @@ function renderOverlay() {
     G.ui.threadFresh = false;
     const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
     const pzSteps = (p) => (p.steps ? `<ul class="thread-steps">${p.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : '');
-    const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">On your mind</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
+    const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">For when you have a moment</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
       ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     const frost = G.S.ended || phaseIndex() >= phases().length - 1 || G.S.flags.frostCame;
@@ -1457,3 +1458,24 @@ function typeOut(el, html, force) {
 // tap the story text to show it all at once
 document.addEventListener('pointerdown', (e) => { if (TYPE.nodes && e.target.closest('#textbox, .intro-text') && !e.target.closest('button')) typeFinish(); });
 document.addEventListener('keydown', () => { if (TYPE.nodes) typeFinish(); });
+
+/* ---------- r8 story: color as the game ----------
+   One number, G.S.colour (engine colourNow), sets how much color the world has: the scene image
+   gets a CSS saturate() (cheap: one filter on one image, GPU-composited), and until Amiya's blue
+   comes back, a little sepia warms the blues out. When it rises, color spills in like ink. */
+function patternFresh() { const S = G.S; const p = S && S.patLast && (S.pat || {})[S.patLast]; return p !== undefined && (S.counts.steps || 0) - p <= 12; }
+function colourRender() {
+  const game = document.getElementById('game'); if (!game || !G.S) return;
+  const c = typeof colourCfg === 'function' ? colourCfg() : null;
+  const v = c && G.S.colour !== undefined ? G.S.colour : 1;
+  const sep = c && c.blue && !G.S.colourBlue ? 0.28 * (1 - v * 0.6) : 0;
+  game.style.setProperty('--sat', String(v));
+  game.style.setProperty('--sep', sep.toFixed(3));
+  if (G.ui.colourFlood) {
+    const big = G.ui.colourFlood >= 0.08; G.ui.colourFlood = 0;
+    const sc = document.getElementById('scene'); if (!sc) return;
+    sc.querySelectorAll('.inkspill').forEach((n) => n.remove());
+    const d = document.createElement('div'); d.className = 'inkspill' + (big ? ' big' : ''); d.setAttribute('aria-hidden', 'true');
+    sc.appendChild(d); setTimeout(() => d.remove(), 3600);
+  }
+}

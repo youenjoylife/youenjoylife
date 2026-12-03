@@ -5196,57 +5196,10 @@
           }
         ]
       },
-      "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, toward the woodpile.",
+      "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, and a low line of flame starts walking toward the woodpile.",
       "do": [
         {
-          "choice": {
-            "prompt": "The grass is catching. What do you do?",
-            "options": [
-              {
-                "text": "Smother it: water if you have it, dirt and a wet sack if you don't, and kill the ring.",
-                "then": [
-                  {
-                    "text": "You beat it out with the sack while {friend} throws dirt on the ring. Black stubble and smoke. On wind days, the fire stays cold.",
-                    "do": [
-                      {
-                        "skill": "winter_fire"
-                      },
-                      {
-                        "ripple": {
-                          "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
-                          "thread": "fire"
-                        }
-                      },
-                      {
-                        "set": "ringKilled"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Run for the bucket at the house.",
-                "then": [
-                  {
-                    "text": "By the time you're back, the woodpile's burning. You save most of it. Wind-proof everything before the chinooks, the calendar said.",
-                    "do": [
-                      {
-                        "meter": {
-                          "warmth": -1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "A chinook carried sparks into the woodpile while you ran for water.",
-                          "thread": "fire"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r9_grassfire"
         }
       ]
     },
@@ -5283,45 +5236,10 @@
       "text": "Bramble found the sag in the pasture fence. She's in the beans, very pleased with herself.",
       "do": [
         {
-          "choice": {
-            "prompt": "Bramble's in the beans.",
-            "options": [
-              {
-                "text": "Rattle the grain can at the barn and let her come to you. Then close the gate behind you.",
-                "then": [
-                  {
-                    "text": "One rattle and she trots off to the barn as if it were her idea. You close the gate behind you, and check it twice.",
-                    "do": [
-                      {
-                        "skill": "goats"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Chase her out.",
-                "then": [
-                  {
-                    "text": "She goes everywhere except out. By the time {friend} heads her off, a row is trampled.",
-                    "do": [
-                      {
-                        "meter": {
-                          "food": -1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "A sag in the fence, and a goat in the beans.",
-                          "thread": "goats"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r9_bram"
+        },
+        {
+          "mark": "r9_bramAt"
         }
       ]
     },
@@ -7813,6 +7731,87 @@
       },
       "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're ready for the beds.",
       "tag": "r8bugs"
+    },
+    {
+      "id": "r9_bramHome",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r9_bram"
+              },
+              {
+                "notFlag": "r9_bramDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r9_bramAt",
+              2
+            ]
+          }
+        ]
+      },
+      "text": "Bramble wanders back to the barn on her own, fat and pleased. Behind her, the bean row is eaten to stalks.",
+      "do": [
+        {
+          "set": "r9_bramDone"
+        },
+        {
+          "meter": {
+            "food": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "Bramble ate the beans and came home when she was full.",
+            "thread": "goats"
+          }
+        }
+      ],
+      "tag": "r9depth"
+    },
+    {
+      "id": "r9_grassburn",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r9_grassfire"
+              },
+              {
+                "notFlag": "r9_fireOut"
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": "fire"
+            }
+          }
+        ]
+      },
+      "text": "Behind you, the chinook does what chinooks do. When you get back, the woodpile is burning. You save most of it.",
+      "do": [
+        {
+          "set": "r9_fireOut"
+        },
+        {
+          "meter": {
+            "warmth": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "A chinook carried sparks into the woodpile while you stood by.",
+            "thread": "fire"
+          }
+        }
+      ],
+      "tag": "r9depth"
     }
   ],
   "verbs": [
@@ -8250,7 +8249,7 @@
           "why": "Their udders are full and aching. Milk is food, every single day."
         },
         {
-          "t": "Keep the milk cold, in the dairy.",
+          "t": "\"Warm milk, cold water. Where is the water always cold here?\"",
           "show": {
             "marked": "milkedAt"
           },
@@ -8264,7 +8263,7 @@
               }
             ]
           },
-          "why": "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet.",
+          "why": "Milk keeps its sweetness only as long as it keeps its cool.",
           "nudge": [
             "\"Warm milk, cold water. Where is the water always cold here?\"",
             "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
@@ -8405,8 +8404,8 @@
           },
           "why": "What does water know about going downhill?",
           "nudge": [
-            "\"All that ditch water is going somewhere.\"",
-            "\"Follow it down past the headgate.\""
+            "\"All that ditch water is going somewhere. Does it know the way better than you?\"",
+            "\"Put something on the water at the ditch bank, and follow where it goes.\""
           ],
           "where": "river"
         },
@@ -8437,17 +8436,7 @@
               {
                 "any": [
                   {
-                    "any": [
-                      {
-                        "flag": "berriesDrying"
-                      },
-                      {
-                        "flag": "gotBerries"
-                      },
-                      {
-                        "flag": "gotApples"
-                      }
-                    ]
+                    "flag": "r9_shared"
                   },
                   {
                     "flag": "th7"
@@ -8465,7 +8454,7 @@
           "why": "Who else is the fruit for?",
           "nudge": [
             "\"Who else is watching that fruit ripen?\"",
-            "\"Pick the orchard as it ripens.\""
+            "\"Pick what you'll keep. Then leave a share for whoever else is waiting on it.\""
           ],
           "where": "orchard"
         },
@@ -8477,17 +8466,7 @@
                 "flag": "th6"
               },
               {
-                "any": [
-                  {
-                    "flag": "berriesDrying"
-                  },
-                  {
-                    "flag": "gotBerries"
-                  },
-                  {
-                    "flag": "gotApples"
-                  }
-                ]
+                "flag": "r9_shared"
               }
             ]
           },
@@ -9346,7 +9325,7 @@
       "doneText": "The pile cooked, cooled and fed the beds.",
       "steps": [
         {
-          "t": "Build a pile, 2-3 browns to 1 green, 3 x 3 x 3 feet",
+          "t": "Build a pile big enough to hold its own heat",
           "done": {
             "skill": "compost_ratio"
           },
@@ -14555,7 +14534,7 @@
   "seasonAsks": [
     "Fire in the house, the goats tended, and the land fed before you ask anything of it.",
     "Late spring nights still freeze. When they're done, the seedlings want the ground.",
-    "Summer storms come over the peaks. And someone has been waiting by the river: go and sit with the tracks.",
+    "Summer storms come over the peaks. And someone has been waiting by the river.",
     "Everything ripening is racing to finish. The garden's harvest is the one that turns the year.",
     "The apples are ripe and the soil is cooling toward garlic weather. Winter is coming whether the house is ready or not: a fire laid, walls that hold the heat, the stores in.",
     "The light on the hill. The circle."
@@ -15283,7 +15262,7 @@
           }
         },
         {
-          "t": "Decide about the nest.",
+          "t": "The nest",
           "done": {
             "any": [
               {
@@ -15291,6 +15270,9 @@
               },
               {
                 "flag": "smoke_fixed"
+              },
+              {
+                "flag": "smoke_moved"
               }
             ]
           }
@@ -15571,7 +15553,7 @@
       },
       "nudge": [
         "\"A mushroom drops what it carries if you leave it still overnight. What would it draw?\"",
-        "\"Set the cap on paper at the kitchen table. Then the loupe, from the little drawer under the window in the herb cabinet.\""
+        "\"Set the cap on paper at the kitchen table. Then find better eyes than yours, somewhere in this house.\""
       ],
       "hints": {
         "hills": "Pale mushrooms by the creek, after the storm.",
@@ -15800,7 +15782,7 @@
       "doneText": "Wood split for a winter you won't see. Somebody split the old stack for you.",
       "nudge": [
         "\"Wet wood keeps its water behind its bark. How do you let the water out?\"",
-        "\"Split the fresh rounds, stack them bark up where sun and wind can reach. Then knock yours against the old stack.\""
+        "\"Wood that's ready sounds different from wood that isn't. Theirs has had a year. Yours has had a morning.\""
       ],
       "hints": {
         "land": [

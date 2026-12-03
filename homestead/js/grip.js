@@ -84,6 +84,8 @@ function carriedBy(verb) {
   const out = [];
   Object.entries(cfg().verbMerge || {}).forEach(([m, host]) => { if (host === verb && m !== 'close') out.push(m); });
   gripList().forEach((g) => { if (g.heir === verb && G.S && gripState(g.verb) === 'gone') out.push(g.verb); });
+  // r9 depth: a doing verb whose heir has gone too (Make, once Use has gone; Use itself) is carried by Ask, so no puzzle is left unsolvable
+  if (verb === 'ask' && G.S) gripList().forEach((g) => { if (DOING.includes(g.verb) && gripState(g.verb) === 'gone' && g.heir !== 'ask' && (!g.heir || gripState(g.heir) === 'gone') && !out.includes(g.verb)) out.push(g.verb); });
   return out;
 }
 // the first rule in a list that would fire now (no item in hand)
@@ -105,7 +107,9 @@ function fireCarried(verb, acts) {
   const ms = carriedBy(verb).filter((m) => acts[m] && firstRule(acts[m]));
   const does = (m) => { const r = m === 'open' && openToggles(acts) ? firstRule(acts.close) : firstRule(acts[m]); return !!(r && r.do && arr(r.do).length); };
   // something that changes the world first (a gift, a door), then a plain answer
-  const order = ms.filter(does).concat(ms.filter((m) => !does(m)));
+  // (a verb that let go comes before one merged in: Ask on the fogged lantern opens it, it doesn't just breathe on it)
+  const gripped = (m) => gripList().some((g) => g.verb === m && g.heir === verb);
+  const order = ms.filter((m) => does(m) && gripped(m)).concat(ms.filter((m) => does(m) && !gripped(m)), ms.filter((m) => !does(m)));
   for (const m of order) {
     const lead = (cfg().heirLead || {})['from_' + m];
     const r = firstRule(acts[m]); const gives = r && JSON.stringify(r.do || []).includes('"give"');

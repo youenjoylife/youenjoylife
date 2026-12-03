@@ -1160,6 +1160,14 @@
         ],
         "use": [
           {
+            "with": "bucket",
+            "if": {
+              "notFlag": "springClean"
+            },
+            "text": "You dip the bucket. It comes up brown, full of leaves and silt, and smells of the bottom of a pond. The box itself is choked.",
+            "tag": "r9depth"
+          },
+          {
             "with": "water_bucket",
             "text": "Your bucket's already full of pond water. Tip it out first (Open it) if you want spring water.",
             "tag": "loops"
@@ -1211,7 +1219,7 @@
           },
           {
             "with": "bucket",
-            "text": "Not until the spring box is cleaned and covered."
+            "text": "It comes up brown, full of leaves and silt. The box itself is choked."
           }
         ],
         "take": [
@@ -1266,6 +1274,31 @@
             "text": "You drink with your hands and let the rest run downhill to the land, where it was going anyway.",
             "tag": "r8grip"
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "springClean"
+            },
+            "text": "You lift the slipped cover off and scoop out the leaves and silt by the double handful, rinse the gravel, and set the cover back square against the deer. By evening it runs clear.",
+            "do": [
+              {
+                "set": "springClean"
+              },
+              {
+                "meter": {
+                  "water": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "water_store"
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       },
       "secret": {
@@ -1281,6 +1314,9 @@
       "_verbs_r8grip": [
         "soften",
         "release"
+      ],
+      "_verbs_r9depth": [
+        "open"
       ]
     },
     {

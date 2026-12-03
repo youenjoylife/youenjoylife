@@ -1188,6 +1188,23 @@
             "if": {
               "all": [
                 {
+                  "pz": "radio"
+                },
+                {
+                  "flag": "radio_crank"
+                },
+                {
+                  "notFlag": "radio_ant"
+                }
+              ]
+            },
+            "text": "The brass screw marked ANT, bare. Taped inside the back panel, in Yoshua's slant: FIRST THING I UNPLUGGED WAS THE ICEBOX. LONGEST CORD IN THE HOUSE.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "st8_r2"
                 },
                 {
@@ -1267,7 +1284,7 @@
                 }
               ]
             },
-            "text": "You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold.",
+            "text": "You crank until your arm burns. A green glow, a hiss like the river, and nothing in it. The brass screw marked ANT has nothing to hold. Taped inside the back panel, in Yoshua's slant: FIRST THING I UNPLUGGED WAS THE ICEBOX. LONGEST CORD IN THE HOUSE.",
             "tag": "chains_d"
           },
           {

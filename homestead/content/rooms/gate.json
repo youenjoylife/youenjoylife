@@ -1086,6 +1086,35 @@
         ],
         "use": [
           {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "You turn the bucket right way up and bang it on the post. A cake of old dried silt drops out of the bottom, years of rain gone to dust, and in it, rusted to the same color: an iron key.",
+            "do": [
+              {
+                "set": [
+                  "r9_silt",
+                  "tookKey"
+                ]
+              },
+              {
+                "give": "key"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
             "with": "key",
             "if": {
               "notFlag": "unlocked"
@@ -1281,19 +1310,36 @@
         }
       ],
       "actions": {
-        "look": "A rusty bucket upside down on the gatepost, catching nothing. Where the rain once went...",
-        "take": {
-          "text": "You lift the bucket. Underneath, in a ring of dust: an iron key.",
-          "do": [
-            {
-              "set": "bucketLifted"
+        "look": [
+          {
+            "text": "A rusty bucket upside down on the gatepost, catching nothing. Rust has run down the post from under its rim in long orange tears."
+          }
+        ],
+        "take": [
+          {
+            "text": "You lift the bucket off the post. Nothing under it but a dry ring in the gray wood. It's heavier than an empty bucket ought to be.",
+            "do": [
+              {
+                "set": "bucketLifted"
+              },
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "bucketLifted"
             },
-            {
-              "give": "bucket"
-            }
-          ]
-        },
-        "open": "A bucket. As open as it gets, just upside down.",
+            "text": "Upside down, it holds nothing. Right way up, it would hold whatever fell in.",
+            "tag": "r9depth"
+          },
+          {
+            "text": "A bucket. As open as it gets, just upside down."
+          }
+        ],
         "speak": "You knock. It answers with a hollow bong."
       }
     },
@@ -1309,7 +1355,7 @@
       "if": {
         "all": [
           {
-            "flag": "bucketLifted"
+            "flag": "r9_silt"
           },
           {
             "notFlag": "tookKey"
@@ -1388,6 +1434,37 @@
             "text": "The road isn't telling you to go back. It's only showing you how far you came.",
             "tag": "r8grip"
           }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "You turn the bucket right way up and bang it on the post. A cake of old dried silt drops out of the bottom, years of rain gone to dust, and in it, rusted to the same color: an iron key.",
+            "do": [
+              {
+                "set": [
+                  "r9_silt",
+                  "tookKey"
+                ]
+              },
+              {
+                "give": "key"
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       },
       "_verbs_deepen": [
@@ -1397,6 +1474,9 @@
       "_verbs_r8grip": [
         "release",
         "soften"
+      ],
+      "_verbs_r9depth": [
+        "use"
       ]
     },
     {

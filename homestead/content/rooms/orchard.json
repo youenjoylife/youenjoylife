@@ -1592,8 +1592,137 @@
         ],
         "release": [
           {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "gotBerries"
+                    },
+                    {
+                      "flag": "gotApples"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You leave the rest where it hangs. A waxwing drops onto the cane before you've turned away.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
             "text": "You let go of the apple you were reaching for. A breath later it drops into the grass by your foot.",
             "tag": "r8grip"
+          }
+        ],
+        "use": [
+          {
+            "with": "berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
           }
         ]
       },
@@ -1602,6 +1731,9 @@
       ],
       "_verbs_r8grip": [
         "release"
+      ],
+      "_verbs_r9depth": [
+        "use"
       ]
     },
     {
@@ -1619,7 +1751,7 @@
             "if": {
               "flag": "gotBerries"
             },
-            "text": "Picked over. The birds get the rest."
+            "text": "Picked over. Waxwings sit in a row on the fence wire, watching your basket."
           },
           {
             "if": {
@@ -1698,10 +1830,145 @@
             "text": "Nothing ripe on them now.",
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "with": "berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "gotBerries"
+                    },
+                    {
+                      "flag": "gotApples"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You leave the rest where it hangs. A waxwing drops onto the cane before you've turned away.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       },
       "_verbs_loops": [
         "eat"
+      ],
+      "_verbs_r9depth": [
+        "use",
+        "release"
       ]
     },
     {
@@ -1972,6 +2239,137 @@
             "text": "Green and hard. Not yet.",
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "with": "berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "gotBerries"
+                    },
+                    {
+                      "flag": "gotApples"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You leave the rest where it hangs. A waxwing drops onto the cane before you've turned away.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       },
       "secret": {
@@ -1982,6 +2380,10 @@
       },
       "_verbs_loops": [
         "eat"
+      ],
+      "_verbs_r9depth": [
+        "use",
+        "release"
       ]
     },
     {

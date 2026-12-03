@@ -58,7 +58,7 @@ function gripTick() {
    crumbles there for a moment before it leaves, and the verb that carries its work now glows.
    Sound cues: 'loosen', 'crumble', 'grow' (played as named cues when audio.js has them, else as
    the nearest built-in sound). */
-const GRIP_SFX_FALLBACK = { loosen: 'tick', crumble: 'shrink', grow: 'skill' };
+const GRIP_SFX_FALLBACK = { loosen: 'tick', crumble: 'crumble', grow: 'bloom' };
 function gripSfx(kind) {
   if (typeof sfx !== 'function') return;
   try { sfx(typeof CUES === 'object' && CUES && CUES[kind] ? kind : (GRIP_SFX_FALLBACK[kind] || kind)); } catch (e) { /* sound off */ }

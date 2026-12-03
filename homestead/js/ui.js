@@ -1477,5 +1477,6 @@ function colourRender() {
     sc.querySelectorAll('.inkspill').forEach((n) => n.remove());
     const d = document.createElement('div'); d.className = 'inkspill' + (big ? ' big' : ''); d.setAttribute('aria-hidden', 'true');
     sc.appendChild(d); setTimeout(() => d.remove(), 3600);
+    if (big && typeof sfx === 'function') { try { sfx('bloom'); } catch (e) { /* sound off */ } }
   }
 }

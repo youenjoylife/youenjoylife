@@ -149,8 +149,8 @@ REWRITE = {
   'page_cairn': (SLANT + ", on a page folded small enough to fit under a stone.", [
     "People who notice small things are exactly who this place is for. Y."]),
   'page_gate': (SLANT + ", tied to the gate with garden twine.", [
-    "The land will feed you if you feed it first. Start with the compost.",
-    "The key is where the rain would go, if it ever rained enough."]),
+    "The land will feed you if you feed it first. Start at the end. The beginning never was.",
+    "The key is where the rain once went."]),
   'page_compost': (SLANT + ", wrapped around the key and smelling of the heap.", [
     "The goat will not be told. I'm learning to ask, which is humbling, because she's a goat.",
     "The cellar stays locked. It's the last thing you should open."]),

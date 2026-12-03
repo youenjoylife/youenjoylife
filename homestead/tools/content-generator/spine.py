@@ -41,7 +41,7 @@ def prepend(h, verb, rule):
 g = room('gate')
 note = next(h for h in g['hotspots'] if h['id'] == 'note')
 base = note['actions']['look'] if isinstance(note['actions']['look'], str) else None
-prepend(note, 'look', {"text": "A weather-softened note on the post: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\" It's dated <b>April 3rd</b>. Next April. A day that hasn't happened yet."})
+prepend(note, 'look', {"text": "A weather-softened note on the post: \"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went.\" It's dated <b>April 3rd</b>. Next April. A day that hasn't happened yet."})
 put(g)
 
 # 4. footprints that stop

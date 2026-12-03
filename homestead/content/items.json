@@ -2,7 +2,7 @@
   "items": {
     "note": {
       "name": "Note",
-      "look": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+      "look": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went.\"",
       "glyph": {
         "shape": "paper",
         "color": "#efe3c4",
@@ -14,7 +14,7 @@
             "if": {
               "cycle": 1
             },
-            "text": "The gatepost note, in your own handwriting. You don't remember writing it. \"The land will feed you if you feed it first. Start with the compost. It's your turn again.\"",
+            "text": "The gatepost note, in your own handwriting. You don't remember writing it. \"The land will feed you if you feed it first. Start at the end. The beginning never was. It's your turn again.\"",
             "do": [
               {
                 "skill": "page_gate"
@@ -22,7 +22,7 @@
             ]
           },
           {
-            "text": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start with the compost. The key is where the rain would go, if it ever rained enough.\"",
+            "text": "\"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went.\"",
             "do": [
               {
                 "skill": "page_gate"

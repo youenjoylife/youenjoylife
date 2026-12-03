@@ -276,6 +276,28 @@ K.hs('barn', 'buckling')['actions']['look'] = [
 add_missing('land', 'ducks', 'listen', R("Three ducks, talking about it. The drake has the most to say and the least to add."))
 
 # ================================================================ save
+# the note on the gatepost, in the user's words: start at the end
+NOTE_REPL = [("Start with the compost. The key is where the rain would go, if it ever rained enough.", "Start at the end. The beginning never was. The key is where the rain once went."),
+             ("The key is where the rain would go, if it ever rained enough.", "The key is where the rain once went."),
+             ("Where the rain would go, if it ever rained enough...", "Where the rain once went..."),
+             ("Start with the compost.", "Start at the end. The beginning never was.")]
+def _note(v):
+    if isinstance(v, str):
+        for a, b in NOTE_REPL: v = v.replace(a, b)
+        return v
+    if isinstance(v, list): return [_note(x) for x in v]
+    if isinstance(v, dict): return {k: _note(x) for k, x in v.items()}
+    return v
+for r in K.rooms.values():
+    for k in list(r): r[k] = _note(r[k])
+K.items['items'] = _note(K.items['items'])
+K.cfg = _note(K.cfg)
+import json as _json, os as _os
+_sp = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), '..', '..', 'content', 'skills.json')
+_sk = _json.load(open(_sp)); _sk2 = _note(_sk)
+if _sk2 != _sk:
+    with open(_sp, 'w') as _f: _json.dump(_sk2, _f, indent=2, ensure_ascii=False); _f.write('\n')
+
 K.save()
 json.dump(SK, open(os.path.join(C, 'skills.json'), 'w'), indent=2, ensure_ascii=False); open(os.path.join(C, 'skills.json'), 'a').write('\n')
 print('deepen: the Fold carries your year; the plug and the switch; second looks; listen and stay; voices remembered')

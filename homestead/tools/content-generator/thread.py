@@ -49,11 +49,32 @@ for i, (nid, rid, cond, where, who, note, short) in enumerate(NOTES):
               "text": f"<span class=\"found\">✦</span> {where}, in {HAND[who]}: <b>{note}</b>", "do": [{"set": nid}, {"skill": nid}]})
 ids = {e['id'] for e in E}
 cfg['events'] = [e for e in cfg['events'] if e.get('tag') != TAG and e['id'] not in ids] + E
-# the Quest screen leads with the thread: each note is a step; the newest one is where you are
-q = {"title": "The Thread", "tag": TAG, "text": "The family left a trail for whoever came next.",
-     "show": {"flag": "th1"}, "done": {"flag": NOTES[-1][0]},
+# the Quest screen leads with the thread, from the first step at the gate: one line of what's next, and why
+WHY = {
+  "th2": "The garden feeds the cellar, and the compost feeds the garden. Everything in the year starts there.",
+  "th3": "Finished compost for the beds, and something of theirs buried in it.",
+  "th4": "What goes in the ground now is what fills the cellar by First Frost.",
+  "th5": "Water for the whole year runs through the river.",
+  "th6": "Fruit dried now is sweetness all winter.",
+  "th7": "The deer want the apples too. And winter wants meat.",
+  "th8": "First Frost is coming. Shelter and dry wood before it.",
+  "th9": "The year is nearly learned. The last door is under the house.",
+}
+OPENING = [
+  ("Open the gate.", None, {"flag": "unlocked"}, "The family's letter said the land would feed you, if you fed it first."),
+  ("The house is cold. Find out why.", {"flag": "unlocked"}, {"any": [{"flag": "readMatches"}, {"flag": "fireMade"}]}, "The nights still freeze up here."),
+  ("Make fire the old way, at the fire circle.", {"any": [{"flag": "readMatches"}, {"flag": "fireMade"}]}, {"flag": "fireMade"}, "No matches. Fire is warmth, cooking and light, and the whole year needs it."),
+  ("Carry the fire home to the cookstove.", {"flag": "fireMade"}, {"flag": "stoveLit"}, "A warm house first. Everything else can wait a night."),
+  ("The goats are calling. Milk them in the barn.", {"flag": "stoveLit"}, {"marked": "milkedAt"}, "Their udders are full and aching. Milk is food, every single day."),
+  ("Keep the milk cold, in the dairy.", {"marked": "milkedAt"}, {"any": [{"flag": "milkChilling"}, {"flag": "th2"}]}, "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet."),
+]
+q = {"title": "The Thread", "tag": TAG,
+     "text": "The family left a trail for whoever came next. It runs through one year: be warm, watered and fed by First Frost.",
+     "done": {"flag": NOTES[-1][0]},
      "doneText": "You've followed their trail through the year. The rest is yours to find.",
-     "steps": [{"t": f"\"{n[6]}\"", "show": {"flag": n[0]}, "done": {"flag": NOTES[i + 1][0]} if i + 1 < len(NOTES) else {"flag": "deepOpen"}} for i, n in enumerate(NOTES)]}
+     "steps": [{k: v for k, v in {"t": t, "show": sh, "done": dn, "why": w}.items() if v is not None} for t, sh, dn, w in OPENING] +
+              [{"t": f"\"{n[6]}\"", "show": {"flag": n[0]}, "done": {"flag": NOTES[i + 1][0]} if i + 1 < len(NOTES) else {"flag": "deepOpen"}, "why": WHY.get(n[0], "")}
+               for i, n in enumerate(NOTES) if n[0] != "th1"]}
 cfg['quests'] = [x for x in cfg['quests'] if x.get('tag') != TAG]
 cfg['quests'].insert(0, q)
 save('config.json', cfg)

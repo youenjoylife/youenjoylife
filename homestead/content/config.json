@@ -8014,27 +8014,118 @@
     {
       "title": "The Thread",
       "tag": "thread",
-      "text": "The family left a trail for whoever came next.",
-      "show": {
-        "flag": "th1"
-      },
+      "text": "The family left a trail for whoever came next. It runs through one year: be warm, watered and fed by First Frost.",
       "done": {
         "flag": "th9"
       },
       "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
         {
-          "t": "\"Warm milk thickens by tomorrow. The dairy trough runs cold all year.\"",
-          "show": {
-            "flag": "th1"
-          },
+          "t": "Open the gate.",
           "done": {
-            "flag": "th2"
+            "flag": "unlocked"
           },
+          "why": "The family's letter said the land would feed you, if you fed it first.",
           "where": "dairy",
           "nudge": [
             "\"Warm milk, cold water. Where is the water always cold here?\"",
             "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
+          ]
+        },
+        {
+          "t": "The house is cold. Find out why.",
+          "show": {
+            "flag": "unlocked"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "readMatches"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          },
+          "why": "The nights still freeze up here.",
+          "where": "compost",
+          "nudge": [
+            "\"Feed the land first. What does land eat?\"",
+            "\"The compost yard. Uphill of the garden.\""
+          ]
+        },
+        {
+          "t": "Make fire the old way, at the fire circle.",
+          "show": {
+            "any": [
+              {
+                "flag": "readMatches"
+              },
+              {
+                "flag": "fireMade"
+              }
+            ]
+          },
+          "done": {
+            "flag": "fireMade"
+          },
+          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it.",
+          "where": "compost",
+          "nudge": [
+            "\"Something of theirs, waiting inside something finished.\"",
+            "\"The old heap in the compost yard. Bring a bucket.\""
+          ]
+        },
+        {
+          "t": "Carry the fire home to the cookstove.",
+          "show": {
+            "flag": "fireMade"
+          },
+          "done": {
+            "flag": "stoveLit"
+          },
+          "why": "A warm house first. Everything else can wait a night.",
+          "where": "garden",
+          "nudge": [
+            "\"Hungry beds. You've got something dark and crumbly.\"",
+            "\"Finished compost, on the garden beds.\""
+          ]
+        },
+        {
+          "t": "The goats are calling. Milk them in the barn.",
+          "show": {
+            "flag": "stoveLit"
+          },
+          "done": {
+            "marked": "milkedAt"
+          },
+          "why": "Their udders are full and aching. Milk is food, every single day.",
+          "where": "river",
+          "nudge": [
+            "\"All that ditch water is going somewhere.\"",
+            "\"Follow it down past the headgate.\""
+          ]
+        },
+        {
+          "t": "Keep the milk cold, in the dairy.",
+          "show": {
+            "marked": "milkedAt"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "milkChilling"
+              },
+              {
+                "flag": "th2"
+              }
+            ]
+          },
+          "why": "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet.",
+          "where": "orchard",
+          "nudge": [
+            "\"Who else is watching that fruit ripen?\"",
+            "\"Pick the orchard as it ripens.\""
           ]
         },
         {
@@ -8045,10 +8136,11 @@
           "done": {
             "flag": "th3"
           },
-          "where": "compost",
+          "why": "The garden feeds the cellar, and the compost feeds the garden. Everything in the year starts there.",
+          "where": "range",
           "nudge": [
-            "\"Feed the land first. What does land eat?\"",
-            "\"The compost yard. Uphill of the garden.\""
+            "\"Before you pick up a bow, read what they carved.\"",
+            "\"The range, past the north field. The board first.\""
           ]
         },
         {
@@ -8059,10 +8151,11 @@
           "done": {
             "flag": "th4"
           },
-          "where": "compost",
+          "why": "Finished compost for the beds, and something of theirs buried in it.",
+          "where": "build",
           "nudge": [
-            "\"Something of theirs, waiting inside something finished.\"",
-            "\"The old heap in the compost yard. Bring a bucket.\""
+            "\"Cold is coming. What keeps it out?\"",
+            "\"Walls at the build site, and dry wood in.\""
           ]
         },
         {
@@ -8073,10 +8166,11 @@
           "done": {
             "flag": "th5"
           },
-          "where": "garden",
+          "why": "What goes in the ground now is what fills the cellar by First Frost.",
+          "where": "cellar",
           "nudge": [
-            "\"Hungry beds. You've got something dark and crumbly.\"",
-            "\"Finished compost, on the garden beds.\""
+            "\"Where the light doesn't go.\"",
+            "\"A candle, and the back of the cellar.\""
           ]
         },
         {
@@ -8087,11 +8181,7 @@
           "done": {
             "flag": "th6"
           },
-          "where": "river",
-          "nudge": [
-            "\"All that ditch water is going somewhere.\"",
-            "\"Follow it down past the headgate.\""
-          ]
+          "why": "Water for the whole year runs through the river."
         },
         {
           "t": "\"Fruit is coming on the old trees. The rest isn't only yours.\"",
@@ -8101,11 +8191,7 @@
           "done": {
             "flag": "th7"
           },
-          "where": "orchard",
-          "nudge": [
-            "\"Who else is watching that fruit ripen?\"",
-            "\"Pick the orchard as it ripens.\""
-          ]
+          "why": "Fruit dried now is sweetness all winter."
         },
         {
           "t": "\"Learn the bow. Read the board first.\"",
@@ -8115,11 +8201,7 @@
           "done": {
             "flag": "th8"
           },
-          "where": "range",
-          "nudge": [
-            "\"Before you pick up a bow, read what they carved.\"",
-            "\"The range, past the north field. The board first.\""
-          ]
+          "why": "The deer want the apples too. And winter wants meat."
         },
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
@@ -8129,11 +8211,7 @@
           "done": {
             "flag": "th9"
           },
-          "where": "build",
-          "nudge": [
-            "\"Cold is coming. What keeps it out?\"",
-            "\"Walls at the build site, and dry wood in.\""
-          ]
+          "why": "First Frost is coming. Shelter and dry wood before it."
         },
         {
           "t": "\"When you're ready, light a candle and go to the back of the cellar.\"",
@@ -8143,11 +8221,7 @@
           "done": {
             "flag": "deepOpen"
           },
-          "where": "cellar",
-          "nudge": [
-            "\"Where the light doesn't go.\"",
-            "\"A candle, and the back of the cellar.\""
-          ]
+          "why": "The year is nearly learned. The last door is under the house."
         }
       ]
     },

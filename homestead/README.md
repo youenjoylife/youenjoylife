@@ -80,9 +80,9 @@ Engine: `puzzleTick`, `focusPuzzle`, conditions `pz`, `pzDone`, `focus`, effect 
 
 ## The Thread: what to do next
 
-The family left a trail for whoever came next (`tools/content-generator/thread.py`). Each lesson you finish turns up a short note in one of their hands, pointing at the next place. It's a clue, not an instruction, and a little eerie, as if they knew what you'd need and in what order:
-1. Milk the goats. The note says warm milk turns and the spring never stops: go to the dairy.
-2. Chill the milk. "Feed the land first": the compost yard.
+The family left a trail for whoever came next (`tools/content-generator/thread.py`). Each lesson you finish turns up a short note in one of their hands, pointing at the next place. It's a clue, not an instruction, and a little eerie, as if they knew what you'd need and in what order. The Thread starts at the gate: the opening steps (open the gate, find out why the house is cold, make fire, carry it to the stove, milk, chill the milk) come before the first note. Each step has a one-line why, tied to the year's one goal: be warm, watered and fed by First Frost. When a step is done, the story prints "Next: ..." with its why, and the line under the scene always shows the current step. Side mysteries don't open until the stove is lit, and while a Thread step is current they arrive as "something else catches your eye", not as the thing on your mind.
+1. Milk the goats. The note says warm milk thickens by tomorrow and the dairy trough runs cold: go to the dairy.
+2. Chill the milk. "Start with the compost": the compost yard.
 3. Build the pile. Dig in the old finished heap: the cellar key.
 4. Open the cellar. The beds come first: the garden.
 5. Feed the beds. Follow the water down: the river.

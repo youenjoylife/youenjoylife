@@ -299,7 +299,7 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
-  const fpz = G.S.ended ? null : focusPuzzle(); $('#hover').dataset.mind = fpz ? 'On your mind: ' + fill(fpz.title) : '';
+  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); $('#hover').dataset.mind = tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : fpz ? 'On your mind: ' + fill(fpz.title) : '';
   const qb = $('#b-quest'); if (qb) qb.classList.toggle('fresh', !!G.ui.threadFresh);
   const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
@@ -861,9 +861,10 @@ function renderOverlay() {
     let hero = ask ? `<section class="season-ask"><div class="eyebrow">${esc(phaseIndex() === phases().length - 1 ? 'First frost' : phaseName())} asks</div><p>${fill(ask)}</p></section>` : '';
     if (thread) {
       const steps = thread.steps.filter((st) => test(st.show));
-      const cur = steps.filter((st) => !test(st.done)).pop() || steps[steps.length - 1];
-      hero += `<section class="thread-card"><div class="eyebrow">The thread they left</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
-        <p class="dim">${test(thread.done) ? fill(thread.doneText) : (threadWaiting() ? `You did what it asked. Something else is waiting, back in the ${esc(threadWaiting())}.` : 'The newest note they left. Where does it point?')}</p>
+      const tn = threadNow(); const cur = tn ? tn.step : steps[steps.length - 1];
+      hero += `<section class="thread-card"><div class="eyebrow">Next</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
+        <p class="dim">${test(thread.done) ? fill(thread.doneText) : tn && tn.step.why ? fill(tn.step.why) : (threadWaiting() ? `You did what it asked. Something else is waiting, back in the ${esc(threadWaiting())}.` : 'The newest note they left. Where does it point?')}</p>
+        <p class="dim small">${fill(thread.text)}</p>
         ${steps.length > 1 ? `<details class="thread-past"><summary>Earlier notes (${steps.length - 1})</summary><ul>${steps.filter((st) => st !== cur).map((st) => `<li>✓ ${fill(st.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
     } else {
       const first = open[0];
@@ -878,9 +879,9 @@ function renderOverlay() {
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     const frost = G.S.ended || phaseIndex() >= phases().length - 1 || G.S.flags.frostCame;
     const head = frost ? 'First frost. The year has answered; what you chose is what you have.' : `${phaseName()}. Choices you make here echo all the way to First Frost.`;
-    const year = `${hero}${rest.length ? `<h3>Also on the homestead</h3><ol class="quest">${rest.map(item).join('')}</ol>` : ''}${done.length ? `<h3>Done</h3><ol class="quest">${done.map(item).join('')}</ol>` : ''}`;
+    const year = `${rest.length ? `<h3>Also on the homestead</h3><ol class="quest">${rest.map(item).join('')}</ol>` : ''}${done.length ? `<h3>Done</h3><ol class="quest">${done.map(item).join('')}</ol>` : ''}`;
     const shown = G.S.ended ? '' : mind;
-    ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(head)}</p>${shown}
+    ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(head)}</p>${hero}${shown}
       ${shown ? (year.trim() ? `<details class="quest-more"><summary>The whole year</summary>${year}</details>` : '') : year}
       <div class="row"><button class="big" data-close>Close</button></div></div>`;
   } else if (o.kind === 'log') {

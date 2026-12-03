@@ -730,11 +730,11 @@ function puzzleTick() {
   for (const p of puzzleList()) if (!S.pz[p.id] && p.opens && test(p.done) && test(p.opens)) S.pz[p.id] = 'done'; // already solved along the way
   // a steady few: one opens at a time, a little apart, and only where you can get to; never more than the cap at once
   const busy = openPuzzles().length;
-  if (busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) {
+  if (S.flags.stoveLit && busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) { // the first night is for fire; side mysteries wait
     const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
     if (next) {
       S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
-      if (!S.focus) { S.focus = next.id; say(`<span class="calling">On your mind now: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
+      if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'Something else catches your eye, for when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
       else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
     }
   }
@@ -748,6 +748,20 @@ function puzzleTick() {
   }
   if (fp && !pzWaiting(fp)) delete ticks[fp.id + ':waitfree'];
   if (!S.focus && openPuzzles().length) { const f = openPuzzles().find((p) => !pzWaiting(p)) || openPuzzles()[0]; S.focus = f.id; say(`<span class="calling">Your mind turns to <b>${fill(f.title)}</b>.</span>`); }
+}
+// the Thread: the family's trail, one step at a time, with why it matters
+function threadNow() {
+  const q = G.S && (cfg().quests || []).find((x) => x.tag === 'thread'); if (!q || test(q.done)) return null;
+  const i = (q.steps || []).findIndex((st) => test(st.show) && !test(st.done));
+  return i < 0 ? null : { i, step: q.steps[i] };
+}
+function threadTick() {
+  const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
+  if (S.threadAt !== undefined && at !== S.threadAt && tn) {
+    say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
+    G.ui.threadFresh = true;
+  }
+  S.threadAt = at;
 }
 // what the puzzle on your mind is waiting on next, in a few words
 function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) => test(x.show) && !test(x.done)); return st ? fill(st.t) : ''; }
@@ -771,6 +785,7 @@ function finish() {
   G.seasonTurned = !!(G.S && G.S.season !== season0);
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }

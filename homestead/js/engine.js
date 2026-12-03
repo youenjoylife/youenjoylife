@@ -43,12 +43,17 @@ const cfg = () => G.C.config;
    When a year ends, what you did and believed is written down. Next year, it's waiting
    on the hill for you, in someone else's handwriting that turns out to be your own. */
 function pastYears() { try { return JSON.parse(localStorage.getItem('homestead_years') || '[]'); } catch (e) { return []; } }
+// how a store reads in words, against what winter needs (config.win.meters)
+function storeWord(k) {
+  const need = ((cfg().win || {}).meters || {})[k] || 5, v = (G.S.meters || {})[k] || 0;
+  return v >= need ? 'enough for winter' : v >= need / 2 ? 'filling, not enough yet' : 'thin';
+}
 /* Late summer: the household counts what's put by, so the frost never comes as a surprise. */
 function storesCheck() {
   const w = (cfg().win || {}).meters || {}, S = G.S;
   const short = Object.entries(w).filter(([k, need]) => (S.meters[k] || 0) < need).sort((a, b) => (S.meters[a[0]] - a[1]) - (S.meters[b[0]] - b[1]));
   const words = { food: 'The cellar shelves look thin for a long winter.', water: 'There isn\'t enough water put by. The cistern and the spring box, maybe.', warmth: 'The woodpile won\'t carry you to spring. Walls, wood, a winter fire.' };
-  if (!short.length && S.flags.winterFireLaid) { say('{Friend} walks the place with you at dusk, counting under their breath, and then just smiles. "We\'re going to make it."'); return; }
+  if (!short.length && S.flags.winterFireLaid) { say('{Friend} walks the place with you at dusk, counting quietly, and then just smiles. "We\'re going to make it."'); return; }
   const lines = short.map(([k]) => words[k]).filter(Boolean);
   if (!S.flags.winterFireLaid) lines.push('And there\'s no winter fire laid in the cookstove yet.');
   say(`<span class="warn">{Friend} stands in the cellar doorway at dusk, counting. "${lines.join(' ')}"</span> <span class="dim">(The frost will come when the house is ready for it.)</span>`);
@@ -140,7 +145,7 @@ function give(id) {
   if (has(id) && !item(id).stack) return true;
   const need = item(id).size || 1;
   if (slotsUsed() + need > cfg().inventorySlots) {
-    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry.</span>`);
+    say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
     return false;
   }
   G.S.inv.push(id);
@@ -202,7 +207,8 @@ function fill(t) {
     .replace(/\{friend\}/g, G.S.friend || 'your friend')
     .replace(/\{Friend\}/g, G.S.friend || 'Your friend')
     .replace(/\{phase\}/g, phaseName())
-    .replace(/\{(food|water|warmth|spirit)\}/g, (m, k) => G.S.meters[k]);
+    .replace(/\{(food|water|warmth|spirit)\}/g, (m, k) => G.S.meters[k])
+    .replace(/\{(food|water|warmth)word\}/g, (m, k) => storeWord(k));
 }
 function say(t) { if (t) G.out.push(fill(t)); }
 
@@ -290,7 +296,7 @@ function apply(k, v) {
     case 'take': arr(v).forEach(drop); break;
     case 'swap': drop(v[0]); give(v[1]); break;
     case 'swapIf': if (has(v[0])) { drop(v[0]); give(v[1]); } break;
-    case 'set': arr(v).forEach((f) => { const was = S.flags[f]; S.flags[f] = true; if (!was && FIRST_SET[f]) Object.entries(FIRST_SET[f]).forEach(([m, d]) => meter(m, d)); }); break;
+    case 'set': arr(v).forEach((f) => { const was = S.flags[f]; S.flags[f] = true; if (!was) (S.recentSet = S.recentSet || {})[f] = S.counts.steps || 0; if (!was && FIRST_SET[f]) Object.entries(FIRST_SET[f]).forEach(([m, d]) => meter(m, d)); }); break;
     case 'unset': arr(v).forEach((f) => { delete S.flags[f]; }); break;
     case 'inc': arr(v).forEach((n) => { S.counts[n] = (S.counts[n] || 0) + 1; }); break;
     case 'reset': arr(v).forEach((n) => { S.counts[n] = 0; }); break;
@@ -327,7 +333,7 @@ function apply(k, v) {
     case 'ripple': addRipple(v); break;
     case 'rules': fire(v); break;
     case 'storesCheck': storesCheck(); break;
-    case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); break;
+    case 'believe': (G.S.beliefs = G.S.beliefs || []).push(Object.assign({ phase: phaseName() }, v)); if (!G.out.some((t) => t.replace(/<[^>]+>/g, '').replace(/[.…\s]/g, ''))) say(`<span class="dim">You keep that answer. It goes in with the others.</span>`); break; // an answer is never met with only silence
     case 'dayOne': G.S.tick = 0; say('<span class="phase">Day one.</span> <span class="dim">The season starts now. The frost comes when it comes.</span>'); break; // the season clock starts at the first dawn
     case 'vision': if ((!navigator.webdriver || window.HG_VISIONS) && (cfg().visions || {})[v]) { (G.S.visions = G.S.visions || {})[v] = true; G.ui.overlay = { kind: 'vision', id: v, step: 0 }; } break;
     case 'pause': if (!G.S.flags['pause_' + v] && (!navigator.webdriver || window.HG_VISIONS)) { G.S.flags['pause_' + v] = true; G.ui.overlay = { kind: 'pause', id: v }; } break;
@@ -352,8 +358,7 @@ function meter(m, d) {
   if (!def) return console.warn('Unknown meter', m);
   const before = G.S.meters[m];
   G.S.meters[m] = Math.max(0, Math.min(def.max, before + d));
-  const real = G.S.meters[m] - before;
-  if (real) say(`<span class="${real > 0 ? 'up' : 'down'}">${real > 0 ? '+' : ''}${real} ${def.label}</span>`);
+  // no "+1 Food" lines: the meters are kept quietly (they still gate First Frost); the world says how you're doing
 }
 function learn(id) {
   if (G.S.skills.includes(id)) return;
@@ -427,7 +432,7 @@ function innerVerb(verb, h) {
     say(act >= 4 ? `You listen to ${the}, and it is listening back.` : act >= 3 ? `You listen to ${the}. Under the ordinary sounds, something slow and patient, like breathing.` : `You listen. Wind, birds, the tick of your own heart.`);
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
-    say(act >= 4 ? `You stay with ${the} until there's no line between you and it. Time does something soft.` : `You stay with ${the} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
+    say(act >= 4 ? `You stay with ${the} until there's no line between the two of you. Time does something soft.` : `You stay with ${the} a while, and just watch. Nothing happens. Then small things do: a beetle, a shift of light, your own breath slowing.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
     say(`You loosen your grip on how ${the} should be. It doesn't change. You do, a little.`);
@@ -437,11 +442,31 @@ function innerVerb(verb, h) {
     if (first) evolve(0.5);
   }
 }
+const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself' };
+function actPlace(verb) {
+  if (!['listen', 'stay'].includes(verb) || !G.S) return;
+  G.paceTick = true; begin();
+  const r = room(); const name = plainName(r.name).replace(/^The /, '').toLowerCase();
+  if (!(r[verb] && fire(r[verb]))) {
+    const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : ['room'])).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound));
+    const heard = amb.map((a) => PLACE_SOUND[a]).filter(Boolean);
+    const night = phaseIndex() <= 3 && (G.S.tick % 1) > 0.6;
+    if (verb === 'listen') say(`You stand still in the ${name} and listen. ${heard.length ? cap1(heard.slice(0, 3).join(', ')) + '.' : 'Quiet.'}${night ? ' Crickets, once the light goes.' : ''}`);
+    else {
+      const things = hotspots(r).filter((h) => h.id !== PILE_ID && !(cfg().people || []).includes(h.id));
+      const h = things.length ? things[Math.floor(G.S.tick * 7) % things.length] : null;
+      say(`You stay a while in the ${name} and let it be what it is.${h ? ` Your eye settles on ${ref(h.name)}.` : ''} Small things move. Your breath slows.`);
+      advance(0.25);
+    }
+  }
+  finish();
+}
+function cap1(t) { return t ? t[0].toUpperCase() + t.slice(1) : t; }
 function releaseItem(id) {
   const it = item(id);
-  if (it.keep) { say(`You try to let go of the ${it.name.toLowerCase()}. Your hand opens, and it stays, lighter somehow. Not this. Not yet.`); return; }
+  if (it.keep) { say(`You try to let go of ${ref(it.name)}. Your hand opens, and it stays, lighter somehow. Not this. Not yet.`); return; }
   drop(id);
-  say(`You open your hand and let the ${it.name.toLowerCase()} go. It returns to where it came from. One less thing to carry.`);
+  say(`You open your hand and let ${ref(it.name)} go. It returns to where it came from. One less thing to carry.`);
   meter('spirit', 1); evolve(1);
 }
 
@@ -471,7 +496,7 @@ function roomFor(effects) {
     if (e.swap && has(e.swap[0])) need += sz(e.swap[1]) - sz(e.swap[0]);
   }
   if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
-  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: choose Take, then tap something you carry.</span>`);
+  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
   return false;
 }
 function runAll(rules) {
@@ -503,7 +528,38 @@ function paced(r, list) {
   if (!rev[r.id]) {
     rev[r.id] = paceOrder(r, list.filter((h) => !h.if)).slice(0, PACE_START).map((h) => h.id);
   }
-  return list.filter((h) => h.if || rev[r.id].includes(h.id));
+  return list.filter((h) => h.if || rev[r.id].includes(h.id) || (neededNow(h) && revealNeeded(rev[r.id], r.id, h)));
+}
+// A hotspot is needed now when one of its rules, true right now, either belongs to an open puzzle,
+// sets a flag an open puzzle or the Thread is waiting on, or answers something that just happened
+// (a flag set in the last few actions: a failed try that points at the stake). Then it shows, glowing.
+function wantedFlags() {
+  const S = G.S; const key = (S.counts.steps || 0) + ':' + Object.keys(S.flags).length;
+  if (G._wf && G._wf.key === key) return G._wf.set;
+  const set = new Set(); const grab = (c) => JSON.stringify(c || {}).replace(/"flag":\s*"(\w+)"/g, (m, f) => { set.add(f); return m; });
+  openPuzzles().forEach((p) => (p.steps || []).filter((st) => !test(st.done)).forEach((st) => grab(st.done)));
+  const tn = typeof threadNow === 'function' ? threadNow() : null; if (tn) grab(tn.step.done);
+  G._wf = { key, set }; return set;
+}
+function neededNow(h) {
+  const S = G.S; const want = wantedFlags(); const now = S.counts.steps || 0; const recent = S.recentSet || {};
+  for (const rules of Object.values(h.actions || {})) {
+    for (const ru of arr(rules)) {
+      if (!ru || typeof ru !== 'object' || !ru.if || !ru.do) continue;
+      if (ru.with && ru.with !== '*' && !has(ru.with)) continue;
+      const ifs = JSON.stringify(ru.if), dos = JSON.stringify(ru.do);
+      const sets = []; dos.replace(/"set":\s*(\[[^\]]*\]|"\w+")/g, (m, v) => { sets.push(...JSON.parse(v.startsWith('[') ? v : '[' + v + ']')); return m; });
+      const forPuzzle = /"(pz|focus)":\s*"(\w+)"/.test(ifs) && openPuzzles().some((p) => ifs.includes('"' + p.id + '"'));
+      const forStep = sets.some((f) => want.has(f));
+      const answers = Object.entries(recent).some(([f, at]) => now - at <= 3 && ifs.includes('"flag":"' + f + '"'));
+      if ((forPuzzle || forStep || answers) && test(ru.if)) return true;
+    }
+  }
+  return false;
+}
+function revealNeeded(rev, rid, h) {
+  if (!rev.includes(h.id)) { rev.push(h.id); const fr = (G.S.fresh = G.S.fresh || {}); fr[rid] = (fr[rid] || []).concat([h.id]); }
+  return true;
 }
 // what's useful first: the place's own first things, then what you can take or work with, then scenery
 function paceOrder(r, list) {
@@ -527,11 +583,12 @@ function noticeMore() {
 /* Where a newly noticed thing is, said the way you'd point it out: next to something you can
    already see, or, if nothing is near, by where it sits in the scene. */
 const INDOOR = ['kitchen', 'frontroom', 'amiya', 'bedroom', 'pantry', 'cellar', 'dairy', 'craft', 'herbs', 'calendar', 'apartment', 'barn', 'butchery', 'icebox', 'underhill'];
+const NOT_LANDMARK = ['wendall', 'berry', 'jeda', 'oli', 'trevor', 'emma', 'cat', 'goats', 'heron', 'ducks', 'crows', 'deer', 'hens', 'bigu'];
 function whereIs(h, visible, r = room()) {
   const [x, y, w, hh] = h.rect; const cx = x + w / 2, cy = y + hh / 2;
   let best = null, bd = Infinity;
   visible.forEach((o) => {
-    if (o.id === h.id || !o.rect) return;
+    if (o.id === h.id || !o.rect || (cfg().people || []).includes(o.id) || NOT_LANDMARK.includes(o.id)) return;
     const [ox, oy, ow, oh] = o.rect;
     if (ow * oh > 1536 * 1024 * 0.3) return; // a whole sky or field is no landmark
     const dx = Math.max(ox - (x + w), x - (ox + ow), 0), dy = Math.max(oy - (y + hh), y - (oy + oh), 0);
@@ -575,7 +632,7 @@ function setDown(id) {
   drop(id);
   const d = (G.S.dropped = G.S.dropped || {});
   (d[G.S.room] = d[G.S.room] || []).push(id);
-  say(`You set the ${item(id).name.toLowerCase()} down here. It'll be waiting in the pile.`);
+  say(`You set ${ref(item(id).name)} down here. It'll be waiting in the pile.`);
 }
 function pickUp(id) {
   const list = pileItems();
@@ -635,7 +692,7 @@ function ref(n) {
   if (G.S && G.S.friend && n.startsWith(G.S.friend)) return n;
   if (/^(Every|Your|My|Our|Their|His|Her)\b/.test(n)) return n.toLowerCase();
   if (/^The /.test(n)) return 'the ' + n.slice(4);
-  if (/^(Inside|Juniper|Bramble|Bigu|Delia|Hal|Yoshua|Aja|Amiya)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
+  if (/^(Inside|Juniper|Bramble|Bigu|Delia|Hal|Yoshua|Aja|Amiya|Wendall|Berry|Jeda|Oli|Trevor|Emma|Walt|Lena|Ruth|Mara)\b/.test(n) || /^[A-Z][a-z]+'s /.test(n)) return n;
   return 'the ' + n.toLowerCase();
 }
 function refIn(t, key, n) {
@@ -752,7 +809,7 @@ function puzzleTick() {
       S.counts.solved = (S.counts.solved || 0) + 1;
       say(`<span class="solved">✦ ${fill(p.title)}</span>${p.doneText ? ' <span class="dim">' + fill(p.doneText) + '</span>' : ''}`);
       evolve(1, true); if (typeof sfx === 'function') sfx('skill');
-    } else if (p.fades && test(p.fades)) {
+    } else if (p.fades && test(p.fades) && (S.tick || 0) - ((S.pzOpenedAt || {})[p.id] ?? -99) >= 10) { // at least ten days to try
       S.pz[p.id] = 'faded'; if (S.focus === p.id) S.focus = null;
       say(`<span class="dim">${fill(p.fadeText || 'The year has moved on from ' + p.title.toLowerCase() + '. It goes back to being the land.')}</span>`);
     }
@@ -762,8 +819,11 @@ function puzzleTick() {
   const busy = openPuzzles().length;
   if (S.flags.stoveLit && busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) { // the first night is for fire; side mysteries wait
     const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
+    // (a puzzle whose season has already passed never opens; one that opens gets at least ten days before it can fade)
     if (next) {
       S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
+      (S.pzOpenedAt = S.pzOpenedAt || {})[next.id] = S.tick || 0;
+      (next.steps || []).forEach((st, i) => { if (test(st.done)) ticks[next.id + ':' + i] = 1; }); // already done before it opened: no stray tick later
       if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'Something else catches your eye, for when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
       else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
     }
@@ -897,8 +957,7 @@ function actItem(id) {
     if (!make(id)) say(dflt('make', it.name));
   } else if (verb === 'take') {
     // Taking something you already carry asks first, so nothing vanishes by accident.
-    if (G.ui.confirmDrop === id) { G.ui.confirmDrop = null; setDown(id); }
-    else { G.ui.confirmDrop = id; say(`You're already carrying ${ref(it.name)}. <span class="dim">Tap it again with Take to set it down here.</span>`); }
+    G.ui.confirmDrop = null; setDown(id);
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) say(dflt(verb, it.name));
@@ -1033,7 +1092,8 @@ function setFriendName(name) {
 function evaluateEnd() {
   const w = cfg().win;
   const S = G.S;
-  const checks = Object.entries(w.meters).map(([m, n]) => ({ label: `${cfg().meters[m].label}: ${S.meters[m]} of ${n}`, ok: S.meters[m] >= n }));
+  const STORE = { food: 'The cellar', water: 'Water put by', warmth: 'Wood and walls' };
+  const checks = Object.entries(w.meters).map(([m, n]) => ({ label: `${STORE[m] || cfg().meters[m].label}: ${storeWord(m)}`, ok: S.meters[m] >= n }));
   (w.flags || []).forEach((f) => checks.push({ label: (w.flagLabels || {})[f] || f, ok: !!S.flags[f] }));
   if (w.friend) checks.push({ label: 'Your best friend beside you', ok: !!S.friend });
   const won = checks.every((c) => c.ok);

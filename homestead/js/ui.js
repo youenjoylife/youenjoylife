@@ -484,6 +484,7 @@ function sceneTap(e, hsId) {
   closeRing();
   TAP.t = now; TAP.x = e.clientX; TAP.y = e.clientY; TAP.id = hsId;
   if (hsId && !wasOpen) TAP.timer = setTimeout(() => { TAP.t = 0; actHotspot(hsId); }, DOUBLE_MS - 40);
+  else if (!hsId && !wasOpen && ['listen', 'stay'].includes(G.ui.verb) && !G.ui.sel) TAP.timer = setTimeout(() => { TAP.t = 0; actPlace(G.ui.verb); }, DOUBLE_MS - 40); // the whole place
 }
 // Markers light up (with names) for a few seconds, then fade to faint rings.
 let LIT_T = null;

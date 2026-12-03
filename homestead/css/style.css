@@ -824,3 +824,6 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .mind-card .small { font-size: 13px; margin-top: 10px; }
 .solved { color: var(--ochre); font-weight: 600; letter-spacing: .02em; }
 .calling { font-style: italic; }
+
+/* the meters are kept quietly in the state; the player reads the world, not numbers */
+#meters, #hudmeters, #game.immersive #hudmeters { display: none !important; }

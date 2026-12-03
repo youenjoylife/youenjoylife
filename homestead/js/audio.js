@@ -757,6 +757,7 @@ function rattle(t, out, shakes = 2) {
   for (let i = 0; i < shakes; i++) playBuf(variant('rattle', 4, () => grainsBuf(0.15, [{ t0: 0, spread: 0.06, n: 45, f: [2800, 7500], tau: [0.0003, 0.0008], amp: 1 }])), t + i * 0.16, out, { hp: 2000, gain: 0.35 });
 }
 function slosh(t, out, g = 0.4) {
+  if (smp('splash', t, out, { gain: g * 0.6, rate: rnd(0.75, 0.9), lp: 2600, dur: 0.6, quiet: true })) return;
   const ctx = SND.ctx; const s = ctx.createBufferSource(); s.buffer = noiseBuf('brown'); s.loop = true;
   const bf = ctx.createBiquadFilter(); bf.type = 'bandpass'; bf.Q.value = 2.5; bf.frequency.setValueAtTime(320, t);
   bf.frequency.linearRampToValueAtTime(rnd(650, 900), t + 0.18); bf.frequency.linearRampToValueAtTime(rnd(300, 420), t + 0.45);
@@ -781,6 +782,7 @@ function fireCatch(t, out, big = 1) {
   crackleBits(t + 0.2, out, Math.round(26 * big), 2.6, 0.5, true);
 }
 function matchStrike(t, out) {
+  if (smp('match', t, out, { gain: 0.5 })) return;
   playBuf(variant('match', 3, () => grainsBuf(0.12, [{ t0: 0, spread: 0.1, n: 90, f: [1500, 6000], tau: [0.0002, 0.0006], amp: 1, even: true }])), t, out, { hp: 1200, gain: 0.5 });
   nz(t + 0.08, out, { col: 'brown', dur: 0.6, a: 0.02, peak: 0.3, lp: 1400, f: 900, f2: 300, q: 0.6 });  // the flare
   nz(t + 0.08, out, { col: 'white', dur: 0.4, a: 0.01, peak: 0.05, hp: 4000 });
@@ -797,6 +799,7 @@ function drillStroke(t, out, heat = 0) {
   if (heat > 0.65) nz(t + 0.05, out, { col: 'white', dur: 0.2, a: 0.05, peak: 0.03 * heat, hp: 5000 });  // smoke hissing off the dust
 }
 function breath(t, out, dur = 1.2, g = 0.18) {
+  if (smp('blow', t, out, { gain: g * 2.4, rate: rnd(0.8, 0.95), lp: 2500, quiet: true })) return;
   nz(t, out, { col: 'pink', dur, a: dur * 0.4, peak: g, f: 520, q: 0.8, lp: 1600, lin: true });
 }
 function emberToFlame(t, out) {
@@ -911,6 +914,7 @@ function squish(t, out, n = 3) {
   }
 }
 function grind(t, out, turns = 2) {
+  if (smp('grind', t, out, { gain: 0.55, dur: turns * 0.85 + 0.3, lp: 7000 })) return;   // stone on stone, the handle going round
   for (let i = 0; i < turns; i++) {
     const tt = t + i * 0.85;
     nz(tt, out, { col: 'brown', dur: 0.7, a: 0.2, peak: 0.35, f: 260, q: 1.5, lin: true });                     // stone on stone
@@ -935,10 +939,11 @@ function hammer(t, out, n = 3) {
   for (let i = 0; i < n; i++) { const tt = t + i * rnd(0.42, 0.5); strike(tt, out, 'metal', { gain: 0.12, scale: rnd(0.8, 0.95), decay: 0.4, click: 1 }); strike(tt, out, 'wood', { gain: 0.35, scale: 0.85 }); }
 }
 function knifeBoard(t, out, n = 5) { if (smpTakes('knife')) { for (let i = 0; i < n; i++) smp('knife', t + i * rnd(0.2, 0.26), out, { gain: 0.4, quiet: i > 0 }); return; } for (let i = 0; i < n; i++) { const tt = t + i * rnd(0.2, 0.26); strike(tt, out, 'wood', { gain: 0.3, scale: rnd(1.3, 1.6), click: 0.8, clickF: 3000 }); nz(tt - 0.03, out, { col: 'white', dur: 0.03, a: 0.01, peak: 0.04, hp: 4000 }); } }
-function sweep(t, out, n = 3) { for (let i = 0; i < n; i++) nz(t + i * 0.5, out, { col: 'pink', dur: 0.3, a: 0.12, peak: 0.22, f: rnd(2500, 3500), q: 0.6, lin: true }); }
+function sweep(t, out, n = 3) { if (smpTakes('sweep')) { for (let i = 0; i < n; i++) smp('sweep', t + i * rnd(0.45, 0.55), out, { gain: 0.45, quiet: i > 0 }); return; } for (let i = 0; i < n; i++) nz(t + i * 0.5, out, { col: 'pink', dur: 0.3, a: 0.12, peak: 0.22, f: rnd(2500, 3500), q: 0.6, lin: true }); }
 function churn(t, out, n = 4) { for (let i = 0; i < n; i++) { const tt = t + i * 0.55; if (!smp('wood_light', tt, out, { gain: 0.3, rate: 0.75, quiet: true })) strike(tt, out, 'hollow', { gain: 0.25, scale: 0.8 }); slosh(tt + 0.05, out, 0.3); } }
 function boil(t, out) { if (smp('loop_boil', t, out, { loop: true, dur: 2.6, fade: 0.5, gain: 0.35, lp: 4000 })) return; playBuf(variant('boil', 2, () => bubblesBuf(2.5, 120, [180, 900], { tauMul: 1.5 })), t, out, { gain: 0.16, lp: 2500 }); nz(t, out, { col: 'pink', dur: 2.2, a: 0.4, peak: 0.03, hp: 3000, lin: true }); }
 function radioStatic(t, out) {
+  if (smp('radio', t, out, { gain: 0.38, dur: 1.7, hp: 300 })) return;
   nz(t, out, { col: 'white', dur: 1.6, a: 0.05, peak: 0.12, f: 1800, q: 0.6, lin: true });
   crackleBits(t, out, 10, 1.5, 0.2);
   const ctx = SND.ctx; const o = ctx.createOscillator(); o.frequency.setValueAtTime(rnd(1200, 2400), t + 0.2); o.frequency.exponentialRampToValueAtTime(rnd(300, 700), t + 1.4);
@@ -957,18 +962,26 @@ function lockKey(t, out) {
   strike(t + 0.42, out, 'iron', { gain: 0.08, scale: 2.5, decay: 0.2, click: 0.5 });
 }
 function bite(t, out) {
+  if (smp('bite', t, out, { gain: 0.5, quiet: true })) return;
   playBuf(variant('crunch', 3, () => grainsBuf(0.18, [{ t0: 0, spread: 0.06, n: 80, f: [1500, 5000], tau: [0.0004, 0.0012], amp: 1 }])), t, out, { gain: 0.35 });
   nz(t + 0.02, out, { col: 'brown', dur: 0.12, a: 0.01, peak: 0.2, f: 600, q: 1.5 });
 }
 function doughWork(t, out, tear = false) {
   if (!tear && smp('mud', t + 0.5, out, { gain: 0.2, lp: 1500, rate: 0.8, quiet: true })) { nz(t, out, { col: 'pink', dur: 0.5, a: 0.3, peak: 0.08, lp: 900, lin: true }); return; }
+  if (tear && smp('tear', t, out, { gain: 0.4, rate: rnd(0.75, 0.9), lp: 4000 })) return;
   if (tear) { playBuf(variant('tear', 3, () => grainsBuf(0.25, [{ t0: 0, spread: 0.22, n: 100, f: [900, 4500], tau: [0.0005, 0.0015], amp: 1, even: true, shape: (u) => u }])), t, out, { gain: 0.35 }); return; }
   nz(t, out, { col: 'pink', dur: 0.5, a: 0.3, peak: 0.1, lp: 900, lin: true });           // the slow stretch
   nz(t + 0.55, out, { col: 'brown', dur: 0.12, a: 0.01, peak: 0.3, f: 380, q: 2 });       // folded down
   bubbleBits(t + 0.57, out, 2, 0.05);
 }
 
-/* ---------- animals: a buzzing source through the shape of a throat ---------- */
+/* ---------- animals: recorded calls (music/sfx), a buzzing source through the shape of a throat as the fallback ----------
+   amb: called by an ambience bed, where a recording that isn't decoded yet just waits its turn rather than
+   falling back to the synthesized voice. */
+function call(key, t, out, gain, amb, o = {}) {
+  if (smp(key, t, out, Object.assign({ gain, rate: rnd(0.95, 1.05), quiet: !!amb }, o))) return true;
+  return !!(amb && SMP.index);
+}
 function throat(t, out, o) {
   const ctx = SND.ctx; const dur = o.dur;
   const osc = ctx.createOscillator(); osc.type = 'sawtooth';
@@ -982,16 +995,18 @@ function throat(t, out, o) {
   for (const [f, q, g] of o.formants) { const bf = ctx.createBiquadFilter(); bf.type = 'bandpass'; bf.frequency.value = f * rnd(0.95, 1.05); bf.Q.value = q; const gg = ctx.createGain(); gg.gain.value = g; src.connect(bf); bf.connect(gg); gg.connect(mix); }
   osc.start(t); osc.stop(t + dur + 0.05);
 }
-function goat(t, out, g = 1) { throat(t, out, { f0: rnd(280, 380), dur: rnd(0.7, 1.1), start: 1.1, end: 0.82, trem: rnd(14, 19), tremDepth: 0.65, peak: 0.28 * g, rough: 0.15, formants: [[620, 7, 1], [1750, 9, 0.6], [2650, 11, 0.3]] }); }
-function crow(t, out, g = 1) { const n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) throat(t + i * rnd(0.42, 0.55), out, { f0: rnd(430, 560), dur: rnd(0.28, 0.38), start: 1.05, end: 0.8, peak: 0.22 * g, rough: 0.6, a: 0.02, formants: [[950, 5, 1], [1350, 6, 0.8], [2500, 7, 0.35]] }); }
-function duck(t, out, g = 1) { const n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) throat(t + i * rnd(0.2, 0.28), out, { f0: rnd(220, 280) * (1 - i * 0.04), dur: rnd(0.14, 0.22), start: 1.2, end: 0.75, peak: 0.25 * g * (1 - i * 0.12), rough: 0.25, a: 0.01, formants: [[750, 6, 1], [1250, 7, 0.9], [2500, 9, 0.4]] }); }
-function heron(t, out, g = 1) { throat(t, out, { f0: rnd(120, 150), dur: rnd(0.45, 0.6), start: 1.25, end: 0.7, peak: 0.3 * g, rough: 0.9, a: 0.015, formants: [[480, 4, 1], [1100, 5, 0.7], [2100, 6, 0.3]] }); }
-function hen(t, out, g = 1, song = false) {
+function goat(t, out, g = 1, amb) { if (call('goat', t, out, 0.5 * g, amb)) return; throat(t, out, { f0: rnd(280, 380), dur: rnd(0.7, 1.1), start: 1.1, end: 0.82, trem: rnd(14, 19), tremDepth: 0.65, peak: 0.28 * g, rough: 0.15, formants: [[620, 7, 1], [1750, 9, 0.6], [2650, 11, 0.3]] }); }
+function crow(t, out, g = 1, amb) { if (call('crow', t, out, 0.5 * g, amb)) return; const n = 2 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) throat(t + i * rnd(0.42, 0.55), out, { f0: rnd(430, 560), dur: rnd(0.28, 0.38), start: 1.05, end: 0.8, peak: 0.22 * g, rough: 0.6, a: 0.02, formants: [[950, 5, 1], [1350, 6, 0.8], [2500, 7, 0.35]] }); }
+function duck(t, out, g = 1, amb) { if (call('duck', t, out, 0.45 * g, amb)) return; const n = 2 + Math.floor(Math.random() * 4); for (let i = 0; i < n; i++) throat(t + i * rnd(0.2, 0.28), out, { f0: rnd(220, 280) * (1 - i * 0.04), dur: rnd(0.14, 0.22), start: 1.2, end: 0.75, peak: 0.25 * g * (1 - i * 0.12), rough: 0.25, a: 0.01, formants: [[750, 6, 1], [1250, 7, 0.9], [2500, 9, 0.4]] }); }
+function heron(t, out, g = 1, amb) { if (call('heron', t, out, 0.55 * g, amb, { rate: rnd(0.9, 1.02) })) return; throat(t, out, { f0: rnd(120, 150), dur: rnd(0.45, 0.6), start: 1.25, end: 0.7, peak: 0.3 * g, rough: 0.9, a: 0.015, formants: [[480, 4, 1], [1100, 5, 0.7], [2100, 6, 0.3]] }); }
+function hen(t, out, g = 1, song = false, amb) {
+  if (call('hen', t, out, 0.42 * g, amb)) { if (song && smpTakes('hen')) smp('hen', t + rnd(0.9, 1.4), out, { gain: 0.36 * g, rate: rnd(0.95, 1.08), quiet: true }); return; }
   const n = song ? 4 : 1 + Math.floor(Math.random() * 3);
   for (let i = 0; i < n; i++) throat(t + i * rnd(0.14, 0.2), out, { f0: rnd(330, 420), dur: 0.08, start: 1.3, end: 0.8, peak: 0.2 * g, rough: 0.2, a: 0.006, formants: [[800, 5, 1], [1600, 6, 0.6]] });
   if (song) throat(t + n * 0.2 + 0.1, out, { f0: rnd(420, 480), dur: 0.45, start: 0.8, end: 1.15, peak: 0.24 * g, rough: 0.3, formants: [[900, 5, 1], [1700, 6, 0.6], [2700, 8, 0.25]] });
 }
 function purr(t, out, dur = 2.4) {
+  if (smp('loop_purr', t, out, { loop: true, dur, fade: 0.5, gain: 0.55, quiet: true })) return;
   const ctx = SND.ctx; const s = ctx.createBufferSource(); s.buffer = noiseBuf('brown'); s.loop = true;
   const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 380;
   const am = ctx.createGain(); am.gain.value = 0; const lf = ctx.createOscillator(); lf.type = 'square'; lf.frequency.value = rnd(23, 27); const lg = ctx.createGain(); lg.gain.value = 0.5; lf.connect(lg); lg.connect(am.gain);
@@ -1006,7 +1021,9 @@ function whistleNote(t, out, f0, f1, dur, g, fm = 0) {
   const gg = ctx.createGain(); gg.gain.setValueAtTime(0.0001, t); gg.gain.linearRampToValueAtTime(g, t + Math.min(0.02, dur / 3)); gg.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(gg); gg.connect(out); o.start(t); o.stop(t + dur + 0.02);
 }
-function songbird(t, out, kind, g = 0.03) {
+const BIRD_KEY = { robin: 'bird_robin', chickadee: 'bird_small', wren: 'bird_small', dove: 'bird_blackbird', blackbird: 'bird_blackbird' };
+function songbird(t, out, kind, g = 0.03, amb) {
+  if (call(BIRD_KEY[kind] || 'bird_robin', t, out, Math.min(0.5, g * 6.5), amb || g < 0.05, amb ? { lp: rnd(4500, 11000) } : {})) return;
   if (kind === 'chickadee') { whistleNote(t, out, 4000, 3950, 0.28, g); whistleNote(t + 0.36, out, 3400, 3350, 0.32, g); return; }          // fee-bee
   if (kind === 'wren') { const n = 14 + Math.floor(Math.random() * 10), b = rnd(4200, 5600); for (let i = 0; i < n; i++) whistleNote(t + i * 0.045, out, b * (1 + 0.15 * Math.sin(i)), b * 0.8, 0.035, g * 0.8); return; }
   if (kind === 'dove') { [[470, 0.35], [560, 0.5], [500, 0.4], [480, 0.4]].forEach(([f, d], i) => whistleNote(t + [0, 0.45, 1.1, 1.65][i], out, f, f * 0.95, d, g * 1.6, 6)); return; }
@@ -1014,7 +1031,13 @@ function songbird(t, out, kind, g = 0.03) {
   const n = 3 + Math.floor(Math.random() * 4); let tt = t;
   for (let i = 0; i < n; i++) { const f = rnd(2000, 3400), d = rnd(0.08, 0.16); whistleNote(tt, out, f, f * rnd(0.8, 1.3), d, g, rnd(0, 40)); tt += d + rnd(0.04, 0.09); }
 }
-function swifts(t, out, g = 0.03) {
+// a stereo drift for a recording that passes by (bees, swallows)
+function drift(t, out, dur) {
+  const ctx = SND.ctx; if (!ctx.createStereoPanner) return out;
+  const p = ctx.createStereoPanner(), p0 = rnd(-0.9, 0.9); p.pan.setValueAtTime(p0, t); p.pan.linearRampToValueAtTime(clamp1(-p0 * rnd(0.4, 1)), t + dur); p.connect(out); return p;
+}
+function swifts(t, out, g = 0.03, amb) {
+  if (call('swallow', t, drift(t, out, 2), Math.min(0.5, g * 11), amb || g < 0.04, { hp: 1200 })) return;   // swallows wheeling over
   const ctx = SND.ctx; const n = 2 + Math.floor(Math.random() * 4);
   for (let i = 0; i < n; i++) {
     const tt = t + rnd(0, 0.8), dur = rnd(0.4, 0.8), f = rnd(5200, 7200);
@@ -1025,7 +1048,8 @@ function swifts(t, out, g = 0.03) {
     o.connect(am); head.connect(out); o.start(tt); m.start(tt); o.stop(tt + dur + 0.02); m.stop(tt + dur + 0.02);
   }
 }
-function beeFly(t, out, g = 0.05) {
+function beeFly(t, out, g = 0.05, amb) {
+  if (call('bee', t, drift(t, out, 2.6), Math.min(0.5, g * 6), amb || g < 0.06, { rate: rnd(0.9, 1.1) })) return;
   const ctx = SND.ctx; const dur = rnd(1.2, 2.4), f = rnd(200, 250);
   const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f * 1.04, t); o.frequency.linearRampToValueAtTime(f * 0.96, t + dur); // a little Doppler
   const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
@@ -1062,6 +1086,7 @@ function rain(t, out, dur = 3, g = 0.3) {
   nz(t, out, { col: 'pink', dur, a: 0.6, peak: g * 0.3, hp: 1200, lin: true });
 }
 function hail(t, out, dur = 2.5) {
+  if (smp('hail', t, out, { gain: 0.55 })) { smp('loop_rain', t, out, { loop: true, dur: dur + 0.6, fade: 0.4, gain: 0.25, lp: 5000 }); return; }
   playBuf(variant('hail', 2, () => grainsBuf(2.6, [{ t0: 0, spread: 2.5, n: 110, f: [900, 3200], tau: [0.003, 0.012], amp: 1, even: true, pow: 1 }, { t0: 0, spread: 2.5, n: 30, f: [2500, 5500], tau: [0.02, 0.06], amp: 0.5, even: true }])), t, out, { gain: 0.25 });
   for (let i = 0; i < 6; i++) strike(t + Math.random() * dur, out, 'metal', { gain: rnd(0.01, 0.03), scale: rnd(1.2, 2), decay: 0.2, click: 1, clickF: 3000 }); // a few on the bucket
 }
@@ -1139,6 +1164,15 @@ function setAmbience(list) {
   for (const k of want) if (!SND.layers[k]) { try { startLayer(k); } catch (e) { /* a layer that can't start stays quiet */ } }
 }
 function noiseSrc(col) { const s = SND.ctx.createBufferSource(); s.buffer = col ? noiseBuf(col) : SND.noise; s.loop = true; return s; }
+// recorded beds under the animals; asked for again by the ambience tick if the recordings weren't indexed yet
+function animalBed(L) {
+  if (L.bedAsk || !SMP.index || !SND.ctx) return; L.bedAsk = true;
+  if (L.k === 'goats') smpBed('loop_barn', L, L.out, 0.2, { lp: 5000, keep: 'bedG' }, null);   // the barn itself: goats shifting and chewing, a bell now and then
+  if (L.k === 'crickets') { // two copies of the field cricket, a touch apart in speed, so the loop never lines up with itself
+    smpBed('loop_crickets', L, L.out, 0.045, { hp: 2500, keep: 'bedG' }, null);
+    smpBed('loop_crickets', L, L.out, 0.028, { hp: 2500, lp: 7000, rate: 0.94 }, null);
+  }
+}
 function startLayer(k) {
   const ctx = SND.ctx, now = ctx.currentTime;
   const out = ctx.createGain(); out.gain.value = 0; out.connect(SND.ambBus);
@@ -1177,11 +1211,16 @@ function startLayer(k) {
     smpBed('loop_fire', L, out, 0.06, { rate: 0.83, lp: 5000 }, null);
   }
   if (k === 'drip') smpBed('loop_drips', L, out, 0.05, { hp: 300 }, null);
+  if (k === 'goats' || k === 'crickets') animalBed(L);
+  if (k === 'goats') ['goat', 'hen'].forEach((key) => smpLoad(key).catch(() => {}));
+  if (k === 'hens' || k === 'ducks' || k === 'crows' || k === 'birds' || k === 'bees' || k === 'swifts') {
+    ({ hens: ['hen'], ducks: ['duck'], crows: ['crow'], birds: ['bird_robin', 'bird_small', 'bird_blackbird'], bees: ['bee'], swifts: ['swallow'] })[k].forEach((key) => smpLoad(key).catch(() => {}));
+  }
   if (k === 'room') {
     const s = noiseSrc('brown'), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 160; const g = ctx.createGain(); g.gain.value = 0.05;
     s.connect(f); f.connect(g); g.connect(out); s.start(now, Math.random() * 3); L.nodes.push(s);
   }
-  if (k === 'bees') {
+  if (k === 'bees' && !SMP.index) {
     // a hum of many wings: detuned buzzes, each wandering
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900; const g = ctx.createGain(); g.gain.value = 0.006; lp.connect(g); g.connect(out);
     for (let i = 0; i < 6; i++) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = rnd(190, 260); const w = ctx.createOscillator(); w.frequency.value = rnd(0.1, 0.5); const wg = ctx.createGain(); wg.gain.value = rnd(3, 8); w.connect(wg); wg.connect(o.frequency); o.connect(lp); o.start(); w.start(); L.nodes.push(o, w); }
@@ -1195,6 +1234,8 @@ function stopLayer(k) {
   setTimeout(() => { L.nodes.forEach((n) => { try { n.stop(); } catch (e) { /* already stopped */ } }); try { L.out.disconnect(); } catch (e) { /* ignore */ } }, 3000);
   delete SND.layers[k];
 }
+// a bed's level drifting between lo and hi, so a loop never repeats the same way
+function wander(L, now, lo, hi) { if (L.bedG) L.bedG.gain.setTargetAtTime(rnd(lo, hi), now, rnd(2, 5)); }
 function ambientTick() {
   const ctx = SND.ctx, now = ctx.currentTime;
   const ph = typeof phaseIndex === 'function' && G && G.S ? phaseIndex() : 0;
@@ -1216,22 +1257,25 @@ function ambientTick() {
       }
       else if (k === 'creek' || k === 'flow') { if (Math.random() < 0.5) waterDrop(now + 0.05, far(), rnd(0.01, 0.025)); L.next = now + rnd(0.5, 2.5); }
       else if (k === 'fire') { if (Math.random() < 0.15) { const o = vox(rnd(-0.3, 0.3), 1, 0); strike(now + 0.05, o, 'thud', { gain: 0.15, scale: 0.8, click: 0 }); crackleBits(now + 0.1, o, 10, 1.2, 0.2); } else crackleBits(now + 0.05, vox(rnd(-0.3, 0.3), 1, 0), 2, 0.4, 0.15); L.next = now + rnd(1.5, 6); }
-      else if (k === 'birds') { const sp = ph >= 4 ? pickOne(['chickadee', 'chickadee', 'robin']) : pickOne(['robin', 'robin', 'chickadee', 'wren', 'dove']); songbird(now + 0.05, far(), sp, rnd(0.02, 0.045)); L.next = now + rnd(2.5, 8); }
-      else if (k === 'goats') { goat(now + 0.05, far(), rnd(0.35, 0.7)); L.next = now + rnd(9, 22); }
-      else if (k === 'hens') { hen(now + 0.05, far(), rnd(0.4, 0.8), Math.random() < 0.08); L.next = now + rnd(1.5, 6); }
+      else if (k === 'birds') { const sp = ph >= 4 ? pickOne(['chickadee', 'chickadee', 'robin']) : pickOne(['robin', 'robin', 'chickadee', 'wren', 'dove']); songbird(now + 0.05, far(), sp, rnd(0.02, 0.045), true); L.next = now + rnd(3, 9); }
+      else if (k === 'goats') { animalBed(L); goat(now + 0.05, far(), rnd(0.35, 0.7), true); wander(L, now, 0.13, 0.26); L.next = now + rnd(9, 22); }
+      else if (k === 'hens') { hen(now + 0.05, far(), rnd(0.35, 0.75), Math.random() < 0.08, true); L.next = now + rnd(2.5, 8); }
+      else if (k === 'crickets' && SMP.index) { animalBed(L); wander(L, now, 0.03, 0.055); L.next = now + rnd(4, 9); }
       else if (k === 'crickets') { const n = 1 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) cricketChirp(now + 0.05 + i * rnd(0.1, 0.3), far(), rnd(4300, 4900), rnd(0.004, 0.01), Math.random() < 0.5 ? 3 : 4); L.next = now + rnd(0.45, 0.9); }
       else if (k === 'drip') { waterDrop(now + 0.05, vox(rnd(-0.6, 0.6), 1, 1.2), rnd(0.02, 0.05)); L.next = now + rnd(2, 6); }
       else if (k === 'wood') { const o = far(); if (!smp('creak', now + 0.05, o, { gain: rnd(0.06, 0.12), rate: rnd(0.6, 0.85), lp: 3000, quiet: true })) creak(now + 0.05, o, rnd(0.4, 0.9), rnd(30, 50), rnd(60, 110), WOODBODY, rnd(0.04, 0.09)); L.next = now + rnd(8, 20); }
       else if (k === 'room') { if (Math.random() < 0.3) { const o = far(); if (!smp('wood_light', now + 0.05, o, { gain: rnd(0.04, 0.08), rate: rnd(0.7, 0.9), lp: 2500, quiet: true })) strike(now + 0.05, o, 'wood', { gain: 0.03, scale: rnd(1.2, 2), click: 0.3 }); } L.next = now + rnd(10, 25); } // the house settling
       else if (k === 'clock') {
         // a wind-up clock on the shelf: tick, tock
-        L.tk = !L.tk; strike(now + 0.05, vox(-0.35, 1, 0.5), 'wood', { gain: 0.035, scale: L.tk ? 6.5 : 5.6, decay: 0.3, click: 0.25, clickF: 3500 }); L.next = (L.next < now - 1 ? now : L.next) + 1;
+        L.tk = !L.tk; const co = vox(-0.35, 1, 0.5);
+        if (smpTakes('tick')) smp('tick', now + 0.05, co, { take: (L.tk ? 0 : 1) + (Math.random() < 0.5 ? 0 : 2), gain: rnd(0.07, 0.08), exact: true, lp: 6000, quiet: true });
+        else if (!SMP.index) strike(now + 0.05, co, 'wood', { gain: 0.035, scale: L.tk ? 6.5 : 5.6, decay: 0.3, click: 0.25, clickF: 3500 }); L.next = (L.next < now - 1 ? now : L.next) + 1;
       }
       else if (k === 'straw') { if (Math.random() < 0.35 && smp('step_grass', now + 0.05, far(), { gain: rnd(0.06, 0.14), rate: rnd(0.6, 0.8), quiet: true })) { /* a hoof shifting */ } else if (Math.random() < 0.6) playBuf(variant('step_straw', 6, STEPS.straw), now + 0.05, far(), { hp: 1500, gain: rnd(0.05, 0.12), rate: rnd(0.7, 1) }); else nz(now + 0.05, far(), { col: 'pink', dur: 0.25, a: 0.05, peak: 0.05, f: 900, q: 1 }); L.next = now + rnd(3, 9); } // shifting hooves, a snort
-      else if (k === 'bees') { beeFly(now + 0.05, out0(), rnd(0.02, 0.05)); L.next = now + rnd(2, 6); }
-      else if (k === 'swifts') { swifts(now + 0.05, out0(), rnd(0.01, 0.022)); L.next = now + rnd(12, 35); }
-      else if (k === 'crows') { crow(now + 0.05, vox(rnd(-0.9, 0.9), 0.4, 0.3), rnd(0.3, 0.6)); L.next = now + rnd(18, 45); }
-      else if (k === 'ducks') { duck(now + 0.05, vox(rnd(-0.9, 0.9), 0.5, 0.2), rnd(0.3, 0.6)); L.next = now + rnd(25, 60); }
+      else if (k === 'bees') { beeFly(now + 0.05, out0(), rnd(0.02, 0.05), true); L.next = now + rnd(2.5, 7); }
+      else if (k === 'swifts') { swifts(now + 0.05, out0(), rnd(0.01, 0.022), true); L.next = now + rnd(12, 35); }
+      else if (k === 'crows') { crow(now + 0.05, vox(rnd(-0.9, 0.9), 0.4, 0.3), rnd(0.3, 0.6), true); L.next = now + rnd(18, 45); }
+      else if (k === 'ducks') { duck(now + 0.05, vox(rnd(-0.9, 0.9), 0.5, 0.2), rnd(0.3, 0.6), true); L.next = now + rnd(25, 60); }
       else if (k === 'bells') { pluck(mtof([84, 86, 88, 91, 93, 96][Math.floor(Math.random() * 6)]), now + 0.05, 0.05, 0.98, L.out); L.next = now + 3 + Math.random() * 6; }
       else if (k === 'micro') { if (Math.random() < 0.5) pluck(mtof([79, 83, 86, 88, 91][Math.floor(Math.random() * 5)]), now + 0.05, 0.05, 0.95, L.out); L.next = now + 1.5 + Math.random() * 3; }
       else L.next = now + 60;
@@ -1304,6 +1348,9 @@ const CUES = {
   handful: (t, o) => squish(t, o, 1),
   water: (t, o) => { splash(t, o, 0.25); },
   put: (t, o, v) => handle(v, true),
+  // something giving way and sifting to nothing (a verb fading); colour coming back
+  crumble: (t, o) => { if (smp('crumble', t, o, { gain: 0.5, rate: rnd(0.9, 1.05) })) return; playBuf(variant('crumble', 3, () => grainsBuf(1.6, [{ t0: 0, spread: 1.5, n: 160, f: [600, 2600], tau: [0.0008, 0.003], amp: 1, even: true, shape: (u) => Math.pow(1 - u, 1.6) }])), t, o, { gain: 0.35, lp: 3000 }); },
+  bloom: (t, o) => { if (smp('bloom', t, o, { gain: 0.5, rate: rnd(0.97, 1.03) })) return; [60, 67, 72, 76, 79].forEach((m, i) => pluck(mtof(m), t + i * 0.12, 0.1, 0.55, SND.sfxBus)); },
 };
 function fxOn() { return !!(SND.started && SND.ctx && SND.fxBus && SND.amb); }
 // a budget: very fast tapping can't pile up more sound than the audio thread can carry
@@ -1321,7 +1368,7 @@ function sfx(kind, v, pan) {
     if (kind === 'death') { [57, 53, 50, 45].forEach((m, i) => pluck(mtof(m), t + i * 0.28, 0.22, 0.3, SND.sfxBus)); return; }
     if (kind === 'shrink') { [88, 84, 79, 76, 72, 67, 64, 60].forEach((m, i) => pluck(mtof(m), t + i * 0.07, 0.12, 0.9, SND.sfxBus)); return; }
     if (kind === 'phase') { [55, 62, 67, 71, 74].forEach((m, i) => pluck(mtof(m), t + i * 0.16, 0.16, 0.6, SND.sfxBus)); return; }
-    if (kind === 'tick') { if (fxOn()) strike(t, vox(0, 1, 0.3), 'wood', { gain: 0.08, scale: rnd(2.6, 3), decay: 0.4, click: 0.3, clickF: 3000 }); else pluck(mtof(81), t, 0.05, 0.9, SND.sfxBus); return; }
+    if (kind === 'tick') { if (fxOn() && smp('tick', t, vox(0, 1, 0.3), { gain: 0.16, rate: rnd(1.5, 1.7), exact: true, hp: 600, quiet: true })) return; if (fxOn()) strike(t, vox(0, 1, 0.3), 'wood', { gain: 0.08, scale: rnd(2.6, 3), decay: 0.4, click: 0.3, clickF: 3000 }); else pluck(mtof(81), t, 0.05, 0.9, SND.sfxBus); return; }
     const c = CUES[kind]; if (!c || !fxOn() || !fxBudget(['drill', 'squirt', 'forkful', 'handful', 'page', 'cloth', 'seeds'].includes(kind) ? 0.5 : 2)) return;
     c(t, vox(pan || 0, 1, 1), v);
   } catch (e) { /* a sound that fails stays quiet */ }

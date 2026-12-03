@@ -4104,8 +4104,202 @@
           },
           "It tilts its head the other way. Not yet."
         ],
-        "listen": "A soft clicking, mostly to itself."
-      }
+        "listen": "A soft clicking, mostly to itself.",
+        "make": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "Your old jacket on a broom handle. Nine days it works. On the tenth, the white-feathered one sits on its shoulder.",
+            "do": [
+              {
+                "unset": "crowsHere"
+              },
+              {
+                "set": "crowsScared"
+              },
+              {
+                "ripple": {
+                  "text": "The crows learned the scarecrow in nine days.",
+                  "thread": "crows"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You stand still and let them have the far row. A sunflower head on the far post. The white-feathered one comes first, then the rest, loudly.",
+            "do": [
+              {
+                "unset": "crowsHere"
+              },
+              {
+                "set": "crowsFed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "crows"
+              },
+              {
+                "ripple": {
+                  "text": "You shared with the crows.",
+                  "thread": "crows"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You stand still and let them have the far row. A sunflower head on the far post. The white-feathered one comes first, then the rest, loudly.",
+            "do": [
+              {
+                "unset": "crowsHere"
+              },
+              {
+                "set": "crowsFed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "crows"
+              },
+              {
+                "ripple": {
+                  "text": "You shared with the crows.",
+                  "thread": "crows"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You stand still and let them have the far row. A sunflower head on the far post. The white-feathered one comes first, then the rest, loudly.",
+            "do": [
+              {
+                "unset": "crowsHere"
+              },
+              {
+                "set": "crowsFed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "crows"
+              },
+              {
+                "ripple": {
+                  "text": "You shared with the crows.",
+                  "thread": "crows"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You stand still and let them have the far row. A sunflower head on the far post. The white-feathered one comes first, then the rest, loudly.",
+            "do": [
+              {
+                "unset": "crowsHere"
+              },
+              {
+                "set": "crowsFed"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "crows"
+              },
+              {
+                "ripple": {
+                  "text": "You shared with the crows.",
+                  "thread": "crows"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
+            "tag": "r8story"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
+            "tag": "r8story"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
+            "tag": "r8story"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You run at them, waving. They lift, circle once, and settle two rows over, watching you. The white-feathered one hasn't moved.",
+            "tag": "r8story"
+          }
+        ]
+      },
+      "_verbs_r8story": [
+        "make",
+        "stay",
+        "release",
+        "soften",
+        "ask",
+        "take",
+        "use",
+        "open",
+        "close"
+      ]
     },
     {
       "tag": "spine",
@@ -4127,7 +4321,7 @@
       ],
       "actions": {
         "look": {
-          "text": "Bare footprints in the dew cross the north field where the figure stood. In the middle they stop, as if whoever made them stepped up onto something that wasn't there.",
+          "text": "Bare footprints in the dew cross the north field where the figure stood. In the middle they simply stop, and around the last two a ring of tiny white clover flowers stands open, as if whoever walked here went on up, lightly, the way a kite goes.",
           "do": [
             {
               "set": "sawPrints"

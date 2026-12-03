@@ -2236,6 +2236,28 @@
                   "act": 4
                 },
                 {
+                  "flag": "st_bigroom"
+                },
+                {
+                  "notFlag": "st8_april"
+                }
+              ]
+            },
+            "text": "The last page is next April. One day is circled: the 3rd. Written in the square, in four hands. Aja's round one: WE GO IN. Yoshua's slanting one: WE ARRIVE. Amiya's capitals: BLUE SKY. And under them, newer, in yours: I WRITE THE NOTE.",
+            "do": [
+              {
+                "set": "st8_april"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
                   "notFlag": "st_bigroom"
                 }
               ]
@@ -3331,8 +3353,32 @@
         ],
         "use": {
           "text": "Use Make on the chart."
-        }
-      }
+        },
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "st8_pinned"
+                }
+              ]
+            },
+            "text": "You sit with the wall a while. Someone has pinned your patterns up among the days, in crayon glyphs: a hand, a circle, an eye. They're in the right weeks. You never told anyone.",
+            "do": [
+              {
+                "set": "st8_pinned"
+              }
+            ],
+            "tag": "r8story"
+          }
+        ]
+      },
+      "_verbs_r8story": [
+        "stay"
+      ]
     },
     {
       "id": "cards",

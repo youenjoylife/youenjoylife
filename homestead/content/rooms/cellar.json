@@ -3138,6 +3138,18 @@
         ],
         "listen": [
           {
+            "if": {
+              "notFlag": "st8_knockHeard"
+            },
+            "text": "From behind the far wall, very faint, something like a knock, patient, not asking to be let in.",
+            "do": [
+              {
+                "set": "st8_knockHeard"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
             "text": "From behind the far wall, very faint, something like a knock, patient, not asking to be let in.",
             "tag": "deepen"
           }
@@ -3411,6 +3423,13 @@
         "look": [
           {
             "if": {
+              "flag": "st8_switch_page"
+            },
+            "text": "OFF, and LEAVE IT. You know why now. Up the hill, at dusk, the light shows plainer with every bulb in the valley dark.",
+            "tag": "r8story"
+          },
+          {
+            "if": {
               "notFlag": "sawSwitch"
             },
             "text": "The main switch, thrown to OFF. Across the handle, a strip of tape, and on it in Yoshua's tall slanted hand: LEAVE IT.",
@@ -3557,7 +3576,7 @@
       }
     },
     {
-      "text": "The back of the cellar is black, and something there is waiting. An empty tin lantern hangs on a hook.",
+      "text": "The back of the cellar is black, and quiet in a way that feels like listening. An empty tin lantern hangs on a hook.",
       "if": {
         "not": {
           "any": [

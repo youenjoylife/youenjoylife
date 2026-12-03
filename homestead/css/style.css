@@ -851,3 +851,18 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .glyphs small { font-size: 12px; }
 ul.patterns { list-style: none; padding: 0; }
 ul.patterns li { margin: 4px 0; }
+
+/* ---------- r8 story: color returns as you understand ----------
+   --sat (0..1) and --sep come from colourRender() in ui.js. The scene starts mostly pencil-gray. */
+#zoom img.paint { filter: sepia(var(--sep, 0)) saturate(var(--sat, 1)); transition: filter 3.2s ease; }
+#game.micro #zoom img.paint { filter: none; }
+@keyframes shimmer { 0%, 100% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.05)) brightness(1.02); } 50% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.2)) brightness(1.08) hue-rotate(6deg); } }
+.inkspill { position: absolute; inset: -10%; pointer-events: none; z-index: 3; border-radius: 50%; opacity: 0; mix-blend-mode: color;
+  background: radial-gradient(circle at 50% 55%, #e0503a 0%, #f0b030 22%, #3c9a4c 44%, #3a72c8 62%, rgba(90, 60, 200, 0) 78%);
+  animation: inkspill 3.4s ease-out forwards; }
+.inkspill.big { mix-blend-mode: soft-light; }
+@keyframes inkspill { 0% { opacity: 0; transform: scale(.15); } 30% { opacity: .55; } 100% { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .inkspill { animation-duration: .01s; } #zoom img.paint { transition: none; } }
+#game.lowfx .inkspill { display: none; }
+.inkline { font-style: italic; color: #5a3f8a; }
+#hover:empty::after { content: attr(data-pattern); display: block; font-size: 12px; color: var(--ink-soft); opacity: .8; }

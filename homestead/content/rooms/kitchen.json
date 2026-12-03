@@ -3090,7 +3090,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
             "do": [
               {
                 "inc": "oven_t"
@@ -3433,7 +3433,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
             "do": [
               {
                 "inc": "oven_t"
@@ -5206,7 +5206,7 @@
         340
       ],
       "actions": {
-        "look": "The refrigerator, silent since the lights went out. You've been avoiding it.",
+        "look": "The refrigerator, silent since the lights went out, its door shut tight.",
         "open": {
           "text": "You take a breath and pull.",
           "do": [
@@ -5345,7 +5345,30 @@
         430
       ],
       "actions": {
-        "look": "The plank door you came in by. Through the crack: the land, and the light."
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "st8_coat"
+                }
+              ]
+            },
+            "text": "A long coat hangs on the peg by the door. It wasn't there before. The hem is wet to the knee with dew and it smells of bread. In the pocket, in Yoshua's quick, slanting hand: \"WENT OUT TO THE NORTH FIELD TO SEE THE NEW ONE COME UP THE ROAD. THEY LOOKED SCARED. I WAVED. I DON'T THINK THEY SAW.\" You saw.",
+            "do": [
+              {
+                "set": "st8_coat"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "text": "The plank door you came in by. Through the crack: the land, and the light."
+          }
+        ]
       },
       "tag": "move"
     },

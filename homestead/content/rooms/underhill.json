@@ -963,14 +963,28 @@
             ]
           }
         ],
-        "listen": {
-          "text": "Hold still, and the walls murmur: three voices laughing, far away and very close.",
-          "do": [
-            {
-              "evo": 2
-            }
-          ]
-        },
+        "listen": [
+          {
+            "if": {
+              "notFlag": "st8_knockAnswered"
+            },
+            "text": "The knock again, right under your palm, from inside the wall. Twice, soft. Then a flutter, like something small turning over in its sleep. You laugh out loud. It was never asking to come in. It was saying hello. Aja's hand on her belly, on the other side of everything.",
+            "do": [
+              {
+                "set": "st8_knockAnswered"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "text": "Hold still, and the walls murmur: three voices laughing, far away and very close.",
+            "do": [
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
         "use": [
           {
             "with": "ash",

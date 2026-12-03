@@ -270,6 +270,10 @@ function test(c) {
       case 'pz': ok = arr(v).every((p) => (S.pz || {})[p] === 'open'); break;
       case 'pzDone': ok = arr(v).every((p) => (S.pz || {})[p] === 'done'); break;
       case 'focus': ok = S.focus === v; break;
+      case 'gripGone': ok = arr(v).every((x) => gripState(x) === 'gone'); break;
+      case 'gripGhost': ok = arr(v).every((x) => gripState(x) === 'ghost'); break;
+      case 'gripHeld': ok = arr(v).every((x) => gripState(x) === 'held'); break;
+      case 'verbsLeft': ok = OPS[v[0]](doingLeft().length, v[1]); break;
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -348,6 +352,8 @@ function apply(k, v) {
     case 'act': setAct(v); break;
     case 'ending': G.S.ended = true; G.S.endingId = v; G.ui.overlay = { kind: 'end', ending: v }; if (v === 'stay') rememberCycle(); break;
     case 'end': G.ui.overlay = { kind: 'end' }; break;
+    case 'grip': arr(v).forEach(gripRestore); break;
+    case 'tighten': arr(v).forEach(gripTighten); break;
     default: console.warn('Unknown effect', k);
   }
 }
@@ -457,13 +463,21 @@ function innerVerb(verb, h) {
   } else if (verb === 'release') {
     say(`You let go of whatever you wanted from ${the}. It goes on being exactly itself.`);
     if (first) evolve(0.5);
+  } else if (verb === 'ask') {
+    const ANS = ['The answer is how it already is', 'It answers by going on doing what it does', 'You wait. The answer is in the waiting', 'It shows you, if you keep watching'];
+    say(`You ask ${the}, without words, what it needs. ${ANS[hashKey(key) % ANS.length]}.`);
+    if (first) evolve(0.5);
+  } else if (verb === 'be') {
+    say(`You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
+    if (first) evolve(1);
   }
 }
 const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself' };
 function actPlace(verb) {
-  if (!['listen', 'stay'].includes(verb) || !G.S) return;
+  if (!['listen', 'stay', 'be'].includes(verb) || !G.S) return;
   G.paceTick = true; begin();
   const r = room(); const name = plainName(r.name).replace(/^The /, '').toLowerCase();
+  if (verb === 'be') { if (!(r.be && fire(r.be))) say(`You stop. There is nothing to do in the ${name}, and nobody doing it.`); return finish(); }
   if (!(r[verb] && fire(r[verb]))) {
     const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : ['room'])).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound));
     const heard = amb.map((a) => PLACE_SOUND[a]).filter(Boolean);
@@ -543,9 +557,9 @@ function paced(r, list) {
   if (!paceOn() || r.micro || !G.S) return list;
   const rev = (G.S.rev = G.S.rev || {});
   if (!rev[r.id]) {
-    rev[r.id] = paceOrder(r, list.filter((h) => !h.if)).slice(0, PACE_START).map((h) => h.id);
+    rev[r.id] = paceOrder(r, list.filter((h) => !h.if && !h.hiddenTo)).slice(0, PACE_START).map((h) => h.id);
   }
-  return list.filter((h) => h.if || rev[r.id].includes(h.id) || (neededNow(h) && revealNeeded(rev[r.id], r.id, h)));
+  return list.filter((h) => h.if || h.hiddenTo || rev[r.id].includes(h.id) || (neededNow(h) && revealNeeded(rev[r.id], r.id, h)));
 }
 // A hotspot is needed now when one of its rules, true right now, either belongs to an open puzzle,
 // sets a flag an open puzzle or the Thread is waiting on, or answers something that just happened
@@ -586,7 +600,7 @@ function paceOrder(r, list) {
 function noticeMore() {
   if (!paceOn() || !G.S || !G.S.started) return;
   const r = room(); if (r.micro) return;
-  const all = (r.hotspots || []).filter((h) => !h.if && test(h.if) && earlyOk(r.early, h.id, r));
+  const all = (r.hotspots || []).filter((h) => !h.if && !h.hiddenTo && test(h.if) && earlyOk(r.early, h.id, r));
   const rev = (G.S.rev = G.S.rev || {}); if (!rev[r.id]) return;
   const next = paceOrder(r, all.filter((h) => !rev[r.id].includes(h.id))).slice(0, 1);
   if (!next.length) return;
@@ -637,7 +651,7 @@ function carriedAway(h) {
   return !!h._gives && has(h._gives);
 }
 function hotspots(r = room()) {
-  const list = paced(r, (r.hotspots || []).filter((h) => test(h.if) && earlyOk(r.early, h.id, r) && !carriedAway(h)))
+  const list = paced(r, (r.hotspots || []).filter((h) => test(h.if) && hiddenOk(h) && earlyOk(r.early, h.id, r) && !carriedAway(h)))
     .map((h) => (/\{/.test(h.name) ? Object.assign({}, h, { name: fill(h.name) }) : h));
   if (r.id === G.S.room && pileItems(r.id).length) {
     list.push({ id: PILE_ID, name: 'Things you set down', rect: [1250, 880, 270, 130],
@@ -878,7 +892,7 @@ function threadNow() {
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
-  if (S.threadAt !== undefined && at !== S.threadAt && tn) {
+  if (S.threadAt !== undefined && at !== S.threadAt && tn && !(typeof patternsLead === 'function' && patternsLead())) {
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
   }
@@ -909,6 +923,7 @@ function finish() {
   if (G.S && G.morePages) { say(`<span class="skill page">✎ ${G.morePages === 1 ? 'Another page' : G.morePages + ' more pages'} added to your Notebook.</span>`); G.morePages = 0; }
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands && typeof gripTick === 'function') gripTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
@@ -933,6 +948,7 @@ function actHotspot(id) {
   G.ui.sel = null;
   const acts = h.actions || {};
   let done;
+  if (typeof gripUse === 'function') gripUse(verb);
   if (verb === 'use' && sel) {
     const uses = arr(acts.use || []);
     done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
@@ -940,7 +956,8 @@ function actHotspot(id) {
   } else {
     done = fire(acts[verb]);
     if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> thinks about it. ${fill(pn)}`); }
-    if (!done && ['listen', 'stay', 'soften', 'release'].includes(verb)) { innerVerb(verb, h); done = true; }
+    if (!done && verb === 'ask' && (cfg().people || []).includes(id) && acts.speak) done = fire(acts.speak); // asking a person is speaking with them
+    if (!done && ['listen', 'stay', 'soften', 'release', 'ask', 'be'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
   }
   checkSecret(h);
@@ -970,6 +987,7 @@ function goVia(h) {
 }
 function actItem(id) {
   begin(); G.paceTick = false;
+  if (typeof gripUse === 'function') gripUse(G.ui.verb);
   if (G.ui.verb !== 'take' || (G.ui.confirmDrop && G.ui.confirmDrop !== id)) G.ui.confirmDrop = null;
   const verb = G.ui.verb;
   const it = item(id);

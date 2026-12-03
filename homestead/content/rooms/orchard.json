@@ -1569,6 +1569,28 @@
         "stay": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "th6"
+                },
+                {
+                  "notFlag": "orchardWatched"
+                }
+              ]
+            },
+            "text": "You sit under the old trees until the light goes long. Waxwings work the high branches, and at dusk something heavier shakes a limb at the far end of the row. Not all of it is yours. It never was.",
+            "do": [
+              {
+                "set": "orchardWatched"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r9time"
+          },
+          {
+            "if": {
               "act": 3
             },
             "text": "You stay as the light goes. The bees slow. Time slows, until one falling leaf takes a whole thought. When it lands, an hour has gone.",

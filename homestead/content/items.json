@@ -227,7 +227,7 @@
       "size": 2,
       "actions": {
         "open": {
-          "text": "You tip the water out onto the thirstiest plant you can see. The bucket's empty again.",
+          "text": "You tip the water out onto the ground. The bucket's empty again.",
           "do": [
             {
               "swap": [
@@ -253,7 +253,7 @@
         ],
         "use": [
           {
-            "text": "You tip the water out onto the thirstiest plant you can see. The bucket's empty again.",
+            "text": "You tip the water out onto the ground. The bucket's empty again.",
             "do": [
               {
                 "swap": [
@@ -3508,6 +3508,60 @@
     }
   ],
   "combos": [
+    {
+      "tag": "r9time",
+      "items": [
+        "fire_plough",
+        "straw"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
+    {
+      "tag": "r9time",
+      "items": [
+        "fire_plough",
+        "dry_grass"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
+    {
+      "tag": "r9time",
+      "items": [
+        "fire_plough",
+        "tinder_bundle"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
+    {
+      "tag": "r9time",
+      "items": [
+        "ember_pot",
+        "straw"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
+    {
+      "tag": "r9time",
+      "items": [
+        "ember_pot",
+        "dry_grass"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
+    {
+      "tag": "r9time",
+      "items": [
+        "ember_pot",
+        "tinder_bundle"
+      ],
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "do": []
+    },
     {
       "tag": "r8bugs",
       "items": [

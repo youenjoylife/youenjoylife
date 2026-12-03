@@ -2765,10 +2765,17 @@
             "if": {
               "all": [
                 {
-                  "notFlag": "cellarKey"
+                  "all": [
+                    {
+                      "notFlag": "cellarKey"
+                    },
+                    {
+                      "notHas": "bucket"
+                    }
+                  ]
                 },
                 {
-                  "notHas": "bucket"
+                  "flag": "th3"
                 }
               ]
             },
@@ -2802,7 +2809,14 @@
                 "rules": [
                   {
                     "if": {
-                      "notFlag": "cellarKey"
+                      "all": [
+                        {
+                          "notFlag": "cellarKey"
+                        },
+                        {
+                          "flag": "th3"
+                        }
+                      ]
                     },
                     "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand.",
                     "do": [
@@ -2856,7 +2870,14 @@
           {
             "with": "bucket",
             "if": {
-              "notFlag": "cellarKey"
+              "all": [
+                {
+                  "notFlag": "cellarKey"
+                },
+                {
+                  "flag": "th3"
+                }
+              ]
             },
             "text": "Dark compost fills the bucket. At the bottom, an oilcloth bundle: a brass key tagged CELLAR, and a folded page in Yoshua's quick, slanting hand.",
             "do": [
@@ -2922,10 +2943,17 @@
             "if": {
               "all": [
                 {
-                  "has": "bucket"
+                  "all": [
+                    {
+                      "has": "bucket"
+                    },
+                    {
+                      "notFlag": "cellarKey"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "cellarKey"
+                  "flag": "th3"
                 }
               ]
             },

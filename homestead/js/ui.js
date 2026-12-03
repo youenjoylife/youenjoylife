@@ -912,7 +912,7 @@ function renderOverlay() {
       hero += `<section class="thread-card"><div class="eyebrow">Next</div><p class="thread-note">${fill(cur ? cur.t : thread.text)}</p>
         <p class="dim">${test(thread.done) ? fill(thread.doneText) : tn && tn.step.why ? fill(tn.step.why) : (threadWaiting() ? `You did what it asked. Something else is waiting, back in the ${esc(threadWaiting())}.` : 'The newest note they left. Where does it point?')}</p>
         <p class="dim small">${fill(thread.text)}</p>
-        ${steps.length > 1 ? `<details class="thread-past"><summary>Earlier notes (${steps.length - 1})</summary><ul>${steps.filter((st) => st !== cur).map((st) => `<li>✓ ${fill(st.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
+        ${steps.length > 1 ? `<details class="thread-past"><summary>Their notes so far (${steps.length - 1})</summary><ul>${steps.filter((st) => st !== cur).map((st) => `<li>${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul></details>` : ''}</section>`;
     } else {
       const first = open[0];
       hero += first ? `<section class="thread-card"><div class="eyebrow">Right now</div><p class="thread-note">${fill(first.title)}</p><p class="dim">${fill(first.text)}</p>${first.steps ? `<ul class="thread-steps">${first.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : ''}</section>` : '';
@@ -922,7 +922,7 @@ function renderOverlay() {
     const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
     const pzSteps = (p) => (p.steps ? `<ul class="thread-steps">${p.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : '');
     const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">For when you have a moment</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
-      ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
+      ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" id="b-focus-${esc(p.id)}" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     const frost = G.S.ended || phaseIndex() >= phases().length - 1 || G.S.flags.frostCame;
     const head = frost ? 'First frost. The year has answered; what you chose is what you have.' : `${phaseName()}. Choices you make here echo all the way to First Frost.`;

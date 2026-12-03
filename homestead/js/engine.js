@@ -401,15 +401,31 @@ function advance(n) {
   // Presence falls from hoarding: carrying too much as the days go by.
   if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
 }
+/* r9 time: whether the season would turn now (dt: or that many days on). A season turns at most once a
+   day, never on a day you were warned it would hold, and only after it has lasted its few days
+   (config.seasonMinDays). Turning never completes or skips a step of the Thread: those are deeds. */
+function seasonReady(dt = 0) {
+  const S = G.S, idx = phaseIndex(), gates = cfg().seasonGates || [];
+  if (!S || S.ended || idx >= phases().length - 1 || !gates[idx]) return false;
+  const t0 = S.tick || 0; S.tick = t0 + dt;
+  let ok = false;
+  try {
+    const day = Math.floor(S.tick), at = S.marks['season' + idx];
+    const min = (cfg().seasonMinDays || [])[idx] || 0;
+    ok = test(gates[idx]) && (at === undefined || S.tick - at >= min)
+      && !(S.lastTurnDay !== undefined && day <= S.lastTurnDay) && !(S.seasonHold !== undefined && day <= S.seasonHold);
+  } finally { S.tick = t0; }
+  return ok;
+}
 function checkSeason() {
-  const S = G.S; const idx = phaseIndex(); const gates = cfg().seasonGates || [];
-  if (S.ended || idx >= phases().length - 1 || !gates[idx] || !test(gates[idx])) return;
+  const S = G.S; const idx = phaseIndex();
+  if (!seasonReady()) return;
   // the year never ends by accident: the first frost is told a day ahead, and comes when you let a day go (or two days on)
   if (idx === phases().length - 2) {
     if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; say('<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to tend, tend it now. When you\'re ready, let a day go by.</span>'); return; }
     if (!S.flags.frostWait && (S.tick || 0) - S.marks.frostWarn < 2) return;
   }
-  S.season = idx + 1; S.marks['season' + S.season] = S.tick;
+  S.season = idx + 1; S.marks['season' + S.season] = S.tick; S.lastTurnDay = Math.floor(S.tick || 0); delete S.seasonHold;
   const t = (cfg().phaseText || [])[S.season];
   say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
   if (typeof sfx === 'function') sfx('phase');
@@ -457,7 +473,9 @@ function placeSounds(key) {
 function beingLine(verb, h, key) {
   const L = cfg().beingLines || {}; const pool = ((L[G.S.room] || {})[verb]) || ((L['*'] || {})[verb]) || [];
   if (!pool.length) return '';
-  return pool[hashKey(key) % pool.length].replace(/\{the\}/g, ref(h.name)).replace(/\{The\}/g, cap1(ref(h.name)));
+  const pl = /[^s]s$/i.test(plainName(fill(h.name)).split(/ (?:in|of|on|by|under|at|from) /i)[0].split(/\s+/).pop()); // the head noun: "Footprints in the Dew" are
+  const agree = { "is": 'are', "isn't": "aren't", "doesn't": "don't", "was": 'were', "has": 'have' };
+  return pool[hashKey(key) % pool.length].replace(/\{([Tt])he\} (is|isn't|doesn't|was|has)\b/g, (m, T, v) => `{${T}he} ${pl ? agree[v] : v}`).replace(/\{the\}/g, ref(h.name)).replace(/\{The\}/g, cap1(ref(h.name)));
 }
 function innerVerb(verb, h) {
   const S = G.S; const key = `${verb}_${S.room}_${h.id}`;
@@ -493,7 +511,7 @@ function innerVerb(verb, h) {
 function itemBeing(verb, it) {
   const n = ref(it.name); const k = hashKey(verb + it.name);
   const L = {
-    ask: [`You hold ${n} and ask it where it wants to go. It gets a little heavier toward one place. You'll know it when you're there.`, `You ask ${n} what it's for. It's for something, here. Not in your pack.`],
+    ask: [`You hold ${n} and ask it where it wants to go. It gets a little heavier toward one place. You'll know it when you're there.`, `You ask ${n} what it's for. Something on this land, it seems. Not the bottom of a pack.`],
     stay: [`You hold ${n} in your open hand a while. You notice its weight, its warmth, the way it was made.`, `You sit with ${n} in your lap. It was made by somebody's hands, for somebody's hands.`],
     listen: [`You hold ${n} to your ear. Your own pulse, and under it, faintly, the place it came from.`],
     soften: [`You loosen your fingers around ${n}. It doesn't fall. It was never going to.`],
@@ -792,7 +810,7 @@ function offerOutside(stopping) {
   if (due) { (G.S.outside = G.S.outside || {})[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id, stopping: !!stopping }; }
   else G.ui.overlay = { kind: 'outside', id: 'break', stopping: !!stopping };
 }
-function begin() { G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePages = 0; G.foundStep = false; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
+function begin() { G.arrival = false; G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePages = 0; G.foundStep = false; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
   if (INDOOR.includes(G.S.room)) return false; // never indoors
@@ -843,6 +861,7 @@ function checkEvents() {
     G.S.fired = G.S.fired || {};
     if (G.S.fired[ev.id]) continue;
     if (ev.room && ev.room !== G.S.room) continue;
+    if (ev.deed && G.arrival) continue; // r9 time: found by doing something here, not by walking in
     if (G.S.flags.friendAway && /\{friend\}/i.test(ev.text || '') && !JSON.stringify(ev.if || '').includes('friendAway')) continue; // they're in town; it waits
     if (!test(ev.if)) continue;
     // things found in a place show at once (you might not come back soon); letters, visitors and questions wait their turn
@@ -923,7 +942,10 @@ function puzzleTick() {
 // the Thread: the family's trail, one step at a time, with why it matters
 function threadNow() {
   const q = G.S && (cfg().quests || []).find((x) => x.tag === 'thread'); if (!q || test(q.done)) return null;
-  const i = (q.steps || []).findIndex((st) => test(st.show) && !test(st.done));
+  const open = (st) => test(st.show) && !test(st.done);
+  // r9 time: a step marked lead (the winter fire, the cellar, the floor, the frost, the light) goes first once it shows;
+  // earlier steps you haven't done yet stay open in the Thread, to do when you like. Nothing is ticked for you.
+  let i = (q.steps || []).findIndex((st) => st.lead && open(st)); if (i < 0) i = (q.steps || []).findIndex(open);
   return i < 0 ? null : { i, step: q.steps[i] };
 }
 function threadTick() {
@@ -932,7 +954,32 @@ function threadTick() {
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
   }
+  if (S.threadAt !== at || !S.threadSince) S.threadSince = { tick: S.tick || 0, steps: S.counts.steps || 0, n: 0 };
+  else if (tn) stallTick(tn);
   S.threadAt = at;
+}
+/* r9 time: a step of the Thread is only ever done by doing it. If you stall on one, the world nudges:
+   an animal, a sound, a note, pointing at the thing (step.stall, or a line made from step.where). */
+const STALL = ['Bigu trots past you with her tail up and sets off toward the {place}. At the edge of sight she stops and looks back, as if you were slow.',
+  'A crow drops onto the fence post by the path to the {place} and calls three times, until you look that way.',
+  'From the direction of the {place}, on the wind: a small sound, like something set down on purpose.'];
+function stallTick(tn) {
+  const S = G.S, ts = S.threadSince; if (G.ui.choice || G.ui.overlay) return;
+  const days = (S.tick || 0) - ts.tick, steps = (S.counts.steps || 0) - ts.steps, k = ts.n + 1;
+  const gap = Math.min(k, 3); // the first nudge after three days (or forty steps), then wider apart: never a nag
+  if (days < 3 * gap && steps < 40 * gap) return;
+  ts.n = k; ts.tick = S.tick || 0; ts.steps = S.counts.steps || 0;
+  const st = tn.step; let t = '';
+  if (st.where === S.room) t = 'Something here is waiting on you. You feel it the way you feel someone looking.';
+  else if (st.stall && arr(st.stall).length) t = arr(st.stall)[(k - 1) % arr(st.stall).length];
+  else if (st.where && G.C.rooms[st.where]) {
+    const place = plainName(G.C.rooms[st.where].name).replace(/^The /, '').toLowerCase();
+    t = st.where === S.room ? 'Something here is waiting on you. You feel it the way you feel someone looking.' : STALL[(k - 1) % STALL.length].replace(/\{place\}/g, place);
+  }
+  if (t) say(`<span class="nudge">${fill(t)}</span>`);
+}
+function spoilTick() {
+  (cfg().spoil || []).forEach((sp) => { if (has(sp.item) && test(sp.if)) { if (sp.text) say(sp.text); run(sp.do); } });
 }
 // what the puzzle on your mind is waiting on next, in a few words
 function nextStep(p = focusPuzzle()) { const st = p && (p.steps || []).find((x) => test(x.show) && !test(x.done)); return st ? fill(st.t) : ''; }
@@ -941,9 +988,9 @@ function waitAWhile() {
   begin();
   const S = G.S, idx = phaseIndex(), gate = (cfg().seasonGates || [])[idx];
   if (S.marks.frostWarn !== undefined) S.flags.frostWait = true;
-  if (gate && idx < phases().length - 2 && S.waitWarned !== idx) {
-    S.tick = (S.tick || 0) + 1; const turns = test(gate); S.tick -= 1;
-    if (turns) { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now. Or wait again, and let it turn.</span>`); return finish(); }
+  if (gate && idx < phases().length - 2 && S.waitWarned !== idx && !seasonReady(0)) {
+    const turns = seasonReady(1);
+    if (turns) { S.waitWarned = idx; S.seasonHold = Math.floor(S.tick || 0); say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now. Or wait again, and let it turn.</span>`); return finish(); }
   }
   advance(1);
   const inside = INDOOR.includes(G.S.room);
@@ -962,6 +1009,7 @@ function finish() {
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice) checkSeason();
   G.seasonTurned = !!(G.S && G.S.season !== season0);
   if (G.S && G.ui.choice) G.S.counts.lastAsk = G.S.counts.steps || 0; // a question from the step itself counts toward the spacing too
+  if (G.S && G.S.started && !G.ui.overlay) spoilTick();
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.S && G.morePages) { say(`<span class="skill page">✎ ${G.morePages === 1 ? 'Another page' : G.morePages + ' more pages'} added to your Notebook.</span>`); G.morePages = 0; }
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
@@ -1041,6 +1089,7 @@ function actItem(id) {
   const verb = G.ui.verb;
   const it = item(id);
   const acts = it.actions || {};
+  if (!(verb === 'use' && G.ui.sel === id)) G.ui.confirmSet = null;
   if (verb === 'use' && G.ui.sel && G.ui.sel !== id) {
     const a = G.ui.sel;
     G.ui.sel = null;
@@ -1049,7 +1098,10 @@ function actItem(id) {
     G.ui.sel = null;
     // Eat lives inside Use: a second tap on food eats it; once Take has let go, a second tap sets a thing down
     if (!fire(acts.use) && !(acts.eat && fire(acts.eat))) {
-      if (typeof gripState === 'function' && gripState('take') === 'gone') setDown(id);
+      if (typeof gripState === 'function' && gripState('take') === 'gone') {
+        if (G.ui.confirmSet === id) { G.ui.confirmSet = null; setDown(id); }
+        else { G.ui.confirmSet = id; say(`The ${it.name.toLowerCase()} doesn't do anything on its own. <span class="dim">(Use it on something, or Use it on itself once more to set it down here.)</span>`); }
+      }
       else say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
     }
   } else if (verb === 'use') {
@@ -1179,6 +1231,7 @@ function actExit(to) {
   if (G.ui.overlay && G.ui.overlay.kind === 'death') return finish();
   if (e.text) say(e.text);
   run(e.do);
+  G.arrival = true;
   enter(to);
   G.paceTick = (G.S.seen[to] || 0) > 1; // coming back to a place, you see a little more of it
   advance(e.time !== undefined ? e.time : (room().micro || (G.C.rooms[to] && G.C.rooms[to].micro) ? 0 : cfg().travelTime));

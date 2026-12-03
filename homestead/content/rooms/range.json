@@ -927,6 +927,64 @@
       "actions": {
         "look": "A stag the color of bone, in a mist that wasn't there. It looks straight at you."
       }
+    },
+    {
+      "tag": "story",
+      "id": "northfield",
+      "name": "The North Field",
+      "rect": [
+        380,
+        520,
+        700,
+        260
+      ],
+      "if": {
+        "all": [
+          {
+            "notFlag": "yearTwo"
+          },
+          {
+            "notFlag": "stagHere"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "stagDone"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "Grass and an old backstop. The ground is scuffed where something stood, a long time, often. It's too early. Yoshua's note said the end of summer."
+          },
+          {
+            "if": {
+              "notFlag": "stagDone"
+            },
+            "text": "Grass and an old backstop. The air feels like waiting. Something pale comes here at summer's end."
+          },
+          {
+            "text": "Grass, and a salt lick where the pale one stood. A trail runs north into the trees."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "stagDone"
+            },
+            "text": "You stand in the grass a long time. Nothing comes. Not yet. The field doesn't mind waiting."
+          },
+          {
+            "text": "You stand where it stood. The trail north is still there, faint, the way a thought stays after you've had it."
+          }
+        ]
+      }
     }
   ],
   "exits": [

@@ -189,7 +189,7 @@ REWRITE = {
   'page_bramble': (SLANT + ", the bottom corner chewed off.", [
     "Sat in the goat pen to meditate on non-attachment. Bramble ate my notes. Lesson complete."]),
 }
-BOOK = "In Yoshua's quick, slanting hand. Adapted from the opening of Doing It With Your Best Friend."
+BOOK = "In Yoshua's quick, slanting hand."  # adapted from the opening of Doing It With Your Best Friend (kept out of the player's view)
 REWRITE_HOW = {
   'f_rooftop': [
     "My first garden fried on a Brooklyn roof. I collapsed to my knees. Very rock star.",

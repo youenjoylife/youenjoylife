@@ -3551,7 +3551,14 @@
       "if": {
         "all": [
           {
-            "phase": "Late Summer"
+            "any": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "phase": "Early Fall"
+              }
+            ]
           },
           {
             "seen": "range"
@@ -8190,17 +8197,17 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
-          "t": "\"Something pale comes to the north field. Leave the bow.\"",
+          "t": "\"Something pale comes to the north field at summer's end. Leave the bow.\"",
           "show": {
             "flag": "th7"
           },
           "done": {
             "any": [
               {
-                "flag": "archeryReady"
+                "flag": "stagDone"
               },
               {
-                "flag": "th9"
+                "flag": "th8"
               }
             ]
           },

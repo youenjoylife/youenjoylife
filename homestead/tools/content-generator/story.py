@@ -321,7 +321,7 @@ RIDDLE = {"th5": "What does water know about going downhill?", "th6": "Who else 
           "th9": "What's at the back of the dark, when you stop reaching for the light?"}
 # =============================================================== STAGE 4: trim
 # ---- the pale stag, without the bow; the Thread passes it instead of the archery board
-TH7 = ("SOMETHING PALE COMES TO THE NORTH FIELD AT THE END OF SUMMER. LEAVE THE BOW ON THE RACK.", "Something pale comes to the north field. Leave the bow.")
+TH7 = ("SOMETHING PALE COMES TO THE NORTH FIELD AT THE END OF SUMMER. LEAVE THE BOW ON THE RACK.", "Something pale comes to the north field at summer's end. Leave the bow.")
 for q in cfg['quests']:
     if q.get('tag') != 'thread': continue
     for st in q['steps']:
@@ -346,7 +346,7 @@ if 'th8' in skills:
     skills['th8']['text'][0] = "Where the pale one stood, carved small in the backstop post."
 stag = ev('stag')
 if stag:
-    stag['if'] = ALL({"phase": "Late Summer"}, {"seen": "range"}, NF('stagDone'))
+    stag['if'] = ALL(ANY({"phase": "Late Summer"}, {"phase": "Early Fall"}), {"seen": "range"}, NF('stagDone'))
     for d in stag['do']:
         if 'choice' in d:
             ops = d['choice']['options']
@@ -411,6 +411,20 @@ def lantern(o):
         elif isinstance(v, list): o[k] = [x.replace('light a candle', 'light the lantern').replace('LIGHT A CANDLE', 'LIGHT THE LANTERN') if isinstance(x, str) else x for x in v]
 walk(cfg['quests'], lantern); walk(cfg['events'], lantern); walk(skills, lantern)
 
+# the north field is never empty before the stag comes: something to see, and when to come back
+for q in cfg['quests']:
+    if q.get('tag') == 'thread':
+        for st in q['steps']:
+            if TH7[1] in st['t']: st['done'] = ANY(F('stagDone'), F('th8'))
+rg = K.room('range')
+rg['hotspots'] = [h for h in rg['hotspots'] if h.get('tag') != T]
+rg['hotspots'].append({"tag": T, "id": "northfield", "name": "The North Field", "rect": [380, 520, 700, 260],
+    "if": ALL(NF('yearTwo'), NF('stagHere')),
+    "actions": {"look": [R("Grass and an old backstop. The ground is scuffed where something stood, a long time, often. It's too early. Yoshua's note said the end of summer.", i=ALL(NF('stagDone'), {"before": "Late Summer"})),
+                         R("Grass and an old backstop. The air feels like waiting. Something pale comes here at summer's end.", i=NF('stagDone')),
+                         R("Grass, and a salt lick where the pale one stood. A trail runs north into the trees.")],
+                "stay": [R("You stand in the grass a long time. Nothing comes. Not yet. The field doesn't mind waiting.", i=NF('stagDone')),
+                         R("You stand where it stood. The trail north is still there, faint, the way a thought stays after you've had it.")]}})
 K.save()
 _save('skills.json', skills)
 print('story ok:', len(cfg['puzzles']), 'puzzles;', len(HIDDEN), 'hiddenTo;', len(cfg['patterns']), 'patterns')

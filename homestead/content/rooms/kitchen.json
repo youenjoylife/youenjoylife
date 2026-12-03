@@ -1170,6 +1170,204 @@
         ],
         "use": [
           {
+            "tag": "r8fix",
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                },
+                {
+                  "has": [
+                    "tinder_bundle",
+                    "kindling",
+                    "dry_wood"
+                  ]
+                }
+              ]
+            },
+            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": [
+                  "tinder_bundle",
+                  "kindling",
+                  "dry_wood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "tag": "r8fix",
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
+          },
+          {
+            "tag": "r8fix",
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                },
+                {
+                  "has": [
+                    "tinder_bundle",
+                    "kindling",
+                    "dry_wood"
+                  ]
+                }
+              ]
+            },
+            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": [
+                  "tinder_bundle",
+                  "kindling",
+                  "dry_wood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "tag": "r8fix",
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
+          },
+          {
+            "tag": "r8fix",
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                },
+                {
+                  "has": [
+                    "tinder_bundle",
+                    "kindling",
+                    "dry_wood"
+                  ]
+                }
+              ]
+            },
+            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": [
+                  "tinder_bundle",
+                  "kindling",
+                  "dry_wood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "tag": "r8fix",
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
+          },
+          {
             "with": "dry_grass",
             "if": {
               "all": [

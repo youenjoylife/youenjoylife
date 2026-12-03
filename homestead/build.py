@@ -23,11 +23,25 @@ body = html.split('<!--BODY-->')[1].split('<!--/BODY-->')[0]
 fonts = re.search(r'<link rel="stylesheet" href="(https://fonts[^"]+)">', html).group(1)
 css = (root / 'css' / 'style.css').read_text()
 data = '<script>window.__CONTENT = ' + json.dumps(C, ensure_ascii=False).replace('</', '<\\/') + ';</script>'
+def sfx_inline():
+    # The recorded sound effects (music/sfx, all CC0: see music/sfx/CREDITS.md), inlined so the single page
+    # needs nothing beside it. audio.js decodes them only after the first tap starts the sound.
+    import base64
+    d = root / 'music' / 'sfx'
+    if not (d / 'index.json').exists(): return ''
+    ix = json.loads((d / 'index.json').read_text())
+    files = {}
+    for takes in ix.values():
+        for e in takes:
+            f = e[0] if isinstance(e, list) else e
+            files[f] = base64.b64encode((d / f).read_bytes()).decode()
+    return '<script>window.__SFX = ' + json.dumps({'index': ix, 'files': files}, separators=(',', ':')) + ';</script>'
+sfx = sfx_inline()
 scripts = ''.join('<script>\n' + (root / s).read_text() + '\n</script>' for s in re.findall(r'<script src="([^"]+)"></script>', html))
 title = C['config']['title']
 if '--fragment' in sys.argv:
     out = pathlib.Path(sys.argv[sys.argv.index('--fragment') + 1])
-    out.write_text(f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n</style>\n{body}\n{data}\n{scripts}')
+    out.write_text(f'<title>{title}</title>\n<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="stylesheet" href="{fonts}">\n<style>\n{css}\n</style>\n{body}\n{data}\n{sfx}\n{scripts}')
 else:
     out = root / 'homestead-gate.html'
     import base64
@@ -35,7 +49,7 @@ else:
     app = ('<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">'
            '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Homestead">'
            f'<meta name="theme-color" content="#1d160f"><link rel="apple-touch-icon" href="data:image/png;base64,{icon}">')
-    out.write_text(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title}</title>{app}<link rel="stylesheet" href="{fonts}"><style>\n{css}\n</style></head><body>{body}\n{data}\n{scripts}</body></html>')
+    out.write_text(f'<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{title}</title>{app}<link rel="stylesheet" href="{fonts}"><style>\n{css}\n</style></head><body>{body}\n{data}\n{sfx}\n{scripts}</body></html>')
 print(out, out.stat().st_size, 'bytes')
 
 if '--app' in sys.argv:

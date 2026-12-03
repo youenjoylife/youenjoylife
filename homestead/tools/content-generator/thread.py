@@ -68,13 +68,22 @@ OPENING = [
   ("The goats are calling. Milk them in the barn.", {"flag": "stoveLit"}, {"marked": "milkedAt"}, "Their udders are full and aching. Milk is food, every single day."),
   ("Keep the milk cold, in the dairy.", {"marked": "milkedAt"}, {"any": [{"flag": "milkChilling"}, {"flag": "th2"}]}, "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet."),
 ]
+PLACE = {"compost": "compost yard", "cellar": "cellar", "garden": "garden", "river": "river", "orchard": "orchard", "range": "archery range", "build": "build site"}
+def note_steps(i, n):
+    """The note's step is done when you've done what it asked (not when you find the next note);
+    then, until you find it, the line says where their next note is waiting."""
+    if i + 1 >= len(NOTES):
+        return [{"t": f"\"{n[6]}\"", "show": {"flag": n[0]}, "done": {"flag": "deepOpen"}, "why": WHY.get(n[0], "")}]
+    nxt = NOTES[i + 1]; did = {"any": [nxt[2], {"flag": nxt[0]}]}
+    return [{"t": f"\"{n[6]}\"", "show": {"flag": n[0]}, "done": did, "why": WHY.get(n[0], "")},
+            {"t": f"Something of theirs is waiting in the {PLACE.get(nxt[1], nxt[1])}.", "show": {"all": [{"flag": n[0]}, nxt[2]]}, "done": {"flag": nxt[0]},
+             "why": "You did what the note asked. They always left the next one where you'd need it."}]
 q = {"title": "The Thread", "tag": TAG,
      "text": "The family left a trail for whoever came next. It runs through one year: be warm, watered and fed by First Frost.",
      "done": {"flag": NOTES[-1][0]},
      "doneText": "You've followed their trail through the year. The rest is yours to find.",
      "steps": [{k: v for k, v in {"t": t, "show": sh, "done": dn, "why": w}.items() if v is not None} for t, sh, dn, w in OPENING] +
-              [{"t": f"\"{n[6]}\"", "show": {"flag": n[0]}, "done": {"flag": NOTES[i + 1][0]} if i + 1 < len(NOTES) else {"flag": "deepOpen"}, "why": WHY.get(n[0], "")}
-               for i, n in enumerate(NOTES) if n[0] != "th1"]}
+              [st for i, n in enumerate(NOTES) if n[0] != "th1" for st in note_steps(i, n)]}
 cfg['quests'] = [x for x in cfg['quests'] if x.get('tag') != TAG]
 cfg['quests'].insert(0, q)
 save('config.json', cfg)

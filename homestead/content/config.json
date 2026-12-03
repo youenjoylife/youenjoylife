@@ -8137,7 +8137,14 @@
             "flag": "th2"
           },
           "done": {
-            "flag": "th3"
+            "any": [
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "flag": "th3"
+              }
+            ]
           },
           "why": "The garden feeds the cellar, and the compost feeds the garden. Everything in the year starts there.",
           "where": "range",
@@ -8147,14 +8154,21 @@
           ]
         },
         {
-          "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
+          "t": "Something of theirs is waiting in the compost yard.",
           "show": {
-            "flag": "th3"
+            "all": [
+              {
+                "flag": "th2"
+              },
+              {
+                "skill": "compost_ratio"
+              }
+            ]
           },
           "done": {
-            "flag": "th4"
+            "flag": "th3"
           },
-          "why": "Finished compost for the beds, and something of theirs buried in it.",
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
           "where": "build",
           "nudge": [
             "\"Cold is coming. What keeps it out?\"",
@@ -8162,14 +8176,21 @@
           ]
         },
         {
-          "t": "\"The beds come first. They're hungry.\"",
+          "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
           "show": {
-            "flag": "th4"
+            "flag": "th3"
           },
           "done": {
-            "flag": "th5"
+            "any": [
+              {
+                "flag": "cellarKey"
+              },
+              {
+                "flag": "th4"
+              }
+            ]
           },
-          "why": "What goes in the ground now is what fills the cellar by First Frost.",
+          "why": "Finished compost for the beds, and something of theirs buried in it.",
           "where": "cellar",
           "nudge": [
             "\"Where the light doesn't go.\"",
@@ -8177,14 +8198,89 @@
           ]
         },
         {
+          "t": "Something of theirs is waiting in the cellar.",
+          "show": {
+            "all": [
+              {
+                "flag": "th3"
+              },
+              {
+                "flag": "cellarKey"
+              }
+            ]
+          },
+          "done": {
+            "flag": "th4"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
+        },
+        {
+          "t": "\"The beds come first. They're hungry.\"",
+          "show": {
+            "flag": "th4"
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "bedsAmended"
+              },
+              {
+                "flag": "th5"
+              }
+            ]
+          },
+          "why": "What goes in the ground now is what fills the cellar by First Frost."
+        },
+        {
+          "t": "Something of theirs is waiting in the garden.",
+          "show": {
+            "all": [
+              {
+                "flag": "th4"
+              },
+              {
+                "flag": "bedsAmended"
+              }
+            ]
+          },
+          "done": {
+            "flag": "th5"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
+        },
+        {
           "t": "\"Follow the water down. Someone at the river has been waiting.\"",
           "show": {
             "flag": "th5"
           },
           "done": {
-            "flag": "th6"
+            "any": [
+              {
+                "flag": "tracksRead"
+              },
+              {
+                "flag": "th6"
+              }
+            ]
           },
           "why": "Water for the whole year runs through the river."
+        },
+        {
+          "t": "Something of theirs is waiting in the river.",
+          "show": {
+            "all": [
+              {
+                "flag": "th5"
+              },
+              {
+                "flag": "tracksRead"
+              }
+            ]
+          },
+          "done": {
+            "flag": "th6"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"Fruit is coming on the old trees. The rest isn't only yours.\"",
@@ -8192,9 +8288,53 @@
             "flag": "th6"
           },
           "done": {
-            "flag": "th7"
+            "any": [
+              {
+                "any": [
+                  {
+                    "flag": "berriesDrying"
+                  },
+                  {
+                    "flag": "gotBerries"
+                  },
+                  {
+                    "flag": "gotApples"
+                  }
+                ]
+              },
+              {
+                "flag": "th7"
+              }
+            ]
           },
           "why": "Fruit dried now is sweetness all winter."
+        },
+        {
+          "t": "Something of theirs is waiting in the orchard.",
+          "show": {
+            "all": [
+              {
+                "flag": "th6"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "berriesDrying"
+                  },
+                  {
+                    "flag": "gotBerries"
+                  },
+                  {
+                    "flag": "gotApples"
+                  }
+                ]
+              }
+            ]
+          },
+          "done": {
+            "flag": "th7"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"Learn the bow. Read the board first.\"",
@@ -8202,9 +8342,33 @@
             "flag": "th7"
           },
           "done": {
-            "flag": "th8"
+            "any": [
+              {
+                "flag": "readRules"
+              },
+              {
+                "flag": "th8"
+              }
+            ]
           },
           "why": "The deer want the apples too. And winter wants meat."
+        },
+        {
+          "t": "Something of theirs is waiting in the archery range.",
+          "show": {
+            "all": [
+              {
+                "flag": "th7"
+              },
+              {
+                "flag": "readRules"
+              }
+            ]
+          },
+          "done": {
+            "flag": "th8"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
@@ -8212,9 +8376,33 @@
             "flag": "th8"
           },
           "done": {
-            "flag": "th9"
+            "any": [
+              {
+                "flag": "jarTested"
+              },
+              {
+                "flag": "th9"
+              }
+            ]
           },
           "why": "First Frost is coming. Shelter and dry wood before it."
+        },
+        {
+          "t": "Something of theirs is waiting in the build site.",
+          "show": {
+            "all": [
+              {
+                "flag": "th8"
+              },
+              {
+                "flag": "jarTested"
+              }
+            ]
+          },
+          "done": {
+            "flag": "th9"
+          },
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"When you're ready, light a candle and go to the back of the cellar.\"",

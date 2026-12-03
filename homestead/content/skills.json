@@ -8,7 +8,8 @@
       "Some jobs on this land are made for two. Find your friend, and the door opens."
     ],
     "ref": "Part Two: Community, Not Self-Sufficiency, PDF p. 45; Book 2, Composting Animals (\"the microbes being our friends\")",
-    "source": "book"
+    "source": "book",
+    "into": "hospitality"
   },
   "site": {
     "part": "The Garden",
@@ -21,7 +22,8 @@
     ],
     "ref": "Part Two: Colorado Foothills, Zone 5b Specifics, PDF p. 40",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "seed_sequence"
   },
   "read_land": {
     "part": "The Land",
@@ -34,7 +36,15 @@
     ],
     "source": "book",
     "ref": "Part Two: Reading Your Land, PDF p. 36; Reading Water on Your Land, PDF p. 52; Zone 5b Specifics (microclimates), PDF p. 41",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Reading the land",
+      "part": "The ground",
+      "lead": [
+        "Watch before you do anything permanent: where water runs and pools, where the sun lands, where the wind comes from.",
+        "Willows and cattails mark wet ground. Cottonwood holds a riverbank."
+      ]
+    }
   },
   "ditch": {
     "part": "The Land",
@@ -48,7 +58,8 @@
     ],
     "source": "book",
     "ref": "Part Two: Water, Your Most Important Resource (Irrigation Options), PDF p. 41; Water, What We Actually Work With, PDF p. 58",
-    "distilled": true
+    "distilled": true,
+    "into": "read_land"
   },
   "water_store": {
     "part": "The Land",
@@ -61,7 +72,14 @@
     ],
     "source": "book",
     "ref": "Part Two: Spring Development, PDF p. 56; Irrigation Options, PDF p. 42; Making Water Safe to Drink, PDF p. 59-60",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Water",
+      "part": "The ground",
+      "lead": [
+        "Keep the spring covered and the ground above it clear. Rain barrels are for seedlings. Doubtful water is filtered, then boiled."
+      ]
+    }
   },
   "compost_ratio": {
     "part": "Compost",
@@ -74,7 +92,15 @@
     ],
     "ref": "Part Three: Four-Pile Rotation, PDF p. 63-64; Carbon and Nitrogen, PDF p. 66-67",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Compost",
+      "part": "The ground",
+      "lead": [
+        "A pile is alive. Two or three parts brown to one part green, damp like a wrung-out sponge, turned while it's hot.",
+        "Your nose reads it. Finished compost is dark, crumbly, and smells like a forest floor."
+      ]
+    }
   },
   "compost_heat": {
     "part": "Compost",
@@ -84,7 +110,8 @@
       "Steam when you turn it means the hot phase is going. Mass holds heat: going into winter a three-foot cube freezes through, but a five-foot pile often keeps a hot core all winter."
     ],
     "ref": "Part Three: Four-Pile Rotation and Hot Pile Temperature Guide, PDF p. 64; Composting Through a Colorado Winter, PDF p. 70",
-    "source": "book"
+    "source": "book",
+    "into": "compost_ratio"
   },
   "compost_turn": {
     "part": "Compost",
@@ -94,7 +121,8 @@
       "Once winter cold sets in, stop turning: turning a winter pile lets out what heat it has for no benefit. Keep adding scraps all winter, covering each addition with carbon."
     ],
     "ref": "Part Three: Four-Pile Rotation, PDF p. 64; Composting Through a Colorado Winter, PDF p. 70",
-    "source": "book"
+    "source": "book",
+    "into": "compost_ratio"
   },
   "compost_smell": {
     "part": "Compost",
@@ -105,7 +133,8 @@
       "An earthy smell and dark color mean it's working perfectly."
     ],
     "ref": "Part Three: Troubleshooting Your Compost, PDF p. 64",
-    "source": "book"
+    "source": "book",
+    "into": "compost_ratio"
   },
   "compost_finished": {
     "part": "Compost",
@@ -117,7 +146,8 @@
     ],
     "ref": "Part Three: Knowing When It's Done and Curing, PDF p. 70; Troubleshooting (worms), PDF p. 64",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "compost_ratio"
   },
   "raw_manure": {
     "part": "Compost",
@@ -130,7 +160,8 @@
     ],
     "ref": "Part Three: Carbon and Nitrogen (C:N table, What Not to Compost), PDF p. 66-67; Four-Pile Rotation, PDF p. 64; Part Seven: Rabbits, PDF p. 234; Book 2: Compost",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "compost_ratio"
   },
   "seed_sequence": {
     "part": "The Garden",
@@ -143,7 +174,14 @@
     ],
     "ref": "Part Four: From Seed to Garden, Bumping Up, Hardening Off and Transplanting, PDF p. 85-89",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Seedlings",
+      "part": "The ground",
+      "lead": [
+        "Start, bump up, harden off, transplant, in that order. Tender things learn the weather slowly, a little more sun each day."
+      ]
+    }
   },
   "hail": {
     "part": "The Garden",
@@ -154,7 +192,14 @@
       "Keep covers close in July and watch the forecasts. Some crops shrug it off: garlic has survived hail that flattened other plants."
     ],
     "source": "book",
-    "ref": "Part One: The Non-Dual Approach, PDF p. 33; Part Two: Reading Sky and Land and Weather Reading, PDF p. 38-39; Garlic, PDF p. 116; Part Eighteen calendar (July), PDF p. 508"
+    "ref": "Part One: The Non-Dual Approach, PDF p. 33; Part Two: Reading Sky and Land and Weather Reading, PDF p. 38-39; Garlic, PDF p. 116; Part Eighteen calendar (July), PDF p. 508",
+    "nb": {
+      "title": "Hail",
+      "part": "The ground",
+      "lead": [
+        "Hail can come in almost any month here. Cover before the storm. After it, wait a few days before deciding what's dead."
+      ]
+    }
   },
   "garlic": {
     "part": "The Garden",
@@ -165,7 +210,8 @@
       "Hardneck types suit this climate best. Harvest the next July."
     ],
     "ref": "Part Four: Garlic, PDF p. 116-117; Colorado Foothills Planting Calendar, PDF p. 108",
-    "source": "book"
+    "source": "book",
+    "into": "squash_onions"
   },
   "potato_curing": {
     "part": "The Garden",
@@ -176,7 +222,8 @@
       "Without curing, potatoes rot in storage. Cured, they hold 6 months easily. Check monthly and pull any soft ones."
     ],
     "ref": "Part Four: Harvesting and Curing Potatoes, PDF p. 128-129",
-    "source": "book"
+    "source": "book",
+    "into": "squash_onions"
   },
   "squash_onions": {
     "part": "The Garden",
@@ -189,7 +236,14 @@
     ],
     "ref": "Part Four: Winter Squash, PDF p. 115; Onions, PDF p. 117-118; Part Eighteen calendar (October), PDF p. 508; Root cellar table, PDF p. 315-316",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Before the frost",
+      "part": "The ground",
+      "lead": [
+        "Everything comes in before the first killing frost. Squash, onions and potatoes cure before they're stored, and garlic goes in as the soil cools."
+      ]
+    }
   },
   "orchard": {
     "part": "Fruit",
@@ -202,7 +256,8 @@
     ],
     "source": "book",
     "ref": "Part Five: Storing the Harvest, Fruit and Berries, PDF p. 182; Part Nine: Cold Storage and Root Cellaring, PDF p. 315-316",
-    "distilled": true
+    "distilled": true,
+    "into": "coldbox"
   },
   "drying": {
     "part": "Fruit",
@@ -215,7 +270,8 @@
     ],
     "source": "book",
     "ref": "Part Nine: Drying and Dehydrating, PDF p. 313-314; Part Five: Storing the Harvest, PDF p. 182",
-    "distilled": true
+    "distilled": true,
+    "into": "coldbox"
   },
   "forage_greens": {
     "part": "Foraging",
@@ -228,7 +284,14 @@
     ],
     "source": "book",
     "ref": "Part Six: Before You Ever Pick Anything, PDF p. 184; Monthly Foraging Calendar, PDF p. 187; Dandelion, PDF p. 191; PDF p. 217",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Wild food: certain or nothing",
+      "part": "Wild things",
+      "lead": [
+        "Learn one or two plants at a time, through a whole season. A mushroom you can't name with total certainty stays where it is."
+      ]
+    }
   },
   "forage_berries": {
     "part": "Foraging",
@@ -241,7 +304,14 @@
     ],
     "source": "book",
     "ref": "Part Six: Trees of the Colorado Foothills, Serviceberry, PDF p. 209; Part Five: Storing the Harvest, PDF p. 182",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Wild fruit",
+      "part": "Wild things",
+      "lead": [
+        "Serviceberries come first, then wild plum and chokecherry. The fruit only, never the pits. Bears, birds and deer want it too."
+      ]
+    }
   },
   "mushroom_rule": {
     "part": "Foraging",
@@ -254,7 +324,8 @@
     ],
     "ref": "Part Six: Mushrooms, Certainty or Nothing, PDF p. 219; The Foolproof and the Deadly, PDF p. 213-214; PDF p. 185; A Note Before You Begin, PDF p. 3",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "forage_greens"
   },
   "cattail": {
     "part": "Foraging",
@@ -267,7 +338,8 @@
     ],
     "source": "book",
     "ref": "Part Sixteen: Fire, Tinder, PDF p. 482 and PDF p. 490; Part Six: Cattail, PDF p. 198",
-    "distilled": true
+    "distilled": true,
+    "into": "fire_plough"
   },
   "goats": {
     "part": "The Animals",
@@ -280,7 +352,14 @@
     ],
     "source": "book",
     "ref": "Part Seven: Housing and Fencing, PDF p. 245",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Goats",
+      "part": "Animals",
+      "lead": [
+        "Close every gate behind you. A goat must stay dry. A doe in milk eats a great deal of hay: count it before the snow."
+      ]
+    }
   },
   "milking": {
     "part": "Dairy",
@@ -294,7 +373,14 @@
     ],
     "ref": "Part Seven: The Milking Relationship, PDF p. 249-250; PDF p. 248; Part Eight: Our Chèvre, PDF p. 284; Handling Raw Milk, PDF p. 286",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Milking",
+      "part": "Animals",
+      "lead": [
+        "Same time, same routine, grain on the stand, a calm goat. Squeeze, don't pull. Clean hands and cold milk."
+      ]
+    }
   },
   "cream": {
     "part": "Dairy",
@@ -304,7 +390,8 @@
       "To get real cream from goat milk, the book says to use a cream separator. Without one, you get butter-making cream from cow milk, or from store heavy cream that you culture a little longer."
     ],
     "ref": "Part Eight: Goat, Cow, and Sheep Milk, What Changes, PDF p. 277; Cultured Butter, PDF p. 292; Book 2: Raw milk (dairy chapter)",
-    "source": "book"
+    "source": "book",
+    "into": "cheese"
   },
   "butter": {
     "part": "Dairy",
@@ -317,7 +404,8 @@
     ],
     "ref": "Part Eight: Cultured Butter, The Forgotten Art, PDF p. 291-292; Book 2: Cultured Butter and Buttermilk",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "cheese"
   },
   "rennet": {
     "part": "Dairy",
@@ -330,7 +418,8 @@
     ],
     "ref": "Part Eight: Rennet, What It Is and How to Make Your Own, PDF p. 296-297",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "cheese"
   },
   "cheese": {
     "part": "Fermentation and Preservation",
@@ -344,7 +433,14 @@
     ],
     "ref": "Book 1: Part Eight Dairy - Clabber p. 272; Cultured Butter p. 276-277; Aged Cheese / Simple Aged Tomme p. 277-279",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Cheese and butter",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "Raw milk sours into clabber on its own, and clabber starts butter and cheese. Rennet sets a firm curd. Cream shaken in a jar breaks into butter."
+      ]
+    }
   },
   "eggs": {
     "part": "Fermentation and Preservation",
@@ -357,7 +453,8 @@
     ],
     "ref": "Book 2: Preserving Fruit and Veggies - Preserved Eggs in Lime Water (Water Glassing); Book 1: Quick Reference, Egg Mastery and Preservation p. 507",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "coldbox"
   },
   "kraut": {
     "part": "Fermentation and Preservation",
@@ -371,7 +468,14 @@
     ],
     "ref": "Book 1: Part Nine - Lacto-Fermented Vegetables / Wild Sauerkraut p. 290-291, Our Salt Ratio for Kraut and Kimchi p. 293; Book 2: Fermenting Vegetables - \"Classic\" Sauerkraut",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Ferments",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "Salt pulls water out of cabbage to make its own brine. Keep everything under the brine and it keeps itself. If something smells bad, it is bad."
+      ]
+    }
   },
   "gambrel": {
     "part": "Meat and Harvest",
@@ -384,7 +488,14 @@
     ],
     "ref": "Part Ten: Processing Goats and Sheep, PDF p. 340-341; Processing Pigs, Hanging and Splitting, PDF p. 348; Aging Meat, PDF p. 335; PDF p. 336",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Meat and hide",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "An animal's life, used all the way: hung and cooled, cured slowly with salt, the hide scraped clean. The first time, with an experienced hand."
+      ]
+    }
   },
   "dry_cure": {
     "part": "Meat and Harvest",
@@ -397,7 +508,8 @@
     ],
     "ref": "Part Ten: Dry Curing, The Charcuterie Tradition, PDF p. 355-357; Elk and Pork Salami, No Nitrite, PDF p. 363-364; Book 2: curing chapter",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "gambrel"
   },
   "fire_plough": {
     "part": "Fire",
@@ -411,7 +523,15 @@
     ],
     "ref": "Part Sixteen: Fire, Beyond the Campfire (Primitive Fire Starting), PDF p. 490; Learning the Hand Drill / What Actually Works Around Here, PDF pp. 480-482",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Fire by hand",
+      "part": "Fire and wood",
+      "lead": [
+        "A dry spindle spun on a soft, dry hearth board makes hot dust, and the dust becomes an ember. The ember goes into a nest of dry grass with cattail fluff at its heart.",
+        "It takes many tries. The ones that don't work are part of it."
+      ]
+    }
   },
   "firewood": {
     "part": "Fire",
@@ -423,7 +543,14 @@
     ],
     "ref": "Part Sixteen: Cooking Over the Fire (Types of Wood), PDF pp. 483-484; What Not to Bother With, PDF p. 482; Part Fifteen: Rocket Mass Heaters, PDF p. 455; Timber Frame/Cordwood, PDF p. 453",
     "source": "general",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Dry wood",
+      "part": "Fire and wood",
+      "lead": [
+        "Green wood thuds when you knock it and hisses in the stove. Dry wood rings like a bell. What you split this year is for next winter."
+      ]
+    }
   },
   "winter_fire": {
     "part": "Fire",
@@ -437,7 +564,8 @@
     ],
     "source": "general",
     "ref": "Part Fifteen: Rocket Mass Heaters, The Most Efficient Wood Heat / Small Fire, Long Heat, PDF pp. 455-456; Part Eighteen: The Annual Homestead Flow (Fall), PDF p. 530",
-    "distilled": true
+    "distilled": true,
+    "into": "firewood"
   },
   "sourdough": {
     "part": "The Kitchen",
@@ -451,7 +579,14 @@
     ],
     "ref": "Book 1: Part Nine - Building a Wild Starter p. 293; Part Fifteen - Outdoor Wood-Fired Bread Oven p. 442; Quick Reference p. 506. Book 2: Homemade Sourdough Starter, Starter Maintenance, My 'Classic' Rustic Sourdough Bread",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Sourdough",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "A starter is flour, water and wild yeast. Feed it, keep it warm, not hot, and it doubles. Then it bakes bread."
+      ]
+    }
   },
   "nixtamal": {
     "part": "The Kitchen",
@@ -462,7 +597,8 @@
       "Ash water is lye, and lye is caustic. Use clean hardwood ash, wear gloves, pour slowly and away from your face, and pour off only the clear liquid, leaving the settled ash behind."
     ],
     "ref": "Book 1: Part Four - Corn p. 99 (dried corn for masa and polenta); Part Thirteen - Wood Ash Lye p. 407 (soap, caustic). Neither book gives a nixtamal method.",
-    "source": "general"
+    "source": "general",
+    "into": "beans"
   },
   "herbs": {
     "part": "Health, Medicine and the Body",
@@ -475,7 +611,14 @@
     ],
     "source": "book",
     "ref": "Part Nine: Drying and Dehydrating (Air Drying), PDF p. 313; Part Six: Yarrow (harvest), PDF p. 191; Part Twelve: Medicine, PDF p. 396",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Drying herbs",
+      "part": "Wild things",
+      "lead": [
+        "Small bundles, upside down, somewhere warm, airy and dark. Dry when a leaf crumbles at once."
+      ]
+    }
   },
   "tallow": {
     "part": "Crafts",
@@ -487,7 +630,14 @@
     ],
     "source": "book",
     "ref": "Part Thirteen: Crafts of the Homestead (Candles, Tallow and Beeswax), PDF pp. 420-421; Part Ten: Lard, Rendering and Uses (tallow is the same render), PDF p. 354",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Candles and soap",
+      "part": "Hands",
+      "lead": [
+        "Fat rendered slowly until it runs clear makes candles. Fat and lye from hardwood ash make soap, with gloves and eye protection."
+      ]
+    }
   },
   "hide": {
     "part": "Hides and Animal Materials",
@@ -500,7 +650,8 @@
     ],
     "source": "book",
     "ref": "Part Fourteen: Everything the Animal Still Has to Give, PDF pp. 431-432; Leather Tanning (Brain Tanning, Step by Step), PDF p. 432",
-    "distilled": true
+    "distilled": true,
+    "into": "gambrel"
   },
   "soap": {
     "part": "Crafts",
@@ -515,7 +666,8 @@
     ],
     "source": "book",
     "ref": "Part Thirteen: Crafts of the Homestead (Soap, Two Real Methods; Traditional Lye Soap; Wood Ash Lye, The Old Way), PDF pp. 421-422",
-    "distilled": true
+    "distilled": true,
+    "into": "tallow"
   },
   "dye": {
     "part": "Crafts",
@@ -527,7 +679,14 @@
     ],
     "source": "book",
     "ref": "Part Thirteen: Natural Dyeing (Plant Dyes), PDF p. 423",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Onion-skin dye",
+      "part": "Hands",
+      "lead": [
+        "Onion skins simmered long give yellow-orange to deep rust, and alum holds the color."
+      ]
+    }
   },
   "jar_test": {
     "part": "Building and Natural Materials",
@@ -540,7 +699,8 @@
     ],
     "ref": "Part Fifteen: The Cob Mix (squeeze test, jar test), PDF p. 441; Colorado Clay Specifically, PDF p. 447; Rammed Earth, PDF p. 449",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "cob"
   },
   "cob": {
     "part": "Building and Natural Materials",
@@ -554,7 +714,14 @@
     ],
     "ref": "Part Fifteen: Cob, Earth, Sand, and Straw (The Cob Mix; Building with Cob, The Process), PDF pp. 440-443",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Cob",
+      "part": "Hands",
+      "lead": [
+        "Clay soil, sand and straw, trodden together, built up in layers. Test the soil in a jar first, and keep the wall's feet dry."
+      ]
+    }
   },
   "living_roof": {
     "part": "Building and Natural Materials",
@@ -567,7 +734,8 @@
     ],
     "ref": "Part Fifteen: Living Roofs, PDF p. 458",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "cob"
   },
   "archery": {
     "part": "Trapping, Archery and Hunting",
@@ -580,7 +748,14 @@
     ],
     "source": "general",
     "ref": "Part Seventeen: Archery, Hunting, and Wild Harvest (Archery, The Practice), PDF p. 494; Archery, Many Bows, One Draw, PDF p. 498",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "The bow",
+      "part": "Hands",
+      "lead": [
+        "Breath, stance, draw, anchor, focus. A miss is information. Only what you'll use, and only a clean shot."
+      ]
+    }
   },
   "hunt": {
     "part": "Trapping, Archery and Hunting",
@@ -593,7 +768,8 @@
     ],
     "source": "book",
     "ref": "Part Seventeen: How Archery Found Me / Hunting in Colorado / Field Dressing, PDF pp. 494-495; Part Ten: Wild Game, PDF p. 367",
-    "distilled": true
+    "distilled": true,
+    "into": "archery"
   },
   "calendar": {
     "part": "Planning and Seasons",
@@ -607,7 +783,8 @@
     ],
     "ref": "Part Eighteen: The Annual Calendar, Boulder County Foothills, PDF pp. 507-508; The Annual Homestead Flow, PDF pp. 526-530; Part Four: Garlic, PDF p. 117; Harvesting and Curing Potatoes, PDF p. 129",
     "source": "book",
-    "distilled": true
+    "distilled": true,
+    "into": "squash_onions"
   },
   "pantry": {
     "part": "Fermentation and Preservation",
@@ -620,7 +797,8 @@
     ],
     "source": "general",
     "ref": "Book 1: Part Nine - Drying and Dehydrating p. 298; Part Four - Bush Beans and Pole Beans p. 110; Book 2: Dried Fruit, Herb Salt",
-    "distilled": true
+    "distilled": true,
+    "into": "coldbox"
   },
   "beans": {
     "part": "The Kitchen",
@@ -630,7 +808,14 @@
       "To cook them, pick them over for little stones and rinse. Soak them overnight in plenty of water, then simmer until fully tender but not mushy. Soaking first shortens the cook, and on a wood stove that saves fuel."
     ],
     "source": "general",
-    "ref": "Book 1: Part Four - Bush Beans and Pole Beans p. 110; Book 2: Homemade Tempeh (soak overnight, cook until tender)"
+    "ref": "Book 1: Part Four - Bush Beans and Pole Beans p. 110; Book 2: Homemade Tempeh (soak overnight, cook until tender)",
+    "nb": {
+      "title": "Beans, corn and cast iron",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "Beans dry on the plant until they rattle, and keep for years in jars. Corn for masa simmers in ash water. Cast iron stays dry and lightly oiled."
+      ]
+    }
   },
   "pump": {
     "part": "The Land",
@@ -640,7 +825,8 @@
       "Water from an untreated source isn't drinking water just because it came up clean. Yoshua runs his untreated well through a basic filter for the garden. For drinking, filter first, then boil."
     ],
     "source": "general",
-    "ref": "Not covered (pitcher pumps are not in the book); related: Part Two: Sprinklers, PDF p. 42; Making Water Safe to Drink, PDF p. 60"
+    "ref": "Not covered (pitcher pumps are not in the book); related: Part Two: Sprinklers, PDF p. 42; Making Water Safe to Drink, PDF p. 60",
+    "into": "water_store"
   },
   "food_safety": {
     "part": "Fermentation and Preservation",
@@ -654,7 +840,8 @@
     ],
     "source": "book",
     "ref": "Book 2: On Fermentation Safety; Canning Precautions; Kraut and Lacto-Fermentation Issues. Book 1: Part Nine - Water Bath Canning p. 297-298",
-    "distilled": true
+    "distilled": true,
+    "into": "kraut"
   },
   "cast_iron": {
     "part": "The Kitchen",
@@ -667,7 +854,8 @@
     ],
     "source": "general",
     "ref": "Book 2: Cast Iron Pizza, Dosa and Uttapam, Injera, bacon notes; Book 1: Part Eleven - The Fat Kitchen p. 368-369",
-    "distilled": true
+    "distilled": true,
+    "into": "beans"
   },
   "coldbox": {
     "part": "Fermentation and Preservation",
@@ -680,7 +868,14 @@
     ],
     "source": "general",
     "ref": "Book 1: Part Nine - Cold Storage and Root Cellaring p. 300-301",
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Keeping food",
+      "part": "Kitchen and cellar",
+      "lead": [
+        "Cold, dark and dry keep food: a root cellar, tins with tight lids, eggs under lime water, fruit dried in the sun. Apples apart from everything else."
+      ]
+    }
   },
   "raw_milk": {
     "part": "Dairy",
@@ -694,7 +889,8 @@
     ],
     "source": "book",
     "ref": "Part Eight: Raw Milk, What It Actually Is, PDF p. 285-286; Clabber, PDF p. 287; A Note Before You Begin, PDF p. 3; PDF p. 248",
-    "distilled": true
+    "distilled": true,
+    "into": "milking"
   },
   "wild_vinegar": {
     "part": "Fermentation and Preservation",
@@ -707,7 +903,8 @@
     ],
     "source": "book",
     "ref": "Book 2: Homemade Apple Cider Vinegar (ACV) - 'Alternatively' scrap method; Book 1: Part Nine - The Three Types of Fermentation p. 290, Quick Reference Vinegars p. 509",
-    "distilled": true
+    "distilled": true,
+    "into": "kraut"
   },
   "chile_ferment": {
     "part": "Fermentation and Preservation",
@@ -720,7 +917,8 @@
     ],
     "source": "book",
     "ref": "Book 1: Quick Reference, Fermented Vegetables and Condiments p. 507 (hot sauce: peppers + 2% brine, 2-3 weeks); Book 2: Fermented Hot Sauce; Book 1: Part Nine - Drying, Chili peppers p. 298",
-    "distilled": true
+    "distilled": true,
+    "into": "kraut"
   },
   "micro_compost": {
     "part": "Compost",
@@ -730,7 +928,8 @@
       "The white threads in compost are fungal mycelium working on the tough lignin. When the heat fades, the aging pile belongs to fungi and worms, and that's where stable humus forms."
     ],
     "source": "book",
-    "ref": "Part Three: Four-Pile Rotation and Troubleshooting, PDF p. 64; The Slow Pile, PDF p. 68"
+    "ref": "Part Three: Four-Pile Rotation and Troubleshooting, PDF p. 64; The Slow Pile, PDF p. 68",
+    "into": "compost_ratio"
   },
   "micro_brine": {
     "part": "Fermentation and Preservation",
@@ -743,7 +942,8 @@
     ],
     "source": "book",
     "ref": "Book 1: Part Nine - The Basics / Three Types of Fermentation p. 290, Wild Sauerkraut note p. 291; Book 2: How Fermentation Works Scientifically; Fermenting Vegetables",
-    "distilled": true
+    "distilled": true,
+    "into": "kraut"
   },
   "micro_starter": {
     "part": "The Kitchen",
@@ -756,7 +956,8 @@
     ],
     "source": "book",
     "ref": "Book 2: How Fermentation Works Scientifically; Homemade Sourdough Starter; Sourdough Starter Maintenance; Sourdough Bread Tips. Book 1: Part Nine - Building a Wild Starter p. 293",
-    "distilled": true
+    "distilled": true,
+    "into": "sourdough"
   },
   "micro_milk": {
     "part": "Dairy",
@@ -769,7 +970,8 @@
     ],
     "source": "book",
     "ref": "Part Eight: The Building Blocks of Milk, PDF p. 279-280; Goat, Cow, and Sheep Milk, PDF p. 277",
-    "distilled": true
+    "distilled": true,
+    "into": "milking"
   },
   "micro_soil": {
     "part": "The Garden",
@@ -781,7 +983,8 @@
     ],
     "source": "book",
     "ref": "Part One: Feeding Soil Not Plants, PDF p. 26; Part Two: Soil Health, Building Soil at Your Elevation, PDF p. 44-45",
-    "distilled": true
+    "distilled": true,
+    "into": "compost_ratio"
   },
   "micro_all": {
     "part": "The Philosophy",
@@ -791,7 +994,8 @@
       "Every crock, every pile, every bed of soil is full of them, working alongside you. \"It's not us vs them, we are all as one.\" You are less a grower than a host, a tender of soil."
     ],
     "source": "book",
-    "ref": "Book 2: Lacto-Fermentation and Composting Animals; Part One: Feeding Soil Not Plants, PDF p. 26"
+    "ref": "Book 2: Lacto-Fermentation and Composting Animals; Part One: Feeding Soil Not Plants, PDF p. 26",
+    "into": "compost_ratio"
   },
   "hospitality": {
     "part": "The Philosophy",
@@ -801,7 +1005,14 @@
       "Yoshua calls his savings account \"freezers filled to the brim and an endless sea of mason jars.\" When hail took his whole garden one July, friends came with food and cooked him meals. What comes back through people is worth more than what you could have kept."
     ],
     "source": "book",
-    "ref": "Part Two: Community, Not Self-Sufficiency (Finding the Gaps, Giving It Away), PDF p. 46-47; Part One: The Non-Dual Approach, PDF p. 33"
+    "ref": "Part Two: Community, Not Self-Sufficiency (Finding the Gaps, Giving It Away), PDF p. 46-47; Part One: The Non-Dual Approach, PDF p. 33",
+    "nb": {
+      "title": "Many hands",
+      "part": "Hands",
+      "lead": [
+        "What you make goes further shared. What comes back through people is worth more than what you could have kept."
+      ]
+    }
   },
   "page_cairn": {
     "part": "Yoshua's Journal",
@@ -2405,7 +2616,8 @@
       "Willow water: steep crushed green tips a day or two and soak cuttings in it before planting.",
       "Dead, dry cottonwood at a creekside tree's base makes a hearth board for the hand drill."
     ],
-    "distilled": true
+    "distilled": true,
+    "into": "read_land"
   },
   "wild_fruit": {
     "part": "Foraging",
@@ -2417,7 +2629,8 @@
       "Wild plum fruits in August; chokecherry in August and September, astringent raw, good cooked.",
       "Use the fruit only. Never eat the seeds or crack the pits."
     ],
-    "distilled": true
+    "distilled": true,
+    "into": "forage_berries"
   },
   "page_river": {
     "part": "Amiya's Drawings",
@@ -2524,7 +2737,8 @@
       "Mid-July hail still leaves time to resow bush beans (around 50 to 60 days), lettuce, spinach, radishes, turnips.",
       "The real defense: hail cloth over hoops, before the storm."
     ],
-    "distilled": true
+    "distilled": true,
+    "into": "hail"
   },
   "night_digger": {
     "part": "The Animals",
@@ -2536,7 +2750,14 @@
       "Cutworms curl into a C and cut transplants off at the soil line. A cardboard collar stops them.",
       "A skunk stamps and raises its tail before it sprays. Back away slowly."
     ],
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Cone-shaped holes",
+      "part": "Animals",
+      "lead": [
+        "Small holes overnight looked like damage. Watched, they were a skunk digging out the grubs and cutworms that cut your seedlings."
+      ]
+    }
   },
   "crows": {
     "part": "The Animals",
@@ -2548,7 +2769,14 @@
       "They remember faces for years, and teach other crows.",
       "Net or cover seed rows until the sprouts are a few inches tall."
     ],
-    "distilled": true
+    "distilled": true,
+    "nb": {
+      "title": "Crows remember",
+      "part": "Animals",
+      "lead": [
+        "Crows pull up sprouting seed, and they eat huge numbers of grasshoppers and grubs. They remember faces for years."
+      ]
+    }
   },
   "old_fish": {
     "part": "Trapping, Archery and Hunting",
@@ -2558,7 +2786,14 @@
       "Big old female fish produce far more eggs, and bigger, healthier ones, than small fish do. Taking the largest fish out of a small stream can thin it for years.",
       "Brown trout spawn in fall, scrubbing nests called redds into clean gravel at the tail of a pool. Don't wade across redds.",
       "Leave the old ones and the small ones. Take what you'll eat from a pool, and stop before it goes quiet."
-    ]
+    ],
+    "nb": {
+      "title": "The old fish",
+      "part": "Animals",
+      "lead": [
+        "The big old fish keep a stream full. Leave the old ones and the small ones, and stop before the pool goes quiet."
+      ]
+    }
   },
   "hay_math": {
     "part": "The Animals",
@@ -2570,7 +2805,8 @@
       "Drying a doe off lowers what she needs.",
       "Count your hay before the snow, not after."
     ],
-    "distilled": true
+    "distilled": true,
+    "into": "goats"
   },
   "bears_fruit": {
     "part": "Fruit",
@@ -2581,7 +2817,8 @@
       "Ripe fruit and windfalls draw bears. Pick as it ripens; clean up windfalls.",
       "Don't feed deer or elk. Wrap young trunks in hardware cloth before winter."
     ],
-    "distilled": true
+    "distilled": true,
+    "into": "forage_berries"
   },
   "page_pencil": {
     "part": "Amiya's Drawings",

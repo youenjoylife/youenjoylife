@@ -851,3 +851,36 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .glyphs small { font-size: 12px; }
 ul.patterns { list-style: none; padding: 0; }
 ul.patterns li { margin: 4px 0; }
+
+/* ---------- the Notebook, trimmed: a short lead, the details folded under it ---------- */
+.nb article .nb-lead { font-size: 17px; line-height: 1.5; }
+.nb-more { margin: 14px 0 6px; }
+.nb-more summary { cursor: pointer; font: 600 14px var(--font-display); color: var(--ink-soft); }
+.nb-more .nb-fold p { font-size: 15px; }
+/* ---------- Try it for real: field cards ---------- */
+.fcard { margin: 12px 0; padding: 10px 14px 12px; background: #f1f4e8; border-left: 4px solid var(--sage); border-radius: 0 6px 6px 0; }
+.fcard h4 { margin: 0 0 2px; color: var(--sage); }
+.fcard > p, .try > p { margin: 4px 0; }
+.fc-steps { margin: 6px 0 8px; padding-left: 22px; }
+.fc-steps li { margin: 3px 0; }
+.fc-tick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; cursor: pointer; padding: 4px 0; }
+.fc-tick input { width: 20px; height: 20px; accent-color: var(--sage); margin: 0; }
+.fc-when { font-size: 13px; }
+#print-cards { display: none; }
+@media print {
+  body.printing-cards > *:not(#print-cards) { display: none !important; }
+  body.printing-cards { background: #fff !important; overflow: visible !important; height: auto !important; }
+  body.printing-cards #print-cards { display: block; color: #000; font: 12pt/1.4 Georgia, serif; }
+  #print-cards h1 { font-size: 20pt; margin: 0 0 2pt; }
+  #print-cards .pc-sub { margin: 0 0 12pt; font-style: italic; }
+  #print-cards .pc-card { border: 1.5pt dashed #555; border-radius: 6pt; padding: 8pt 12pt; margin: 0 0 10pt; break-inside: avoid; page-break-inside: avoid; }
+  #print-cards h2 { font-size: 14pt; margin: 0 0 2pt; }
+  #print-cards .pc-why { margin: 0 0 4pt; font-style: italic; }
+  #print-cards ol { margin: 4pt 0; padding-left: 18pt; }
+  #print-cards .pc-tick { margin: 6pt 0 0; font-size: 12pt; }
+}
+/* ---------- the Thread, calm: where each chapter is now; finished ones folded ---------- */
+.quest.calm { gap: 8px; }
+.quest.calm > li span { display: block; font-size: 15px; }
+.quest-done summary { cursor: pointer; font: 600 15px var(--font-display); color: var(--sage); margin: 10px 0 4px; }
+.quest-done p { margin: 4px 0 0 4px; line-height: 1.6; }

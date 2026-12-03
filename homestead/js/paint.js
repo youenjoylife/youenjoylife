@@ -119,7 +119,7 @@ function shape(s) {
   if (s.poly) return `<polygon points="${s.poly}" ${a}/>`;
   if (s.path) return `<path d="${s.path}" ${a}/>`;
   if (s.line) { const [x1, y1, x2, y2] = s.line; return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${s.stroke || fill}" stroke-width="${s.width || 4}" stroke-linecap="round"${s.opacity !== undefined ? ` opacity="${s.opacity}"` : ''}/>`; }
-  if (s.group) return `<g${s.opacity !== undefined ? ` opacity="${s.opacity}"` : ''}>${s.group.map(shape).join('')}</g>`;
+  if (s.group) return `<g${s.opacity !== undefined ? ` opacity="${s.opacity}"` : ''}${s.dx || s.dy ? ` transform="translate(${s.dx || 0} ${s.dy || 0})"` : ''}>${s.group.map(shape).join('')}</g>`;
   return '';
 }
 

@@ -1063,8 +1063,109 @@
             ]
           }
         ],
-        "take": "It slides through your fingers. That's what rivers do."
-      }
+        "take": "It slides through your fingers. That's what rivers do.",
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "trout"
+                },
+                {
+                  "flag": "trout_bait"
+                },
+                {
+                  "has": "trout_line"
+                }
+              ]
+            },
+            "text": "You stop casting at the shadows. You walk up to the riffle, open your hand, and let the grasshopper go into the current with the line slack behind it, like anything else the river brings. A shadow lifts. A tug, hard.",
+            "do": [
+              {
+                "set": "st_troutDrift"
+              },
+              {
+                "choice": {
+                  "prompt": "A brown trout, gold-bellied, in your wet hands.",
+                  "options": [
+                    {
+                      "text": "Keep her. Thank her.",
+                      "then": [
+                        {
+                          "text": "You thank her, and mean it. Supper, and a story of how.",
+                          "do": [
+                            {
+                              "set": "trout_done"
+                            },
+                            {
+                              "meter": {
+                                "food": 2
+                              }
+                            },
+                            {
+                              "inc": "fish"
+                            },
+                            {
+                              "skill": "old_fish"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You caught your first trout on an old line, and thanked it.",
+                                "thread": "river"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Let her go.",
+                      "then": [
+                        {
+                          "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
+                          "do": [
+                            {
+                              "set": "trout_done"
+                            },
+                            {
+                              "evo": 2
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "old_fish"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You let your first trout go, and for a breath you saw out of her eye.",
+                                "thread": "river"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "text": "You open your hands over the water. Whatever you wanted from the river, it takes downstream, and doesn't bring it back. You feel lighter.",
+            "tag": "r8grip"
+          }
+        ]
+      },
+      "_verbs_r8grip": [
+        "release"
+      ]
     },
     {
       "id": "cottonwood",
@@ -1502,7 +1603,7 @@
             "tag": "fixes3"
           },
           {
-            "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning.",
+            "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning. Then you look up, the way his page said. In the still water past the doe, your own face, waiting. Someone at the river was waiting to meet you.",
             "do": [
               {
                 "meter": {
@@ -1658,10 +1759,19 @@
             "text": "Nothing. The heron is very good at nothing.",
             "tag": "deepen"
           }
+        ],
+        "release": [
+          {
+            "text": "You let go of wanting a fish. The heron, still as a post, turns one gold eye toward you, as if you'd finally said something interesting.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r8grip": [
+        "release"
       ]
     },
     {
@@ -2124,8 +2234,17 @@
             ]
           }
         ],
-        "listen": "Under the riffle's hiss, the deep pool is almost silent."
-      }
+        "listen": "Under the riffle's hiss, the deep pool is almost silent.",
+        "release": [
+          {
+            "text": "You stop trying to see into the pool. The glare goes off the water, and there they are, a dozen trout, holding in the current, facing upstream, waiting for what drifts down.",
+            "tag": "r8grip"
+          }
+        ]
+      },
+      "_verbs_r8grip": [
+        "release"
+      ]
     },
     {
       "id": "hg_dam",
@@ -2360,9 +2479,39 @@
               }
             ]
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "trout_hopMiss"
+                },
+                {
+                  "notFlag": "trout_bait"
+                }
+              ]
+            },
+            "text": "You stop grabbing and sit down in the grass. The clicking goes on all around you, then thins as the light goes, then stops. You sleep on the bank. At first light the grasshoppers sit stiff with dew on the stems, and you cup one like picking a berry.",
+            "do": [
+              {
+                "set": "trout_bait"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8grip"
+          }
         ]
       },
-      "tag": "chains_d"
+      "tag": "chains_d",
+      "_verbs_r8grip": [
+        "stay"
+      ]
     },
     {
       "id": "st_late",

@@ -336,7 +336,7 @@ retext(K.room('garden'), "Snow still on the north faces. Last frost comes mid-Ma
 
 # --- the cellar note and the Thread agree: the cellar opens early; its back is for last
 sk = _load('skills.json')
-retext(sk['page_compost'], "The cellar stays locked. It's the last thing you should open.", "The cellar is the house's memory. Go down slow, with a light, and leave the back of it for last.")
+retext(sk['page_compost'], "The cellar stays locked. It's the last thing you should open.", "The cellar is the house's memory. Go down slow, with a light, and leave the back of it for last.", need=False)
 
 # --- eating: what's food answers like food, what isn't says so plainly
 cfg['defaults']['eat'] = ["Not like that.", "Not as it is."]

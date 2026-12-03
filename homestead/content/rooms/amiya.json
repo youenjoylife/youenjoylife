@@ -823,6 +823,81 @@
           },
           {
             "if": {
+              "notFlag": "st8_d_coat"
+            },
+            "text": "Pinned at her eye height: a tall man in a long coat in a green field, one hand up, waving. Under it: PAPA SAYING HI TO THE NEW ONE.",
+            "do": [
+              {
+                "set": "st8_d_coat"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "st8_d_coat"
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "st8_d_blue"
+                }
+              ]
+            },
+            "text": "A new one, or one you missed: a sky colored in gray, hard, with the side of the crayon. Under it: I GAVE MY BLUE TO THE CROW TO KEEP.",
+            "do": [
+              {
+                "set": "st8_d_blue"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "st8_d_blue"
+                },
+                {
+                  "flag": "crow_done"
+                },
+                {
+                  "notFlag": "st8_d_blue2"
+                }
+              ]
+            },
+            "text": "The gray sky drawing. Someone has gone over a corner of it in blue, hard, so the paper shines.",
+            "do": [
+              {
+                "set": "st8_d_blue2"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "st8_knockAnswered"
+                },
+                {
+                  "notFlag": "st8_d_knock"
+                }
+              ]
+            },
+            "text": "Mama in a circle, with a smaller circle inside her, and an ear drawn against a wall. KNOCK KNOCK. WHO IS THERE. BABY.",
+            "do": [
+              {
+                "set": "st8_d_knock"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "if": {
               "flag": "ajaClue1"
             },
             "text": "Goats, the sun, the house with smoke coming out, three people holding hands, a fourth small one drawn in later in a different crayon. Every sky is blue."
@@ -865,6 +940,38 @@
             },
             "text": "A red tin of crayons, sorted by color. For a breath, once, it was whole.",
             "tag": "r8bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "crowsFed"
+                    },
+                    {
+                      "flag": "crowsScared"
+                    },
+                    {
+                      "flag": "crowsShot"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "crow_done"
+                },
+                {
+                  "notFlag": "st8_tin"
+                }
+              ]
+            },
+            "text": "A red tin of crayons, sorted by color, the blue slot empty. Tucked under the lid, in her capitals: BLUE IS AT THE CROWS. ASK NICE.",
+            "do": [
+              {
+                "set": "st8_tin"
+              }
+            ],
+            "tag": "r8story"
           },
           {
             "if": {

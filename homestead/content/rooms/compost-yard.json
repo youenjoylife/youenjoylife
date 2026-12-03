@@ -1831,8 +1831,17 @@
             "with": "scraps",
             "text": "Use Make on the bay. Browns with your greens."
           }
+        ],
+        "listen": [
+          {
+            "text": "Flies, a beetle in the straw, and, under it, the faint crackle of a pile getting to work.",
+            "tag": "r8grip"
+          }
         ]
-      }
+      },
+      "_verbs_r8grip": [
+        "listen"
+      ]
     },
     {
       "id": "hotbay",
@@ -2545,10 +2554,26 @@
             ],
             "tag": "mind"
           }
+        ],
+        "soften": [
+          {
+            "text": "Steam, rot, sweetness. You stop flinching at the smell. It smells like something being turned back into ground.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let the pile do what piles do. It doesn't need you watching. It's working.",
+            "tag": "r8grip"
+          }
         ]
       },
       "_verbs_mind": [
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release"
       ]
     },
     {

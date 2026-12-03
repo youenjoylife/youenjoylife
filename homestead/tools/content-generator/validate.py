@@ -92,6 +92,7 @@ for q in cfg.get('quests',[]):
 risks=[]
 for g in cfg.get('grip',[]):
     v=g['verb']
+    if g.get('heir') and any(x['id']==g['heir'] for x in cfg.get('verbs',[])): continue  # its heir carries its rules (js/grip.js carriedBy)
     if v in ('clock','look') or (acts_of(g.get('loosen')) and max(acts_of(g.get('loosen')))>=5 and 'any' not in json.dumps(g.get('loosen'))[:8]): continue
     own=set(flags_in(g.get('loosen')))
     need=set()

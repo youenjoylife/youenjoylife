@@ -1133,8 +1133,24 @@
             "with": "cold_milk",
             "text": "Cream goes in a churn. Let the milk give up its cream in the cooler first."
           }
+        ],
+        "listen": [
+          {
+            "text": "You work the dasher with your ear close. Slosh, slosh, a long time. When the butter breaks, the sound changes: a thump, and a thinner slosh around it. That's how you know.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You churn slowly, not hurrying it. Your arms get the rhythm before your head does.",
+            "tag": "r8grip"
+          }
         ]
-      }
+      },
+      "_verbs_r8grip": [
+        "listen",
+        "stay"
+      ]
     },
     {
       "id": "press",

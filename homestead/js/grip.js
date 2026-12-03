@@ -39,17 +39,90 @@ function gripTick() {
     const v = g.verb, st = gripState(v), at = S.gripAt[v] || { steps: 0, solved: 0 };
     const tight = (S.gripTight || {})[v];
     if (st === 'held' && !(S.gripKept || {})[v] && test(g.loosen) && (tight === undefined || now - tight >= 5)) {
-      gripSet(v, 'ghost');
+      gripSet(v, 'ghost'); gripFx(v, 'loosen');
       say(`<span class="newverb grip">${fill(g.ghostText || (v === 'look' ? 'You stop looking at things and start seeing them.' : v === 'clock' ? 'You stop counting the days.' : `You reach for ${cap1(v)} less than you used to.`))}</span>`);
       if (v === 'take' && !S.flags.takeFadeTold) { S.flags.takeFadeTold = true; say('<span class="crayon">YOU DONT NEED THAT ONE ANYMORE.</span>'); }
     } else if (st === 'ghost' && (v !== 'look' || (S.act || 1) >= 5) && ((S.counts.solved || 0) > at.solved || now - at.steps >= 3)) {
-      gripSet(v, 'gone');
-      if (G.ui.verb === v) G.ui.verb = 'look';
+      gripSet(v, 'gone'); gripFx(v, 'crumble');
+      const heir = g.heir && verbsNow().some((x) => x.id === g.heir) ? g.heir : null;
+      if (heir) G.ui.verbFlash = heir;
+      if (G.ui.verb === v) G.ui.verb = heir || 'look';
       if (v === 'look' && G.ui.verb === 'look') G.ui.verb = 'stay';
       say(`<span class="newverb grip gone">${fill(g.goneText || (v === 'clock' ? 'The days stop needing to be counted.' : `${cap1(v)} is gone from your hands. You don't miss it.`))}</span>`);
+      if (g.heirText) say(`<span class="newverb grip heir">${fill(g.heirText)}</span>`);
     }
   }
   hiddenToTick(); patternTick();
+}
+/* Visible letting go: a verb that loosens shivers into an outline on the bar; a verb that goes
+   crumbles there for a moment before it leaves, and the verb that carries its work now glows.
+   Sound cues: 'loosen', 'crumble', 'grow' (played as named cues when audio.js has them, else as
+   the nearest built-in sound). */
+const GRIP_SFX_FALLBACK = { loosen: 'tick', crumble: 'shrink', grow: 'skill' };
+function gripSfx(kind) {
+  if (typeof sfx !== 'function') return;
+  try { sfx(typeof CUES === 'object' && CUES && CUES[kind] ? kind : (GRIP_SFX_FALLBACK[kind] || kind)); } catch (e) { /* sound off */ }
+}
+function gripFx(v, kind) {
+  const ms = kind === 'crumble' ? 2600 : 1800;
+  G.ui.gripFx = { v, kind, until: Date.now() + ms };
+  gripSfx(kind);
+  if (typeof render === 'function') setTimeout(() => { if (G.ui.gripFx && Date.now() >= G.ui.gripFx.until) { G.ui.gripFx = null; render(); } }, ms + 60);
+}
+// the bar's extra classes for a verb that is loosening right now, and the crumbling ghost of one just gone
+function gripFxClass(id) { const f = G.ui.gripFx; return f && f.v === id && f.kind === 'loosen' && Date.now() < f.until ? ' loosening' : ''; }
+function gripFxCrumble() {
+  const f = G.ui.gripFx; if (!f || f.kind !== 'crumble' || Date.now() >= f.until) return '';
+  const v = (cfg().verbs || []).find((x) => x.id === f.v); if (!v) return '';
+  return `<button class="verb crumble" disabled aria-hidden="true">${[...v.label].map((ch, i) => `<span style="--i:${i}">${esc(ch)}</span>`).join('')}</button>`;
+}
+/* Verbs that live inside another one (config.verbMerge, e.g. speak -> ask, eat -> use, close -> open)
+   never take a place on the bar; the host carries their rules. A verb that has let go hands its work
+   to its heir (config.grip[].heir): Ask carries Take, Use carries Make. */
+function mergedInto(v) { return (cfg().verbMerge || {})[v] || null; }
+function carriedBy(verb) {
+  const out = [];
+  Object.entries(cfg().verbMerge || {}).forEach(([m, host]) => { if (host === verb && m !== 'close') out.push(m); });
+  gripList().forEach((g) => { if (g.heir === verb && G.S && gripState(g.verb) === 'gone') out.push(g.verb); });
+  return out;
+}
+// the first rule in a list that would fire now (no item in hand)
+function firstRule(rules) {
+  if (!rules) return null;
+  const list = (typeof rules === 'string' ? [{ text: rules }] : arr(rules)).map((r) => (typeof r === 'string' ? { text: r } : r));
+  return list.find((r) => !r.with && test(r.if)) || null;
+}
+const ALREADY = /\b(already|it's open|it's shut)\b/i;
+// Open toggles: on something already open, it closes (Close lives inside Open now)
+function openToggles(acts) {
+  if (!acts.close || !mergedInto('close')) return false;
+  const o = firstRule(acts.open), c = firstRule(acts.close);
+  if (!c || ALREADY.test(c.text || '')) return false;
+  return !o || (ALREADY.test(o.text || '') && !(o.do && arr(o.do).length));
+}
+// a verb's own rules, then the ones it carries; true if anything fired
+function fireCarried(verb, acts) {
+  const ms = carriedBy(verb).filter((m) => acts[m] && firstRule(acts[m]));
+  const does = (m) => { const r = m === 'open' && openToggles(acts) ? firstRule(acts.close) : firstRule(acts[m]); return !!(r && r.do && arr(r.do).length); };
+  // something that changes the world first (a gift, a door), then a plain answer
+  const order = ms.filter(does).concat(ms.filter((m) => !does(m)));
+  for (const m of order) {
+    const lead = (cfg().heirLead || {})['from_' + m];
+    const r = firstRule(acts[m]); const gives = r && JSON.stringify(r.do || []).includes('"give"');
+    if (lead && gripState(m) === 'gone' && (m !== 'take' || gives) && !(m === 'open' && openToggles(acts)) && does(m) && (G.S.counts['heir_' + m] = (G.S.counts['heir_' + m] || 0) + 1) <= 3) say(`<span class="dim">${fill(lead)}</span>`);
+    if (m === 'open' && openToggles(acts) && fire(acts.close)) return true;
+    if (fire(acts[m])) return true;
+  }
+  return false;
+}
+// instructions in the world name the verb that carries the work now
+function gripWords(t) {
+  if (!G.S || !G.S.grip || t.indexOf('<') === 0 && t.indexOf('newverb') > 0) return t;
+  const g = G.S.grip;
+  if (g.make === 'gone') t = t.replace(/\bUse Make\b/g, 'Use, empty-handed,').replace(/\bTry Make\b/g, 'Try Use, empty-handed');
+  if (g.take === 'gone') t = t.replace(/\bTake it first\./g, 'Ask for it first.').replace(/\bTry Take\./g, 'Try Ask.').replace(/\bTake it\.(?= That's how they know)/g, 'Ask, and it comes to you.').replace(/\bYour hands will do\. Take it\./g, 'Your hands will do. Ask for it.').replace(/\bchoose Take and tap it in your pack twice\b/g, 'choose Use and tap it in your pack twice');
+  if (g.open === 'gone') t = t.replace(/\(Open it\)/g, '(Ask it)');
+  return t;
 }
 // hotspots that only exist once a verb has let go
 function hiddenOk(h) { return !h.hiddenTo || gripState(h.hiddenTo) === 'gone'; }

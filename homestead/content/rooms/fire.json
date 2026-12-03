@@ -1859,8 +1859,24 @@
             ],
             "with": "fire_plough"
           }
+        ],
+        "soften": [
+          {
+            "text": "Black stones, white ash, a ring of bare earth from years of feet. A lot of evenings happened here.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of making a fire happen. You sit by the cold ring as if it were lit. After a while the evening feels warm anyway.",
+            "tag": "r8grip"
+          }
         ]
-      }
+      },
+      "_verbs_r8grip": [
+        "soften",
+        "release"
+      ]
     },
     {
       "id": "pot",

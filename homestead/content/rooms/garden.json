@@ -2770,6 +2770,24 @@
             }
           ]
         },
+        "soften": [
+          {
+            "text": "You stop seeing weeds and see who's growing: nettle, lambsquarters, a volunteer squash from last year's pile.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of the garden you planned. The one that's here is doing fine.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the beds what they need. Water, in the dry corner. Shade, for the lettuce bolting in the sun.",
+            "tag": "r8grip"
+          }
+        ],
         "make": [
           {
             "if": {
@@ -2953,6 +2971,11 @@
         "evo": 1,
         "text": "Pressed into the soil at the end of a bed, under a stone: a drawing."
       },
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "ask"
+      ],
       "_verbs_r8bugs": [
         "make"
       ]
@@ -4277,7 +4300,13 @@
         ],
         "listen": {
           "text": "A busy sound in the leaves. Then, from the hedge, wings. Maybe let it come."
-        }
+        },
+        "soften": [
+          {
+            "text": "You stop hating them. Up close they're green as glass, and a ladybug larva is already walking the stem toward them.",
+            "tag": "r8grip"
+          }
+        ]
       },
       "if": {
         "all": [
@@ -4305,6 +4334,9 @@
           ],
           "size": 2.5
         }
+      ],
+      "_verbs_r8grip": [
+        "soften"
       ]
     },
     {
@@ -4403,8 +4435,237 @@
       },
       "actions": {
         "look": "Moss-backed, frost-striped, eyes holding a little light.",
-        "stay": "You hold still and watch it work."
-      }
+        "stay": [
+          {
+            "text": "You hold still. It noses up a fat gray cutworm, curled like a C. Crunch. Another. Every hole is a seedling saved. At sunrise it waddles off and looks back at you once.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerWatched"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "night_digger"
+              },
+              {
+                "ripple": {
+                  "text": "You watched the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "text": "You hold still and watch it work."
+          }
+        ],
+        "listen": [
+          {
+            "text": "You hold still. It noses up a fat gray cutworm, curled like a C. Crunch. Another. Every hole is a seedling saved. At sunrise it waddles off and looks back at you once.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerWatched"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "night_digger"
+              },
+              {
+                "ripple": {
+                  "text": "You watched the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "soften": [
+          {
+            "text": "You hold still. It noses up a fat gray cutworm, curled like a C. Crunch. Another. Every hole is a seedling saved. At sunrise it waddles off and looks back at you once.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerWatched"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "night_digger"
+              },
+              {
+                "ripple": {
+                  "text": "You watched the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "take": [
+          {
+            "text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerGone"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You chased off the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "use": [
+          {
+            "text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerGone"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You chased off the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "make": [
+          {
+            "text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerGone"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You chased off the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "open": [
+          {
+            "text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerGone"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You chased off the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ],
+        "close": [
+          {
+            "text": "It stamps twice and lifts that frost-white tail. You understand a half-second late. You smell of it for three days. It doesn't come back.",
+            "do": [
+              {
+                "unset": "diggerHere"
+              },
+              {
+                "set": "diggerGone"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You chased off the night-digger.",
+                  "thread": "digger"
+                }
+              }
+            ],
+            "tag": "r8story"
+          }
+        ]
+      },
+      "_verbs_r8story": [
+        "listen",
+        "soften",
+        "take",
+        "use",
+        "make",
+        "open",
+        "close"
+      ]
     },
     {
       "id": "hivestand",

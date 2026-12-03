@@ -200,7 +200,7 @@ function alone(t) {
 }
 function fill(t) {
   if (!t) return t;
-  return alone(String(t))
+  return (typeof gripWords === 'function' ? gripWords(alone(String(t))) : alone(String(t)))
     .replace(/\{wallYou\}/g, () => wallYou())
     .replace(/\{lastFriend\}/g, () => lastYear('friend'))
     .replace(/\{lastDeed\}/g, () => lastYear('deed'))
@@ -379,11 +379,15 @@ function learn(id) {
   // one page per step is announced; more pages in the same step are counted, and told once at the end
   if (['story', 'voice', 'teaching'].includes(sk.source)) { if (G.quietPages || G.pageStep) { G.morePages = (G.morePages || 0) + 1; return; } G.pageStep = true; }
   // the first few say where things go; after that, just the thing itself
-  const tip = (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
+  // a skill merged into a notebook entry is told once, by the entry's name; later pages of it go in quietly
+  const key = sk.into && G.C.skills[sk.into] ? sk.into : id;
+  const kin = Object.keys(G.C.skills).filter((k) => k !== id && (k === key || G.C.skills[k].into === key) && G.S.skills.includes(k));
+  const quiet = !['story', 'voice', 'teaching'].includes(sk.source) && kin.length > 0;
+  const tip = !quiet && (G.S.counts.nbTips = (G.S.counts.nbTips || 0) + 1) <= 2;
   const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
   if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
   else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
-  else say(`<span class="skill" data-skill="${id}">✎ ${sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
+  else if (!quiet) say(`<span class="skill" data-skill="${key}">✎ ${(G.C.skills[key].nb || {}).title || sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
   // a glimmer, now and then, as you learn: the self loosening, slowly
   if (['book', 'general', 'teaching'].includes(sk.source)) {
     const n = (G.S.counts.glim = (G.S.counts.glim || 0) + 1);
@@ -448,36 +452,54 @@ function placeSounds(key) {
   const second = pool[j].charAt(0).toLowerCase() + pool[j].slice(1);
   return [cap1(pool[i]), second];
 }
-// Defaults for the inner verbs, so every thing in the world answers them.
+// Defaults for the inner verbs, so every thing in the world answers them: each place has its own
+// lines (config.beingLines[room][verb], {the} is the thing), the same line for the same thing.
+function beingLine(verb, h, key) {
+  const L = cfg().beingLines || {}; const pool = ((L[G.S.room] || {})[verb]) || ((L['*'] || {})[verb]) || [];
+  if (!pool.length) return '';
+  return pool[hashKey(key) % pool.length].replace(/\{the\}/g, ref(h.name)).replace(/\{The\}/g, cap1(ref(h.name)));
+}
 function innerVerb(verb, h) {
-  const S = G.S; const act = S.act || 1; const key = `${verb}_${S.room}_${h.id}`;
+  const S = G.S; const key = `${verb}_${S.room}_${h.id}`;
   const first = !S.flags[key]; S.flags[key] = true;
-  const name = ref(h.name).replace(/^the /, '');
   const the = ref(h.name);
+  const own = beingLine(verb, h, key);
   if (verb === 'listen') {
-    const snd = placeSounds(key);
-    say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`);
+    if (own) say(cap1(own));
+    else { const snd = placeSounds(key); say(`You listen to ${the}. ${snd[0]}, then ${snd[1]}.`); }
     if (first) evolve(0.5);
   } else if (verb === 'stay') {
     const UNDER = ['cellar', 'underhill', 'icebox'].includes(S.room) || /^micro_/.test(S.room);
     const SMALL = UNDER ? ['The dark settles around you like water', 'A drop falls somewhere, and you wait for the next one', 'Your breathing slows down to the speed of the place', 'The cool comes up through your feet'] : INDOOR.includes(S.room) ? ['The light moves an inch along the wall', 'A fly lands, considers, and leaves', 'Your breathing slows down to the speed of the place', 'Somewhere a board ticks as it settles', 'Dust turns over slowly in the light'] : ['A beetle crosses the ground in front of you and takes its time about it', 'The light moves an inch', 'A fly lands, considers, and leaves', 'The wind drops, then comes back from somewhere else', 'Your breathing slows down to the speed of the place', 'A bird you can\'t see starts and stops'];
-    say(`You stay with ${the} a while, and just watch. Nothing happens. Then small things do. ${SMALL[hashKey(key) % SMALL.length]}.`);
+    say(own ? cap1(own) : `You stay with ${the} a while, and just watch. ${SMALL[hashKey(key) % SMALL.length]}.`);
     advance(0.5); if (first) { evolve(1); meter('spirit', 1); }
   } else if (verb === 'soften') {
-    say(`You loosen your grip on how ${the} should be. It doesn't change. You do, a little.`);
+    say(own ? cap1(own) : `You stop holding ${the} to what it should be. It looks different at once: older, and more itself.`);
     if (first) evolve(0.5);
   } else if (verb === 'release') {
-    say(`You let go of whatever you wanted from ${the}. It goes on being exactly itself.`);
+    say(own ? cap1(own) : `You let go of whatever you wanted from ${the}. What's left is just ${the}, and it's enough.`);
     if (first) evolve(0.5);
   } else if (verb === 'ask') {
     const pl = /[^s]s$/i.test(plainName(h.name).split(/\s+/).pop()); // the ducks, the berries: they
     const ANS = pl ? ['The answer is how they already are', 'They answer by going on doing what they do', 'You wait. The answer is in the waiting', 'They show you, if you keep watching'] : ['The answer is how it already is', 'It answers by going on doing what it does', 'You wait. The answer is in the waiting', 'It shows you, if you keep watching'];
-    say(`You ask ${the}, without words, what ${pl ? 'they need' : 'it needs'}. ${ANS[hashKey(key) % ANS.length]}.`);
+    say(own ? cap1(own) : `You ask ${the}, without words, what ${pl ? 'they need' : 'it needs'}. ${ANS[hashKey(key) % ANS.length]}.`);
     if (first) evolve(0.5);
   } else if (verb === 'be') {
-    say(`You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
+    say(own ? cap1(own) : `You stop doing anything at all to ${the}. There is ${the}, and there is this, and they are not two things.`);
     if (first) evolve(1);
   }
+}
+// the inner verbs on something you carry
+function itemBeing(verb, it) {
+  const n = ref(it.name); const k = hashKey(verb + it.name);
+  const L = {
+    ask: [`You hold ${n} and ask it where it wants to go. It gets a little heavier toward one place. You'll know it when you're there.`, `You ask ${n} what it's for. It's for something, here. Not in your pack.`],
+    stay: [`You hold ${n} in your open hand a while. You notice its weight, its warmth, the way it was made.`, `You sit with ${n} in your lap. It was made by somebody's hands, for somebody's hands.`],
+    listen: [`You hold ${n} to your ear. Your own pulse, and under it, faintly, the place it came from.`],
+    soften: [`You loosen your fingers around ${n}. It doesn't fall. It was never going to.`],
+    be: [`${cap1(n)}, and your hand, and nothing between them that needs doing.`],
+  }[verb] || [`${cap1(n)}.`];
+  say(L[k % L.length]);
 }
 const PLACE_SOUND = { wind: 'wind moving through the grass', birds: 'birds somewhere close', creek: 'water running below', room: 'the house ticking as it settles', wood: 'a board easing in the floor', fire: 'the stove ticking', bees: 'bees working', brook: 'the river talking to itself', drip: 'water dripping somewhere in the dark', micro: 'a hum under everything, a hundred small voices far away at once', aura: 'a low hum, like a held note', bells: 'bells, very far off, or very small', crickets: 'crickets in the grass', goats: 'a goat complaining somewhere', hens: 'hens muttering' };
 function actPlace(verb) {
@@ -534,7 +556,7 @@ function roomFor(effects) {
     if (e.swap && has(e.swap[0])) need += sz(e.swap[1]) - sz(e.swap[0]);
   }
   if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
-  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
+  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: ${typeof gripState === 'function' && gripState('take') === 'gone' ? 'choose Use, then tap something you carry twice' : 'choose Take, then tap something you carry'}. It waits in a pile here.</span>`);
   return false;
 }
 function runAll(rules) {
@@ -682,7 +704,7 @@ function pickUp(id) {
 }
 function pileAction(verb) {
   const items = pileItems();
-  if (verb === 'take' || verb === 'open') {
+  if (['take', 'open', 'ask'].includes(verb) || (verb === 'use' && typeof gripState === 'function' && gripState('take') === 'gone')) {
     G.ui.choice = { prompt: 'Pick up what?', options: items.map((id) => ({ text: item(id).name, echo: false, then: [{ do: [{ pickup: id }] }] })).concat([{ text: 'Leave it all here.', echo: false, then: [{ text: 'You leave the pile where it is.' }] }]) };
   } else say(`Your things, set down here: ${items.map((id) => item(id).name.toLowerCase()).join(', ')}.`);
 }
@@ -827,6 +849,7 @@ function checkEvents() {
     const big = !ev.room && bigEvent(ev);
     if (!ev.room && G.seasonTurned) continue; // the season turning is enough for one step; the rest comes next
     if (big && G.bigThisStep) continue; // something big already happened this step; this one waits
+    if (ev.strange && typeof strangeWaits === 'function' && strangeWaits()) continue; // r8 story: one strange thing per trip or day; the rest wait
     const ask = JSON.stringify(ev.do || '').match(/"prompt":\s*"((?:[^"\\]|\\.)*)"/);
     if (ask) {
       if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 4) continue; // questions don't come back to back: four steps apart
@@ -834,6 +857,7 @@ function checkEvents() {
       if (OPINION.test(ask[1]) && (step - (S.counts.lastOpinion !== undefined ? S.counts.lastOpinion : -99) < 8 || (S.tick || 0) - lastOp < 2)) continue; // and opinions are asked rarely
     }
     G.S.fired[ev.id] = true;
+    if (ev.strange && typeof strangeMark === 'function') strangeMark(); // r8 story
     if (quietFind(ev) && G.foundStep) { G.quietPages = true; run(ev.do); G.quietPages = false; continue; } // one find per step is told; the rest go quietly into the Notebook
     if (quietFind(ev)) G.foundStep = true;
     if (ev.text) say(ev.text);
@@ -881,8 +905,8 @@ function puzzleTick() {
       S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
       (S.pzOpenedAt = S.pzOpenedAt || {})[next.id] = S.tick || 0;
       (next.steps || []).forEach((st, i) => { if (test(st.done)) ticks[next.id + ':' + i] = 1; }); // already done before it opened: no stray tick later
-      if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'Something else catches your eye, for when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
-      else say(`<span class="calling">Something else calls, for later: <b>${fill(next.title)}</b>.</span>`);
+      if (!S.focus) { S.focus = next.id; say(`<span class="calling">${threadNow() ? 'For when you have a moment' : 'On your mind now'}: <b>${fill(next.title)}</b>. ${fill(next.line || '')}</span>`); }
+      else say(`<span class="calling dim">For when you have a moment: <b>${fill(next.title)}</b>.</span>`); // r8 story: quiet
     }
   }
   if (S.focus && (S.pz[S.focus] !== 'open' || !focusPuzzle())) S.focus = null; // a puzzle that left the game (old saves) lets go too
@@ -904,7 +928,7 @@ function threadNow() {
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
-  if (S.threadAt !== undefined && at !== S.threadAt && tn && !(typeof patternsLead === 'function' && patternsLead())) {
+  if (S.threadAt !== undefined && at !== S.threadAt && tn) { // r8 story: the plain Next line leads all game long; patterns show apart
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
   }
@@ -944,6 +968,7 @@ function finish() {
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands && typeof gripTick === 'function') gripTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
+  if (G.S && G.S.started && typeof colourTick === 'function') colourTick(); // r8 story: color returns as you understand
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
   G.bigThisStep = false; G.seasonTurned = false;
@@ -974,8 +999,12 @@ function actHotspot(id) {
     if (!done && item(sel).anyUse) done = fire((item(sel).actions || {}).use); // a whistle is blown wherever you are, whatever you point it at
     if (!done) say(refIn(dflt('useOn', h.name), 'item', item(sel).name));
   } else {
-    done = fire(acts[verb]);
-    if (verb === 'speak' && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> ${PZ_VOICE[id] || 'thinks about it.'} ${fill(pn)}`); }
+    // Open on something already open closes it; then the verb's own rules, then the ones it carries
+    // (Ask carries Speak, and Take once Take lets go; Use carries Eat, and Make once Make lets go)
+    if (verb === 'open' && typeof openToggles === 'function' && openToggles(acts)) done = fire(acts.close);
+    else done = fire(acts[verb]);
+    if (!done && typeof fireCarried === 'function') done = fireCarried(verb, acts);
+    if (['speak', 'ask'].includes(verb) && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> ${PZ_VOICE[id] || 'thinks about it.'} ${fill(pn)}`); }
     if (!done && verb === 'ask' && (cfg().people || []).includes(id) && acts.speak) done = fire(acts.speak); // asking a person is speaking with them
     if (!done && ['listen', 'stay', 'soften', 'release', 'ask', 'be'].includes(verb)) { innerVerb(verb, h); done = true; }
     if (!done) say(dflt(verb, h.name));
@@ -1018,10 +1047,15 @@ function actItem(id) {
     if (!combine(a, id)) say(refIn(dflt('combine', it.name), 'item', item(a).name));
   } else if (verb === 'use' && G.ui.sel === id) {
     G.ui.sel = null;
-    if (!fire(acts.use)) say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
+    // Eat lives inside Use: a second tap on food eats it; once Take has let go, a second tap sets a thing down
+    if (!fire(acts.use) && !(acts.eat && fire(acts.eat))) {
+      if (typeof gripState === 'function' && gripState('take') === 'gone') setDown(id);
+      else say(`You turn the ${it.name.toLowerCase()} over in your hands. Try using it on something.`);
+    }
   } else if (verb === 'use') {
     G.ui.sel = id;
-    say(`Use the ${it.name.toLowerCase()} on what?${(G.S.counts.useTips = (G.S.counts.useTips || 0) + 1) <= 3 ? ` <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} again.</span>` : ''}`);
+    const again = acts.eat && !acts.use && mergedInto('eat') ? 'again to eat it' : typeof gripState === 'function' && gripState('take') === 'gone' ? 'again to set it down here' : 'again';
+    say(`Use the ${it.name.toLowerCase()} on what?${(G.S.counts.useTips = (G.S.counts.useTips || 0) + 1) <= 3 || again === 'again to eat it' ? ` <span class="dim">Tap something in the scene, another thing you carry, or the ${it.name.toLowerCase()} ${again}.</span>` : ''}`);
   } else if (verb === 'look') {
     if (it.mysteryUnknown || !fire(acts.look)) say(it.look || it.name);
   } else if (verb === 'make') {
@@ -1033,7 +1067,11 @@ function actItem(id) {
     else { G.ui.confirmDrop = id; G.ui.sel = id; say(`The ${it.name.toLowerCase()} in your hand. Tap what to use it on. <span class="dim">(Tap it again to set it down here.)</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
-  } else if (!fire(acts[verb])) say(dflt(verb, it.name));
+  } else if (!fire(acts[verb])) {
+    if (verb === 'ask' && typeof gripState === 'function' && gripState('open') === 'gone' && fire(acts.open)) { /* Ask carries Open */ }
+    else if (['ask', 'stay', 'listen', 'soften', 'be'].includes(verb)) itemBeing(verb, it);
+    else say(dflt(verb, it.name));
+  }
   finish();
 }
 function combine(a, b) {
@@ -1107,7 +1145,7 @@ function actFriend() {
   const sel = G.ui.sel;
   G.ui.sel = null;
   if (G.S.flags.friendAway) { say(fill(cfg().friendAwayText || '{Friend} is away in town.')); return finish(); }
-  if (verb === 'speak') {
+  if (verb === 'speak' || verb === 'ask') {
     const lines = (r.friend || []).filter((l) => test(l.if));
     G.nudgeFresh = false;
     const nudge = friendNudge(); const tn = G.S.counts.talk_all || 0; G.S.counts.talk_all = tn + 1;
@@ -1197,4 +1235,42 @@ function midwaySave() {
   S.rev = {}; // places you've been show everything they had
   Object.keys(S.seen || {}).forEach((rid) => { const r = G.C.rooms[rid]; if (r) S.rev[rid] = (r.hotspots || []).map((h) => h.id); });
   return S;
+}
+
+/* ---------------- r8 story: pacing the strange, and color as the game ----------------
+   Self-contained. Content marks an event {"strange": true}; at most one strange thing happens
+   per trip or per day: after one fires, the next waits until a new day AND you've walked
+   somewhere (or eight steps have gone by). The others stay queued (their conditions still hold).
+   Color: config.colour = {base, adds: [{when, add, text?}], perPattern, perGone, full, blue}.
+   The world starts mostly pencil; each understanding adds color. S.colour only ever rises;
+   when it rises the scene floods (ui.js colourRender) and a stop's text, if any, is said. */
+function strangeDay() { return Math.floor((G.S.tick || 0) * (cfg().daysPerTick || 3)); }
+function strangeWaits() {
+  const S = G.S, m = S.strange; if (G.strangeStep) return true;
+  if (!m) return false;
+  const steps = (S.counts.steps || 0) - m.step;
+  return !((strangeDay() > m.day && (S.strangeMoves || 0) > 0) || steps >= 8);
+}
+function strangeMark() { const S = G.S; G.strangeStep = true; S.strange = { day: strangeDay(), step: S.counts.steps || 0 }; S.strangeMoves = 0; }
+function colourCfg() { return cfg().colour || null; }
+function colourNow() {
+  const c = colourCfg(), S = G.S; if (!c || !S) return 1;
+  if (c.full && test(c.full)) return 1;
+  let v = c.base || 0.3;
+  (c.adds || []).forEach((a) => { if (test(a.when)) v += a.add || 0; });
+  v += (c.perPattern || 0) * Object.keys(S.pat || {}).length;
+  v += (c.perGone || 0) * Object.values(S.grip || {}).filter((x) => x === 'gone').length;
+  return Math.max(0, Math.min(1, Math.round(v * 100) / 100));
+}
+function colourTick() {
+  const S = G.S, c = colourCfg(); G.strangeStep = false;
+  if (S.strangeRoom !== S.room) { S.strangeMoves = (S.strangeMoves || 0) + 1; S.strangeRoom = S.room; }
+  if (!c) return;
+  const told = (S.colourTold = S.colourTold || {});
+  (c.adds || []).forEach((a, i) => { const k = a.id || String(i); if (!told[k] && test(a.when)) { told[k] = 1; if (a.text && S.colour !== undefined) say(`<span class="inkline">${fill(a.text)}</span>`); } });
+  const v = colourNow();
+  if (S.colour === undefined) { S.colour = v; return; }
+  if (v > S.colour + 0.001) { G.ui.colourFlood = v - S.colour; S.colour = v; }
+  const blue = !c.blue || test(c.blue);
+  if (blue && !S.colourBlue) { S.colourBlue = true; if (S.colourBlueAt === undefined) { S.colourBlueAt = S.counts.steps || 0; G.ui.colourFlood = 0.3; } }
 }

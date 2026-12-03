@@ -1963,7 +1963,8 @@
           }
         }
       ],
-      "room": "land"
+      "room": "land",
+      "strange": true
     },
     {
       "id": "calendarOpens",
@@ -1987,86 +1988,102 @@
       "if": {
         "all": [
           {
-            "actIs": [
-              1
+            "all": [
+              {
+                "actIs": [
+                  1
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "evo": 18
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "stoveLit"
+                          },
+                          {
+                            "flag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "st_potatoes"
+                          },
+                          {
+                            "flag": "st_onions"
+                          },
+                          {
+                            "flag": "st_squash"
+                          },
+                          {
+                            "flag": "st_cheese"
+                          },
+                          {
+                            "flag": "st_eggs"
+                          },
+                          {
+                            "flag": "st_kraut"
+                          },
+                          {
+                            "flag": "st_butter"
+                          },
+                          {
+                            "flag": "st_apples"
+                          },
+                          {
+                            "flag": "st_berries"
+                          },
+                          {
+                            "flag": "st_meat"
+                          },
+                          {
+                            "flag": "st_sauce"
+                          },
+                          {
+                            "flag": "st_chile"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "flag": "barnAwake"
+                      },
+                      {
+                        "not": {
+                          "before": "Early Summer"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
             ]
           },
           {
             "any": [
               {
-                "all": [
-                  {
-                    "evo": 18
-                  },
-                  {
-                    "any": [
-                      {
-                        "flag": "stoveLit"
-                      },
-                      {
-                        "flag": "winterFireLaid"
-                      }
-                    ]
-                  },
-                  {
-                    "any": [
-                      {
-                        "flag": "st_potatoes"
-                      },
-                      {
-                        "flag": "st_onions"
-                      },
-                      {
-                        "flag": "st_squash"
-                      },
-                      {
-                        "flag": "st_cheese"
-                      },
-                      {
-                        "flag": "st_eggs"
-                      },
-                      {
-                        "flag": "st_kraut"
-                      },
-                      {
-                        "flag": "st_butter"
-                      },
-                      {
-                        "flag": "st_apples"
-                      },
-                      {
-                        "flag": "st_berries"
-                      },
-                      {
-                        "flag": "st_meat"
-                      },
-                      {
-                        "flag": "st_sauce"
-                      },
-                      {
-                        "flag": "st_chile"
-                      }
-                    ]
-                  }
-                ]
+                "skill": "y_mecoat"
               },
               {
-                "all": [
-                  {
-                    "flag": "barnAwake"
-                  },
-                  {
-                    "not": {
-                      "before": "Early Summer"
-                    }
-                  }
-                ]
+                "not": {
+                  "before": "High Summer"
+                }
               }
             ]
           }
         ]
       },
-      "text": "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
+      "text": "<span class=\"phase\">At the far end of the north field</span> the air stands up in a long dark shape, very still, like a man in a long coat, one hand raised, the way you'd wave to someone across a field. You blink, and the field is only a field. {Friend} is looking at the same spot. Neither of you says so.",
       "do": [
         {
           "act": 2
@@ -2136,7 +2153,8 @@
             ]
           }
         ]
-      }
+      },
+      "strange": true
     },
     {
       "id": "dream",
@@ -2158,7 +2176,8 @@
         {
           "evo": 1
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "loopClosed",
@@ -2369,7 +2388,8 @@
         {
           "evo": 1
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "act5",
@@ -2757,7 +2777,8 @@
         {
           "unset": "echo_walt"
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "hail",
@@ -3117,8 +3138,21 @@
           }
         ]
       },
-      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic.",
+      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic. It hasn't seen you yet.",
       "do": [
+        {
+          "set": [
+            "diggerDone",
+            "diggerHere"
+          ]
+        },
+        {
+          "mark": "diggerDay"
+        }
+      ],
+      "tag": "ripples",
+      "strange": true,
+      "r8orig": [
         {
           "set": [
             "diggerDone",
@@ -3231,8 +3265,7 @@
             ]
           }
         }
-      ],
-      "tag": "ripples"
+      ]
     },
     {
       "id": "cutworms",
@@ -3342,8 +3375,21 @@
           }
         ]
       },
-      "text": "Crows are pulling up the sprouting corn in the north field, rows someone sowed before you came. One sits apart, a white feather in its wing, and makes a sound like a question.",
+      "text": "Crows are pulling up the sprouting corn in the north field, rows someone sowed before you came. One sits apart, a white feather in its wing, and makes a sound like a question, and looks at you.",
       "do": [
+        {
+          "set": [
+            "crowsDone",
+            "crowsHere"
+          ]
+        },
+        {
+          "mark": "crowDay"
+        }
+      ],
+      "tag": "ripples",
+      "strange": true,
+      "r8orig": [
         {
           "set": [
             "crowsDone",
@@ -3445,8 +3491,7 @@
             ]
           }
         }
-      ],
-      "tag": "ripples"
+      ]
     },
     {
       "id": "hoppers",
@@ -4798,7 +4843,8 @@
         {
           "evo": 2
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "notebookTable",
@@ -5647,7 +5693,8 @@
         {
           "set": "ajaClue3"
         }
-      ]
+      ],
+      "strange": true
     },
     {
       "id": "henTaken",
@@ -6072,7 +6119,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Snagged on a juniper atop the path, a feed tag with two voices.",
+      "text": "<span class=\"found mepage\">✦</span> Snagged on a juniper atop the path, a feed tag with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Everything up here wants something.<br><b>You:</b> And you?<br><b>Me:</b> To not be scared of all of it.<br><b>You:</b> Put it on the list. Under goats.</span>",
       "do": [
         {
           "skill": "y_me1"
@@ -6164,7 +6211,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Pinned to the kidding board with a bent nail, a page.",
+      "text": "<span class=\"found mepage\">✦</span> Pinned to the kidding board with a bent nail, a page.<br><span class=\"mepage-text\"><b>Me:</b> Aja asked who I'm talking to. I said myself. She said, which one?<br><b>You:</b> I'm just reading.<br><b>Me:</b> Reading what?<br><b>You:</b> This.</span>",
       "do": [
         {
           "skill": "y_me2"
@@ -6297,14 +6344,10 @@
       "if": {
         "all": [
           {
-            "all": [
-              {
-                "flag": "tracksRead"
-              },
-              {
-                "phase": "High Summer"
-              }
-            ]
+            "flag": "th5"
+          },
+          {
+            "notFlag": "tracksRead"
           },
           {
             "not": {
@@ -6313,7 +6356,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In a jar among the cottonwood roots, a page folded in quarters.",
+      "text": "<span class=\"found mepage\">✦</span> In a jar among the cottonwood roots, a page folded in quarters.<br><span class=\"mepage-text\"><b>Me:</b> I keep writing like somebody's going to find these.<br><b>You:</b> Somebody is. I'm reading this by the river.<br><b>Me:</b> I know. Look at the tracks. Then look up.</span>",
       "do": [
         {
           "skill": "y_me3"
@@ -6417,14 +6460,13 @@
       "if": {
         "all": [
           {
-            "all": [
-              {
-                "act": 3
-              },
-              {
-                "phase": "Late Summer"
-              }
-            ]
+            "act": 3
+          },
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "nightVigil"
           },
           {
             "not": {
@@ -6433,7 +6475,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.",
+      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span>",
       "do": [
         {
           "skill": "y_me4"
@@ -6632,7 +6674,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under Amiya's drawing on the table, squared to the edge, one more page.",
+      "text": "<span class=\"found mepage\">✦</span> Under Amiya's drawing on the table, squared to the edge, one more page.<br><span class=\"mepage-text\"><b>Me:</b> Last one, probably.<br><b>You:</b> Who are you?<br><b>Me:</b> Whoever's reading. Hi. I've been writing to you the whole time.</span>",
       "do": [
         {
           "skill": "y_me5"
@@ -7079,7 +7121,8 @@
           "set": "st_lanternYou"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_coals",
@@ -7100,7 +7143,8 @@
           "set": "st_coals"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_hailFear",
@@ -7249,7 +7293,8 @@
           "set": "st_swifts"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_vigilDoor",
@@ -7269,7 +7314,8 @@
           "set": "st_vigilDoor"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_palm",
@@ -7290,7 +7336,8 @@
           "set": "st_palm"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh1",
@@ -7319,7 +7366,8 @@
           "set": "st_fh1"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh2",
@@ -7354,7 +7402,8 @@
           "set": "st_fh2"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh3",
@@ -7389,7 +7438,8 @@
           "set": "st_fh3"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh4",
@@ -7421,7 +7471,8 @@
           "set": "st_fh4"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_fh5",
@@ -7456,7 +7507,8 @@
           "set": "st_fh5"
         }
       ],
-      "tag": "story"
+      "tag": "story",
+      "strange": true
     },
     {
       "id": "st_y2a",
@@ -7552,6 +7604,169 @@
       "tag": "story"
     },
     {
+      "id": "r8_mecoat",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "not": {
+              "skill": "y_mecoat"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Caught on the pasture fence, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> There's someone in the north field at dawn. Long coat. Just standing.<br><b>You:</b> Did you go out to him?<br><b>Me:</b> He waved. I waved back. He looked so relieved.<br><b>You:</b> Who was it?<br><b>Me:</b> Ask me in a year.</span>",
+      "do": [
+        {
+          "skill": "y_mecoat"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meknock",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "cellarKey"
+              },
+              {
+                "notFlag": "st8_knockHeard"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meknock"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> On the cellar trapdoor's ring, folded twice, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Something knocks behind the cellar wall at night. Patient.<br><b>You:</b> Are you going to open it?<br><b>Me:</b> Aja says it isn't asking to come in.<br><b>You:</b> Then what's it doing?<br><b>Me:</b> She just smiled, and put her hand on her belly.</span>",
+      "do": [
+        {
+          "skill": "y_meknock"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meblue",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "any": [
+                  {
+                    "flag": "crowsFed"
+                  },
+                  {
+                    "flag": "crowsScared"
+                  },
+                  {
+                    "flag": "crowsShot"
+                  }
+                ]
+              },
+              {
+                "notFlag": "crow_done"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meblue"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Under the sugar tin, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> Amiya lost her blue crayon. She cried for a whole sky.<br><b>You:</b> Where did it go?<br><b>Me:</b> She says she gave it to the white-feathered crow. To keep for someone.<br><b>You:</b> For who?<br><b>Me:</b> She said you'd ask that.</span>",
+      "do": [
+        {
+          "skill": "y_meblue"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_meswitch",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "notFlag": "frostCame"
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "y_meswitch"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found mepage\">✦</span> Taped under the main switch, a page with two voices.<br><span class=\"mepage-text\"><b>Me:</b> I threw the main switch and taped it. LEAVE IT.<br><b>You:</b> Why?<br><b>Me:</b> You can't see the light on the hill with the porch light on.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. You'll see.</span>",
+      "do": [
+        {
+          "skill": "y_meswitch"
+        },
+        {
+          "set": "st8_switch_page"
+        }
+      ],
+      "tag": "r8story"
+    },
+    {
+      "id": "r8_doorReady",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "notFlag": "deepOpen"
+              },
+              {
+                "gripGone": "take"
+              },
+              {
+                "verbsLeft": [
+                  "<=",
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "notFlag": "r8_doorReady"
+          }
+        ]
+      },
+      "text": "From behind the low door, a knock. Patient. Not asking to be let in. Asking you to stop knocking.",
+      "do": [
+        {
+          "set": "r8_doorReady"
+        }
+      ],
+      "tag": "r8grip"
+    },
+    {
       "id": "r8_milk_sours",
       "if": {
         "all": [
@@ -7636,11 +7851,12 @@
           }
         ]
       },
-      "learn": "Choose something you carry, then what to use it on."
+      "learn": "Choose something you carry, then what to use it on. Tap food twice to eat it."
     },
     {
       "id": "open",
-      "label": "Open"
+      "label": "Open",
+      "learn": "Open things. Open something that's open, and it closes."
     },
     {
       "id": "close",
@@ -7698,28 +7914,32 @@
     {
       "id": "listen",
       "label": "Listen",
-      "act": 3
+      "act": 3,
+      "learn": "Listen to a thing, or to the whole place. Some things only tell you by ear."
     },
     {
       "id": "stay",
       "label": "Stay",
-      "act": 3
+      "act": 3,
+      "learn": "Stay with a thing, and let time pass. Some things only happen when you stop."
     },
     {
       "id": "ask",
       "label": "Ask",
       "tag": "grip",
-      "learn": "Ask, instead of taking. People, animals, things. They answer in their own way."
+      "learn": "Ask, instead of grabbing or telling. People, animals, things. They answer in their own way."
     },
     {
       "id": "soften",
       "label": "Soften",
-      "act": 4
+      "act": 4,
+      "learn": "Stop holding a thing to what it should be. See what it is."
     },
     {
       "id": "release",
       "label": "Release",
-      "act": 4
+      "act": 4,
+      "learn": "Let go of what you want from a thing. Some things come only then."
     },
     {
       "id": "be",
@@ -7935,14 +8155,15 @@
   "help": [
     "<b>You begin at the gate</b>, at the end of a long walk up from the empty town. Look, touch, and listen. The homestead shows itself to people who pay attention.",
     "<b>Pick a verb, then a thing.</b> Tap a verb, then something in the scene or your pack.",
+    "<b>Your verbs are your mind.</b> Open something open and it closes. Tap food twice with Use to eat it. As you learn, doing verbs crumble off the bar and being verbs grow; whatever left hands its work on, and the game says to whom.",
     "<b>Zoom</b> by pinching, or with + and −. Drag to look around. Double-tap or double-click to jump in or out.",
     "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on someone to share it.",
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
-    "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take and tap it in your pack twice. It waits in that room.",
+    "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take (or later Use) and tap it in your pack twice. It waits in that room.",
     "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
     "<b>The Thread</b> shows what the season asks and the notes the family left. What you decide changes what happens.",
     "<b>The Keeper's Loupe</b> is hidden in the house. Use it on something alive (hot compost, kraut, starter, raw milk, garden soil) to shrink down inside.",
-    "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Speak to whoever's working beside you; they notice things.",
+    "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Ask whoever's working beside you; they notice things.",
     "<b>The Calendar Room</b> holds the whole year on a wall chart. Solve it to become Keeper of the Calendar.",
     "The game saves when you enter a new place, or from the Menu. If you die, you return to your last save.",
     "<b>Sound:</b> soft strings and the sounds of each place. Toggle music and sounds from the Menu.",
@@ -7954,9 +8175,16 @@
     {
       "title": "The Thread",
       "tag": "thread",
-      "text": "The family left a trail for whoever came next. It runs through one year: be warm, watered and fed by First Frost.",
+      "text": "The family left a trail for whoever came next. It runs through one year.",
       "done": {
-        "flag": "th9"
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "seen": "circle"
+          }
+        ]
       },
       "doneText": "You've followed their trail through the year. The rest is yours to find.",
       "steps": [
@@ -7965,12 +8193,7 @@
           "done": {
             "flag": "unlocked"
           },
-          "why": "The family's letter said the land would feed you, if you fed it first.",
-          "where": "dairy",
-          "nudge": [
-            "\"Warm milk, cold water. Where is the water always cold here?\"",
-            "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
-          ]
+          "why": "The family's letter said the land would feed you, if you fed it first."
         },
         {
           "t": "The house is cold. Find out why.",
@@ -7987,12 +8210,7 @@
               }
             ]
           },
-          "why": "The nights still freeze up here.",
-          "where": "compost",
-          "nudge": [
-            "\"Feed the land first. What does land eat?\"",
-            "\"The compost yard. Uphill of the garden.\""
-          ]
+          "why": "The nights still freeze up here."
         },
         {
           "t": "Make fire the old way, at the fire circle.",
@@ -8009,12 +8227,7 @@
           "done": {
             "flag": "fireMade"
           },
-          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it.",
-          "where": "compost",
-          "nudge": [
-            "\"Something of theirs, waiting inside something finished.\"",
-            "\"The old heap in the compost yard. Bring a bucket.\""
-          ]
+          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it."
         },
         {
           "t": "Carry the fire home to the cookstove.",
@@ -8024,12 +8237,7 @@
           "done": {
             "flag": "stoveLit"
           },
-          "why": "A warm house first. Everything else can wait a night.",
-          "where": "garden",
-          "nudge": [
-            "\"Hungry beds. You've got something dark and crumbly.\"",
-            "\"Finished compost, on the garden beds.\""
-          ]
+          "why": "A warm house first. Everything else can wait a night."
         },
         {
           "t": "The goats are calling. Milk them in the barn.",
@@ -8039,12 +8247,7 @@
           "done": {
             "marked": "milkedAt"
           },
-          "why": "Their udders are full and aching. Milk is food, every single day.",
-          "where": "river",
-          "nudge": [
-            "\"All that ditch water is going somewhere.\"",
-            "\"Follow it down past the headgate.\""
-          ]
+          "why": "Their udders are full and aching. Milk is food, every single day."
         },
         {
           "t": "Keep the milk cold, in the dairy.",
@@ -8062,11 +8265,11 @@
             ]
           },
           "why": "Warm milk thickens to clabber by tomorrow. Cold keeps it sweet.",
-          "where": "orchard",
           "nudge": [
-            "\"Who else is watching that fruit ripen?\"",
-            "\"Pick the orchard as it ripens.\""
-          ]
+            "\"Warm milk, cold water. Where is the water always cold here?\"",
+            "\"Behind the milking stand, a door to the dairy. Spring water runs through its stone trough.\""
+          ],
+          "where": "dairy"
         },
         {
           "t": "\"What the goats don't eat, the pile does. Start with the compost.\"",
@@ -8084,11 +8287,11 @@
             ]
           },
           "why": "The garden feeds the cellar, and the compost feeds the garden. Everything in the year starts there.",
-          "where": "range",
           "nudge": [
-            "\"Before you pick up a bow, read what they carved.\"",
-            "\"The range, past the north field. The board first.\""
-          ]
+            "\"Feed the land first. What does land eat?\"",
+            "\"The compost yard. Uphill of the garden.\""
+          ],
+          "where": "compost"
         },
         {
           "t": "Something of theirs is waiting at the compost yard.",
@@ -8105,12 +8308,7 @@
           "done": {
             "flag": "th3"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it.",
-          "where": "build",
-          "nudge": [
-            "\"Cold is coming. What keeps it out?\"",
-            "\"Walls at the build site, and dry wood in.\""
-          ]
+          "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
           "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
@@ -8128,11 +8326,11 @@
             ]
           },
           "why": "Finished compost for the beds, and something of theirs buried in it.",
-          "where": "cellar",
           "nudge": [
-            "\"Where the light doesn't go.\"",
-            "\"A candle, and the back of the cellar.\""
-          ]
+            "\"Something of theirs, waiting inside something finished.\"",
+            "\"The old heap in the compost yard. Bring a bucket.\""
+          ],
+          "where": "compost"
         },
         {
           "t": "Something of theirs is waiting in the cellar.",
@@ -8166,7 +8364,12 @@
               }
             ]
           },
-          "why": "What goes in the ground now is what fills the cellar by First Frost."
+          "why": "What goes in the ground now is what fills the cellar by First Frost.",
+          "nudge": [
+            "\"Hungry beds. You've got something dark and crumbly.\"",
+            "\"Finished compost, on the garden beds.\""
+          ],
+          "where": "garden"
         },
         {
           "t": "Something of theirs is waiting in the garden.",
@@ -8200,7 +8403,12 @@
               }
             ]
           },
-          "why": "What does water know about going downhill?"
+          "why": "What does water know about going downhill?",
+          "nudge": [
+            "\"All that ditch water is going somewhere.\"",
+            "\"Follow it down past the headgate.\""
+          ],
+          "where": "river"
         },
         {
           "t": "Something of theirs is waiting down by the river.",
@@ -8254,7 +8462,12 @@
               }
             ]
           },
-          "why": "Who else is the fruit for?"
+          "why": "Who else is the fruit for?",
+          "nudge": [
+            "\"Who else is watching that fruit ripen?\"",
+            "\"Pick the orchard as it ripens.\""
+          ],
+          "where": "orchard"
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -8284,9 +8497,113 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
+          "t": "Sit up all night by the fire, at the fire circle.",
+          "show": {
+            "all": [
+              {
+                "flag": "th7"
+              },
+              {
+                "act": 3
+              },
+              {
+                "flag": "fireMade"
+              },
+              {
+                "notFlag": "nightVigil"
+              },
+              {
+                "before": "Late Summer"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "nightVigil"
+              },
+              {
+                "not": {
+                  "before": "Late Summer"
+                }
+              }
+            ]
+          },
+          "why": "Until the sky grays. The year turns at night.",
+          "tag": "r8story",
+          "nudge": [
+            "\"The fire circle, after dark. Don't leave until morning.\"",
+            "\"Light the fire at the circle and Stay there, all night.\""
+          ]
+        },
+        {
+          "t": "Lay the winter fire in the cookstove: a tinder bundle, kindling, dry wood.",
+          "show": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "before": "Early Fall"
+                    }
+                  },
+                  {
+                    "flag": "deepOpen"
+                  }
+                ]
+              },
+              {
+                "notFlag": "winterFireLaid"
+              }
+            ]
+          },
+          "done": {
+            "flag": "winterFireLaid"
+          },
+          "why": "The first cold night is coming. A fire you could light in the dark, with cold hands.",
+          "tag": "r8story",
+          "nudge": [
+            "\"What would you want ready, the first night it freezes?\"",
+            "\"Tinder from the hills, kindling and dry wood from the old stack, laid in the cookstove.\""
+          ]
+        },
+        {
+          "t": "When you're ready, light the lantern and go to the back of the cellar.",
+          "show": {
+            "all": [
+              {
+                "not": {
+                  "before": "Early Fall"
+                }
+              },
+              {
+                "act": 4
+              },
+              {
+                "notFlag": "th9"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
+          },
+          "done": {
+            "flag": "deepOpen"
+          },
+          "why": "What's at the back of the dark, when you stop reaching for the light?",
+          "tag": "r8story"
+        },
+        {
           "t": "\"Something pale comes to the north field at summer's end. Leave the bow.\"",
           "show": {
-            "flag": "th7"
+            "all": [
+              {
+                "flag": "th7"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
           },
           "done": {
             "any": [
@@ -8298,17 +8615,24 @@
               }
             ]
           },
-          "why": "What do you see when you stop aiming?"
+          "why": "What do you see when you stop aiming? (Until summer's end, the year is yours: the river, the garden, whatever calls.)"
         },
         {
           "t": "Something of theirs is waiting at the north field.",
           "show": {
             "all": [
               {
-                "flag": "th7"
+                "all": [
+                  {
+                    "flag": "th7"
+                  },
+                  {
+                    "flag": "archeryReady"
+                  }
+                ]
               },
               {
-                "flag": "archeryReady"
+                "notFlag": "deepOpen"
               }
             ]
           },
@@ -8320,7 +8644,14 @@
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
           "show": {
-            "flag": "th8"
+            "all": [
+              {
+                "flag": "th8"
+              },
+              {
+                "notFlag": "deepOpen"
+              }
+            ]
           },
           "done": {
             "any": [
@@ -8332,17 +8663,29 @@
               }
             ]
           },
-          "why": "What keeps the cold out, besides walls?"
+          "why": "What keeps the cold out, besides walls?",
+          "nudge": [
+            "\"Cold is coming. What keeps it out?\"",
+            "\"Walls at the build site, and dry wood in.\""
+          ],
+          "where": "build"
         },
         {
           "t": "Something of theirs is waiting at the build site.",
           "show": {
             "all": [
               {
-                "flag": "th8"
+                "all": [
+                  {
+                    "flag": "th8"
+                  },
+                  {
+                    "flag": "jarTested"
+                  }
+                ]
               },
               {
-                "flag": "jarTested"
+                "notFlag": "deepOpen"
               }
             ]
           },
@@ -8352,6 +8695,43 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
+          "t": "Sit up all night by the fire, at the fire circle.",
+          "show": {
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "flag": "fireMade"
+              },
+              {
+                "notFlag": "nightVigil"
+              },
+              {
+                "before": "Early Fall"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "nightVigil"
+              },
+              {
+                "not": {
+                  "before": "Early Fall"
+                }
+              }
+            ]
+          },
+          "why": "Until the sky grays. The year turns at night.",
+          "tag": "r8story",
+          "nudge": [
+            "\"The fire circle, after dark. Don't leave until morning.\"",
+            "\"Light the fire at the circle and Stay there, all night.\""
+          ]
+        },
+        {
           "t": "\"When you're ready, light the lantern and go to the back of the cellar.\"",
           "show": {
             "flag": "th9"
@@ -8359,9 +8739,91 @@
           "done": {
             "flag": "deepOpen"
           },
-          "why": "What's at the back of the dark, when you stop reaching for the light?"
+          "why": "What's at the back of the dark, when you stop reaching for the light?",
+          "nudge": [
+            "\"Where the light doesn't go.\"",
+            "\"A candle, and the back of the cellar.\""
+          ],
+          "where": "cellar"
+        },
+        {
+          "t": "Go through the low door, under the hill.",
+          "show": {
+            "flag": "deepOpen"
+          },
+          "done": {
+            "seen": "underhill"
+          },
+          "why": "It was never shut.",
+          "tag": "r8story"
+        },
+        {
+          "t": "Sit on the worn floor under the hill, and stay.",
+          "show": {
+            "seen": "underhill"
+          },
+          "done": {
+            "flag": "noticedFine"
+          },
+          "why": "Everyone who came before you sat right there.",
+          "tag": "r8story",
+          "nudge": [
+            "\"Under the hill, the floor is worn smooth in one place.\"",
+            "\"Stay on the worn floor under the hill.\""
+          ]
+        },
+        {
+          "t": "Wait for the first frost. Go where you like. Listen to things.",
+          "show": {
+            "all": [
+              {
+                "flag": "noticedFine"
+              },
+              {
+                "flag": "winterFireLaid"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "frostCame"
+              },
+              {
+                "act": 5
+              }
+            ]
+          },
+          "why": "The cellar is full, the fire is laid. The cold is coming, and you're ready.",
+          "tag": "r8story"
+        },
+        {
+          "t": "Up on the hill, the light is waiting. Go to it, and stay.",
+          "show": {
+            "any": [
+              {
+                "flag": "frostCame"
+              },
+              {
+                "act": 5
+              }
+            ]
+          },
+          "done": {
+            "all": [
+              {
+                "act": 5
+              },
+              {
+                "seen": "circle"
+              }
+            ]
+          },
+          "why": "You know the way.",
+          "tag": "r8story"
         }
-      ]
+      ],
+      "r8nudged": true
     },
     {
       "title": "The Thread, in Your Hand",
@@ -13965,31 +14427,23 @@
   "acts": [
     {
       "title": "Survivor",
-      "margin": "You made it up the hill."
+      "margin": "A small crayon gate, open."
     },
     {
       "title": "Tender",
-      "margin": "You are no longer lost.",
-      "verbs": [
-        "Listen",
-        "Stay"
-      ]
+      "margin": "A crayon goat with a very big smile."
     },
     {
       "title": "Observer",
-      "margin": "You can stop hurrying now.",
-      "verbs": [
-        "Soften",
-        "Release"
-      ]
+      "margin": "A clock drawn with no hands."
     },
     {
       "title": "Unfolder",
-      "margin": "You were never as solid as you thought."
+      "margin": "A drawing of you, and the hill showing through you."
     },
     {
       "title": "Transcendent",
-      "margin": "It is your turn."
+      "margin": "The gate, drawn from the other side."
     }
   ],
   "deathTeaching": "\"Death is not avoidable at any scale... life and death are not opposites, one isn't good and one isn't bad, they are part of a circle, and feed one another.\"",
@@ -14055,6 +14509,12 @@
               ]
             }
           ]
+        },
+        {
+          "elapsed": [
+            "season2",
+            20
+          ]
         }
       ]
     },
@@ -14104,56 +14564,207 @@
     {
       "id": "o_tinder",
       "skill": "fire_plough",
-      "title": "Find a tinder bundle",
-      "text": "Go outside and gather the makings of a tinder nest: bone-dry grass, the papery inner bark of a dead branch, seed fluff from cattails, thistle or milkweed. Feel how dry is dry. You don't need to light anything; if you ever do, only where fires are allowed, with water at hand."
+      "title": "Make a tinder nest",
+      "text": "No fire needed. The part of fire-making you can practice anywhere is finding dry.",
+      "steps": [
+        "Outside, with an adult, gather a double handful of bone-dry grass, and cattail fluff if there's standing water nearby.",
+        "Twist the grass into a nest, with the fluff at the heart.",
+        "Look for soft, dry, dead wood: it dents under a thumbnail without crumbling. That's what a hand drill wants.",
+        "Don't light it. If you ever do, only with an adult, only where fires are allowed, with water at hand."
+      ]
     },
     {
-      "id": "o_land",
-      "skill": "read_land",
-      "title": "Read a piece of land",
-      "text": "Step outside, anywhere: a yard, a park, a strip of grass by the road. Where does water run when it rains? Where does the sun land in the afternoon? Where does the wind come from? Notice one thing you've walked past a hundred times."
+      "id": "o_wood",
+      "skill": "firewood",
+      "title": "Listen to dry wood",
+      "text": "That sound is half of fire-making.",
+      "steps": [
+        "Pick up two sticks outside: one that fell long ago, and one that fell recently.",
+        "Knock them together, or on a stone, and listen. Dry wood rings. Wet wood thuds.",
+        "Snap them. Dry wood breaks clean."
+      ]
     },
     {
       "id": "o_compost",
       "skill": "compost_ratio",
       "title": "Browns and greens",
-      "text": "Next time you cook, save the scraps (greens) in a bowl, and gather a few handfuls of dry leaves or torn plain cardboard (browns). Two or three parts brown to one part green. If you have a corner outside, start a little pile. If you don't, just notice how much of your trash was once alive."
-    },
-    {
-      "id": "o_sourdough",
-      "skill": "sourdough",
-      "title": "Wake a starter",
-      "text": "Stir 50 g of whole-grain flour and 50 g of water together in a clean jar, cover it loosely, and leave it on the counter. Each day, keep 50 g and feed it another 50 g of flour and 50 g of water. Bubbles show up around day 3-4. By day 5-7 it should double within 4-8 hours of a feeding. Watch it the way you'd watch a seedling."
-    },
-    {
-      "id": "o_milk",
-      "skill": "milking",
-      "title": "Meet an animal",
-      "text": "Find someone near you who keeps goats, chickens or a cow: a farm stand, a neighbor, a 4-H fair, a farmers market. Ask them one question about their day. Most people who tend animals love being asked."
+      "text": "A pile is alive. You can feel when it's right.",
+      "steps": [
+        "Save a bowl of kitchen scraps: those are greens.",
+        "Gather dry leaves, straw or torn plain cardboard: those are browns. Two or three parts brown to one part green.",
+        "If you have a corner outside, start a little pile. Squeeze a handful: it should feel like a wrung-out sponge, damp all through, not dripping.",
+        "No corner? Just notice how much of what you throw away was once alive."
+      ]
     },
     {
       "id": "o_seedling",
       "skill": "seed_sequence",
       "title": "Harden something off",
-      "text": "If you have a houseplant or a seedling, set it outside in a sheltered spot for an hour today, and bring it back in tonight. A little longer tomorrow. That's hardening off: letting something tender learn the weather slowly."
+      "text": "Letting something tender learn the weather slowly.",
+      "steps": [
+        "Set a seedling or a houseplant outside in a sheltered spot for an hour.",
+        "Bring it in tonight. Tomorrow, a little longer.",
+        "Over 7-10 days, a little more sun each day. That's hardening off."
+      ]
+    },
+    {
+      "id": "o_land",
+      "skill": "read_land",
+      "title": "Read a piece of land",
+      "text": "Anywhere will do: a yard, a park, the strip of grass by the road.",
+      "steps": [
+        "Where does water run and pool when it rains?",
+        "Where does the afternoon sun land? Where does the wind come from?",
+        "Look for willows, cattails or sedges: they mark wet ground.",
+        "Notice one thing you've walked past a hundred times."
+      ]
+    },
+    {
+      "id": "o_herbs",
+      "skill": "herbs",
+      "title": "Hang herbs to dry",
+      "text": "A kitchen-window version of the drying racks.",
+      "steps": [
+        "Cut 5-10 stems of a kitchen herb (with an adult, if there are scissors).",
+        "Tie them in a bundle and hang it upside down somewhere warm, airy and dark.",
+        "Check it every few days. It's dry when a leaf crumbles at once."
+      ]
+    },
+    {
+      "id": "o_sourdough",
+      "skill": "sourdough",
+      "title": "Wake a starter",
+      "text": "Watch it the way you'd watch a seedling.",
+      "steps": [
+        "Stir 50 g of whole-grain flour and 50 g of unchlorinated water in a clean jar. Cover it loosely.",
+        "Each day, keep 50 g and feed it another 50 g of flour and 50 g of water.",
+        "Keep it warm, not hot: warm as a hand. Bubbles show up around day 3-4.",
+        "By day 5-7 it should double within 4-8 hours of a feeding, or a spoonful will float in water."
+      ]
+    },
+    {
+      "id": "o_milk",
+      "skill": "milking",
+      "title": "Meet an animal",
+      "text": "Most people who tend animals love being asked.",
+      "steps": [
+        "Find someone near you who keeps goats, chickens or a cow: a farm stand, a neighbor, a fair.",
+        "Ask them one question about their day.",
+        "If they let you watch, notice the routine: same time, same place, a calm animal."
+      ]
+    },
+    {
+      "id": "o_butter",
+      "skill": "butter",
+      "title": "Shake a jar of butter",
+      "text": "The jar version of the churn. Good with two people taking turns.",
+      "steps": [
+        "With an adult, half fill a clean jar with cold cream and close the lid tight.",
+        "Shake it, taking turns, 10-20 minutes. It thickens, then suddenly breaks into butter and buttermilk.",
+        "Pour off the buttermilk and rinse the butter in cold water until the water runs clear."
+      ]
+    },
+    {
+      "id": "o_kraut",
+      "skill": "kraut",
+      "title": "A jar of kraut",
+      "text": "The brine itself is the protection.",
+      "steps": [
+        "With an adult on the knife, slice a cabbage thin and weigh it.",
+        "Add non-iodized salt at 2-3% of its weight: 20-30 g per kilogram. Massage it 5-10 minutes, until it's wet.",
+        "Pack it into a jar until the brine covers it. Keep it under the brine, at 65-75°F.",
+        "Taste it at 3-5 days. If anything smells bad, or grows fuzzy or bright mold, out it goes."
+      ]
+    },
+    {
+      "id": "o_jar",
+      "skill": "jar_test",
+      "title": "The jar test",
+      "text": "What is the ground under you made of?",
+      "steps": [
+        "Put a few handfuls of soil in a clear jar, fill it with water and close the lid.",
+        "Shake it hard, then set it down and leave it for hours.",
+        "It settles in layers: sand at the bottom, then silt, then clay on top.",
+        "Squeeze a damp handful too: if it holds its shape, it has clay; if it crumbles, it's sandy."
+      ]
+    },
+    {
+      "id": "o_crows",
+      "skill": "crows",
+      "title": "Watch a crow",
+      "text": "They're watching you too.",
+      "steps": [
+        "Find crows in a park or a field, and keep your distance.",
+        "Watch what they eat and where they go. Count how many there are.",
+        "They remember faces for years. Notice whether the same ones come back."
+      ]
     },
     {
       "id": "o_tracks",
       "flag": "tracksRead",
       "title": "Sit with the tracks",
-      "text": "Find a muddy edge, a sandy path or a patch of snow, and look for tracks: birds, dogs, deer, the neighbor's cat. Crouch and wait a while. Something usually comes, if you're quiet long enough."
+      "text": "Something usually comes, if you're quiet long enough.",
+      "steps": [
+        "Find a muddy edge, a sandy path or a patch of snow.",
+        "Look for tracks: birds, dogs, deer, the neighbor's cat.",
+        "Crouch and wait a while."
+      ]
     },
     {
-      "id": "o_wood",
-      "skill": "firewood",
-      "title": "Feel dry wood",
-      "text": "Pick up two sticks outside, one fallen long ago and one recently. Knock them together and listen: dry wood rings, wet wood thuds. Snap them: dry wood breaks clean. That sound is half of fire-making."
+      "id": "o_digger",
+      "flag": "diggerWatched",
+      "title": "Watch before you fix",
+      "text": "Observation, not reaction.",
+      "steps": [
+        "Next time something in a garden or yard looks wrong, don't fix it yet.",
+        "Look again in the early morning. Small cone-shaped holes overnight are usually a skunk digging for grubs. If you meet one, back away slowly.",
+        "Watch for a few days, and write down what you see, before you do anything."
+      ]
+    },
+    {
+      "id": "o_sunclock",
+      "flag": "sunclock_done",
+      "title": "A sun clock",
+      "text": "Amiya's drawing, on your own ground.",
+      "steps": [
+        "Push a straight stick upright into bare ground in full sun.",
+        "At noon, set a stone at the tip of its shadow.",
+        "Come back at noon weeks later. Has the shadow grown past the stone, or shrunk back?",
+        "That's the sun moving through the year."
+      ]
+    },
+    {
+      "id": "o_water",
+      "flag": "heron_done",
+      "title": "Read moving water",
+      "text": "The heron's trick.",
+      "steps": [
+        "Go to a stream with an adult, and stay on the bank.",
+        "Look for the seam: the line where fast water slides past slow.",
+        "Stand still a long time. Watch for shadows holding there, facing upstream."
+      ]
+    },
+    {
+      "id": "o_bean",
+      "flag": "bean_saved",
+      "title": "Plant some, save some",
+      "text": "Never all of either.",
+      "steps": [
+        "Take a few dry beans from the kitchen.",
+        "Plant some in a pot of soil, a knuckle deep. Keep it watered and in the sun.",
+        "Save the rest in a small jar. Write the date and your name on it."
+      ]
     },
     {
       "id": "o_listen",
       "act": 3,
       "title": "Five minutes, no phone",
-      "text": "Go outside. Set this down somewhere you can't see it. Stand or sit for five minutes and find three sounds you didn't notice at first. That's all Listen and Stay are. The homestead taught you; the world outside is where it's real."
+      "text": "The homestead taught you. The world outside is where it's real.",
+      "steps": [
+        "Go outside. Put the phone somewhere you can't see it.",
+        "Stand or sit for five minutes.",
+        "Find three sounds you didn't notice at first."
+      ]
     }
   ],
   "outsideBreak": {
@@ -14223,7 +14834,7 @@
         "Smoke thickens in the notch and curls toward you. Down in the black dust a coal is breathing, small as a seed and as old as the sun.",
         "You breathe on it. It breathes back. The grass catches, and the whole world goes orange: your hands, the trunks, the underside of the sky.",
         "Every fire that ever burned is inside this one. Every hand that ever spun a stick is turning in yours.",
-        "And something is watching. Not from the trees. From everywhere at once, the way warmth watches. It is kind. It has been waiting for you to notice.",
+        "And the whole clearing is listening, the way a held breath listens. Not to you. With you.",
         "Fire burns. Illusion burns."
       ],
       "back": "Tend the fire"
@@ -15944,7 +16555,7 @@
       "tag": "chains_g"
     }
   ],
-  "puzzleCap": 4,
+  "puzzleCap": 2,
   "people": [
     "wendall",
     "jeda",
@@ -15973,25 +16584,66 @@
   "grip": [
     {
       "verb": "take",
+      "heir": "ask",
       "loosen": {
-        "all": [
+        "any": [
+          {
+            "flag": "goatAsked"
+          },
+          {
+            "flag": "crow_done"
+          },
+          {
+            "act": 3
+          }
+        ]
+      },
+      "ghostText": "TAKE goes faint on your list. Things have started coming to you without your reaching. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
+      "goneText": "TAKE crumbles off your list, letter by letter.",
+      "heirText": "From now on you Ask, and what you need comes to your hand. (Ask carries Take now.)"
+    },
+    {
+      "verb": "make",
+      "heir": "use",
+      "loosen": {
+        "any": [
+          {
+            "flag": "st_starterLeft"
+          },
+          {
+            "flag": "starter_risen"
+          },
+          {
+            "pzDone": "drypile"
+          },
           {
             "flag": "winterFireLaid"
           },
           {
-            "any": [
-              {
-                "flag": "goatAsked"
-              },
-              {
-                "act": 5
-              }
-            ]
+            "act": 4
           }
         ]
       },
-      "ghostText": "TAKE goes faint on your list. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
-      "goneText": "Take is gone. Whatever you need is already here."
+      "ghostText": "MAKE goes faint. The dough rose while nobody watched it. The pile heats itself. Things become without you.",
+      "goneText": "MAKE crumbles off your list.",
+      "heirText": "Your hands still know the work. Use, with nothing in them, and it gets done. (Use carries Make now.)"
+    },
+    {
+      "verb": "open",
+      "heir": "ask",
+      "loosen": {
+        "any": [
+          {
+            "flag": "deepOpen"
+          },
+          {
+            "act": 5
+          }
+        ]
+      },
+      "ghostText": "OPEN goes faint. The low door opened for nothing in your hands. Doors have stopped looking like problems.",
+      "goneText": "OPEN crumbles off your list.",
+      "heirText": "Nothing here is shut to you. Ask, and it opens. (Ask carries Open now.)"
     },
     {
       "verb": "use",
@@ -16024,44 +16676,6 @@
       "goneText": "No clock. Just morning, and then the next one."
     },
     {
-      "verb": "make",
-      "loosen": {
-        "flag": "winterFireLaid"
-      },
-      "ghostText": "MAKE goes faint. The winter fire is laid. The pile made itself.",
-      "goneText": "MAKE is gone. Things grow."
-    },
-    {
-      "verb": "open",
-      "loosen": {
-        "any": [
-          {
-            "flag": "deepOpen"
-          },
-          {
-            "act": 5
-          }
-        ]
-      },
-      "ghostText": "OPEN goes faint. Doors have stopped looking like problems.",
-      "goneText": "OPEN is gone. Nothing here is shut."
-    },
-    {
-      "verb": "close",
-      "loosen": {
-        "any": [
-          {
-            "flag": "deepOpen"
-          },
-          {
-            "act": 5
-          }
-        ]
-      },
-      "ghostText": "CLOSE goes faint.",
-      "goneText": "CLOSE is gone. You leave things the way they are."
-    },
-    {
       "verb": "look",
       "loosen": {
         "flag": "noticedFine"
@@ -16071,6 +16685,22 @@
     }
   ],
   "verbsGrow": [
+    {
+      "verb": "ask",
+      "when": {
+        "any": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "flag": "friendJoined"
+          },
+          {
+            "act": 2
+          }
+        ]
+      }
+    },
     {
       "verb": "listen",
       "when": {
@@ -16084,21 +16714,35 @@
       }
     },
     {
-      "verb": "ask",
-      "when": {
-        "act": 2
-      }
-    },
-    {
       "verb": "soften",
       "when": {
-        "act": 3
+        "any": [
+          {
+            "act": 3
+          },
+          {
+            "flag": "goatAsked"
+          }
+        ]
       }
     },
     {
       "verb": "release",
       "when": {
-        "act": 3
+        "any": [
+          {
+            "act": 3
+          },
+          {
+            "flag": "smoke_wait"
+          },
+          {
+            "flag": "st_starterLeft"
+          },
+          {
+            "flag": "oldOneFree"
+          }
+        ]
       }
     },
     {
@@ -16211,6 +16855,728 @@
       "when": {
         "flag": "st_echoName"
       }
+    },
+    {
+      "id": "pt_starter",
+      "glyph": "eye",
+      "title": "It rose while nobody watched",
+      "when": {
+        "flag": "st_starterLeft"
+      }
+    },
+    {
+      "id": "pt_drift",
+      "glyph": "circle",
+      "title": "Stop casting. The river brings it.",
+      "when": {
+        "flag": "st_troutDrift"
+      }
+    },
+    {
+      "id": "pt_watch",
+      "glyph": "eye",
+      "title": "They come when you stop watching",
+      "when": {
+        "flag": "st_crowWatch"
+      }
     }
-  ]
+  ],
+  "colour": {
+    "base": 0.22,
+    "adds": [
+      {
+        "id": "fire",
+        "when": {
+          "flag": "fireMade"
+        },
+        "add": 0.14
+      },
+      {
+        "id": "stove",
+        "when": {
+          "flag": "stoveLit"
+        },
+        "add": 0.12
+      },
+      {
+        "id": "barn",
+        "when": {
+          "flag": "barnAwake"
+        },
+        "add": 0.06
+      },
+      {
+        "id": "ask",
+        "when": {
+          "flag": "goatAsked"
+        },
+        "add": 0.05
+      },
+      {
+        "id": "loop",
+        "when": {
+          "flag": "loopClosed"
+        },
+        "add": 0.05,
+        "text": "Green comes into the pile's edges and the barn's red deepens, as if someone went over them again, pressing harder."
+      },
+      {
+        "id": "vigil",
+        "when": {
+          "flag": "nightVigil"
+        },
+        "add": 0.05,
+        "text": "At first light the whole hillside comes up in color, the way it is in her drawings."
+      },
+      {
+        "id": "blue",
+        "when": {
+          "flag": "crow_done"
+        },
+        "add": 0.04,
+        "text": "You close your hand around the blue, and the sky over the land is blue again, all at once, like a page turned."
+      },
+      {
+        "id": "door",
+        "when": {
+          "flag": "deepOpen"
+        },
+        "add": 0.05
+      },
+      {
+        "id": "act2",
+        "when": {
+          "act": 2
+        },
+        "add": 0.04
+      },
+      {
+        "id": "act3",
+        "when": {
+          "act": 3
+        },
+        "add": 0.06
+      },
+      {
+        "id": "act4",
+        "when": {
+          "act": 4
+        },
+        "add": 0.05
+      },
+      {
+        "id": "radio",
+        "when": {
+          "flag": "st8_r5"
+        },
+        "add": 0.05,
+        "text": "The color goes all the way out to the edges, and stays."
+      }
+    ],
+    "perPattern": 0.02,
+    "perGone": 0.025,
+    "full": {
+      "act": 5
+    },
+    "blue": {
+      "any": [
+        {
+          "flag": "crow_done"
+        },
+        {
+          "flag": "crayon_done"
+        }
+      ]
+    }
+  },
+  "nbParts": [
+    "Fire and wood",
+    "The ground",
+    "Wild things",
+    "Animals",
+    "Kitchen and cellar",
+    "Hands"
+  ],
+  "nbPuzzles": {
+    "window": "A lantern fogged from the inside. Opened, it showed a drawing in the fog: a gate, three hills, and YOU.",
+    "drypile": "The new pile wouldn't heat, and a squeezed fistful crumbled to dust. You watered it as you forked it over, and by morning it steamed.",
+    "starter": "The starter sulked in the cold. Warm, not hot, and it rose.",
+    "smoke": "The stove choked, and something cheeped up the flue: swifts, nesting. Whatever you chose for them, smoke goes up again.",
+    "woodpile": "Your fresh rounds thudded and hissed; the old stack rang. You stacked yours bark up, off the ground, for a winter you won't see.",
+    "bean": "Three old beans and a label: WHERE THE WALKING STOPS. Plant some, save some. Never all of either.",
+    "chord": "Three strings, and every tune fell through the missing one. Gut from the salt, strung and tuned by ear, played where you worked.",
+    "trout": "Trout in the deep pool and nothing to reach them, until a lost line in the willows and grasshoppers stiff with dew at first light.",
+    "heron": "The heron only fishes when nothing moves. You stopped, really stopped, and saw where: the seam where fast water slides past slow.",
+    "mycelium": "A mushroom with no name. Its print, under the glass, forks like the lines carved in the barn beam. Still not food.",
+    "radio": "No batteries, but a crank folded on its back, and a wire up to the chimney. The whole house listening, in the dark.",
+    "sunrise": "A ring of stones, a notch, a pale stone on the ridge. You sat up all night, and the sun came up exactly behind it.",
+    "ducks": "Cabbages eaten to lace, silver trails in the dew: slugs, at night. The ducks are up at first light. You walked them to the garden.",
+    "crows": "You left food on the flat stone and walked away without looking back. Something was left for you in return.",
+    "bigu": "Bigu got up and looked back once. You followed, and when she sat, you sat.",
+    "crayonwall": "On the crayon wall, an outline holding the small girl's hand. You filled it in.",
+    "sourcrock": "A sour, wrong smell. You scooped off the slimy top, weighted a fresh leaf, and kept everything under the brine.",
+    "sunclock": "A stick, its shadow, and a stone at noon, like Amiya's drawing. The shadow grew past the stone: the sun on its way back down the year.",
+    "echowell": "The cistern said your name in a child's voice. You stayed until near dawn, and it spoke first."
+  },
+  "verbMerge": {
+    "speak": "ask",
+    "eat": "use",
+    "close": "open"
+  },
+  "heirLead": {
+    "from_take": "You ask. It comes to your hand.",
+    "from_make": "Empty-handed, your hands remember the work.",
+    "from_open": "You ask, and it opens."
+  },
+  "beingLines": {
+    "*": {
+      "soften": [
+        "You stop holding {the} to what it should be. It looks older at once, and more itself.",
+        "You loosen something in your shoulders, looking at {the}. It loosens too."
+      ],
+      "release": [
+        "You let go of whatever you wanted from {the}. What's left is just {the}, and it's enough.",
+        "You open your hands. {The} goes on without needing anything from you."
+      ],
+      "ask": [
+        "You ask {the}, without words, what it needs. You wait. It shows you, if you keep watching.",
+        "You ask {the} a question you can't put into words. The answer is how it already is."
+      ],
+      "stay": [
+        "You stay with {the} a while. The light moves an inch. A fly lands, considers, and leaves.",
+        "You stay with {the}, and your breathing slows down to the speed of the place."
+      ],
+      "be": [
+        "{The}, and you, and nothing between you that needs doing."
+      ]
+    },
+    "gate": {
+      "soften": [
+        "You stop bracing against the wind at the gate. It's only wind, coming down off the hills the way it always has.",
+        "{The}, weathered silver. Years of weather, and it's still here. So are you."
+      ],
+      "release": [
+        "You let go of the road behind you, one more time. {The} doesn't mind.",
+        "You put down whatever you were carrying in your head about {the}. The air at the gate gets bigger."
+      ],
+      "ask": [
+        "You ask {the} who passed this way before you. A gust lifts dust off the road in a long low ribbon, going uphill.",
+        "You ask {the}, quietly. The chain on the gate clinks once, though there's no wind."
+      ],
+      "stay": [
+        "You stay at the gate with {the}. A long way below, the town's windows catch the sun and go dark again, one by one.",
+        "You stand by {the} long enough to hear the hills: wind, a hawk, your own heart slowing."
+      ],
+      "listen": [
+        "Wind in the dry grass, and the chain at the gate ticking against the post.",
+        "A hawk, very high, and the far hiss of the road wind."
+      ]
+    },
+    "land": {
+      "soften": [
+        "You stop seeing all the work {the} needs. You see what's already growing.",
+        "Looked at kindly, {the} isn't neglected. It's resting."
+      ],
+      "release": [
+        "You let go of how {the} ought to be by summer. A swallow cuts past your ear.",
+        "You let go of your plans for {the}. The wind goes on moving the grass in long silver waves."
+      ],
+      "ask": [
+        "You ask {the} what it wants. The wind turns, and you smell the river.",
+        "You ask, and wait. A meadowlark answers from the fencepost, which may be the answer."
+      ],
+      "stay": [
+        "You stay with {the}. Clouds walk their shadows across the pasture, slow as cattle.",
+        "You stay by {the} until the light changes. A hawk circles twice and leaves."
+      ],
+      "listen": [
+        "Meadowlarks, wind in the grass, a fence wire humming.",
+        "The creek far off, and closer, bees in the clover."
+      ]
+    },
+    "kitchen": {
+      "soften": [
+        "You stop scrubbing at {the} in your mind. It's a kitchen thing, worn by use, the best kind of worn.",
+        "Flour in the cracks, smoke on the ceiling. You soften, and {the} looks like somebody's home."
+      ],
+      "release": [
+        "You let go of needing {the} to be clean, or ready, or yours. The kitchen goes on smelling of woodsmoke and bread.",
+        "You let go. The kettle ticks. Light lies across the floor like a cat."
+      ],
+      "ask": [
+        "You ask {the} what it's for. The answer is in the wear on it: thousands of mornings.",
+        "You ask {the}. The answer is where it sits: close to the stove, close to the table, where a hand would reach without looking."
+      ],
+      "stay": [
+        "You stay in the kitchen with {the}. The light moves across the floor. The house settles around you, one board at a time.",
+        "You sit by {the} a while. The stove ticks. A fly walks the windowsill and gives up."
+      ],
+      "listen": [
+        "The stove ticking, and a board easing in the floor.",
+        "The kettle's faint singing, and the cat's breathing."
+      ]
+    },
+    "barn": {
+      "soften": [
+        "You stop smelling the barn and start smelling hay, goat, warm wood. {The} looks like it's been loved.",
+        "You soften. Up close, {the} is patched and patched again by hands that cared more about goats than looks."
+      ],
+      "release": [
+        "You let go of getting anything done in the barn. Juniper sighs, as if she'd been waiting for that.",
+        "You let go of whatever you came in for. Straw rustles. A goat chews, slow and steady."
+      ],
+      "ask": [
+        "You ask {the}. Bramble answers instead, loudly, about grain.",
+        "You ask {the} what it needs. A goat leans on the gate, which is an answer of a kind."
+      ],
+      "stay": [
+        "You stay in the barn with {the}. Dust turns in the light from the high window. A hen walks through like she owns it.",
+        "You sit on an upturned bucket near {the}. The goats get used to you and go back to chewing."
+      ],
+      "listen": [
+        "A goat chewing, slow and steady, and straw rustling under a hoof.",
+        "Hens muttering, and the barn creaking as the sun warms the boards."
+      ]
+    },
+    "dairy": {
+      "soften": [
+        "Cool stone, the smell of milk and cold water. {The} isn't fussy. It's just clean.",
+        "You stop rushing. The dairy is the coolest, slowest room on the land."
+      ],
+      "release": [
+        "You let the milk do what milk does. Cream rises. It always has.",
+        "You let go of the next job. Water trickles through the trough."
+      ],
+      "ask": [
+        "You ask {the}. Cold water runs over your wrists, which is what it has to say.",
+        "You ask, and the dairy answers the only way it knows: cool, cool, cool."
+      ],
+      "stay": [
+        "You stay in the cool with {the}. The trickle of the trough slows your heart.",
+        "You sit on the stone bench by {the}. Somewhere outside, the goats. In here, only water."
+      ],
+      "listen": [
+        "Water trickling through the cold trough, steady as breath.",
+        "A drip, and the stone ticking as it cools."
+      ]
+    },
+    "cellar": {
+      "soften": [
+        "Earth walls, root smell, the lantern's small circle. You stop being afraid of the dark past {the}. It's only the hill, holding things.",
+        "You soften. Down here everything is waiting, and it's in no hurry."
+      ],
+      "release": [
+        "You let go of whatever you were looking for down here. The cellar holds still around you, the way the earth does.",
+        "You let go of {the}. The cold comes up through your soles, and that's fine."
+      ],
+      "ask": [
+        "You ask {the}. The cellar answers with its one note: the hill, breathing, very slow.",
+        "You ask the dark beyond {the}. It doesn't answer. It doesn't need to."
+      ],
+      "stay": [
+        "You stay in the cellar with {the} until your eyes open to the dark. The walls are closer than you thought, and kinder.",
+        "You sit on the bottom step near {the}. The cold is the old kind, the kind that keeps things."
+      ],
+      "listen": [
+        "Water drips somewhere in the dark, and the earth walls swallow every other sound.",
+        "The lantern hissing, and very far in, something that might be the hill settling."
+      ]
+    },
+    "garden": {
+      "soften": [
+        "You stop seeing what's wrong with {the} and see what's alive in it: worms, a beetle, one bright weed.",
+        "You soften. The garden isn't a test. It's a conversation."
+      ],
+      "release": [
+        "You let go of the perfect garden. The real one buzzes and rustles and gets on with it.",
+        "You let go of {the}. A ladybug walks the back of your hand and flies off."
+      ],
+      "ask": [
+        "You ask {the} what it needs. The soil under your palm is dry in one place and wet in another. That's what it needs.",
+        "You ask, and listen. The bees go on working, which is their answer."
+      ],
+      "stay": [
+        "You stay by {the}. Bees work the flowers. A beetle crosses the path and takes its time about it.",
+        "You kneel by {the} a while. The longer you stay, the more is moving."
+      ],
+      "listen": [
+        "Bees in the flowers, and the soft tick of seed heads drying.",
+        "A wren scolding from the fence, and leaves moving."
+      ]
+    },
+    "compost": {
+      "soften": [
+        "You stop flinching at the smell. {The} smells like something being turned back into ground.",
+        "You soften. Rot is just the land breathing out."
+      ],
+      "release": [
+        "You let the pile do what piles do. It doesn't need you watching.",
+        "You let go of {the}. Steam curls up off the heap into the cold air and disappears."
+      ],
+      "ask": [
+        "You ask {the}. A thread of steam answers, and a smell like bread and earth.",
+        "You ask what the pile needs. Air, says the crusted side. Water, says the dry corner."
+      ],
+      "stay": [
+        "You stay with {the}. Flies, a beetle, and a warmth you can feel from a step away.",
+        "You sit by the pile a while. It's working. You can hear it, almost."
+      ],
+      "listen": [
+        "Flies, a beetle in the straw, and under it the faint crackle of a pile at work.",
+        "Steam ticking off the heap, and a wren in the straw."
+      ]
+    },
+    "fire": {
+      "soften": [
+        "You stop needing the fire to catch. The clearing looks different: a place people sat together.",
+        "Black stones, white ash. You soften, and see how many evenings happened here."
+      ],
+      "release": [
+        "You let go of making fire happen. The clearing is warm anyway, in the evening light.",
+        "You let go of {the}. Smoke from somewhere you can't see drifts through the trees."
+      ],
+      "ask": [
+        "You ask {the}. A coal you hadn't noticed, deep in the ash, glows once and goes dark.",
+        "You ask the clearing what it remembers. Smoke, and singing, and feet on the benches."
+      ],
+      "stay": [
+        "You stay by {the}. The trees close in a little, the friendly way. Somewhere a squirrel scolds.",
+        "You sit on a bench by {the}. The light goes gold, then blue."
+      ],
+      "listen": [
+        "Wind in the pines around the clearing, and a log settling somewhere in old ash.",
+        "A squirrel in the pines, and the far river."
+      ]
+    },
+    "river": {
+      "soften": [
+        "You stop seeing {the} as a thing to get across. It's a thing that's always leaving and always here.",
+        "You soften, and the river gets louder: a hundred small voices over the stones."
+      ],
+      "release": [
+        "You let go of {the}. The current takes the thought downstream with everything else.",
+        "You let go. A leaf goes by, turning, in no hurry."
+      ],
+      "ask": [
+        "You ask {the}. The water goes on saying the one thing it says.",
+        "You ask the river what it carries. Snowmelt, soil, light, and everything you let go of."
+      ],
+      "stay": [
+        "You stay by {the}. A trout rises, and the rings spread to your feet.",
+        "You sit on the bank by {the}. The water is always leaving, and it's always here."
+      ],
+      "listen": [
+        "Water over stones, and a fish jumping somewhere downstream.",
+        "The river talking to itself over the gravel."
+      ]
+    },
+    "orchard": {
+      "soften": [
+        "You stop counting what needs pruning. {The} is old and crooked and covered in fruit.",
+        "You soften. The orchard smells like warm fruit and bees."
+      ],
+      "release": [
+        "You let go of the harvest. A windfall drops in the grass, and wasps find it before you do.",
+        "You let go of {the}. The trees go on leaning toward the sun."
+      ],
+      "ask": [
+        "You ask {the}. A branch bends, heavy with fruit, closer to your hand.",
+        "You ask the old trees what they need. Room, they say, and time, and someone to eat what falls."
+      ],
+      "stay": [
+        "You stay under the trees near {the}. Bees, a breeze, and the tick of a falling apple.",
+        "You stay by {the}. Light comes through the leaves in coins and moves over your hands."
+      ],
+      "listen": [
+        "Bees in the branches, and the soft thud of a windfall.",
+        "Leaves moving, and a robin in the high branches."
+      ]
+    },
+    "hills": {
+      "soften": [
+        "You stop seeing the hills as far. They're close. They're right here, under you.",
+        "You soften, and the slope is full of things growing between the rocks."
+      ],
+      "release": [
+        "You let go of the way back down. The view does the rest.",
+        "You let go of {the}. The wind takes it over the ridge."
+      ],
+      "ask": [
+        "You ask {the}. A hawk tilts once on the wind and slides away down the valley.",
+        "You ask the hills what they remember. Snow, and snow, and snow, and then this."
+      ],
+      "stay": [
+        "You stay on the hillside by {the}. The whole land below you looks small and held.",
+        "You sit in the grass by {the}. Grasshoppers click. The wind finds you and keeps you company."
+      ],
+      "listen": [
+        "Wind over the ridge, and a hawk's thin whistle.",
+        "Grasshoppers clicking, and water trickling somewhere under the grass."
+      ]
+    },
+    "frontroom": {
+      "soften": [
+        "Faded quilts, a braided rug, a lamp with a scorched shade. You soften, and the room looks lived in, not left.",
+        "You stop looking for clues in {the}. It's just theirs. It was just home."
+      ],
+      "release": [
+        "You let go of solving this room. The light from the window does the work of a lamp.",
+        "You let go. A board eases in the floor, somewhere you aren't standing."
+      ],
+      "ask": [
+        "You ask {the} where they went. The house is quiet in a way that isn't empty.",
+        "You ask {the}. Somewhere in the walls, a soft knock, like someone setting down a cup."
+      ],
+      "stay": [
+        "You sit in the front room with {the}. The clock that isn't there ticks anyway.",
+        "You stay with {the}. Dust turns slowly in the window light."
+      ],
+      "listen": [
+        "The house settling, a board easing, and the wind at the window.",
+        "Quiet. Then a faint tick from the walls, like the house thinking."
+      ]
+    },
+    "bedroom": {
+      "soften": [
+        "You stop feeling like a trespasser. {The} is only a bedroom, and somebody slept well here.",
+        "You soften. The quilt is mended in a dozen colors."
+      ],
+      "release": [
+        "You let go of needing to know what happened in this room. It feels like nothing bad did.",
+        "You let go of {the}. The curtain moves, though the window's shut."
+      ],
+      "ask": [
+        "You ask {the}. It smells faintly of lavender and woodsmoke, which is answer enough.",
+        "You ask the room. A drawer slides an inch, on its own, and stops."
+      ],
+      "stay": [
+        "You stay with {the}. The light from the window goes from white to gold.",
+        "You sit on the edge of the bed by {the}. It's very quiet, the good kind."
+      ],
+      "listen": [
+        "The window glass ticking as it warms, and the house breathing.",
+        "Nothing at all. Then your own heartbeat, slow."
+      ]
+    },
+    "amiya": {
+      "soften": [
+        "Crayon on every wall. You soften, and they stop looking strange and start looking happy.",
+        "You soften. A child was safe here, and busy."
+      ],
+      "release": [
+        "You let go of reading every drawing as a clue. Some of them are just horses.",
+        "You let go of {the}. A crayon rolls off the table and stops against your shoe."
+      ],
+      "ask": [
+        "You ask {the}. A drawing on the wall seems to point, though it's only a stick-figure arm.",
+        "You ask, the way you'd ask a child: kindly, and not expecting the answer you'd give."
+      ],
+      "stay": [
+        "You sit on the floor with {the}, at a child's height. From down here the drawings make more sense.",
+        "You stay with {the}. The room smells of wax crayon and sun-warm paper."
+      ],
+      "listen": [
+        "A crayon rolling slowly off the table edge, and the house quiet around it.",
+        "Paper rustling on the wall in a draft that isn't there."
+      ]
+    },
+    "pantry": {
+      "soften": [
+        "Jars, sacks, strings of chiles. You soften, and see the whole year stored on these shelves.",
+        "You stop counting what's missing. Look what's here."
+      ],
+      "release": [
+        "You let go of running out. The shelves look fuller when you're not afraid.",
+        "You let go of {the}. A mouse rustles, unconcerned."
+      ],
+      "ask": [
+        "You ask {the}. Honey, says the crock. Patience, says the vinegar.",
+        "You ask what the pantry needs. Dry, dark, and someone to remember what's in it."
+      ],
+      "stay": [
+        "You stay in the pantry with {the}. It smells of dust, honey and chiles. A mouse decides you're furniture.",
+        "You stand among the jars by {the}. The quiet in here is full."
+      ],
+      "listen": [
+        "A mouse in the oats, and jars ticking on the shelf as the house cools.",
+        "The vinegar crock fizzing faintly, a sound like rain far off."
+      ]
+    },
+    "herbs": {
+      "soften": [
+        "Bundles drying head-down from the beams. You soften, and the room smells green and gold.",
+        "You stop needing to know the names of everything here. They know what they are."
+      ],
+      "release": [
+        "You let go of {the}. A dry leaf drops from a bundle and spins to the floor.",
+        "You let go. Lavender, sage, something bitter: the room breathes for you."
+      ],
+      "ask": [
+        "You ask {the}. The smell answers: mint, sharp and clean.",
+        "You ask the herbs what they're for. Every one of them is for something."
+      ],
+      "stay": [
+        "You stay in the herb room with {the}. Your breathing slows to match the drying.",
+        "You stay by {the}. Light comes through the hanging bundles in green bars."
+      ],
+      "listen": [
+        "Dry leaves whispering on the beams, and a moth's wings.",
+        "Paper-dry bundles ticking against each other in the draft."
+      ]
+    },
+    "build": {
+      "soften": [
+        "Clay, straw, sand, timbers. You soften, and it stops being a job and starts being a shape.",
+        "You stop judging {the}. It's earth, learning to be a wall."
+      ],
+      "release": [
+        "You let go of finishing today. Cob dries at its own speed.",
+        "You let go of {the}. Mud on your hands, sun on your neck. That's enough."
+      ],
+      "ask": [
+        "You ask {the} what it wants to become. The straw in the clay holds it together, which is a kind of answer.",
+        "You ask the site. The wind dries the top layer while you wait."
+      ],
+      "stay": [
+        "You stay at the build by {the}. Swallows dip for the mud at the edge of the trough.",
+        "You sit by {the}. The wall dries a shade lighter while you watch."
+      ],
+      "listen": [
+        "Swallows at the mud, and the wind drying everything.",
+        "Clay ticking as it dries, and a fly at the trough."
+      ]
+    },
+    "calendar": {
+      "soften": [
+        "The whole year on one wall. You soften, and it stops being a schedule and starts being a story.",
+        "You stop counting days on {the}. The pages look like seasons, not deadlines."
+      ],
+      "release": [
+        "You let go of keeping track. The wall keeps track for you.",
+        "You let go of {the}. A page lifts in a draft and settles."
+      ],
+      "ask": [
+        "You ask {the} what day it is. Every day, it seems to say.",
+        "You ask the calendar. One square is a little brighter than the rest."
+      ],
+      "stay": [
+        "You stay in the calendar room with {the}. Pages stir in no wind.",
+        "You sit by {the}. The year is quieter all at once, when you see it whole."
+      ],
+      "listen": [
+        "Paper stirring on the wall, page after page.",
+        "A pencil rolling, somewhere, and stopping."
+      ]
+    },
+    "craft": {
+      "soften": [
+        "Wool, tallow, a loom. You soften, and see the hands that used them, patient and quick.",
+        "You stop needing to be good at {the}. You only need to start."
+      ],
+      "release": [
+        "You let go of making something. The loom holds its half-done rug like a held breath.",
+        "You let go of {the}. The room smells of wax and lanolin."
+      ],
+      "ask": [
+        "You ask {the} what it's for. Winter, it says. Long evenings.",
+        "You ask the room. A spindle turns once on its own and stops."
+      ],
+      "stay": [
+        "You stay in the craft room with {the}. The afternoon goes slow and golden.",
+        "You sit by {the}. Your hands want to make something. You let them want."
+      ],
+      "listen": [
+        "The loom creaking as the house warms, and wax ticking as it cools.",
+        "A spindle tapping the table in the draft."
+      ]
+    },
+    "butchery": {
+      "soften": [
+        "You stop flinching. {The} is clean, and sharp, and respectful. Somebody did this carefully.",
+        "You soften. It's hard here, and it's honest."
+      ],
+      "release": [
+        "You let go of the life that ended. It feeds the life that goes on. You say thank you, out loud.",
+        "You let go of {the}. Salt, cold air, and quiet."
+      ],
+      "ask": [
+        "You ask {the}. The answer is in the care: nothing wasted.",
+        "You ask, quietly. The cold room keeps its own counsel."
+      ],
+      "stay": [
+        "You stay in the cold room with {the}. Your breath shows. It's very still.",
+        "You stay by {the}. Salt crystals glint in the lamp."
+      ],
+      "listen": [
+        "Your own breath, and salt crackling in the barrel.",
+        "Very quiet. A drip, and the cold."
+      ]
+    },
+    "circle": {
+      "soften": [
+        "Everything here is soft already. You only notice it.",
+        "You soften, and the light softens too, as if you'd been the hard thing."
+      ],
+      "release": [
+        "You let go. There is nothing left to hold, and nobody holding it.",
+        "You let go of {the}. It doesn't go anywhere. Neither do you."
+      ],
+      "ask": [
+        "You ask {the}. The answer is the question, turned inside out.",
+        "You ask. The light answers by being light."
+      ],
+      "stay": [
+        "You stay. There is nowhere else.",
+        "You stay with {the}, and the staying is the whole of it."
+      ],
+      "listen": [
+        "One long note, very low, from everywhere.",
+        "Four notes, one chord, very far and very close."
+      ]
+    },
+    "underhill": {
+      "soften": [
+        "The crayon walls go soft in the warm light. You soften with them.",
+        "You soften, and the room under the hill feels bigger inside than out."
+      ],
+      "release": [
+        "You let go of looking for them. The walls are full of them anyway.",
+        "You let go of {the}. The warmth stays."
+      ],
+      "ask": [
+        "You ask {the} where they went. Every drawing on the wall answers at once: here.",
+        "You ask, and the warm air moves, as if someone turned to listen."
+      ],
+      "stay": [
+        "You stay under the hill with {the}. It's warm here, like the inside of a held hand.",
+        "You sit with {the}. The light doesn't come from anywhere. It's just here."
+      ],
+      "listen": [
+        "Far off, a child humming. Then only the hill.",
+        "Warm quiet, and your own breath, and something like a heartbeat in the earth."
+      ]
+    },
+    "range": {
+      "soften": [
+        "You stop aiming. The field gets wider.",
+        "You soften, and {the} looks less like a test."
+      ],
+      "release": [
+        "You let go of hitting anything. The wind is the only thing moving.",
+        "You let go of {the}. A meadowlark sits on the backstop."
+      ],
+      "ask": [
+        "You ask {the}. The wind turns, and the grass bows toward the north field.",
+        "You ask, and wait. The field doesn't hurry."
+      ],
+      "stay": [
+        "You stay at the range by {the}. The grass stops moving when the wind does.",
+        "You stand by {the} until you stop wanting anything from it."
+      ],
+      "listen": [
+        "Wind in the grass, and a bowstring, somewhere, humming without being touched.",
+        "A meadowlark, and the grass hissing."
+      ]
+    }
+  }
 }

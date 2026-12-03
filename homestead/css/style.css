@@ -851,3 +851,59 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .glyphs small { font-size: 12px; }
 ul.patterns { list-style: none; padding: 0; }
 ul.patterns li { margin: 4px 0; }
+
+/* ---------- the Notebook, trimmed: a short lead, the details folded under it ---------- */
+.nb article .nb-lead { font-size: 17px; line-height: 1.5; }
+.nb-more { margin: 14px 0 6px; }
+.nb-more summary { cursor: pointer; font: 600 14px var(--font-display); color: var(--ink-soft); }
+.nb-more .nb-fold p { font-size: 15px; }
+/* ---------- Try it for real: field cards ---------- */
+.fcard { margin: 12px 0; padding: 10px 14px 12px; background: #f1f4e8; border-left: 4px solid var(--sage); border-radius: 0 6px 6px 0; }
+.fcard h4 { margin: 0 0 2px; color: var(--sage); }
+.fcard > p, .try > p { margin: 4px 0; }
+.fc-steps { margin: 6px 0 8px; padding-left: 22px; }
+.fc-steps li { margin: 3px 0; }
+.fc-tick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; cursor: pointer; padding: 4px 0; }
+.fc-tick input { width: 20px; height: 20px; accent-color: var(--sage); margin: 0; }
+.fc-when { font-size: 13px; }
+#print-cards { display: none; }
+@media print {
+  body.printing-cards > *:not(#print-cards) { display: none !important; }
+  body.printing-cards { background: #fff !important; overflow: visible !important; height: auto !important; }
+  body.printing-cards #print-cards { display: block; color: #000; font: 12pt/1.4 Georgia, serif; }
+  #print-cards h1 { font-size: 20pt; margin: 0 0 2pt; }
+  #print-cards .pc-sub { margin: 0 0 12pt; font-style: italic; }
+  #print-cards .pc-card { border: 1.5pt dashed #555; border-radius: 6pt; padding: 8pt 12pt; margin: 0 0 10pt; break-inside: avoid; page-break-inside: avoid; }
+  #print-cards h2 { font-size: 14pt; margin: 0 0 2pt; }
+  #print-cards .pc-why { margin: 0 0 4pt; font-style: italic; }
+  #print-cards ol { margin: 4pt 0; padding-left: 18pt; }
+  #print-cards .pc-tick { margin: 6pt 0 0; font-size: 12pt; }
+}
+/* ---------- the Thread, calm: where each chapter is now; finished ones folded ---------- */
+.quest.calm { gap: 8px; }
+.quest.calm > li span { display: block; font-size: 15px; }
+.quest-done summary { cursor: pointer; font: 600 15px var(--font-display); color: var(--sage); margin: 10px 0 4px; }
+.quest-done p { margin: 4px 0 0 4px; line-height: 1.6; }
+/* The Grip, visible: a verb loosening shivers into an outline; a verb that lets go crumbles off the bar */
+.verb.loosening { animation: gripLoosen 1.6s ease-in-out 1; }
+@keyframes gripLoosen { 0% { transform: none; } 15% { transform: translateX(-2px) rotate(-1deg); } 30% { transform: translateX(2px) rotate(1deg); } 45% { transform: translateX(-1px); } 100% { transform: none; opacity: .8; } }
+.verb.crumble { pointer-events: none; background: transparent; border-style: dashed; border-color: transparent; color: var(--ink-soft); animation: gripBorder 2.4s ease-out forwards; }
+.verb.crumble span { display: inline-block; animation: gripCrumble 2.2s ease-in forwards; animation-delay: calc(var(--i) * 0.12s); }
+@keyframes gripCrumble { 0% { opacity: 1; transform: none; filter: none; } 40% { opacity: .8; transform: translateY(2px) rotate(-6deg); filter: blur(.3px); } 100% { opacity: 0; transform: translateY(26px) rotate(24deg); filter: blur(2px); } }
+@keyframes gripBorder { 0% { border-color: var(--ink-soft); opacity: 1; } 100% { border-color: transparent; opacity: 0; } }
+.newverb.grip.heir { font-style: italic; }
+@media (prefers-reduced-motion: reduce) { .verb.loosening, .verb.crumble, .verb.crumble span { animation-duration: .01s; } }
+/* ---------- r8 story: color returns as you understand ----------
+   --sat (0..1) and --sep come from colourRender() in ui.js. The scene starts mostly pencil-gray. */
+#zoom img.paint { filter: sepia(var(--sep, 0)) saturate(var(--sat, 1)); transition: filter 3.2s ease; }
+#game.micro #zoom img.paint { filter: none; }
+@keyframes shimmer { 0%, 100% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.05)) brightness(1.02); } 50% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.2)) brightness(1.08) hue-rotate(6deg); } }
+.inkspill { position: absolute; inset: -10%; pointer-events: none; z-index: 3; border-radius: 50%; opacity: 0; mix-blend-mode: color;
+  background: radial-gradient(circle at 50% 55%, #e0503a 0%, #f0b030 22%, #3c9a4c 44%, #3a72c8 62%, rgba(90, 60, 200, 0) 78%);
+  animation: inkspill 3.4s ease-out forwards; }
+.inkspill.big { mix-blend-mode: soft-light; }
+@keyframes inkspill { 0% { opacity: 0; transform: scale(.15); } 30% { opacity: .55; } 100% { opacity: 0; transform: scale(1.4); } }
+@media (prefers-reduced-motion: reduce) { .inkspill { animation-duration: .01s; } #zoom img.paint { transition: none; } }
+#game.lowfx .inkspill { display: none; }
+.inkline { font-style: italic; color: #5a3f8a; }
+#hover:empty::after { content: attr(data-pattern); display: block; font-size: 12px; color: var(--ink-soft); opacity: .8; }

@@ -435,6 +435,10 @@ for r_ in g['actions']['open']:
 for e in K.room('gate')['exits']:
     if e.get('to') == 'land':
         e['blocked'] = "The padlock holds the gate shut. A key would turn it."
+# a season never waits forever: High Summer turns after 20 days even if the hail never came
+_g = K.cfg['seasonGates']
+if len(_g) > 2 and {"elapsed": ["season2", 20]} not in _g[2].get('any', []):
+    _g[2] = {"any": list(_g[2].get('any', [_g[2]])) + [{"elapsed": ["season2", 20]}]}
 K.save()
 _save('skills.json', skills)
 print('story ok:', len(cfg['puzzles']), 'puzzles;', len(HIDDEN), 'hiddenTo;', len(cfg['patterns']), 'patterns')

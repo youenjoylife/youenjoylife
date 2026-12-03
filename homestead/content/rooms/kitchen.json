@@ -2295,6 +2295,24 @@
             "tag": "deepen"
           }
         ],
+        "soften": [
+          {
+            "text": "You stop fighting the stove for heat and just feed it what it asks: small wood, air, time. It answers with a low tick.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of needing it warm right now. Funny: the iron is already warming.",
+            "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the stove what it needs. Dry wood, says the hiss of the last stick. Air, says the damper.",
+            "tag": "r8grip"
+          }
+        ],
         "open": [
           {
             "if": {
@@ -2335,6 +2353,11 @@
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release",
+        "ask"
       ],
       "_verbs_r8bugs": [
         "open"
@@ -2386,6 +2409,29 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notFlag": "st_starterLeft"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "You watch it. Not a bubble while you look. You watch harder. Nothing. Somewhere you read that bread is mostly waiting.",
+            "tag": "r8grip"
+          },
           {
             "if": {
               "all": [
@@ -2508,6 +2554,141 @@
           {
             "text": "You have it."
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notFlag": "st_starterLeft"
+                }
+              ]
+            },
+            "text": "You stop watching it. You wipe the table, sweep, sit on the step in the sun, think about nothing much. When you come back the crock has doubled, domed and sour-sweet, as if it had only been waiting for you to leave.",
+            "do": [
+              {
+                "set": "st_starterLeft"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                }
+              ]
+            },
+            "text": "You leave it and come back. Still flat, still cold as the stone wall behind it. Leaving it alone isn't enough if it has nowhere warm to be.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "flag": "starterFed"
+            },
+            "text": "It's working in its own time, bubbles rising slow as thoughts. Nothing you need to do.",
+            "tag": "r8grip"
+          },
+          {
+            "text": "Flat and hungry. Whatever it wants, it wants from your hands first: flour and water.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notFlag": "st_starterLeft"
+                }
+              ]
+            },
+            "text": "You stop watching it. You wipe the table, sweep, sit on the step in the sun, think about nothing much. When you come back the crock has doubled, domed and sour-sweet, as if it had only been waiting for you to leave.",
+            "do": [
+              {
+                "set": "st_starterLeft"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                }
+              ]
+            },
+            "text": "You leave it and come back. Still flat, still cold as the stone wall behind it. Leaving it alone isn't enough if it has nowhere warm to be.",
+            "tag": "r8grip"
+          },
+          {
+            "if": {
+              "flag": "starterFed"
+            },
+            "text": "It's working in its own time, bubbles rising slow as thoughts. Nothing you need to do.",
+            "tag": "r8grip"
+          },
+          {
+            "text": "Flat and hungry. Whatever it wants, it wants from your hands first: flour and water.",
+            "tag": "r8grip"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "flag": "starterFed"
+            },
+            "text": "You put your ear to the crock. A faint ticking: bubbles breaking, thousands of tiny somethings breathing.",
+            "tag": "r8grip"
+          },
+          {
+            "text": "Silence in the crock. It's waiting to be fed.",
+            "tag": "r8grip"
+          }
         ]
       },
       "secret": {
@@ -2519,7 +2700,12 @@
       },
       "if": {
         "notHas": "starter"
-      }
+      },
+      "_verbs_r8grip": [
+        "stay",
+        "release",
+        "listen"
+      ]
     },
     {
       "id": "flourbin",
@@ -2882,8 +3068,24 @@
               }
             ]
           }
+        ],
+        "soften": [
+          {
+            "text": "Knife scars, a burn ring, a child's initials gouged in a corner. Somebody let this table be used.",
+            "tag": "r8grip"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit at the table. Four chairs. You take the one with the least wear, and it creaks as if it's surprised.",
+            "tag": "r8grip"
+          }
         ]
-      }
+      },
+      "_verbs_r8grip": [
+        "soften",
+        "stay"
+      ]
     },
     {
       "id": "grinder",
@@ -3292,7 +3494,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
             "do": [
               {
                 "inc": "oven_t"
@@ -3635,7 +3837,7 @@
                 }
               ]
             },
-            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat. There is no exact, just as there are no exacts in life.",
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
             "do": [
               {
                 "inc": "oven_t"
@@ -4858,6 +5060,18 @@
           {
             "text": "A purr like an idling engine. It stops: a mouse in the woodbox."
           }
+        ],
+        "soften": [
+          {
+            "text": "You stop wanting the cat to come to you. She gets up, stretches, and comes.",
+            "tag": "r8grip"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let her be a cat. She lets you be whatever you are.",
+            "tag": "r8grip"
+          }
         ]
       },
       "art": [
@@ -4868,6 +5082,10 @@
           "s": 1.0,
           "color": "#8a8a90"
         }
+      ],
+      "_verbs_r8grip": [
+        "soften",
+        "release"
       ]
     },
     {
@@ -5492,7 +5710,7 @@
         340
       ],
       "actions": {
-        "look": "The refrigerator, silent since the lights went out. You've been avoiding it.",
+        "look": "The refrigerator, silent since the lights went out, its door shut tight.",
         "open": {
           "text": "You take a breath and pull.",
           "do": [
@@ -5631,7 +5849,30 @@
         430
       ],
       "actions": {
-        "look": "The plank door you came in by. Through the crack: the land, and the light."
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "st8_coat"
+                }
+              ]
+            },
+            "text": "A long coat hangs on the peg by the door. It wasn't there before. The hem is wet to the knee with dew and it smells of bread. In the pocket, in Yoshua's quick, slanting hand: \"WENT OUT TO THE NORTH FIELD TO SEE THE NEW ONE COME UP THE ROAD. THEY LOOKED SCARED. I WAVED. I DON'T THINK THEY SAW.\" You saw.",
+            "do": [
+              {
+                "set": "st8_coat"
+              }
+            ],
+            "tag": "r8story"
+          },
+          {
+            "text": "The plank door you came in by. Through the crack: the land, and the light."
+          }
+        ]
       },
       "tag": "move"
     },

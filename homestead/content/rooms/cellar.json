@@ -964,6 +964,19 @@
       "if": {
         "notFlag": "lanternLit"
       }
+    },
+    {
+      "if": {
+        "gripGone": "open"
+      },
+      "brush": "glow",
+      "x": 135,
+      "y": 145,
+      "r": 150,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_outline_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -2849,6 +2862,28 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "flag": "st_force"
+                },
+                {
+                  "notFlag": "st_through"
+                }
+              ]
+            },
+            "text": "Scratched over the low door, so small you have to put your face to it: \"There is no me, there is no you, what are we to do, but see right through?\"",
+            "do": [
+              {
+                "set": "st_through"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
               "flag": "deepOpen"
             },
             "text": "The low door stands open. Earth-warm light beyond."
@@ -2871,6 +2906,28 @@
         "open": [
           {
             "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "notFlag": "st_force"
+                }
+              ]
+            },
+            "text": "You push. The harder you push, the more solid it gets. Burned small into the wood: \"work with what is rather than force what is not.\"",
+            "do": [
+              {
+                "set": "st_force"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
               "flag": "deepOpen"
             },
             "text": "It's open."
@@ -2889,6 +2946,63 @@
           "text": "Nothing you hold will open it."
         },
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": [
+                    "take",
+                    "use"
+                  ]
+                }
+              ]
+            },
+            "text": "Nothing in you is reaching for anything. You rest a palm on the wood. It was never shut.",
+            "do": [
+              {
+                "set": "deepOpen"
+              },
+              {
+                "evo": 5
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "any": [
+                    {
+                      "gripHeld": "take"
+                    },
+                    {
+                      "gripHeld": "use"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Your mind is still full: TAKE, USE, still in it, still reaching. The door waits.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "if": {
               "flag": "deepOpen"
@@ -2927,6 +3041,63 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "gripGone": [
+                    "take",
+                    "use"
+                  ]
+                }
+              ]
+            },
+            "text": "Nothing in you is reaching for anything. You rest a palm on the wood. It was never shut.",
+            "do": [
+              {
+                "set": "deepOpen"
+              },
+              {
+                "evo": 5
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "any": [
+                    {
+                      "gripHeld": "take"
+                    },
+                    {
+                      "gripHeld": "use"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Your mind is still full: TAKE, USE, still in it, still reaching. The door waits.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "if": {
               "all": [
@@ -3292,6 +3463,26 @@
         }
       },
       "tag": "deepen"
+    },
+    {
+      "id": "st_outline",
+      "name": "Warm Outline in the Wall",
+      "rect": [
+        60,
+        110,
+        150,
+        70
+      ],
+      "hiddenTo": "open",
+      "if": {
+        "gripGone": "open"
+      },
+      "actions": {
+        "look": "Behind the bins, a door-shaped warmth in the earth wall. You can feel it more than see it.",
+        "stay": "It's breathing too. Everything down here is.",
+        "listen": "It's breathing too. Everything down here is."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

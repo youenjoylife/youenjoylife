@@ -795,6 +795,19 @@
           "o": 0.6
         }
       ]
+    },
+    {
+      "if": {
+        "gripGone": "close"
+      },
+      "brush": "glow",
+      "x": 780,
+      "y": 670,
+      "r": 160,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_late_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -1022,6 +1035,25 @@
         ],
         "eat": "Not until it's boiled.",
         "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "st_note_river"
+                }
+              ]
+            },
+            "text": "It's humming. One low note. Somewhere else on the land, another note answers.",
+            "do": [
+              {
+                "set": "st_note_river"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "text": "A hundred small voices over the stones, the valley draining toward the plains as it has for ten thousand years.",
             "do": [
@@ -1357,7 +1389,7 @@
                   ]
                 },
                 {
-                  "pz": "swarm"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "fadeWarn_tracks"
@@ -1386,7 +1418,7 @@
                   ]
                 },
                 {
-                  "pz": "headgate"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "fadeWarn_tracks"
@@ -1448,7 +1480,7 @@
                   ]
                 },
                 {
-                  "pz": "swarm"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "fadeWarn_tracks"
@@ -1477,7 +1509,7 @@
                   ]
                 },
                 {
-                  "pz": "headgate"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "fadeWarn_tracks"
@@ -2130,7 +2162,7 @@
       "if": {
         "any": [
           {
-            "pz": "headgate"
+            "flag": "__never"
           },
           {
             "flag": "hg_done"
@@ -2162,9 +2194,6 @@
             "do": [
               {
                 "set": "hg_seen"
-              },
-              {
-                "focus": "headgate"
               }
             ]
           }
@@ -2357,6 +2386,26 @@
         ]
       },
       "tag": "chains_d"
+    },
+    {
+      "id": "st_late",
+      "name": "Your Reflection",
+      "rect": [
+        700,
+        640,
+        160,
+        60
+      ],
+      "hiddenTo": "close",
+      "if": {
+        "gripGone": "close"
+      },
+      "actions": {
+        "look": "Your reflection in the slow water, a moment late. It smiles first.",
+        "stay": "You smile back. You're not sure who started.",
+        "listen": "You smile back. You're not sure who started."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

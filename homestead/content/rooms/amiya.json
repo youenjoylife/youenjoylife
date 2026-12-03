@@ -782,6 +782,47 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "seen": "garden"
+                },
+                {
+                  "notFlag": "st_skunk1"
+                }
+              ]
+            },
+            "text": "Pinned low, a new one: a skunk in the garlic bed under a fat moon, digging. The paper is yellow with age.",
+            "do": [
+              {
+                "set": "st_skunk1"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "diggerWatched"
+                },
+                {
+                  "flag": "st_skunk1"
+                },
+                {
+                  "notFlag": "st_skunk2"
+                }
+              ]
+            },
+            "text": "The skunk drawing. Same moon, same garlic, same hole by the stake. She drew it before you ever saw it.",
+            "do": [
+              {
+                "set": "st_skunk2"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
               "flag": "ajaClue1"
             },
             "text": "Goats, the sun, the house with smoke coming out, three people holding hands, a fourth small one drawn in later in a different crayon. Every sky is blue."

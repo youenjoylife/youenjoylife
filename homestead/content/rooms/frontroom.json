@@ -1118,6 +1118,18 @@
         "look": [
           {
             "if": {
+              "notFlag": "st_radio3"
+            },
+            "text": "Batteries long dead. You turn the knob anyway. A girl's voice, very close: \"You found it.\" Then nothing at all.",
+            "do": [
+              {
+                "set": "st_radio3"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "pz": "radio"

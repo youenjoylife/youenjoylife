@@ -823,7 +823,39 @@
         990
       ],
       "actions": {
-        "look": "The pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you. All of it is glad of you.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "st_note_barn"
+                },
+                {
+                  "flag": "st_note_compost"
+                },
+                {
+                  "flag": "st_note_kitchen"
+                },
+                {
+                  "flag": "st_note_river"
+                },
+                {
+                  "notFlag": "st_chord"
+                }
+              ]
+            },
+            "text": "Four notes, one chord. The barn, the pile, the stove, the river. It was always one chord.",
+            "do": [
+              {
+                "set": "st_chord"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "text": "The pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you. All of it is glad of you."
+          }
+        ],
         "listen": {
           "text": "Each place hums a note. Together, a chord you've heard all year.",
           "do": [
@@ -870,14 +902,28 @@
             }
           ]
         },
-        "listen": {
-          "text": "From inside the light, a child's voice: \"Papa, they're here. The ones with the bucket.\"",
-          "do": [
-            {
-              "skill": "page_door"
-            }
-          ]
-        },
+        "listen": [
+          {
+            "if": {
+              "notFlag": "st_ajaSings"
+            },
+            "text": "Somewhere close, Aja is singing, low, the way she sings to the goats: \"Don't be afraid to go into the light.\" Then softer: \"There are others to guide you, on your way home. You'll know the way\" In her arms, something small. Or only the shimmer.",
+            "do": [
+              {
+                "set": "st_ajaSings"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "text": "From inside the light, a child's voice: \"Papa, they're here. The ones with the bucket.\"",
+            "do": [
+              {
+                "skill": "page_door"
+              }
+            ]
+          }
+        ],
         "use": {
           "text": "You can't use the light. You can only choose."
         },

@@ -1894,7 +1894,7 @@
       "if": {
         "any": [
           {
-            "pz": "mice"
+            "flag": "__never"
           },
           {
             "flag": "mice_tinned"
@@ -1981,9 +1981,6 @@
             "do": [
               {
                 "set": "mice_sifted"
-              },
-              {
-                "focus": "mice"
               },
               {
                 "clock": 0.25
@@ -2257,6 +2254,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {
@@ -2300,9 +2300,6 @@
               },
               {
                 "clock": 0.25
-              },
-              {
-                "focus": "mice"
               }
             ],
             "tag": "chains_a"
@@ -2948,7 +2945,10 @@
           "opacity": 0.4,
           "noEdge": true
         }
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     },
     {
       "id": "mice_gap",
@@ -2962,7 +2962,7 @@
       "if": {
         "any": [
           {
-            "pz": "mice"
+            "flag": "__never"
           },
           {
             "flag": "mice_tinned"
@@ -2982,9 +2982,6 @@
             "do": [
               {
                 "set": "mice_found"
-              },
-              {
-                "focus": "mice"
               }
             ]
           }

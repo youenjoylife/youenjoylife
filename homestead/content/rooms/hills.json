@@ -1282,7 +1282,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "claypot"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "claypot_made"
@@ -1335,7 +1335,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "claypot"
+                  "flag": "__never"
                 },
                 {
                   "hasAny": [
@@ -1350,7 +1350,7 @@
           },
           {
             "if": {
-              "pz": "claypot"
+              "flag": "__never"
             },
             "text": "You knead a fist of red clay until it stops cracking at the edges, press your thumb into it, and pinch the walls up, turning, turning. A small pot. Lopsided. Yours.",
             "do": [
@@ -1362,9 +1362,6 @@
               },
               {
                 "unset": "claypot_cracked"
-              },
-              {
-                "focus": "claypot"
               }
             ],
             "tag": "chains_f"
@@ -1713,7 +1710,10 @@
           "color": "#9a8468",
           "flip": true
         }
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     }
   ],
   "exits": [

@@ -1353,6 +1353,19 @@
       "if": {
         "phaseIs": "First Frost"
       }
+    },
+    {
+      "if": {
+        "gripGone": "use"
+      },
+      "brush": "glow",
+      "x": 680,
+      "y": 555,
+      "r": 160,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_ring_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -2190,6 +2203,25 @@
             "if": {
               "all": [
                 {
+                  "flag": "aphidsGone"
+                },
+                {
+                  "notFlag": "st_flow"
+                }
+              ]
+            },
+            "text": "The ladybugs did it. On a seed packet tucked by the stake, his hand: \"I am not here to control nature, but to flow with it.\"",
+            "do": [
+              {
+                "set": "st_flow"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "myc_beam"
                 },
                 {
@@ -2961,7 +2993,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "flag": "dugPotatoes"
@@ -2991,7 +3023,7 @@
           {
             "with": "pig_panels",
             "if": {
-              "pz": "pigs"
+              "flag": "__never"
             },
             "text": "The potatoes are still growing in there. Dig them first, then let the pigs at what's left.",
             "tag": "chains_e"
@@ -4156,7 +4188,7 @@
       "if": {
         "any": [
           {
-            "pz": "swarm"
+            "flag": "__never"
           },
           {
             "flag": "swarm_hived"
@@ -4243,7 +4275,7 @@
           {
             "with": "*",
             "if": {
-              "pz": "swarm"
+              "flag": "__never"
             },
             "text": "Not with that. The stand is for bees."
           }
@@ -4291,6 +4323,26 @@
         }
       },
       "tag": "chains"
+    },
+    {
+      "id": "st_ring",
+      "name": "Ring of Mushrooms",
+      "rect": [
+        600,
+        520,
+        160,
+        70
+      ],
+      "hiddenTo": "use",
+      "if": {
+        "gripGone": "use"
+      },
+      "actions": {
+        "look": "A ring of small white mushrooms around the garlic bed, overnight. A perfect circle.",
+        "stay": "You don't step inside it. You don't need to.",
+        "listen": "You don't step inside it. You don't need to."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

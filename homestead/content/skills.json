@@ -913,10 +913,10 @@
     "part": "Yoshua's Journal",
     "title": "Scratched into the lintel stone",
     "text": [
-      "We are an infinite wave of potential. I wrote that once, thinking it was a metaphor. Now I'm not so sure."
+      "then perhaps life is more fluid than we were told it to be"
     ],
     "source": "story",
-    "hand": "In Yoshua's quick, slanting hand, scratched with a nail. (Draft fragment, after Yoshua's books.)"
+    "hand": "In Yoshua's quick, slanting hand, scratched with a nail. (After Yoshua's book, Conversations.)"
   },
   "page_door": {
     "part": "Yoshua's Journal",
@@ -2866,11 +2866,11 @@
     "tag": "thread",
     "part": "The Thread",
     "source": "story",
-    "title": "7. Learn the bow. Read the board first.",
+    "title": "7. Something pale comes to the north field. Leave the bow.",
     "hand": "In Yoshua's quick, slanting hand. A draft awaiting the family's own words.",
     "text": [
       "Under the cheesecloth on the drying screen, a note.",
-      "\"BEFORE THE DEER COME FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.\""
+      "\"SOMETHING PALE COMES TO THE NORTH FIELD AT THE END OF SUMMER. LEAVE THE BOW ON THE RACK.\""
     ]
   },
   "th8": {
@@ -2880,7 +2880,7 @@
     "title": "8. The cold comes whether you're ready or not. Walls, a roof, dry wood.",
     "hand": "In Yoshua's quick, slanting hand. A draft awaiting the family's own words.",
     "text": [
-      "Carved small at the bottom of the rules board, newer than the rest.",
+      "Where the pale one stood, carved small in the backstop post.",
       "\"THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.\""
     ]
   },
@@ -2888,11 +2888,11 @@
     "tag": "thread",
     "part": "The Thread",
     "source": "story",
-    "title": "9. When you're ready, light a candle and go to the back of the cellar.",
+    "title": "9. When you're ready, light the lantern and go to the back of the cellar.",
     "hand": "In Aja's round, looping hand. A draft awaiting the family's own words.",
     "text": [
       "Scratched inside the jar's lid with a nail.",
-      "\"YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.\""
+      "\"YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT THE LANTERN AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.\""
     ]
   },
   "y_firstnight": {
@@ -3190,5 +3190,65 @@
       "The chokecherries at the bend are older than the fence I mended. So is the creek's old path, under the ditch.",
       "People have gotten ready for winter here for a very long time. I'm just the newest one."
     ]
+  },
+  "st_storm": {
+    "tag": "story",
+    "part": "Yoshua's Journal",
+    "title": "Found after the hail",
+    "text": [
+      "Afraid no more, walk into the stormy night."
+    ],
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand. (Draft, after Yoshua's books.)"
+  },
+  "st_fh1": {
+    "tag": "story",
+    "part": "A Fourth Hand",
+    "title": "1.",
+    "text": [
+      "The starter rose while I wasn't watching it. I think that was the whole lesson."
+    ],
+    "source": "story",
+    "hand": "In a fourth hand. You know it. It's yours."
+  },
+  "st_fh2": {
+    "tag": "story",
+    "part": "A Fourth Hand",
+    "title": "2.",
+    "text": [
+      "I set everything down at the low door and it opened. I'd been carrying more than tools."
+    ],
+    "source": "story",
+    "hand": "In a fourth hand. You know it. It's yours."
+  },
+  "st_fh3": {
+    "tag": "story",
+    "part": "A Fourth Hand",
+    "title": "3.",
+    "text": [
+      "Every drawing on that wall is my year. She drew it before I came. I'm not scared of that anymore."
+    ],
+    "source": "story",
+    "hand": "In a fourth hand. You know it. It's yours."
+  },
+  "st_fh4": {
+    "tag": "story",
+    "part": "A Fourth Hand",
+    "title": "4.",
+    "text": [
+      "The same note in four places. I think I'm in four places too."
+    ],
+    "source": "story",
+    "hand": "In a fourth hand. You know it. It's yours."
+  },
+  "st_fh5": {
+    "tag": "story",
+    "part": "A Fourth Hand",
+    "title": "5.",
+    "text": [
+      "If you're reading this, the lights went out for you too."
+    ],
+    "source": "story",
+    "hand": "In a fourth hand. You know it. It's yours."
   }
 }

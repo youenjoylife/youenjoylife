@@ -519,6 +519,19 @@
       ],
       "fill": "#4a3a20",
       "tag": "house"
+    },
+    {
+      "if": {
+        "gripGone": "take"
+      },
+      "brush": "glow",
+      "x": 335,
+      "y": 495,
+      "r": 70,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_bead_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -556,7 +569,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "bramble"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "bramble_seen"
@@ -567,9 +580,6 @@
             "do": [
               {
                 "set": "bramble_seen"
-              },
-              {
-                "focus": "bramble"
               }
             ],
             "tag": "chains_b"
@@ -578,7 +588,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "bramble"
+                  "flag": "__never"
                 },
                 {
                   "flag": [
@@ -619,7 +629,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "bramble"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "bramble_gate"
@@ -656,7 +666,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -680,7 +690,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -715,14 +725,35 @@
             "text": "Goats go where goats decide."
           }
         ],
-        "listen": {
-          "text": "Chewing, creaking, Bramble's stomach. Underneath, a hum, as if the barn purrs.",
-          "do": [
-            {
-              "evo": 1
-            }
-          ]
-        },
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "st_note_barn"
+                }
+              ]
+            },
+            "text": "It's humming. One low note. Somewhere else on the land, another note answers.",
+            "do": [
+              {
+                "set": "st_note_barn"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "text": "Chewing, creaking, Bramble's stomach. Underneath, a hum, as if the barn purrs.",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
         "stay": [
           {
             "text": "You sit on an upturned bucket and just stay. Juniper leans her whole weight against your leg. Bramble works the gate latch with her lips, again, the way she tests everything. Every goat has her own personality, and they'll test every fence you ever build.",
@@ -746,7 +777,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -768,7 +799,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -811,7 +842,7 @@
                         {
                           "all": [
                             {
-                              "pz": "bramble"
+                              "flag": "__never"
                             },
                             {
                               "flag": "bramble_seen"
@@ -871,12 +902,15 @@
                               "text": "Take her collar and pull her up. She's done it a hundred times.",
                               "then": [
                                 {
-                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
+                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
                                   "do": [
                                     {
                                       "meter": {
                                         "spirit": -1
                                       }
+                                    },
+                                    {
+                                      "tighten": "take"
                                     }
                                   ]
                                 }
@@ -886,7 +920,7 @@
                               "text": "Stand beside her. Offer the grain. Wait. Ask.",
                               "then": [
                                 {
-                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
+                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
                                   "do": [
                                     {
                                       "set": "goatAsked"
@@ -1065,7 +1099,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -1094,7 +1128,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -1113,7 +1147,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "bramble"
+                  "flag": "__never"
                 },
                 {
                   "flag": "bramble_seen"
@@ -1122,6 +1156,31 @@
             },
             "text": "She's walked enough. She'd like to lie down now, thank you.",
             "tag": "chains_b"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "barnAwake"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Grain in an open hand. You ask her, out loud. After a long minute she steps up onto the stand, as if it were her idea. It was.",
+            "do": [
+              {
+                "set": "goatAsked"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "text": "She leans into your hand. Nothing else is asked.",
+            "tag": "story"
           }
         ]
       },
@@ -1137,6 +1196,9 @@
       },
       "_verbs_chains_b": [
         "make"
+      ],
+      "_verbs_story": [
+        "ask"
       ]
     },
     {
@@ -1239,7 +1301,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -1301,12 +1363,15 @@
                       "text": "Take her collar and pull her up. She's done it a hundred times.",
                       "then": [
                         {
-                          "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
+                          "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
                           "do": [
                             {
                               "meter": {
                                 "spirit": -1
                               }
+                            },
+                            {
+                              "tighten": "take"
                             }
                           ]
                         }
@@ -1316,7 +1381,7 @@
                       "text": "Stand beside her. Offer the grain. Wait. Ask.",
                       "then": [
                         {
-                          "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
+                          "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
                           "do": [
                             {
                               "set": "goatAsked"
@@ -1403,7 +1468,7 @@
                     },
                     {
                       "not": {
-                        "pz": "bramble"
+                        "flag": "__never"
                       }
                     },
                     {
@@ -1450,7 +1515,7 @@
                     },
                     {
                       "not": {
-                        "pz": "bramble"
+                        "flag": "__never"
                       }
                     },
                     {
@@ -1650,7 +1715,7 @@
                     },
                     {
                       "not": {
-                        "pz": "bramble"
+                        "flag": "__never"
                       }
                     },
                     {
@@ -1698,7 +1763,7 @@
                     },
                     {
                       "not": {
-                        "pz": "bramble"
+                        "flag": "__never"
                       }
                     },
                     {
@@ -1754,7 +1819,7 @@
                         {
                           "all": [
                             {
-                              "pz": "bramble"
+                              "flag": "__never"
                             },
                             {
                               "flag": "bramble_seen"
@@ -1814,12 +1879,15 @@
                               "text": "Take her collar and pull her up. She's done it a hundred times.",
                               "then": [
                                 {
-                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control.",
+                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
                                   "do": [
                                     {
                                       "meter": {
                                         "spirit": -1
                                       }
+                                    },
+                                    {
+                                      "tighten": "take"
                                     }
                                   ]
                                 }
@@ -1829,7 +1897,7 @@
                               "text": "Stand beside her. Offer the grain. Wait. Ask.",
                               "then": [
                                 {
-                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was.",
+                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
                                   "do": [
                                     {
                                       "set": "goatAsked"
@@ -2007,7 +2075,7 @@
                 {
                   "all": [
                     {
-                      "pz": "bramble"
+                      "flag": "__never"
                     },
                     {
                       "flag": "bramble_seen"
@@ -2479,7 +2547,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "swarm"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "swarm_box"
@@ -2815,7 +2883,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "pigs_tilling"
@@ -2823,11 +2891,7 @@
               ]
             },
             "text": "The pen is empty. Under the fence, a trench you could lie in, and two sets of hoofprints heading for the orchard.",
-            "do": [
-              {
-                "focus": "pigs"
-              }
-            ],
+            "do": [],
             "tag": "chains_e"
           },
           {
@@ -2881,7 +2945,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "pigs_fixed"
@@ -2907,7 +2971,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "pigs_fixed"
@@ -2922,7 +2986,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "pigs_fixed"
@@ -2937,7 +3001,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "pigs"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "pigs_fixed"
@@ -3290,6 +3354,26 @@
         "take": "Trevor laughs. \"I'll carry myself, thanks.\"",
         "listen": "He's talking to the goats under his breath. They seem to be answering."
       }
+    },
+    {
+      "id": "st_bead",
+      "name": "Blue Bead in the Manger",
+      "rect": [
+        300,
+        470,
+        70,
+        50
+      ],
+      "hiddenTo": "take",
+      "if": {
+        "gripGone": "take"
+      },
+      "actions": {
+        "look": "A blue glass bead in the manger, on top of the hay, where you'd see it. Nobody put it there.",
+        "stay": "You leave it. It looks like it's where it belongs.",
+        "listen": "You leave it. It looks like it's where it belongs."
+      },
+      "tag": "story"
     }
   ],
   "onLeave": [
@@ -3333,6 +3417,9 @@
           "gate"
         ],
         "text": "Past the pig pen, a shed with a stout beam and a hook. The butchery shed."
+      },
+      "show": {
+        "flag": "yearTwo"
       }
     }
   ],

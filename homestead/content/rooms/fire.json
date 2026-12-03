@@ -693,6 +693,19 @@
         "notHas": "fire_plough"
       },
       "raw": "<path d=\"M300 612 l12 0 l-6 14 z\" fill=\"#5a3a22\"/><circle cx=\"318\" cy=\"618\" r=\"5\" fill=\"#3a2418\"/><circle cx=\"342\" cy=\"620\" r=\"5\" fill=\"#2a1a10\"/><circle cx=\"366\" cy=\"619\" r=\"4.5\" fill=\"#3a2418\"/><path d=\"M322 590 l0 -3 M352 588 l0 -3 M382 587 l0 -3 M412 585 l0 -3\" stroke=\"#a89068\" stroke-width=\"2\"/>"
+    },
+    {
+      "if": {
+        "gripGone": "clock"
+      },
+      "brush": "glow",
+      "x": 250,
+      "y": 735,
+      "r": 140,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_glow_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -1933,6 +1946,25 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "nightVigil"
+                },
+                {
+                  "notFlag": "st_exist"
+                }
+              ]
+            },
+            "text": "Scratched into the bench where you sat all night, in his hand: \"the way to exist exists right here.\"",
+            "do": [
+              {
+                "set": "st_exist"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
               "flag": "claypot_drying"
             },
             "text": "Under the bench, your pot, drying in the shade.",
@@ -2282,6 +2314,26 @@
         "take": "\"Try it,\" she says, not moving. You don't.",
         "listen": "She's so quiet you can hear the grass. Then you realize that's what she's doing too."
       }
+    },
+    {
+      "id": "st_glow",
+      "name": "Glow in the Old Ring",
+      "rect": [
+        180,
+        700,
+        140,
+        70
+      ],
+      "hiddenTo": "clock",
+      "if": {
+        "gripGone": "clock"
+      },
+      "actions": {
+        "look": "The old ring is glowing, low and orange, though nobody laid a fire there in years.",
+        "stay": "It's warm. It doesn't burn down.",
+        "listen": "It's warm. It doesn't burn down."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

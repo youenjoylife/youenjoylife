@@ -2518,7 +2518,10 @@
       ],
       "_verbs_deepen": [
         "listen"
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     },
     {
       "id": "rugspot",
@@ -2580,6 +2583,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {
@@ -2635,6 +2641,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {
@@ -2680,6 +2689,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {
@@ -2721,9 +2733,6 @@
               },
               {
                 "set": "soap_cold"
-              },
-              {
-                "focus": "soap"
               }
             ],
             "tag": "chains_a"
@@ -2809,7 +2818,10 @@
       },
       "_verbs_chains_a": [
         "use"
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     },
     {
       "id": "wool",

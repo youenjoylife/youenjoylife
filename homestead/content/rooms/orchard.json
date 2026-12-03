@@ -1160,7 +1160,7 @@
       "if": {
         "any": [
           {
-            "pz": "bramble"
+            "flag": "__never"
           },
           {
             "flag": "bramble_gate"
@@ -1181,7 +1181,7 @@
       "if": {
         "any": [
           {
-            "pz": "bramble"
+            "flag": "__never"
           },
           {
             "flag": "bramble_gate"
@@ -1211,7 +1211,7 @@
       "if": {
         "all": [
           {
-            "pz": "bramble"
+            "flag": "__never"
           },
           {
             "notFlag": "bramble_gate"
@@ -1232,7 +1232,7 @@
       "if": {
         "all": [
           {
-            "pz": "pigs"
+            "flag": "__never"
           },
           {
             "notFlag": "pigs_tilling"
@@ -1250,7 +1250,7 @@
       "if": {
         "all": [
           {
-            "pz": "pigs"
+            "flag": "__never"
           },
           {
             "notFlag": "pigs_tilling"
@@ -1438,6 +1438,19 @@
       "opacity": 0.3,
       "noEdge": true,
       "tag": "house"
+    },
+    {
+      "if": {
+        "gripGone": "make"
+      },
+      "brush": "glow",
+      "x": 940,
+      "y": 315,
+      "r": 80,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_setback_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -1452,6 +1465,25 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotApples"
+                },
+                {
+                  "notFlag": "st_tree"
+                }
+              ]
+            },
+            "text": "One apple left at the very top, for whoever. Carved small in the trunk, his hand: \"If I, in this moment, plant a fruit tree, I know I am creating something now that I will potentially get to appreciate in the future\"",
+            "do": [
+              {
+                "set": "st_tree"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "if": {
               "flag": "applesStripped"
@@ -1878,7 +1910,7 @@
           },
           {
             "if": {
-              "pz": "bramble"
+              "flag": "__never"
             },
             "text": "Trampled, half eaten, goat prints all through them, little split hearts in the mud. They came from the far end, by the gate.",
             "tag": "chains_b"
@@ -1955,7 +1987,7 @@
       "if": {
         "all": [
           {
-            "pz": "swarm"
+            "flag": "__never"
           },
           {
             "notFlag": "swarm_boxed"
@@ -1996,9 +2028,6 @@
           "do": [
             {
               "set": "swarm_seen"
-            },
-            {
-              "focus": "swarm"
             }
           ]
         },
@@ -2136,7 +2165,7 @@
       "if": {
         "any": [
           {
-            "pz": "bramble"
+            "flag": "__never"
           },
           {
             "flag": "bramble_gate"
@@ -2202,7 +2231,7 @@
       "if": {
         "all": [
           {
-            "pz": "pigs"
+            "flag": "__never"
           },
           {
             "notFlag": "pigs_tilling"
@@ -2215,9 +2244,6 @@
           "do": [
             {
               "set": "pigs_found"
-            },
-            {
-              "focus": "pigs"
             }
           ]
         },
@@ -2260,6 +2286,26 @@
         "speak": "\"What are you doing?\" Fig grunts. Clearly: plowing."
       },
       "tag": "chains_e"
+    },
+    {
+      "id": "st_setback",
+      "name": "The Apple Set Back",
+      "rect": [
+        900,
+        280,
+        80,
+        70
+      ],
+      "hiddenTo": "make",
+      "if": {
+        "gripGone": "make"
+      },
+      "actions": {
+        "look": "On the highest branch, an apple that was picked and set back, stem and all. It holds.",
+        "stay": "Somebody did this for you, or for the birds. Same thing.",
+        "listen": "Somebody did this for you, or for the birds. Same thing."
+      },
+      "tag": "story"
     }
   ],
   "exits": [
@@ -2290,7 +2336,7 @@
       "if": {
         "all": [
           {
-            "pz": "swarm"
+            "flag": "__never"
           },
           {
             "flag": "swarm_moved"
@@ -2305,7 +2351,7 @@
       "if": {
         "all": [
           {
-            "pz": "swarm"
+            "flag": "__never"
           },
           {
             "flag": "swarm_boxed"

@@ -694,7 +694,10 @@
       },
       "_verbs_chains_d": [
         "use"
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     },
     {
       "id": "target",
@@ -777,7 +780,10 @@
       },
       "_verbs_deepen": [
         "listen"
-      ]
+      ],
+      "if": {
+        "flag": "yearTwo"
+      }
     },
     {
       "id": "arrows",
@@ -860,11 +866,18 @@
       "if": {
         "all": [
           {
-            "count": [
-              "practice",
-              ">=",
-              1
+            "all": [
+              {
+                "count": [
+                  "practice",
+                  ">=",
+                  1
+                ]
+              }
             ]
+          },
+          {
+            "flag": "yearTwo"
           }
         ]
       },
@@ -893,6 +906,9 @@
             ]
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {

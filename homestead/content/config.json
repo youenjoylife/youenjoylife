@@ -2392,7 +2392,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">The map folds.</span> You stand in every place you've tended at once, and in the middle, the light from Amiya's last drawing. {Friend} takes your hand.",
+      "text": "<span class=\"phase\">The map folds.</span> You stand in every place you've tended at once, and in the middle, the light from Amiya's last drawing.",
       "do": [
         {
           "act": 5
@@ -2689,9 +2689,6 @@
             "flag": "barnAwake"
           },
           {
-            "friend": true
-          },
-          {
             "elapsed": [
               "milkedAt",
               2
@@ -2699,123 +2696,13 @@
           }
         ]
       },
-      "text": "{Friend} brings something up from the mailbox. A Flatirons postcard from the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span> <span class=\"account\"><i>“They paid for stamps in eggs. Every Tuesday the little girl waved at my truck like I was a parade.”</i></span>",
+      "text": "Something in the mailbox, after all this time. A Flatirons postcard from the mail carrier, long after her route stopped. <span class=\"found\">✦ A voice: Delia.</span> <span class=\"account\"><i>“They paid for stamps in eggs. Every Tuesday the little girl waved at my truck like I was a parade.”</i></span>",
       "do": [
         {
           "skill": "v_delia"
         },
         {
           "inc": "voices"
-        }
-      ]
-    },
-    {
-      "id": "vo_sky",
-      "tag": "voices",
-      "room": "barn",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "Early Summer"
-          }
-        ]
-      },
-      "text": "In the barn wall, at a child's height, a folded sheet of crayon. <span class=\"found\">✦ A voice: Sky.</span> <span class=\"account\"><i>“DEAR AMIYA. My mom says your family is weird because your dad talks to the goats. I said the goats talk back. She said thats what I mean.”</i></span>",
-      "do": [
-        {
-          "skill": "v_sky"
-        },
-        {
-          "inc": "voices"
-        }
-      ]
-    },
-    {
-      "id": "vo_county",
-      "tag": "voices",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "friend": true
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "text": "{Friend} brings something up from the mailbox. A county envelope, three notices inside. The last has pencil on it. <span class=\"found\">✦ A voice: the county office.</span> <span class=\"account\"><i>“NOTICE (THIRD). Unpermitted structures: a cob addition and a timber outbuilding with an earthen roof. Neighbors report an unlicensed school, with paying visitors.”</i></span>",
-      "do": [
-        {
-          "skill": "v_county"
-        },
-        {
-          "inc": "voices"
-        }
-      ]
-    },
-    {
-      "id": "vo_hal",
-      "tag": "voices",
-      "room": "hills",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "text": "On the ridge the wind drops all at once. Close by, an old man's voice, talking as if you'd asked him something. You turn: a fence post, a hat-shaped shadow on the grass, nothing else. The voice goes on a while anyway. <span class=\"found\">✦ A voice: Hal.</span> <span class=\"account\"><i>“Nice people. Strange people. Wouldn't take a check for eggs, only a trade. Ask him a simple question, you'd get a story about a tomato.”</i></span>",
-      "do": [
-        {
-          "set": "echo_hal"
-        },
-        {
-          "skill": "v_hal"
-        },
-        {
-          "inc": "voices"
-        },
-        {
-          "unset": "echo_hal"
-        }
-      ]
-    },
-    {
-      "id": "vo_wren",
-      "tag": "voices",
-      "room": "fire",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "Late Summer"
-          }
-        ]
-      },
-      "text": "Dusk at the fire circle. The coals shift, as if someone just stirred them with a stick. There's no stick. For a moment you feel looked at, the way you'd look at someone you used to be. <span class=\"found\">✦ A voice: Wren.</span> <span class=\"account\"><i>“I came up here broken, wanting someone to tell me what to do. They didn't fix me. They handed me a shovel.”</i></span> <span class=\"account\"><i>“Town called it a cult. A cult of compost, maybe.”</i></span>",
-      "do": [
-        {
-          "set": "echo_wren"
-        },
-        {
-          "skill": "v_wren"
-        },
-        {
-          "inc": "voices"
-        },
-        {
-          "unset": "echo_wren"
         }
       ]
     },
@@ -2828,14 +2715,11 @@
             "flag": "barnAwake"
           },
           {
-            "friend": true
-          },
-          {
             "phase": "Late Summer"
           }
         ]
       },
-      "text": "{Friend} brings something up from the mailbox. No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span> <span class=\"account\"><i>“I paid for a weekend of teachings and got a shovel and a riddle. Every question got a question back.”</i></span>",
+      "text": "Something in the mailbox, after all this time. No return address. The letter is written hard enough to dent the paper. <span class=\"found\">✦ A voice: a letter, unsigned.</span> <span class=\"account\"><i>“I paid for a weekend of teachings and got a shovel and a riddle. Every question got a question back.”</i></span>",
       "do": [
         {
           "skill": "v_martin"
@@ -2881,36 +2765,43 @@
       "if": {
         "all": [
           {
-            "phase": "High Summer"
-          },
-          {
-            "notFlag": "hailDone"
-          },
-          {
-            "any": [
+            "all": [
               {
-                "notFlag": "tomatoesPlanted"
+                "phase": "High Summer"
               },
               {
-                "elapsed": [
-                  "plantedAt",
-                  1
+                "notFlag": "hailDone"
+              },
+              {
+                "any": [
+                  {
+                    "notFlag": "tomatoesPlanted"
+                  },
+                  {
+                    "elapsed": [
+                      "plantedAt",
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "flag": "hailCover"
+                  },
+                  {
+                    "elapsed": [
+                      "hailWarnAt",
+                      1.5
+                    ]
+                  }
                 ]
               }
             ]
           },
           {
-            "any": [
-              {
-                "flag": "hailCover"
-              },
-              {
-                "elapsed": [
-                  "hailWarnAt",
-                  1.5
-                ]
-              }
-            ]
+            "flag": "st_hailFaced"
           }
         ]
       },
@@ -3663,14 +3554,7 @@
             "phase": "Late Summer"
           },
           {
-            "any": [
-              {
-                "flag": "archeryReady"
-              },
-              {
-                "has": "bow"
-              }
-            ]
+            "seen": "range"
           },
           {
             "notFlag": "stagDone"
@@ -3784,7 +3668,43 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "if": {
+                  "has": "bow"
+                }
+              },
+              {
+                "text": "Stand still. Just look at it.",
+                "then": [
+                  {
+                    "text": "You stand still. It walks up the draw and waits for you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.",
+                    "do": [
+                      {
+                        "unset": "stagHere"
+                      },
+                      {
+                        "set": "stagFollowed"
+                      },
+                      {
+                        "evo": 3
+                      },
+                      {
+                        "meter": {
+                          "spirit": 2
+                        }
+                      },
+                      {
+                        "ripple": {
+                          "text": "You followed the pale stag up the draw.",
+                          "thread": "stag"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "if": {
+                  "notHas": "bow"
+                }
               },
               {
                 "text": "Shout and wave your arms. Drive it off the range.",
@@ -4693,14 +4613,11 @@
             "flag": "barnAwake"
           },
           {
-            "friend": true
-          },
-          {
             "phase": "Early Summer"
           }
         ]
       },
-      "text": "{Friend} brings another Flatirons postcard from Delia. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",
+      "text": "Another Flatirons postcard from Delia, in the mailbox. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",
       "do": [
         {
           "inc": "voices"
@@ -4777,14 +4694,11 @@
             "flag": "barnAwake"
           },
           {
-            "friend": true
-          },
-          {
             "phase": "Early Fall"
           }
         ]
       },
-      "text": "{Friend} comes up from the gate with a letter, still sealed, and holds it out to you. Delia's handwriting again. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span> <span class=\"account\"><i>“I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes.”</i></span>",
+      "text": "A letter in the mailbox, still sealed. Delia's handwriting again. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span> <span class=\"account\"><i>“I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes.”</i></span>",
       "do": [
         {
           "skill": "v_delia2"
@@ -5085,7 +4999,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under the cheesecloth on the drying screen, a note, in Yoshua's quick, slanting hand: <b>BEFORE THE DEER COME FOR THE APPLES, LEARN THE BOW. READ THE BOARD FIRST. KNOW WHAT'S BEHIND IT.</b>",
+      "text": "<span class=\"found\">✦</span> Under the cheesecloth on the drying screen, a note, in Yoshua's quick, slanting hand: <b>SOMETHING PALE COMES TO THE NORTH FIELD AT THE END OF SUMMER. LEAVE THE BOW ON THE RACK.</b>",
       "do": [
         {
           "set": "th7"
@@ -5105,14 +5019,14 @@
             "flag": "th7"
           },
           {
-            "flag": "readRules"
+            "flag": "stagDone"
           },
           {
             "notFlag": "th8"
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Carved small at the bottom of the rules board, newer than the rest, in Yoshua's quick, slanting hand: <b>THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
+      "text": "<span class=\"found\">✦</span> Where the pale one stood, carved small in the backstop post, in Yoshua's quick, slanting hand: <b>THE COLD COMES, READY OR NOT. WALLS. A ROOF. DRY WOOD. THE BUILD SITE IS BEHIND THE HOUSE.</b>",
       "do": [
         {
           "set": "th8"
@@ -5139,107 +5053,13 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Scratched inside the jar's lid with a nail, in Aja's round, looping hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT A CANDLE AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
+      "text": "<span class=\"found\">✦</span> Scratched inside the jar's lid with a nail, in Aja's round, looping hand: <b>YOU'RE LEARNING THE YEAR. WHEN YOU'RE READY, LIGHT THE LANTERN AND GO TO THE BACK OF THE CELLAR. NOT BEFORE.</b>",
       "do": [
         {
           "set": "th9"
         },
         {
           "skill": "th9"
-        }
-      ]
-    },
-    {
-      "id": "vo_clipping",
-      "tag": "fixes",
-      "room": "gate",
-      "if": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "Late Spring"
-          },
-          {
-            "flag": "hasNotebook"
-          }
-        ]
-      },
-      "text": "Caught in the mailbox hinge, a newspaper clipping from before the lights went out. LETTERS: <i>\"The family up Gate Road keeps that girl out of school. You can hear them chanting at their fire at night. People pay to go up there and 'learn'. Call it what you like. I know what I'd call it.\"</i> Unsigned.",
-      "do": [
-        {
-          "inc": "voices"
-        },
-        {
-          "choice": {
-            "prompt": "\"I know what I'd call it.\" What would you call it?",
-            "options": [
-              {
-                "text": "A cult. That's what it sounds like.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "A neighbor, in the paper",
-                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
-                          "stance": "doubt",
-                          "you": "A cult. That's what it sounds like."
-                        }
-                      },
-                      {
-                        "set": "op_clip_cult"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "A family doing things differently. Neighbors talk.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "A neighbor, in the paper",
-                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
-                          "stance": "trust",
-                          "you": "A family doing things differently. Neighbors talk."
-                        }
-                      },
-                      {
-                        "set": "op_clip_family"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "I don't know yet. I'll keep reading.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "A neighbor, in the paper",
-                          "held": "A neighbor's letter to the paper: no school for the girl, chanting at the fire, strangers paying to learn. 'Call it what you like.'",
-                          "stance": "open",
-                          "you": "I don't know yet. I'll keep reading."
-                        }
-                      },
-                      {
-                        "set": "op_clip_open"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ]
     },
@@ -5554,7 +5374,7 @@
       "if": {
         "phase": "First Frost"
       },
-      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. {Friend} is already at the door in a coat. \"It's time. The circle.\"",
+      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. Up on the hill, the light is waiting.",
       "do": [
         {
           "act": 5
@@ -6125,11 +5945,7 @@
         ]
       },
       "tag": "visions",
-      "do": [
-        {
-          "vision": "taking"
-        }
-      ]
+      "do": []
     },
     {
       "id": "vision_frost",
@@ -7228,6 +7044,466 @@
         }
       ],
       "tag": "visit"
+    },
+    {
+      "id": "st_lanternYou",
+      "room": "gate",
+      "if": {
+        "all": [
+          {
+            "flag": "win_drawn"
+          },
+          {
+            "notFlag": "st_lanternYou"
+          }
+        ]
+      },
+      "text": "In the fog on the glass, before it fades: a gate, three hills, a house with smoke. At the gate, a small figure holding a bucket. You.",
+      "do": [
+        {
+          "set": "st_lanternYou"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_coals",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "st_coals"
+          }
+        ]
+      },
+      "text": "Across the clearing, in the old cold ring, a coal stirs and glows. Nobody touched it.",
+      "do": [
+        {
+          "set": "st_coals"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_hailFear",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "phase": "High Summer"
+              },
+              {
+                "notFlag": "hailDone"
+              },
+              {
+                "any": [
+                  {
+                    "notFlag": "tomatoesPlanted"
+                  },
+                  {
+                    "elapsed": [
+                      "plantedAt",
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "flag": "hailCover"
+                  },
+                  {
+                    "elapsed": [
+                      "hailWarnAt",
+                      1.5
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "notFlag": "st_hailFaced"
+          }
+        ]
+      },
+      "room": "garden",
+      "text": "<span class=\"down\">The sky goes green-black.</span> The first stones crack off the shed roof like thrown gravel. Your heart is going hard.",
+      "do": [
+        {
+          "choice": {
+            "prompt": "The hail is coming down. What do you do?",
+            "options": [
+              {
+                "text": "Run. Drag the hail cloth over the tomatoes.",
+                "then": [
+                  {
+                    "text": "You run. Stones bounce off your shoulders. You hold the cloth's corners down until it's over. Your hands shake for an hour.",
+                    "do": [
+                      {
+                        "set": [
+                          "st_hailFaced",
+                          "hailCover",
+                          "st_hailRan"
+                        ]
+                      },
+                      {
+                        "tighten": "use"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "text": "Stay where you are. Watch it fall.",
+                "then": [
+                  {
+                    "text": "You stay. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
+                    "do": [
+                      {
+                        "set": [
+                          "st_hailFaced",
+                          "st_hailStayed"
+                        ]
+                      },
+                      {
+                        "skill": "st_storm"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_swifts",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_wait"
+          },
+          {
+            "notFlag": "st_swifts"
+          }
+        ]
+      },
+      "text": "At dusk the swifts pour out of the chimney and stitch the sky together, end to end. You watch until it's shut.",
+      "do": [
+        {
+          "set": "st_swifts"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_vigilDoor",
+      "if": {
+        "all": [
+          {
+            "flag": "nightVigil"
+          },
+          {
+            "notFlag": "st_vigilDoor"
+          }
+        ]
+      },
+      "text": "Amiya's map has a new door on it, in yellow crayon, right where the fire circle is. It wasn't there last night.",
+      "do": [
+        {
+          "set": "st_vigilDoor"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_palm",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "myc_done"
+          },
+          {
+            "notFlag": "st_palm"
+          }
+        ]
+      },
+      "text": "The spore print is still on the table. The threads branch like the river delta. Like Amiya's map. Like the lines in your own palm. One drawing, three sizes.",
+      "do": [
+        {
+          "set": "st_palm"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_fh1",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 4
+              }
+            ]
+          },
+          {
+            "not": {
+              "skill": "st_fh1"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In your notebook, a page you don't remember writing. The handwriting is yours.",
+      "do": [
+        {
+          "skill": "st_fh1"
+        },
+        {
+          "set": "st_fh1"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_fh2",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "flag": "deepOpen"
+              }
+            ]
+          },
+          {
+            "flag": "st_fh1"
+          },
+          {
+            "not": {
+              "skill": "st_fh2"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In your notebook, a page you don't remember writing. The handwriting is yours.",
+      "do": [
+        {
+          "skill": "st_fh2"
+        },
+        {
+          "set": "st_fh2"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_fh3",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "flag": "crayon_done"
+              }
+            ]
+          },
+          {
+            "flag": "st_fh2"
+          },
+          {
+            "not": {
+              "skill": "st_fh3"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In your notebook, a page you don't remember writing. The handwriting is yours.",
+      "do": [
+        {
+          "skill": "st_fh3"
+        },
+        {
+          "set": "st_fh3"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_fh4",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 5
+              }
+            ]
+          },
+          {
+            "flag": "st_fh3"
+          },
+          {
+            "not": {
+              "skill": "st_fh4"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In your notebook, a page you don't remember writing. The handwriting is yours.",
+      "do": [
+        {
+          "skill": "st_fh4"
+        },
+        {
+          "set": "st_fh4"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_fh5",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 5
+              },
+              {
+                "seen": "circle"
+              }
+            ]
+          },
+          {
+            "flag": "st_fh4"
+          },
+          {
+            "not": {
+              "skill": "st_fh5"
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> In your notebook, a page you don't remember writing. The handwriting is yours.",
+      "do": [
+        {
+          "skill": "st_fh5"
+        },
+        {
+          "set": "st_fh5"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_y2a",
+      "room": "kitchen",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "notFlag": "st_y2a"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Tucked in the starter jar's lid, a note in a hand you know. Yours, from last year: <b>THE STARTER RISES WHILE YOU'RE NOT WATCHING. GO SEE THE GOATS.</b>",
+      "do": [
+        {
+          "set": "st_y2a"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_y2b",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "flag": "st_y2a"
+          },
+          {
+            "notFlag": "st_y2b"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Folded into the stanchion's pin, a note in a hand you know. Yours, from last year: <b>DON'T PULL HER UP. ASK. THEN GO SIT BY THE PILE.</b>",
+      "do": [
+        {
+          "set": "st_y2b"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_y2c",
+      "room": "compost",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "flag": "st_y2b"
+          },
+          {
+            "notFlag": "st_y2c"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under the fork's handle, a note in a hand you know. Yours, from last year: <b>IT MAKES ITSELF. WALK DOWN TO THE WATER AND SAY NOTHING.</b>",
+      "do": [
+        {
+          "set": "st_y2c"
+        }
+      ],
+      "tag": "story"
+    },
+    {
+      "id": "st_y2d",
+      "room": "river",
+      "if": {
+        "all": [
+          {
+            "flag": "yearTwo"
+          },
+          {
+            "flag": "st_y2c"
+          },
+          {
+            "notFlag": "st_y2d"
+          }
+        ]
+      },
+      "text": "<span class=\"found\">✦</span> Under a flat stone by the water, a note in a hand you know. Yours, from last year: <b>YOU KNOW THE WAY. YOU WROTE THIS.</b>",
+      "do": [
+        {
+          "set": "st_y2d"
+        }
+      ],
+      "tag": "story"
     }
   ],
   "verbs": [
@@ -7830,7 +8106,7 @@
               }
             ]
           },
-          "why": "The water knows the way down. Follow it and see who's there."
+          "why": "What does water know about going downhill?"
         },
         {
           "t": "Something of theirs is waiting down by the river.",
@@ -7884,7 +8160,7 @@
               }
             ]
           },
-          "why": "The old trees are giving. Take what you'll keep. Leave what isn't yours."
+          "why": "Who else is the fruit for?"
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -7914,7 +8190,7 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
-          "t": "\"Learn the bow. Read the board first.\"",
+          "t": "\"Something pale comes to the north field. Leave the bow.\"",
           "show": {
             "flag": "th7"
           },
@@ -7928,10 +8204,10 @@
               }
             ]
           },
-          "why": "Read the board first. Then let the arrow go."
+          "why": "What do you see when you stop aiming?"
         },
         {
-          "t": "Something of theirs is waiting at the archery range.",
+          "t": "Something of theirs is waiting at the north field.",
           "show": {
             "all": [
               {
@@ -7962,7 +8238,7 @@
               }
             ]
           },
-          "why": "The cold comes the way it always has. Walls, a roof, dry wood. No hurry in it."
+          "why": "What keeps the cold out, besides walls?"
         },
         {
           "t": "Something of theirs is waiting at the build site.",
@@ -7982,14 +8258,64 @@
           "why": "You did what the note asked. They always left the next one where you'd need it."
         },
         {
-          "t": "\"When you're ready, light a candle and go to the back of the cellar.\"",
+          "t": "\"When you're ready, light the lantern and go to the back of the cellar.\"",
           "show": {
             "flag": "th9"
           },
           "done": {
             "flag": "deepOpen"
           },
-          "why": "The year is nearly learned. The last door is under the house."
+          "why": "What's at the back of the dark, when you stop reaching for the light?"
+        }
+      ]
+    },
+    {
+      "title": "The Thread, in Your Hand",
+      "tag": "story",
+      "show": {
+        "flag": "yearTwo"
+      },
+      "done": {
+        "flag": "st_y2d"
+      },
+      "text": "Last year you left a trail. You don't remember leaving it.",
+      "doneText": "You followed yourself all the way down to the water.",
+      "steps": [
+        {
+          "t": "The starter rises while you're not watching. go see the goats.",
+          "show": {
+            "flag": "st_y2a"
+          },
+          "done": {
+            "flag": "st_y2b"
+          }
+        },
+        {
+          "t": "Don't pull her up. ask. then go sit by the pile.",
+          "show": {
+            "flag": "st_y2b"
+          },
+          "done": {
+            "flag": "st_y2c"
+          }
+        },
+        {
+          "t": "It makes itself. walk down to the water and say nothing.",
+          "show": {
+            "flag": "st_y2c"
+          },
+          "done": {
+            "flag": "st_y2d"
+          }
+        },
+        {
+          "t": "You know the way. you wrote this.",
+          "show": {
+            "flag": "st_y2d"
+          },
+          "done": {
+            "flag": "st_y2d"
+          }
         }
       ]
     },
@@ -8442,7 +8768,7 @@
             "count": [
               "voices",
               ">=",
-              7
+              3
             ]
           }
         }
@@ -8812,10 +9138,12 @@
       ],
       "text": [
         "The circle turns inside out.",
-        "Every place you tended is here at once, each one inside the others: the pile inside the oven inside the goat's warm side inside the stars, all humming the same chord.",
-        "You can see the whole year from the inside, the way a drawing would see itself if it were the paper.",
-        "Every hand that ever helped, or the memory of them.",
-        "And then something far beyond words."
+        "Every place you tended is here at once, each one inside the others.",
+        "Then it's dusk, and you're at the gate. From the other side.",
+        "Someone is standing in the road with a rusty bucket, afraid. You remember afraid.",
+        "Four hands are writing on a scrap of paper. A quick, slanting one. A round, looping one. A child's careful capitals.",
+        "And one you know. Yours.",
+        "\"Start at the end. The beginning never was.\" April 3rd."
       ],
       "white": true,
       "holo": true,
@@ -13547,23 +13875,23 @@
     },
     {
       "title": "Tender",
-      "margin": "You are no longer lost."
-    },
-    {
-      "title": "Observer",
-      "margin": "You can stop hurrying now.",
+      "margin": "You are no longer lost.",
       "verbs": [
         "Listen",
         "Stay"
       ]
     },
     {
-      "title": "Unfolder",
-      "margin": "You were never as solid as you thought.",
+      "title": "Observer",
+      "margin": "You can stop hurrying now.",
       "verbs": [
         "Soften",
         "Release"
       ]
+    },
+    {
+      "title": "Unfolder",
+      "margin": "You were never as solid as you thought."
     },
     {
       "title": "Transcendent",
@@ -13593,27 +13921,61 @@
         },
         {
           "flag": "barnAwake"
-        },
-        {
-          "flag": "bedsAmended"
         }
       ]
     },
     {
-      "flag": "tomatoesPlanted"
-    },
-    {
-      "all": [
+      "any": [
         {
-          "flag": "hailDone"
+          "flag": "goatAsked"
         },
         {
-          "flag": "tracksRead"
+          "elapsed": [
+            "season1",
+            12
+          ]
         }
       ]
     },
     {
-      "flag": "tomatoesPicked"
+      "any": [
+        {
+          "all": [
+            {
+              "flag": "hailDone"
+            },
+            {
+              "flag": "loopClosed"
+            }
+          ]
+        },
+        {
+          "all": [
+            {
+              "flag": "hailDone"
+            },
+            {
+              "elapsed": [
+                "season2",
+                12
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "any": [
+        {
+          "flag": "nightVigil"
+        },
+        {
+          "elapsed": [
+            "season3",
+            12
+          ]
+        }
+      ]
     },
     {
       "all": [
@@ -13621,15 +13983,16 @@
           "flag": "winterFireLaid"
         },
         {
-          "flag": "gotApples"
-        },
-        {
-          "flag": "garlicPlanted"
-        },
-        {
-          "elapsed": [
-            "season4",
-            4
+          "any": [
+            {
+              "flag": "deepOpen"
+            },
+            {
+              "elapsed": [
+                "season4",
+                8
+              ]
+            }
           ]
         }
       ]
@@ -13834,18 +14197,10 @@
     }
   },
   "glimmers": {
-    "1": [
-      "You catch yourself humming something you don't know."
-    ],
-    "2": [
-      "The goat breathes out as you breathe in."
-    ],
-    "3": [
-      "Where does the fork end and the arm begin? You check. Twice."
-    ],
-    "4": [
-      "The thought 'I did that' arrives late, like a guest who missed dinner."
-    ],
+    "1": [],
+    "2": [],
+    "3": [],
+    "4": [],
     "5": []
   },
   "glimmerEvery": 6,
@@ -13949,67 +14304,6 @@
       },
       "tag": "chains",
       "doneText": ""
-    },
-    {
-      "id": "pump",
-      "order": 12,
-      "title": "Priming the Pump",
-      "line": "Water goes down the top. Nothing comes up.",
-      "opens": {
-        "all": [
-          {
-            "seen": "kitchen"
-          },
-          {
-            "flag": "pump_coughed"
-          }
-        ]
-      },
-      "done": {
-        "flag": "pumpPrimed"
-      },
-      "where": "kitchen",
-      "nudge": [
-        "\"Something inside has to hold the water up. What dries out when nobody uses it?\"",
-        "\"Open the pump. Look at the leather. It's thirsty.\""
-      ],
-      "hints": {
-        "kitchen": "The pump handle hangs loose. Something down in it has gone dry."
-      },
-      "steps": [
-        {
-          "t": "Prime it",
-          "done": {
-            "flag": "pump_coughed"
-          }
-        },
-        {
-          "t": "Look inside",
-          "done": {
-            "flag": "pump_open"
-          }
-        },
-        {
-          "t": "Something thirsty",
-          "done": {
-            "any": [
-              {
-                "flag": "pump_soft"
-              },
-              {
-                "flag": "pump_fixed"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Water",
-          "done": {
-            "flag": "pumpPrimed"
-          }
-        }
-      ],
-      "tag": "chains"
     },
     {
       "id": "bean",
@@ -14132,182 +14426,6 @@
           }
         ]
       },
-      "tag": "chains"
-    },
-    {
-      "id": "swarm",
-      "order": 20,
-      "title": "The Swarm",
-      "line": "A sound in the orchard, like the trees are humming.",
-      "opens": {
-        "all": [
-          {
-            "phase": "Early Summer"
-          },
-          {
-            "flag": "barnAwake"
-          }
-        ]
-      },
-      "done": {
-        "flag": "swarm_hived"
-      },
-      "where": "orchard",
-      "fades": {
-        "all": [
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "notFlag": "swarm_boxed"
-          }
-        ]
-      },
-      "fadeText": "The swarm lifts off over the hill, and is gone. Somewhere a hollow tree just got lucky.",
-      "nudge": [
-        "\"They're looking for a home. What would a bee call home, if a person built it?\"",
-        "\"There's an empty hive box in the barn loft. Set it under them and shake.\""
-      ],
-      "hints": {
-        "orchard": "One apple limb hangs low and brown, and hums.",
-        "barn": "Up in the loft, behind the hay, a stack of empty boxes."
-      },
-      "steps": [
-        {
-          "t": "The humming limb",
-          "done": {
-            "flag": "swarm_seen"
-          }
-        },
-        {
-          "t": "A home for them",
-          "done": {
-            "any": [
-              {
-                "flag": "swarm_box"
-              },
-              {
-                "flag": "swarm_boxed"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Shake",
-          "done": {
-            "flag": "swarm_boxed"
-          }
-        },
-        {
-          "t": "Bring them home at dusk",
-          "done": {
-            "flag": "swarm_hived"
-          }
-        }
-      ],
-      "cues": [
-        {
-          "if": {
-            "all": [
-              {
-                "flag": "swarm_boxed"
-              },
-              {
-                "notFlag": "swarm_moved"
-              },
-              {
-                "elapsed": [
-                  "swarmAt",
-                  1
-                ]
-              }
-            ]
-          },
-          "text": "Dusk. Under the apple tree, the box of bees has gone quiet. They're all home."
-        }
-      ],
-      "waiting": {
-        "all": [
-          {
-            "flag": "swarm_boxed"
-          },
-          {
-            "notFlag": "swarm_moved"
-          },
-          {
-            "notElapsed": [
-              "swarmAt",
-              1
-            ]
-          }
-        ]
-      },
-      "tag": "chains"
-    },
-    {
-      "id": "headgate",
-      "order": 30,
-      "title": "Our Turn at the Headgate",
-      "line": "The creek is full. The ditch is dry.",
-      "opens": {
-        "all": [
-          {
-            "phase": "High Summer"
-          },
-          {
-            "seen": "river"
-          }
-        ]
-      },
-      "done": {
-        "flag": "hg_done"
-      },
-      "where": "river",
-      "fades": {
-        "all": [
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "notFlag": "hg_done"
-          }
-        ]
-      },
-      "fadeText": "The creek drops for the summer. The beavers keep their pond until spring.",
-      "nudge": [
-        "\"Water goes where it's let. Who else is building with it upstream?\"",
-        "\"There's a new dam on the river. Don't break it. Notch it, a hand's width.\""
-      ],
-      "hints": {
-        "land": "You can hear the creek running high. The ditch barely moves.",
-        "river": "Upstream, the river goes quiet and wide behind something new."
-      },
-      "steps": [
-        {
-          "t": "A dry ditch",
-          "done": {
-            "flag": "hg_low"
-          }
-        },
-        {
-          "t": "Upstream",
-          "done": {
-            "flag": "hg_seen"
-          }
-        },
-        {
-          "t": "A hand's width",
-          "done": {
-            "flag": "hg_notched"
-          }
-        },
-        {
-          "t": "Our turn",
-          "done": {
-            "flag": "hg_done"
-          }
-        }
-      ],
       "tag": "chains"
     },
     {
@@ -14472,77 +14590,6 @@
       }
     },
     {
-      "id": "mice",
-      "order": 16,
-      "title": "Mice in the Grain",
-      "line": "A chewed sack. A trail of oats behind the shelf.",
-      "opens": {
-        "all": [
-          {
-            "seen": "pantry"
-          },
-          {
-            "any": [
-              {
-                "flag": "tallyRead"
-              },
-              {
-                "phase": "Early Summer"
-              }
-            ]
-          }
-        ]
-      },
-      "done": {
-        "all": [
-          {
-            "flag": "oatsTinned"
-          },
-          {
-            "flag": "mice_plugged"
-          }
-        ]
-      },
-      "where": "pantry",
-      "doneText": "Bigu takes up a post by the patched hole. Not to hunt. To watch. Somebody has to.",
-      "nudge": [
-        "\"A sack is a suggestion, to a mouse. What isn't?\"",
-        "\"Sift the oats, tin them (there are tins behind the jars), then patch the hole by the baseboard.\""
-      ],
-      "hints": {
-        "pantry": "Oats spilled behind the shelf. Small, busy footprints in the dust.",
-        "kitchen": "Bigu, asleep. A mouse is not her concern."
-      },
-      "steps": [
-        {
-          "t": "Sift what they've touched.",
-          "done": {
-            "any": [
-              {
-                "flag": "mice_sifted"
-              },
-              {
-                "flag": "oatsTinned"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Somewhere a mouse can't follow.",
-          "done": {
-            "flag": "oatsTinned"
-          }
-        },
-        {
-          "t": "Find how they get in.",
-          "done": {
-            "flag": "mice_plugged"
-          }
-        }
-      ],
-      "tag": "chains_a"
-    },
-    {
       "id": "starter",
       "order": 24,
       "title": "The Starter's Line",
@@ -14634,269 +14681,6 @@
         ]
       },
       "tag": "chains_a"
-    },
-    {
-      "id": "soap",
-      "order": 48,
-      "title": "The Soap That Won't Trace",
-      "line": "Lye and tallow, stirred and stirred. It stays thin as milk.",
-      "opens": {
-        "all": [
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "skill": "tallow"
-          }
-        ]
-      },
-      "done": {
-        "flag": "soap_done"
-      },
-      "where": "craft",
-      "doneText": "Bars in the mold, curing. Fat and ash, and patience.",
-      "nudge": [
-        "\"Soap is fat plus an alkali. And cold fat doesn't want to meet anyone.\"",
-        "\"Lye water comes from the crock by the stove. Then warm the pot gently: the stove, or the dye pot's little burner.\""
-      ],
-      "hints": {
-        "craft": "The soap mold waits, cloth-lined.",
-        "kitchen": "The lye crock sits by the stove, for ash and water."
-      },
-      "steps": [
-        {
-          "t": "Lye water and tallow.",
-          "done": {
-            "any": [
-              {
-                "flag": "soap_cold"
-              },
-              {
-                "flag": "soap_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "It won't come together. Warm it, gently.",
-          "done": {
-            "any": [
-              {
-                "has": "soap_traced"
-              },
-              {
-                "flag": "soap_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Into the mold.",
-          "done": {
-            "flag": "soap_done"
-          }
-        }
-      ],
-      "tag": "chains_a"
-    },
-    {
-      "id": "cheese",
-      "order": 34,
-      "title": "Cheese That Won't Set",
-      "line": "Rennet in the milk. An hour. Still milk.",
-      "opens": {
-        "all": [
-          {
-            "seen": "dairy"
-          },
-          {
-            "phase": "High Summer"
-          }
-        ]
-      },
-      "done": {
-        "flag": "cheese_made"
-      },
-      "where": "dairy",
-      "nudge": [
-        "\"Rennet comes from a nursing kid. How warm was that milk, inside its mother?\"",
-        "\"Not spring-cold, not stove-hot. The kettle's warm water, at the back of the stove. 88 to 90.\""
-      ],
-      "hints": {
-        "dairy": "Milk, rennet, a press. And a room as cold as January. Rennet wants milk warm.",
-        "kitchen": "The kettle keeps its water warm at the back of the stove."
-      },
-      "steps": [
-        {
-          "t": "Cold milk and rennet. Nothing sets.",
-          "done": {
-            "any": [
-              {
-                "flag": "cheese_coldtry"
-              },
-              {
-                "flag": "cheese_made"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Warm it gently. Not a boil.",
-          "show": {
-            "flag": "cheese_coldtry"
-          },
-          "done": {
-            "any": [
-              {
-                "flag": "cheese_warmed"
-              },
-              {
-                "flag": "cheese_made"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Rennet, a clean break, the press.",
-          "show": {
-            "flag": "cheese_warmed"
-          },
-          "done": {
-            "flag": "cheese_made"
-          }
-        }
-      ],
-      "tag": "chains_b"
-    },
-    {
-      "id": "bramble",
-      "order": 42,
-      "title": "Bramble's Bad Day",
-      "line": "Bramble is bellowing in the barn. Something is wrong.",
-      "opens": {
-        "all": [
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "notFlag": "brambleGone"
-          }
-        ]
-      },
-      "done": {
-        "flag": [
-          "bramble_walked",
-          "bramble_milked",
-          "bramble_gate"
-        ]
-      },
-      "where": "barn",
-      "fades": {
-        "any": [
-          {
-            "flag": "brambleGone"
-          },
-          {
-            "phase": "First Frost"
-          }
-        ]
-      },
-      "fadeText": "Bramble is herself again. Whatever it was, the day moved past it.",
-      "nudge": [
-        "\"A goat in trouble shows you where she's been. Look at her lips.\"",
-        "\"Walk her. Then take the pail to her where she stands: she's too tight to climb the stand. Then find the gate she came through. The orchard.\""
-      ],
-      "hints": {
-        "barn": "Bramble stands apart, sides round and tight.",
-        "orchard": "Goat prints in the windfalls."
-      },
-      "steps": [
-        {
-          "t": "Read her.",
-          "done": {
-            "flag": "bramble_seen"
-          }
-        },
-        {
-          "t": "Walk her.",
-          "show": {
-            "flag": "bramble_seen"
-          },
-          "done": {
-            "flag": "bramble_walked"
-          }
-        },
-        {
-          "t": "Milk her where she stands. She's hours late.",
-          "show": {
-            "flag": "bramble_seen"
-          },
-          "done": {
-            "flag": "bramble_milked"
-          }
-        },
-        {
-          "t": "Find how she got out.",
-          "show": {
-            "flag": "bramble_seen"
-          },
-          "done": {
-            "flag": "bramble_gate"
-          }
-        }
-      ],
-      "tag": "chains_b"
-    },
-    {
-      "id": "wall",
-      "order": 22,
-      "title": "The Cracked Wall",
-      "line": "Their last lift cracked like a dry riverbed.",
-      "opens": {
-        "seen": "build"
-      },
-      "done": {
-        "flag": "cobDone"
-      },
-      "where": "build",
-      "doneText": "Clay to bind, sand for strength, straw to hold it. The wall closes in.",
-      "nudge": [
-        "\"The jar told you what this earth is made of. All of it.\"",
-        "\"Sand. Shovel sand onto the tarp before you tread.\""
-      ],
-      "hints": {
-        "build": "Cracks across the top of the wall. Something was missing from that mix."
-      },
-      "steps": [
-        {
-          "t": "Learn what the earth is made of.",
-          "done": {
-            "flag": "jarTested"
-          }
-        },
-        {
-          "t": "Give the clay what it lacks.",
-          "show": {
-            "flag": "jarTested"
-          },
-          "done": {
-            "flag": "wall_sand"
-          }
-        },
-        {
-          "t": "Tread it, and build.",
-          "show": {
-            "flag": "wall_sand"
-          },
-          "done": {
-            "flag": "cobDone"
-          }
-        }
-      ],
-      "tag": "chains_c"
     },
     {
       "id": "trout",
@@ -15520,161 +15304,6 @@
       "tag": "chains_e"
     },
     {
-      "id": "pigs",
-      "order": 43,
-      "title": "The Pigs Who Till",
-      "line": "The pen is empty. Under the fence, a trench.",
-      "opens": {
-        "all": [
-          {
-            "phase": "Late Summer"
-          },
-          {
-            "flag": "barnAwake"
-          }
-        ]
-      },
-      "done": {
-        "all": [
-          {
-            "flag": "pigs_tilling"
-          },
-          {
-            "flag": "pigs_fixed"
-          }
-        ]
-      },
-      "where": "orchard",
-      "doneText": "Turnip and Fig, working the bed you needed worked, as if they'd been waiting for you to ask.",
-      "nudge": [
-        "\"They're tilling. Where do you need tilling?\"",
-        "\"Fence panels from the build site: pen them on the spent potato bed. Then fill the trench with something too heavy to root.\""
-      ],
-      "hints": {
-        "barn": "A trench under the pig fence, big enough to lie in.",
-        "orchard": "Grunting in the windfalls.",
-        "build": "Old fence panels lean against the shed."
-      },
-      "steps": [
-        {
-          "t": "Where they went",
-          "done": {
-            "flag": "pigs_found"
-          }
-        },
-        {
-          "t": "Give them a job",
-          "done": {
-            "flag": "pigs_tilling"
-          }
-        },
-        {
-          "t": "Mend the trench",
-          "done": {
-            "flag": "pigs_fixed"
-          }
-        }
-      ],
-      "tag": "chains_e"
-    },
-    {
-      "id": "claypot",
-      "order": 25,
-      "title": "A Pot of Your Own",
-      "line": "The clay bank in the hills holds its shape.",
-      "opens": {
-        "all": [
-          {
-            "phase": "Early Summer"
-          },
-          {
-            "seen": "hills"
-          },
-          {
-            "seen": "fire"
-          }
-        ]
-      },
-      "done": {
-        "flag": "claypot_done"
-      },
-      "where": "hills",
-      "nudge": [
-        "\"Clay hates hurry. Where is there shade, and moving air, and no hurry at all?\"",
-        "\"Pinch a pot at the clay bank. Dry it in shade, under the fire circle bench. Then into the coals.\""
-      ],
-      "hints": {
-        "hills": "The clay bank is cool and smooth where the rain cut it.",
-        "fire": "Under the benches, the shade never moves much."
-      },
-      "steps": [
-        {
-          "t": "Pinch a pot",
-          "done": {
-            "any": [
-              {
-                "flag": "claypot_made"
-              },
-              {
-                "flag": "claypot_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Dry it slow",
-          "done": {
-            "any": [
-              {
-                "flag": "claypot_dried"
-              },
-              {
-                "flag": "claypot_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Into the fire",
-          "done": {
-            "flag": "claypot_done"
-          }
-        }
-      ],
-      "cues": [
-        {
-          "if": {
-            "all": [
-              {
-                "flag": "claypot_drying"
-              },
-              {
-                "elapsed": [
-                  "claypotAt",
-                  2
-                ]
-              }
-            ]
-          },
-          "text": "Under the fire circle bench, your pot has gone pale. Bone dry."
-        }
-      ],
-      "waiting": {
-        "all": [
-          {
-            "flag": "claypot_drying"
-          },
-          {
-            "notElapsed": [
-              "claypotAt",
-              2
-            ]
-          }
-        ]
-      },
-      "tag": "chains_f"
-    },
-    {
       "id": "bigu",
       "order": 35,
       "title": "Following Bigu",
@@ -15725,112 +15354,6 @@
           "done": {
             "flag": "bigu_done"
           }
-        }
-      ],
-      "tag": "chains_f"
-    },
-    {
-      "id": "hide",
-      "order": 57,
-      "title": "The Hide Won't Wait",
-      "line": "A raw hide, and the days going by.",
-      "opens": {
-        "any": [
-          {
-            "flag": "hideReady"
-          },
-          {
-            "flag": "hide_have"
-          }
-        ]
-      },
-      "done": {
-        "flag": "hide_done"
-      },
-      "where": "craft",
-      "nudge": [
-        "\"Skin wants to be skin, or leather. Leave it, and it chooses board.\"",
-        "\"Lace it on the craft room frame soon, then work it as it dries. If it's gone stiff, soak it first.\""
-      ],
-      "hints": {
-        "butchery": "The hide lies rolled by the wall. Hides don't wait long.",
-        "craft": "The hide frame stands empty, the blade beside it."
-      },
-      "steps": [
-        {
-          "t": "Take the hide",
-          "done": {
-            "any": [
-              {
-                "flag": "hide_have"
-              },
-              {
-                "flag": "hide_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "On the frame",
-          "done": {
-            "any": [
-              {
-                "flag": "hide_framed"
-              },
-              {
-                "flag": "hide_done"
-              }
-            ]
-          }
-        },
-        {
-          "t": "Work it soft",
-          "done": {
-            "flag": "hide_done"
-          }
-        }
-      ],
-      "cues": [
-        {
-          "if": {
-            "all": [
-              {
-                "flag": "hide_have"
-              },
-              {
-                "notFlag": "hide_framed"
-              },
-              {
-                "notFlag": "hide_stiff"
-              },
-              {
-                "elapsed": [
-                  "hideAt",
-                  4
-                ]
-              }
-            ]
-          },
-          "text": "The rolled hide has gone stiff at the edges. It wants water before the frame."
-        },
-        {
-          "if": {
-            "all": [
-              {
-                "flag": "hide_framed"
-              },
-              {
-                "notFlag": "hide_done"
-              },
-              {
-                "elapsed": [
-                  "hideFrameAt",
-                  3
-                ]
-              }
-            ]
-          },
-          "text": "In the craft room, the hide on the frame is drying hard. It needed working."
         }
       ],
       "tag": "chains_f"
@@ -16293,157 +15816,129 @@
       "loosen": {
         "all": [
           {
-            "flag": "goatAsked"
+            "flag": "winterFireLaid"
           },
           {
-            "act": 5
+            "any": [
+              {
+                "flag": "goatAsked"
+              },
+              {
+                "act": 5
+              }
+            ]
           }
         ]
       },
-      "ghostText": "You notice you haven't taken anything in a while. Things come to you instead.",
-      "goneText": "Take is gone from your hands. Nobody misses it."
+      "ghostText": "TAKE goes faint on your list. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
+      "goneText": "Take is gone. Whatever you need is already here."
     },
     {
       "verb": "use",
       "loosen": {
         "all": [
           {
+            "flag": "winterFireLaid"
+          },
+          {
             "any": [
               {
                 "flag": "loopClosed"
               },
               {
-                "flag": "winterFireLaid"
-              }
-            ]
-          },
-          {
-            "act": 5
-          }
-        ]
-      },
-      "ghostText": "The loop runs by itself now. You reach for Use less.",
-      "goneText": "Use is gone. The things go on using each other."
-    },
-    {
-      "verb": "make",
-      "loosen": {
-        "all": [
-          {
-            "flag": "winterFireLaid"
-          },
-          {
-            "act": 5
-          }
-        ]
-      },
-      "ghostText": "The pile makes itself. The bread rises without you. Make loosens.",
-      "goneText": "Make is gone. Things go on becoming."
-    },
-    {
-      "verb": "close",
-      "loosen": {
-        "all": [
-          {
-            "flag": "unlocked"
-          },
-          {
-            "act": 5
-          }
-        ]
-      },
-      "ghostText": "You stop closing things behind you. Nothing is chasing you.",
-      "goneText": "Close is gone. The gate can stand open."
-    },
-    {
-      "verb": "open",
-      "loosen": {
-        "all": [
-          {
-            "act": 5
-          },
-          {
-            "any": [
-              {
-                "flag": "deepOpen"
-              },
-              {
-                "room": "circle"
+                "act": 4
               }
             ]
           }
         ]
       },
-      "ghostText": "The low door opened for nothing in your hands. Open loosens.",
-      "goneText": "Open is gone. Everything already is."
+      "ghostText": "USE goes faint. The loop runs on its own now.",
+      "goneText": "USE is gone. Things are already being used, by each other."
     },
     {
       "verb": "clock",
       "loosen": {
+        "flag": "nightVigil"
+      },
+      "ghostText": "The clock goes faint. You stopped counting somewhere in the night.",
+      "goneText": "No clock. Just morning, and then the next one."
+    },
+    {
+      "verb": "make",
+      "loosen": {
+        "flag": "winterFireLaid"
+      },
+      "ghostText": "MAKE goes faint. The winter fire is laid. The pile made itself.",
+      "goneText": "MAKE is gone. Things grow."
+    },
+    {
+      "verb": "open",
+      "loosen": {
         "any": [
           {
-            "flag": "nightVigil"
+            "flag": "deepOpen"
           },
           {
             "act": 5
           }
         ]
       },
-      "ghostText": "You sat with it all night and didn't fix it. You stop counting the days.",
-      "goneText": "The days stop needing to be counted."
+      "ghostText": "OPEN goes faint. Doors have stopped looking like problems.",
+      "goneText": "OPEN is gone. Nothing here is shut."
+    },
+    {
+      "verb": "close",
+      "loosen": {
+        "any": [
+          {
+            "flag": "deepOpen"
+          },
+          {
+            "act": 5
+          }
+        ]
+      },
+      "ghostText": "CLOSE goes faint.",
+      "goneText": "CLOSE is gone. You leave things the way they are."
     },
     {
       "verb": "look",
       "loosen": {
-        "any": [
-          {
-            "flag": "noticedFine"
-          },
-          {
-            "act": 5
-          }
-        ]
+        "flag": "noticedFine"
       },
-      "ghostText": "You stop looking at things and start seeing them.",
-      "goneText": "Even See goes quiet. There is only this."
+      "ghostText": "LOOK becomes SEE.",
+      "goneText": "You don't look at things anymore. You see them."
     }
   ],
   "verbsGrow": [
     {
       "verb": "listen",
       "when": {
-        "act": 3
+        "act": 2
       }
     },
     {
       "verb": "stay",
       "when": {
-        "act": 3
+        "act": 2
       }
     },
     {
       "verb": "ask",
       "when": {
-        "any": [
-          {
-            "act": 3
-          },
-          {
-            "flag": "goatAsked"
-          }
-        ]
+        "act": 2
       }
     },
     {
       "verb": "soften",
       "when": {
-        "act": 4
+        "act": 3
       }
     },
     {
       "verb": "release",
       "when": {
-        "act": 4
+        "act": 3
       }
     },
     {
@@ -16462,7 +15957,7 @@
   ],
   "patterns": [
     {
-      "id": "p_ask",
+      "id": "pt_ask",
       "glyph": "hand",
       "title": "Ask. Don't take.",
       "when": {
@@ -16470,67 +15965,91 @@
       }
     },
     {
-      "id": "p_loop",
+      "id": "pt_crows",
+      "glyph": "hand",
+      "title": "What's given, unasked",
+      "when": {
+        "flag": "crowsFed"
+      }
+    },
+    {
+      "id": "pt_loop",
       "glyph": "circle",
-      "title": "What leaves comes back.",
+      "title": "What leaves comes back",
       "when": {
         "flag": "loopClosed"
       }
     },
     {
-      "id": "p_vigil",
+      "id": "pt_trout",
+      "glyph": "circle",
+      "title": "Let go, and it returns",
+      "when": {
+        "flag": "oldOneFree"
+      }
+    },
+    {
+      "id": "pt_swifts",
+      "glyph": "circle",
+      "title": "The swifts come home",
+      "when": {
+        "flag": "smoke_wait"
+      }
+    },
+    {
+      "id": "pt_vigil",
       "glyph": "eye",
-      "title": "Sit with it. Don't fix it.",
+      "title": "Sit with it all night",
       "when": {
         "flag": "nightVigil"
       }
     },
     {
-      "id": "p_empty",
+      "id": "pt_digger",
+      "glyph": "eye",
+      "title": "Watch before you fix",
+      "when": {
+        "flag": "diggerWatched"
+      }
+    },
+    {
+      "id": "pt_aphids",
+      "glyph": "eye",
+      "title": "Observation, not reaction",
+      "when": {
+        "flag": "aphidsGone"
+      }
+    },
+    {
+      "id": "pt_door",
       "glyph": "palm",
-      "title": "Some doors open only for empty hands.",
+      "title": "Empty hands",
       "when": {
         "flag": "deepOpen"
       }
     },
     {
-      "id": "p_notice",
+      "id": "pt_hail",
+      "glyph": "palm",
+      "title": "Stay while it falls",
+      "when": {
+        "flag": "st_hailStayed"
+      }
+    },
+    {
+      "id": "pt_notice",
       "glyph": "ring",
-      "title": "Notice who is noticing.",
+      "title": "Who is noticing",
       "when": {
         "flag": "noticedFine"
       }
     },
     {
-      "id": "p_trout",
-      "glyph": "hand",
-      "title": "Let it go, and it comes back.",
+      "id": "pt_echo",
+      "glyph": "ring",
+      "title": "Your name, first",
       "when": {
-        "pzDone": "trout"
-      }
-    },
-    {
-      "id": "p_heron",
-      "glyph": "eye",
-      "title": "Stillness catches what chasing can't.",
-      "when": {
-        "pzDone": "heron"
-      }
-    },
-    {
-      "id": "p_starter",
-      "glyph": "eye",
-      "title": "It rose while nobody was watching.",
-      "when": {
-        "pzDone": "starter"
-      }
-    },
-    {
-      "id": "p_pile",
-      "glyph": "circle",
-      "title": "The pile feeds the garden feeds the pile.",
-      "when": {
-        "pzDone": "drypile"
+        "flag": "st_echoName"
       }
     }
   ]

@@ -1284,6 +1284,19 @@
         }
       ],
       "tag": "visit"
+    },
+    {
+      "if": {
+        "gripGone": "take"
+      },
+      "brush": "glow",
+      "x": 790,
+      "y": 675,
+      "r": 140,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_dew_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -1574,7 +1587,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "headgate"
+                  "flag": "__never"
                 },
                 {
                   "notFlag": "hg_notched"
@@ -1585,9 +1598,6 @@
             "do": [
               {
                 "set": "hg_low"
-              },
-              {
-                "focus": "headgate"
               }
             ],
             "tag": "chains"
@@ -1596,7 +1606,7 @@
             "if": {
               "all": [
                 {
-                  "pz": "headgate"
+                  "flag": "__never"
                 },
                 {
                   "flag": "hg_notched"
@@ -2008,6 +2018,25 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "st_echoName"
+                }
+              ]
+            },
+            "text": "You sit at the cistern's lip and say nothing. Down in the dark, your name comes back up. You never said it.",
+            "do": [
+              {
+                "set": "st_echoName"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "if": {
               "all": [
@@ -3743,8 +3772,32 @@
               "evo": 1
             }
           ]
-        }
-      }
+        },
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sawPrints"
+                },
+                {
+                  "notFlag": "st_bread"
+                }
+              ]
+            },
+            "text": "You stand where the footprints stop. It smells like bread baking. There's no oven out here.",
+            "do": [
+              {
+                "set": "st_bread"
+              }
+            ],
+            "tag": "story"
+          }
+        ]
+      },
+      "_verbs_story": [
+        "stay"
+      ]
     },
     {
       "id": "ducks",
@@ -4926,6 +4979,25 @@
           }
         ],
         "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "st_bell"
+                }
+              ]
+            },
+            "text": "You knock a split you stacked green in the summer. It rings like a bell, long, and the whole stack answers.",
+            "do": [
+              {
+                "set": "st_bell"
+              }
+            ],
+            "tag": "story"
+          },
           {
             "if": {
               "all": [
@@ -6762,6 +6834,26 @@
         "take": "It's a gate. It belongs where it is."
       },
       "tag": "fixes2"
+    },
+    {
+      "id": "st_dew",
+      "name": "Footprints in the Dew",
+      "rect": [
+        720,
+        640,
+        140,
+        70
+      ],
+      "hiddenTo": "take",
+      "if": {
+        "gripGone": "take"
+      },
+      "actions": {
+        "look": "Small bare footprints in the dew, walking toward the house. They're fresh. Nobody's here.",
+        "stay": "They don't go anywhere. They just stop being footprints.",
+        "listen": "They don't go anywhere. They just stop being footprints."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

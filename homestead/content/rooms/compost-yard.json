@@ -777,6 +777,19 @@
         "notFlag": "gotThermo"
       },
       "raw": "<g><line x1=\"1190\" y1=\"430\" x2=\"1190\" y2=\"560\" stroke=\"#8a8a90\" stroke-width=\"5\" stroke-linecap=\"round\"/><circle cx=\"1190\" cy=\"425\" r=\"18\" fill=\"#e8e4d8\" stroke=\"#5a5a60\" stroke-width=\"4\"/><line x1=\"1190\" y1=\"425\" x2=\"1200\" y2=\"415\" stroke=\"#b03a2a\" stroke-width=\"3\"/><circle cx=\"1190\" cy=\"400\" r=\"4\" fill=\"#3a2a1a\"/></g>"
+    },
+    {
+      "if": {
+        "gripGone": "clock"
+      },
+      "brush": "glow",
+      "x": 960,
+      "y": 730,
+      "r": 160,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_foxfire_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -2116,14 +2129,35 @@
             "text": "Use the pitchfork on the hot pile."
           }
         ],
-        "listen": {
-          "text": "A crackle, a seethe, billions of small appetites, like distant applause. It's alive, and it knows you're there.",
-          "do": [
-            {
-              "evo": 2
-            }
-          ]
-        },
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "notFlag": "st_note_compost"
+                }
+              ]
+            },
+            "text": "It's humming. One low note. Somewhere else on the land, another note answers.",
+            "do": [
+              {
+                "set": "st_note_compost"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "text": "A crackle, a seethe, billions of small appetites, like distant applause. It's alive, and it knows you're there.",
+            "do": [
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
         "stay": [
           {
             "if": {
@@ -2942,6 +2976,26 @@
           ]
         }
       }
+    },
+    {
+      "id": "st_foxfire",
+      "name": "Light in the Pile",
+      "rect": [
+        880,
+        700,
+        160,
+        60
+      ],
+      "hiddenTo": "clock",
+      "if": {
+        "gripGone": "clock"
+      },
+      "actions": {
+        "look": "The aging heap glows faintly at its seams, a cold blue-green light, like breath.",
+        "stay": "The whole pile is breathing light. It always was.",
+        "listen": "The whole pile is breathing light. It always was."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

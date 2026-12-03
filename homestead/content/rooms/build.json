@@ -860,9 +860,6 @@
                 "set": "wall_cracked"
               },
               {
-                "focus": "wall"
-              },
-              {
                 "clock": 1
               }
             ],
@@ -976,9 +973,6 @@
             "do": [
               {
                 "set": "wall_sand"
-              },
-              {
-                "focus": "wall"
               }
             ],
             "tag": "chains_c"
@@ -1020,9 +1014,6 @@
             "do": [
               {
                 "set": "wall_sand"
-              },
-              {
-                "focus": "wall"
               }
             ],
             "tag": "chains_c"
@@ -1066,11 +1057,7 @@
               "notFlag": "cobDone"
             },
             "text": "Earth walls, shoulder high, curved at the corners. The top lift is crazed with cracks, fine as a dry riverbed. Someone built that one in a hurry.",
-            "do": [
-              {
-                "focus": "wall"
-              }
-            ],
+            "do": [],
             "tag": "chains_c"
           },
           {
@@ -1357,7 +1344,7 @@
       "if": {
         "all": [
           {
-            "pz": "pigs"
+            "flag": "__never"
           },
           {
             "notFlag": "pigs_got"
@@ -1378,7 +1365,7 @@
           "if": {
             "all": [
               {
-                "pz": "pigs"
+                "flag": "__never"
               },
               {
                 "notFlag": "pigs_got"
@@ -1397,9 +1384,6 @@
             },
             {
               "set": "pigs_got"
-            },
-            {
-              "focus": "pigs"
             }
           ]
         }

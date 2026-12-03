@@ -1309,9 +1309,6 @@
                 "set": "cheese_coldtry"
               },
               {
-                "focus": "cheese"
-              },
-              {
                 "clock": 0.25
               }
             ],
@@ -1591,9 +1588,6 @@
                     "do": [
                       {
                         "set": "cheese_coldtry"
-                      },
-                      {
-                        "focus": "cheese"
                       },
                       {
                         "clock": 0.25
@@ -1876,9 +1870,6 @@
                         "set": "cheese_coldtry"
                       },
                       {
-                        "focus": "cheese"
-                      },
-                      {
                         "clock": 0.25
                       }
                     ]
@@ -2159,9 +2150,6 @@
                         "set": "cheese_coldtry"
                       },
                       {
-                        "focus": "cheese"
-                      },
-                      {
                         "clock": 0.25
                       }
                     ]
@@ -2290,6 +2278,9 @@
             "text": "Use Make on the press with chilled milk and rennet."
           }
         ]
+      },
+      "if": {
+        "flag": "yearTwo"
       }
     },
     {

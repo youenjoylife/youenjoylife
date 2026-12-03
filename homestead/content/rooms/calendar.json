@@ -2233,6 +2233,25 @@
             "if": {
               "all": [
                 {
+                  "act": 4
+                },
+                {
+                  "notFlag": "st_bigroom"
+                }
+              ]
+            },
+            "text": "The room is bigger than the house allows. Every page on the wall is a day of your year. A few of them haven't happened yet.",
+            "do": [
+              {
+                "set": "st_bigroom"
+              }
+            ],
+            "tag": "story"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "notFlag": "calendar_read"
                 },
                 {

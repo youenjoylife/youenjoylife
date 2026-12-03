@@ -978,6 +978,19 @@
         ]
       },
       "tag": "visit"
+    },
+    {
+      "if": {
+        "gripGone": "open"
+      },
+      "brush": "glow",
+      "x": 620,
+      "y": 675,
+      "r": 120,
+      "color": "#ffe8a0",
+      "o": 0.45,
+      "id": "st_hands_glow",
+      "tag": "story"
     }
   ],
   "hotspots": [
@@ -1715,6 +1728,26 @@
         "listen": "A jay somewhere, deciding about the chokecherries."
       },
       "tag": "visit"
+    },
+    {
+      "id": "st_hands",
+      "name": "Four Handprints",
+      "rect": [
+        560,
+        640,
+        120,
+        70
+      ],
+      "hiddenTo": "open",
+      "if": {
+        "gripGone": "open"
+      },
+      "actions": {
+        "look": "On the gatepost, four handprints in the dust: a big one, a round one, a small one. And yours, the newest.",
+        "stay": "The dust is old. Your print is in it as if it always was.",
+        "listen": "The dust is old. Your print is in it as if it always was."
+      },
+      "tag": "story"
     }
   ],
   "exits": [

@@ -3892,6 +3892,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "set": "r10_bellRung"
               }
             ]
           }
@@ -3900,7 +3903,12 @@
         "listen": [
           {
             "text": "You flick it with a fingernail. One bright note, and every goat head in the barn comes up together, ears forward. A sound that means: someone's here.",
-            "tag": "r8grip"
+            "tag": "r8grip",
+            "do": [
+              {
+                "set": "r10_bellRung"
+              }
+            ]
           }
         ],
         "ask": [
@@ -3911,6 +3919,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "set": "r10_bellRung"
               }
             ],
             "tag": "r8grip"
@@ -4747,6 +4758,27 @@
   ],
   "hint": [
     {
+      "tag": "r10fair",
+      "text": "Up in the loft, faint and sweet on the warm air: old beeswax.",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_swarmHang"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "notFlag": "r9_swarmGone"
+          },
+          {
+            "notFlag": "swarm_box"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
       "tag": "milking",
       "urgent": 1,
       "if": {
@@ -4823,7 +4855,8 @@
     "coop",
     "trevor",
     "bell",
-    "buckling"
+    "buckling",
+    "r9_graincan"
   ],
   "earlyExits": [
     "land"

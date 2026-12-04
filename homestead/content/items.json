@@ -257,18 +257,54 @@
       "size": 2,
       "actions": {
         "eat": "It smells like the forest floor. A compliment, not an invitation.",
-        "open": {
-          "text": "You scatter the compost along a bed. Nothing is wasted. The bucket's empty again.",
-          "do": [
-            {
-              "swap": [
-                "compost_bucket",
-                "bucket"
-              ]
-            }
-          ]
-        },
+        "open": [
+          {
+            "if": {
+              "not": {
+                "room": "garden"
+              }
+            },
+            "text": "You tip the compost out in a dark heap at your feet. It'll feed whatever grows here. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "r10fair"
+          },
+          {
+            "text": "You scatter the compost along a bed. Nothing is wasted. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ]
+          }
+        ],
         "release": [
+          {
+            "if": {
+              "not": {
+                "room": "garden"
+              }
+            },
+            "text": "You tip the compost out in a dark heap at your feet. It'll feed whatever grows here. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "r10fair"
+          },
           {
             "text": "You scatter the compost along a bed. The bucket's empty again.",
             "do": [
@@ -283,6 +319,23 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "not": {
+                "room": "garden"
+              }
+            },
+            "text": "You tip the compost out in a dark heap at your feet. It'll feed whatever grows here. The bucket's empty again.",
+            "do": [
+              {
+                "swap": [
+                  "compost_bucket",
+                  "bucket"
+                ]
+              }
+            ],
+            "tag": "r10fair"
+          },
           {
             "text": "You scatter the compost along a bed. Nothing is wasted. The bucket's empty again.",
             "do": [

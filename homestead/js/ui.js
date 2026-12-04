@@ -222,7 +222,7 @@ function fadedVerbs() {
 function newVerbs() {
   const fv = fadedVerbs();
   if (fv.size && !G.S.flags.fadeTold) { G.S.flags.fadeTold = true; G.out.push('<span class="newverb">Your verbs are starting to fade. You don\'t reach for them the way you used to. They still work, if you need them.</span>'); }
-  if (fv.gone && !G.S.flags.stillTold) { G.S.flags.stillTold = true; G.out.push('<span class="newverb">Here there is nothing left to do. Only Stay.</span>'); }
+  if (fv.gone && G.S.stillToldAt !== (G.S.counts.circleIn || 0)) { G.S.stillToldAt = G.S.counts.circleIn || 0; G.S.flags.stillTold = true; const left = verbsNow().filter((v) => v.id !== 'go').map((v) => verbLabel(v)); G.out.push(`<span class="newverb">Here at the circle your other verbs rest. There is nothing left to do. ${left.length ? 'Only ' + (left.length > 1 ? left.slice(0, -1).join(', ') + ' and ' + left[left.length - 1] : left[0]) + '.' : ''}</span>`); }
   // a new crayon mark in Amiya's drawing
   const om = omensNow().filter((m) => G.S.seen[m.room] || Object.keys(G.S.found || {}).some((k) => k.endsWith('>' + m.room))).length;
   if (om > (G.S.counts.omens || 0)) { G.S.counts.omens = om; G.out.push('<span class="found">✦ Something new has appeared in Amiya\'s drawing. (Notebook)</span>'); }
@@ -864,6 +864,7 @@ function renderOverlay() {
       ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}
       ${beliefsHtml(true)}
       ${ripplesHtml('What you set moving')}
+      ${openPuzzles().length ? `<h3>Left for next year</h3><p class="dim">${openPuzzles().map((p) => fill(p.title)).join(' · ')}</p>` : ''}
       <p class="dim">You were: ${esc(being())}. One of ${(c.endingList || []).length} endings. Your choices, and who you became, decided which.</p>
       ${e.bonus.length ? `<h3>Titles earned</h3><p>${e.bonus.map((b) => `<b>${esc(b.title)}</b>`).join(' · ')}</p>` : ''}
       <p class="dim">Skills learned: ${nbCount().got} of ${nbCount().all}</p>
@@ -926,12 +927,14 @@ function renderOverlay() {
       ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" id="b-focus-${esc(p.id)}" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
     const frost = G.S.ended || phaseIndex() >= phases().length - 1 || G.S.flags.frostCame;
+    // r10: at the frost, nothing is "open" any more: what you didn't get to is left for next year
+    const leftHtml = frost && pzOpen.length ? `<section class="mind-card"><div class="eyebrow">Left for next year</div><p class="dim">${pzOpen.map((p) => fill(p.title)).join(' · ')}</p></section>` : '';
     const head = frost ? 'First frost. The year has answered; what you chose is what you have.' : `${phaseName()}. Choices you make here echo all the way to First Frost.`;
     // calm: each open chapter shows only where it is now; finished chapters fold into one line
     const nowItem = (q) => { const st = (q.steps || []).filter((x) => test(x.show)); const nx = st.find((x) => !test(x.done)); const k = st.filter((x) => test(x.done)).length;
       return `<li><b>${fill(q.title)}</b><span>${nx ? `${fill(nx.t)}${st.length > 1 ? ` <small class="dim">(${k + 1} of ${st.length})</small>` : ''}` : fill(q.text)}</span></li>`; };
-    const year = `${rest.length ? `<h3>Still open</h3><ol class="quest calm">${rest.map(nowItem).join('')}</ol>` : ''}${done.length ? `<details class="quest-done"><summary>Finished (${done.length})</summary><p class="dim">${done.map((q) => `✓ ${fill(q.title)}`).join('<br>')}</p></details>` : ''}`;
-    const shown = G.S.ended ? '' : mind;
+    const year = `${rest.length ? `<h3>${frost ? 'Left for next year' : 'Still open'}</h3><ol class="quest calm">${rest.map(nowItem).join('')}</ol>` : ''}${done.length ? `<details class="quest-done"><summary>Finished (${done.length})</summary><p class="dim">${done.map((q) => `✓ ${fill(q.title)}`).join('<br>')}</p></details>` : ''}`;
+    const shown = G.S.ended ? leftHtml : frost ? leftHtml : mind;
     ov.innerHTML = `<div class="sheet"><h2>The Thread</h2><p class="dim">${esc(head)}</p>${hero}${shown}
       ${shown ? (year.trim() ? `<details class="quest-more"><summary>The whole year</summary>${year}</details>` : '') : year}
       <div class="row"><button class="big" data-close>Close</button></div></div>`;

@@ -2472,14 +2472,16 @@
         }
       ],
       "actions": {
-        "look": {
-          "text": "A beard of bees as long as your arm, hanging from an apple limb, humming. Under it, Bigu sits with her eyes closed, purring the same note.",
-          "do": [
-            {
-              "set": "swarm_seen"
-            }
-          ]
-        },
+        "look": [
+          {
+            "text": "A beard of bees as long as your arm, hanging from an apple limb, humming. Under it, Bigu sits with her eyes closed, purring the same note. They want a home. An empty hive under them would do; there was a stand for one by the garden beds, and the smell of old wax somewhere in the barn.",
+            "do": [
+              {
+                "set": "swarm_seen"
+              }
+            ]
+          }
+        ],
         "listen": {
           "text": "One note, thousands of wings. Bigu has found the harmony.",
           "do": [
@@ -2814,6 +2816,24 @@
     "wind"
   ],
   "hint": [
+    {
+      "tag": "r10fair",
+      "text": "The apples are ripe, and the grass under the oldest tree is flattened.",
+      "if": {
+        "all": [
+          {
+            "flag": "r10_bearWarned"
+          },
+          {
+            "notFlag": "gotApples"
+          },
+          {
+            "notFlag": "r10_bearAte"
+          }
+        ]
+      },
+      "urgent": 1
+    },
     {
       "tag": "chains",
       "text": "The low apple limb hangs still and quiet. The bees went home with you.",

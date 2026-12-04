@@ -1036,7 +1036,7 @@ function actHotspot(id) {
     return finish();
   }
   const sel = G.ui.sel;
-  const verb = sel && ['take', 'open', 'close'].includes(G.ui.verb) ? 'use' : G.ui.verb; // an item in hand is used on what you tap
+  const verb = sel && (['take', 'open', 'close'].includes(G.ui.verb) || (G.ui.verb === 'ask' && useGone())) ? 'use' : G.ui.verb; // an item in hand is used on what you tap (once Use has gone, Ask holds it out)
   G.ui.sel = null; G.ui.confirmDrop = null;
   const acts = h.actions || {};
   let done;
@@ -1117,6 +1117,11 @@ function actItem(id) {
     // a second tap on it sets it down. Nothing vanishes by accident (the gate key!).
     if (G.ui.confirmDrop === id) { G.ui.confirmDrop = null; G.ui.sel = null; setDown(id); }
     else { G.ui.confirmDrop = id; G.ui.sel = id; say(`The ${it.name.toLowerCase()} in your hand. Tap what to use it on. <span class="dim">(Tap it again to set it down here.)</span>`); }
+  } else if (verb === 'ask' && useGone() && !acts.ask) {
+    // r9 depth: once Use has gone, Ask holds a thing out, and it goes where it's needed (puzzles stay solvable)
+    if (G.ui.sel && G.ui.sel !== id) { const a = G.ui.sel; G.ui.sel = null; if (!combine(a, id)) say(refIn(dflt('combine', it.name), 'item', item(a).name)); }
+    else if (G.ui.sel === id) { G.ui.sel = null; if (!fire(acts.use) && !(acts.open && fire(acts.open))) itemBeing(verb, it); }
+    else { G.ui.sel = id; say(`You hold the ${it.name.toLowerCase()} out, open-handed. <span class="dim">Ask something, and it goes where it's needed.</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) {
@@ -1126,6 +1131,7 @@ function actItem(id) {
   }
   finish();
 }
+function useGone() { return typeof gripState === 'function' && gripState('use') === 'gone'; }
 function combine(a, b) {
   for (const c of G.C.items.combos || []) {
     const [x, y] = c.items;

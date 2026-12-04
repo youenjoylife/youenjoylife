@@ -2779,7 +2779,7 @@
             "if": {
               "notFlag": "lanternLit"
             },
-            "text": "An empty tin lantern on its hook. The back of the cellar is black past it. It wants a light: a candle, or live coals carried in a pot from a fire.",
+            "text": "An empty tin lantern on its hook. The back of the cellar is black past it. Its cup is blackened, as if more than candles have burned in it.",
             "tag": "fixes3"
           },
           {
@@ -2838,7 +2838,7 @@
             "if": {
               "notFlag": "lanternLit"
             },
-            "text": "It wants something that burns: a candle, or live coals from a fire.",
+            "text": "Nothing in that will make light down here.",
             "tag": "fixes3"
           }
         ],

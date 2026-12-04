@@ -65,7 +65,10 @@ vig = [s for s in S if s['t'] == VIGIL]
 for d in vig[1:]: S.remove(d)
 S[:] = [s for s in S if s['t'] != "When you're ready, light the lantern and go to the back of the cellar."]
 
-FRUIT = ANY(F('berriesDrying'), F('gotBerries'), F('gotApples'), F('orchardWatched'))
+PICKED = ANY(F('berriesDrying'), F('gotBerries'), F('gotApples'))
+# with r9depth in the chain, picking alone isn't the beat: you leave a share (r9_shared), or sit and see who else it's for
+SHARED = F('r9_shared') if 'r9_shared' in json.dumps(cfg['events']) else PICKED
+FRUIT = ANY(SHARED, F('orchardWatched'))
 fruit = st("\"Fruit is coming on the old trees. The rest isn't only yours.\"")
 fruit['done'] = ANY(FRUIT, F('th7'))
 fruit['stall'] = ["Waxwings pour over the house toward the orchard, hundreds of them, talking all at once.",
@@ -152,7 +155,7 @@ th7['if'] = ALL(F('th6'), FRUIT, NF('th7'))
 K.rules('orchard', 'apples', 'stay',
         R("You sit under the old trees until the light goes long. Waxwings work the high branches, and at dusk something heavier "
           "shakes a limb at the far end of the row. Not all of it is yours. It never was.", sset('orchardWatched'), evo(1),
-          i=ALL(F('th6'), NF('orchardWatched'))))
+          i=ALL(F('th6'), PICKED, NF('orchardWatched'))))
 
 # ---- the stag: it waits past summer's end, and what you do matters
 sg = ev('stag')
@@ -206,7 +209,10 @@ for verb, r in fin_rules:
                 if '"set": "cellarKey"' in json.dumps(rr.get('do', [])): add_if(rr, F('th3'))
 
 # ---- the trapdoor opens when you unlock it
-kx = next(e for e in K.room('kitchen')['exits'] if e['to'] == 'cellar')
+kit = K.room('kitchen')
+# one trapdoor: r9depth's (if it ran first) gives way to this one, keeping its heave-on-the-ring failure
+kit['hotspots'] = [h for h in kit['hotspots'] if h['id'] != 'trapdoor']
+kx = next(e for e in kit['exits'] if e['to'] == 'cellar')
 kx['if'] = ANY(F('cellarOpen'), {"seen": "cellar"})
 kx['via'] = ['trapdoor']
 kx['blocked'] = "The cellar trapdoor is padlocked. A tag in Yoshua's quick, slanting hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST."
@@ -218,7 +224,8 @@ K.hotspot('kitchen', {"id": "trapdoor", "name": "Cellar Trapdoor", "rect": [560,
             {"ellipse": [710, 940, 16, 12], "fill": "none", "stroke": "#2a2a2a", "sw": 4}, {"rect": [790, 925, 22, 28], "fill": "#b8923a", "r": 4}],
     "actions": {"look": "Under the rug, a trapdoor with an iron ring, and a brass padlock through the hasp.",
                 "use": [R(UNLOCK, take('cellar_key'), sset('cellarOpen'), w='cellar_key'), {"with": "*", "text": "It doesn't fit the padlock. Brass wants brass."}],
-                "open": [R(UNLOCK, take('cellar_key'), sset('cellarOpen'), i={"has": "cellar_key"}), R("You lift the ring. The padlock holds.")],
+                "open": [R(UNLOCK, take('cellar_key'), sset('cellarOpen'), i={"has": "cellar_key"}), R("You heave on the ring. The padlock holds. Brass keeps its promises.")],
+                "take": [R("You heave on the ring. The padlock holds. Brass keeps its promises.")],
                 "ask": [R(UNLOCK, take('cellar_key'), sset('cellarOpen'), i={"has": "cellar_key"}), R("The padlock holds. Whatever's below waits.")],
                 "listen": "Cool air through the cracks, and under it, very faint, a knock. Patient."}})
 
@@ -274,11 +281,11 @@ for fl in FLAME:
               "You take the coal back before it dies.", w=fl, i=FLOWN),
             R("You lift it toward the firebox and stop. Light it now and the smoke goes straight up into the swifts' nest.", w=fl, i=NEST),
             R("There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull.", w=fl, i=ALL(SMK, F('smoke_warm'))),
-            R("There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull. Something quick and bright, up by the pipe?", w=fl, i=SMK))
+            R("There's already a sullen fire in there, choking on its own smoke. It rolls out of the firebox door instead of up the pipe, as if the air in the chimney were lying on it, cold and heavy.", w=fl, i=SMK))
 for fu in FUEL:
     K.rules('kitchen', 'stove', 'use', *[dict(r, **{"with": fu, "if": ALL(r['if'], {"hasAny": FLAME})}) for r in warm_rules('tinder' if fu == 'tinder_bundle' else 'twist', 'a coal from what you carry')])
 # the tinder bundle alone, with nothing lit and not the whole winter fire in hand (then r8fix lays it)
-K.rules('kitchen', 'stove', 'use', R("Fuel, and no flame to put to it. Up by the pipe, a little fire would have to come from somewhere.", w='tinder_bundle',
+K.rules('kitchen', 'stove', 'use', R("Fuel, and no flame to put to it. Cold air slides down the empty pipe onto your hands.", w='tinder_bundle',
                                      i=ALL(FLOWN, {"not": {"hasAny": FLAME}}, {"not": {"has": ["tinder_bundle", "kindling", "dry_wood"]}})))
 st_use = rules_of('kitchen', 'stove', 'use')
 # straw and grass were consumed by the old flue rules; the bundle is only pinched
@@ -301,7 +308,7 @@ for r in st_use:
 # a lit tinder in your hands is only a fire with nowhere to go
 for fl in FLAME:
     for fu in FUEL:
-        K.combo(fl, fu, "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?", [])
+        K.combo(fl, fu, "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.", [])
 # the kitchen and land hints follow the stove's state
 sm = next(p for p in cfg['puzzles'] if p['id'] == 'smoke')
 sm['hints'] = {"kitchen": [{"if": SMK, "text": "Smoke hangs under the ceiling. The stove won't draw."},

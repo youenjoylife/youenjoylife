@@ -51,7 +51,88 @@
         "color": "#9a8a78",
         "color2": "#6a5a48"
       },
-      "keep": true
+      "keep": true,
+      "actions": {
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "You turn the bucket right way up and bang it on the post. A cake of old dried silt drops out of the bottom, years of rain gone to dust, and in it, rusted to the same color: an iron key.",
+            "do": [
+              {
+                "set": [
+                  "r9_silt",
+                  "tookKey"
+                ]
+              },
+              {
+                "give": "key"
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "You turn the bucket right way up and bang it on the post. A cake of old dried silt drops out of the bottom, years of rain gone to dust, and in it, rusted to the same color: an iron key.",
+            "do": [
+              {
+                "set": [
+                  "r9_silt",
+                  "tookKey"
+                ]
+              },
+              {
+                "give": "key"
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "Rusty at the rim. Inside, the bottom is caked an inch deep with old dried silt, where years of rain sat and dried.",
+            "tag": "r9depth"
+          }
+        ]
+      }
     },
     "key": {
       "name": "Iron Key",
@@ -64,7 +145,7 @@
     },
     "leaves": {
       "name": "Dry Leaves",
-      "look": "An armful of last fall's cottonwood leaves. Carbon: a \"brown.\"",
+      "look": "An armful of last fall's cottonwood leaves. Dry, light, rattling. They smell of almost nothing.",
       "glyph": {
         "shape": "leaves",
         "color": "#a8743a",
@@ -76,7 +157,7 @@
     },
     "straw": {
       "name": "Flake of Straw",
-      "look": "Dry straw. A \"brown.\" Bedding, cob fiber, and the cure for an ammonia-smelling pile.",
+      "look": "Dry straw, gold and hollow. Bedding, cob fiber, and something your nose remembers from a pile that smelled of ammonia.",
       "glyph": {
         "shape": "straw",
         "color": "#d8b860"
@@ -84,7 +165,7 @@
     },
     "scraps": {
       "name": "Kitchen Scraps",
-      "look": "Peels, cores, coffee grounds, wilted greens. Nitrogen: a \"green.\"",
+      "look": "Peels, cores, coffee grounds, wilted greens. Wet, heavy, already a little sweet with rot.",
       "glyph": {
         "shape": "scraps",
         "color": "#c86a3a",
@@ -96,7 +177,7 @@
     },
     "manure_bucket": {
       "name": "Bucket of Fresh Manure",
-      "look": "Fresh goat manure. Nitrogen. Not for the beds until it's been through a hot pile. (Use it on itself, or Open it, to tip it out.)",
+      "look": "Fresh goat manure, wet and warm and rich. Not for the beds until it's been through a hot pile. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
         "color": "#9a8a78",
@@ -1045,7 +1126,7 @@
                 }
               ]
             },
-            "text": "You need something to make a coal. Under the flat rock by the benches: the hand drill."
+            "text": "Bare hands and a cold ring. You'd need some way to make a coal."
           },
           {
             "if": {
@@ -1097,7 +1178,7 @@
                 }
               ]
             },
-            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."
+            "text": "The nest flares up bright, burns for the space of a breath, and dies in your hands. There was nothing in it to pass the flame along to, nothing pencil- to thumb-thick."
           },
           {
             "tag": "fixes3",
@@ -1277,7 +1358,7 @@
                 }
               ]
             },
-            "text": "Dry grass for the nest, but the coal needs something finer at its heart: cattail fluff, from the creek bend in the hills."
+            "text": "The coal drops into the grass nest and sulks there, a red eye going gray. Grass this coarse won't take it. It wants something finer at its heart, fine as down."
           },
           {
             "tag": "handdrill",
@@ -1304,7 +1385,7 @@
                 }
               ]
             },
-            "text": "Cattail fluff for the heart, but nothing to build the nest from. Dry grass rattles all over the hills."
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn."
           },
           {
             "if": {
@@ -1317,7 +1398,7 @@
                 }
               ]
             },
-            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend."
+            "text": "You spin until a coal glows in the notch, a real one, and you have nothing to put it in. It dies on the bare dirt while you look around for something fine and dry enough to catch it."
           },
           {
             "tag": "fixes3",
@@ -1537,6 +1618,26 @@
               }
             ]
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       }
     },
@@ -1562,6 +1663,26 @@
               }
             ]
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       }
     },
@@ -1577,6 +1698,26 @@
           {
             "text": "A few dried berries. Chewy and sweet. Summer, in your pocket.",
             "tag": "loops"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
           }
         ]
       }
@@ -3514,7 +3655,7 @@
         "fire_plough",
         "straw"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {
@@ -3523,7 +3664,7 @@
         "fire_plough",
         "dry_grass"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {
@@ -3532,7 +3673,7 @@
         "fire_plough",
         "tinder_bundle"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {
@@ -3541,7 +3682,7 @@
         "ember_pot",
         "straw"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {
@@ -3550,7 +3691,7 @@
         "ember_pot",
         "dry_grass"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {
@@ -3559,7 +3700,7 @@
         "ember_pot",
         "tinder_bundle"
       ],
-      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it. Where does a small, quick flame need to be?",
+      "text": "You could coax a flame into it here, and then you'd be holding a fire with nowhere to put it.",
       "do": []
     },
     {

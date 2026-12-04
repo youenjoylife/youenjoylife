@@ -920,7 +920,8 @@ function renderOverlay() {
     const rest = thread ? open : open.slice(1);
     G.ui.threadFresh = false;
     const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
-    const pzSteps = (p) => (p.steps ? `<ul class="thread-steps">${p.steps.filter((st) => test(st.show)).map((st) => `<li class="${test(st.done) ? 'ok' : ''}">${test(st.done) ? '✓' : '○'} ${fill(st.t)}</li>`).join('')}</ul>` : '');
+    // r9 depth: only what you've already found out shows; the rest is one open circle, not a recipe
+    const pzSteps = (p) => { if (!p.steps) return ''; const st = p.steps.filter((x) => test(x.show)); const dn = st.filter((x) => test(x.done)); return `<ul class="thread-steps">${dn.map((x) => `<li class="ok">✓ ${fill(x.t)}</li>`).join('')}${dn.length < st.length ? '<li>○ …</li>' : ''}</ul>`; };
     const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">For when you have a moment</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
       ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" id="b-focus-${esc(p.id)}" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
@@ -1094,8 +1095,8 @@ function wire() {
       if (!s) { G.ui.overlay = null; return startNew(); }
       G.S = s; G.ui = { verb: G.ui.verb || 'look', sel: null, choice: null, overlay: null };
       const ask = (cfg().seasonAsks || [])[phaseIndex()];
-      const fpz = focusPuzzle(); const ns = nextStep(fpz);
-      G.out = [`<i>You pick up where you left off. ${esc(phaseName())}, ${esc(plainName(room().name))}.</i>`].concat(fpz ? [`<span class="calling">On your mind: <b>${fill(fpz.title)}</b>. ${fill(fpz.line || '')}${ns ? ' Next: ' + ns + '.' : ''}</span>`] : ask && !G.S.ended ? [`<span class="dim">${fill(ask)}</span>`] : []);
+      const fpz = focusPuzzle();
+      G.out = [`<i>You pick up where you left off. ${esc(phaseName())}, ${esc(plainName(room().name))}.</i>`].concat(fpz ? [`<span class="calling">On your mind: <b>${fill(fpz.title)}</b>. ${fill(fpz.line || '')}</span>`] : ask && !G.S.ended ? [`<span class="dim">${fill(ask)}</span>`] : []);
       return render();
     }
     if (id === 'b-begin') { G.ui.overlay = null; begin(); enter(cfg().start); return finish(); }

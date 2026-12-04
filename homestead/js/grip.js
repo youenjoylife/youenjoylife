@@ -67,7 +67,8 @@ function gripGoNow(g) {
   if (G.ui.verb === v) G.ui.verb = heir || 'look';
   if (v === 'look' && G.ui.verb === 'look') G.ui.verb = 'stay';
   say(`<span class="newverb grip gone">${fill(g.goneText || (v === 'clock' ? 'The days stop needing to be counted.' : `${cap1(v)} is gone from your hands. You don't miss it.`))}</span>`);
-  if (g.heirText) say(`<span class="newverb grip heir">${fill(g.heirText)}</span>`);
+  if (g.heirText && (heir || !g.heir)) say(`<span class="newverb grip heir">${fill(g.heirText)}</span>`);
+  else if (g.heirText) say(`<span class="newverb grip heir">${cap1(g.heir)} has gone already, so Ask carries ${cap1(v)} now.</span>`); // r10: never hand a verb to one that's gone
 }
 // effect {"gripGo": verb}: a verb you have already loosened lets go now (the low door finishes it)
 function gripGo(v) { const g = gripOf(v); if (g && G.S && gripState(v) === 'ghost') gripGoNow(g); }
@@ -271,4 +272,27 @@ function gripRender() {
   game.classList.toggle('noclock', gripState('clock') === 'gone');
   game.classList.toggle('clockghost', gripState('clock') === 'ghost');
   G.ui.colorRecede = 0;
+}
+/* r10: write back in the journal. Every page with config.replies has a "You:" line in the Notebook:
+   tap a reply (or leave the margin blank). It's kept in state (writeReply); next season it shows on
+   the earlier page, in the family's hand. The writing desk opens the page that's waiting. */
+function replyWaiting(page) { const S = G.S; return !!(S && (cfg().replies || {})[page] && S.skills.includes(page) && !S.flags['wrote_' + page]); }
+function replyBoxHtml(page) {
+  const S = G.S; const c = (cfg().replies || {})[page]; if (!S || !c) return '';
+  const r = (S.replies || {})[page];
+  if (r) { const o = (c.options || [])[r.i]; return o ? `<p class="myreply"><b>You:</b> <span class="pencil">${fill(String(o.text).replace(/^"|"$/g, ''))}</span> <small class="dim">(in pencil, in your hand)</small></p>` : ''; }
+  if (!replyWaiting(page)) return '';
+  return `<div class="nb-reply"><p class="dim">${fill(cfg().replyPrompt || 'There is room under the last line. What do you say back?')}</p><p><b>You:</b></p>${(c.options || []).map((o, i) => `<button class="ghost reply-opt" data-reply="${page}|${i}">${fill(o.text)}</button>`).join(' ')} <button class="ghost reply-opt dim" data-reply="${page}|-1">Leave the margin blank</button></div>`;
+}
+function nbReply(page, i) {
+  if (!replyWaiting(page)) return;
+  begin();
+  if (i < 0) { G.S.flags['wrote_' + page] = true; say('You leave it. Some pages are for reading.'); }
+  else { run([{ reply: [page, i] }, { evo: 1 }]); say('You write it small, under the last line, in pencil. Your handwriting looks strange next to his.'); }
+  finish();
+}
+function writeBackOpen() {
+  const S = G.S; const page = S.skills.slice().reverse().find((id) => replyWaiting(id));
+  if (!page) { say('<span class="dim">Every page that wanted an answer has one, or a blank margin you chose. The pencil waits on its string.</span>'); return; }
+  G.ui.overlay = { kind: 'notebook', open: page };
 }

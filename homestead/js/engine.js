@@ -279,6 +279,7 @@ function test(c) {
       case 'letgo': ok = lgPoints(v[0]) >= v[1]; break;
       case 'stepsSince': ok = (S.stepMarks || {})[v[0]] !== undefined && OPS[v[1]]((S.counts.steps || 0) - S.stepMarks[v[0]], v[2]); break;
       case 'replied': ok = replyVisible(v); break;
+      case 'patGlyph': ok = arr(v).every((g) => (cfg().patterns || []).some((p) => p.glyph === g && (S.pat || {})[p.id] !== undefined)); break; // r10: you've lived a pattern with this mark
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -364,6 +365,7 @@ function apply(k, v) {
     case 'gripGo': arr(v).forEach(gripGo); break; // r9: a loosened verb lets go now
     case 'markStep': arr(v).forEach((m) => { (S.stepMarks = S.stepMarks || {})[m] = S.counts.steps || 0; }); break; // r9: windows measured in actions
     case 'reply': writeReply(v[0], v[1]); break; // r9: a reply in the margin
+    case 'writeBack': if (typeof writeBackOpen === 'function') writeBackOpen(); break; // r10: the desk opens the page waiting for an answer
     case 'leaveNote': S.leftNote = v; S.flags.r9_noteLeft = true; break; // r9: a letter for whoever comes next
     case 'unread': arr(v).forEach((id) => { if (S.nbRead) delete S.nbRead[id]; }); break;
     default: console.warn('Unknown effect', k);
@@ -400,6 +402,7 @@ function learn(id) {
   if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
   else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
   else if (!quiet) say(`<span class="skill" data-skill="${key}">✎ ${(G.C.skills[key].nb || {}).title || sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
+  if ((cfg().replies || {})[id] && (G.S.counts.replyTip = (G.S.counts.replyTip || 0) + 1) <= 2 && cfg().replyTip) say(`<span class="dim reply-tip">${fill(cfg().replyTip)}</span>`); // r10: you can write back
   // a glimmer, now and then, as you learn: the self loosening, slowly
   if (['book', 'general', 'teaching'].includes(sk.source)) {
     const n = (G.S.counts.glim = (G.S.counts.glim || 0) + 1);

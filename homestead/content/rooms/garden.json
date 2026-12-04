@@ -1366,6 +1366,544 @@
       "o": 0.45,
       "id": "st_ring_glow",
       "tag": "story"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "r10_hailNow"
+          },
+          {
+            "notFlag": "st_hailFaced"
+          }
+        ]
+      },
+      "group": [
+        {
+          "rect": [
+            0,
+            0,
+            1536,
+            1024
+          ],
+          "fill": "#2a3a30",
+          "opacity": 0.35,
+          "r": 0,
+          "noEdge": true
+        },
+        {
+          "ellipse": [
+            80,
+            60,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            217,
+            271,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            354,
+            482,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            491,
+            693,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            628,
+            204,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            765,
+            415,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            902,
+            626,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1039,
+            137,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1176,
+            348,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1313,
+            559,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1450,
+            70,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            187,
+            281,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            324,
+            492,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            461,
+            703,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            598,
+            214,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            735,
+            425,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            872,
+            636,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1009,
+            147,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1146,
+            358,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1283,
+            569,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1420,
+            80,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            157,
+            291,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            294,
+            502,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            431,
+            713,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            568,
+            224,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            705,
+            435,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            842,
+            646,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            979,
+            157,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1116,
+            368,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1253,
+            579,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1390,
+            90,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            127,
+            301,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            264,
+            512,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            401,
+            723,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            538,
+            234,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            675,
+            445,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            812,
+            656,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            949,
+            167,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1086,
+            378,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        },
+        {
+          "ellipse": [
+            1223,
+            589,
+            6,
+            6
+          ],
+          "fill": "#f4f4f0",
+          "opacity": 0.9
+        }
+      ],
+      "tag": "r10acts"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "r10_wreck"
+          },
+          {
+            "notFlag": "hailPull"
+          },
+          {
+            "notFlag": "hailTrim"
+          },
+          {
+            "notFlag": "hailSit"
+          }
+        ]
+      },
+      "group": [
+        {
+          "ellipse": [
+            380,
+            505,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            450,
+            517,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            520,
+            529,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            590,
+            505,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            660,
+            517,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            730,
+            529,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            800,
+            505,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            870,
+            517,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        },
+        {
+          "ellipse": [
+            940,
+            529,
+            26,
+            9
+          ],
+          "fill": "#6a7a3a",
+          "opacity": 0.85
+        }
+      ],
+      "tag": "r10acts"
     }
   ],
   "hotspots": [
@@ -2308,6 +2846,408 @@
         ],
         "use": [
           {
+            "with": "hailcloth",
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
             "with": "hardened",
             "if": {
               "all": [
@@ -2541,6 +3481,165 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -2793,6 +3892,165 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "bedsAmended"
                 },
                 {
@@ -2962,6 +4220,328 @@
             ],
             "tag": "r8bugs"
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
         ]
       },
       "secret": {
@@ -2978,6 +4558,10 @@
       ],
       "_verbs_r8bugs": [
         "make"
+      ],
+      "_verbs_r10acts": [
+        "open",
+        "close"
       ]
     },
     {
@@ -3865,14 +5449,161 @@
         ],
         "stay": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You stay where you are. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailStayed"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "skill": "st_storm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
             "text": "You lie down between the beds and watch the clouds. The beans keep growing. Nobody needs you for a minute.",
             "tag": "deepen"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You let the tomatoes go. You stay where you are. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailStayed"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "skill": "st_storm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
           }
         ]
       },
       "_verbs_deepen": [
         "listen",
         "stay"
+      ],
+      "_verbs_r10acts": [
+        "release"
       ]
     },
     {
@@ -5066,6 +6797,2113 @@
         "release": "You let go of being angry. She keeps eating. The beans don't care how you feel."
       },
       "tag": "r9depth"
+    },
+    {
+      "id": "r10_hail",
+      "name": "Hail Coming Down",
+      "rect": [
+        560,
+        250,
+        440,
+        230
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r10_hailNow"
+          },
+          {
+            "notFlag": "st_hailFaced"
+          }
+        ]
+      },
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "with": "hailcloth",
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "flag": "hailCover"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You run. Stones bounce off your shoulders. You drag the hail cloth over the tomatoes and hold its corners down until it's over. Your hands shake for an hour.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "hailCover",
+                  "st_hailRan"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "tighten": "use"
+              },
+              {
+                "take": "hailcloth"
+              },
+              {
+                "unset": "cloth_on_table"
+              },
+              {
+                "set": "gotHail"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You stay where you are. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailStayed"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "skill": "st_storm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You let the tomatoes go. You stay where you are. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
+            "do": [
+              {
+                "set": [
+                  "st_hailFaced",
+                  "st_hailStayed"
+                ]
+              },
+              {
+                "unset": "r10_hailNow"
+              },
+              {
+                "skill": "st_storm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "hailDone"
+                    },
+                    "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                    "do": [
+                      {
+                        "set": "hailDone"
+                      },
+                      {
+                        "mark": "hailDay"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "hailCover"
+                            },
+                            "text": "Under the hail cloth, the tomatoes stand untouched.",
+                            "do": []
+                          },
+                          {
+                            "if": {
+                              "notFlag": "hailCover"
+                            },
+                            "text": "The tomatoes are shredded to the stalks.",
+                            "do": [
+                              {
+                                "set": "tomatoesHailed"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "set": "r10_wreck"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_hailNow"
+                    },
+                    {
+                      "notFlag": "st_hailFaced"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "hailCover"
+                }
+              ]
+            },
+            "text": "White stones the size of marbles, bouncing knee-high off the paths. The tomatoes are out in the open, and the hail cloth is still rolled on the shed wall.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "White stones the size of marbles, bouncing knee-high. The hail cloth is over the tomatoes, but its corners are lifting in the wind.",
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You ask it to stop. It doesn't. It's weather. It isn't listening to anybody.",
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "A roar on the shed roof like thrown gravel, and under it, one bean leaf after another, snapping.",
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                }
+              ]
+            },
+            "text": "You try to see it softly. It's hard to be soft with ice coming down on your hands. Your heart is still pounding: run, or stay.",
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "stay",
+        "release",
+        "look",
+        "ask",
+        "listen",
+        "soften"
+      ]
+    },
+    {
+      "id": "r10_wreck",
+      "name": "The Hail Wreck",
+      "rect": [
+        320,
+        470,
+        690,
+        80
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r10_wreck"
+          },
+          {
+            "notFlag": "hailPull"
+          },
+          {
+            "notFlag": "hailTrim"
+          },
+          {
+            "notFlag": "hailSit"
+          }
+        ]
+      },
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "Slow work. You keep every crown with a living tip, cut away only what's truly dead, and sow beans in the gaps. Half the garden was never as gone as it looked.",
+            "do": [
+              {
+                "set": "hailTrim"
+              },
+              {
+                "clock": 1.5
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you kept the living.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You clear the wreck down to the dirt and sow again: bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+            "do": [
+              {
+                "set": "hailPull"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you sowed again.",
+                  "thread": "hail"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "Chard in ribbons, squash leaves like lace, beans stripped to the string. It looks like nothing is left.",
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_wreck"
+                    },
+                    {
+                      "notFlag": "hailPull"
+                    },
+                    {
+                      "notFlag": "hailTrim"
+                    },
+                    {
+                      "notFlag": "hailSit"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wreckSoft"
+                }
+              ]
+            },
+            "text": "You stop seeing a ruin, and just look. Down in the shredded chard, every crown that still has a living tip shows itself, green at the heart. The squash runners are torn, not dead. Half of it is only waiting for your hands to be gentle.",
+            "do": [
+              {
+                "set": "r10_wreckSoft"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "Green at the hearts of the crowns. Your hands could keep what's living.",
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "It's hard not to touch it. You sit by the beds a long time, and do nothing, and watch what the garden does. By evening the chard stumps have green in their hearts.",
+            "do": [
+              {
+                "set": "hailSit"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you waited.",
+                  "thread": "hail"
+                }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "hail"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "It's hard not to touch it. You sit by the beds a long time, and do nothing, and watch what the garden does. By evening the chard stumps have green in their hearts.",
+            "do": [
+              {
+                "set": "hailSit"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "skill": "hail_recovery"
+              },
+              {
+                "ripple": {
+                  "text": "After the hail, you waited.",
+                  "thread": "hail"
+                }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "hail"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "You ask the garden what it needs. A chard stump cut to the ground has a green nub at its heart already. Not a no. A not yet.",
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_wreck"
+                },
+                {
+                  "notFlag": "hailPull"
+                },
+                {
+                  "notFlag": "hailTrim"
+                },
+                {
+                  "notFlag": "hailSit"
+                }
+              ]
+            },
+            "text": "Drip off the shed roof. Somewhere a bean leaf, folded by a stone, unfolds with a tick.",
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "look",
+        "soften",
+        "stay",
+        "release",
+        "ask",
+        "listen"
+      ]
     }
   ],
   "exits": [
@@ -5177,7 +9015,9 @@
     "table",
     "beds",
     "hailroll",
-    "barrel"
+    "barrel",
+    "r10_hail",
+    "r10_wreck"
   ],
   "earlyExits": [
     "land",

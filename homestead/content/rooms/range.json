@@ -931,8 +931,934 @@
         "flag": "stagHere"
       },
       "actions": {
-        "look": "A stag the color of bone, in a mist that wasn't there. It looks straight at you."
-      }
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagSoft"
+                }
+              ]
+            },
+            "text": "Up the draw, half in the mist, the stag stands with its head low over the salt, the way an old animal eats: slowly, as if every mouthful were the last of a long list.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStill"
+                }
+              ]
+            },
+            "text": "It has walked a little way up the draw, and stopped, and it's looking back at you, the way a person would. Waiting.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "notFlag": "r10_bowDown"
+                }
+              ]
+            },
+            "text": "A stag the color of bone, in a mist that wasn't there. Too big. It looks straight at you, and at the bow in your hand.",
+            "tag": "r10acts"
+          },
+          {
+            "text": "A stag the color of bone, in a mist that wasn't there. It looks straight at you."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "with": "bow",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "stagHere"
+                        },
+                        {
+                          "notFlag": "stagDone"
+                        }
+                      ]
+                    },
+                    {
+                      "has": "bow"
+                    },
+                    {
+                      "notFlag": "r10_bowDown"
+                    }
+                  ]
+                },
+                {
+                  "roll": [
+                    "stagArrow",
+                    50
+                  ]
+                }
+              ]
+            },
+            "text": "The stag isn't there. The arrow flies into the hollow cottonwood. A hum, then bees like smoke. You run. The board was right: KNOW WHAT'S BEHIND IT.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagMissed",
+                  "wildHive",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "Your arrow missed the stag and hit a wild hive.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "bow",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "notFlag": "r10_bowDown"
+                }
+              ]
+            },
+            "text": "You nock and draw. The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down on a pole to hang in the butchery. Meat for the cold months, when the work is done.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagTaken",
+                  "carcassDeer",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": 3
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "The pale stag was an old buck. He fed you all winter.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStartled"
+                }
+              ]
+            },
+            "text": "You go at it, hand out, the way you'd go for a horse that won't be caught. It finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagShooed",
+                  "stagDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You reached for the pale stag. It went through the backstop like fog, and left no trail.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You take a step toward it with your hand out. It steps back, once, and the grass where it stood stands up again behind it. It's still watching. Not your hand. You.",
+            "do": [
+              {
+                "set": "r10_stagStartled"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You ask it to stay. It lowers its antlers to the grass, slowly, and lifts them, and the mist thickens between you. It won't be asked. Asking is a kind of reaching.",
+            "do": [
+              {
+                "set": "r10_stagAsked"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "Its breath, long and slow. The grass bows when it breathes out and stands when it breathes in. Behind you, nothing: the whole range is holding still with you.",
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "notFlag": "r10_bowDown"
+                }
+              ]
+            },
+            "text": "You stand still. It watches the bow in your hand, not you. Leave the bow.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStill"
+                }
+              ]
+            },
+            "text": "You stay. It doesn't come closer. It's waiting for something you haven't done yet.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You stand still and just look at it. It walks up the draw a little way, and stops, and looks back at you, the way a person would. Waiting.",
+            "do": [
+              {
+                "set": "r10_stagStill"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagStill"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "flag": "stagHere"
+                          },
+                          {
+                            "notFlag": "stagDone"
+                          }
+                        ]
+                      },
+                      {
+                        "has": "bow"
+                      },
+                      {
+                        "notFlag": "r10_bowDown"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You stop seeing an omen, or meat, or a ghost. You see an old animal, very tired, very calm, who has walked this draw every fall of his life. He lowers his head to the salt.",
+            "do": [
+              {
+                "set": "r10_stagSoft"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You try to let your eyes go soft, but you're braced: half ready to run, half ready to follow. It can tell. It hasn't moved, and it's waiting for you to stand still.",
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "notFlag": "r10_bowDown"
+                }
+              ]
+            },
+            "text": "You unstring the bow and lay it in the grass at your feet, and stand there with both hands empty. The stag looks at you now. Only you.",
+            "do": [
+              {
+                "set": "r10_bowDown"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stagHere"
+                    },
+                    {
+                      "notFlag": "stagDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_stagSoft"
+                }
+              ]
+            },
+            "text": "You let it go. You don't follow, and you don't need to. It walks up the draw, unhurried, and stops once at the trees to look back at you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagFollowed",
+                  "stagDone"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "stag"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You stood still, and saw it, and let it go. The pale stag left you a trail north.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You let it go. It doesn't go anywhere. You can't let go of something you haven't really seen yet.",
+            "tag": "r10acts"
+          }
+        ],
+        "be": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "stagHere"
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You let it go. You don't follow, and you don't need to. It walks up the draw, unhurried, and stops once at the trees to look back at you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.",
+            "do": [
+              {
+                "unset": "stagHere"
+              },
+              {
+                "set": [
+                  "stagFollowed",
+                  "stagDone"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "stag"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You stood still, and saw it, and let it go. The pale stag left you a trail north.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "_verbs_r10acts": [
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "ask",
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "be"
+      ]
     },
     {
       "tag": "story",
@@ -1109,7 +2035,8 @@
   "early": [
     "rules",
     "rack",
-    "northfield"
+    "northfield",
+    "stag"
   ],
   "earlyExits": [
     "land"

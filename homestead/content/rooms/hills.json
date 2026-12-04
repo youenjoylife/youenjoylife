@@ -916,6 +916,33 @@
           "opacity": 0.12
         }
       ]
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "win_hills"
+          },
+          {
+            "notFlag": "r10_smokeFound"
+          },
+          {
+            "not": {
+              "act": 5
+            }
+          }
+        ]
+      },
+      "group": [
+        {
+          "path": "M770 300 q-14 -40 4 -80 t-6 -80 t8 -60",
+          "stroke": "#d8d4cc",
+          "width": 6,
+          "fill": "none",
+          "opacity": 0.75
+        }
+      ],
+      "tag": "r10acts"
     }
   ],
   "hotspots": [
@@ -1787,6 +1814,764 @@
       "if": {
         "flag": "yearTwo"
       }
+    },
+    {
+      "id": "r10_smoke",
+      "name": "Smoke Behind the Second Hill",
+      "rect": [
+        620,
+        90,
+        300,
+        220
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "win_hills"
+          },
+          {
+            "notFlag": "r10_smokeFound"
+          },
+          {
+            "not": {
+              "act": 5
+            }
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "From up here you can see it plain: behind the second hill, a thread of smoke going straight up. Nobody lives back there. There's no road. You could walk to it.",
+            "tag": "r10acts"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "be": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "not": {
+                    "act": 5
+                  }
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "look",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "stay",
+        "soften",
+        "release",
+        "ask",
+        "listen",
+        "be"
+      ]
     }
   ],
   "exits": [

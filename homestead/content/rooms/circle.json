@@ -1101,64 +1101,81 @@
             }
           ]
         },
-        "be": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                "options": [
-                  {
-                    "text": "Let go, and go in.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "through"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Stay, and tend, for whoever comes next.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "stay"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not yet. Stand here a little longer.",
-                    "then": [
-                      {
-                        "text": "No hurry. There never was."
-                      }
-                    ]
-                  }
-                ]
+        "be": [
+          {
+            "text": "There is the light, and the door, and no one standing apart from it, deciding. You don't go in. There's no in. There's only here, all the way through.",
+            "do": [
+              {
+                "set": "ascended"
+              },
+              {
+                "skill": "t_circle"
+              },
+              {
+                "ending": "through"
               }
-            }
-          ]
-        },
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "text": "",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
+                  "options": [
+                    {
+                      "text": "Let go, and go in.",
+                      "then": [
+                        {
+                          "text": "",
+                          "do": [
+                            {
+                              "set": "ascended"
+                            },
+                            {
+                              "skill": "t_circle"
+                            },
+                            {
+                              "ending": "through"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Stay, and tend, for whoever comes next.",
+                      "then": [
+                        {
+                          "text": "",
+                          "do": [
+                            {
+                              "set": "ascended"
+                            },
+                            {
+                              "skill": "t_circle"
+                            },
+                            {
+                              "ending": "stay"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Not yet. Stand here a little longer.",
+                      "then": [
+                        {
+                          "text": "No hurry. There never was."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ],
         "release": {
           "text": "",
           "do": [

@@ -2845,6 +2845,30 @@
             "if": {
               "notFlag": "lanternLit"
             },
+            "text": "An empty tin lantern on its hook. The back of the cellar is black past it; the low door is only a darker dark. Its cup is blackened, as if more than candles have burned in it.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "lanternLit"
+                },
+                {
+                  "notFlag": "deepOpen"
+                },
+                {
+                  "act": 3
+                }
+              ]
+            },
+            "text": "Lantern light, warm over the shelves, and for the first time all the way to the back: the low door in the hillside, and over it, small cut shapes that throw tiny shadows.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
             "text": "An empty tin lantern on its hook. The back of the cellar is black past it. Its cup is blackened, as if more than candles have burned in it.",
             "tag": "fixes3"
           },
@@ -2859,6 +2883,118 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "candles",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "with": "ember_pot",
             "if": {
@@ -2911,6 +3047,78 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. It wants fire carried down to it from somewhere that has some.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
               "notFlag": "lanternLit"
             },
             "text": "It stays on its hook, where it lights the most. Bring the light to it.",
@@ -2918,6 +3126,78 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. It wants fire carried down to it from somewhere that has some.",
+            "tag": "r10acts"
+          },
           {
             "if": {
               "notFlag": "lanternLit"
@@ -2936,6 +3216,228 @@
           {
             "text": "You sit with the lantern until your eyes open to the dark around it. The cellar is bigger in the dark than in the light.",
             "tag": "r8grip"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. It wants fire carried down to it from somewhere that has some.",
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. It wants fire carried down to it from somewhere that has some.",
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "It stays on its hook, where it lights the most. It wants fire carried down to it from somewhere that has some.",
+            "tag": "r10acts"
           }
         ]
       },
@@ -2970,6 +3472,14 @@
       "_verbs_r8grip": [
         "listen",
         "stay"
+      ],
+      "if": {
+        "notFlag": "r10_never"
+      },
+      "_verbs_r10acts": [
+        "ask",
+        "make",
+        "close"
       ]
     },
     {
@@ -2996,6 +3506,155 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "lanternLit"
+                }
+              ]
+            },
+            "text": "Behind the bins, set into the hillside: a low door, no handle, no lock. Something is cut into the lintel over it, but this far past the lantern hook it's too dark to read. Your fingertips find five small hollows in a row, and that's all they can tell you.",
+            "do": [
+              {
+                "set": "r10_doorDark"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "lanternLit"
+                }
+              ]
+            },
+            "text": "By lantern light the lintel over the low door shows itself: five small hollows in a row, each with a sign cut in its floor. A hand. A circle. An eye. An open palm. A dot in a ring. You've seen those marks before: in the margins of your Notebook, on the Patterns page.",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notFlag": "st_through"
+                    },
+                    "text": " Scratched beside them, so small you have to put your face to it: \"There is no me, there is no you, what are we to do, but see right through?\"",
+                    "do": [
+                      {
+                        "set": "st_through"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "not": {
+                        "gripLoose": "take"
+                      }
+                    },
+                    "text": " The hand is packed with dust in the shape of a word: TAKE."
+                  },
+                  {
+                    "if": {
+                      "not": {
+                        "any": [
+                          {
+                            "verbsLeft": [
+                              "<",
+                              3
+                            ]
+                          },
+                          {
+                            "gripLoose": "make"
+                          }
+                        ]
+                      }
+                    },
+                    "text": " The open palm is packed with dust in the shape of a word: MAKE."
+                  },
+                  {
+                    "text": " All five are clean."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "patGlyph": "eye"
+                        },
+                        {
+                          "patGlyph": "palm"
+                        },
+                        {
+                          "patGlyph": "circle"
+                        }
+                      ]
+                    },
+                    "text": " The eye, the palm and the circle are worn smooth, the way a step is worn."
+                  },
+                  {
+                    "text": " Some are worn smooth, the way a step is worn; some are still rough, new-cut, as if nobody here had done that yet."
+                  }
+                ]
+              },
+              {
+                "text": " Under them, scratched small with a nail, three of the signs again, joined by a line like a path: the eye, then the open palm, then the circle. The last of the three has an arrow at the end of the line, pointing at the door."
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "r10_hEye"
+                        },
+                        {
+                          "flag": "r10_hPalm"
+                        }
+                      ]
+                    },
+                    "text": " The eye and the palm hold a little light, like cups."
+                  },
+                  {
+                    "if": {
+                      "flag": "r10_hEye"
+                    },
+                    "text": " The eye holds a little light, like a cup."
+                  }
+                ]
+              },
+              {
+                "set": "r10_hollowsRead"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -3125,6 +3784,49 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r10_hEye"
+                    },
+                    {
+                      "flag": "r10_hPalm"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You push. The lit hollows go dark at once, all of them. The harder you push, the more solid it gets.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 3
                 },
                 {
@@ -3159,10 +3861,258 @@
             "text": "Just earth."
           }
         ],
-        "use": {
-          "text": "Nothing you hold will open it."
-        },
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r10_hEye"
+                    },
+                    {
+                      "flag": "r10_hPalm"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You push. The lit hollows go dark at once, all of them. The harder you push, the more solid it gets.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "text": "Nothing you hold will open it."
+          }
+        ],
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "all": [
+                            {
+                              "act": 3
+                            },
+                            {
+                              "notFlag": "deepOpen"
+                            }
+                          ]
+                        },
+                        {
+                          "flag": "lanternLit"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "gripLoose": "take"
+                        },
+                        {
+                          "any": [
+                            {
+                              "verbsLeft": [
+                                "<",
+                                3
+                              ]
+                            },
+                            {
+                              "gripLoose": "make"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_hEye"
+                },
+                {
+                  "notFlag": "r10_hPalm"
+                }
+              ]
+            },
+            "text": "You let your eyes go soft on the old wood, and your hands, and your shoulders. Beside the lit eye, the open palm fills with light too. Two.",
+            "do": [
+              {
+                "set": "r10_hPalm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "not": {
+                        "patGlyph": "palm"
+                      }
+                    },
+                    "text": " Faintly, as if it doesn't know you yet."
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "all": [
+                            {
+                              "act": 3
+                            },
+                            {
+                              "notFlag": "deepOpen"
+                            }
+                          ]
+                        },
+                        {
+                          "flag": "lanternLit"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "gripLoose": "take"
+                        },
+                        {
+                          "any": [
+                            {
+                              "verbsLeft": [
+                                "<",
+                                3
+                              ]
+                            },
+                            {
+                              "gripLoose": "make"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_hPalm"
+                }
+              ]
+            },
+            "text": "The open palm is already full of light. The eye beside it, too.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "gripLoose": "take"
+                    },
+                    {
+                      "any": [
+                        {
+                          "verbsLeft": [
+                            "<",
+                            3
+                          ]
+                        },
+                        {
+                          "gripLoose": "make"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The open palm flickers, and the lit hollows go dark, all of them at once. Not its turn. The door is patient.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "lanternLit"
+                }
+              ]
+            },
+            "text": "In the dark you can't tell what it wants. Your hand on the wood finds five small hollows over it, and something cut in each, too shallow to read with fingers. You'd need light.",
+            "do": [
+              {
+                "set": "r10_doorDark"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -3306,6 +4256,97 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "gripLoose": "take"
+                    },
+                    {
+                      "any": [
+                        {
+                          "verbsLeft": [
+                            "<",
+                            3
+                          ]
+                        },
+                        {
+                          "gripLoose": "make"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You stay, facing the door, the way you stayed with the shape past the bins. Over the lintel, the eye hollow takes the lantern light and keeps it, a small cup of light.",
+            "do": [
+              {
+                "set": "r10_hEye"
+              },
+              {
+                "unset": "r10_hPalm"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "not": {
+                        "patGlyph": "eye"
+                      }
+                    },
+                    "text": " It holds it faintly, as if it doesn't know you yet."
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "lanternLit"
+                }
+              ]
+            },
+            "text": "In the dark you can't tell what it wants. Your hand on the wood finds five small hollows over it, and something cut in each, too shallow to read with fingers. You'd need light.",
+            "do": [
+              {
+                "set": "r10_doorDark"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -3454,6 +4495,27 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "lanternLit"
+                }
+              ]
+            },
+            "text": "You listen. The dot in its ring glows, faintly, and from behind the wood comes the knock: patient, on the other side, the same as always. The other hollows keep what light they have.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 3
                 },
                 {
@@ -3505,6 +4567,169 @@
           }
         ],
         "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "all": [
+                            {
+                              "act": 3
+                            },
+                            {
+                              "notFlag": "deepOpen"
+                            }
+                          ]
+                        },
+                        {
+                          "flag": "lanternLit"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "gripLoose": "take"
+                        },
+                        {
+                          "any": [
+                            {
+                              "verbsLeft": [
+                                "<",
+                                3
+                              ]
+                            },
+                            {
+                              "gripLoose": "make"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_hEye"
+                },
+                {
+                  "flag": "r10_hPalm"
+                }
+              ]
+            },
+            "text": "You let go of the door: of wanting it open, of the cellar behind you, of the whole year. The circle over the lintel fills with light, all the way round. Then the last hollow, the dot in its ring, lights by itself. Nobody pressed it. Nothing in you is reaching for anything. It was never shut. It swings inward, silent, onto earth-warm light.",
+            "do": [
+              {
+                "gripGo": [
+                  "take",
+                  "make"
+                ]
+              },
+              {
+                "set": [
+                  "deepOpen",
+                  "r10_hollowsDone"
+                ]
+              },
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              },
+              {
+                "evo": 5
+              },
+              {
+                "ripple": {
+                  "text": "By lantern light you read the five hollows over the low door, and it opened to Stay, then Soften, then Release.",
+                  "thread": "cellar"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "gripLoose": "take"
+                    },
+                    {
+                      "any": [
+                        {
+                          "verbsLeft": [
+                            "<",
+                            3
+                          ]
+                        },
+                        {
+                          "gripLoose": "make"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The circle flickers, and the lit hollows go dark, all of them at once. Not its turn. The door is patient.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "lanternLit"
+                }
+              ]
+            },
+            "text": "In the dark you can't tell what it wants. Your hand on the wood finds five small hollows over it, and something cut in each, too shallow to read with fingers. You'd need light.",
+            "do": [
+              {
+                "set": "r10_doorDark"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -3610,6 +4835,248 @@
             ],
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "gripLoose": "take"
+                    },
+                    {
+                      "any": [
+                        {
+                          "verbsLeft": [
+                            "<",
+                            3
+                          ]
+                        },
+                        {
+                          "gripLoose": "make"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You ask it to open. The hand hollow brightens, an open hand with nothing in it, and the door doesn't move; the lit hollows go dark, all of them. Asking is still wanting something.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "lanternLit"
+                }
+              ]
+            },
+            "text": "You ask it to open. Nothing over the lintel brightens. One of the hollows is still packed with dust. The door waits.",
+            "do": [
+              {
+                "set": "st_doorTold"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "notFlag": "deepOpen"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "lanternLit"
+                }
+              ]
+            },
+            "text": "In the dark you can't tell what it wants. Your hand on the wood finds five small hollows over it, and something cut in each, too shallow to read with fingers. You'd need light.",
+            "do": [
+              {
+                "set": "r10_doorDark"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r10_hEye"
+                    },
+                    {
+                      "flag": "r10_hPalm"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You push. The lit hollows go dark at once, all of them. The harder you push, the more solid it gets.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r10_hEye"
+                    },
+                    {
+                      "flag": "r10_hPalm"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You push. The lit hollows go dark at once, all of them. The harder you push, the more solid it gets.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 3
+                        },
+                        {
+                          "notFlag": "deepOpen"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "lanternLit"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r10_hEye"
+                    },
+                    {
+                      "flag": "r10_hPalm"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You push. The lit hollows go dark at once, all of them. The harder you push, the more solid it gets.",
+            "do": [
+              {
+                "unset": [
+                  "r10_hEye",
+                  "r10_hPalm"
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          }
         ]
       },
       "art": [
@@ -3676,6 +5143,12 @@
       ],
       "_verbs_r8grip": [
         "release"
+      ],
+      "_verbs_r10acts": [
+        "ask",
+        "take",
+        "make",
+        "close"
       ]
     },
     {
@@ -3977,6 +5450,25 @@
       },
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "lanternLit"
+                },
+                {
+                  "notFlag": "r9_coatSeen"
+                }
+              ]
+            },
+            "text": "In the lantern light it's worse. Its shadow goes up the earth wall twice its size, and the light shakes when your hand does. Light doesn't make it less of a man.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "text": "Past the last bin, where the lantern doesn't reach: a shape, crouched, about the height of a man sitting. It hasn't moved. You don't look at it long.",
             "do": [

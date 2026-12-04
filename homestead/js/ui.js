@@ -892,9 +892,9 @@ function renderOverlay() {
       return `<h3>${esc(p)}</h3><ul>${got.map((k) => { const s = G.C.skills[k]; return `<li><button class="nb-l${open && key0 === k ? ' on' : ''}${nbIsUnread(k) ? ' unread' : ''}" data-skill="${k}">${esc(nbTitle(k))}${s.source === 'story' ? ' <small class="pg">✎</small>' : ''}${s.source === 'voice' ? ' <small class="pg">❝</small>' : ''}</button></li>`; }).join('')}</ul>`;
     }).join('');
     let body;
-    if (fold) body = `<div class="eyebrow">Read together</div><h3>${esc(fold)}</h3>${foldIds.slice().reverse().map((id) => { const s2 = G.C.skills[id]; return `<section class="nb-fold"><h4>${esc(s2.title)}</h4>${(s2.text || []).map((p2) => `<p>${fill(p2)}</p>`).join('')}${s2.hand ? `<p class="src">${esc(s2.hand)}</p>` : ''}</section>`; }).join('')}`;
+    if (fold) body = `<div class="eyebrow">Read together</div><h3>${esc(fold)}</h3>${foldIds.slice().reverse().map((id) => { const s2 = G.C.skills[id]; return `<section class="nb-fold"><h4>${esc(s2.title)}</h4>${(s2.text || []).map((p2) => `<p>${fill(p2)}</p>`).join('')}${typeof replyBoxHtml === 'function' ? replyBoxHtml(id) : ''}${s2.hand ? `<p class="src">${esc(s2.hand)}</p>` : ''}</section>`; }).join('')}`;
     else if (open && open.nb) body = `<div class="eyebrow">${esc(nbPart(key0))}</div><h3>${esc(nbTitle(key0))}</h3>${open.nb.lead.map((p) => `<p class="nb-lead">${fill(p)}</p>`).join('')}${tryNote(key0)}${nbMore(key0)}${pager}`;
-    else if (open) body = `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${tryNote(key0)}${nbSrc(open)}${pager}`;
+    else if (open) body = `<div class="eyebrow">${esc(open.part)}</div><h3>${esc(open.title)}</h3>${open.art ? `<div class="drawing">${paint(open.art, 800, 520, 'wcnb')}</div>` : ''}${open.text.map((p) => `<p>${fill(p)}</p>`).join('')}${typeof replyBoxHtml === 'function' ? replyBoxHtml(key0) : ''}${tryNote(key0)}${nbSrc(open)}${pager}`;
     else body = notebookView(view);
     ov.innerHTML = `<div class="sheet notebook"><h2>Notebook</h2><p class="nb-intro">What you learned, what you figured out, and the pages you found. Tap a title to read it. New ones have a dot.</p><p class="margin-title">${esc(((c.acts || [])[(G.S.act || 1) - 1] || {}).margin || '')} <span>${esc(being())}</span></p><div class="nb"><nav><ul class="nb-views">${views}</ul>${nav}</nav>
       <article>${body}</article></div>
@@ -921,7 +921,7 @@ function renderOverlay() {
     G.ui.threadFresh = false;
     const pzOpen = openPuzzles(), fp = focusPuzzle(), solved = puzzleList().filter((p) => (G.S.pz || {})[p.id] === 'done');
     // r9 depth: only what you've already found out shows; the rest is one open circle, not a recipe
-    const pzSteps = (p) => { if (!p.steps) return ''; const st = p.steps.filter((x) => test(x.show)); const dn = st.filter((x) => test(x.done)); return `<ul class="thread-steps">${dn.map((x) => `<li class="ok">✓ ${fill(x.t)}</li>`).join('')}${dn.length < st.length ? '<li>○ …</li>' : ''}</ul>`; };
+    const pzSteps = (p) => { if (!p.steps) return ''; const st = p.steps.filter((x) => test(x.show)); const dn = st.filter((x) => test(x.done)); return `<ul class="thread-steps">${dn.map((x) => `<li class="ok">✓ ${fill(x.t)}</li>`).join('')}${dn.length < st.length ? `<li>○ ${(() => { const nx = st.find((x) => !test(x.done)); return nx && nx.ahead ? fill(nx.ahead) : '…'; })()}</li>` : ''}</ul>`; };
     const mind = pzOpen.length || seasonWaits() ? `<section class="mind-card"><div class="eyebrow">For when you have a moment</div>${fp ? `<p class="thread-note">${fill(fp.title)}</p><p class="dim">${fill(fp.line || '')}</p>${pzSteps(fp)}<button class="ghost" data-focus="">Walk away from it for now</button>` : '<p class="dim">Nothing, for the moment. Pick one up when you\'re ready.</p>'}
       ${pzOpen.filter((p) => p !== fp).map((p) => `<div class="also"><b>${fill(p.title)}</b>${pzWaiting(p) ? ' <span class="dim">(waiting on the world)</span>' : ''} <button class="ghost" id="b-focus-${esc(p.id)}" data-focus="${esc(p.id)}">Turn to this</button></div>`).join('')}
       ${seasonWaits()}<p class="dim small">Only a few things call at once. Solve one and the land offers another.${solved.length ? ` Solved so far: ${solved.length}.` : ''}</p></section>` : '';
@@ -1111,6 +1111,7 @@ function wire() {
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-print-cards') return printCards();
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
+    if (t.dataset.reply !== undefined && G.ui.overlay && G.ui.overlay.kind === 'notebook') { const [pg, n] = t.dataset.reply.split('|'); nbReply(pg, +n); return renderOverlay(); } // r10: write back
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
     if (t.dataset.nbview && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = null; G.ui.overlay.view = t.dataset.nbview; return renderOverlay(); }
     if (t.dataset.focus !== undefined && G.ui.overlay && G.ui.overlay.kind === 'quest') { G.S.focus = t.dataset.focus || null; if (t.dataset.focus) G.S.counts['pznudge_' + t.dataset.focus] = 0; return renderOverlay(); }

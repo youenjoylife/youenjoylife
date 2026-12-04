@@ -555,6 +555,106 @@
         210,
         12
       ]
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "skill": "y_me2"
+          },
+          {
+            "skill": "y_me3"
+          },
+          {
+            "skill": "y_me4"
+          },
+          {
+            "skill": "y_r9pocket"
+          },
+          {
+            "skill": "y_me1"
+          },
+          {
+            "skill": "y_me5"
+          },
+          {
+            "skill": "y_mecoat"
+          },
+          {
+            "skill": "y_meknock"
+          },
+          {
+            "skill": "y_meblue"
+          },
+          {
+            "skill": "y_meswitch"
+          },
+          {
+            "skill": "y_r9crock"
+          }
+        ]
+      },
+      "group": [
+        {
+          "rect": [
+            865,
+            480,
+            240,
+            22
+          ],
+          "fill": "#6a4a30",
+          "r": 4
+        },
+        {
+          "rect": [
+            880,
+            500,
+            18,
+            150
+          ],
+          "fill": "#5a3d28"
+        },
+        {
+          "rect": [
+            1072,
+            500,
+            18,
+            150
+          ],
+          "fill": "#5a3d28"
+        },
+        {
+          "rect": [
+            930,
+            462,
+            110,
+            20
+          ],
+          "fill": "#f2ead6",
+          "r": 2
+        },
+        {
+          "line": [
+            950,
+            470,
+            1020,
+            466
+          ],
+          "stroke": "#8a8070",
+          "width": 2
+        },
+        {
+          "line": [
+            1045,
+            458,
+            1080,
+            476
+          ],
+          "stroke": "#c8a040",
+          "width": 4
+        }
+      ],
+      "tag": "r10acts"
     }
   ],
   "hotspots": [
@@ -1945,13 +2045,164 @@
       "_verbs_r8grip": [
         "listen"
       ]
+    },
+    {
+      "id": "r10_desk",
+      "name": "Writing Desk",
+      "rect": [
+        860,
+        470,
+        250,
+        190
+      ],
+      "if": {
+        "any": [
+          {
+            "skill": "y_me2"
+          },
+          {
+            "skill": "y_me3"
+          },
+          {
+            "skill": "y_me4"
+          },
+          {
+            "skill": "y_r9pocket"
+          },
+          {
+            "skill": "y_me1"
+          },
+          {
+            "skill": "y_me5"
+          },
+          {
+            "skill": "y_mecoat"
+          },
+          {
+            "skill": "y_meknock"
+          },
+          {
+            "skill": "y_meblue"
+          },
+          {
+            "skill": "y_meswitch"
+          },
+          {
+            "skill": "y_r9crock"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "A small writing desk under the lamp. Yoshua's notebook pencil is here on its string, worn down to a stub by somebody. There's room in the margins of his pages, if you have something to say back.",
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "take": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "text": "You sit at the desk with the journal open and the pencil in your hand.",
+            "do": [
+              {
+                "writeBack": true
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "text": "The pencil on its string ticks against the desk leg when the house settles.",
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "look",
+        "use",
+        "open",
+        "make",
+        "take",
+        "stay",
+        "ask",
+        "soften",
+        "listen"
+      ]
     }
   ],
   "early": [
     "windowseat",
     "fiddlepeg",
     "amiyadoor",
-    "bedroomdoor"
+    "bedroomdoor",
+    "r10_desk"
   ],
   "exits": [
     {

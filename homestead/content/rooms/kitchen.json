@@ -4061,11 +4061,51 @@
         ],
         "soften": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You stop fighting the stove. It isn't sulking: something is wrong up the pipe. The smoke wants to go up, and can't.",
+            "tag": "r10fair"
+          },
+          {
             "text": "You stop fighting the stove for heat and just feed it what it asks: small wood, air, time. It answers with a low tick.",
             "tag": "r8grip"
           }
         ],
         "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You let go of needing it warm right now. The smoke goes on rolling out of the firebox door instead of up the pipe. Letting go of the heat doesn't clear the flue.",
+            "tag": "r10fair"
+          },
           {
             "if": {
               "any": [
@@ -4110,6 +4150,26 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You ask the stove what it needs. It answers in smoke, rolling out of the door instead of up: a clear way up the flue.",
+            "tag": "r10fair"
+          },
           {
             "if": {
               "all": [
@@ -7197,7 +7257,8 @@
               ]
             },
             "text": "Bigu looks at you, then at the hand you grabbed her with, and turns to face the wall. Not today.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": []
           },
           {
             "if": {
@@ -7205,12 +7266,6 @@
             },
             "text": "You ask her to come. She considers it, the way she considers everything. Then she gets up, stretches front and back, and comes, and sits on your foot, which is her answer.",
             "do": [
-              {
-                "letgo": [
-                  "take",
-                  "cat"
-                ]
-              },
               {
                 "meter": {
                   "spirit": 1
@@ -7224,7 +7279,8 @@
           },
           {
             "text": "She comes when she likes. Today she likes.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": []
           }
         ]
       },

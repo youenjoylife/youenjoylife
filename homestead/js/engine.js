@@ -359,9 +359,9 @@ function apply(k, v) {
     case 'end': G.ui.overlay = { kind: 'end' }; break;
     case 'grip': arr(v).forEach(gripRestore); break;
     case 'tighten': arr(v).forEach(gripTighten); break;
-    case 'letgo': { const [verb, key] = arr(v); gripLetgo(verb, key); break; } // r9: an act of letting go, counted once per key
+    case 'letgo': { const [verb, key] = arr(v); gripLetgo(verb, key); G.letgoStep = true; break; } // r9: an act of letting go, counted once per key
     case 'grasp': arr(v).forEach(gripGrasp); break; // r9: grasping tightens
-    case 'gripGo': arr(v).forEach(gripGo); break; // r9: a loosened verb lets go now
+    case 'gripGo': G.letgoStep = true; arr(v).forEach(gripGo); break; // r9: a loosened verb lets go now
     case 'markStep': arr(v).forEach((m) => { (S.stepMarks = S.stepMarks || {})[m] = S.counts.steps || 0; }); break; // r9: windows measured in actions
     case 'reply': writeReply(v[0], v[1]); break; // r9: a reply in the margin
     case 'leaveNote': S.leftNote = v; S.flags.r9_noteLeft = true; break; // r9: a letter for whoever comes next
@@ -432,6 +432,16 @@ function seasonReady(dt = 0) {
 function checkSeason() {
   const S = G.S; const idx = phaseIndex();
   if (!seasonReady()) return;
+  // r10: the season turns at a day's turning, never in the middle of a walk or a choice: the day its work
+  // is done you're told, and it turns once a new day has come (by waiting, or by days passing)
+  if (idx < phases().length - 2) {
+    const day = Math.floor(S.tick || 0), due = (S.seasonDue || {})[idx];
+    if (due === undefined && S.waitWarned === idx) { /* told on an earlier day, while waiting: let it turn */ }
+    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. With the next day, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
+    else if (day <= due) return;
+    // and it turns on a step where time moves (a walk, a wait), so it never buries what your hands just did
+    if (!G.timeStep) return;
+  }
   // the year never ends by accident: the first frost is told a day ahead, and comes when you let a day go (or two days on)
   if (idx === phases().length - 2) {
     if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; say('<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to tend, tend it now. When you\'re ready, let a day go by.</span>'); return; }
@@ -485,6 +495,8 @@ function placeSounds(key) {
 function beingLine(verb, h, key) {
   const L = cfg().beingLines || {}; const pool = ((L[G.S.room] || {})[verb]) || ((L['*'] || {})[verb]) || [];
   if (!pool.length) return '';
+  // r10: at the first frost, no summer sounds: birdsong, bees and crickets are gone
+  if (phaseIndex() >= phases().length - 1 && /\b(birds?|bees?|meadowlarks?|crickets?|swallows?|wrens?|robins?|grasshoppers?|swifts?|ladybugs?|flies|fly)\b/i.test(pool[hashKey(key) % pool.length])) return verb === 'listen' ? `The cold air around ${ref(h.name)} is very still. Frost ticks as it melts.` : '';
   const pl = /[^s]s$/i.test(plainName(fill(h.name)).split(/ (?:in|of|on|by|under|at|from) /i)[0].split(/\s+/).pop()); // the head noun: "Footprints in the Dew" are
   const agree = { "is": 'are', "isn't": "aren't", "doesn't": "don't", "was": 'were', "has": 'have' };
   return pool[hashKey(key) % pool.length].replace(/\{([Tt])he\} (is|isn't|doesn't|was|has)\b/g, (m, T, v) => `{${T}he} ${pl ? agree[v] : v}`).replace(/\{the\}/g, ref(h.name)).replace(/\{The\}/g, cap1(ref(h.name)));
@@ -539,9 +551,10 @@ function actPlace(verb) {
   if (verb === 'be') { if (!(r.be && fire(r.be))) say(`You stop. There is nothing to do ${inThe}${name}, and nobody doing it.`); return finish(); }
   if (!(r[verb] && fire(r[verb]))) {
     const amb = (r.ambient || (typeof defaultAmbience === 'function' ? defaultAmbience(r) : ['room'])).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound));
-    const heard = amb.map((a) => PLACE_SOUND[a]).filter(Boolean);
+    const frost = phaseIndex() >= phases().length - 1;
+    const heard = amb.map((a) => (frost && ['birds', 'bees', 'crickets'].includes(a) ? (a === 'birds' ? 'one crow, far off, in the cold' : '') : a === 'fire' && !(G.S.room === 'kitchen' && G.S.flags.stoveLit) ? 'old ash settling' : PLACE_SOUND[a])).filter(Boolean);
     const night = phaseIndex() <= 3 && (G.S.tick % 1) > 0.6;
-    if (verb === 'listen') say(`You stand still ${inThe}${name} and listen. ${heard.length ? cap1(heard.slice(0, 3).join(', ')) + '.' : 'Quiet.'}${night && !INDOOR.includes(r.id) && !/^micro_/.test(r.id) ? ' Crickets, once the light goes.' : ''}`);
+    if (verb === 'listen') say(`You stand still ${inThe}${name} and listen. ${heard.length ? cap1(heard.slice(0, 3).join(', ')) + '.' : 'Quiet.'}${night && !frost && !INDOOR.includes(r.id) && !/^micro_/.test(r.id) ? ' Crickets, once the light goes.' : ''}`);
     else {
       const things = hotspots(r).filter((h) => h.id !== PILE_ID && !(cfg().people || []).includes(h.id));
       const h = things.length ? things[Math.floor(G.S.tick * 7) % things.length] : null;
@@ -745,7 +758,7 @@ function enter(id) {
   const r = room(id);
   if (!r) return console.warn('Unknown room', id);
   if (id === 'circle' && !circleOpen()) return;
-  G.S.room = id;
+  G.S.room = id; if (id === 'circle') G.S.counts.circleIn = (G.S.counts.circleIn || 0) + 1;
   const first = !G.S.seen[id];
   G.S.seen[id] = (G.S.seen[id] || 0) + 1;
   say(`<b class="room-title">${r.name}</b>`);
@@ -824,7 +837,7 @@ function offerOutside(stopping) {
   if (due) { (G.S.outside = G.S.outside || {})[due.id] = 'offered'; G.ui.overlay = { kind: 'outside', id: due.id, stopping: !!stopping }; }
   else G.ui.overlay = { kind: 'outside', id: 'break', stopping: !!stopping };
 }
-function begin() { G.arrival = false; G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePages = 0; G.foundStep = false; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
+function begin() { G.letgoStep = false; G.timeStep = false; G.pageEvStep = false; G.arrival = false; G.out = []; G.ui.noticed = null; G.pageStep = false; G.morePages = 0; G.foundStep = false; if (G.S && !G.ui.overlay) { try { G.undo = JSON.stringify(G.S); } catch (e) { G.undo = null; } } }
 // a full bucket used on something that doesn't want it: tip it out (its Open action)
 function pour(id) {
   if (INDOOR.includes(G.S.room)) return false; // never indoors
@@ -866,6 +879,11 @@ function visionStale(ev) {
 }
 // a page found with nothing else to it: after the first in a step, it goes quietly into the Notebook
 function quietFind(ev) { return ev.room && ev.tag !== 'thread' && /class=\"found\"|class="found"/.test(ev.text || '') && !/"(choice|vision|pause|go|companion)"/.test(JSON.stringify(ev.do || '')) && /"skill"/.test(JSON.stringify(ev.do || '')); }
+function pageGiving(ev) {
+  const ids = []; const walk = (o) => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { if (o.skill) arr(o.skill).forEach((x) => ids.push(x)); Object.values(o).forEach(walk); } };
+  walk(ev.do || []);
+  return ids.some((id) => !G.S.skills.includes(id) && ['story', 'voice', 'teaching'].includes((G.C.skills[id] || {}).source));
+}
 function checkEvents() {
   const S = G.S; const step = S.counts.steps || 0;
   if (!S.vReady) { S.vReady = {}; (cfg().events || []).forEach((e) => { if (visionEvent(e) && !(S.fired || {})[e.id] && test(e.if)) (S.fired = S.fired || {})[e.id] = true; }); } // an old save: moments already past stay past
@@ -889,6 +907,10 @@ function checkEvents() {
       const lastOp = S.marks.lastOpinion !== undefined ? S.marks.lastOpinion : -99;
       if (OPINION.test(ask[1]) && (step - (S.counts.lastOpinion !== undefined ? S.counts.lastOpinion : -99) < 8 || (S.tick || 0) - lastOp < 2)) continue; // and opinions are asked rarely
     }
+    // r10: journal pages found in a place come one to a step; the next waits for your next step here
+    const pageEv = ev.room && ev.tag !== 'thread' && pageGiving(ev);
+    if (pageEv && G.pageEvStep) continue;
+    if (pageEv) G.pageEvStep = true;
     G.S.fired[ev.id] = true;
     if (ev.strange && typeof strangeMark === 'function') strangeMark(); // r8 story
     if (quietFind(ev) && G.foundStep) { G.quietPages = true; run(ev.do); G.quietPages = false; continue; } // one find per step is told; the rest go quietly into the Notebook
@@ -1006,7 +1028,7 @@ function waitAWhile() {
     const turns = seasonReady(1);
     if (turns) { S.waitWarned = idx; S.seasonHold = Math.floor(S.tick || 0); say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now. Or wait again, and let it turn.</span>`); return finish(); }
   }
-  advance(1);
+  advance(1); G.timeStep = true;
   const inside = INDOOR.includes(G.S.room);
   say(`<span class="dim">You let the day go by, doing small things. ${inside ? 'Light moves across the floor.' : 'Shadows move across the ground.'}</span>`);
   finish();
@@ -1063,8 +1085,11 @@ function actHotspot(id) {
   } else {
     // Open on something already open closes it; then the verb's own rules, then the ones it carries
     // (Ask carries Speak, and Take once Take lets go; Use carries Eat, and Make once Make lets go)
+    const nf0 = Object.keys(G.S.flags).length;
     if (verb === 'open' && typeof openToggles === 'function' && openToggles(acts)) done = fire(acts.close);
     else done = fire(acts[verb]);
+    // r10: a being verb that changes something (soften, release, stay, be) is a real act of letting go
+    if (done && ['soften', 'release', 'stay', 'be'].includes(verb) && Object.keys(G.S.flags).length > nf0) G.letgoStep = true;
     if (!done && typeof fireCarried === 'function') done = fireCarried(verb, acts);
     if (['speak', 'ask'].includes(verb) && (cfg().people || []).includes(id) && (G.S.counts.pzAsk = (G.S.counts.pzAsk || 0) + 1) % 2 === 1) { const pn = puzzleNudge(); if (pn) say(`<b>${fill(plainName(h.name))}</b> ${PZ_VOICE[id] || 'thinks about it.'} ${fill(pn)}`); }
     if (!done && verb === 'ask' && (cfg().people || []).includes(id) && acts.speak) done = fire(acts.speak); // asking a person is speaking with them
@@ -1251,7 +1276,7 @@ function actExit(to) {
   if (G.ui.overlay && G.ui.overlay.kind === 'death') return finish();
   if (e.text) say(e.text);
   run(e.do);
-  G.arrival = true;
+  G.arrival = true; G.timeStep = true;
   enter(to);
   G.paceTick = (G.S.seen[to] || 0) > 1; // coming back to a place, you see a little more of it
   advance(e.time !== undefined ? e.time : (room().micro || (G.C.rooms[to] && G.C.rooms[to].micro) ? 0 : cfg().travelTime));

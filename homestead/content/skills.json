@@ -3442,7 +3442,7 @@
     "part": "A Fourth Hand",
     "title": "1.",
     "text": [
-      "The starter rose while I wasn't watching it. I think that was the whole lesson."
+      "{when starter_risen}The starter rose while I wasn't watching it. I think that was the whole lesson.{/when}{unless starter_risen}Something here got done while I wasn't watching it. I think that was the whole lesson.{/unless}"
     ],
     "source": "story",
     "hand": "In a fourth hand. You know it. It's yours."

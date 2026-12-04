@@ -9503,19 +9503,34 @@
         "look": [
           {
             "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": [
+              {
+                "set": "r10_hawkWatched"
+              }
+            ]
           }
         ],
         "stay": [
           {
             "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": [
+              {
+                "set": "r10_hawkWatched"
+              }
+            ]
           }
         ],
         "listen": [
           {
             "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": [
+              {
+                "set": "r10_hawkWatched"
+              }
+            ]
           }
         ],
         "ask": [
@@ -9527,13 +9542,23 @@
         "soften": [
           {
             "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. It doesn't help the frozen one.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": [
+              {
+                "set": "r10_hawkWatched"
+              }
+            ]
           }
         ],
         "release": [
           {
             "text": "You let it be what it is. The shape tightens its circle.",
-            "tag": "r9verbs"
+            "tag": "r9verbs",
+            "do": [
+              {
+                "set": "r10_hawkWatched"
+              }
+            ]
           }
         ]
       },
@@ -10028,12 +10053,44 @@
   "onLeave": [
     {
       "if": {
-        "flag": "headgateOpen"
+        "all": [
+          {
+            "flag": "headgateOpen"
+          },
+          {
+            "flag": "r10_hgFlooded"
+          }
+        ]
       },
-      "text": "<span class=\"down\">You left the headgate open. By evening the lane is a creek, and the neighbor downstream gets no water.</span> Close it when your turn is done.",
+      "text": "On your way past, you crank the headgate shut. You know now what it does when it's left.",
       "do": [
         {
           "unset": "headgateOpen"
+        }
+      ],
+      "tag": "r10fair"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "headgateOpen"
+          },
+          {
+            "flag": "r10_hgWarned"
+          },
+          {
+            "notFlag": "r10_hgFlooded"
+          }
+        ]
+      },
+      "text": "<span class=\"down\">You left the headgate open. By evening the lane is a creek, and the neighbor downstream gets no water.</span> You crank it shut on your way back.",
+      "do": [
+        {
+          "unset": "headgateOpen"
+        },
+        {
+          "set": "r10_hgFlooded"
         },
         {
           "meter": {
@@ -10043,7 +10100,27 @@
         {
           "skill": "ditch"
         }
-      ]
+      ],
+      "tag": "r10fair"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "headgateOpen"
+          },
+          {
+            "notFlag": "r10_hgWarned"
+          }
+        ]
+      },
+      "text": "Behind you the headgate stands open, the ditch running full into the pasture. Your turn won't last forever. Close it when the pasture has drunk.",
+      "do": [
+        {
+          "set": "r10_hgWarned"
+        }
+      ],
+      "tag": "r10fair"
     }
   ],
   "friend": [

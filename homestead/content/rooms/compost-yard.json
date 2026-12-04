@@ -810,6 +810,36 @@
                 {
                   "count": [
                     "layers",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Waist-high now: two thick browns, two thin greens. Still short of 3 by 3 by 3 feet. One more of each and it will hold its own heat.",
+            "tag": "r10fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Knee-high: one thick brown, one thin green. Well under 3 by 3 by 3 feet. A pile this small can't hold its heat.",
+            "tag": "r10fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
                     "<",
                     1
                   ]
@@ -1042,9 +1072,6 @@
                       },
                       {
                         "clock": 0.5
-                      },
-                      {
-                        "skill": "compost_ratio"
                       }
                     ]
                   }
@@ -1235,6 +1262,40 @@
         ],
         "use": [
           {
+            "with": "thermometer",
+            "if": {
+              "count": [
+                "layers",
+                "<",
+                1
+              ]
+            },
+            "text": "Nothing on the boards yet to push it into.",
+            "tag": "r10fair"
+          },
+          {
+            "with": "thermometer",
+            "if": {
+              "count": [
+                "layers",
+                "<",
+                3
+              ]
+            },
+            "text": "You push the probe into the middle. The needle sits where the air is. A pile this size loses its heat as fast as it makes it.",
+            "tag": "r10fair"
+          },
+          {
+            "with": "thermometer",
+            "text": "You push the probe into the middle. Barely warm. It's big enough now; it needs the hot bay, and a day.",
+            "tag": "r10fair"
+          },
+          {
+            "with": "compost_bucket",
+            "text": "This is finished compost. It's done its cooking. It goes on the beds, not back in the pile.",
+            "tag": "r10fair"
+          },
+          {
             "with": "leaves",
             "if": {
               "all": [
@@ -1493,9 +1554,6 @@
               },
               {
                 "clock": 0.5
-              },
-              {
-                "skill": "compost_ratio"
               }
             ],
             "tag": "r9depth"
@@ -1631,9 +1689,6 @@
               },
               {
                 "clock": 0.5
-              },
-              {
-                "skill": "compost_ratio"
               }
             ],
             "tag": "r9depth"
@@ -1788,9 +1843,6 @@
                       },
                       {
                         "clock": 0.5
-                      },
-                      {
-                        "skill": "compost_ratio"
                       }
                     ]
                   }
@@ -1937,9 +1989,6 @@
                       },
                       {
                         "clock": 0.5
-                      },
-                      {
-                        "skill": "compost_ratio"
                       }
                     ]
                   }
@@ -2086,9 +2135,6 @@
                       },
                       {
                         "clock": 0.5
-                      },
-                      {
-                        "skill": "compost_ratio"
                       }
                     ]
                   }
@@ -2235,9 +2281,6 @@
                       },
                       {
                         "clock": 0.5
-                      },
-                      {
-                        "skill": "compost_ratio"
                       }
                     ]
                   }
@@ -2486,7 +2529,7 @@
             "if": {
               "elapsed": [
                 "lastTurn",
-                4
+                8
               ]
             },
             "text": "Rotten eggs, even from here. Anaerobic. Turn it now.",
@@ -2510,6 +2553,11 @@
           }
         ],
         "use": [
+          {
+            "with": "compost_bucket",
+            "text": "This is finished compost. It's done its cooking. It goes on the beds, not back in the pile.",
+            "tag": "r10fair"
+          },
           {
             "with": "thermometer",
             "if": {
@@ -2863,7 +2911,7 @@
                 {
                   "elapsed": [
                     "lastTurn",
-                    4
+                    8
                   ]
                 }
               ]
@@ -3181,6 +3229,11 @@
           }
         ],
         "use": [
+          {
+            "with": "compost_bucket",
+            "text": "This is finished already. It goes on the beds.",
+            "tag": "r10fair"
+          },
           {
             "with": "loupe",
             "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",

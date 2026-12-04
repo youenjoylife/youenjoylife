@@ -1592,6 +1592,28 @@
             "if": {
               "all": [
                 {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "gotGarlic"
+                }
+              ]
+            },
+            "text": "Seed garlic, fat bulbs from last year's best, braided. For planting, once the ground cools.",
+            "do": [
+              {
+                "set": "gotGarlic"
+              },
+              {
+                "give": "garlic"
+              }
+            ],
+            "tag": "r10fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "bean"
                 },
                 {
@@ -2061,7 +2083,7 @@
             "if": {
               "flag": "cc_shade"
             },
-            "text": "Out for a few hours in the shade, then in. Each day a little more sun.",
+            "text": "Out for a few hours in the shade, then in. Each day a little more sun. You leave them out on the table to learn the weather. In a couple of days they'll be ready to gather.",
             "do": [
               {
                 "take": "bumped"
@@ -2784,6 +2806,13 @@
         ],
         "ask": [
           {
+            "if": {
+              "phase": "Early Fall"
+            },
+            "text": "You ask the beds what they need. A blanket of straw before the ground freezes, and rest. They've done their year.",
+            "tag": "r10fair"
+          },
+          {
             "text": "You ask the beds what they need. Water, in the dry corner. Shade, for the lettuce bolting in the sun.",
             "tag": "r8grip"
           }
@@ -2995,6 +3024,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "garlicPlanted"
+                },
+                {
+                  "phase": "First Frost"
+                }
+              ]
+            },
+            "text": "Under its straw, nothing shows yet. Under the ground the cloves are already putting down roots. Whoever is here next July will pull these.",
+            "tag": "r10fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "calendar_read"
                 },
                 {
@@ -3150,6 +3193,12 @@
                 "meter": {
                   "food": 1,
                   "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You planted garlic in October for whoever is here next summer.",
+                  "thread": "garden"
                 }
               }
             ],
@@ -3507,7 +3556,7 @@
                 {
                   "elapsed": [
                     "cureStart",
-                    5
+                    10
                   ]
                 }
               ]
@@ -3588,7 +3637,7 @@
                 {
                   "elapsed": [
                     "cureStart",
-                    5
+                    10
                   ]
                 }
               ]
@@ -4406,6 +4455,31 @@
           {
             "text": "It looks back, in its way."
           }
+        ],
+        "take": [
+          {
+            "text": "You work the stake a little loose and stop. It marks the garlic bed, and its notches are Yoshua's ruler: leave it. Any straight stick would do for anything else. There's kindling in the woodbox by the stove.",
+            "tag": "r10fair"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You work the stake a little loose and stop. It marks the garlic bed, and its notches are Yoshua's ruler: leave it. Any straight stick would do for anything else. There's kindling in the woodbox by the stove.",
+            "tag": "r10fair"
+          }
+        ],
+        "open": [
+          {
+            "text": "You work the stake a little loose and stop. It marks the garlic bed, and its notches are Yoshua's ruler: leave it. Any straight stick would do for anything else. There's kindling in the woodbox by the stove.",
+            "tag": "r10fair"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "It's a marker and a ruler. It stays in the bed.",
+            "tag": "r10fair"
+          }
         ]
       },
       "art": [
@@ -4418,6 +4492,12 @@
           ],
           "fill": "#8a6a48"
         }
+      ],
+      "_verbs_r10fair": [
+        "take",
+        "ask",
+        "open",
+        "use"
       ]
     },
     {
@@ -4670,6 +4750,12 @@
             ],
             "tag": "r8story"
           }
+        ],
+        "ask": [
+          {
+            "text": "You ask it, without words, what it's after. It doesn't look up. It noses the soil by a seedling and keeps digging: something under there it wants. Watch, and you'll see what.",
+            "tag": "r10fair"
+          }
         ]
       },
       "_verbs_r8story": [
@@ -4680,6 +4766,9 @@
         "make",
         "open",
         "close"
+      ],
+      "_verbs_r10fair": [
+        "ask"
       ]
     },
     {
@@ -5109,6 +5198,26 @@
     "wind"
   ],
   "hint": [
+    {
+      "tag": "r10fair",
+      "text": "The old hive stand by the beds is empty, waiting for something.",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_swarmHang"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "notFlag": "r9_swarmGone"
+          },
+          {
+            "notFlag": "swarm_box"
+          }
+        ]
+      }
+    },
     {
       "text": "Pale, leggy seedlings lean at the cold frame's glass. Plants raised indoors must be toughened before they go out.",
       "if": {

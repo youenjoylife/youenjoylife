@@ -2860,6 +2860,68 @@
         ],
         "use": [
           {
+            "with": "tallow",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "You smear tallow into the blackened cup, twist a strip of rag into it for a wick, and touch a coal from the pot to it. Fat burns. A small, steady, yellow flame, smelling faintly of supper. The cellar shows itself.",
+            "do": [
+              {
+                "take": "tallow"
+              },
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10fair"
+          },
+          {
+            "with": "tallow",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "Fat would burn in that blackened cup; it has before. It needs a flame to start it.",
+            "tag": "r10fair"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "You smear butter into the blackened cup, twist a strip of rag into it for a wick, and touch a coal from the pot to it. Fat burns. A small, steady, yellow flame, smelling faintly of supper. The cellar shows itself.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r10fair"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "Fat would burn in that blackened cup; it has before. It needs a flame to start it.",
+            "tag": "r10fair"
+          },
+          {
             "with": "ember_pot",
             "if": {
               "notFlag": "lanternLit"
@@ -4054,7 +4116,7 @@
         ],
         "stay": [
           {
-            "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do. But you looked at it longer than before.",
+            "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps. You don't. You only let your eyes rest on the bins a moment. But you looked at it longer than before.",
             "do": [
               {
                 "set": [
@@ -4252,7 +4314,16 @@
       }
     },
     "Ten degrees cooler, and it smells like apples remembered.",
-    "Empty bins are a promise. That's what the summer is for."
+    {
+      "text": "Empty bins are a promise. That's what the summer is for.",
+      "if": {
+        "meter": [
+          "food",
+          "<",
+          5
+        ]
+      }
+    }
   ],
   "wake": {
     "any": [

@@ -210,13 +210,14 @@ function verbClass(v) {
   return '';
 }
 /* In the last Act the verbs fade, one by one, the doing ones first. They still work as
-   ghosts if you reach for them. At the circle, only Stay is left. */
+   ghosts if you reach for them. At the circle, only the still verbs are left: Listen, Stay, Release, Ask, Be. */
 const FADE_ORDER = ['make', 'eat', 'close', 'open', 'take', 'use', 'speak', 'soften', 'release', 'listen', 'look'];
 function fadedVerbs() {
   const set = new Set();
   if (!G.S || (G.S.act || 1) < 5) return set;
   FADE_ORDER.slice(0, Math.floor((G.S.counts.stillness || 0) / 4)).forEach((v) => set.add(v));
-  if (G.S.room === 'circle') { FADE_ORDER.forEach((v) => set.add(v)); set.gone = true; }
+  // the circle's own lock needs Listen (the ring) and Release (the light), so those two stay
+  if (G.S.room === 'circle') { FADE_ORDER.forEach((v) => { if (v !== 'listen' && v !== 'release') set.add(v); else set.delete(v); }); set.gone = true; }
   return set;
 }
 function newVerbs() {

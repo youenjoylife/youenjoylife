@@ -921,15 +921,32 @@
       "if": {
         "all": [
           {
-            "flag": "win_hills"
+            "all": [
+              {
+                "flag": "win_hills"
+              },
+              {
+                "notFlag": "r10_smokeFound"
+              },
+              {
+                "not": {
+                  "act": 5
+                }
+              }
+            ]
           },
           {
-            "notFlag": "r10_smokeFound"
-          },
-          {
-            "not": {
-              "act": 5
-            }
+            "all": [
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "act": 3
+              }
+            ]
           }
         ]
       },
@@ -1827,15 +1844,32 @@
       "if": {
         "all": [
           {
-            "flag": "win_hills"
+            "all": [
+              {
+                "flag": "win_hills"
+              },
+              {
+                "notFlag": "r10_smokeFound"
+              },
+              {
+                "not": {
+                  "act": 5
+                }
+              }
+            ]
           },
           {
-            "notFlag": "r10_smokeFound"
-          },
-          {
-            "not": {
-              "act": 5
-            }
+            "all": [
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "act": 3
+              }
+            ]
           }
         ]
       },
@@ -1845,15 +1879,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -1866,15 +1917,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -1925,15 +1993,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -1981,15 +2066,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2039,15 +2141,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2097,15 +2216,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2155,15 +2291,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2213,15 +2366,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2271,15 +2441,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2329,15 +2516,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2387,15 +2591,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2445,15 +2666,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },
@@ -2503,15 +2741,32 @@
             "if": {
               "all": [
                 {
-                  "flag": "win_hills"
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r10_smokeFound"
-                },
-                {
-                  "not": {
-                    "act": 5
-                  }
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
                 }
               ]
             },

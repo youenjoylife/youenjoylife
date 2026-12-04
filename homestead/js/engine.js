@@ -146,13 +146,20 @@ function give(id) {
   const need = item(id).size || 1;
   if (slotsUsed() + need > cfg().inventorySlots) {
     if (typeof gripState === 'function' && gripState('take') === 'ghost' && !G.S.flags.r9_hoardTold) { G.S.flags.r9_hoardTold = true; gripGrasp('take'); } // r9: hoarding grips Take again, once
-  say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. Set something down: choose Take, then tap something you carry. It waits in a pile here.</span>`);
+  say(`<span class="warn">Your arms are full. You'd need ${need} free slot${need > 1 ? 's' : ''} for the ${item(id).name.toLowerCase()}. ${putDownHow()}</span>`);
     return false;
   }
   G.S.inv.push(id);
   say(`<span class="got">+ ${item(id).name}</span>`);
   if (typeof sfx === 'function') sfx('get');
   return true;
+}
+// r11: how to put something down, with the verbs you have now (told whenever your arms are full)
+function putDownHow() {
+  const gone = (v) => typeof gripState === 'function' && gripState(v) === 'gone';
+  const have = (v) => typeof verbsNow === 'function' && verbsNow().some((x) => x.id === v);
+  const how = !gone('take') ? 'choose Take, then tap something you carry' : `choose ${!gone('use') ? 'Use' : 'Ask'} and keep tapping something you carry until it's set down`;
+  return `To set something down, ${how}: it waits in a pile here.${have('release') ? ' Or Release it, and it goes back where it came from.' : ''}`;
 }
 function drop(id) {
   const i = G.S.inv.indexOf(id);
@@ -413,6 +420,7 @@ function learn(id) {
 function advance(n) {
   const S = G.S;
   S.tick = (S.tick || 0) + n; // days pass for things that take time: a pile heating, seedlings hardening
+  if (n >= 1) S.dayPassedAt = S.tick; // r11: a whole day let go on purpose (a wait, a vigil, days of sitting); only this turns a season
   // Presence falls from hoarding: carrying too much as the days go by.
   if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
 }
@@ -432,6 +440,12 @@ function seasonReady(dt = 0) {
   } finally { S.tick = t0; }
   return ok;
 }
+/* r11: a day let go on purpose since the warning (on a day after `afterDay`), and less than a day ago */
+function deliberateDay(afterDay) {
+  const S = G.S, at = S.dayPassedAt;
+  if (at === undefined) return false;
+  return Math.floor(at) > (afterDay === undefined ? -1 : afterDay) && (S.tick || 0) - at < 1;
+}
 function checkSeason() {
   const S = G.S; const idx = phaseIndex();
   if (!seasonReady()) return;
@@ -440,15 +454,15 @@ function checkSeason() {
   if (idx < phases().length - 2) {
     const day = Math.floor(S.tick || 0), due = (S.seasonDue || {})[idx];
     if (due === undefined && S.waitWarned === idx) { /* told on an earlier day, while waiting: let it turn */ }
-    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. With the next day, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
+    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
     else if (day <= due) return;
-    // and it turns on a step where time moves (a walk, a wait), so it never buries what your hands just did
-    if (!G.timeStep) return;
+    // r11: and only when you let a day go on purpose (Wait, a night's vigil, days of sitting): never while you just walk about
+    if (!deliberateDay(due)) return;
   }
   // the year never ends by accident: the first frost is told a day ahead, and comes when you let a day go (or two days on)
   if (idx === phases().length - 2) {
     if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; say('<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to tend, tend it now. When you\'re ready, let a day go by.</span>'); return; }
-    if (!S.flags.frostWait && (S.tick || 0) - S.marks.frostWarn < 2) return;
+    if (!deliberateDay(Math.floor(S.marks.frostWarn))) return; // r11: the frost comes when you let a day go, never on a walk
   }
   S.season = idx + 1; S.marks['season' + S.season] = S.tick; S.lastTurnDay = Math.floor(S.tick || 0); delete S.seasonHold;
   const t = (cfg().phaseText || [])[S.season];
@@ -535,10 +549,28 @@ function innerVerb(verb, h) {
   }
 }
 // the inner verbs on something you carry
-function itemBeing(verb, it) {
+/* r11: asked where it wants to go, a thing you carry answers warmer or colder: heavier here, if something in
+   this place would take it; leaning toward a known path, if the next place would; light and cool otherwise. */
+function itemPull(id) {
+  const it = item(id); const on = it.on || {};
+  const live = (rules, w) => arr(rules || []).some((u) => u && typeof u === 'object' && (!w || u.with === w) && u.do && arr(u.do).length && test(u.if));
+  const wants = (rid) => { const r = G.C.rooms[rid]; return !!r && (r.hotspots || []).some((h) => test(h.if) && (live(on[h.id]) || live((h.actions || {}).use, id))); };
+  if (wants(G.S.room)) return 'here';
+  const e = knownExits().find((x) => G.C.rooms[x.to] && wants(x.to));
+  return e ? plainName(G.C.rooms[e.to].name).replace(/^The /, '').toLowerCase() : '';
+}
+function itemBeing(verb, it, id0) {
   const n = ref(it.name); const k = hashKey(verb + it.name);
+  const id = id0 || Object.keys(G.C.items.items).find((x) => G.C.items.items[x] === it);
+  const pull = verb === 'ask' && id ? itemPull(id) : null;
+  if (pull !== null) {
+    say(pull === 'here' ? `You hold ${n} out and ask it where it wants to go. It grows heavier in your hand, almost warm. Here. Something in this place wants it.`
+      : pull ? `You hold ${n} out and ask it where it wants to go. It leans, just slightly, toward the ${pull}. Warmer that way.`
+        : `You hold ${n} out and ask it where it wants to go. It lies light and cool in your palm. Wherever it belongs, it isn't near here.`);
+    return;
+  }
   const L = {
-    ask: [`You hold ${n} and ask it where it wants to go. It gets a little heavier toward one place. You'll know it when you're there.`, `You ask ${n} what it's for. Something on this land, it seems. Not the bottom of a pack.`],
+    ask: [`You ask ${n} what it's for. Something on this land, it seems. Not the bottom of a pack.`],
     stay: [`You hold ${n} in your open hand a while. You notice its weight, its warmth, the way it was made.`, `You sit with ${n} in your lap. It was made by somebody's hands, for somebody's hands.`],
     listen: [`You hold ${n} to your ear. Your own pulse, and under it, faintly, the place it came from.`],
     soften: [`You loosen your fingers around ${n}. It doesn't fall. It was never going to.`],
@@ -604,7 +636,7 @@ function roomFor(effects) {
   }
   if (need <= 0 || slotsUsed() + need <= cfg().inventorySlots) return true;
   if (typeof gripState === 'function' && gripState('take') === 'ghost' && !G.S.flags.r9_hoardTold) { G.S.flags.r9_hoardTold = true; gripGrasp('take'); } // r9: hoarding grips Take again, once
-  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. Set something down: ${typeof gripState === 'function' && gripState('take') === 'gone' ? 'choose Use, then tap something you carry twice' : 'choose Take, then tap something you carry'}. It waits in a pile here.</span>`);
+  say(`<span class="warn">Your arms are full. You'd need ${need} more free slot${need > 1 ? 's' : ''}. ${putDownHow()}</span>`);
   return false;
 }
 function runAll(rules) {
@@ -1012,7 +1044,7 @@ function stallTick(tn) {
   if (days < 3 * gap && steps < 40 * gap) return;
   ts.n = k; ts.tick = S.tick || 0; ts.steps = S.counts.steps || 0;
   const st = tn.step; let t = '';
-  if (st.where === S.room) t = 'Something here is waiting on you. You feel it the way you feel someone looking.';
+  if (st.where === S.room) t = st.stallHere && arr(st.stallHere).length ? arr(st.stallHere)[(k - 1) % arr(st.stallHere).length] : 'Something here is waiting on you. You feel it the way you feel someone looking.'; // r11: here, the nudge points at the thing
   else if (st.stall && arr(st.stall).length) t = arr(st.stall)[(k - 1) % arr(st.stall).length];
   else if (st.where && G.C.rooms[st.where]) {
     const place = plainName(G.C.rooms[st.where].name).replace(/^The /, '').toLowerCase();
@@ -1134,7 +1166,7 @@ function actItem(id) {
   const verb = G.ui.verb;
   const it = item(id);
   const acts = it.actions || {};
-  if (!(verb === 'use' && G.ui.sel === id)) G.ui.confirmSet = null;
+  if (!(verb === 'use' && G.ui.sel === id) && !(verb === 'ask' && G.ui.confirmSet === id)) G.ui.confirmSet = null;
   if (verb === 'use' && G.ui.sel && G.ui.sel !== id) {
     const a = G.ui.sel;
     G.ui.sel = null;
@@ -1142,7 +1174,7 @@ function actItem(id) {
   } else if (verb === 'use' && G.ui.sel === id) {
     G.ui.sel = null;
     // Eat lives inside Use: a second tap on food eats it; once Take has let go, a second tap sets a thing down
-    if (!fire(acts.use) && !(acts.eat && fire(acts.eat))) {
+    if (!fire(acts.use) && !(acts.eat && fire(acts.eat)) && !makeCarried(id, acts)) {
       if (typeof gripState === 'function' && gripState('take') === 'gone') {
         if (G.ui.confirmSet === id) { G.ui.confirmSet = null; setDown(id); }
         else { G.ui.confirmSet = id; say(`The ${it.name.toLowerCase()} doesn't do anything on its own. <span class="dim">(Use it on something, or Use it on itself once more to set it down here.)</span>`); }
@@ -1165,16 +1197,30 @@ function actItem(id) {
   } else if (verb === 'ask' && useGone() && !acts.ask) {
     // r9 depth: once Use has gone, Ask holds a thing out, and it goes where it's needed (puzzles stay solvable)
     if (G.ui.sel && G.ui.sel !== id) { const a = G.ui.sel; G.ui.sel = null; if (!combine(a, id)) say(refIn(dflt('combine', it.name), 'item', item(a).name)); }
-    else if (G.ui.sel === id) { G.ui.sel = null; if (!fire(acts.use) && !(acts.open && fire(acts.open))) itemBeing(verb, it); }
+    else if (G.ui.sel === id || G.ui.confirmSet === id) {
+      G.ui.sel = null;
+      if (!fire(acts.use) && !(acts.open && fire(acts.open)) && !makeCarried(id, acts)) {
+        // r11: with Take and Use both gone, Ask is how a thing gets set down: one more ask and it waits in a pile here
+        if (gripState('take') === 'gone' && G.ui.confirmSet === id) { G.ui.confirmSet = null; setDown(id); }
+        else { itemBeing(verb, it, id); if (gripState('take') === 'gone') { G.ui.confirmSet = id; say('<span class="dim">(Ask it once more to set it down here.)</span>'); } }
+      }
+    }
     else { G.ui.sel = id; say(`You hold the ${it.name.toLowerCase()} out, open-handed. <span class="dim">Ask something, and it goes where it's needed.</span>`); }
   } else if (verb === 'release') {
     if (!fire(acts.release)) releaseItem(id);
   } else if (!fire(acts[verb])) {
     if (verb === 'ask' && typeof gripState === 'function' && gripState('open') === 'gone' && fire(acts.open)) { /* Ask carries Open */ }
-    else if (['ask', 'stay', 'listen', 'soften', 'be'].includes(verb)) itemBeing(verb, it);
+    else if (['ask', 'stay', 'listen', 'soften', 'be'].includes(verb)) itemBeing(verb, it, id);
     else say(dflt(verb, it.name));
   }
   finish();
+}
+// r11: once Make has gone, the work it did on a thing you carry (a recipe, its own make) is still done: by Use on itself, or Ask
+function makeCarried(id, acts) {
+  if (typeof gripState !== 'function' || gripState('make') !== 'gone') return false;
+  if (acts.make && fire(acts.make)) return true;
+  if (!(G.C.items.recipes || []).some((r) => r.needs.includes(id))) return false;
+  return make(id);
 }
 function useGone() { return typeof gripState === 'function' && gripState('use') === 'gone'; }
 function combine(a, b) {
@@ -1207,7 +1253,8 @@ function puzzleNudge() {
   const begun = steps.some((x) => test(x.done)); const cur = steps.find((x) => !test(x.done));
   const tiers = [];
   if (!begun) tiers.push(fp.nudge[0]); // the riddle is for the start; once you're in it, talk about where you are
-  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where]) { const rn = plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase(); const h = pzHint(fp, fp.where); tiers.push('"Go to the ' + rn + '.' + (h ? ' ' + fill(h) : '') + '"'); }
+  // r11: "where" is said in their own words, never as the scene's own description, and not once you're already in it
+  if (fp.where && fp.where !== G.S.room && G.C.rooms[fp.where] && !(begun && cur && cur.nudge)) { const rn = plainName(G.C.rooms[fp.where].name).replace(/^The /, '').toLowerCase(); tiers.push('"Whatever it is, it\'s waiting at the ' + rn + '."'); }
   if (cur && cur.nudge) tiers.push(cur.nudge); else if (!begun && fp.nudge[1]) tiers.push(fp.nudge[1]);
   const said = ((G.S.pzSaid = G.S.pzSaid || {})[fp.id] = G.S.pzSaid[fp.id] || []);
   const next = tiers.find((t) => !said.includes(t));

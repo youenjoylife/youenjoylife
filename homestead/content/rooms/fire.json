@@ -765,6 +765,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                }
+              ]
+            },
+            "text": "In the ashes, the nest of dry grass with thistle down at its heart still sits where someone left it, as if for you.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -823,6 +837,48 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "do": [
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "set": "r11_thistle"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "has": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You have a tinder bundle already. The thistle nest can stay where it is, for whoever needs it next.",
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "all": [
@@ -1360,6 +1416,48 @@
           ]
         },
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "do": [
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "set": "r11_thistle"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "has": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You have a tinder bundle already. The thistle nest can stay where it is, for whoever needs it next.",
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "all": [
@@ -1947,10 +2045,96 @@
         "ask": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "do": [
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "set": "r11_thistle"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "has": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You have a tinder bundle already. The thistle nest can stay where it is, for whoever needs it next.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
               "flag": "ringKilled"
             },
             "text": "You ask the ring. Dirt and cold ash, and nothing under it. It's dead until someone makes fire here again.",
             "tag": "r10fair"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "do": [
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "set": "r11_thistle"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "has": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You have a tinder bundle already. The thistle nest can stay where it is, for whoever needs it next.",
+            "tag": "r11breaks"
           }
         ]
       },
@@ -1960,6 +2144,9 @@
       ],
       "_verbs_r10fair": [
         "ask"
+      ],
+      "_verbs_r11breaks": [
+        "take"
       ]
     },
     {
@@ -2830,7 +3017,14 @@
     {
       "text": "No matches anywhere. Just a ring of stones, a board and a stick.",
       "if": {
-        "notFlag": "fireMade"
+        "all": [
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "notFlag": "stoveLit"
+          }
+        ]
       }
     },
     {

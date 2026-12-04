@@ -2284,7 +2284,7 @@
           }
         ]
       },
-      "text": "<span class=\"phase\">Something has slowed down.</span> Not the work. You. At night you can hear the pile hum from the kitchen.",
+      "text": "<span class=\"phase\">Something has slowed down.</span> Not the work. You. At night you can hear {when hotPile}the pile hum{/when}{unless hotPile}the barn breathing{/unless} from the kitchen.",
       "do": [
         {
           "act": 3
@@ -5722,6 +5722,9 @@
                       },
                       {
                         "evo": 1
+                      },
+                      {
+                        "clock": 2
                       }
                     ]
                   }
@@ -5737,6 +5740,9 @@
                         "meter": {
                           "food": -1
                         }
+                      },
+                      {
+                        "clock": 2
                       }
                     ]
                   }
@@ -5752,6 +5758,9 @@
                         "meter": {
                           "food": -1
                         }
+                      },
+                      {
+                        "clock": 2
                       }
                     ]
                   }
@@ -8893,7 +8902,15 @@
             "\"All that ditch water is going somewhere. Does it know the way better than you?\"",
             "\"Sit by the ditch a while, and listen past it. Watch what it carries off.\""
           ],
-          "where": "river"
+          "where": "river",
+          "stall": [
+            "Bigu trots off along the ditch bank, downhill, after a leaf riding the water into the willows. At the edge of sight she stops and looks back, as if you were slow.",
+            "A leaf goes by on the ditch, turns once, and rides away downhill into the willows, toward a hush of bigger water."
+          ],
+          "stallHere": [
+            "Bigu pads along the mud and sits down beside the tracks at the water's edge, very still, the way you'd sit to wait for someone.",
+            "At the water's edge, the tracks: many mornings of them, coming down to drink. Whoever made them took their time."
+          ]
         },
         {
           "t": "At the water's edge, one flat stone sits too neatly.",
@@ -9046,7 +9063,7 @@
           ],
           "where": "kitchen",
           "stall": [
-            "A cold draft finds you in the kitchen, pouring down out of the empty firebox. The first real cold isn't far.",
+            "A cold draft finds you in the kitchen, sliding down the stovepipe in the night. The first real cold isn't far.",
             "Bigu sits in front of the cookstove and stares at it, the way she stares at a door she wants opened."
           ],
           "lead": true
@@ -9160,7 +9177,7 @@
           "where": "build"
         },
         {
-          "t": "\"Amiya won't go past the bins. Something sits back there, very still.\"",
+          "t": "{unless r9_coatSeen}\"Amiya won't go past the bins. Something sits back there, very still.\"{/unless}{when r9_coatSeen}The coat was only a coat. Behind it the cellar goes on into the hill, where no light reaches.{/when}",
           "show": {
             "any": [
               {
@@ -16398,9 +16415,26 @@
       "id": "window",
       "order": 3,
       "title": "Breath on Glass",
-      "line": "A lantern on the gatepost, fogged from the inside.",
+      "line": "{unless win_drawn}A lantern on the gatepost, fogged from the inside.{/unless}{when win_drawn}The lantern's drawing had smoke behind the second hill. Lately the light over the hills looks different.{/when}",
       "opens": {
-        "seen": "gate"
+        "all": [
+          {
+            "seen": "gate"
+          },
+          {
+            "all": [
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "act": 3
+              }
+            ]
+          }
+        ]
       },
       "done": {
         "flag": "win_hills"

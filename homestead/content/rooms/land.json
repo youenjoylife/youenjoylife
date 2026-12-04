@@ -2760,6 +2760,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "The old stack, gray and end-cracked, with your pale green pine piled on top of it. Where they touch, the old wood is going dark: your sap and damp, soaking down into wood that took a year to dry.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "wood_knock"
                 },
                 {
@@ -2841,9 +2855,37 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
               "has": "dry_wood"
             },
-            "text": "Your arms are full already."
+            "text": "You've an armload of dry wood already; one is plenty for now."
           },
           {
             "text": "An armload. The pieces knock with a clean, hollow ring.",
@@ -2855,6 +2897,34 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "flag": "woodStacked"
@@ -2907,6 +2977,37 @@
         ],
         "use": [
           {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You knock a piece from the old stack's top row, where your green pine sits on it. It thuds now, like yours. Your wet wood has wetted it.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "wood_quarters",
+            "if": {
+              "notFlag": "wood_stacked"
+            },
+            "text": "You stack your split pine right on top of the old gray stack, bark up. It fits, more or less.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "set": "r11_woodOnOld"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
             "if": {
               "all": [
                 {
@@ -2950,28 +3051,23 @@
             },
             "text": "You lay a wet round against the old stack. It sits there heavy and cold, sap beading at the cut ends, the bark tight all the way round it like a lid.",
             "tag": "chains_e"
-          },
-          {
-            "with": "wood_quarters",
-            "text": "Not on the old stack: that's dry, and yours would wet it. Beside it, on the empty rails. You lay them bark up, cut ends to the wind, a row off the ground in the sun.",
-            "do": [
-              {
-                "take": "wood_quarters"
-              },
-              {
-                "set": "wood_stacked"
-              },
-              {
-                "mark": "wood_at"
-              },
-              {
-                "clock": 0.5
-              }
-            ],
-            "tag": "chains_e"
           }
         ],
         "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You knock a piece from the old stack's top row. It thuds now, like yours. Your wet wood has wetted it.",
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "all": [
@@ -3000,11 +3096,106 @@
             "text": "Quiet. Wood keeps its own counsel until it's struck.",
             "tag": "chains_e"
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r11breaks"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r11breaks"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r11breaks"
+          }
         ]
       },
       "_verbs_chains_e": [
         "use",
         "listen"
+      ],
+      "_verbs_r11breaks": [
+        "open",
+        "ask",
+        "soften"
       ]
     },
     {
@@ -3985,14 +4176,17 @@
                   "notFlag": "smoke_fixed"
                 },
                 {
+                  "notFlag": "smoke_nest"
+                },
+                {
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_nest"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
+            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. From inside, thin and constant: peeping. Swifts. Nesting in your chimney.",
             "do": [
               {
                 "set": "smoke_nest"
@@ -4001,16 +4195,16 @@
                 "focus": "smoke"
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4019,107 +4213,12 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "Swifts drop in and out of the chimney cap. Under it, a thin, constant peeping, hungry.",
-            "tag": "r9depth"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_back"
-                },
-                {
-                  "notFlag": [
-                    "smoke_fixed",
-                    "smoke_wait"
-                  ]
-                }
-              ]
-            },
-            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
-            "do": [
-              {
-                "set": "smoke_nest"
-              },
-              {
-                "focus": "smoke"
-              },
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
+            "text": "Swifts drop in and out of the chimney cap like thrown gloves. Under it, a thin, constant peeping: half-grown, by the sound, and hungry. Your flue is their nursery.",
+            "tag": "r11breaks"
           },
           {
             "if": {
@@ -4128,12 +4227,29 @@
                   "flag": "smoke_wait"
                 },
                 {
+                  "notFlag": "smoke_flown"
+                },
+                {
                   "notFlag": "smoke_fixed"
                 }
               ]
             },
             "text": "Swifts pour out of the chimney at dusk, like smoke going the right way.",
-            "tag": "chains_a"
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "No birds over the chimney now. It stands quiet against the sky. Inside, the pipe will be cold: a cold flue won't pull until something warms it from the stove.",
+            "tag": "r11breaks"
           },
           {
             "text": "A small cob house, the color of the hillside, under a shaggy living roof."
@@ -4145,10 +4261,10 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4157,21 +4273,52 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
             "text": "Not with that. The nest is down the flue, out of reach of anything you're holding.",
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave and look down the flue. A nest of swifts wedged in the pipe, and four gaping mouths.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4180,11 +4327,11 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. The flue is clear now, and cold.",
             "do": [
               {
                 "set": [
@@ -4202,7 +4349,38 @@
                 }
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You said you'd let them be, and they're nearly grown.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Nothing up there now. The chimney's clear; it's the cold in the pipe that's left.",
+            "tag": "r11breaks"
           },
           {
             "with": "wood_quarters",
@@ -4227,103 +4405,6 @@
               }
             ],
             "tag": "chains_d"
-          },
-          {
-            "with": "*",
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
           }
         ],
         "open": [
@@ -4331,10 +4412,41 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave and look down the flue. A nest of swifts wedged in the pipe, and four gaping mouths.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4343,11 +4455,11 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. The flue is clear now, and cold.",
             "do": [
               {
                 "set": [
@@ -4365,127 +4477,38 @@
                 }
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_wait"
                 },
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
+            "text": "You said you'd let them be, and they're nearly grown.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "flag": "smoke_flown"
                 },
                 {
-                  "notFlag": "smoke_nest"
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
-            "tag": "chains_a"
+            "text": "Nothing up there now. The chimney's clear; it's the cold in the pipe that's left.",
+            "tag": "r11breaks"
           }
         ],
         "make": [
@@ -4493,10 +4516,41 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave and look down the flue. A nest of swifts wedged in the pipe, and four gaping mouths.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4505,11 +4559,11 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. The flue is clear now, and cold.",
             "do": [
               {
                 "set": [
@@ -4527,127 +4581,38 @@
                 }
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_wait"
                 },
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
+            "text": "You said you'd let them be, and they're nearly grown.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "flag": "smoke_flown"
                 },
                 {
-                  "notFlag": "smoke_nest"
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
-            "tag": "chains_a"
+            "text": "Nothing up there now. The chimney's clear; it's the cold in the pipe that's left.",
+            "tag": "r11breaks"
           }
         ],
         "take": [
@@ -4655,10 +4620,41 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave and look down the flue. A nest of swifts wedged in the pipe, and four gaping mouths.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4667,11 +4663,11 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. The flue is clear now, and cold.",
             "do": [
               {
                 "set": [
@@ -4689,127 +4685,38 @@
                 }
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_wait"
                 },
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
+            "text": "You said you'd let them be, and they're nearly grown.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "flag": "smoke_flown"
                 },
                 {
-                  "notFlag": "smoke_nest"
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
-            "tag": "chains_a"
+            "text": "Nothing up there now. The chimney's clear; it's the cold in the pipe that's left.",
+            "tag": "r11breaks"
           }
         ],
         "speak": [
@@ -4817,10 +4724,10 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -4829,132 +4736,26 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
             "text": "You call up the chimney. The peeping stops all at once, and waits for you to go away.",
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_flown"
                 },
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "notFlag": "smoke_nest"
-                }
-              ]
-            },
-            "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
-            "tag": "chains_a"
+            "text": "You call up the chimney. Your voice comes back hollow and cold.",
+            "tag": "r11breaks"
           }
         ],
         "listen": [
@@ -4962,39 +4763,19 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
-                },
-                {
                   "flag": "smoke_back"
                 },
                 {
                   "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
-                },
-                {
-                  "notFlag": "smoke_moved"
-                }
-              ]
-            },
-            "text": "Peeping, constant, hungry. Then the parents come in like thrown stones, and it stops.",
-            "tag": "r9depth"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_back"
-                },
-                {
-                  "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
                 },
                 {
                   "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
@@ -5004,127 +4785,61 @@
                 "set": "r8_heardSwifts"
               }
             ],
-            "tag": "r8grip"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
+                {
+                  "flag": "smoke_back"
+                },
                 {
                   "flag": "smoke_nest"
                 },
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
+            "text": "Peeping, constant, hungry. Then the parents come in like thrown stones, and it stops.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
+                  "flag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_nest"
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
                 }
               ]
             },
-            "text": "Up on the chimney cap, small dark birds. Look at the chimney first.",
-            "tag": "chains_a"
+            "text": "Bigger voices in the chimney now. They'll be flying soon.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Nothing in the chimney now but the wind across its mouth.",
+            "tag": "r11breaks"
           }
         ],
         "stay": [
@@ -5140,10 +4855,13 @@
                       "notFlag": "smoke_fixed"
                     },
                     {
+                      "notFlag": "smoke_nest"
+                    },
+                    {
                       "notFlag": "smoke_wait"
                     },
                     {
-                      "notFlag": "smoke_nest"
+                      "notFlag": "smoke_flown"
                     }
                   ]
                 },
@@ -5159,7 +4877,7 @@
                 }
               ]
             },
-            "text": "You wait by the wall and watch the chimney. Small dark birds circle it, and one folds its wings and drops straight down the flue. From inside, a thin peeping starts up. Swifts. Nesting in your chimney.",
+            "text": "You sit on the chopping block and watch the chimney until dusk. Small dark birds circle it, closer and closer, and then they pour into the flue like smoke going backward. Swifts, nesting in your chimney. Half-grown, by the noise of them.",
             "do": [
               {
                 "set": "smoke_nest"
@@ -5168,16 +4886,39 @@
                 "focus": "smoke"
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You watch the chimney a while. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue, where you can't see. You'd have to hear it, or warm it.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -5186,7 +4927,7 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
@@ -5208,84 +4949,46 @@
                   "text": "You let the swifts finish growing up in your chimney.",
                   "thread": "swifts"
                 }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "swifts"
+                ]
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_wait"
                 },
                 {
-                  "notFlag": [
-                    "smoke_warm",
-                    "r8_heardSwifts"
-                  ]
+                  "notFlag": "smoke_flown"
                 },
                 {
                   "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
                 }
               ]
             },
-            "text": "You watch the chimney a while. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue, and you haven't heard it yet.",
-            "tag": "r8grip"
+            "text": "You watch them come and go. They're growing. It won't be long.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
-                },
-                {
-                  "any": [
-                    {
-                      "flag": "smoke_warm"
-                    },
-                    {
-                      "flag": "r8_heardSwifts"
-                    }
-                  ]
+                  "flag": "smoke_flown"
                 },
                 {
                   "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
                 }
               ]
             },
-            "text": "You sit on the chopping block and watch the chimney until dusk. Small dark birds circle it, closer and closer, and then they pour into the flue like smoke going backward. Swifts, nesting in your chimney. There's nothing to fix. Suppers at the fire circle, then, until they fly.",
-            "do": [
-              {
-                "set": "smoke_nest"
-              },
-              {
-                "focus": "smoke"
-              },
-              {
-                "set": "smoke_wait"
-              },
-              {
-                "mark": "smoke_waitAt"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You let the swifts finish growing up in your chimney.",
-                  "thread": "swifts"
-                }
-              }
-            ],
-            "tag": "r8grip"
+            "text": "You sit by the quiet chimney. Nothing to wait for up there now. The cold is in the pipe.",
+            "tag": "r11breaks"
           }
         ],
         "release": [
@@ -5301,10 +5004,13 @@
                       "notFlag": "smoke_fixed"
                     },
                     {
+                      "notFlag": "smoke_nest"
+                    },
+                    {
                       "notFlag": "smoke_wait"
                     },
                     {
-                      "notFlag": "smoke_nest"
+                      "notFlag": "smoke_flown"
                     }
                   ]
                 },
@@ -5320,7 +5026,7 @@
                 }
               ]
             },
-            "text": "You wait by the wall and watch the chimney. Small dark birds circle it, and one folds its wings and drops straight down the flue. From inside, a thin peeping starts up. Swifts. Nesting in your chimney.",
+            "text": "You let go of needing the stove today, and only watch the chimney. Small dark birds circle it, and pour into it at dusk. Swifts, nesting in your flue.",
             "do": [
               {
                 "set": "smoke_nest"
@@ -5329,29 +5035,52 @@
                 "focus": "smoke"
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You let the chimney be. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
                 {
                   "flag": "smoke_nest"
                 },
                 {
-                  "flag": "smoke_back"
-                },
-                {
                   "notFlag": "smoke_fixed"
                 },
                 {
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "text": "You let them have it. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
             "do": [
               {
                 "set": "smoke_wait"
@@ -5369,84 +5098,46 @@
                   "text": "You let the swifts finish growing up in your chimney.",
                   "thread": "swifts"
                 }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "swifts"
+                ]
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_wait"
                 },
                 {
-                  "notFlag": [
-                    "smoke_warm",
-                    "r8_heardSwifts"
-                  ]
+                  "notFlag": "smoke_flown"
                 },
                 {
                   "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
                 }
               ]
             },
-            "text": "You watch the chimney a while. Smoke seeps out at the top, thin and sulky. Whatever's wrong is inside the flue, and you haven't heard it yet.",
-            "tag": "r8grip"
+            "text": "You let them grow.",
+            "tag": "r11breaks"
           },
           {
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
-                },
-                {
-                  "any": [
-                    {
-                      "flag": "smoke_warm"
-                    },
-                    {
-                      "flag": "r8_heardSwifts"
-                    }
-                  ]
+                  "flag": "smoke_flown"
                 },
                 {
                   "notFlag": "smoke_fixed"
-                },
-                {
-                  "notFlag": "smoke_wait"
                 }
               ]
             },
-            "text": "You sit on the chopping block and watch the chimney until dusk. Small dark birds circle it, closer and closer, and then they pour into the flue like smoke going backward. Swifts, nesting in your chimney. There's nothing to fix. Suppers at the fire circle, then, until they fly.",
-            "do": [
-              {
-                "set": "smoke_nest"
-              },
-              {
-                "focus": "smoke"
-              },
-              {
-                "set": "smoke_wait"
-              },
-              {
-                "mark": "smoke_waitAt"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You let the swifts finish growing up in your chimney.",
-                  "thread": "swifts"
-                }
-              }
-            ],
-            "tag": "r8grip"
+            "text": "You let the swifts go wherever swifts go. The chimney stands empty and cold.",
+            "tag": "r11breaks"
           }
         ],
         "soften": [
@@ -5454,10 +5145,41 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
+                  "flag": "smoke_back"
                 },
                 {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You stop glaring at the chimney and just look at it. Small dark birds circle it, and one drops straight down the flue. From inside, a thin peeping. Swifts.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
                 },
                 {
                   "notFlag": "smoke_fixed"
@@ -5466,11 +5188,11 @@
                   "notFlag": "smoke_wait"
                 },
                 {
-                  "notFlag": "smoke_moved"
+                  "notFlag": "smoke_flown"
                 }
               ]
             },
-            "text": "You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "text": "You stop seeing a blocked flue and see a nursery. You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
             "do": [
               {
                 "set": "smoke_wait"
@@ -5488,9 +5210,158 @@
                   "text": "You let the swifts finish growing up in your chimney.",
                   "thread": "swifts"
                 }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "swifts"
+                ]
               }
             ],
-            "tag": "r9depth"
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "They're fine, and so are you, cooking outside a while longer.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You stop wishing the swifts back. The chimney is just a chimney again, cold, waiting for a flame.",
+            "tag": "r11breaks"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You ask the chimney what's wrong. A small dark bird folds its wings and drops into it like a dropped glove, and from inside comes a thin, hungry peeping. Swifts.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "You ask them, in your way, how long. A parent swift drops past your head into the flue with its beak full. As long as it takes. You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "do": [
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              },
+              {
+                "letgo": [
+                  "make",
+                  "swifts"
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Not yet, says the peeping. Not yet.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "The chimney has nothing to say now. Whatever it needs, it needs from inside, at the stove: something to warm a cold pipe.",
+            "tag": "r11breaks"
           }
         ]
       },
@@ -5507,6 +5378,9 @@
       ],
       "_verbs_r9depth": [
         "soften"
+      ],
+      "_verbs_r11breaks": [
+        "ask"
       ]
     },
     {
@@ -6069,6 +5943,13 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "flag": "crowsHere"
+            },
+            "text": "You ask the white-feathered crow what it wants. It looks at the far row of sunflowers, then back at you, head tilted: asking you the same thing.",
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "flag": "crowsHere"
@@ -10752,6 +10633,313 @@
         "make",
         "close"
       ]
+    },
+    {
+      "id": "r11_rails",
+      "name": "Empty Rails",
+      "rect": [
+        70,
+        600,
+        250,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "wood_split"
+          },
+          {
+            "notFlag": "wood_stacked"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Two rails on blocks beside the old stack, empty, a hand's height off the ground. The wind comes through here, and the sun."
+          }
+        ],
+        "use": [
+          {
+            "with": "wood_quarters",
+            "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "The rails are for wood that has to dry."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand by the empty rails. The wind comes through, and the sun. Whatever sits here will dry."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": "wood_quarters"
+            },
+            "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Empty rails, waiting for wood that has to dry."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": "wood_quarters"
+            },
+            "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Empty rails, waiting for wood that has to dry."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": "wood_quarters"
+            },
+            "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Empty rails, waiting for wood that has to dry."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_woodOnOld"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                }
+              ]
+            },
+            "text": "You lift your green pine back off the old stack, split by split, and lay it on the empty rails beside it instead: bark up, cut ends to the wind. The old stack's top row is dark with your sap. It'll dry again.",
+            "do": [
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "if": {
+              "has": "wood_quarters"
+            },
+            "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
+            "do": [
+              {
+                "take": "wood_quarters"
+              },
+              {
+                "unset": "r11_woodOnOld"
+              },
+              {
+                "set": "wood_stacked"
+              },
+              {
+                "mark": "wood_at"
+              },
+              {
+                "clock": 0.5
+              }
+            ]
+          },
+          {
+            "text": "Empty rails, waiting for wood that has to dry."
+          }
+        ]
+      },
+      "tag": "r11breaks"
     }
   ],
   "exits": [

@@ -1852,6 +1852,13 @@
         "look": [
           {
             "if": {
+              "flag": "sk_krautOff"
+            },
+            "text": "Gone over. Gray fur to the rim, and a smell that follows you up the ladder. The shreds floated, and nothing held them under. It goes to the pile; the pile will know what to do with it.",
+            "tag": "r12stakes"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "all": [
@@ -2425,6 +2432,13 @@
           }
         ],
         "listen": [
+          {
+            "if": {
+              "flag": "sk_krautOff"
+            },
+            "text": "Silent. Whatever lived in there has stopped fizzing.",
+            "tag": "r12stakes"
+          },
           {
             "text": "You put your ear to the crock. A faint, steady fizz, and now and then a gulp of gas finding its way out. It's alive in there.",
             "tag": "r8grip"

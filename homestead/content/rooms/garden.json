@@ -4984,6 +4984,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "sk_squashFrost"
+                },
+                {
+                  "notFlag": "squashIn"
+                }
+              ]
+            },
+            "text": "Black vines, and squash gone glassy where the frost found them. The wooden label still says it: ALL IN BEFORE THE KILLING FROST.",
+            "tag": "r12stakes"
+          },
+          {
+            "if": {
               "phaseIs": [
                 "Late Spring",
                 "Early Summer"
@@ -5038,6 +5052,28 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sk_squashFrost"
+                },
+                {
+                  "notFlag": "squashIn"
+                }
+              ]
+            },
+            "text": "The vines are black and slumped. The squash still on them have gone glassy and soft wherever the frost touched, like something left too long in a dream. You cut them anyway, for the goats and the pile. They won't keep.",
+            "do": [
+              {
+                "set": "squashIn"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r12stakes"
+          },
           {
             "if": {
               "all": [

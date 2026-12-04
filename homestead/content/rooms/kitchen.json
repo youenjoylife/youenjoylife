@@ -10286,6 +10286,25 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "flag": "r12_fHouse"
+                }
+              ]
+            },
+            "text": "A long table scarred by years of bread and talk. Four chairs. Three are worn pale where someone sat every day. The fourth is new wood, never sat in, pulled out a little and turned to face the door, the way you'd leave a chair for someone you were expecting.",
+            "do": [
+              {
+                "set": "r12_chair"
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 5
                 },
                 {
@@ -14290,7 +14309,49 @@
   "onLeave": [],
   "hint": [
     {
-      "text": "Embers alone sulk in a cold firebox. Out by the pond, two woodpiles: one gray and split, one still weeping sap.",
+      "tag": "r12opening",
+      "text": "A cold stove. A tin matchbox on the shelf. Through the back wall, faintly, the goats shifting in their straw.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "flag": "r12_fBeasts"
+          },
+          {
+            "notFlag": "readMatches"
+          },
+          {
+            "notHas": "ember_pot"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "tag": "r12opening",
+      "text": "A cold stove. A tin matchbox on the shelf. Through the deep window, across the pond, a ring of stones.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "flag": "r12_fLand"
+          },
+          {
+            "notFlag": "readMatches"
+          },
+          {
+            "notHas": "ember_pot"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "text": "The firebox is bare iron and old ash. Out by the pond, two woodpiles: one gray and split, one still weeping sap.",
       "if": {
         "all": [
           {
@@ -14308,7 +14369,7 @@
       "urgent": 1
     },
     {
-      "text": "Embers and dry wood. The stove is waiting.",
+      "text": "The firebox door hangs open on cold ash.",
       "if": {
         "all": [
           {
@@ -14323,7 +14384,7 @@
       "urgent": 1
     },
     {
-      "text": "A cold stove. A matchbox on the shelf, empty except for a note.",
+      "text": "A cold stove. A tin matchbox on the shelf.",
       "if": {
         "notFlag": "stoveLit"
       },

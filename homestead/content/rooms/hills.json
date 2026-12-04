@@ -3702,6 +3702,24 @@
   ],
   "hint": [
     {
+      "tag": "r12opening",
+      "text": "Goat hair on the yucca all the way up. Dry grass rattles everywhere. Down at the creek bend, the wind pulls something pale off last year's brown heads and carries it off like smoke.",
+      "if": {
+        "all": [
+          {
+            "flag": "r12_fBeasts"
+          },
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "notHas": "tinder_bundle"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
       "tag": "r11grammar",
       "text": "Among the rocks above the spring, a low hum that doesn't stop.",
       "if": {

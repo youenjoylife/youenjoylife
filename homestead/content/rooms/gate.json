@@ -1,7 +1,7 @@
 {
   "id": "gate",
   "name": "The Gate and Dirt Road",
-  "first": "The cairns end at a five-bar gate, chained and padlocked. Beyond, a barn and a sod-roofed house wait in the sun. A note on one post, a rusty bucket upturned on the other.",
+  "first": "The last cairn stands at a five-bar gate, chained and padlocked. Beyond it, a barn and a sod-roofed house, no lamp in any window. A note nailed to one post. A rusty bucket upturned on the other.",
   "desc": [
     {
       "if": {
@@ -1077,6 +1077,88 @@
         }
       ],
       "tag": "r10acts"
+    },
+    {
+      "path": "M1150 590 q-10 14 0 28 q10 14 0 28",
+      "stroke": "#5a5048",
+      "width": 7,
+      "fill": "none",
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "tag": "r12opening"
+    },
+    {
+      "path": "M1166 588 q-10 14 0 28 q10 14 0 28",
+      "stroke": "#6a6058",
+      "width": 7,
+      "fill": "none",
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "tag": "r12opening"
+    },
+    {
+      "path": "M1145 622 q13 -22 26 0",
+      "stroke": "#7a6a48",
+      "width": 6,
+      "fill": "none",
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "tag": "r12opening"
+    },
+    {
+      "rect": [
+        1140,
+        620,
+        36,
+        30
+      ],
+      "fill": "#8a7a40",
+      "r": 4,
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "tag": "r12opening"
+    },
+    {
+      "circle": [
+        1158,
+        624,
+        3.4
+      ],
+      "fill": "#3a3020",
+      "if": {
+        "all": [
+          {
+            "notFlag": "unlocked"
+          },
+          {
+            "notFlag": "r12_lockTurned"
+          }
+        ]
+      },
+      "tag": "r12opening"
+    },
+    {
+      "circle": [
+        1158,
+        646,
+        3.4
+      ],
+      "fill": "#3a3020",
+      "if": {
+        "all": [
+          {
+            "notFlag": "unlocked"
+          },
+          {
+            "flag": "r12_lockTurned"
+          }
+        ]
+      },
+      "tag": "r12opening"
     }
   ],
   "hotspots": [
@@ -1094,6 +1176,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "gateOpen"
+                }
+              ]
+            },
+            "text": "Weathered pine, five bars, an old sag. The chain is wound round the latch post and padlocked on the yard side.",
+            "tag": "r12opening"
+          },
+          {
+            "if": {
               "flag": "gateOpen"
             },
             "text": "The gate hangs open. The way up is clear."
@@ -1109,6 +1205,130 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "count": [
+                        "r12_keyTries",
+                        "<",
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. You stop before anything snaps: an old key breaks before an old lock gives.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "count": [
+                        "r12_keyTries",
+                        "<",
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it's been there a long time.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "It grates to a stop again. You crouch and look up at the padlock: its keyhole faces straight up at the sky, rimmed with dried mud. Every rain for years has gone in there, and stayed, and dried.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              },
+              {
+                "set": "r12_lockSeen"
+              }
+            ],
+            "tag": "r12opening"
+          },
           {
             "if": {
               "flag": "gateOpen"
@@ -1202,6 +1422,124 @@
           }
         ],
         "use": [
+          {
+            "with": "key",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "count": [
+                    "r12_keyTries",
+                    "<",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. You stop before anything snaps: an old key breaks before an old lock gives.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "with": "key",
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "count": [
+                    "r12_keyTries",
+                    "<",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it's been there a long time.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "with": "key",
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "It grates to a stop again. You crouch and look up at the padlock: its keyhole faces straight up at the sky, rimmed with dried mud. Every rain for years has gone in there, and stayed, and dried.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              },
+              {
+                "set": "r12_lockSeen"
+              }
+            ],
+            "with": "key",
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "That won't open a padlock.",
+            "tag": "r12opening"
+          },
           {
             "with": "*",
             "if": {
@@ -4657,6 +4995,349 @@
         "make",
         "close"
       ]
+    },
+    {
+      "id": "r12_padlock",
+      "name": "Padlock and Chain",
+      "rect": [
+        1108,
+        560,
+        100,
+        96
+      ],
+      "if": {
+        "notFlag": "unlocked"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r12_lockClear"
+            },
+            "text": "The padlock hangs keyhole-down now, its brass rubbed clean where you knocked it. Under it in the dirt, a small dry cone of silt."
+          },
+          {
+            "if": {
+              "flag": "r12_lockTurned"
+            },
+            "text": "Keyhole-down now. A few grains have trickled out of it and stopped. It's packed tight in there."
+          },
+          {
+            "text": "A brass padlock gone green, on a chain wound three times round the latch post. It hangs on the far side of the bars, the yard side: whoever snapped it shut was standing in there, not out here on the road. Its keyhole is tipped straight up at the sky, rimmed with a crust of dried mud.",
+            "do": [
+              {
+                "set": "r12_lockSeen"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "r12_lockClear"
+            },
+            "text": "It's as clean as it's going to get."
+          },
+          {
+            "if": {
+              "flag": "r12_lockTurned"
+            },
+            "text": "You lift it on its chain and knock it against the post, once, twice, three times. Dry silt runs out of the keyhole in a thin stream, like an hourglass, and stops. You can see daylight through the keyway.",
+            "do": [
+              {
+                "set": "r12_lockClear"
+              }
+            ]
+          },
+          {
+            "text": "It won't come off the chain, but it turns on it. You turn it keyhole-down. A few grains of dry silt trickle out, and stop.",
+            "do": [
+              {
+                "set": [
+                  "r12_lockTurned",
+                  "r12_lockSeen"
+                ]
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "count": [
+                        "r12_keyTries",
+                        "<",
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. You stop before anything snaps: an old key breaks before an old lock gives.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "count": [
+                        "r12_keyTries",
+                        "<",
+                        2
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it's been there a long time.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "unlocked"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "It grates to a stop again. You crouch and look up at the padlock: its keyhole faces straight up at the sky, rimmed with dried mud. Every rain for years has gone in there, and stayed, and dried.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              },
+              {
+                "set": "r12_lockSeen"
+              }
+            ]
+          },
+          {
+            "if": {
+              "notFlag": "r12_lockClear"
+            },
+            "text": "It's locked. The keyhole is crusted with dried mud anyway."
+          },
+          {
+            "text": "It's locked, and the keyhole is clear now."
+          }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You turn the bucket right way up and bang it on the post. A cake of old dried silt drops out of the bottom, years of rain gone to dust, and in it, rusted to the same color: an iron key.",
+            "do": [
+              {
+                "set": [
+                  "r9_silt",
+                  "tookKey"
+                ]
+              },
+              {
+                "give": "key"
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "r12_lockClear"
+            },
+            "text": "It's as clean as it's going to get."
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "r12_lockTurned"
+            },
+            "text": "You rap the padlock with the bucket's rim, keyhole-down, once, twice, three times. Dry silt runs out of the keyhole in a thin stream, like an hourglass, and stops. You can see daylight through the keyway.",
+            "do": [
+              {
+                "set": "r12_lockClear"
+              }
+            ]
+          },
+          {
+            "with": "bucket",
+            "text": "You rap the padlock with the bucket's rim. Grit shifts inside and settles deeper. Knocked from above, it only packs tighter."
+          },
+          {
+            "with": "key",
+            "if": {
+              "flag": "r12_lockClear"
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "count": [
+                    "r12_keyTries",
+                    "<",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. You stop before anything snaps: an old key breaks before an old lock gives.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "with": "key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "count": [
+                    "r12_keyTries",
+                    "<",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it's been there a long time.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "with": "key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "It grates to a stop again. You crouch and look up at the padlock: its keyhole faces straight up at the sky, rimmed with dried mud. Every rain for years has gone in there, and stayed, and dried.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              },
+              {
+                "set": "r12_lockSeen"
+              }
+            ],
+            "with": "key"
+          },
+          {
+            "with": "*",
+            "text": "That won't open a padlock."
+          }
+        ]
+      },
+      "tag": "r12opening"
     }
   ],
   "exits": [

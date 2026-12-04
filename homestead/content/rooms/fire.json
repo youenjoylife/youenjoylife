@@ -765,6 +765,31 @@
             "if": {
               "all": [
                 {
+                  "act": 3
+                },
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "notFlag": "nightVigil"
+                },
+                {
+                  "notFlag": "r13_hearthMarks"
+                }
+              ]
+            },
+            "text": "The ring, and on its flat hearthstone, scratched with a nail and blackened by years of fires: an eye, a dot in a ring, a circle, and a little crayon moon over them.",
+            "do": [
+              {
+                "set": "r13_hearthMarks"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "echo_fire"
                 },
                 {

@@ -1688,18 +1688,25 @@
       "if": {
         "all": [
           {
-            "landSkills": 12
+            "all": [
+              {
+                "landSkills": 12
+              },
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "notFlag": "riverasDone"
+              }
+            ]
           },
           {
-            "flag": "barnAwake"
-          },
-          {
-            "notFlag": "riverasDone"
+            "flag": "r13_jedaCue"
           }
         ]
       },
       "room": "land",
-      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Jeda and her son Oli, walking out of town. \"Water,\" Jeda says. \"Directions. Maybe work.\" Oli looks at the goats like they're the first good thing in weeks. They stop on the path just inside the gate, where you can see them from the house, and wait to be told something.",
+      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Jeda and her son Oli, walking out of town. \"Water,\" Jeda says. \"Directions. Maybe work.\" Oli looks at the goats like they're the first good thing in weeks. They stop on the path just inside the gate, where you can see them from the house, and wait to be told something. They'll wait.",
       "do": [
         {
           "set": [
@@ -1710,7 +1717,8 @@
         {
           "mark": "r11_jedaAt"
         }
-      ]
+      ],
+      "scene": true
     },
     {
       "id": "riverasHarvest",
@@ -1758,7 +1766,9 @@
             "spirit": 2
           }
         }
-      ]
+      ],
+      "room": "land",
+      "scene": true
     },
     {
       "id": "sister",
@@ -3682,7 +3692,8 @@
           "mark": "oldOneDay"
         }
       ],
-      "tag": "ripples"
+      "tag": "ripples",
+      "crisis": true
     },
     {
       "id": "redds",
@@ -4649,7 +4660,8 @@
         {
           "mark": "bearSignAt"
         }
-      ]
+      ],
+      "crisis": true
     },
     {
       "id": "rk_bear",
@@ -5875,32 +5887,29 @@
           {
             "all": [
               {
-                "landSkills": 7
-              },
-              {
-                "flag": "stoveLit"
-              },
-              {
-                "flag": "barnAwake"
-              },
-              {
-                "notFlag": "wendallHere"
+                "all": [
+                  {
+                    "landSkills": 7
+                  },
+                  {
+                    "flag": "stoveLit"
+                  },
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "notFlag": "wendallHere"
+                  }
+                ]
               }
             ]
           },
           {
-            "room": [
-              "land",
-              "gate",
-              "barn",
-              "kitchen",
-              "garden",
-              "compost"
-            ]
+            "flag": "r13_wendallCue"
           }
         ]
       },
-      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\" He stands on his side of the gate with his cap in his hands, and waits.",
+      "text": "An old van stands at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\" He stands on his side of the gate with his cap in his hands, and waits.",
       "do": [
         {
           "set": "r11_wendall"
@@ -5908,7 +5917,9 @@
         {
           "mark": "r11_wendallAt"
         }
-      ]
+      ],
+      "room": "land",
+      "scene": true
     },
     {
       "id": "jedaReturns",
@@ -5918,46 +5929,44 @@
           {
             "all": [
               {
-                "any": [
+                "all": [
                   {
-                    "flag": "riverasHelped"
+                    "any": [
+                      {
+                        "flag": "riverasHelped"
+                      },
+                      {
+                        "flag": "riverasTurned"
+                      }
+                    ]
                   },
                   {
-                    "flag": "riverasTurned"
+                    "notFlag": "riverasStay"
+                  },
+                  {
+                    "landSkills": 18
                   }
                 ]
               },
               {
-                "notFlag": "riverasStay"
-              },
-              {
-                "landSkills": 18
-              }
-            ]
-          },
-          {
-            "room": [
-              "land",
-              "gate",
-              "garden",
-              "barn",
-              "kitchen"
-            ]
-          },
-          {
-            "any": [
-              {
-                "elapsed": [
-                  "r11_jedaLeft",
-                  8
+                "any": [
+                  {
+                    "elapsed": [
+                      "r11_jedaLeft",
+                      8
+                    ]
+                  },
+                  {
+                    "not": {
+                      "marked": "r11_jedaLeft"
+                    }
+                  }
                 ]
-              },
-              {
-                "not": {
-                  "marked": "r11_jedaLeft"
-                }
               }
             ]
+          },
+          {
+            "flag": "r13_jedaBackCue"
           }
         ]
       },
@@ -5969,7 +5978,9 @@
         {
           "mark": "r11_jedaBackAt"
         }
-      ]
+      ],
+      "room": "land",
+      "scene": true
     },
     {
       "id": "berryArrives",
@@ -5977,30 +5988,41 @@
       "if": {
         "all": [
           {
-            "landSkills": 17
+            "all": [
+              {
+                "all": [
+                  {
+                    "landSkills": 17
+                  },
+                  {
+                    "flag": "tomatoesPlanted"
+                  },
+                  {
+                    "notFlag": "berryHere"
+                  }
+                ]
+              },
+              {
+                "flag": "r13_berryCue"
+              }
+            ]
           },
           {
-            "flag": "tomatoesPlanted"
-          },
-          {
-            "notFlag": "berryHere"
+            "notFlag": "r13_berryWait"
           }
         ]
       },
-      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They stay for supper, and then for the season, and then nobody talks about leaving.",
+      "text": "Someone is walking up the ditch from the county road, a seed bag on one hip, humming something you almost know. \"Berry,\" they say, and look past you at the beds. \"I trade seeds. And work. Mostly I just like gardens somebody loves.\" They sit down on the ditchbank with the seed bag in their lap, and wait to see what you'll say.",
       "do": [
         {
-          "set": "berryHere"
+          "set": "r13_berryWait"
         },
         {
-          "companion": "Berry"
-        },
-        {
-          "meter": {
-            "spirit": 1
-          }
+          "mark": "r13_berryAt"
         }
-      ]
+      ],
+      "room": "land",
+      "scene": true
     },
     {
       "id": "aja1",
@@ -6148,13 +6170,27 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "notFlag": "brambleGone"
+              }
+            ]
           },
           {
-            "phase": "Late Summer"
-          },
-          {
-            "notFlag": "brambleGone"
+            "any": [
+              {
+                "flag": "r13_bramCue"
+              },
+              {
+                "room": "barn"
+              }
+            ]
           }
         ]
       },
@@ -6166,7 +6202,8 @@
         {
           "mark": "r11_sickAt"
         }
-      ]
+      ],
+      "crisis": true
     },
     {
       "id": "roadsideDeer",
@@ -6949,7 +6986,8 @@
         {
           "set": "hailWarned"
         }
-      ]
+      ],
+      "crisis": true
     },
     {
       "id": "smoke_back",
@@ -6992,7 +7030,8 @@
           "set": "smoke_back"
         }
       ],
-      "tag": "chains_a"
+      "tag": "chains_a",
+      "crisis": true
     },
     {
       "id": "smoke_clear",
@@ -7188,9 +7227,19 @@
       "if": {
         "all": [
           {
-            "phaseIs": [
-              "Late Summer",
-              "Early Fall"
+            "all": [
+              {
+                "phaseIs": [
+                  "Late Summer",
+                  "Early Fall"
+                ]
+              },
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "notFlag": "visitDone"
+              }
             ]
           },
           {
@@ -7198,22 +7247,17 @@
               "gate",
               "land"
             ]
-          },
-          {
-            "flag": "stoveLit"
-          },
-          {
-            "notFlag": "visitDone"
           }
         ]
       },
-      "text": "A dusty pickup idles at the gate. An older woman in a denim jacket climbs down slowly, and a teenage boy comes around to take her arm. \"Don't mind us,\" she says. \"I'm Ruth. This is my grandson, Eli. My grandmother's people camped along this creek, a long time before there was a road. I wanted him to see it.\"",
+      "text": "A dusty pickup idles at the gate. An older woman in a denim jacket climbs down slowly, and a teenage boy comes around to take her arm. \"Don't mind us,\" she says. \"I'm Ruth. This is my grandson, Eli. My grandmother's people camped along this creek, a long time before there was a road. I wanted him to see it.\" They'll wait.",
       "do": [
         {
           "set": "visitNow"
         }
       ],
-      "tag": "visit"
+      "tag": "visit",
+      "scene": true
     },
     {
       "id": "st_lanternYou",
@@ -8040,7 +8084,8 @@
           "set": "emmaMet"
         }
       ],
-      "tag": "r9time"
+      "tag": "r9time",
+      "scene": true
     },
     {
       "id": "r9_beCircle",
@@ -8093,7 +8138,8 @@
           "mark": "r9_broodAt"
         }
       ],
-      "tag": "r9verbs"
+      "tag": "r9verbs",
+      "crisis": true
     },
     {
       "id": "r9_swarm",
@@ -8101,19 +8147,33 @@
       "if": {
         "all": [
           {
-            "act": 2
-          },
-          {
-            "phaseIs": [
-              "High Summer",
-              "Late Summer"
+            "all": [
+              {
+                "act": 2
+              },
+              {
+                "phaseIs": [
+                  "High Summer",
+                  "Late Summer"
+                ]
+              },
+              {
+                "notFlag": "r9_swarmHang"
+              },
+              {
+                "notFlag": "swarm_boxed"
+              }
             ]
           },
           {
-            "notFlag": "r9_swarmHang"
-          },
-          {
-            "notFlag": "swarm_boxed"
+            "any": [
+              {
+                "flag": "r13_swarmCue"
+              },
+              {
+                "room": "orchard"
+              }
+            ]
           }
         ]
       },
@@ -8126,7 +8186,8 @@
           "markStep": "r9_swarmAt"
         }
       ],
-      "tag": "r9verbs"
+      "tag": "r9verbs",
+      "crisis": true
     },
     {
       "id": "r9_swarmGo",
@@ -8555,7 +8616,9 @@
           "set": "visitDone"
         }
       ],
-      "tag": "r10acts"
+      "tag": "r10acts",
+      "room": "land",
+      "text": "The pickup is gone from the gate. On the top rail, laid straight, a chokecherry branch, the way Ruth pulled one down for Eli."
     },
     {
       "id": "r10_bearWarn",
@@ -8628,7 +8691,8 @@
         }
       ],
       "deed": true,
-      "tag": "r10fair"
+      "tag": "r10fair",
+      "crisis": true
     },
     {
       "id": "r10_hawkAway",
@@ -8734,7 +8798,8 @@
           "set": "r10_windCue"
         }
       ],
-      "tag": "r10fair"
+      "tag": "r10fair",
+      "crisis": true
     },
     {
       "id": "r11_jedaGo",
@@ -8751,14 +8816,18 @@
             ]
           },
           {
-            "elapsed": [
-              "r11_jedaAt",
-              1
+            "flag": "r13_jedaWarn"
+          },
+          {
+            "stepsSince": [
+              "r13_jedaWarn",
+              ">=",
+              3
             ]
           }
         ]
       },
-      "text": "By dusk Jeda and Oli have filled their bottle at the trough and gone on down the road. Nobody said no. Nobody said anything.",
+      "text": "The shade reaches the gate. Jeda fills their bottle at the trough and they go on down the road, Oli looking back at the goats until the bend. You watched them go. Nobody said no. Nobody said anything.",
       "do": [
         {
           "set": [
@@ -8781,7 +8850,9 @@
           }
         }
       ],
-      "tag": "r11menus"
+      "tag": "r11menus",
+      "room": "land",
+      "scene": true
     },
     {
       "id": "r11_jedaGo2",
@@ -8798,14 +8869,18 @@
             ]
           },
           {
-            "elapsed": [
-              "r11_jedaBackAt",
-              1
+            "flag": "r13_jedaBackWarn"
+          },
+          {
+            "stepsSince": [
+              "r13_jedaBackWarn",
+              ">=",
+              3
             ]
           }
         ]
       },
-      "text": "When you look again the path is empty. This time Jeda didn't wait to be told.",
+      "text": "When the shade reaches the gate they go, without looking back this time. The path is empty, and you were here to see it.",
       "do": [
         {
           "set": "r11_jedaBackDone"
@@ -8816,7 +8891,9 @@
           }
         }
       ],
-      "tag": "r11menus"
+      "tag": "r11menus",
+      "room": "land",
+      "scene": true
     },
     {
       "id": "r11_wendallIn",
@@ -8833,14 +8910,18 @@
             ]
           },
           {
-            "elapsed": [
-              "r11_wendallAt",
-              1
+            "flag": "r13_wendallWarn"
+          },
+          {
+            "stepsSince": [
+              "r13_wendallWarn",
+              ">=",
+              3
             ]
           }
         ]
       },
-      "text": "Nobody opened the gate, and nobody told him to go. Wendall slept in the van. In the morning there's split kindling by the woodpile that wasn't there. One night becomes a week. By the end of it, nobody remembers there was a question.",
+      "text": "Morning, and Wendall's van is still at the gate. There's split kindling by the woodpile that wasn't there. He looks at you over it, still asking, and you nod, because you never said go. One night becomes a week.",
       "do": [
         {
           "set": "wendallHere"
@@ -8849,7 +8930,9 @@
           "companion": "Wendall"
         }
       ],
-      "tag": "r11menus"
+      "tag": "r11menus",
+      "room": "land",
+      "scene": true
     },
     {
       "id": "r11_coyAgain",
@@ -9617,7 +9700,8 @@
           "mark": "sk_coyCueAt"
         }
       ],
-      "tag": "r12stakes"
+      "tag": "r12stakes",
+      "crisis": true
     },
     {
       "id": "sk_coyGap",
@@ -9933,6 +10017,600 @@
         }
       ],
       "tag": "r12stakes"
+    },
+    {
+      "id": "r13_jedaCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "landSkills": 12
+              },
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "notFlag": "riverasDone"
+              }
+            ]
+          },
+          {
+            "notFlag": "r13_jedaCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">From down by the gate path, a child's voice: \"Hello? Hello, the house?\" Then a woman's, hushing him. Someone is waiting at the gate.</span>",
+      "do": [
+        {
+          "set": "r13_jedaCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_jedaWarn",
+      "room": "land",
+      "scene": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_jeda"
+              },
+              {
+                "notFlag": "riverasDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_jedaAt",
+              2
+            ]
+          },
+          {
+            "notFlag": "r13_jedaWarn"
+          }
+        ]
+      },
+      "text": "Jeda has the pack on her shoulders now, and Oli is still at the rail with Bigu. \"We'll go when the shade reaches the gate,\" Jeda says to you, not unkindly, \"if nobody says otherwise.\" The shade is a few steps off.",
+      "do": [
+        {
+          "set": "r13_jedaWarn"
+        },
+        {
+          "markStep": "r13_jedaWarn"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_jedaBackCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "riverasHelped"
+                      },
+                      {
+                        "flag": "riverasTurned"
+                      }
+                    ]
+                  },
+                  {
+                    "notFlag": "riverasStay"
+                  },
+                  {
+                    "landSkills": 18
+                  }
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "elapsed": [
+                      "r11_jedaLeft",
+                      8
+                    ]
+                  },
+                  {
+                    "not": {
+                      "marked": "r11_jedaLeft"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "notFlag": "r13_jedaBackCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">On the wind from the gate, a voice you know: Jeda's, saying Oli's name, tired. They've come back.</span>",
+      "do": [
+        {
+          "set": "r13_jedaBackCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_jedaBackWarn",
+      "room": "land",
+      "scene": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_jedaBack"
+              },
+              {
+                "notFlag": "r11_jedaBackDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_jedaBackAt",
+              2
+            ]
+          },
+          {
+            "notFlag": "r13_jedaBackWarn"
+          }
+        ]
+      },
+      "text": "Jeda is standing now, the pack on. \"I said I wouldn't ask twice,\" she says, to you, looking at you. \"I'm not asking. I'm telling you we're going.\" Oli doesn't look up from the goats.",
+      "do": [
+        {
+          "set": "r13_jedaBackWarn"
+        },
+        {
+          "markStep": "r13_jedaBackWarn"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_wendallCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "all": [
+                  {
+                    "landSkills": 7
+                  },
+                  {
+                    "flag": "stoveLit"
+                  },
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "notFlag": "wendallHere"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "notFlag": "r13_wendallCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">An engine, grinding up Gate Road, coughing. It stops at your gate, and doesn't go on.</span>",
+      "do": [
+        {
+          "set": "r13_wendallCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_wendallWarn",
+      "room": "land",
+      "scene": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_wendall"
+              },
+              {
+                "notFlag": "wendallHere"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_wendallAt",
+              2
+            ]
+          },
+          {
+            "notFlag": "r13_wendallWarn"
+          }
+        ]
+      },
+      "text": "Wendall is still at the gate, cap still in his hands. \"I'll sleep in the van tonight, if it's all the same to you,\" he says. \"You can tell me in the morning.\" He looks at the latch, and then at you.",
+      "do": [
+        {
+          "set": "r13_wendallWarn"
+        },
+        {
+          "markStep": "r13_wendallWarn"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_berryCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "landSkills": 17
+              },
+              {
+                "flag": "tomatoesPlanted"
+              },
+              {
+                "notFlag": "berryHere"
+              }
+            ]
+          },
+          {
+            "notFlag": "r13_berryCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">Down along the ditch, someone is humming, coming closer: a tune you almost know.</span>",
+      "do": [
+        {
+          "set": "r13_berryCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_berryWarn",
+      "room": "land",
+      "scene": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r13_berryWait"
+              },
+              {
+                "notFlag": "berryHere"
+              },
+              {
+                "notFlag": "r13_berryOn"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r13_berryAt",
+              2
+            ]
+          },
+          {
+            "notFlag": "r13_berryWarn"
+          }
+        ]
+      },
+      "text": "Berry is still on the ditchbank at supper, the seed bag for a pillow. \"I'll stay the night here, if that's all right,\" they say to you. \"You can tell me tomorrow.\"",
+      "do": [
+        {
+          "set": "r13_berryWarn"
+        },
+        {
+          "markStep": "r13_berryWarn"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_berryIn",
+      "room": "land",
+      "scene": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r13_berryWait"
+              },
+              {
+                "notFlag": "berryHere"
+              },
+              {
+                "notFlag": "r13_berryOn"
+              }
+            ]
+          },
+          {
+            "flag": "r13_berryWarn"
+          },
+          {
+            "stepsSince": [
+              "r13_berryWarn",
+              ">=",
+              3
+            ]
+          }
+        ]
+      },
+      "text": "In the morning there are weeds pulled along the bean row and Berry asleep in the hay. You set out a second bowl without deciding to. They stay for the season, and nobody talks about leaving.",
+      "do": [
+        {
+          "set": "berryHere"
+        },
+        {
+          "companion": "Berry"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        },
+        {
+          "ripple": {
+            "text": "Berry came up the ditch humming, and you said stay.",
+            "thread": "berry"
+          }
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_emmaCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "phase": "Early Summer"
+              },
+              {
+                "flag": "fireMade"
+              },
+              {
+                "notFlag": "ringKilled"
+              },
+              {
+                "notFlag": "emmaMet"
+              },
+              {
+                "count": [
+                  "talk_emma",
+                  "==",
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": "fire"
+            }
+          },
+          {
+            "notFlag": "r13_emmaCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">Across the pond, thin blue smoke rising from the fire ring. You didn't light it.</span>",
+      "do": [
+        {
+          "set": "r13_emmaCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_ruthCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "phaseIs": [
+                  "Late Summer",
+                  "Early Fall"
+                ]
+              },
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "notFlag": "visitDone"
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": [
+                "gate",
+                "land"
+              ]
+            }
+          },
+          {
+            "notFlag": "r13_ruthCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">Down on Gate Road a truck engine idles, and doesn't pass. Someone has stopped at your gate.</span>",
+      "do": [
+        {
+          "set": "r13_ruthCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_swarmCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "act": 2
+              },
+              {
+                "phaseIs": [
+                  "High Summer",
+                  "Late Summer"
+                ]
+              },
+              {
+                "notFlag": "r9_swarmHang"
+              },
+              {
+                "notFlag": "swarm_boxed"
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": "orchard"
+            }
+          },
+          {
+            "notFlag": "r13_swarmCue"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">From the orchard, a roar like rain coming, though the sky is clear. It doesn't stop.</span>",
+      "do": [
+        {
+          "set": "r13_swarmCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_bramCue",
+      "crisis": true,
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "notFlag": "brambleGone"
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": "barn"
+            }
+          },
+          {
+            "notFlag": "r13_bramCue"
+          },
+          {
+            "notFlag": "r11_sick"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">From the barn, Bramble's bleat, once, and wrong: low and flat, not like her.</span>",
+      "do": [
+        {
+          "set": "r13_bramCue"
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_duck_said",
+      "if": {
+        "all": [
+          {
+            "flag": "r13_duckMarks"
+          },
+          {
+            "flag": "duck_done"
+          }
+        ]
+      },
+      "text": "<span class=\"pattern\">✋ 👁 You asked, and you stayed, and the ducks did the rest. Over the duck-house door the two marks look darker, as if someone had gone over them.</span>",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_fork_said",
+      "if": {
+        "all": [
+          {
+            "flag": "r13_forkMarks"
+          },
+          {
+            "flag": "loopClosed"
+          }
+        ]
+      },
+      "text": "<span class=\"pattern\">⊙ 👁 🖐 Listen, stay, soften. The fork's handle is warm where the marks are.</span>",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r13flow"
+    },
+    {
+      "id": "r13_hearth_said",
+      "if": {
+        "all": [
+          {
+            "flag": "r13_hearthMarks"
+          },
+          {
+            "flag": "nightVigil"
+          }
+        ]
+      },
+      "text": "<span class=\"pattern\">👁 ⊙ ◯ Stay, listen, let it go. In the gray morning the marks on the hearthstone are the only warm thing in the ring.</span>",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r13flow"
     }
   ],
   "verbs": [
@@ -10548,12 +11226,12 @@
           ],
           "where": "river",
           "stall": [
-            "Bigu trots off along the ditch bank, downhill, after a leaf riding the water into the willows. At the edge of sight she stops and looks back, as if you were slow.",
-            "A leaf goes by on the ditch, turns once, and rides away downhill into the willows, toward a hush of bigger water."
+            "The ditch runs downhill all day toward the willows. Whatever is at the bottom of it is still there, still coming to drink.",
+            "A leaf on the ditch, going the way everything in it goes: down, past the willows, toward a sound like a river."
           ],
           "stallHere": [
-            "Bigu pads along the mud and sits down beside the tracks at the water's edge, very still, the way you'd sit to wait for someone.",
-            "At the water's edge, the tracks: many mornings of them, coming down to drink. Whoever made them took their time."
+            "At the water's edge the tracks are fresh again, and beside them a flat place pressed into the mud, the size of someone crouching.",
+            "Bigu, or something like her, has sat by the tracks so long the mud holds her shape. Whatever comes here comes to whoever waits."
           ]
         },
         {
@@ -10669,10 +11347,14 @@
                 "phase": "Early Fall"
               },
               {
-                "flag": "deepOpen"
-              },
-              {
-                "flag": "winterFireLaid"
+                "all": [
+                  {
+                    "flag": "deepOpen"
+                  },
+                  {
+                    "phase": "Late Summer"
+                  }
+                ]
               }
             ]
           },
@@ -10878,10 +11560,17 @@
           "show": {
             "all": [
               {
-                "flag": "noticedFine"
+                "all": [
+                  {
+                    "flag": "noticedFine"
+                  },
+                  {
+                    "flag": "winterFireLaid"
+                  }
+                ]
               },
               {
-                "flag": "winterFireLaid"
+                "before": "First Frost"
               }
             ]
           },
@@ -10904,10 +11593,24 @@
           "show": {
             "any": [
               {
-                "flag": "frostCame"
+                "any": [
+                  {
+                    "flag": "frostCame"
+                  },
+                  {
+                    "act": 5
+                  }
+                ]
               },
               {
-                "act": 5
+                "all": [
+                  {
+                    "phaseIs": "First Frost"
+                  },
+                  {
+                    "flag": "noticedFine"
+                  }
+                ]
               }
             ]
           },
@@ -17816,13 +18519,20 @@
       "opens": {
         "all": [
           {
-            "phase": "High Summer"
+            "all": [
+              {
+                "phase": "High Summer"
+              },
+              {
+                "act": 3
+              },
+              {
+                "seen": "river"
+              }
+            ]
           },
           {
-            "act": 3
-          },
-          {
-            "seen": "river"
+            "verb": "stay"
           }
         ]
       },
@@ -17995,10 +18705,17 @@
       "opens": {
         "all": [
           {
-            "phase": "Early Fall"
+            "all": [
+              {
+                "phase": "Early Fall"
+              },
+              {
+                "act": 3
+              }
+            ]
           },
           {
-            "act": 3
+            "verb": "stay"
           }
         ]
       },
@@ -18223,10 +18940,17 @@
       "opens": {
         "all": [
           {
-            "phase": "Early Summer"
+            "all": [
+              {
+                "phase": "Early Summer"
+              },
+              {
+                "flag": "barnAwake"
+              }
+            ]
           },
           {
-            "flag": "barnAwake"
+            "verb": "stay"
           }
         ]
       },
@@ -18436,10 +19160,17 @@
       "opens": {
         "all": [
           {
-            "act": 3
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "seen": "kitchen"
+              }
+            ]
           },
           {
-            "seen": "kitchen"
+            "verb": "stay"
           }
         ]
       },
@@ -18808,10 +19539,17 @@
       "opens": {
         "all": [
           {
-            "act": 3
+            "all": [
+              {
+                "act": 3
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
           },
           {
-            "phase": "Late Summer"
+            "verb": "listen"
           }
         ]
       },
@@ -18917,12 +19655,19 @@
       "where": "barn",
       "line": "The barred hen won't get off the nest, and won't let you near it.",
       "opens": {
-        "any": [
+        "all": [
           {
-            "flag": "r9_henRefused"
+            "any": [
+              {
+                "flag": "r9_henRefused"
+              },
+              {
+                "flag": "r9_henPecked"
+              }
+            ]
           },
           {
-            "flag": "r9_henPecked"
+            "verb": "ask"
           }
         ]
       },
@@ -18996,10 +19741,17 @@
       "opens": {
         "all": [
           {
-            "flag": "r9_shapeSeen"
+            "all": [
+              {
+                "flag": "r9_shapeSeen"
+              },
+              {
+                "act": 2
+              }
+            ]
           },
           {
-            "act": 2
+            "verb": "soften"
           }
         ]
       },
@@ -19043,7 +19795,14 @@
       "where": "river",
       "line": "A red kite caught high in the cottonwood, its string tied off below.",
       "opens": {
-        "flag": "r9_kiteSeen"
+        "all": [
+          {
+            "flag": "r9_kiteSeen"
+          },
+          {
+            "verb": "release"
+          }
+        ]
       },
       "done": {
         "flag": "r9_kiteFree"
@@ -19064,7 +19823,14 @@
       "where": "pantry",
       "line": "Something rolled up at the bottom of a crock with a neck as narrow as a wrist.",
       "opens": {
-        "flag": "r9_crockSeen"
+        "all": [
+          {
+            "flag": "r9_crockSeen"
+          },
+          {
+            "verb": "release"
+          }
+        ]
       },
       "done": {
         "flag": "r9_crockDone"
@@ -19199,7 +19965,8 @@
           }
         ]
       },
-      "tightenText": "TAKE darkens on your list again. Your hand closed before you decided to."
+      "tightenText": "TAKE darkens on your list again. Your hand closed before you decided to.",
+      "ritualText": "Your hand closes on nothing, out of habit, and you watch it do it, and let it open again."
     },
     {
       "verb": "make",
@@ -19255,7 +20022,8 @@
           }
         ]
       },
-      "tightenText": "MAKE darkens on your list again. You stood over it until it was yours to fix."
+      "tightenText": "MAKE darkens on your list again. You stood over it until it was yours to fix.",
+      "ritualText": "You sit down on the chopping block and look at your hands as if they were someone else's: the burn from the stove door, the split nail from the fork, clay still in the creases. They made a summer. You fold them in your lap, the way you'd fold a letter you won't send."
     },
     {
       "verb": "open",
@@ -19272,7 +20040,8 @@
       },
       "ghostText": "OPEN goes faint. The low door opened for nothing in your hands. Doors have stopped looking like problems.",
       "goneText": "OPEN crumbles off your list.",
-      "heirText": "Nothing here is shut to you. Ask, and it opens. (Ask carries Open now.)"
+      "heirText": "Nothing here is shut to you. Ask, and it opens. (Ask carries Open now.)",
+      "ritualText": "Passing the gate, you lay your palm flat on the top rail, the way the low door taught you, and leave the latch alone. It swings a hand's width on its own, toward you, and stops."
     },
     {
       "verb": "use",
@@ -19294,7 +20063,8 @@
         ]
       },
       "ghostText": "USE goes faint. The loop runs on its own now.",
-      "goneText": "USE is gone. Things are already being used, by each other."
+      "goneText": "USE is gone. Things are already being used, by each other.",
+      "ritualText": "You reach for the bucket by the door and stop with your hand on the bail. It's already full. The cistern filled it; the pile warmed the beds; the beds fed the pail. Everything here is already being used, by everything else. You let the bail down gently."
     },
     {
       "verb": "clock",
@@ -19302,7 +20072,8 @@
         "flag": "nightVigil"
       },
       "ghostText": "The clock goes faint. You stopped counting somewhere in the night.",
-      "goneText": "No clock. Just morning, and then the next one."
+      "goneText": "No clock. Just morning, and then the next one.",
+      "ritualText": "You go to scratch the day's mark on the doorframe, and can't think which mark it would be. You put the nail back in your pocket."
     },
     {
       "verb": "look",
@@ -19683,6 +20454,54 @@
       "title": "Say it your way, and end in Be",
       "when": {
         "flag": "r11_bareDone"
+      }
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_duck",
+      "glyph": "eye",
+      "title": "Ask the ones who know, then stay up with them",
+      "when": {
+        "all": [
+          {
+            "flag": "r13_duckMarks"
+          },
+          {
+            "flag": "duck_done"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_fork",
+      "glyph": "circle",
+      "title": "Hear it go round, watch it go round, stop keeping score",
+      "when": {
+        "all": [
+          {
+            "flag": "r13_forkMarks"
+          },
+          {
+            "flag": "loopClosed"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_hearth",
+      "glyph": "eye",
+      "title": "Sit up with the night and let the fire go",
+      "when": {
+        "all": [
+          {
+            "flag": "r13_hearthMarks"
+          },
+          {
+            "flag": "nightVigil"
+          }
+        ]
       }
     }
   ],
@@ -20693,6 +21512,39 @@
         "flag": "r11_bareDone"
       },
       "sentence": true
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_duck",
+      "text": "Over the duck-house door: ✋ then 👁. A crayon slug, a sun coming up.",
+      "when": {
+        "flag": "r13_duckMarks"
+      },
+      "done": {
+        "flag": "duck_done"
+      }
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_fork",
+      "text": "Burned into the old fork's handle: ⊙, 👁, 🖐.",
+      "when": {
+        "flag": "r13_forkMarks"
+      },
+      "done": {
+        "flag": "loopClosed"
+      }
+    },
+    {
+      "tag": "r13flow",
+      "id": "r13_hearth",
+      "text": "On the fire ring's hearthstone: 👁, ⊙, ◯, under a crayon moon.",
+      "when": {
+        "flag": "r13_hearthMarks"
+      },
+      "done": {
+        "flag": "nightVigil"
+      }
     }
   ],
   "textSlots": {
@@ -22086,5 +22938,145 @@
       }
     ]
   },
-  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line."
+  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line.",
+  "notYet": [
+    {
+      "tag": "r13flow",
+      "room": "cellar",
+      "hs": "r9_shape",
+      "verbs": [
+        "stay",
+        "listen",
+        "ask",
+        "take",
+        "open",
+        "use",
+        "make",
+        "close"
+      ],
+      "ready": {
+        "verb": "soften"
+      },
+      "lines": [
+        "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says go back up the steps. You don't, not at once. But nothing changes, and you start to understand that nothing you can do from here will change it.",
+        "You come a step closer than last time. The shape is exactly as it was. Whatever this asks of you, it isn't nearer, or louder, or braver. You don't know yet what it is.",
+        "Your hand wants a lantern, a stick, a name to call out. None of those is it. Whatever would let you see this properly is a way of looking, and you haven't got it yet. It's somewhere further on in the year.",
+        "You leave it be, and on the stairs you notice: it hasn't moved in all the times you've come down. Whatever it is, it isn't in a hurry. Neither, it turns out, are you."
+      ],
+      "tail": [
+        "It's still there, crouched past the bins. You nod to it, the way you'd nod to a neighbor you haven't met yet.",
+        "You don't try anything this time. You only check that it's there. It is.",
+        "The bins, the dark, the shape. Your eyes slide off it the way they always do. Some day they won't."
+      ],
+      "do": [
+        {
+          "set": [
+            "r9_shapeSeen",
+            "r9_shapeFaced"
+          ]
+        }
+      ],
+      "if": {
+        "notFlag": "r9_coatSeen"
+      }
+    },
+    {
+      "tag": "r13flow",
+      "room": "river",
+      "hs": "r9_kite",
+      "verbs": [
+        "stay",
+        "ask",
+        "listen",
+        "soften"
+      ],
+      "ready": {
+        "verb": "release"
+      },
+      "lines": [
+        "You stand under the cottonwood with the string in your hand. Up there the kite leans into every gust. Down here the knots on the low limb hold it, tight as a fist. Whatever it wants, it isn't more pulling, and it isn't waiting.",
+        "You look from the kite to the knots and back. There's one thing this wants, and your hands don't know how to do it yet. It's a way of opening them you haven't learned.",
+        "The string hums against your palm. You could stand here all day. It will still be tied off at the bottom, and you'll still be holding on."
+      ],
+      "tail": [
+        "The kite, the branch, the knots. Not yet.",
+        "The tail is still wound three times round the branch, waiting for the day your hands can let go of something.",
+        "You leave the string where it is. It'll keep."
+      ],
+      "do": [
+        {
+          "set": [
+            "r9_kiteSeen",
+            "r9_kiteHeld"
+          ]
+        }
+      ],
+      "if": {
+        "notFlag": "r9_kiteFree"
+      }
+    },
+    {
+      "tag": "r13flow",
+      "room": "pantry",
+      "hs": "r9_crock",
+      "verbs": [
+        "take",
+        "open",
+        "make",
+        "close",
+        "stay",
+        "ask"
+      ],
+      "ready": {
+        "verb": "release"
+      },
+      "lines": [
+        "You twist. The neck of the crock holds your wrist like a cuff. It isn't the crock holding you. It's your fist.",
+        "You pull, and pull, and your fist only gets bigger for it. Whatever gets you out of this, it isn't a harder pull.",
+        "In the end you work your hand free by turning it, slowly, empty, knuckles scraped raw. The roll is still at the bottom. There's a way to have it, and you haven't got it in you yet."
+      ],
+      "tail": [
+        "Your fist again, and the cuff of the neck again. You know this one now. You turn your hand out, slowly, empty.",
+        "The roll at the bottom, the narrow neck, your own hand. You turn it out empty and leave it for another day."
+      ],
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "count": [
+                  "ny_r9_crock",
+                  ">=",
+                  3
+                ]
+              },
+              "do": [
+                {
+                  "unset": "r9_crockStuck"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "if": {
+        "flag": "r9_crockStuck"
+      }
+    }
+  ],
+  "lossReserve": [
+    {
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "notFlag": "deepOpen"
+          },
+          {
+            "gripGhost": "take"
+          }
+        ]
+      }
+    }
+  ]
 }

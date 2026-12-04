@@ -59,8 +59,21 @@ function gripGrasp(v) {
   }
 }
 // a ghost verb crumbles: its heir glows, and its work passes on
+/* r13 flow: each loss is its own moment. A verb leaves at most once a day and ten steps after the last one went,
+   with its own small scene first (config.grip[].ritualText); the rest wait, faint, for the next real letting go. */
+function lossOk(v, ritual) {
+  const S = G.S, m = S && S.gripLoss; if (v === 'look' || v === 'clock') return true; // the clock isn't a way of doing; it goes with the vigil
+  // config.lossReserve: a place where a loss is kept for its own ritual (the low door takes Take): nothing else goes there first
+  if (!ritual && (cfg().lossReserve || []).some((r) => r.room === S.room && test(r.if))) return false;
+  if (!m) return true;
+  if (G.lossStep) return false;
+  return Math.floor(S.tick || 0) > m.day && (S.counts.steps || 0) - m.step >= 10;
+}
+function lossMark(v) { const S = G.S; if (v === 'look' || v === 'clock') return; G.lossStep = true; S.gripLoss = { day: Math.floor(S.tick || 0), step: S.counts.steps || 0, v }; (S.lossLog = S.lossLog || []).push(S.gripLoss); }
 function gripGoNow(g) {
   const v = g.verb;
+  if (g.ritualText) say(`<span class="ritual">${fill(g.ritualText)}</span>`);
+  lossMark(v);
   gripSet(v, 'gone'); gripFx(v, 'crumble');
   const heir = g.heir && verbsNow().some((x) => x.id === g.heir) ? g.heir : null;
   if (heir) G.ui.verbFlash = heir;
@@ -72,7 +85,7 @@ function gripGoNow(g) {
   else if (g.heirText) say(`<span class="newverb grip heir">Your hands still know the work. Ask, and it gets done. (Ask carries ${cap1(v)} now.)</span>`);
 }
 // effect {"gripGo": verb}: a verb you have already loosened lets go now (the low door finishes it)
-function gripGo(v) { const g = gripOf(v); if (g && G.S && gripState(v) === 'ghost') gripGoNow(g); }
+function gripGo(v) { const g = gripOf(v); if (g && G.S && gripState(v) === 'ghost' && lossOk(v, true)) gripGoNow(g); } // r13: not on the heels of another loss; it waits, faint, for its own day
 function gripLoosenNow(g) {
   const v = g.verb;
   gripSet(v, 'ghost'); gripFx(v, 'loosen');
@@ -98,17 +111,19 @@ function gripTick() {
       const last = S.lgLast[v]; S.lgLast[v] = pts;
       const gained = last !== undefined && pts > last; // a letting go that happened on this very step
       // `fallbackLoose` / `fallback`: a late, gentle loosening so a door on the main thread never locks (ghost only)
-      if (st === 'held' && (pts >= g.earn[0] || fb || (g.fallbackLoose && test(g.fallbackLoose)))) gripLoosenNow(g);
+      if (st === 'held' && !G.loosenStep && (pts >= g.earn[0] || fb || (g.fallbackLoose && test(g.fallbackLoose)))) { G.loosenStep = true; gripLoosenNow(g); }
       // r10: gone only on a step where you really let something go, never on a stray action afterwards
-      else if (st === 'ghost' && pts >= g.earn[1] && (gained || G.letgoStep) && now > at.steps) gripGoNow(g);
+      else if (st === 'ghost' && pts >= g.earn[1] && (gained || G.letgoStep) && now > at.steps && lossOk(v)) gripGoNow(g);
       continue;
     }
-    if (st === 'held' && !(S.gripKept || {})[v] && test(g.loosen) && (tight === undefined || now - tight >= 5)) {
+    if (st === 'held' && !(S.gripKept || {})[v] && test(g.loosen) && (tight === undefined || now - tight >= 5) && (v === 'look' || !G.loosenStep)) {
+      if (v !== 'look') G.loosenStep = true;
       gripLoosenNow(g);
-    } else if (st === 'ghost' && v !== 'look' && G.letgoStep && now - at.steps >= 3) {
+    } else if (st === 'ghost' && v !== 'look' && G.letgoStep && now - at.steps >= 3 && lossOk(v)) {
       gripGoNow(g); // r10: a faint verb leaves on an act of letting go, not on a count of steps
     }
   }
+  G.loosenStep = false; G.lossStep = false;
   hiddenToTick(); patternTick(); loopTick();
 }
 /* r9: Ask, carrying Take, never reads as taking: "You take the crock" becomes "You ask, and are given the crock". */

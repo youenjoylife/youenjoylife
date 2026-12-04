@@ -1599,6 +1599,47 @@
             "if": {
               "all": [
                 {
+                  "any": [
+                    {
+                      "flag": "gotBerries"
+                    },
+                    {
+                      "flag": "gotApples"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_bare"
+                },
+                {
+                  "notVerb": "release"
+                }
+              ]
+            },
+            "text": "You sit under the old trees until the light goes long, and you don't pick. Waxwings work the high branches, and at dusk something heavier shakes a limb at the far end of the row. Not all of it is yours. It never was. You leave it where it hangs.",
+            "do": [
+              {
+                "set": "orchardWatched"
+              },
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "th6"
                 },
                 {
@@ -2394,6 +2435,37 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_bare"
+                },
+                {
+                  "notVerb": "release"
+                }
+              ]
+            },
+            "text": "You sit by the canes a long while and don't pick another berry. Waxwings drop onto the fence one by one, sleek, masked, polite, and when they see you've stopped, they come down into the canes. What you leave is what they get. You leave it.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r13flow"
+          },
           {
             "if": {
               "all": [

@@ -1461,6 +1461,23 @@
             "if": {
               "all": [
                 {
+                  "flag": "tracksLooked"
+                },
+                {
+                  "notFlag": "tracksRead"
+                },
+                {
+                  "phase": "Early Summer"
+                }
+              ]
+            },
+            "text": "Fresh ones over yesterday's, again. Whoever comes here doesn't come while you're looking for them. They come to someone who's still. The mud at the edge is pressed flat in one place, where somebody used to crouch.",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "hailDone"
@@ -2565,6 +2582,25 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_kiteSeen"
+                },
+                {
+                  "notFlag": "r9_kiteFree"
+                }
+              ]
+            },
+            "text": "You follow the string down with your eyes. Up top the kite pulls to go, hard, with every gust. Down here it's tied off to the low limb in a fist of knots. Two things holding one kite: the branch, and whoever tied those knots. Only one of them is a knot you could undo.",
+            "do": [
+              {
+                "set": "r13_kiteKnots"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
             "text": "High in the cottonwood, a kite: red paper gone pink with sun, its tail wound three times around a branch. The string comes all the way down to a low limb, where someone tied it off, tight, with a lot of knots.",
             "do": [
               {
@@ -2750,6 +2786,20 @@
             ],
             "tag": "r9verbs"
           }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "r9_kiteFree"
+            },
+            "text": "The string hums in the wind like a plucked wire, all that pull running down to the knots on the low limb and stopping there.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r13flow"
+          }
         ]
       },
       "tag": "r9verbs",
@@ -2764,6 +2814,9 @@
         "ask",
         "soften",
         "release"
+      ],
+      "_verbs_r13flow": [
+        "listen"
       ]
     },
     {

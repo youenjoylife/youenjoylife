@@ -1277,6 +1277,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "ringKilled"
+                },
+                {
+                  "notFlag": "nightVigil"
+                }
+              ]
+            },
+            "text": "The ring is cold and dirt-covered since the chinook. Nobody sits up all night by ashes. The fire would have to come back first.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -1346,6 +1360,64 @@
           ]
         },
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ringKilled"
+                },
+                {
+                  "has": [
+                    "fire_plough",
+                    "tinder_bundle"
+                  ]
+                }
+              ]
+            },
+            "text": "You scrape the dirt off the old ashes, set the hearth board, and spin. A coal; the nest; your breath. Fire again, in a ring that knows the wind now.",
+            "do": [
+              {
+                "unset": "ringKilled"
+              },
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "with": "fire_plough",
+            "tag": "r9time"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "The ring is dead under the dirt since the chinook. A new fire wants the hand drill and a tinder bundle, the same as the first time.",
+            "tag": "r9time"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "The ashes are cold and dirt-covered already. They don't need it.",
+            "tag": "r9time"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "flag": "fireMade"
+            },
+            "text": "Not on a good fire. Water's for the beds, or for a fire you mean to kill.",
+            "tag": "r9time"
+          },
+          {
+            "with": "water_bucket",
+            "text": "Cold ash. It doesn't need water.",
+            "tag": "r9time"
+          },
           {
             "if": {
               "all": [
@@ -2188,7 +2260,25 @@
         300
       ],
       "if": {
-        "phase": "Early Summer"
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "any": [
+              {
+                "flag": "emmaMet"
+              },
+              {
+                "count": [
+                  "talk_emma",
+                  ">=",
+                  1
+                ]
+              }
+            ]
+          }
+        ]
       },
       "art": [
         {
@@ -2288,6 +2378,9 @@
             "do": [
               {
                 "inc": "talk_emma"
+              },
+              {
+                "set": "emmaRoadkill"
               }
             ]
           },

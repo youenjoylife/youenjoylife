@@ -87,7 +87,8 @@ function gripTick() {
     if (g.earn) { // r9: earned, not timed
       if ((S.gripKept || {})[v]) continue;
       const pts = lgPoints(v), fb = !!(g.fallback && test(g.fallback));
-      if (st === 'held' && (pts >= g.earn[0] || fb)) gripLoosenNow(g);
+      // `fallbackLoose`: a late, gentle loosening so a door on the main thread never locks (ghost only)
+      if (st === 'held' && (pts >= g.earn[0] || fb || (g.fallbackLoose && test(g.fallbackLoose)))) gripLoosenNow(g);
       else if (st === 'ghost' && (pts >= g.earn[1] || fb)) gripGoNow(g);
       continue;
     }

@@ -1094,6 +1094,188 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Cold. The winter fire is laid in the box, ready. Up the flue, faint, the swifts: you're cooking at the fire circle until they fly.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold. Up the flue, faint, the swifts. You're cooking at the fire circle until they fly.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Cold, and the winter fire laid in the box: tinder, kindling, split wood. The flue above it is empty and cold, and a cold flue won't pull.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold and quiet. The flue is empty now; it only needs warming to draw.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Smoke seeps from every seam and hangs under the ceiling. Behind it, the winter fire's makings wait on the hearth, laid ready.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "smoke_back"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          },
+                          {
+                            "notFlag": "smoke_wait"
+                          },
+                          {
+                            "notFlag": "smoke_flown"
+                          }
+                        ]
+                      }
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "Lit and ticking, the firebox glowing. Beside it on the hearth, the winter fire's makings are laid ready: tinder, kindling, split wood.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "A black cast-iron cookstove, cold, with the winter fire laid in it, ready for a coal.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_flown"
                 },
                 {
@@ -1169,6 +1351,1298 @@
           }
         ],
         "use": [
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cream",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cream",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cream",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "skillet",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "skillet",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "skillet",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "nettles",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "nettles",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "nettles",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "sourcrock_rawstone",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "corn",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "corn",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "corn",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "dried_herbs",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "dried_herbs",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "dried_herbs",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "soap_pot",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "soap_pot",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "soap_pot",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans_soaked",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans_soaked",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans_soaked",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
+            "tag": "r9time"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
+            "tag": "r9time"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
+            "tag": "r9time"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "The warming shelf is cold iron. Nothing's burning under it: you're cooking at the fire circle while the swifts are in the chimney.",
+            "tag": "r9time"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "The warming shelf is cold iron. Nothing has burned under it since the swifts left, and the flue is cold.",
+            "tag": "r9time"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "The warming shelf is cold iron. Nothing's burning under it.",
+            "tag": "r9time"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "has": [
+                      "tinder_bundle",
+                      "kindling",
+                      "dry_wood"
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Fuel, and no flame to put to it. Up by the pipe, a little fire would have to come from somewhere.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of it until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "with": "straw",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of it and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. Something's up there.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "with": "straw",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of it until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "with": "dry_grass",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of it and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. Something's up there.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "with": "dry_grass",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a pinch pulled from the tinder bundle until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "with": "tinder_bundle",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a pinch pulled from the tinder bundle and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. Something's up there.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "with": "tinder_bundle",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "tinder_bundle",
+                    "dry_grass",
+                    "straw"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal off the hand drill into a pinch pulled from the tinder bundle until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "with": "fire_plough",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "tinder_bundle",
+                    "dry_grass",
+                    "straw"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal off the hand drill into a pinch pulled from the tinder bundle and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. Something's up there.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "with": "fire_plough",
+            "tag": "r9time"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You tip a coal into the firebox. It glows, and the smoke curls straight back out at you: the flue is a column of cold air sitting on the fire like a lid. You take the coal back before it dies.",
+            "tag": "r9time"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You lift it toward the firebox and stop. Light it now and the smoke goes straight up into the swifts' nest.",
+            "tag": "r9time"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "flag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull.",
+            "tag": "r9time"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull. Something quick and bright, up by the pipe?",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "tinder_bundle",
+                    "dry_grass",
+                    "straw"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from the pot into a pinch pulled from the tinder bundle until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "with": "ember_pot",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "tinder_bundle",
+                    "dry_grass",
+                    "straw"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from the pot into a pinch pulled from the tinder bundle and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. Something's up there.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "with": "ember_pot",
+            "tag": "r9time"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You tip a coal into the firebox. It glows, and the smoke curls straight back out at you: the flue is a column of cold air sitting on the fire like a lid. You take the coal back before it dies.",
+            "tag": "r9time"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You lift it toward the firebox and stop. Light it now and the smoke goes straight up into the swifts' nest.",
+            "tag": "r9time"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "flag": "smoke_warm"
+                }
+              ]
+            },
+            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull.",
+            "tag": "r9time"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull. Something quick and bright, up by the pipe?",
+            "tag": "r9time"
+          },
           {
             "tag": "r8fix",
             "with": "tinder_bundle",
@@ -2158,7 +3632,7 @@
             "if": {
               "notFlag": "stoveLit"
             },
-            "text": "Needs fire first: embers from the fire circle."
+            "text": "The iron is cold to the wrist. Nothing in the firebox but old ash."
           },
           {
             "with": "corn",
@@ -2387,6 +3861,60 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "act": 5
+                      },
+                      {
+                        "notFlag": "st_note_kitchen"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Nothing. Cold iron makes no sound.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Up the pipe, faint and steady: cheeping.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Nothing up the pipe now. Just cold air sliding down it.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 5
                 },
                 {
@@ -2469,6 +3997,44 @@
         "stay": [
           {
             "if": {
+              "any": [
+                {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You sit with your back to the cold iron. It takes your warmth instead of giving any.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "smoke_back"
@@ -2501,17 +4067,176 @@
         ],
         "release": [
           {
+            "if": {
+              "any": [
+                {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You let go of needing it warm right now. The iron stays cold. That's all right.",
+            "tag": "r9time"
+          },
+          {
             "text": "You let go of needing it warm right now. Funny: the iron is already warming.",
             "tag": "r8grip"
           }
         ],
         "ask": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You ask the stove what it needs. Cold air slides down the pipe onto your hand, and the iron says nothing at all.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You ask the stove what it needs. From up the flue: small voices, cheeping. Not now, they say. Not yet.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "notFlag": "stoveLit"
+            },
+            "text": "You ask the cold stove what it needs. Fire, and it can't make that itself.",
+            "tag": "r9time"
+          },
+          {
             "text": "You ask the stove what it needs. Dry wood, says the hiss of the last stick. Air, says the damper.",
             "tag": "r8grip"
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "notFlag": "stoveLit"
+                    },
+                    {
+                      "any": [
+                        {
+                          "all": [
+                            {
+                              "flag": "smoke_wait"
+                            },
+                            {
+                              "notFlag": "smoke_flown"
+                            },
+                            {
+                              "notFlag": "smoke_fixed"
+                            }
+                          ]
+                        },
+                        {
+                          "all": [
+                            {
+                              "flag": "smoke_flown"
+                            },
+                            {
+                              "notFlag": "smoke_fixed"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "You swing the firebox door. Cold ash, and the smell of old fires. The winter fire sits laid inside, ready for one coal's worth of flame.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "any": [
+                {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You swing the firebox door. Cold ash, and the smell of old fires.",
+            "tag": "r9time"
+          },
           {
             "if": {
               "notFlag": "stoveLit"
@@ -2747,7 +4472,7 @@
             "if": {
               "notHas": "starter"
             },
-            "text": "You take the starter crock.",
+            "text": "The starter crock comes into your hands, heavy and faintly sour.",
             "do": [
               {
                 "give": "starter"
@@ -6490,6 +8215,135 @@
         "listen": "It's the size of Amiya's. You put your hand next to it, not on it."
       },
       "tag": "story"
+    },
+    {
+      "id": "trapdoor",
+      "name": "Cellar Trapdoor",
+      "rect": [
+        560,
+        880,
+        300,
+        110
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "cellarKey"
+          },
+          {
+            "notFlag": "cellarOpen"
+          },
+          {
+            "not": {
+              "seen": "cellar"
+            }
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            575,
+            900,
+            270,
+            80
+          ],
+          "fill": "#5a3e28",
+          "r": 6
+        },
+        {
+          "rect": [
+            585,
+            908,
+            250,
+            64
+          ],
+          "fill": "#6b4a30",
+          "r": 4
+        },
+        {
+          "ellipse": [
+            710,
+            940,
+            16,
+            12
+          ],
+          "fill": "none",
+          "stroke": "#2a2a2a",
+          "sw": 4
+        },
+        {
+          "rect": [
+            790,
+            925,
+            22,
+            28
+          ],
+          "fill": "#b8923a",
+          "r": 4
+        }
+      ],
+      "actions": {
+        "look": "Under the rug, a trapdoor with an iron ring, and a brass padlock through the hasp.",
+        "use": [
+          {
+            "with": "cellar_key",
+            "text": "The key turns stiffly, then all at once. The padlock drops open into your palm. You hang it on the hasp, key and all, and lift the trapdoor on cool air that smells of apples remembered.",
+            "do": [
+              {
+                "take": "cellar_key"
+              },
+              {
+                "set": "cellarOpen"
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "It doesn't fit the padlock. Brass wants brass."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "has": "cellar_key"
+            },
+            "text": "The key turns stiffly, then all at once. The padlock drops open into your palm. You hang it on the hasp, key and all, and lift the trapdoor on cool air that smells of apples remembered.",
+            "do": [
+              {
+                "take": "cellar_key"
+              },
+              {
+                "set": "cellarOpen"
+              }
+            ]
+          },
+          {
+            "text": "You lift the ring. The padlock holds."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "has": "cellar_key"
+            },
+            "text": "The key turns stiffly, then all at once. The padlock drops open into your palm. You hang it on the hasp, key and all, and lift the trapdoor on cool air that smells of apples remembered.",
+            "do": [
+              {
+                "take": "cellar_key"
+              },
+              {
+                "set": "cellarOpen"
+              }
+            ]
+          },
+          {
+            "text": "The padlock holds. Whatever's below waits."
+          }
+        ],
+        "listen": "Cool air through the cracks, and under it, very faint, a knock. Patient."
+      },
+      "tag": "r9time"
     }
   ],
   "exits": [
@@ -6537,7 +8391,14 @@
       "to": "cellar",
       "label": "Down to the root cellar",
       "if": {
-        "flag": "cellarKey"
+        "any": [
+          {
+            "flag": "cellarOpen"
+          },
+          {
+            "seen": "cellar"
+          }
+        ]
       },
       "blocked": "The cellar trapdoor is padlocked. A tag in Yoshua's quick, slanting hand: THE LAND WILL FEED YOU IF YOU FEED IT FIRST.",
       "hidden": {
@@ -6550,7 +8411,10 @@
         "if": {
           "flag": "cellarKey"
         }
-      }
+      },
+      "via": [
+        "trapdoor"
+      ]
     },
     {
       "to": "herbs",

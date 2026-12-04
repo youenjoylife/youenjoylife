@@ -91,6 +91,7 @@ for g in cfg['grip']:
         g['earn'] = [1, 2]
         g['letgo'] = [F('goatAsked'), F('st_crowWatch'), F('st_troutDrift'), F('oldOneFree'), F('diggerWatched'), F('crowsFed')]
         g['fallback'] = {"act": 5}
+        g['fallbackLoose'] = ALL({"act": 4}, F('st_doorTold'))  # never a lock at the low door
         g['ghostText'] = "TAKE goes faint on your list. You let something go, and it came anyway. Somewhere, in his hand: " + QUOTE
         g['goneText'] = "TAKE crumbles off your list, letter by letter."
         g['heirText'] = "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now.)"
@@ -98,8 +99,9 @@ for g in cfg['grip']:
     if g['verb'] == 'make':
         g.pop('loosen', None)
         g['earn'] = [1, 2]
-        g['letgo'] = [F('st_starterLeft'), F('smoke_nest'), {"pzDone": "drypile"}, F('hailSit')]
+        g['letgo'] = [F('st_starterLeft'), F('starter_risen'), F('smoke_wait'), {"pzDone": "drypile"}, F('hailSit')]
         g['fallback'] = {"act": 5}
+        g['fallbackLoose'] = ANY(ALL({"act": 4}, {"phase": "Early Fall"}), ALL({"act": 4}, F('st_doorTold')))
         g['ghostText'] = "MAKE goes faint. Something became, this time, without your hands in it."
         g['tightenText'] = "MAKE darkens on your list again. You stood over it until it was yours to fix."
 cfg['heirLead'] = {k: v for k, v in cfg.get('heirLead', {}).items() if k != 'from_take'}  # the rule itself says it now ("You ask, and are given...")

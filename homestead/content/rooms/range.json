@@ -960,6 +960,27 @@
             "if": {
               "all": [
                 {
+                  "any": [
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "phase": "Early Fall"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "Grass and an old backstop. The air feels like waiting. A mist is gathering at the far end that wasn't there a moment ago.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "notFlag": "stagDone"
                 },
                 {
@@ -980,6 +1001,27 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "phase": "Early Fall"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "stagDone"
+                }
+              ]
+            },
+            "text": "You stand in the grass and wait. The air goes still.",
+            "tag": "r9time"
+          },
           {
             "if": {
               "notFlag": "stagDone"

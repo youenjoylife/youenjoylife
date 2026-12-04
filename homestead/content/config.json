@@ -27,7 +27,7 @@
     "Long, hot days. Thunderheads over the peaks. Hail weather.",
     "Cooling nights. Everything ripening is racing to finish.",
     "Early October is near. The soil cools. Garlic weather, and time to bring everything in.",
-    "Everything you needed is in."
+    "The cold has come."
   ],
   "ticksPerPhase": 10,
   "daysPerTick": 3,
@@ -1666,7 +1666,17 @@
     {
       "id": "chinook",
       "if": {
-        "phase": "Early Fall"
+        "all": [
+          {
+            "phase": "Early Fall"
+          },
+          {
+            "elapsed": [
+              "season4",
+              1
+            ]
+          }
+        ]
       },
       "text": "A chinook roars off the peaks overnight, warm and wild. By morning it's gone, and so is anything not tied down.",
       "do": []
@@ -2401,24 +2411,17 @@
             ]
           },
           {
-            "any": [
-              {
-                "flag": "frostCame"
-              },
-              {
-                "phase": "First Frost"
-              }
-            ]
+            "flag": "noticedFine"
+          },
+          {
+            "flag": "frostCame"
           }
         ]
       },
-      "text": "<span class=\"phase\">The map folds.</span> You stand in every place you've tended at once, and in the middle, the light from Amiya's last drawing.",
+      "text": "<span class=\"phase\">The map folds.</span> For a breath you stand in every place you've tended at once, and in the middle, the light from Amiya's last drawing. Then you're back where you were. Up on the hill, the light is waiting for you to walk to it.",
       "do": [
         {
           "act": 5
-        },
-        {
-          "go": "circle"
         }
       ],
       "ifCore": {
@@ -2706,12 +2709,25 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "elapsed": [
+                  "milkedAt",
+                  2
+                ]
+              }
+            ]
           },
           {
-            "elapsed": [
-              "milkedAt",
-              2
+            "room": [
+              "gate",
+              "land",
+              "kitchen",
+              "frontroom",
+              "barn"
             ]
           }
         ]
@@ -2732,10 +2748,23 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "Late Summer"
+              }
+            ]
           },
           {
-            "phase": "Late Summer"
+            "room": [
+              "gate",
+              "land",
+              "kitchen",
+              "frontroom",
+              "barn"
+            ]
           }
         ]
       },
@@ -3622,6 +3651,16 @@
       "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows.",
       "do": [
         {
+          "rules": [
+            {
+              "if": {
+                "phase": "Early Fall"
+              },
+              "text": "Summer's end has come and gone. It waited for you anyway."
+            }
+          ]
+        },
+        {
           "set": [
             "stagDone",
             "stagHere"
@@ -3786,7 +3825,7 @@
                 "text": "Shout and wave your arms. Drive it off the range.",
                 "then": [
                   {
-                    "text": "It finishes looking at you, then walks through the backstop as if the earth were fog.",
+                    "text": "You shout, and wave your arms, and it finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
                     "do": [
                       {
                         "unset": "stagHere"
@@ -3795,8 +3834,13 @@
                         "set": "stagShooed"
                       },
                       {
+                        "meter": {
+                          "spirit": -1
+                        }
+                      },
+                      {
                         "ripple": {
-                          "text": "The pale stag left when it was ready.",
+                          "text": "You drove the pale stag off the range. It went through the backstop like fog, and left no trail.",
                           "thread": "stag"
                         }
                       },
@@ -3811,7 +3855,8 @@
           }
         }
       ],
-      "tag": "ripples"
+      "tag": "ripples",
+      "deed": true
     },
     {
       "id": "stagAfter",
@@ -3942,6 +3987,21 @@
                       ]
                     }
                   ]
+                }
+              ]
+            },
+            {
+              "tag": "r9time",
+              "if": {
+                "flag": "stagShooed"
+              },
+              "text": "No deer come near the place all fall. The garden is safe, and the draw is empty at dusk. You find you miss them.",
+              "do": [
+                {
+                  "ripple": {
+                    "text": "After you drove the stag off, the deer kept away all fall.",
+                    "thread": "stag"
+                  }
                 }
               ]
             },
@@ -4686,13 +4746,26 @@
       "if": {
         "all": [
           {
-            "flag": "yearTwo"
+            "all": [
+              {
+                "flag": "yearTwo"
+              },
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "Early Summer"
+              }
+            ]
           },
           {
-            "flag": "barnAwake"
-          },
-          {
-            "phase": "Early Summer"
+            "room": [
+              "gate",
+              "land",
+              "kitchen",
+              "frontroom",
+              "barn"
+            ]
           }
         ]
       },
@@ -4770,10 +4843,23 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "Early Fall"
+              }
+            ]
           },
           {
-            "phase": "Early Fall"
+            "room": [
+              "gate",
+              "land",
+              "kitchen",
+              "frontroom",
+              "barn"
+            ]
           }
         ]
       },
@@ -4963,7 +5049,8 @@
         {
           "skill": "th3"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "th4",
@@ -5017,7 +5104,8 @@
         {
           "skill": "th5"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "th6",
@@ -5044,7 +5132,8 @@
         {
           "skill": "th6"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "th7",
@@ -5067,10 +5156,7 @@
                 "flag": "gotApples"
               },
               {
-                "phase": "Late Summer"
-              },
-              {
-                "phase": "Early Fall"
+                "flag": "orchardWatched"
               }
             ]
           },
@@ -5087,7 +5173,8 @@
         {
           "skill": "th7"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "th8",
@@ -5114,7 +5201,8 @@
         {
           "skill": "th8"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "th9",
@@ -5141,7 +5229,8 @@
         {
           "skill": "th9"
         }
-      ]
+      ],
+      "deed": true
     },
     {
       "id": "fr_straw",
@@ -5461,12 +5550,36 @@
       "id": "frostFinale",
       "tag": "pacing",
       "if": {
-        "phase": "First Frost"
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "noticedFine"
+          }
+        ]
       },
-      "text": "Silver on everything: the fence rails, the woodpile, the bare beds. The house is warm and the cellar is full. And up on the hill, at dusk, a light like noon. Up on the hill, the light is waiting.",
+      "text": "Silver on everything: the fence rails, the woodpile, the bare beds.",
       "do": [
         {
-          "act": 5
+          "rules": [
+            {
+              "if": {
+                "meter": [
+                  "food",
+                  ">=",
+                  5
+                ]
+              },
+              "text": "The house is warm and the cellar is full."
+            },
+            {
+              "text": "The house is warm. The cellar shelves are thinner than you'd like, but what's there is there."
+            }
+          ]
+        },
+        {
+          "text": "And up on the hill, at dusk, a light like noon. Up on the hill, the light is waiting."
         },
         {
           "set": "frostCame"
@@ -5979,7 +6092,14 @@
                   }
                 ],
                 "if": {
-                  "flag": "butcheryTaught"
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
                 }
               },
               {
@@ -6838,16 +6958,23 @@
       "if": {
         "all": [
           {
-            "flag": "smoke_wait"
-          },
-          {
-            "notFlag": "smoke_fixed"
-          },
-          {
-            "elapsed": [
-              "smoke_waitAt",
-              14
+            "all": [
+              {
+                "flag": "smoke_wait"
+              },
+              {
+                "notFlag": "smoke_fixed"
+              },
+              {
+                "elapsed": [
+                  "smoke_waitAt",
+                  14
+                ]
+              }
             ]
+          },
+          {
+            "notFlag": "smoke_flown"
           }
         ]
       },
@@ -6911,13 +7038,20 @@
       "if": {
         "all": [
           {
-            "flag": "smoke_back"
+            "all": [
+              {
+                "flag": "smoke_back"
+              },
+              {
+                "notFlag": "smoke_fixed"
+              },
+              {
+                "phase": "Early Fall"
+              }
+            ]
           },
           {
-            "notFlag": "smoke_fixed"
-          },
-          {
-            "phase": "Early Fall"
+            "notFlag": "smoke_flown"
           }
         ]
       },
@@ -7261,6 +7395,134 @@
                       },
                       {
                         "unset": "cloth_on_table"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "notFlag": "hailDone"
+                            },
+                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                            "do": [
+                              {
+                                "set": "hailDone"
+                              },
+                              {
+                                "mark": "hailDay"
+                              },
+                              {
+                                "rules": [
+                                  {
+                                    "if": {
+                                      "flag": "hailCover"
+                                    },
+                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
+                                    "do": []
+                                  },
+                                  {
+                                    "if": {
+                                      "notFlag": "hailCover"
+                                    },
+                                    "text": "The tomatoes are shredded to the stalks.",
+                                    "do": [
+                                      {
+                                        "set": "tomatoesHailed"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "choice": {
+                                  "prompt": "You stand in the wreck. What do you do?",
+                                  "options": [
+                                    {
+                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
+                                      "then": [
+                                        {
+                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+                                          "do": [
+                                            {
+                                              "set": "hailPull"
+                                            },
+                                            {
+                                              "clock": 1
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you sowed again.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
+                                      "then": [
+                                        {
+                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
+                                          "do": [
+                                            {
+                                              "set": "hailTrim"
+                                            },
+                                            {
+                                              "clock": 1.5
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you kept the living.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
+                                      "then": [
+                                        {
+                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
+                                          "do": [
+                                            {
+                                              "set": "hailSit"
+                                            },
+                                            {
+                                              "evo": 2
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you waited.",
+                                                "thread": "hail"
+                                              }
+                                            },
+                                            {
+                                              "letgo": [
+                                                "make",
+                                                "hail"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -7283,6 +7545,134 @@
                       },
                       {
                         "tighten": "use"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "notFlag": "hailDone"
+                            },
+                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                            "do": [
+                              {
+                                "set": "hailDone"
+                              },
+                              {
+                                "mark": "hailDay"
+                              },
+                              {
+                                "rules": [
+                                  {
+                                    "if": {
+                                      "flag": "hailCover"
+                                    },
+                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
+                                    "do": []
+                                  },
+                                  {
+                                    "if": {
+                                      "notFlag": "hailCover"
+                                    },
+                                    "text": "The tomatoes are shredded to the stalks.",
+                                    "do": [
+                                      {
+                                        "set": "tomatoesHailed"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "choice": {
+                                  "prompt": "You stand in the wreck. What do you do?",
+                                  "options": [
+                                    {
+                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
+                                      "then": [
+                                        {
+                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+                                          "do": [
+                                            {
+                                              "set": "hailPull"
+                                            },
+                                            {
+                                              "clock": 1
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you sowed again.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
+                                      "then": [
+                                        {
+                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
+                                          "do": [
+                                            {
+                                              "set": "hailTrim"
+                                            },
+                                            {
+                                              "clock": 1.5
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you kept the living.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
+                                      "then": [
+                                        {
+                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
+                                          "do": [
+                                            {
+                                              "set": "hailSit"
+                                            },
+                                            {
+                                              "evo": 2
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you waited.",
+                                                "thread": "hail"
+                                              }
+                                            },
+                                            {
+                                              "letgo": [
+                                                "make",
+                                                "hail"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -7305,6 +7695,134 @@
                       },
                       {
                         "skill": "st_storm"
+                      },
+                      {
+                        "rules": [
+                          {
+                            "if": {
+                              "notFlag": "hailDone"
+                            },
+                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
+                            "do": [
+                              {
+                                "set": "hailDone"
+                              },
+                              {
+                                "mark": "hailDay"
+                              },
+                              {
+                                "rules": [
+                                  {
+                                    "if": {
+                                      "flag": "hailCover"
+                                    },
+                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
+                                    "do": []
+                                  },
+                                  {
+                                    "if": {
+                                      "notFlag": "hailCover"
+                                    },
+                                    "text": "The tomatoes are shredded to the stalks.",
+                                    "do": [
+                                      {
+                                        "set": "tomatoesHailed"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "choice": {
+                                  "prompt": "You stand in the wreck. What do you do?",
+                                  "options": [
+                                    {
+                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
+                                      "then": [
+                                        {
+                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
+                                          "do": [
+                                            {
+                                              "set": "hailPull"
+                                            },
+                                            {
+                                              "clock": 1
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you sowed again.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
+                                      "then": [
+                                        {
+                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
+                                          "do": [
+                                            {
+                                              "set": "hailTrim"
+                                            },
+                                            {
+                                              "clock": 1.5
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you kept the living.",
+                                                "thread": "hail"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
+                                      "then": [
+                                        {
+                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
+                                          "do": [
+                                            {
+                                              "set": "hailSit"
+                                            },
+                                            {
+                                              "evo": 2
+                                            },
+                                            {
+                                              "skill": "hail_recovery"
+                                            },
+                                            {
+                                              "ripple": {
+                                                "text": "After the hail, you waited.",
+                                                "thread": "hail"
+                                              }
+                                            },
+                                            {
+                                              "letgo": [
+                                                "make",
+                                                "hail"
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        ]
                       }
                     ]
                   }
@@ -7862,6 +8380,40 @@
       },
       "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're ready for the beds.",
       "tag": "r8bugs"
+    },
+    {
+      "id": "emma_arrives",
+      "room": "fire",
+      "if": {
+        "all": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "fireMade"
+          },
+          {
+            "notFlag": "ringKilled"
+          },
+          {
+            "notFlag": "emmaMet"
+          },
+          {
+            "count": [
+              "talk_emma",
+              "==",
+              0
+            ]
+          }
+        ]
+      },
+      "text": "Someone is at the ring when you come down the path: a woman with wild hair and bare feet, feeding your fire as if she'd done it all her life. \"Emma,\" she says, not getting up. \"I walk the creek. Your smoke said somebody was finally home.\"",
+      "do": [
+        {
+          "set": "emmaMet"
+        }
+      ],
+      "tag": "r9time"
     },
     {
       "id": "r9_beCircle",
@@ -9019,7 +9571,8 @@
           "done": {
             "flag": "unlocked"
           },
-          "why": "The family's letter said the land would feed you, if you fed it first."
+          "why": "The family's letter said the land would feed you, if you fed it first.",
+          "where": "gate"
         },
         {
           "t": "The house is cold. Find out why.",
@@ -9053,7 +9606,8 @@
           "done": {
             "flag": "fireMade"
           },
-          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it."
+          "why": "No matches. Fire is warmth, cooking and light, and the whole year needs it.",
+          "where": "fire"
         },
         {
           "t": "Carry the fire home to the cookstove.",
@@ -9063,7 +9617,11 @@
           "done": {
             "flag": "stoveLit"
           },
-          "why": "A warm house first. Everything else can wait a night."
+          "why": "A warm house first. Everything else can wait a night.",
+          "where": "kitchen",
+          "stall": [
+            "The kitchen is cold enough to see your breath. The cookstove's door hangs open, waiting."
+          ]
         },
         {
           "t": "The goats are calling. Milk them in the barn.",
@@ -9073,7 +9631,8 @@
           "done": {
             "marked": "milkedAt"
           },
-          "why": "Their udders are full and aching. Milk is food, every single day."
+          "why": "Their udders are full and aching. Milk is food, every single day.",
+          "where": "barn"
         },
         {
           "t": "Keep the milk cold, in the dairy.",
@@ -9134,7 +9693,8 @@
           "done": {
             "flag": "th3"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "compost"
         },
         {
           "t": "\"Dig in the old finished heap. Something of theirs is waiting.\"",
@@ -9173,7 +9733,11 @@
           "done": {
             "flag": "th4"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "kitchen",
+          "stall": [
+            "Bigu sits on the rug over the cellar trapdoor and won't move, the way cats sit on the one thing you need."
+          ]
         },
         {
           "t": "\"The beds come first. They're hungry.\"",
@@ -9212,7 +9776,8 @@
           "done": {
             "flag": "th5"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "garden"
         },
         {
           "t": "\"Follow the water down. Someone at the river has been waiting.\"",
@@ -9251,7 +9816,8 @@
           "done": {
             "flag": "th6"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "river"
         },
         {
           "t": "\"Fruit is coming on the old trees. The rest isn't only yours.\"",
@@ -9263,28 +9829,21 @@
               {
                 "any": [
                   {
-                    "any": [
-                      {
-                        "flag": "berriesDrying"
-                      },
-                      {
-                        "flag": "gotBerries"
-                      },
-                      {
-                        "flag": "gotApples"
-                      }
-                    ]
+                    "flag": "berriesDrying"
                   },
                   {
-                    "flag": "th7"
+                    "flag": "gotBerries"
+                  },
+                  {
+                    "flag": "gotApples"
+                  },
+                  {
+                    "flag": "orchardWatched"
                   }
                 ]
               },
               {
-                "phase": "Late Summer"
-              },
-              {
-                "phase": "Early Fall"
+                "flag": "th7"
               }
             ]
           },
@@ -9293,7 +9852,11 @@
             "\"Who else is watching that fruit ripen?\"",
             "\"Pick the orchard as it ripens.\""
           ],
-          "where": "orchard"
+          "where": "orchard",
+          "stall": [
+            "Waxwings pour over the house toward the orchard, hundreds of them, talking all at once.",
+            "At dusk something heavy moves at the far end of the orchard and a branch shakes, and then it's quiet."
+          ]
         },
         {
           "t": "Something of theirs is waiting in the orchard.",
@@ -9312,6 +9875,9 @@
                   },
                   {
                     "flag": "gotApples"
+                  },
+                  {
+                    "flag": "orchardWatched"
                   }
                 ]
               }
@@ -9334,52 +9900,36 @@
               },
               {
                 "flag": "fireMade"
-              },
-              {
-                "notFlag": "nightVigil"
-              },
-              {
-                "before": "Late Summer"
               }
             ]
           },
           "done": {
-            "any": [
-              {
-                "flag": "nightVigil"
-              },
-              {
-                "not": {
-                  "before": "Late Summer"
-                }
-              }
-            ]
+            "flag": "nightVigil"
           },
           "why": "Until the sky grays. The year turns at night.",
           "tag": "r8story",
           "nudge": [
             "\"The fire circle, after dark. Don't leave until morning.\"",
             "\"Light the fire at the circle and Stay there, all night.\""
+          ],
+          "where": "fire",
+          "stall": [
+            "At dusk, from the fire circle, a crackle, though nobody's there. When you look, only the ring, and the long dark coming.",
+            "Bigu sits by the cold ring at sundown with her paws tucked under, facing the dark, as if she's saving you a place."
           ]
         },
         {
           "t": "Lay the winter fire in the cookstove: a tinder bundle, kindling, dry wood.",
           "show": {
-            "all": [
+            "any": [
               {
-                "any": [
-                  {
-                    "not": {
-                      "before": "Early Fall"
-                    }
-                  },
-                  {
-                    "flag": "deepOpen"
-                  }
-                ]
+                "phase": "Early Fall"
               },
               {
-                "notFlag": "winterFireLaid"
+                "flag": "deepOpen"
+              },
+              {
+                "flag": "winterFireLaid"
               }
             ]
           },
@@ -9391,33 +9941,13 @@
           "nudge": [
             "\"What would you want ready, the first night it freezes?\"",
             "\"Tinder from the hills, kindling and dry wood from the old stack, laid in the cookstove.\""
-          ]
-        },
-        {
-          "t": "When you're ready, light the lantern and go to the back of the cellar.",
-          "show": {
-            "all": [
-              {
-                "not": {
-                  "before": "Early Fall"
-                }
-              },
-              {
-                "act": 4
-              },
-              {
-                "notFlag": "th9"
-              },
-              {
-                "notFlag": "deepOpen"
-              }
-            ]
-          },
-          "done": {
-            "flag": "deepOpen"
-          },
-          "why": "What's at the back of the dark, when you stop reaching for the light?",
-          "tag": "r8story"
+          ],
+          "where": "kitchen",
+          "stall": [
+            "A cold draft finds you in the kitchen, pouring down out of the empty firebox. The first real cold isn't far.",
+            "Bigu sits in front of the cookstove and stares at it, the way she stares at a door she wants opened."
+          ],
+          "lead": true
         },
         {
           "t": "\"Something pale comes to the north field at summer's end. Leave the bow.\"",
@@ -9441,7 +9971,12 @@
               }
             ]
           },
-          "why": "What do you see when you stop aiming? (Until summer's end, the year is yours: the river, the garden, whatever calls.)"
+          "why": "What do you see when you stop aiming? (Until summer's end, the year is yours: the river, the garden, whatever calls.)",
+          "where": "range",
+          "stall": [
+            "At the far end of the north field, at the edge of a mist that shouldn't be there, something pale lifts its head. Then it's gone.",
+            "The deer have stopped coming to the garden. All of them, at once, as if something called them north."
+          ]
         },
         {
           "t": "Something of theirs is waiting at the north field.",
@@ -9465,7 +10000,8 @@
           "done": {
             "flag": "th8"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "range"
         },
         {
           "t": "\"The cold comes whether you're ready or not. Walls, a roof, dry wood.\"",
@@ -9518,49 +10054,30 @@
           "done": {
             "flag": "th9"
           },
-          "why": "You did what the note asked. They always left the next one where you'd need it."
-        },
-        {
-          "t": "Sit up all night by the fire, at the fire circle.",
-          "show": {
-            "all": [
-              {
-                "act": 3
-              },
-              {
-                "flag": "fireMade"
-              },
-              {
-                "notFlag": "nightVigil"
-              },
-              {
-                "before": "Early Fall"
-              }
-            ]
-          },
-          "done": {
-            "any": [
-              {
-                "flag": "nightVigil"
-              },
-              {
-                "not": {
-                  "before": "Early Fall"
-                }
-              }
-            ]
-          },
-          "why": "Until the sky grays. The year turns at night.",
-          "tag": "r8story",
-          "nudge": [
-            "\"The fire circle, after dark. Don't leave until morning.\"",
-            "\"Light the fire at the circle and Stay there, all night.\""
-          ]
+          "why": "You did what the note asked. They always left the next one where you'd need it.",
+          "where": "build"
         },
         {
           "t": "\"When you're ready, light the lantern and go to the back of the cellar.\"",
           "show": {
-            "flag": "th9"
+            "any": [
+              {
+                "flag": "th9"
+              },
+              {
+                "flag": "deepOpen"
+              },
+              {
+                "all": [
+                  {
+                    "phase": "Early Fall"
+                  },
+                  {
+                    "act": 4
+                  }
+                ]
+              }
+            ]
           },
           "done": {
             "flag": "deepOpen"
@@ -9570,7 +10087,11 @@
             "\"Where the light doesn't go.\"",
             "\"A candle, and the back of the cellar.\""
           ],
-          "where": "cellar"
+          "where": "cellar",
+          "stall": [
+            "From under the kitchen floor, faint: a knock. Patient. Not asking to be let in."
+          ],
+          "lead": true
         },
         {
           "t": "Go through the low door, under the hill.",
@@ -9581,7 +10102,12 @@
             "seen": "underhill"
           },
           "why": "It was never shut.",
-          "tag": "r8story"
+          "tag": "r8story",
+          "where": "cellar",
+          "stall": [
+            "Warm air breathes up the cellar steps, smelling of bread and earth, from somewhere deeper than the cellar."
+          ],
+          "lead": true
         },
         {
           "t": "Sit on the worn floor under the hill, and stay.",
@@ -9596,7 +10122,13 @@
           "nudge": [
             "\"Under the hill, the floor is worn smooth in one place.\"",
             "\"Stay on the worn floor under the hill.\""
-          ]
+          ],
+          "where": "underhill",
+          "stall": [
+            "Under the kitchen floor, so faint you might be imagining it: someone settling down to sit, and a long breath out.",
+            "Bigu goes down the cellar steps and doesn't come back up. When you look, she's sitting under the hill, in the worn place, waiting."
+          ],
+          "lead": true
         },
         {
           "t": "Wait for the first frost. Go where you like. Listen to things.",
@@ -9620,8 +10152,9 @@
               }
             ]
           },
-          "why": "The cellar is full, the fire is laid. The cold is coming, and you're ready.",
-          "tag": "r8story"
+          "why": "The fire is laid. You've sat where they sat. The cold is coming; let the days go by.",
+          "tag": "r8story",
+          "lead": true
         },
         {
           "t": "Up on the hill, the light is waiting. Go to it, and stay.",
@@ -9645,8 +10178,10 @@
               }
             ]
           },
-          "why": "You know the way.",
-          "tag": "r8story"
+          "why": "Stay with the light in the middle, and choose.",
+          "tag": "r8story",
+          "where": "circle",
+          "lead": true
         }
       ],
       "r8nudged": true
@@ -9825,7 +10360,17 @@
             "flag": "unlocked"
           },
           {
-            "flag": "gotLetter"
+            "any": [
+              {
+                "flag": "gotLetter"
+              },
+              {
+                "has": "letter"
+              },
+              {
+                "flag": "hasNotebook"
+              }
+            ]
           }
         ]
       },
@@ -9840,7 +10385,17 @@
         {
           "t": "Read Yoshua's letter in the mailbox",
           "done": {
-            "flag": "gotLetter"
+            "any": [
+              {
+                "flag": "gotLetter"
+              },
+              {
+                "has": "letter"
+              },
+              {
+                "flag": "hasNotebook"
+              }
+            ]
           }
         }
       ]
@@ -10112,7 +10667,7 @@
             "count": [
               "voices",
               ">=",
-              7
+              3
             ]
           },
           {
@@ -15363,17 +15918,7 @@
           "flag": "winterFireLaid"
         },
         {
-          "any": [
-            {
-              "flag": "deepOpen"
-            },
-            {
-              "elapsed": [
-                "season4",
-                8
-              ]
-            }
-          ]
+          "flag": "noticedFine"
         }
       ]
     }
@@ -16091,8 +16636,84 @@
         "\"Warm the flue with a lit twist of straw, from the bales in the compost yard. Then look at the chimney from outside.\""
       ],
       "hints": {
-        "kitchen": "Smoke hangs under the ceiling. The stove won't draw.",
-        "land": "Small dark birds circle the cob house chimney."
+        "kitchen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                }
+              ]
+            },
+            "text": "Smoke hangs under the ceiling. The stove won't draw."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "The stove sits cold. Up the flue, faint, the swifts."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "The stove sits cold, its flue empty and quiet."
+          }
+        ],
+        "land": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "Small dark birds circle the cob house chimney."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "No birds over the chimney now. It stands quiet against the sky."
+          }
+        ]
       },
       "steps": [
         {
@@ -17621,7 +18242,8 @@
     "meter:food": "enough food put by",
     "meter:water": "enough water stored",
     "meter:warmth": "enough warmth for winter",
-    "elapsed": "a few more days"
+    "elapsed": "a few more days",
+    "noticedFine": "you, sitting on the worn floor under the hill"
   },
   "grip": [
     {
@@ -17657,6 +18279,16 @@
       "fallback": {
         "act": 5
       },
+      "fallbackLoose": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "flag": "st_doorTold"
+          }
+        ]
+      },
       "tightenText": "TAKE darkens on your list again. Your hand closed before you decided to."
     },
     {
@@ -17674,7 +18306,10 @@
           "flag": "st_starterLeft"
         },
         {
-          "flag": "smoke_nest"
+          "flag": "starter_risen"
+        },
+        {
+          "flag": "smoke_wait"
         },
         {
           "pzDone": "drypile"
@@ -17685,6 +18320,30 @@
       ],
       "fallback": {
         "act": 5
+      },
+      "fallbackLoose": {
+        "any": [
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "phase": "Early Fall"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "act": 4
+              },
+              {
+                "flag": "st_doorTold"
+              }
+            ]
+          }
+        ]
       },
       "tightenText": "MAKE darkens on your list again. You stood over it until it was yours to fix."
     },
@@ -18289,7 +18948,7 @@
       ],
       "listen": [
         "Meadowlarks, wind in the grass, a fence wire humming.",
-        "The creek far off, and closer, bees in the clover."
+        "The creek far off, and closer, a magpie scolding something."
       ]
     },
     "kitchen": {
@@ -18409,19 +19068,19 @@
       ],
       "release": [
         "You let the pile do what piles do. It doesn't need you watching.",
-        "You let go of {the}. Steam curls up off the heap into the cold air and disappears."
+        "You let go of {the}. A fly circles it, and settles."
       ],
       "ask": [
-        "You ask {the}. A thread of steam answers, and a smell like bread and earth.",
-        "You ask what the pile needs. Air, says the crusted side. Water, says the dry corner."
+        "You ask {the}. It answers the only way a heap can: by what it's made of.",
+        "You ask what the pile needs. The dry corner and the soggy corner answer differently."
       ],
       "stay": [
-        "You stay with {the}. Flies, a beetle, and a warmth you can feel from a step away.",
-        "You sit by the pile a while. It's working. You can hear it, almost."
+        "You stay with {the}. Flies, a beetle, and the smell of the yard, sweet and rank at once.",
+        "You sit by the pile a while. Whatever it's doing, it's doing it slowly."
       ],
       "listen": [
-        "Flies, a beetle in the straw, and under it the faint crackle of a pile at work.",
-        "Steam ticking off the heap, and a wren in the straw."
+        "Flies, and a beetle in the straw.",
+        "A wren in the straw, and the wind in the boards."
       ]
     },
     "fire": {
@@ -18777,6 +19436,36 @@
       ]
     }
   },
+  "seasonMinDays": [
+    0,
+    2,
+    3,
+    3,
+    2
+  ],
+  "spoil": [
+    {
+      "item": "milk",
+      "if": {
+        "elapsed": [
+          "milkedAt",
+          2
+        ]
+      },
+      "text": "<span class=\"down\">The milk in your pail has gone thick and sour-smelling. Clabber now. Warm milk doesn't wait.</span>",
+      "do": [
+        {
+          "swap": [
+            "milk",
+            "pail"
+          ]
+        },
+        {
+          "give": "clabber"
+        }
+      ]
+    }
+  ],
   "replies": {
     "y_me2": {
       "on": "y_me1",

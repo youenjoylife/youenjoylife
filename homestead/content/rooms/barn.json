@@ -1,10 +1,10 @@
 {
   "id": "barn",
   "name": "Goat Barn and Milking Stand",
-  "first": "The barn smells of hay, goat and the sweet dust of old wood. Two does look up from the manger: Juniper, white and dignified, and Bramble, tan and suspicious. A wooden milking stand with a stanchion to hold a goat's head while she eats. The hens' coop in one corner. A corn crib. A ladder to the hay loft. And the big gate out to the pasture.",
+  "first": "The barn smells of hay, goat and the sweet dust of old wood. Two does look up from the manger: Juniper, white and dignified, and Bramble, tan and suspicious. A wooden milking stand with a stanchion to hold a goat's head while she eats. The hens' coop in one corner. A ladder to the hay loft. And the big gate out to the pasture.",
   "desc": [
     {
-      "text": "The goats, the milking stand, the coop, the corn crib, the loft and the pasture gate."
+      "text": "The goats, the milking stand, the coop, the loft and the pasture gate."
     }
   ],
   "art": [
@@ -3937,9 +3937,19 @@
     {
       "text": "Two does with tight, full udders, calling. A pail hangs on its hook.",
       "if": {
-        "not": {
-          "marked": "milkedAt"
-        }
+        "all": [
+          {
+            "not": {
+              "marked": "milkedAt"
+            }
+          },
+          {
+            "notHas": [
+              "pail",
+              "milk"
+            ]
+          }
+        ]
       },
       "tag": "unfold",
       "urgent": 1

@@ -1123,6 +1123,27 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "springClean"
+                },
+                {
+                  "flag": "gotStone"
+                }
+              ]
+            },
+            "text": "Clear water wells up through clean gravel. Cold, sweet. A gap at the edge where a stone used to sit.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
+              "flag": "gotStone"
+            },
+            "text": "The spring box, cover slipped, choked with leaves and silt. A gap at its edge where a stone used to sit.",
+            "tag": "r9time"
+          },
+          {
+            "if": {
               "flag": "springClean"
             },
             "text": "Clear water wells up through clean gravel. Cold, sweet. One stone has a wavy white vein."
@@ -1161,7 +1182,7 @@
         "use": [
           {
             "with": "water_bucket",
-            "text": "Your bucket's already full of pond water. Tip it out first (Open it) if you want spring water.",
+            "text": "Your bucket's already full. Tip it out first (Open it) if you want spring water.",
             "tag": "loops"
           },
           {

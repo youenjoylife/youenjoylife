@@ -1086,6 +1086,14 @@
         ],
         "use": [
           {
+            "with": "*",
+            "if": {
+              "flag": "unlocked"
+            },
+            "text": "The gate's already open. It stays that way.",
+            "tag": "r9time"
+          },
+          {
             "with": "key",
             "if": {
               "notFlag": "unlocked"
@@ -1129,7 +1137,10 @@
           },
           {
             "with": "*",
-            "text": "That won't open a padlock."
+            "text": "That won't open a padlock.",
+            "if": {
+              "notFlag": "unlocked"
+            }
           }
         ],
         "take": "It's a gate. It belongs where it is.",
@@ -1685,8 +1696,40 @@
             "tag": "chains_f"
           },
           {
+            "tag": "r9time",
             "if": {
-              "flag": "gotLetter"
+              "all": [
+                {
+                  "notFlag": "gotLetter"
+                },
+                {
+                  "flag": "hasNotebook"
+                },
+                {
+                  "notHas": "letter"
+                }
+              ]
+            },
+            "text": "Inside: a letter, folded twice, addressed TO WHOEVER COMES NEXT. You must have missed it the first time.",
+            "do": [
+              {
+                "set": "gotLetter"
+              },
+              {
+                "give": "letter"
+              }
+            ]
+          },
+          {
+            "if": {
+              "any": [
+                {
+                  "flag": "gotLetter"
+                },
+                {
+                  "has": "letter"
+                }
+              ]
             },
             "text": "Empty now. You put the flag down."
           },

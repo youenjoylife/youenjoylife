@@ -4763,6 +4763,626 @@
       ]
     },
     {
+      "id": "sk_tally",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "noticedFine"
+          }
+        ]
+      },
+      "quiet": true,
+      "do": [
+        {
+          "set": "sk_tallied"
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "all": [
+                            {
+                              "flag": "smoke_back"
+                            },
+                            {
+                              "notFlag": "smoke_fixed"
+                            },
+                            {
+                              "notFlag": "smoke_wait"
+                            },
+                            {
+                              "notFlag": "smoke_flown"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "winterFireLaid"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_fireWarm"
+                }
+              ]
+            },
+            {
+              "do": [
+                {
+                  "set": "sk_fireCold"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "wood_stacked"
+              },
+              "do": [
+                {
+                  "set": "sk_woodGood"
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "wood_split"
+              },
+              "do": [
+                {
+                  "set": "sk_woodSplit"
+                }
+              ]
+            },
+            {
+              "if": {
+                "any": [
+                  {
+                    "pzDone": "woodpile"
+                  },
+                  {
+                    "pz": "woodpile"
+                  },
+                  {
+                    "flag": "wood_seen"
+                  },
+                  {
+                    "flag": "wood_hiss"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_woodGreen"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "any": [
+                  {
+                    "flag": "ownCompost"
+                  },
+                  {
+                    "flag": "aging"
+                  },
+                  {
+                    "flag": "hotDone"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_pileGood"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "hotPile"
+                  },
+                  {
+                    "flag": "anaerobic"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_pileSour"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "hotPile"
+                  },
+                  {
+                    "flag": "pileDry"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_pileDead"
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "hotPile"
+              },
+              "do": [
+                {
+                  "set": "sk_pileWarm"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "kraut_packed"
+                  },
+                  {
+                    "notFlag": "st_kraut"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_krautOff"
+                },
+                {
+                  "meter": {
+                    "food": -1
+                  }
+                },
+                {
+                  "ripple": {
+                    "text": "The kraut was never weighted under its brine, and by the frost it had gone over.",
+                    "thread": "cellar"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_potatoes"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_kraut"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_eggs"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_apples"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_dryapples"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_berries"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_butter"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_cheese"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_onions"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_sauce"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_meat"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_game"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "st_chile"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "any": [
+                  {
+                    "flag": "sk_krautOff"
+                  },
+                  {
+                    "all": [
+                      {
+                        "flag": "squash_soft"
+                      },
+                      {
+                        "notFlag": "squash_rescued"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_cellarBad"
+                }
+              ]
+            },
+            {
+              "if": {
+                "count": [
+                  "sk_stores",
+                  ">=",
+                  4
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_cellarGood"
+                }
+              ]
+            },
+            {
+              "if": {
+                "seen": "cellar"
+              },
+              "do": [
+                {
+                  "set": "sk_cellarThin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "sk_squashCue"
+                  },
+                  {
+                    "notFlag": "squashIn"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_squashFrost"
+                },
+                {
+                  "meter": {
+                    "food": -1
+                  }
+                },
+                {
+                  "ripple": {
+                    "text": "The squash stayed out on the vine past the smell of frost, and froze glassy.",
+                    "thread": "garden"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "any": [
+                  {
+                    "flag": "garlicLost"
+                  },
+                  {
+                    "flag": "sk_squashFrost"
+                  },
+                  {
+                    "flag": "poorBeds"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_gardenBad"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "bedsAmended"
+                  },
+                  {
+                    "flag": "tomatoesPlanted"
+                  },
+                  {
+                    "flag": "garlicPlanted"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_gardenGood"
+                }
+              ]
+            },
+            {
+              "if": {
+                "seen": "garden"
+              },
+              "do": [
+                {
+                  "set": "sk_gardenThin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "any": [
+                  {
+                    "flag": "r11_coy"
+                  },
+                  {
+                    "flag": "r9_hawkTook"
+                  },
+                  {
+                    "flag": "sk_bramNeglect"
+                  },
+                  {
+                    "flag": "sk_hayNeglect"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_barnBad"
+                }
+              ]
+            },
+            {
+              "if": {
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "flag": "coopHabit"
+                  }
+                ]
+              },
+              "do": [
+                {
+                  "set": "sk_barnGood"
+                }
+              ]
+            },
+            {
+              "if": {
+                "flag": "barnAwake"
+              },
+              "do": [
+                {
+                  "set": "sk_barnThin"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
       "id": "frostFinale",
       "tag": "pacing",
       "if": {
@@ -4968,6 +5588,303 @@
                   }
                 }
               ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_krautOff"
+                  }
+                ]
+              },
+              "text": "Down in the cellar, the kraut crock you never weighted has gone over in the cold: gray fur to the rim, and a smell that climbs the ladder to find you.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_squashFrost"
+                  }
+                ]
+              },
+              "text": "In the garden the squash vines lie black and slumped, and the squash still on them have gone glassy, like something left too long in a dream.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_pileDead"
+                  }
+                ]
+              },
+              "text": "Out in the hot bay, your pile wears the frost like a lid. It never woke. Underneath, the browns and greens lie exactly as you laid them, dry as the day you forked them in.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_pileSour"
+                  }
+                ]
+              },
+              "text": "The hot bay breathes rotten eggs into the frost. The pile went airless while your mind was elsewhere.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_woodSplit"
+                  }
+                ]
+              },
+              "text": "By the chopping block, the quarters you split and never stacked have frozen together in the barrow: one sap-dark lump, furred white at the ends.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_woodGreen"
+                  }
+                ]
+              },
+              "text": "The fresh rounds you never split lie where they fell, frost on the bark. Inside, they are still June.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_barnBad"
+                  }
+                ]
+              },
+              "text": "In the barn the hens sleep with a gap between them, where one used to be. They leave it open.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_woodGood"
+                  }
+                ]
+              },
+              "text": "Your stack beside the old gray one has gone pale and fine-cracked at the ends, the way theirs did. Knock two pieces together and they almost ring.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_cellarGood"
+                  }
+                ]
+              },
+              "text": "Under the kitchen floor, the cellar keeps its breath: crocks under brine, eggs under lime, roots asleep in the dark. Everything in its right place, keeping.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_pileGood"
+                  }
+                ]
+              },
+              "text": "In the aging bay, the pile you built and turned steams once in the cold and goes still, dark and fine as coffee grounds.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "all": [
+                  {
+                    "count": [
+                      "sk_lines",
+                      "<",
+                      3
+                    ]
+                  },
+                  {
+                    "flag": "sk_barnGood"
+                  }
+                ]
+              },
+              "text": "In the barn every hen is on the roost bar behind a latched door, fluffed up to twice her size, all of them.",
+              "do": [
+                {
+                  "inc": "sk_lines"
+                }
+              ],
+              "tag": "r12stakes"
             }
           ]
         },
@@ -5188,13 +6105,26 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "all": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "phase": "High Summer"
+              },
+              {
+                "notFlag": "coopHabit"
+              }
+            ]
           },
           {
-            "phase": "High Summer"
+            "flag": "sk_coyCue"
           },
           {
-            "notFlag": "coopHabit"
+            "elapsed": [
+              "sk_coyCueAt",
+              1
+            ]
           }
         ]
       },
@@ -7001,6 +7931,54 @@
       "tag": "r9depth"
     },
     {
+      "id": "sk_hookBurn",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_grassfire"
+          },
+          {
+            "notFlag": "r9_fireOut"
+          },
+          {
+            "any": [
+              {
+                "not": {
+                  "room": [
+                    "fire",
+                    "land"
+                  ]
+                }
+              },
+              {
+                "all": [
+                  {
+                    "not": {
+                      "room": "fire"
+                    }
+                  },
+                  {
+                    "stepsSince": [
+                      "r10_fireAt",
+                      ">=",
+                      6
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "quiet": true,
+      "do": [
+        {
+          "set": "sk_woodBurned"
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
       "id": "r9_grassburn",
       "if": {
         "all": [
@@ -7959,6 +8937,36 @@
       "tag": "r11menus"
     },
     {
+      "id": "sk_hookBram",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_sick"
+              },
+              {
+                "notFlag": "r11_sickDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_sickAt",
+              3
+            ]
+          }
+        ]
+      },
+      "quiet": true,
+      "do": [
+        {
+          "set": "sk_bramNeglect"
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
       "id": "r11_sickWell",
       "if": {
         "all": [
@@ -7998,6 +9006,36 @@
         }
       ],
       "tag": "r11menus"
+    },
+    {
+      "id": "sk_hookHay",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_hay"
+              },
+              {
+                "notFlag": "r11_hayDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_hayAt",
+              4
+            ]
+          }
+        ]
+      },
+      "quiet": true,
+      "do": [
+        {
+          "set": "sk_hayNeglect"
+        }
+      ],
+      "tag": "r12stakes"
     },
     {
       "id": "r11_hayThin",
@@ -8185,6 +9223,353 @@
         }
       ],
       "tag": "r11grammar"
+    },
+    {
+      "id": "sk_coyCue",
+      "if": {
+        "all": [
+          {
+            "flag": "barnAwake"
+          },
+          {
+            "notFlag": "coopHabit"
+          },
+          {
+            "phaseIs": [
+              "Early Summer",
+              "High Summer"
+            ]
+          },
+          {
+            "notFlag": "sk_coyCue"
+          }
+        ]
+      },
+      "text": "At dusk, from the north field, yipping: high, many-voiced, then one long note that stops all at once. In the barn the hens crowd the coop doorway long before dark, and the coop door swings on its hinge, unlatched.",
+      "do": [
+        {
+          "set": "sk_coyCue"
+        },
+        {
+          "mark": "sk_coyCueAt"
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_coyGap",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "flag": "r11_coy"
+          },
+          {
+            "elapsed": [
+              "r11_coyAt",
+              1
+            ]
+          }
+        ]
+      },
+      "text": "The hens go up to roost early now, before anyone calls them, and they leave a space on the bar where the red hen slept. Nobody fills it.",
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_hawkGap",
+      "room": "barn",
+      "if": {
+        "flag": "r9_hawkTook"
+      },
+      "text": "In the yard the hens keep to the barn wall, and every so often all of them look up at once, at nothing. They remember the shadow. So do you.",
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_swarmQuiet",
+      "room": "orchard",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_swarmGone"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "elapsed": [
+              "r9_swarmGoneAt",
+              6
+            ]
+          }
+        ]
+      },
+      "text": "The orchard is quiet in the afternoons now. On the low apple limb, a pale ghost of wax where the swarm hung. The blossoms next spring will have to find someone else to hum for them.",
+      "do": [
+        {
+          "set": "sk_swarmLost"
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_burnMark",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "sk_woodBurned"
+          },
+          {
+            "flag": "r9_fireOut"
+          }
+        ]
+      },
+      "text": "The near end of the old gray woodpile is charcoal now, gone silver-black, and the grass toward the fire circle is a long black tongue. The wind still smells of it on warm days.",
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_squashCue",
+      "if": {
+        "all": [
+          {
+            "marked": "frostWarn"
+          },
+          {
+            "notFlag": "squashIn"
+          },
+          {
+            "seen": "garden"
+          },
+          {
+            "notFlag": "sk_squashCue"
+          },
+          {
+            "not": {
+              "phase": "First Frost"
+            }
+          }
+        ]
+      },
+      "text": "On the cold air, from the garden: the big squash leaves have gone limp and dark at their edges. The squash are still out there on the vine.",
+      "do": [
+        {
+          "set": "sk_squashCue"
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_atCellar",
+      "room": "cellar",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "sk_tallied"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "sk_krautOff"
+              },
+              "text": "The cellar on the first cold night: one crock silent, furred to the rim, and the smell of it in everything. The rest of the shelves look smaller around it."
+            },
+            {
+              "if": {
+                "flag": "sk_cellarBad"
+              },
+              "text": "On the top shelf, the squash you shelved green have slumped into each other, weeping at the stems. Curing would have hardened their skins. The rest of the cellar keeps."
+            },
+            {
+              "if": {
+                "flag": "sk_cellarGood"
+              },
+              "text": "Cold, dark and full. You stand among the crocks and bins and hear them keeping, the way a sleeping house breathes. You did this right, and it shows."
+            },
+            {
+              "if": {
+                "flag": "sk_cellarThin"
+              },
+              "text": "A few things put by, and a lot of shelf. What's here will keep. Next year the bins will know you better."
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_atPile",
+      "room": "compost",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "sk_tallied"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "sk_pileDead"
+              },
+              "text": "The hot bay is the coldest thing in the yard. Your pile never woke: push a hand in and the middle is dust. It was only ever asking for water."
+            },
+            {
+              "if": {
+                "flag": "sk_pileSour"
+              },
+              "text": "A sulfur smell hangs over the hot bay in the frost. Packed down and airless, the pile went sour while nobody turned it."
+            },
+            {
+              "if": {
+                "flag": "sk_pileWarm"
+              },
+              "text": "The pile you built still steams a little at the top, cooking slow under its frost. It'll finish in spring, without you, the way piles do."
+            },
+            {
+              "if": {
+                "flag": "sk_pileGood"
+              },
+              "text": "Your own compost, dark and crumbling in the aging bay, steaming faintly into the frost. Leaves and scraps and a summer of turning, turned into ground."
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_atLand",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "sk_tallied"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "sk_woodSplit"
+              },
+              "text": "Your split wood, never stacked, lies frozen in a heap by the block. Wood dries in moving air, off the ground; this was neither. It will smoke all next winter."
+            },
+            {
+              "if": {
+                "flag": "sk_woodGreen"
+              },
+              "text": "The fresh rounds lie where they were dropped in spring, silver with frost, heavy as stones. Whole, they kept their water."
+            },
+            {
+              "if": {
+                "flag": "sk_woodGood"
+              },
+              "text": "Your green stack has grayed at the ends in a single summer, stacked in the wind the way you learned. It is next winter's fire, drying itself."
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_atGarden",
+      "room": "garden",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "sk_tallied"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "sk_squashFrost"
+              },
+              "text": "Black squash vines, the fruit gone glassy. The label among them still says ALL IN BEFORE THE KILLING FROST, in someone's patient hand."
+            },
+            {
+              "if": {
+                "flag": "sk_gardenBad"
+              },
+              "text": "The garden under its first frost. Some of it you rushed, and some of it went in hungry, and it shows in what's left: thin stalks, bare patches, a bed that never filled."
+            },
+            {
+              "if": {
+                "flag": "sk_gardenGood"
+              },
+              "text": "The fed beds lie dark under the frost, and the garlic sleeps under its straw. Even bare, the garden looks like someone listened to it."
+            },
+            {
+              "if": {
+                "flag": "sk_gardenThin"
+              },
+              "text": "Bare beds silvered with frost. What grew, grew. Next spring they'll still be here, and so will you."
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
+    },
+    {
+      "id": "sk_atBarn",
+      "room": "barn",
+      "if": {
+        "all": [
+          {
+            "phase": "First Frost"
+          },
+          {
+            "flag": "sk_tallied"
+          }
+        ]
+      },
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "sk_barnBad"
+              },
+              "text": "The barn on the first frost: goats steaming, hens fluffed on the roost. Count them and you come up short, and the barn knows it too."
+            },
+            {
+              "if": {
+                "flag": "sk_barnGood"
+              },
+              "text": "The barn on the first frost: goats steaming, hens fluffed on the roost behind a latched door, every one of them. Warm breath and hay. Nobody here is missing."
+            },
+            {
+              "if": {
+                "flag": "sk_barnThin"
+              },
+              "text": "The barn on the first frost: goats steaming in the dark, hay sweet, breath on the cold air."
+            }
+          ]
+        }
+      ],
+      "tag": "r12stakes"
     }
   ],
   "verbs": [
@@ -18931,5 +20316,195 @@
       },
       "sentence": true
     }
-  ]
+  ],
+  "reckoning": {
+    "tag": "r12stakes",
+    "endGroups": [
+      "good",
+      "hard",
+      "close"
+    ],
+    "end": [
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_cellarGood"
+        },
+        "text": "A cellar of things that kept because you kept them right, breathing under the kitchen floor.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_woodGood"
+        },
+        "text": "A stack you split in summer, graying in the wind for a winter you haven't met.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_pileGood"
+        },
+        "text": "Dark crumbs of a pile you built and turned and then let go of.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_gardenGood"
+        },
+        "text": "Garlic asleep under straw, in beds you fed before you planted them.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_barnGood"
+        },
+        "text": "Every hen on the roost bar, the coop latched every night.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "good",
+        "if": {
+          "flag": "sk_fireWarm"
+        },
+        "text": "A stove that drew on the first cold night, breathing for the whole house.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_fireCold"
+        },
+        "text": "A cold house on the first frost, both of you sleeping in your coats. The flue was asking all summer.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_krautOff"
+        },
+        "text": "A crock gone over in the dark, because nothing held it under. It taught you more than the book did.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_squashFrost"
+        },
+        "text": "Squash gone glassy on the vine. The leaves told you the night before.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_barnBad"
+        },
+        "text": "A gap on the roost bar. The hens kept count, and so do you.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "any": [
+            {
+              "flag": "sk_pileDead"
+            },
+            {
+              "flag": "sk_pileSour"
+            }
+          ]
+        },
+        "text": "A pile that never cooked, waiting for what you didn't bring it.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "any": [
+            {
+              "flag": "sk_woodGreen"
+            },
+            {
+              "flag": "sk_woodSplit"
+            }
+          ]
+        },
+        "text": "Wood that never dried, holding its summer in.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_swarmLost"
+        },
+        "text": "An apple limb with a ghost of wax on it, and a hum that went over the hill.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "hard",
+        "if": {
+          "flag": "sk_cellarBad"
+        },
+        "text": "A shelf of squash gone soft at the stems, put away before they were ready.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "close",
+        "if": {
+          "all": [
+            {
+              "flag": "sk_tallied"
+            },
+            {
+              "any": [
+                {
+                  "flag": "sk_fireCold"
+                },
+                {
+                  "flag": "sk_krautOff"
+                },
+                {
+                  "flag": "sk_squashFrost"
+                },
+                {
+                  "flag": "sk_barnBad"
+                },
+                {
+                  "flag": "sk_pileDead"
+                },
+                {
+                  "flag": "sk_pileSour"
+                },
+                {
+                  "flag": "sk_woodGreen"
+                },
+                {
+                  "flag": "sk_woodSplit"
+                },
+                {
+                  "flag": "sk_swarmLost"
+                },
+                {
+                  "flag": "sk_cellarBad"
+                }
+              ]
+            }
+          ]
+        },
+        "text": "None of it was a grade. The year showed you where you were looking, and where you weren't. Next year you'll know where to look.",
+        "tag": "r12stakes"
+      },
+      {
+        "group": "close",
+        "if": {
+          "flag": "sk_tallied"
+        },
+        "text": "None of it was a grade. The year showed you where you were looking. It was nearly everywhere.",
+        "tag": "r12stakes"
+      }
+    ]
+  }
 }

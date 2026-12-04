@@ -1151,6 +1151,37 @@
             ]
           },
           {
+            "tag": "r10fix",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "tookKey"
+                },
+                {
+                  "has": "bucket"
+                }
+              ]
+            },
+            "text": "The padlock holds. As you rattle the chain, the bucket in your hand knocks the post, and something packed in its bottom thuds."
+          },
+          {
+            "tag": "r10fix",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "notFlag": "bucketLifted"
+                }
+              ]
+            },
+            "text": "The padlock holds. It has had years of practice. On the other post, the upturned bucket has bled long tears of rust down the wood."
+          },
+          {
             "text": "The padlock holds. It has had years of practice."
           }
         ],

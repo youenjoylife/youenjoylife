@@ -947,6 +947,8 @@ function renderOverlay() {
       <button class="big" id="b-load">Load last save</button>
       <button class="big ghost" id="b-music">Music: ${SND.music ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-amb">Sounds of the land: ${SND.amb ? 'on' : 'off'}</button>
+      <label class="vol">Music volume <input type="range" id="vol-music" min="0" max="100" step="5" value="${Math.round(SND.vol.music * 100)}" aria-label="Music volume"></label>
+      <label class="vol">Sounds volume <input type="range" id="vol-sounds" min="0" max="100" step="5" value="${Math.round(SND.vol.sounds * 100)}" aria-label="Sounds volume"></label>
       <button class="big" id="b-stop">Stop for now</button>
       <p class="care">If any of this stirs something heavy, you don't have to carry it alone. In the US, call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time. Elsewhere, findahelpline.com.</p>
       <button class="big ghost" id="b-outside">Go-outside prompts: ${outsideOn() ? 'on' : 'off'}</button>
@@ -1053,9 +1055,9 @@ function wire() {
     if (t.classList.contains('mk')) { if (!G.S || !G.S.started || G.ui.overlay || G.ui.choice) return; return sceneTap(e, t.dataset.id); }
     if (['b-start', 'b-new', 'b-continue', 'b-begin', 'b-retry', 'b-load'].includes(id)) sndStart();
     if (id === 'b-sound' && SND.music && SND.ctx && SND.ctx.state !== 'running') { sndStart(); setTimeout(render, 300); return; }
-    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 : 0; render(); return; }
-    if (id === 'b-music' || id === 'b-sound') { sndStart(); SND.music = !SND.music; sndSavePrefs(); if (SND.musicBus) SND.musicBus.gain.value = SND.music ? 0.9 : 0; render(); return; }
-    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 : 0; return renderOverlay(); }
+    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 * sv() : 0; render(); return; }
+    if (id === 'b-music' || id === 'b-sound') { sndStart(); SND.music = !SND.music; sndSavePrefs(); if (SND.musicBus) SND.musicBus.gain.value = SND.music ? 0.9 * mv() : 0; render(); return; }
+    if (id === 'b-amb') { sndStart(); SND.amb = !SND.amb; sndSavePrefs(); if (SND.ambBus) SND.ambBus.gain.value = SND.amb ? 0.7 * sv() : 0; return renderOverlay(); }
     if (id === 'z-in') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-out') { const b = $('#scene').getBoundingClientRect(); return zoomAt(1 / 1.4, b.left + b.width / 2, b.top + b.height / 2); }
     if (id === 'z-reset') return zoomReset();
@@ -1267,7 +1269,7 @@ function actSnap(id) {
   const h = hotspots().find((x) => x.id === id); const img = $('#paintimg');
   if (!h || !img || !img.src) return null;
   return { id, h, verb: G.ui.verb, room: G.S.room, src: img.src, inv: G.S.inv.slice(),
-    state: JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv, G.S.counts]) };
+    state: JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv]) }; // not counts: they tick on every tap, which made a locked gate look like it swung open
 }
 function cutout(src, [x, y, w, h], cls) {
   const d = document.createElement('div');
@@ -1283,7 +1285,7 @@ function actAnimate(pre) {
   const a = pre.h.anim;
   const moved = G.S.room !== pre.room;
   if (moved && !(a && ['open', 'use'].includes(pre.verb))) return;
-  const changed = moved || JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv, G.S.counts]) !== pre.state;
+  const changed = moved || JSON.stringify([G.S.flags, G.S.found || {}, G.S.inv]) !== pre.state;
   // opening and closing
   if (a && ['open', 'close', 'use'].includes(pre.verb) && (pre.verb !== 'use' || changed)) {
     const box = document.createElement('div'); box.className = `act-anim act-${a.type} hinge-${a.hinge || 'left'}`;
@@ -1481,6 +1483,7 @@ function colourRender() {
   const sep = c && c.blue && !G.S.colourBlue ? 0.28 * (1 - v * 0.6) : 0;
   game.style.setProperty('--sat', String(v));
   game.style.setProperty('--sep', sep.toFixed(3));
+  game.classList.toggle('greyed', v < 0.995 || sep > 0.001);
   if (G.ui.colourFlood) {
     const big = G.ui.colourFlood >= 0.08; G.ui.colourFlood = 0;
     const sc = document.getElementById('scene'); if (!sc) return;
@@ -1490,3 +1493,9 @@ function colourRender() {
     if (big && typeof sfx === 'function') { try { sfx('bloom'); } catch (e) { /* sound off */ } }
   }
 }
+
+/* volume sliders in the Menu */
+document.addEventListener('input', (e) => {
+  const id = e.target && e.target.id;
+  if (id === 'vol-music' || id === 'vol-sounds') { if (typeof sndStart === 'function' && !SND.ctx) sndStart(); sndVolume(id === 'vol-music' ? 'music' : 'sounds', (+e.target.value || 0) / 100); }
+});

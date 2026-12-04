@@ -25,6 +25,22 @@ try {
   if (pref.amb === false) SND.amb = false;
 } catch (e) { /* storage blocked */ }
 
+// volume sliders (Menu): music and sounds, 0..1, remembered on this device
+SND.vol = { music: 0.6, sounds: 0.6 };
+try { const v = JSON.parse(localStorage.getItem('hg_volume') || '{}'); ['music', 'sounds'].forEach((k) => { if (typeof v[k] === 'number') SND.vol[k] = Math.max(0, Math.min(1, v[k])); }); } catch (e) { /* storage blocked */ }
+function mv() { return SND.vol.music; }
+function sv() { return SND.vol.sounds; }
+function sndVolume(kind, v) {
+  SND.vol[kind] = Math.max(0, Math.min(1, v));
+  try { localStorage.setItem('hg_volume', JSON.stringify(SND.vol)); } catch (e) { /* ignore */ }
+  if (!SND.ctx) return;
+  const t = SND.ctx.currentTime;
+  if (SND.musicBus) SND.musicBus.gain.setTargetAtTime(SND.music ? 0.9 * mv() : 0, t, 0.05);
+  if (SND.recOut) SND.recOut.gain.setTargetAtTime(mv(), t, 0.05);
+  if (SND.ambBus) SND.ambBus.gain.setTargetAtTime(SND.amb ? 0.7 * sv() : 0, t, 0.05);
+  if (SND.sfxBus) SND.sfxBus.gain.setTargetAtTime(0.6 * sv(), t, 0.05);
+  if (SND.fxBus) SND.fxBus.gain.setTargetAtTime(SND.amb ? FX_LEVEL * sv() : 0, t, 0.05);
+}
 function sndSavePrefs() { try { localStorage.setItem('homestead_audio', JSON.stringify({ music: SND.music, amb: SND.amb })); } catch (e) { /* ignore */ } }
 
 // iPhones: treat this as media playback so the ring/silent switch doesn't mute it,
@@ -69,9 +85,9 @@ function sndStart() {
     const d1 = ctx.createDelay(); d1.delayTime.value = 0.13; const d2 = ctx.createDelay(); d2.delayTime.value = 0.21;
     const fb = ctx.createGain(); fb.gain.value = 0.35; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400;
     verbIn.connect(d1); d1.connect(d2); d2.connect(lp); lp.connect(fb); fb.connect(d1); lp.connect(SND.master);
-    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.9 : 0; SND.duck = ctx.createGain(); SND.duck.connect(SND.master); SND.musicBus.connect(SND.duck); SND.musicBus.connect(verbIn);
-    SND.ambBus = ctx.createGain(); SND.ambBus.gain.value = SND.amb ? 0.7 : 0; SND.ambBus.connect(SND.master);
-    SND.sfxBus = ctx.createGain(); SND.sfxBus.gain.value = 0.6; SND.sfxBus.connect(SND.master); SND.sfxBus.connect(verbIn);
+    SND.musicBus = ctx.createGain(); SND.musicBus.gain.value = SND.music ? 0.9 * mv() : 0; SND.duck = ctx.createGain(); SND.duck.connect(SND.master); SND.musicBus.connect(SND.duck); SND.musicBus.connect(verbIn);
+    SND.ambBus = ctx.createGain(); SND.ambBus.gain.value = SND.amb ? 0.7 * sv() : 0; SND.ambBus.connect(SND.master);
+    SND.sfxBus = ctx.createGain(); SND.sfxBus.gain.value = 0.6 * sv(); SND.sfxBus.connect(SND.master); SND.sfxBus.connect(verbIn);
     SND.noise = makeNoise(ctx, 3);
     fxInit(ctx);
     SND.started = true;
@@ -142,7 +158,7 @@ function sndTick() {
   if (!ctx) return;
   recTick();
   const want = musicWanted() && !recPlaying();
-  const target = want ? 0.9 : 0;
+  const target = want ? 0.9 * mv() : 0;
   SND.musicBus.gain.setTargetAtTime(target, ctx.currentTime, want ? 1.2 : 0.35);
   const tempo = 62; // slow, unhurried
   const step = 60 / tempo / 2;
@@ -185,7 +201,7 @@ function recEl(k) {
   return el;
 }
 function recOut() { // the recorded themes go straight out, through a gain the foley can duck
-  if (!SND.recOut) { SND.recOut = SND.ctx.createGain(); SND.recOut.connect(SND.ctx.destination); }
+  if (!SND.recOut) { SND.recOut = SND.ctx.createGain(); SND.recOut.gain.value = mv(); SND.recOut.connect(SND.ctx.destination); }
   return SND.recOut;
 }
 function recPrime() {
@@ -234,7 +250,7 @@ const clamp1 = (v) => Math.max(-1, Math.min(1, v));
 
 function fxInit(ctx) {
   // the foley bus follows "Sounds of the land"; it feeds the master dry and the room's reverb wet
-  SND.fxBus = ctx.createGain(); SND.fxBus.gain.value = SND.amb ? FX_LEVEL : 0; SND.fxBus.connect(SND.master);
+  SND.fxBus = ctx.createGain(); SND.fxBus.gain.value = SND.amb ? FX_LEVEL * sv() : 0; SND.fxBus.connect(SND.master);
   SND.verbSend = ctx.createGain(); SND.verbSend.gain.value = 1;
   for (let i = 0; i < 2; i++) {
     const c = ctx.createConvolver(); const g = ctx.createGain(); g.gain.value = 0;
@@ -246,7 +262,7 @@ function fxInit(ctx) {
 }
 function fxTick() {
   if (!SND.fxBus) return;
-  SND.fxBus.gain.setTargetAtTime(SND.amb ? FX_LEVEL : 0, SND.ctx.currentTime, 0.1);
+  SND.fxBus.gain.setTargetAtTime(SND.amb ? FX_LEVEL * sv() : 0, SND.ctx.currentTime, 0.1);
   // the notebook: a page turns when it opens and whenever you turn to another page
   const o = G && G.ui && G.ui.overlay;
   const key = o && o.kind === 'notebook' ? 'nb:' + (o.open || '') : '';

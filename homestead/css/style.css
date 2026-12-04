@@ -189,7 +189,7 @@ img.paint { object-fit: cover; }
 
 /* the small kingdom */
 #game.micro #scene { box-shadow: 0 0 0 3px #b48ae0, 0 0 40px 6px rgba(150, 110, 230, .45); }
-#game.micro #paintimg { animation: microbreathe 9s ease-in-out infinite, microhue 24s linear infinite; }
+#game.micro #paintimg { animation: microbreathe 9s ease-in-out infinite; }
 #game.micro #room-name { color: #7a4ab8; }
 @keyframes microbreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
 @keyframes microhue { 0% { filter: hue-rotate(-6deg) saturate(1.1) brightness(1.02); } 50% { filter: hue-rotate(10deg) saturate(1.25) brightness(1.06); } 100% { filter: hue-rotate(-6deg) saturate(1.1) brightness(1.02); } }
@@ -898,9 +898,10 @@ ul.patterns li { margin: 4px 0; }
 @media (prefers-reduced-motion: reduce) { .verb.loosening, .verb.crumble, .verb.crumble span { animation-duration: .01s; } }
 /* ---------- r8 story: color returns as you understand ----------
    --sat (0..1) and --sep come from colourRender() in ui.js. The scene starts mostly pencil-gray. */
-#zoom img.paint { filter: sepia(var(--sep, 0)) saturate(var(--sat, 1)); transition: filter 3.2s ease; }
+#paintimg { will-change: transform; }
+#game.greyed #zoom img.paint { filter: sepia(var(--sep, 0)) saturate(var(--sat, 1)); } /* only while the world is still gray: a live filter on the whole painting is heavy on phones */
 #game.micro #zoom img.paint { filter: none; }
-@keyframes shimmer { 0%, 100% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.05)) brightness(1.02); } 50% { filter: sepia(var(--sep, 0)) saturate(calc(var(--sat, 1) * 1.2)) brightness(1.08) hue-rotate(6deg); } }
+@keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .97; } } /* was an animated filter: too heavy */
 .inkspill { position: absolute; inset: -10%; pointer-events: none; z-index: 3; border-radius: 50%; opacity: 0; mix-blend-mode: color;
   background: radial-gradient(circle at 50% 55%, #e0503a 0%, #f0b030 22%, #3c9a4c 44%, #3a72c8 62%, rgba(90, 60, 200, 0) 78%);
   animation: inkspill 3.4s ease-out forwards; }
@@ -916,3 +917,7 @@ ul.patterns li { margin: 4px 0; }
 .nb-reply .reply-opt { display: inline-block; margin: .2em .3em .2em 0; font-style: italic; text-align: left; }
 .myreply { margin-top: .4em; color: #4a4a58; }
 .myreply .pencil { font-family: inherit; font-style: italic; letter-spacing: .02em; }
+
+/* volume sliders */
+.vol { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 15px var(--font-display); color: var(--ink-soft); padding: 6px 4px; }
+.vol input[type=range] { flex: 1; max-width: 60%; accent-color: var(--sage); height: 28px; }

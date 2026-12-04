@@ -2275,11 +2275,42 @@
             ],
             "tag": "r9depth"
           }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "Under the ditch's small talk, far off downhill past the willows, a bigger water: a hush that never stops for breath. The ditch is on its way to it.",
+            "tag": "r10clues"
+          }
         ]
       },
       "_verbs_r9depth": [
         "use",
         "release"
+      ],
+      "_verbs_r10clues": [
+        "listen"
       ]
     },
     {
@@ -3858,6 +3889,34 @@
             "text": "You sit by the ditch a while. Everything that falls in goes the same way, downhill, toward the willows, as if it knew something.",
             "tag": "r9depth"
           }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "Under the ditch's small talk, far off downhill past the willows, a bigger water: a hush that never stops for breath. The ditch is on its way to it.",
+            "tag": "r10clues"
+          }
         ]
       },
       "secret": {
@@ -3873,6 +3932,9 @@
       "_verbs_r9depth": [
         "release",
         "stay"
+      ],
+      "_verbs_r10clues": [
+        "listen"
       ]
     },
     {
@@ -9041,6 +9103,20 @@
         "take": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "sunclock"
+                },
+                {
+                  "notFlag": "sunclock_stick"
+                }
+              ]
+            },
+            "text": "You leave the drawing where she put it, under its pebble. The stick in it is thin and straight and split small, like the ones in a kindling box.",
+            "tag": "r10clues"
+          },
+          {
+            "if": {
               "flag": "sunclock_stick"
             },
             "text": "You leave the stick where it is. It's doing its job."
@@ -9048,9 +9124,28 @@
           {
             "text": "You leave the drawing where she put it, under its pebble."
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "sunclock"
+                },
+                {
+                  "notFlag": "sunclock_stick"
+                }
+              ]
+            },
+            "text": "You leave the drawing where she put it, under its pebble. The stick in it is thin and straight and split small, like the ones in a kindling box.",
+            "tag": "r10clues"
+          }
         ]
       },
-      "tag": "chains_g"
+      "tag": "chains_g",
+      "_verbs_r10clues": [
+        "ask"
+      ]
     },
     {
       "id": "landgate",
@@ -10170,7 +10265,7 @@
       "urgent": 1
     },
     {
-      "text": "Water knows the way down. Follow the ditch, and listen.",
+      "text": "The ditch runs downhill all day, toward the willows, and never comes back.",
       "clue": 1,
       "if": {
         "unfound": "river"

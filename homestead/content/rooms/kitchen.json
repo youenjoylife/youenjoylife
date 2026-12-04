@@ -2951,7 +2951,7 @@
                 2
               ]
             },
-            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. It wanted cold, and it wanted it fast.",
             "do": [
               {
                 "swap": [
@@ -4066,6 +4066,20 @@
           }
         ],
         "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You let go of needing it warm right now. Smoke curls out around the lids and hangs under the ceiling. High up the pipe, something small shifts, and goes still.",
+            "tag": "r10clues"
+          },
           {
             "if": {
               "any": [
@@ -5960,10 +5974,134 @@
             ],
             "tag": "chains_a"
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Ten seconds, easy. It's gone soft. Bake now and the loaf comes out pale.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "flag": "ovenHot"
+            },
+            "text": "You hold your hand six inches off the oven floor. One second, and it pulls back on its own. Fierce. You leave the door open a while to let it breathe.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Ten seconds, easy. It's gone soft. Bake now and the loaf comes out pale.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "ovenHot"
+                },
+                {
+                  "count": [
+                    "oven_t",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hold your hand six inches off the floor. Three, four seconds before you have to pull it back. That's the heat.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "flag": "ovenHot"
+            },
+            "text": "You hold your hand six inches off the oven floor. One second, and it pulls back on its own. Fierce. You leave the door open a while to let it breathe.",
+            "do": [
+              {
+                "inc": "oven_t"
+              }
+            ],
+            "tag": "r10clues"
+          }
         ]
       },
       "_verbs_chains_a": [
         "make"
+      ],
+      "_verbs_r10clues": [
+        "stay",
+        "ask"
       ]
     },
     {
@@ -5988,6 +6126,20 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "pumpPrimed"
+                },
+                {
+                  "flag": "pump_fixed"
+                }
+              ]
+            },
+            "text": "Air. The leather grips the iron now, you can feel it, but there's nothing in the pipe for it to hold. On its nail, the tin cup is bone dry.",
+            "tag": "r10clues"
+          },
           {
             "if": {
               "notFlag": "pumpPrimed"
@@ -6200,6 +6352,46 @@
             ],
             "tag": "chains"
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "pumpPrimed"
+                },
+                {
+                  "flag": "pump_fixed"
+                }
+              ]
+            },
+            "text": "You take the tin cup off its nail, fill it from the kettle, and pour it down the top of the pump. Work the handle: gurgle, cough, then a cold, steady gush. You fill the cup again and hang it back, full, the way someone always kept it.",
+            "do": [
+              {
+                "set": "pumpPrimed"
+              },
+              {
+                "skill": "pump"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "notFlag": "pumpPrimed"
+            },
+            "text": "You take the tin cup off its nail, fill it from the kettle, and pour it down the top. Gurgle, cough, a gasp of water... and it sinks away with a sigh. Something down there isn't holding.",
+            "do": [
+              {
+                "set": "pump_coughed"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "text": "You take the tin cup down, drink, and hang it back on its nail, full.",
+            "tag": "r10clues"
+          }
         ]
       },
       "art": [
@@ -6235,6 +6427,9 @@
       ],
       "_verbs_chains": [
         "open"
+      ],
+      "_verbs_r10clues": [
+        "take"
       ]
     },
     {
@@ -6280,6 +6475,69 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "pumpPrimed"
+                },
+                {
+                  "flag": "pump_fixed"
+                },
+                {
+                  "notHas": "milk"
+                },
+                {
+                  "notHas": "cold_milk"
+                }
+              ]
+            },
+            "text": "You carry the kettle to the sink, pour a little down the top of the pitcher pump and work the handle. Gurgle, cough, then a cold, steady gush. The kettle goes back on the stove.",
+            "do": [
+              {
+                "set": "pumpPrimed"
+              },
+              {
+                "skill": "pump"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "pumpPrimed"
+                },
+                {
+                  "notFlag": "pump_fixed"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "pump_coughed"
+                    },
+                    {
+                      "flag": "pump_open"
+                    }
+                  ]
+                },
+                {
+                  "notHas": "milk"
+                },
+                {
+                  "notHas": "cold_milk"
+                }
+              ]
+            },
+            "text": "You carry the kettle to the sink and pour a little down the top of the pitcher pump. Gurgle, cough, a gasp of water... and it sinks away with a sigh. Something down there isn't holding. The kettle goes back on the stove.",
+            "do": [
+              {
+                "set": "pump_coughed"
+              }
+            ],
+            "tag": "r10clues"
+          },
           {
             "with": "water_bucket",
             "if": {
@@ -6333,7 +6591,7 @@
                 2
               ]
             },
-            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. It wanted cold, and it wanted it fast.",
             "do": [
               {
                 "swap": [
@@ -6700,7 +6958,7 @@
                 }
               ]
             },
-            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. The cold trough in the dairy, next time, straight after milking.",
+            "text": "It sat warm too long and soured in the pail. Clabber now, not cheese milk. It wanted cold, and it wanted it fast.",
             "do": [
               {
                 "swap": [
@@ -8519,7 +8777,7 @@
   "onLeave": [],
   "hint": [
     {
-      "text": "Embers won't catch a cold firebox alone. It wants dry split wood, from the seasoned woodpile by the pond.",
+      "text": "Embers alone sulk in a cold firebox. Out by the pond, two woodpiles: one gray and split, one still weeping sap.",
       "if": {
         "all": [
           {

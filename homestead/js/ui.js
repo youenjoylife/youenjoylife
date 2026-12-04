@@ -323,7 +323,7 @@ function render() {
   if (ZOOM.room !== G.S.room) { ZOOM.room = G.S.room; zoomReset(); litMarks(4500); }
   if (SND.started) { SND.room = G.S.room; setAmbience((r.ambient || defaultAmbience(r)).filter((a) => typeof a === 'string' || test(a.if)).map((a) => (typeof a === 'string' ? a : a.sound)).concat(!r.micro && (S.act || 1) >= 3 ? ['aura'] : []).concat(!r.micro && (S.act || 1) >= 4 ? ['bells'] : [])); }
   $('#room-name').textContent = r.name;
-  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended ? null : threadNow(); const pl = !G.S.ended && typeof patternsLead === 'function' && patternsLead() ? patternLine() : ''; $('#hover').dataset.pattern = pl && typeof patternFresh === 'function' && patternFresh() ? pl : ''; $('#hover').dataset.mind = tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : pl ? pl : fpz ? 'On your mind: ' + fill(fpz.title) : '';
+  const fpz = G.S.ended ? null : focusPuzzle(); const tnw = G.S.ended || !nextLineOn() ? null : threadNow(); const pl = !G.S.ended && typeof patternsLead === 'function' && patternsLead() ? patternLine() : ''; $('#hover').dataset.pattern = pl && typeof patternFresh === 'function' && patternFresh() ? pl : ''; $('#hover').dataset.mind = tnw ? 'Next: ' + fill(tnw.step.t).replace(/^"|"$/g, '') : pl ? pl : fpz ? 'On your mind: ' + fill(fpz.title) : '';
   const qb = $('#b-quest'); if (qb) qb.classList.toggle('fresh', !!G.ui.threadFresh);
   const ab = $('#b-amb'); if (ab) { ab.textContent = SND.amb ? 'Sounds on' : 'Sounds off'; ab.setAttribute('aria-pressed', !!SND.amb); }
   const sb = $('#b-sound'); if (sb) { sb.textContent = !SND.music ? 'Music off' : (SND.ctx && SND.ctx.state !== 'running' ? 'Tap for music' : 'Music on'); sb.setAttribute('aria-pressed', SND.music); }
@@ -948,6 +948,7 @@ function renderOverlay() {
       <p class="care">If any of this stirs something heavy, you don't have to carry it alone. In the US, call or text <b>988</b> (Suicide &amp; Crisis Lifeline), any time. Elsewhere, findahelpline.com.</p>
       <button class="big ghost" id="b-outside">Go-outside prompts: ${outsideOn() ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-hands">Skills: ${handsPref() ? 'hands-on' : 'just choose'}</button>
+      <button class="big ghost" id="b-nextline">Next line: ${nextLineOn() ? 'on' : 'off'}</button>
       <button class="big ghost" id="b-typed">Text pace: ${PACE_NAMES[TYPE.pace] || 'gentle'}</button>
       <button class="big" id="b-help">How to play</button>
       ${o.confirm ? '<p class="warn">Start over in Late Spring? Your current year will be lost.</p><button class="big danger" id="b-new">Yes, start over</button>' : '<button class="big ghost" id="b-restart">New game</button>'}
@@ -1077,6 +1078,7 @@ function wire() {
     if (id === 'b-go-out') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = 'going'; save(); G.ui.overlay = { kind: 'away', id: t.dataset.oid }; return renderOverlay(); }
     if (id === 'b-back') { G.S.outside = G.S.outside || {}; if (t.dataset.oid !== 'break') G.S.outside[t.dataset.oid] = new Date().toISOString().slice(0, 10); G.lastOutside = Date.now(); G.ui.overlay = null; begin(); say('<i>Welcome back. How was it out there?</i>'); save(); return finish(); }
     if (id === 'b-outside') { try { localStorage.setItem('hg_outside', outsideOn() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
+    if (id === 'b-nextline') { try { localStorage.setItem('hg_next', nextLineOn() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
     if (id === 'b-hands') { try { localStorage.setItem('hg_hands', handsPref() ? '0' : '1'); } catch (err) { /* private mode */ } return renderOverlay(); }
     if (id === 'b-typed') { const order = ['gentle', 'slow', 'quick', 'off']; TYPE.pace = order[(order.indexOf(TYPE.pace) + 1) % order.length]; try { localStorage.setItem('hg_pace', TYPE.pace); } catch (err) { /* private mode */ } typeFinish(); return renderOverlay(); }
     if (id === 'b-side') return setSide(!HUD.side);

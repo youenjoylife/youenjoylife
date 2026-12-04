@@ -2572,6 +2572,849 @@
         "listen",
         "be"
       ]
+    },
+    {
+      "id": "r11_gum",
+      "name": "Bee Gum",
+      "rect": [
+        1020,
+        420,
+        120,
+        150
+      ],
+      "if": {
+        "act": 2
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r11_gumDone"
+            },
+            "text": "The bee gum hums in the sun. The board sits back where it was. The ring and the closed hand are warm under your palm, as if they'd been read.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "before": "First Frost"
+            },
+            "text": "A hollow log stood on end among the rocks, a board weighted over its top, bees going in and out of a knot-hole low down. A bee gum: somebody's hive, older than the house. Burned into the board, two marks, an arrow from one to the other: a dot inside a ring, then a hand with its fingers closed.",
+            "do": [
+              {
+                "set": [
+                  "r11_gumSeen",
+                  "r11_sawFist"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "text": "A hollow log stood on end among the rocks, a board weighted over its top. Quiet now, the bees clustered inside for the cold. Burned into the board: a dot inside a ring, then a closed hand.",
+            "do": [
+              {
+                "set": [
+                  "r11_gumSeen",
+                  "r11_sawFist"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "flag": "r11_gumDone"
+            },
+            "text": "One comb was the share. The rest is theirs.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "gripGone": "take"
+                }
+              ]
+            },
+            "text": "You lift the board slowly, the way the hum asks, and the bees keep humming. Old comb hangs inside, gold and dark. You break off one piece from the edge, only one, and set the board back. It's the best thing you've eaten all year. Tucked under the board where it rested, wrapped in waxed paper: a drawing, in crayon.",
+            "do": [
+              {
+                "skill": "r11_d_spring"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "set": "r11_sawFist"
+              },
+              {
+                "ripple": {
+                  "text": "You listened to an old bee gum before you lifted its lid, and it let you take a share.",
+                  "thread": "r11_gum"
+                }
+              },
+              {
+                "reset": "r11_gum"
+              },
+              {
+                "set": "r11_gumDone"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the hive. It hums, the same as before. The first mark on the board isn't a hand at all: it's a dot inside a ring.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You ask. Nothing in the hum changes, and nothing on the board answers: the second mark isn't an open hand, it's a closed one. A share, taken, gently.",
+            "tag": "r11grammar"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "First Frost"
+                },
+                {
+                  "notFlag": "r11_gumDone"
+                }
+              ]
+            },
+            "text": "Under the board, a deep, slow hum: the whole hive in a ball, keeping each other warm.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "flag": "r11_gumDone"
+            },
+            "text": "The hum, low and even. They've forgotten you already.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You put your ear near the knot-hole and listen. A low hum, even and unhurried, like a kettle that won't boil. A calm hive. Under your hand on the board, the dot in its ring is warm, warmer than the wood around it.",
+            "do": [
+              {
+                "inc": "r11_gum"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Still calm, the same low hum. The ring is warm. The closed hand waits.",
+            "tag": "r11grammar"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You sit by the log and wait. Guard bees come out and hang in the air in front of your face, reading you. The marks on the board don't say wait. You haven't heard the hive yet.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hang about by the log, and the hum climbs, higher, curious about you. The warmth goes out of the ring. You stopped listening and started hovering; they noticed.",
+            "do": [
+              {
+                "reset": "r11_gum"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You let your shoulders go. The bees don't care how you feel; they care what you do next. Nothing on the board warms.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hang about by the log, and the hum climbs, higher, curious about you. The warmth goes out of the ring. You stopped listening and started hovering; they noticed.",
+            "do": [
+              {
+                "reset": "r11_gum"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You let your shoulders go. The bees don't care how you feel; they care what you do next. Nothing on the board warms.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You hang about by the log, and the hum climbs, higher, curious about you. The warmth goes out of the ring. You stopped listening and started hovering; they noticed.",
+            "do": [
+              {
+                "reset": "r11_gum"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "First Frost"
+                },
+                {
+                  "notFlag": "r11_gumDone"
+                }
+              ]
+            },
+            "text": "The bees are clustered for the cold. Whatever the board says, now isn't the time.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "flag": "r11_gumDone"
+            },
+            "text": "One comb was the share. The rest is theirs.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board slowly, the way the hum asks, and the bees keep humming. Old comb hangs inside, gold and dark. You break off one piece from the edge, only one, and set the board back. It's the best thing you've eaten all year. Tucked under the board where it rested, wrapped in waxed paper: a drawing, in crayon.",
+            "do": [
+              {
+                "skill": "r11_d_spring"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 2
+              },
+              {
+                "set": "r11_sawFist"
+              },
+              {
+                "ripple": {
+                  "text": "You listened to an old bee gum before you lifted its lid, and it let you take a share.",
+                  "thread": "r11_gum"
+                }
+              },
+              {
+                "reset": "r11_gum"
+              },
+              {
+                "set": "r11_gumDone"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "tag": "r11grammar"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands aren't for that, here. The closed hand on the board is for one thing: a share, lifted from under the lid.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands aren't for that, here. The closed hand on the board is for one thing: a share, lifted from under the lid.",
+            "with": "*",
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands aren't for that, here. The closed hand on the board is for one thing: a share, lifted from under the lid.",
+            "tag": "r11grammar"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands aren't for that, here. The closed hand on the board is for one thing: a share, lifted from under the lid.",
+            "tag": "r11grammar"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lift the board without listening first. The hum jumps to a roar; bees boil up over the rim and you drop the board and back away fast, a sting throbbing on your wrist. From a few steps off you look at the marks again. The ring comes first.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 2
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_gum",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands aren't for that, here. The closed hand on the board is for one thing: a share, lifted from under the lid.",
+            "tag": "r11grammar"
+          }
+        ]
+      },
+      "tag": "r11grammar",
+      "_verbs_r11grammar": [
+        "look",
+        "ask",
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
+    },
+    {
+      "id": "r11_stake",
+      "name": "Notched Stake",
+      "rect": [
+        1250,
+        720,
+        80,
+        120
+      ],
+      "if": {
+        "act": 3
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Where the deer trail leaves the trees, a gray stake driven into the ground, three notches cut down one side and a mark burned into each, top to bottom: a dot inside a ring, an eye, an open palm. Scratched beside them, a child's deer three times: its head up, then standing still, then its head down to something.",
+            "do": [
+              {
+                "set": "r11_stakeSeen"
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "Wind in the pines. The stake says nothing. Its top notch, the ring, faces up the draw, the way the deer come.",
+            "do": [
+              {
+                "set": "r11_stakeSeen"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "text": "It's driven deep, and someone meant it to stay. You leave it."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand by the stake as the light goes. Up the draw, a twig. You hear them before anything else.",
+            "do": [
+              {
+                "set": "r11_stakeSeen"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11grammar"
     }
   ],
   "exits": [
@@ -2585,7 +3428,7 @@
       "text": "\"Never eat a mushroom you can't positively identify. Learn with a local guide. We have none, so we don't eat them.\""
     },
     {
-      "text": "\"Cattail fluff and dry grass. That'll take a coal.\""
+      "text": "\"Everything up here is so dry it squeaks. Listen to it.\""
     },
     {
       "if": {
@@ -2604,7 +3447,24 @@
   ],
   "hint": [
     {
-      "text": "Dry grass rattles everywhere. At the creek bend, last year's cattails burst into fluff.",
+      "tag": "r11grammar",
+      "text": "Among the rocks above the spring, a low hum that doesn't stop.",
+      "if": {
+        "all": [
+          {
+            "act": 2
+          },
+          {
+            "notFlag": "r11_gumSeen"
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Dry grass rattles everywhere. Down at the creek bend, the wind pulls something pale off last year's brown heads and carries it off like smoke.",
       "if": {
         "all": [
           {

@@ -8284,6 +8284,25 @@
         }
       ],
       "tag": "r10fair"
+    },
+    {
+      "id": "r11_beHeld",
+      "if": {
+        "all": [
+          {
+            "flag": "r9_beGrown"
+          },
+          {
+            "notFlag": "r11_beHeld"
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": "r11_beHeld"
+        }
+      ],
+      "tag": "r11grammar"
     }
   ],
   "verbs": [
@@ -16409,7 +16428,7 @@
       "doneText": "Someone drew this place before you got here. Someone drew you. And behind the second hill, someone's fire is still going.",
       "nudge": [
         "\"Glass fogs from the warm side. What is warm inside a cold lantern?\"",
-        "\"Open the little lantern on the gatepost. Then look up at the hills.\""
+        "\"Open the little lantern on the gatepost, and look at the hills. If they don't match, get down to the drawing's height.\""
       ],
       "hints": {
         "gate": "On the left gatepost, a lantern. Its glass is fogged, though it isn't lit."
@@ -16431,11 +16450,26 @@
           "ahead": "Glass fogs on the warm side."
         },
         {
+          "t": "The hills from here",
+          "done": {
+            "any": [
+              {
+                "flag": "r11_hillsWrong"
+              },
+              {
+                "flag": "win_hills"
+              }
+            ]
+          },
+          "ahead": "Look at the real hills from the gate.",
+          "nudge": "\"A drawing of a place is a kind of map. Go back to where it was drawn from, and look up.\""
+        },
+        {
           "t": "Find the drawing in the world",
           "done": {
             "flag": "win_hills"
           },
-          "nudge": "\"A drawing of a place is a kind of map. Go back to where it was drawn from, and look up.\"",
+          "nudge": "\"Somebody drew it, and she wasn't as tall as you. Where would her eyes have been?\"",
           "ahead": "The drawing was of a place. Somewhere, it's real."
         }
       ],
@@ -17966,6 +18000,42 @@
       "when": {
         "flag": "r10_hollowsDone"
       }
+    },
+    {
+      "tag": "r11grammar",
+      "id": "r11_pgum",
+      "glyph": "ring",
+      "title": "Hear it first, then take only a share",
+      "when": {
+        "flag": "r11_gumDone"
+      }
+    },
+    {
+      "tag": "r11grammar",
+      "id": "r11_plick",
+      "glyph": "palm",
+      "title": "A stare is a grip. Soft eyes let it come",
+      "when": {
+        "flag": "r11_lickDone"
+      }
+    },
+    {
+      "tag": "r11grammar",
+      "id": "r11_ptin",
+      "glyph": "hand",
+      "title": "The year has its own order: ask, listen, let go, stay",
+      "when": {
+        "flag": "r11_tinDone"
+      }
+    },
+    {
+      "tag": "r11grammar",
+      "id": "r11_pbare",
+      "glyph": "bare",
+      "title": "Say it your way, and end in Be",
+      "when": {
+        "flag": "r11_bareDone"
+      }
     }
   ],
   "colour": {
@@ -18823,5 +18893,145 @@
     }
   ],
   "replyPrompt": "There's room under the last line, in pencil. What do you say back?",
-  "replyTip": "There's room in the margin, under the last line. You could write back: in your Notebook, or at the writing desk in the front room."
+  "replyTip": "There's room in the margin, under the last line. You could write back: in your Notebook, or at the writing desk in the front room.",
+  "glyphKey": [
+    {
+      "verb": "ask",
+      "glyph": "hand",
+      "name": "an open hand"
+    },
+    {
+      "verb": "listen",
+      "glyph": "ring",
+      "name": "a dot in a ring"
+    },
+    {
+      "verb": "stay",
+      "glyph": "eye",
+      "name": "an eye"
+    },
+    {
+      "verb": "soften",
+      "glyph": "palm",
+      "name": "an open palm"
+    },
+    {
+      "verb": "release",
+      "glyph": "circle",
+      "name": "a circle"
+    },
+    {
+      "verb": "take",
+      "glyph": "fist",
+      "name": "a closed hand",
+      "when": {
+        "flag": "r11_sawFist"
+      },
+      "heir": "ask"
+    },
+    {
+      "verb": "be",
+      "glyph": "bare",
+      "name": "a hollow with nothing cut in it"
+    }
+  ],
+  "glyphKeyText": "Cut over the low door, burned into lids, drawn in corners: one mark for each way of being. A mark comes clear here as the way becomes yours.",
+  "glyphSigns": [
+    {
+      "id": "r10_door",
+      "text": "Over the low door, scratched under the five hollows: 👁 then 🖐 then ◯, an arrow to the door.",
+      "when": {
+        "flag": "r10_hollowsRead"
+      },
+      "done": {
+        "flag": "deepOpen"
+      }
+    },
+    {
+      "id": "r11_gum",
+      "text": "On the bee gum's board in the hills: ⊙ then ✊, an arrow between.",
+      "when": {
+        "flag": "r11_gumSeen"
+      },
+      "done": {
+        "flag": "r11_gumDone"
+      }
+    },
+    {
+      "id": "r11_stake",
+      "text": "On the stake where the deer trail leaves the trees: ⊙, 👁, 🖐, top to bottom.",
+      "when": {
+        "flag": "r11_stakeSeen"
+      },
+      "done": {
+        "flag": "r11_lickDone"
+      }
+    },
+    {
+      "id": "r11_lick",
+      "text": "Round the salt-lick post in the north field, with no first: 👁 🖐 ⊙.",
+      "when": {
+        "flag": "r11_lickSeen"
+      },
+      "done": {
+        "flag": "r11_lickDone"
+      }
+    },
+    {
+      "id": "r11_tin",
+      "text": "On Amiya's tin, MY DOOR GAME: four hollows under a blossom, grass, an apple, a snowflake. IN ORDER OF THE YEAR.",
+      "when": {
+        "flag": "r11_tinSeen"
+      },
+      "done": {
+        "flag": "r11_tinDone"
+      }
+    },
+    {
+      "id": "r11_d_spring",
+      "text": "Amiya's drawing 1 (spring): ✋ in the corner.",
+      "when": {
+        "skill": "r11_d_spring"
+      }
+    },
+    {
+      "id": "r11_d_summer",
+      "text": "Amiya's drawing 2 (summer): ⊙ in the corner.",
+      "when": {
+        "skill": "r11_d_summer"
+      }
+    },
+    {
+      "id": "r11_d_fall",
+      "text": "Amiya's drawing 3 (fall): ◯ in the corner.",
+      "when": {
+        "skill": "r11_d_fall"
+      }
+    },
+    {
+      "id": "r11_d_winter",
+      "text": "Amiya's drawing 4 (winter): 👁 in the corner.",
+      "when": {
+        "skill": "r11_d_winter"
+      }
+    },
+    {
+      "id": "r11_bare",
+      "text": "Under the hill, round the worn floor: five bare hollows. SAY IT YOUR WAY. END WHERE WE ENDED.",
+      "when": {
+        "any": [
+          {
+            "flag": "r11_bareSeen"
+          },
+          {
+            "flag": "r11_bareDone"
+          }
+        ]
+      },
+      "done": {
+        "flag": "r11_bareDone"
+      },
+      "sentence": true
+    }
+  ]
 }

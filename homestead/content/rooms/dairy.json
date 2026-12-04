@@ -663,7 +663,7 @@
             "text": "The milk has been chilling for two or three days. A thin, pale layer of cream has come up, not much. Goat milk keeps most of it. Skim what's there."
           },
           {
-            "text": "Spring water through a stone trough, cold as January. Milk goes in the moment it's strained.",
+            "text": "Spring water through a stone trough, cold as January. The stone at the waterline is worn into a shallow shelf, the width of a crock.",
             "do": [
               {
                 "set": "looked_dairy_cooler"
@@ -2426,7 +2426,7 @@
   ],
   "hint": [
     {
-      "text": "Cold water runs through a stone trough. Fresh milk thickens fast. What does it want, the moment it leaves the goat?",
+      "text": "Cold water runs through a stone trough, in at one end and out at the other, summer and winter.",
       "if": {
         "not": {
           "any": [

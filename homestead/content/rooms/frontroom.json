@@ -679,6 +679,28 @@
             "if": {
               "all": [
                 {
+                  "act": 4
+                },
+                {
+                  "notFlag": "r11_d4"
+                }
+              ]
+            },
+            "text": "In the window-seat drawer, under the flannel, a drawing you didn't see before, flat and careful, as if put there for someone to find.",
+            "do": [
+              {
+                "set": "r11_d4"
+              },
+              {
+                "skill": "r11_d_winter"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 2
                 },
                 {
@@ -704,6 +726,28 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "r11_d4"
+                }
+              ]
+            },
+            "text": "You sit in the window seat, knees up, and the drawer under you sticks against your heel. In it, under the flannel, a drawing, flat and careful, as if put there for someone to find.",
+            "do": [
+              {
+                "set": "r11_d4"
+              },
+              {
+                "skill": "r11_d_winter"
+              }
+            ],
+            "tag": "r11grammar"
+          },
           {
             "text": "You sit in the window seat with your knees up. The glass is cool. Somebody built this for watching weather, and you watch it."
           }

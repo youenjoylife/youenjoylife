@@ -854,6 +854,8 @@ span.skill[data-skill]::after { content: ' ›'; opacity: .6; }
 .glyphs small { font-size: 12px; }
 ul.patterns { list-style: none; padding: 0; }
 ul.patterns li { margin: 4px 0; }
+ul.glyphkey .glyphmark { display: inline-block; min-width: 1.6em; font-size: 20px; }
+ul.glyphsigns li { margin: 6px 0; }
 
 /* ---------- the Notebook, trimmed: a short lead, the details folded under it ---------- */
 .nb article .nb-lead { font-size: 17px; line-height: 1.5; }

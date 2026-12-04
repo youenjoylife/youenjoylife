@@ -1771,43 +1771,47 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Water-glassing: how much pickling lime?",
-                  "options": [
-                    {
-                      "text": "About 1 oz of pickling lime per quart of water.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "Lime at about 1 oz per quart, unwashed eggs pointy end down, crock covered. They'll keep for months.",
+                    "do": [
+                      {
+                        "take": "eggs"
+                      },
+                      {
+                        "set": "st_eggs"
+                      },
+                      {
+                        "meter": {
+                          "food": 1
+                        }
+                      },
+                      {
+                        "skill": "eggs"
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "Lime at about 1 oz per quart, unwashed eggs pointy end down, crock covered. They'll keep for months.",
-                          "do": [
-                            {
-                              "take": "eggs"
-                            },
-                            {
-                              "set": "st_eggs"
-                            },
-                            {
-                              "meter": {
-                                "food": 1
-                              }
-                            },
-                            {
-                              "skill": "eggs"
-                            }
-                          ]
+                          "flag": "r11_k_eggs"
+                        },
+                        {
+                          "skill": "eggs"
                         }
                       ]
                     },
-                    {
-                      "text": "A whole tin into a little water: stronger is safer.",
-                      "then": [
-                        {
-                          "text": "A sludgy paste: plaster, not water glass. About 1 oz per quart of water."
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "A sludgy paste: plaster, not water glass. About 1 oz per quart of water.",
+                    "do": [
+                      {
+                        "set": "r11_k_eggs"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           },
@@ -1815,8 +1819,25 @@
             "with": "eggs",
             "text": "The crock's full. Eat these fresh."
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_eggs"
+            },
+            "text": "You ask the crock. Scratched inside the lid: 1 OZ LIME TO A QUART. NOT MORE. MORE IS PLASTER.",
+            "do": [
+              {
+                "set": "r11_k_eggs"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
-      }
+      },
+      "_verbs_r11menus": [
+        "ask"
+      ]
     },
     {
       "id": "krautcrock",
@@ -2242,46 +2263,50 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "How do you make the kraut?",
-                  "options": [
-                    {
-                      "text": "Shred the cabbage, salt it, pound and pack it down until its own brine rises over the top, then weight it under the brine.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You shred, salt and pound until the cabbage weeps its own brine. Weighted under the liquid, it becomes kraut, a long winter store.",
+                    "do": [
+                      {
+                        "take": "cabbage"
+                      },
+                      {
+                        "set": "st_kraut"
+                      },
+                      {
+                        "meter": {
+                          "food": 1
+                        }
+                      },
+                      {
+                        "skill": "kraut"
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You shred, salt and pound until the cabbage weeps its own brine. Weighted under the liquid, it becomes kraut, a long winter store.",
-                          "do": [
-                            {
-                              "take": "cabbage"
-                            },
-                            {
-                              "set": "st_kraut"
-                            },
-                            {
-                              "meter": {
-                                "food": 1
-                              }
-                            },
-                            {
-                              "skill": "kraut"
-                            },
-                            {
-                              "clock": 0.5
-                            }
-                          ]
+                          "flag": "r11_k_kraut"
+                        },
+                        {
+                          "skill": "kraut"
                         }
                       ]
                     },
-                    {
-                      "text": "Pack it loose and dry, with the lid tight.",
-                      "then": [
-                        {
-                          "text": "Above the brine, it molds. Keep it under."
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "Above the brine, it molds. Keep it under.",
+                    "do": [
+                      {
+                        "set": "r11_k_kraut"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -2410,6 +2435,20 @@
             "text": "You leave it be. Under the cloth it goes on souring without you, the way it's supposed to.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_kraut"
+            },
+            "text": "You ask the crock. A paper tied to its neck with twine: SHRED. SALT. POUND TILL IT WEEPS. KEEP IT UNDER ITS OWN BRINE.",
+            "do": [
+              {
+                "set": "r11_k_kraut"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
       },
       "_verbs_chains_b": [
@@ -2422,6 +2461,9 @@
       "_verbs_r8grip": [
         "listen",
         "stay"
+      ],
+      "_verbs_r11menus": [
+        "ask"
       ]
     },
     {
@@ -2437,63 +2479,8 @@
         "look": "Pickling lime, salt, flour, and room for apples and dried fruit.",
         "take": [
           {
-            "text": "",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "Take what from the pantry shelf?",
-                  "options": [
-                    {
-                      "text": "Pickling lime",
-                      "then": [
-                        {
-                          "text": "You take the tin of pickling lime.",
-                          "do": [
-                            {
-                              "give": "lime"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Salt",
-                      "then": [
-                        {
-                          "text": "You take a sack of salt.",
-                          "do": [
-                            {
-                              "give": "salt"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Flour",
-                      "then": [
-                        {
-                          "text": "You scoop a sack of flour.",
-                          "do": [
-                            {
-                              "give": "flour"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Nothing for now.",
-                      "then": [
-                        {
-                          "text": "You leave the shelf be."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ]
+            "tag": "r11menus",
+            "text": "On the shelf: tin of pickling lime, sack of salt, flour crock. Each where it's always been."
           }
         ],
         "use": [
@@ -5708,6 +5695,108 @@
         "release",
         "soften"
       ]
+    },
+    {
+      "id": "r11_lime_cellar",
+      "name": "Tin of Pickling Lime",
+      "rect": [
+        1190,
+        170,
+        110,
+        200
+      ],
+      "actions": {
+        "look": "Tin of Pickling Lime, on the shelf.",
+        "take": [
+          {
+            "text": "You take the tin of pickling lime.",
+            "do": [
+              {
+                "give": "lime"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You take the tin of pickling lime.",
+            "do": [
+              {
+                "give": "lime"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_salt_cellar",
+      "name": "Sack of Salt",
+      "rect": [
+        1300,
+        170,
+        110,
+        200
+      ],
+      "actions": {
+        "look": "Sack of Salt, on the shelf.",
+        "take": [
+          {
+            "text": "You take a sack of salt.",
+            "do": [
+              {
+                "give": "salt"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You take a sack of salt.",
+            "do": [
+              {
+                "give": "salt"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_flour_cellar",
+      "name": "Flour Crock",
+      "rect": [
+        1410,
+        170,
+        110,
+        200
+      ],
+      "actions": {
+        "look": "Flour Crock, on the shelf.",
+        "take": [
+          {
+            "text": "You scoop a sack of flour.",
+            "do": [
+              {
+                "give": "flour"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You scoop a sack of flour.",
+            "do": [
+              {
+                "give": "flour"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11menus"
     }
   ],
   "exits": [
@@ -5836,7 +5925,10 @@
     "krautcrock",
     "limeshelf",
     "watercrocks",
-    "r9_shape"
+    "r9_shape",
+    "r11_lime_cellar",
+    "r11_salt_cellar",
+    "r11_flour_cellar"
   ],
   "earlyExits": [
     "kitchen",

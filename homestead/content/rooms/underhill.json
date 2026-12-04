@@ -1002,95 +1002,17 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Who do you draw in the outline?",
-                  "options": [
-                    {
-                      "text": "Yourself.",
-                      "then": [
-                        {
-                          "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
-                          "do": [
-                            {
-                              "take": "crow_crayon"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_me"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You drew yourself into the outline on the crayon wall.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Them. All of them, again.",
-                      "then": [
-                        {
-                          "text": "You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too. The friends you have are just as much you as you are them.",
-                          "do": [
-                            {
-                              "take": "crow_crayon"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_them"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You drew the family into the outline on the crayon wall.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it open. Just trace the line.",
-                      "then": [
-                        {
-                          "text": "You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.",
-                          "do": [
-                            {
-                              "take": "crow_crayon"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_open"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You left the outline open on the crayon wall, for whoever comes.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "rules": [
+                  {
+                    "text": "You stand at the outline with the blue stub in your fingers. The crayon won't go where you push it. It's waiting for you to know who stands there.",
+                    "do": [
+                      {
+                        "set": "r11_crayonUp"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ],
             "tag": "chains_f"
@@ -1103,103 +1025,304 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Who do you draw in the outline?",
-                  "options": [
-                    {
-                      "text": "Yourself.",
-                      "then": [
-                        {
-                          "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
-                          "do": [
-                            {
-                              "take": "crayon_stub"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_me"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You drew yourself into the outline on the crayon wall.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Them. All of them, again.",
-                      "then": [
-                        {
-                          "text": "You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too. The friends you have are just as much you as you are them.",
-                          "do": [
-                            {
-                              "take": "crayon_stub"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_them"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You drew the family into the outline on the crayon wall.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it open. Just trace the line.",
-                      "then": [
-                        {
-                          "text": "You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.",
-                          "do": [
-                            {
-                              "take": "crayon_stub"
-                            },
-                            {
-                              "set": [
-                                "crayon_done",
-                                "crayon_open"
-                              ]
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "ripple": {
-                                "text": "You left the outline open on the crayon wall, for whoever comes.",
-                                "thread": "wall"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "rules": [
+                  {
+                    "text": "You stand at the outline with the blue stub in your fingers. The crayon won't go where you push it. It's waiting for you to know who stands there.",
+                    "do": [
+                      {
+                        "set": "r11_crayonUp"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ],
             "tag": "chains_f"
+          }
+        ],
+        "be": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
+            "do": [
+              {
+                "take": "crow_crayon"
+              },
+              {
+                "take": "crayon_stub"
+              },
+              {
+                "set": [
+                  "crayon_done",
+                  "crayon_me"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "ripple": {
+                  "text": "You drew yourself into the outline on the crayon wall.",
+                  "thread": "wall"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "You draw yourself, holding her hand. The crayon knows the way. When you step back, the face is one you know, and also isn't.",
+            "do": [
+              {
+                "take": "crow_crayon"
+              },
+              {
+                "take": "crayon_stub"
+              },
+              {
+                "set": [
+                  "crayon_done",
+                  "crayon_me"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "ripple": {
+                  "text": "You drew yourself into the outline on the crayon wall.",
+                  "thread": "wall"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "You color in the outline as one of them: tall, short, round, small, a cat at the feet. It takes all the blue there is. When you step back, they're all holding your hand too. The friends you have are just as much you as you are them.",
+            "do": [
+              {
+                "take": "crow_crayon"
+              },
+              {
+                "take": "crayon_stub"
+              },
+              {
+                "set": [
+                  "crayon_done",
+                  "crayon_them"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "ripple": {
+                  "text": "You drew the family into the outline on the crayon wall.",
+                  "thread": "wall"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "You trace the outline once, in blue, and leave the middle empty. Anyone could stand there. You did. Someone will.",
+            "do": [
+              {
+                "take": "crow_crayon"
+              },
+              {
+                "take": "crayon_stub"
+              },
+              {
+                "set": [
+                  "crayon_done",
+                  "crayon_open"
+                ]
+              },
+              {
+                "evo": 3
+              },
+              {
+                "ripple": {
+                  "text": "You left the outline open on the crayon wall, for whoever comes.",
+                  "thread": "wall"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "crayon_gap"
+                },
+                {
+                  "notFlag": "crayon_done"
+                }
+              ]
+            },
+            "text": "Under the outline, in blue capitals, very small: WHO IS HOLDING MY HAND. Under that, in a rounder hand: WHOEVER STANDS THERE. Under that, nothing yet.",
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "Your hand hovers at the outline. It won't draw until you know who stands there: you, or them, or nobody yet.",
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "Your hand hovers at the outline. It won't draw until you know who stands there: you, or them, or nobody yet.",
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "crayon_gap"
+                    },
+                    {
+                      "notFlag": "crayon_done"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_crayonUp"
+                }
+              ]
+            },
+            "text": "Your hand hovers at the outline. It won't draw until you know who stands there: you, or them, or nobody yet.",
+            "tag": "r11menus"
           }
         ]
       },
       "_verbs_chains_f": [
         "use"
+      ],
+      "_verbs_r11menus": [
+        "be",
+        "stay",
+        "soften",
+        "release",
+        "ask",
+        "make",
+        "take",
+        "open"
       ]
     },
     {

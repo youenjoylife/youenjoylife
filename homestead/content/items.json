@@ -4258,38 +4258,13 @@
         "eggs",
         "water_bucket"
       ],
-      "text": "",
+      "text": "You scrub every egg in the bucket until it shines. They look cleaner. They'll keep worse: the bloom that sealed them is gone.",
       "do": [
         {
-          "choice": {
-            "prompt": "Wash the eggs before storing them?",
-            "options": [
-              {
-                "text": "Yes. Scrub them clean.",
-                "then": [
-                  {
-                    "text": "You scrub every egg until it shines.",
-                    "do": [
-                      {
-                        "swap": [
-                          "eggs",
-                          "washed_eggs"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "No. Leave them unwashed.",
-                "then": [
-                  {
-                    "text": "You set the bucket aside. Unwashed is how they keep."
-                  }
-                ]
-              }
-            ]
-          }
+          "swap": [
+            "eggs",
+            "washed_eggs"
+          ]
         }
       ]
     },

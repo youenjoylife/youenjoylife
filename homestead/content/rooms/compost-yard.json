@@ -3891,66 +3891,89 @@
           "text": "",
           "do": [
             {
-              "choice": {
-                "prompt": "Sit awhile?",
-                "options": [
-                  {
-                    "text": "Sit a day or two, and watch the light move across the hills.",
-                    "then": [
-                      {
-                        "if": {
-                          "friend": true
-                        },
-                        "text": "You and {friend} talk about nothing much. The days slip by.",
-                        "do": [
-                          {
-                            "clock": 1
+              "rules": [
+                {
+                  "do": [
+                    {
+                      "rules": [
+                        {
+                          "if": {
+                            "friend": true
                           },
-                          {
-                            "meter": {
-                              "spirit": 1
+                          "text": "You and {friend} sit on the bench and talk about nothing much. The light moves across the hills. The days slip by.",
+                          "do": [
+                            {
+                              "clock": 1
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
                             }
-                          }
-                        ]
-                      },
-                      {
-                        "text": "You sit with your thoughts. The days slip by.",
-                        "do": [
-                          {
-                            "clock": 1
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Let a week go by. Weed, mend, rest, wait.",
-                    "then": [
-                      {
-                        "text": "A week of small chores and long evenings.",
-                        "do": [
-                          {
-                            "clock": 3.5
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not now.",
-                    "then": [
-                      {
-                        "text": "There's work to do."
-                      }
-                    ]
-                  }
-                ]
-              }
+                          ]
+                        },
+                        {
+                          "text": "You sit on the bench with your thoughts. The light moves across the hills. The days slip by.",
+                          "do": [
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "tag": "r11menus"
+                }
+              ]
             }
           ]
         },
-        "speak": "You tell the bench it's doing great work. It is."
-      }
+        "speak": "You tell the bench it's doing great work. It is.",
+        "stay": [
+          {
+            "if": {
+              "friend": true
+            },
+            "text": "You and {friend} sit on the bench and talk about nothing much. The light moves across the hills. The days slip by.",
+            "do": [
+              {
+                "clock": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "text": "You sit on the bench with your thoughts. The light moves across the hills. The days slip by.",
+            "do": [
+              {
+                "clock": 1
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let a week go by: small chores and long evenings, nothing held onto.",
+            "do": [
+              {
+                "clock": 3.5
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "_verbs_r11menus": [
+        "stay",
+        "release"
+      ]
     },
     {
       "tag": "polish",

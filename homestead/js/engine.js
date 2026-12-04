@@ -373,7 +373,7 @@ function apply(k, v) {
     case 'markStep': arr(v).forEach((m) => { (S.stepMarks = S.stepMarks || {})[m] = S.counts.steps || 0; }); break; // r9: windows measured in actions
     case 'reply': writeReply(v[0], v[1]); break; // r9: a reply in the margin
     case 'writeBack': if (typeof writeBackOpen === 'function') writeBackOpen(); break; // r10: the desk opens the page waiting for an answer
-    case 'leaveNote': S.leftNote = v; S.flags.r9_noteLeft = true; break; // r9: a letter for whoever comes next
+    case 'leaveNote': S.leftNote = v; if (v === 'own' && typeof ownLast === 'function') S.leftNoteText = ownLast(); S.flags.r9_noteLeft = true; break; // r9: a letter for whoever comes next
     case 'unread': arr(v).forEach((id) => { if (S.nbRead) delete S.nbRead[id]; }); break;
     default: console.warn('Unknown effect', k);
   }

@@ -632,51 +632,64 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "How do you hang it?",
-                  "options": [
-                    {
-                      "text": "By the hind legs, on the gambrel, hoisted from the strong overhead beam, clear of the ground.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You and {friend} set the gambrel through the hind legs and haul together. It hangs straight, clear of the floor, in the cool air.",
+                    "do": [
+                      {
+                        "set": "hung"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "gambrel"
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You and {friend} set the gambrel through the hind legs and haul together. It hangs straight, clear of the floor, in the cool air.",
-                          "do": [
-                            {
-                              "set": "hung"
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "skill": "gambrel"
-                            }
-                          ]
+                          "flag": "r11_k_gambrel"
+                        },
+                        {
+                          "skill": "gambrel"
                         }
                       ]
                     },
-                    {
-                      "text": "Lay it on the floor and work there.",
-                      "then": [
-                        {
-                          "text": "On the floor it gathers grit and can't cool. Hang it by the hind legs."
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Hang it by the neck from the low rail.",
-                      "then": [
-                        {
-                          "text": "The rail sags; the carcass touches the floor. Hind legs, gambrel, strong beam, clear of the ground."
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "The rail sags; the carcass touches the floor. Hind legs, gambrel, strong beam, clear of the ground.",
+                    "do": [
+                      {
+                        "set": "r11_k_gambrel"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_gambrel"
+            },
+            "text": "You ask the shed how it's done. Chalked on the strong overhead beam, in Yoshua's slant: BY THE HIND LEGS, ON THE GAMBREL, CLEAR OF THE GROUND. THE LOW RAIL SAGS.",
+            "do": [
+              {
+                "set": "r11_k_gambrel"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
-      }
+      },
+      "_verbs_r11menus": [
+        "ask"
+      ]
     },
     {
       "id": "table",

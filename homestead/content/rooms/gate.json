@@ -1965,6 +1965,45 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "The mailbox door hangs open, empty. The pencil is in your hand.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
               "flag": "r9_noteLeft"
             },
             "text": "The flag is up. Your letter is inside, TO WHOEVER COMES NEXT, in your hand.",
@@ -2007,118 +2046,45 @@
             "if": {
               "all": [
                 {
-                  "act": 4
-                },
-                {
-                  "flag": "gotLetter"
-                },
-                {
-                  "notFlag": "r9_noteLeft"
-                },
-                {
-                  "notFlag": "r9_noteDeclined"
-                },
-                {
-                  "not": {
-                    "all": [
-                      {
-                        "flag": "crayon_gap"
-                      },
-                      {
-                        "notFlag": "crayon_got"
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
                       }
-                    ]
-                  }
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_mailOpen"
                 }
               ]
             },
+            "text": "You open it. Empty, the flag down. You have the notebook's pencil and the back of a seed packet. Whoever comes up this road next will open this.",
             "do": [
               {
-                "choice": {
-                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
-                  "always": true,
-                  "options": [
-                    {
-                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 0
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"Don't look for me. You'll understand later.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 1
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"The key is where the rain once went.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 2
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it empty. They'll find their own way.",
-                      "then": [
-                        {
-                          "text": "You put the flag down and leave it empty. The road is quiet.",
-                          "do": [
-                            {
-                              "set": "r9_noteDeclined"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "set": "r11_mailOpen"
               }
             ],
-            "tag": "r9verbs"
+            "tag": "r11menus"
           },
           {
             "if": {
@@ -2259,93 +2225,8 @@
                 }
               ]
             },
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
-                  "always": true,
-                  "options": [
-                    {
-                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 0
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"Don't look for me. You'll understand later.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 1
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"The key is where the rain once went.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 2
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it empty. They'll find their own way.",
-                      "then": [
-                        {
-                          "text": "You put the flag down and leave it empty. The road is quiet.",
-                          "do": [
-                            {
-                              "set": "r9_noteDeclined"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "r9verbs"
+            "text": "Who's it for? Whoever comes up the road next with a rusty bucket, afraid. You remember what you'd have wanted to read.",
+            "tag": "r11menus"
           }
         ],
         "use": [
@@ -2353,118 +2234,614 @@
             "if": {
               "all": [
                 {
-                  "act": 4
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
                 },
                 {
-                  "flag": "gotLetter"
-                },
-                {
-                  "notFlag": "r9_noteLeft"
-                },
-                {
-                  "notFlag": "r9_noteDeclined"
-                },
-                {
-                  "not": {
-                    "all": [
-                      {
-                        "flag": "crayon_gap"
-                      },
-                      {
-                        "notFlag": "crayon_got"
-                      }
-                    ]
-                  }
+                  "flag": "r11_ownLine"
                 }
               ]
             },
             "do": [
               {
-                "choice": {
-                  "prompt": "The mailbox is empty, its flag down. You have the notebook's pencil, and the back of a seed packet. Whoever comes up this road next will open this. What do you say to them?",
-                  "always": true,
-                  "options": [
-                    {
-                      "text": "\"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 0
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"Don't look for me. You'll understand later.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 1
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "\"The key is where the rain once went.\"",
-                      "then": [
-                        {
-                          "text": "You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
-                          "do": [
-                            {
-                              "leaveNote": 2
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it empty. They'll find their own way.",
-                      "then": [
-                        {
-                          "text": "You put the flag down and leave it empty. The road is quiet.",
-                          "do": [
-                            {
-                              "set": "r9_noteDeclined"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
+                "leaveNote": "own"
+              },
+              {
+                "text": "You write it in your own words, the ones you wrote in his margins: \"{leftNote}\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up."
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
                 }
               }
             ],
-            "tag": "r9verbs"
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You write what the year taught you first: \"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 0
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "You write the first thing anyone needs to know up here: \"The key is where the rain once went.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 2
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_ownLine"
+                }
+              ]
+            },
+            "do": [
+              {
+                "leaveNote": "own"
+              },
+              {
+                "text": "You write it in your own words, the ones you wrote in his margins: \"{leftNote}\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up."
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You write what the year taught you first: \"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 0
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "You write the first thing anyone needs to know up here: \"The key is where the rain once went.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 2
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_ownLine"
+                }
+              ]
+            },
+            "do": [
+              {
+                "leaveNote": "own"
+              },
+              {
+                "text": "You write it in your own words, the ones you wrote in his margins: \"{leftNote}\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up."
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "act": 4
+                        },
+                        {
+                          "flag": "gotLetter"
+                        },
+                        {
+                          "notFlag": "r9_noteLeft"
+                        },
+                        {
+                          "notFlag": "r9_noteDeclined"
+                        },
+                        {
+                          "not": {
+                            "all": [
+                              {
+                                "flag": "crayon_gap"
+                              },
+                              {
+                                "notFlag": "crayon_got"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r11_mailOpen"
+                    }
+                  ]
+                },
+                {
+                  "flag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You write what the year taught you first: \"Juniper is kind and Bramble is not. Ask before you take. Something always says no first.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 0
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "You write the first thing anyone needs to know up here: \"The key is where the rain once went.\" You fold it twice, write TO WHOEVER COMES NEXT on the outside, and put the flag up.",
+            "do": [
+              {
+                "leaveNote": 2
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "You close it empty and put the flag down. They'll find their own way. The road is quiet.",
+            "do": [
+              {
+                "set": "r9_noteDeclined"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 4
+                    },
+                    {
+                      "flag": "gotLetter"
+                    },
+                    {
+                      "notFlag": "r9_noteLeft"
+                    },
+                    {
+                      "notFlag": "r9_noteDeclined"
+                    },
+                    {
+                      "not": {
+                        "all": [
+                          {
+                            "flag": "crayon_gap"
+                          },
+                          {
+                            "notFlag": "crayon_got"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_mailOpen"
+                }
+              ]
+            },
+            "text": "You leave it empty. They'll find their own way. The road is quiet.",
+            "do": [
+              {
+                "set": "r9_noteDeclined"
+              }
+            ],
+            "tag": "r11menus"
           }
         ]
       },
@@ -2512,6 +2889,11 @@
       "_verbs_r9verbs": [
         "ask",
         "use"
+      ],
+      "_verbs_r11menus": [
+        "make",
+        "close",
+        "release"
       ]
     },
     {

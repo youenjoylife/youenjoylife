@@ -1699,92 +1699,16 @@
         ]
       },
       "room": "land",
-      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Jeda and her son Oli, walking out of town. \"Water,\" Jeda says. \"Directions. Maybe work.\" Oli looks at the goats like they're the first good thing in weeks.",
+      "text": "At the gate, a woman and a boy, one pack, dust to the knees: Jeda and her son Oli, walking out of town. \"Water,\" Jeda says. \"Directions. Maybe work.\" Oli looks at the goats like they're the first good thing in weeks. They stop on the path just inside the gate, where you can see them from the house, and wait to be told something.",
       "do": [
         {
-          "set": "riverasArrived"
+          "set": [
+            "riverasArrived",
+            "r11_jeda"
+          ]
         },
         {
-          "choice": {
-            "prompt": "What do you do?",
-            "options": [
-              {
-                "text": "\"There's work here and there's room. Stay.\"",
-                "then": [
-                  {
-                    "text": "Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasStay",
-                          "riverasDone",
-                          "helpers"
-                        ]
-                      },
-                      {
-                        "meter": {
-                          "food": -1,
-                          "spirit": 3
-                        }
-                      },
-                      {
-                        "skill": "hospitality"
-                      },
-                      {
-                        "companion": "Jeda"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Let us fill your pack. Food, water, and a good map.\"",
-                "then": [
-                  {
-                    "text": "Beans, a loaf, dried berries, and a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasHelped",
-                          "riverasDone"
-                        ]
-                      },
-                      {
-                        "meter": {
-                          "food": -1,
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "skill": "hospitality"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"I'm sorry. We can't feed anyone else this year.\"",
-                "then": [
-                  {
-                    "text": "Jeda nods like she expected it. Oli looks back at the goats once. The quiet afterward is a different kind of quiet.",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasTurned",
-                          "riverasDone"
-                        ]
-                      },
-                      {
-                        "meter": {
-                          "spirit": -2
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "mark": "r11_jedaAt"
         }
       ]
     },
@@ -3785,76 +3709,6 @@
         },
         {
           "mark": "oldOneDay"
-        },
-        {
-          "choice": {
-            "prompt": "The old one holds in the pool. What do you do?",
-            "options": [
-              {
-                "text": "Take her. That's a week of meals.",
-                "then": [
-                  {
-                    "text": "It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.",
-                    "do": [
-                      {
-                        "unset": "oldOneHere"
-                      },
-                      {
-                        "set": "oldOneTaken"
-                      },
-                      {
-                        "meter": {
-                          "food": 2
-                        }
-                      },
-                      {
-                        "skill": "old_fish"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You took the old trout. She was full of eggs.",
-                          "thread": "river"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Let her be. Watch her hold there.",
-                "then": [
-                  {
-                    "text": "You keep still. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
-                    "do": [
-                      {
-                        "unset": "oldOneHere"
-                      },
-                      {
-                        "set": "oldOneFree"
-                      },
-                      {
-                        "evo": 2
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "skill": "old_fish"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You let the old trout be.",
-                          "thread": "river"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ],
       "tag": "ripples"
@@ -3923,95 +3777,16 @@
           }
         ]
       },
-      "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off.",
+      "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off. There's a sack of beans in the pantry and kraut in the cellar, and a hay farmer down the county road who trades.",
       "do": [
         {
-          "set": "hayDone"
+          "set": [
+            "hayDone",
+            "r11_hay"
+          ]
         },
         {
-          "choice": {
-            "prompt": "There isn't hay enough for everything. What do you do?",
-            "options": [
-              {
-                "text": "Keep them both in milk. Trade food stores for hay.",
-                "then": [
-                  {
-                    "text": "Two sacks of beans and a crock of kraut buy a wagonload of hay. Warm pails all winter.",
-                    "do": [
-                      {
-                        "set": "keepBoth"
-                      },
-                      {
-                        "meter": {
-                          "food": -1,
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "skill": "hay_math"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You traded stores for hay.",
-                          "thread": "goats"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Dry Bramble off early, so she eats less. Milk only Juniper.",
-                "then": [
-                  {
-                    "text": "You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll milk again with the spring kids.",
-                    "do": [
-                      {
-                        "set": "brambleDry"
-                      },
-                      {
-                        "skill": "hay_math"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You dried Bramble off early.",
-                          "thread": "goats"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Butcher Bramble for winter meat. Ask Farmer John to show you.",
-                "then": [
-                  {
-                    "text": "John comes with his knives. \"Clean and quick and grateful,\" he says. \"That's the whole of it.\" It is. Juniper calls for her for three days.",
-                    "do": [
-                      {
-                        "set": "brambleGone"
-                      },
-                      {
-                        "meter": {
-                          "food": 3,
-                          "spirit": -2
-                        }
-                      },
-                      {
-                        "skill": "hay_math"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You butchered Bramble. Juniper called for her three days.",
-                          "thread": "goats"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "mark": "r11_hayAt"
         }
       ],
       "tag": "ripples"
@@ -4122,7 +3897,7 @@
           }
         ]
       },
-      "text": "{when r10_bearAte}What the bear left: the high fruit, and a few sound windfalls. You fill what baskets you can.{/when}{unless r10_bearAte}Baskets full, trees still heavy, windfalls buzzing.{/unless} By the old tree, a track you don't know: broad, five toes, longer than your hand.",
+      "text": "{when r10_bearAte}What the bear left: the high fruit, and a few sound windfalls. You fill what baskets you can.{/when}{unless r10_bearAte}Baskets full, trees still heavy, windfalls buzzing.{/unless} By the old tree, a track you don't know: broad, five toes, longer than your hand. The tops of the old trees are still red with fruit nobody's ladder reaches.",
       "do": [
         {
           "set": "applesDone"
@@ -4131,96 +3906,7 @@
           "mark": "applesDay"
         },
         {
-          "choice": {
-            "prompt": "What about the rest of the fruit?",
-            "options": [
-              {
-                "text": "Pick every last apple and clean up every windfall.",
-                "then": [
-                  {
-                    "text": "Two more days on the ladder. The orchard looks scrubbed.",
-                    "do": [
-                      {
-                        "set": "applesStripped"
-                      },
-                      {
-                        "meter": {
-                          "food": 2
-                        }
-                      },
-                      {
-                        "clock": 1
-                      },
-                      {
-                        "skill": "bears_fruit"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You stripped the orchard bare.",
-                          "thread": "apples"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave the high fruit on the trees for the birds.",
-                "then": [
-                  {
-                    "text": "You leave the treetops red, for the birds.",
-                    "do": [
-                      {
-                        "set": "applesLeft"
-                      },
-                      {
-                        "meter": {
-                          "food": 1
-                        }
-                      },
-                      {
-                        "skill": "bears_fruit"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You left the high apples on the trees.",
-                          "thread": "apples"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Haul the bruised seconds up to the far draw for the deer.",
-                "then": [
-                  {
-                    "text": "You heap the seconds up the draw. The deer find them at dusk.",
-                    "do": [
-                      {
-                        "set": "applesFed"
-                      },
-                      {
-                        "meter": {
-                          "food": 1,
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "skill": "bears_fruit"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You fed the deer the bruised apples.",
-                          "thread": "apples"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r11_rest"
         }
       ],
       "tag": "ripples"
@@ -4762,20 +4448,10 @@
           {
             "any": [
               {
-                "any": [
-                  {
-                    "flag": "berriesDrying"
-                  },
-                  {
-                    "flag": "gotBerries"
-                  },
-                  {
-                    "flag": "gotApples"
-                  }
-                ]
+                "flag": "r9_shared"
               },
               {
-                "flag": "orchardWatched"
+                "flag": "r11_bare"
               }
             ]
           },
@@ -5309,64 +4985,40 @@
       "if": {
         "all": [
           {
-            "landSkills": 7
+            "all": [
+              {
+                "landSkills": 7
+              },
+              {
+                "flag": "stoveLit"
+              },
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "notFlag": "wendallHere"
+              }
+            ]
           },
           {
-            "flag": "stoveLit"
-          },
-          {
-            "flag": "barnAwake"
-          },
-          {
-            "notFlag": "wendallHere"
+            "room": [
+              "land",
+              "gate",
+              "barn",
+              "kitchen",
+              "garden",
+              "compost"
+            ]
           }
         ]
       },
-      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\"",
+      "text": "An old van comes grinding up Gate Road and stops at the gate, steaming. A man climbs out with white in his beard and sawdust in the white. \"Wendall,\" he says. \"Saw your smoke from the county road. I can build anything with a roof. I'll sleep in the van. Mind if I stay a while?\" He stands on his side of the gate with his cap in his hands, and waits.",
       "do": [
         {
-          "choice": {
-            "prompt": "Wendall waits, cap in his hands.",
-            "options": [
-              {
-                "text": "\"Stay as long as you like.\"",
-                "then": [
-                  {
-                    "text": "He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"One night. Then we'll see.\"",
-                "then": [
-                  {
-                    "text": "One night becomes a week. By the end of it, nobody remembers there was a question.",
-                    "do": [
-                      {
-                        "set": "wendallHere"
-                      },
-                      {
-                        "companion": "Wendall"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r11_wendall"
+        },
+        {
+          "mark": "r11_wendallAt"
         }
       ]
     },
@@ -5376,91 +5028,58 @@
       "if": {
         "all": [
           {
-            "any": [
+            "all": [
               {
-                "flag": "riverasHelped"
-              },
-              {
-                "flag": "riverasTurned"
-              }
-            ]
-          },
-          {
-            "notFlag": "riverasStay"
-          },
-          {
-            "landSkills": 18
-          }
-        ]
-      },
-      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\"",
-      "do": [
-        {
-          "choice": {
-            "prompt": "Jeda doesn't ask. Oli is already looking for the goats.",
-            "options": [
-              {
-                "text": "\"Stay. There's room now.\"",
-                "then": [
+                "any": [
                   {
-                    "text": "Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
-                    "do": [
-                      {
-                        "set": [
-                          "riverasStay",
-                          "helpers"
-                        ]
-                      },
-                      {
-                        "companion": "Jeda"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 2
-                        }
-                      }
-                    ]
+                    "flag": "riverasHelped"
+                  },
+                  {
+                    "flag": "riverasTurned"
                   }
                 ]
               },
               {
-                "text": "\"I'm sorry. Not this year either.\"",
-                "then": [
-                  {
-                    "text": "Jeda nods. This time she doesn't look back.",
-                    "do": [
-                      {
-                        "meter": {
-                          "spirit": -2
-                        }
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "flag": "riverasTurned"
-                }
+                "notFlag": "riverasStay"
               },
               {
-                "text": "\"I'm sorry. We can't keep anyone this year. Let us fill your pack again.\"",
-                "then": [
-                  {
-                    "text": "Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
-                    "do": [
-                      {
-                        "meter": {
-                          "spirit": -2
-                        }
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "notFlag": "riverasTurned"
+                "landSkills": 18
+              }
+            ]
+          },
+          {
+            "room": [
+              "land",
+              "gate",
+              "garden",
+              "barn",
+              "kitchen"
+            ]
+          },
+          {
+            "any": [
+              {
+                "elapsed": [
+                  "r11_jedaLeft",
+                  8
+                ]
+              },
+              {
+                "not": {
+                  "marked": "r11_jedaLeft"
                 }
               }
             ]
           }
+        ]
+      },
+      "text": "Jeda and Oli are at the gate again, thinner than before. \"The valley farms had no room,\" Jeda says. \"We came back the long way. I don't know why. It felt like the place was still asking.\" They wait on the path inside the gate, the way they did before.",
+      "do": [
+        {
+          "set": "r11_jedaBack"
+        },
+        {
+          "mark": "r11_jedaBackAt"
         }
       ]
     },
@@ -5579,7 +5198,7 @@
           }
         ]
       },
-      "text": "Feathers at the coop door at dawn, and a trail of them into the grass. One of the red hens is gone. In the dust: four toes, a neat oval, claws showing. Coyote.",
+      "text": "Feathers at the coop door at dawn, and a trail of them into the grass. One of the red hens is gone. In the dust: four toes, a neat oval, claws showing. Coyote. The trail of feathers goes out under the fence toward the north field.",
       "do": [
         {
           "meter": {
@@ -5587,74 +5206,10 @@
           }
         },
         {
-          "choice": {
-            "prompt": "One hen gone. What do you do?",
-            "options": [
-              {
-                "text": "Set a trap by the coop.",
-                "then": [
-                  {
-                    "text": "Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
-                    "do": [
-                      {
-                        "set": "coyoteTrap"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You set a trap for the coyote. It stayed empty.",
-                          "thread": "coyote"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Latch the coop at dusk, every night, from now on.",
-                "then": [
-                  {
-                    "text": "A habit, then. No more feathers at the door.",
-                    "do": [
-                      {
-                        "set": "coopHabit"
-                      },
-                      {
-                        "ripple": {
-                          "text": "After the coyote, you shut the coop every night.",
-                          "thread": "coyote"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Sit by the coop at dusk, and watch.",
-                "then": [
-                  {
-                    "text": "Near dark she comes along the fence line, thin through the ribs, and behind her in the tall grass, three pups. She stops and looks at you for a long moment. You look back. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
-                    "do": [
-                      {
-                        "set": [
-                          "coopHabit",
-                          "coyoteSeen"
-                        ]
-                      },
-                      {
-                        "evo": 2
-                      },
-                      {
-                        "ripple": {
-                          "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
-                          "thread": "coyote"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r11_coy"
+        },
+        {
+          "mark": "r11_coyAt"
         }
       ]
     },
@@ -5702,75 +5257,13 @@
           }
         ]
       },
-      "text": "Bramble won't come to the stand. She's in the corner with her head low, ignoring the grain, which is not like Bramble at all.",
+      "text": "Bramble won't come to the stand. She's in the corner with her head low, ignoring the grain, which is not like Bramble at all. Her water bucket has a skin of chaff on it.",
       "do": [
         {
-          "choice": {
-            "prompt": "Bramble's off her feed.",
-            "options": [
-              {
-                "text": "Sit with her. Keep her water fresh. Watch.",
-                "then": [
-                  {
-                    "text": "Two days of sitting in the straw. You can't fix this. You can only be there. On the third morning she shoves you off the milking stool like nothing happened.",
-                    "do": [
-                      {
-                        "meter": {
-                          "food": -1,
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "evo": 1
-                      },
-                      {
-                        "clock": 2
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Coax her. A handful of grain, again and again.",
-                "then": [
-                  {
-                    "text": "She turns her head from every handful. Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea.",
-                    "do": [
-                      {
-                        "meter": {
-                          "food": -1
-                        }
-                      },
-                      {
-                        "clock": 2
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Ask Wendall.",
-                "then": [
-                  {
-                    "text": "Wendall rubs her jaw with his thumb. \"Seen it before,\" he says. \"Sometimes they just need a few days and somebody nearby.\" He's right. On the third day she's herself again.",
-                    "do": [
-                      {
-                        "meter": {
-                          "food": -1
-                        }
-                      },
-                      {
-                        "clock": 2
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "flag": "wendallHere"
-                }
-              }
-            ]
-          }
+          "set": "r11_sick"
+        },
+        {
+          "mark": "r11_sickAt"
         }
       ]
     },
@@ -8293,6 +7786,386 @@
         }
       ],
       "tag": "r10fair"
+    },
+    {
+      "id": "r11_jedaGo",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_jeda"
+              },
+              {
+                "notFlag": "riverasDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_jedaAt",
+              1
+            ]
+          }
+        ]
+      },
+      "text": "By dusk Jeda and Oli have filled their bottle at the trough and gone on down the road. Nobody said no. Nobody said anything.",
+      "do": [
+        {
+          "set": [
+            "riverasTurned",
+            "riverasDone"
+          ]
+        },
+        {
+          "mark": "r11_jedaLeft"
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "Jeda and Oli waited at the gate path, and went on.",
+            "thread": "riveras"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_jedaGo2",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_jedaBack"
+              },
+              {
+                "notFlag": "r11_jedaBackDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_jedaBackAt",
+              1
+            ]
+          }
+        ]
+      },
+      "text": "When you look again the path is empty. This time Jeda didn't wait to be told.",
+      "do": [
+        {
+          "set": "r11_jedaBackDone"
+        },
+        {
+          "meter": {
+            "spirit": -2
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_wendallIn",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_wendall"
+              },
+              {
+                "notFlag": "wendallHere"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_wendallAt",
+              1
+            ]
+          }
+        ]
+      },
+      "text": "Nobody opened the gate, and nobody told him to go. Wendall slept in the van. In the morning there's split kindling by the woodpile that wasn't there. One night becomes a week. By the end of it, nobody remembers there was a question.",
+      "do": [
+        {
+          "set": "wendallHere"
+        },
+        {
+          "companion": "Wendall"
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_coyAgain",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_coy"
+              },
+              {
+                "notFlag": "r11_coyDone"
+              },
+              {
+                "notFlag": "coopHabit"
+              },
+              {
+                "notFlag": "coyoteTrap"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_coyAt",
+              2
+            ]
+          },
+          {
+            "not": {
+              "room": "barn"
+            }
+          }
+        ]
+      },
+      "text": "Feathers at the coop door again at dawn. Another hen. You latch the coop every night after that, for whatever it's worth now.",
+      "do": [
+        {
+          "set": [
+            "coopHabit",
+            "r11_coyDone"
+          ]
+        },
+        {
+          "meter": {
+            "spirit": -1,
+            "food": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "You lost two hens before you latched the coop.",
+            "thread": "coyote"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_sickWell",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_sick"
+              },
+              {
+                "notFlag": "r11_sickDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_sickAt",
+              3
+            ]
+          }
+        ]
+      },
+      "text": "Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea.",
+      "do": [
+        {
+          "set": "r11_sickDone"
+        },
+        {
+          "meter": {
+            "food": -1
+          }
+        },
+        {
+          "ripple": {
+            "text": "Bramble went off her feed, and came round on her own.",
+            "thread": "goats"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_hayThin",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_hay"
+              },
+              {
+                "notFlag": "r11_hayDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_hayAt",
+              4
+            ]
+          }
+        ]
+      },
+      "text": "You never decided, so the hay decided. You ration it. Both goats go thin into the cold, and Bramble dries herself off.",
+      "do": [
+        {
+          "set": [
+            "brambleDry",
+            "r11_hayDone"
+          ]
+        },
+        {
+          "meter": {
+            "spirit": -1
+          }
+        },
+        {
+          "skill": "hay_math"
+        },
+        {
+          "ripple": {
+            "text": "You let the hay run short, and Bramble dried herself off.",
+            "thread": "goats"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_restGo",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_rest"
+              },
+              {
+                "notFlag": "applesStripped"
+              },
+              {
+                "notFlag": "applesLeft"
+              },
+              {
+                "notFlag": "applesFed"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "applesDay",
+              2
+            ]
+          },
+          {
+            "not": {
+              "room": "orchard"
+            }
+          }
+        ]
+      },
+      "text": "You left the rest of the apples where they were. By morning the windfalls are gone, and the grass under the old tree is flattened in a broad round bed.",
+      "do": [
+        {
+          "set": "applesLeft"
+        },
+        {
+          "skill": "bears_fruit"
+        },
+        {
+          "ripple": {
+            "text": "You left the rest of the apples. Something big finished the windfalls.",
+            "thread": "apples"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_oldGo",
+      "if": {
+        "all": [
+          {
+            "flag": "oldOneHere"
+          },
+          {
+            "not": {
+              "room": "river"
+            }
+          }
+        ]
+      },
+      "do": [
+        {
+          "unset": "oldOneHere"
+        },
+        {
+          "set": "oldOneFree"
+        },
+        {
+          "skill": "old_fish"
+        },
+        {
+          "ripple": {
+            "text": "You left the old trout to her gravel.",
+            "thread": "river"
+          }
+        }
+      ],
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_troutGo",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_trout"
+              },
+              {
+                "notFlag": "trout_done"
+              }
+            ]
+          },
+          {
+            "not": {
+              "room": "river"
+            }
+          }
+        ]
+      },
+      "text": "You couldn't carry a live fish up the hill in your hands. You set her back in the shallows on your way, and she went.",
+      "do": [
+        {
+          "set": "trout_done"
+        },
+        {
+          "skill": "old_fish"
+        },
+        {
+          "ripple": {
+            "text": "You let your first trout go.",
+            "thread": "river"
+          }
+        }
+      ],
+      "tag": "r11menus"
     }
   ],
   "verbs": [
@@ -8940,20 +8813,10 @@
               {
                 "any": [
                   {
-                    "any": [
-                      {
-                        "flag": "berriesDrying"
-                      },
-                      {
-                        "flag": "gotBerries"
-                      },
-                      {
-                        "flag": "gotApples"
-                      }
-                    ]
+                    "flag": "r9_shared"
                   },
                   {
-                    "flag": "orchardWatched"
+                    "flag": "r11_bare"
                   }
                 ]
               },
@@ -8983,20 +8846,10 @@
               {
                 "any": [
                   {
-                    "any": [
-                      {
-                        "flag": "berriesDrying"
-                      },
-                      {
-                        "flag": "gotBerries"
-                      },
-                      {
-                        "flag": "gotApples"
-                      }
-                    ]
+                    "flag": "r9_shared"
                   },
                   {
-                    "flag": "orchardWatched"
+                    "flag": "r11_bare"
                   }
                 ]
               }
@@ -18672,7 +18525,8 @@
           "text": "\"I'm not sure I'm the one reading.\"",
           "past": "<b>You:</b> I'm not sure I'm the one reading.<br><b>Me:</b> Neither am I. Keep going anyway."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read your line out loud to Aja. She said, \"Write that down.\" I said somebody already had."
     },
     "y_me3": {
       "on": "y_me2",
@@ -18689,7 +18543,8 @@
           "text": "\"Who are you writing to?\"",
           "past": "<b>You:</b> Who are you writing to?<br><b>Me:</b> You keep asking that. I keep writing it down."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> Your words, in my book, in pencil. I didn't rub them out. I'm not going to."
     },
     "y_me4": {
       "on": "y_me3",
@@ -18706,7 +18561,8 @@
           "text": "\"It feels like you're talking to me.\"",
           "past": "<b>You:</b> It feels like you're talking to me.<br><b>Me:</b> It feels like you're answering."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I found your line this morning, by the river page. I sat with it a long time. Then I went and banked the fire."
     },
     "y_r9pocket": {
       "on": "y_mecoat",
@@ -18723,7 +18579,8 @@
           "text": "\"Was it you, in the north field?\"",
           "past": "<b>You:</b> Was it you, in the north field?<br><b>Me:</b> Ask me in a year."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read it twice. Ask me again in a year."
     },
     "y_me1": {
       "on": "y_me1",
@@ -18740,7 +18597,8 @@
           "text": "\"I'm scared of all of it too.\"",
           "past": "<b>Me:</b> (under a line in pencil) Then we're two. Two is a lot less than one, up here."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read it three times. Then I put it on the list. Under goats."
     },
     "y_me5": {
       "on": "y_me4",
@@ -18757,7 +18615,8 @@
           "text": "\"Hi.\"",
           "past": "<b>You:</b> Hi.<br><b>Me:</b> Hi. There you are."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> There you are. In your own words. I'd know your hand anywhere now."
     },
     "y_mecoat": {
       "on": "y_mecoat",
@@ -18774,7 +18633,8 @@
           "text": "\"It's been a year. Who was it?\"",
           "past": "<b>Me:</b> (under your line) You tell me. You've got the coat."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read it twice. Then I went and stood in the north field and waved, in case."
     },
     "y_meknock": {
       "on": "y_meknock",
@@ -18791,7 +18651,8 @@
           "text": "\"I'm not opening it.\"",
           "past": "<b>Me:</b> (under your line) Good. You won't have to."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read it with my ear to the cellar wall. It stopped knocking while I read."
     },
     "y_meblue": {
       "on": "y_meblue",
@@ -18808,7 +18669,8 @@
           "text": "\"For who?\"",
           "past": "<b>Amiya:</b> (in blue crayon) FOR YOU SILLY."
         }
-      ]
+      ],
+      "typed": "<b>Amiya:</b> I READ IT. PAPA HELPED WITH THE BIG WORDS."
     },
     "y_meswitch": {
       "on": "y_meswitch",
@@ -18825,7 +18687,8 @@
           "text": "\"I turned it back on.\"",
           "past": "<b>Me:</b> (under your line) Everyone does, once. Then they turn it off themselves."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> I read it in the dark, which is how I knew it was for me."
     },
     "y_r9crock": {
       "on": "y_r9crock",
@@ -18842,7 +18705,8 @@
           "text": "\"Forty years is fast.\"",
           "past": "<b>Me:</b> (under your line) Aja says I'm still at it."
         }
-      ]
+      ],
+      "typed": "<b>Me:</b> Aja read it over my shoulder and laughed. She says you sound like me."
     }
   },
   "leaveNotes": [
@@ -18856,6 +18720,6 @@
       "text": "The key is where the rain once went."
     }
   ],
-  "replyPrompt": "There's room under the last line, in pencil. What do you say back?",
+  "replyPrompt": "There's room under the last line, in pencil. What do you say back? Your own words, or a line of theirs, or both.",
   "replyTip": "There's room in the margin, under the last line. You could write back: in your Notebook, or at the writing desk in the front room."
 }

@@ -917,6 +917,14 @@ ul.patterns li { margin: 4px 0; }
 .nb-reply .reply-opt { display: inline-block; margin: .2em .3em .2em 0; font-style: italic; text-align: left; }
 .myreply { margin-top: .4em; color: #4a4a58; }
 .myreply .pencil { font-family: inherit; font-style: italic; letter-spacing: .02em; }
+/* r11: your own words in the margin */
+.nb-reply .reply-own-l { display: block; margin: .3em 0; }
+.nb-reply .reply-own-l .dim { display: block; font-size: .9em; }
+.nb-reply textarea.reply-own { width: 100%; box-sizing: border-box; margin-top: .25em; padding: .4em .5em; font-family: inherit; font-size: 1em; font-style: italic; line-height: 1.35; color: #4a4a58; background: rgba(255, 252, 240, .7); border: 1px solid #c8b890; border-radius: 4px; resize: vertical; }
+.pastreply .myline, .pastreply .pencil { color: #4a4a58; }
+.pastreply .under { display: inline-block; font-size: .88em; margin-top: .15em; }
+.pastreply > br:first-child { display: none; }
+.whiteout .pencil { font-style: italic; color: #5a5a68; }
 
 /* volume sliders */
 .vol { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 15px var(--font-display); color: var(--ink-soft); padding: 6px 4px; }

@@ -945,71 +945,7 @@
             "text": "You step up to the riffle above the pool and let the grasshopper go in, line slack, and the current carries it down along the cut bank like anything else the river brings. A shadow lifts. A tug, hard.",
             "do": [
               {
-                "choice": {
-                  "prompt": "A brown trout, gold-bellied, in your wet hands.",
-                  "options": [
-                    {
-                      "text": "Keep her. Thank her.",
-                      "then": [
-                        {
-                          "text": "You thank her, and mean it. Supper, and a story of how.",
-                          "do": [
-                            {
-                              "set": "trout_done"
-                            },
-                            {
-                              "meter": {
-                                "food": 2
-                              }
-                            },
-                            {
-                              "inc": "fish"
-                            },
-                            {
-                              "skill": "old_fish"
-                            },
-                            {
-                              "ripple": {
-                                "text": "You caught your first trout on an old line, and thanked it.",
-                                "thread": "river"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Let her go.",
-                      "then": [
-                        {
-                          "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
-                          "do": [
-                            {
-                              "set": "trout_done"
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "skill": "old_fish"
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let your first trout go, and for a breath you saw out of her eye.",
-                                "thread": "river"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "set": "r11_trout"
               },
               {
                 "clock": 0.5
@@ -1119,71 +1055,7 @@
                 "set": "st_troutDrift"
               },
               {
-                "choice": {
-                  "prompt": "A brown trout, gold-bellied, in your wet hands.",
-                  "options": [
-                    {
-                      "text": "Keep her. Thank her.",
-                      "then": [
-                        {
-                          "text": "You thank her, and mean it. Supper, and a story of how.",
-                          "do": [
-                            {
-                              "set": "trout_done"
-                            },
-                            {
-                              "meter": {
-                                "food": 2
-                              }
-                            },
-                            {
-                              "inc": "fish"
-                            },
-                            {
-                              "skill": "old_fish"
-                            },
-                            {
-                              "ripple": {
-                                "text": "You caught your first trout on an old line, and thanked it.",
-                                "thread": "river"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Let her go.",
-                      "then": [
-                        {
-                          "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
-                          "do": [
-                            {
-                              "set": "trout_done"
-                            },
-                            {
-                              "evo": 2
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "skill": "old_fish"
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let your first trout go, and for a breath you saw out of her eye.",
-                                "thread": "river"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "set": "r11_trout"
               },
               {
                 "clock": 0.5
@@ -2962,6 +2834,698 @@
         ]
       },
       "tag": "r11breaks"
+    },
+    {
+      "id": "r11_oldone",
+      "name": "The Old One, Under the Cut Bank",
+      "rect": [
+        560,
+        600,
+        300,
+        70
+      ],
+      "if": {
+        "flag": "oldOneHere"
+      },
+      "art": [
+        {
+          "ellipse": [
+            700,
+            640,
+            90,
+            18
+          ],
+          "fill": "#4a5a48",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            660,
+            636,
+            3
+          ],
+          "fill": "#c03a2a"
+        },
+        {
+          "circle": [
+            720,
+            640,
+            3
+          ],
+          "fill": "#c03a2a"
+        }
+      ],
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You ease in below her, slow as weed. It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneTaken"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You took the old trout. She was full of eggs.",
+                  "thread": "river"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You ease in below her, slow as weed. It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneTaken"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You took the old trout. She was full of eggs.",
+                  "thread": "river"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You ease in below her, slow as weed. It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneTaken"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You took the old trout. She was full of eggs.",
+                  "thread": "river"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You ease in below her, slow as weed. It takes a long time. She's heavy, her belly full of orange eggs. Fish for everyone, and some to smoke.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneTaken"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You took the old trout. She was full of eggs.",
+                  "thread": "river"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You keep still. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneFree"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You let the old trout be.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You keep still. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneFree"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You let the old trout be.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You keep still. She drifts to the clean gravel and turns, and turns, sweeping it with her tail.",
+            "do": [
+              {
+                "unset": "oldOneHere"
+              },
+              {
+                "set": "oldOneFree"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You let the old trout be.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "Long as your arm, hook-jawed, spotted like a night sky with red stars. She holds in the current without seeming to move, heavy in the belly. Below her the gravel is clean, as if swept.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "You ask her. She holds there. Not a no. She has somewhere to be, and she's already there.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "flag": "oldOneHere"
+            },
+            "text": "Water over stones. Under it, nothing at all, which is what an old fish sounds like.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "take",
+        "make",
+        "open",
+        "use",
+        "stay",
+        "release",
+        "soften",
+        "look",
+        "ask",
+        "listen"
+      ]
+    },
+    {
+      "id": "r11_trout",
+      "name": "A Brown Trout, in Your Wet Hands",
+      "rect": [
+        420,
+        560,
+        220,
+        80
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_trout"
+          },
+          {
+            "notFlag": "trout_done"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            530,
+            600,
+            70,
+            16
+          ],
+          "fill": "#a8803a"
+        },
+        {
+          "ellipse": [
+            530,
+            606,
+            60,
+            7
+          ],
+          "fill": "#e8c060"
+        }
+      ],
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You thank her, and mean it. Supper, and a story of how.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "inc": "fish"
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You caught your first trout on an old line, and thanked it.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You thank her, and mean it. Supper, and a story of how.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "inc": "fish"
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You caught your first trout on an old line, and thanked it.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You thank her, and mean it. Supper, and a story of how.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "inc": "fish"
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You caught your first trout on an old line, and thanked it.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "eat": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You thank her, and mean it. Supper, and a story of how.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "inc": "fish"
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You caught your first trout on an old line, and thanked it.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You thank her, and mean it. Supper, and a story of how.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "inc": "fish"
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You caught your first trout on an old line, and thanked it.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You let your first trout go, and for a breath you saw out of her eye.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You hold her facing upstream until she kicks. For one breath you are looking up through bright moving water at a huge, wobbling face, kind and strange, and then she's gone and it's your own face, and your hands are cold.",
+            "do": [
+              {
+                "set": "trout_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "old_fish"
+              },
+              {
+                "ripple": {
+                  "text": "You let your first trout go, and for a breath you saw out of her eye.",
+                  "thread": "river"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You hold her in the shallows. Her gills open and close, open and close. She's waiting to see what your hands decide.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "A brown trout, gold-bellied, gills working, in your wet hands in the shallows. She isn't fighting. She's waiting.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "You ask her. Her eye rolls to look at you, gold and black. Hands decide this, not questions.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "take",
+        "make",
+        "open",
+        "eat",
+        "use",
+        "release",
+        "soften",
+        "stay",
+        "look",
+        "ask"
+      ]
     }
   ],
   "exits": [
@@ -3029,7 +3593,9 @@
     "tracks",
     "stones",
     "nettles",
-    "r9_kite"
+    "r9_kite",
+    "r11_oldone",
+    "r11_trout"
   ],
   "earlyExits": [
     "land"

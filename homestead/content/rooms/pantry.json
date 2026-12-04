@@ -2044,51 +2044,28 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Mice are in the oats. What do you do?",
-                  "options": [
-                    {
-                      "text": "Sift out anything they've touched, decant the good oats into the empty tins on the shelf with tight lids, and sweep the corners.",
-                      "then": [
-                        {
-                          "text": "You and {friend} sift, decant and sweep. Three tight tins of clean oats. The mouse, deprived of its buffet, relocates to the barn, where it is Bigu's problem.",
-                          "do": [
-                            {
-                              "set": "oatsTinned"
-                            },
-                            {
-                              "meter": {
-                                "food": 1
-                              }
-                            },
-                            {
-                              "skill": "pantry"
-                            },
-                            {
-                              "clock": 0.5
-                            }
-                          ]
+                "rules": [
+                  {
+                    "text": "You and {friend} sift, decant and sweep. Three tight tins of clean oats. The mouse, deprived of its buffet, relocates to the barn, where it is Bigu's problem.",
+                    "do": [
+                      {
+                        "set": "oatsTinned"
+                      },
+                      {
+                        "meter": {
+                          "food": 1
                         }
-                      ]
-                    },
-                    {
-                      "text": "Just tie the hole shut with string.",
-                      "then": [
-                        {
-                          "text": "The next morning there's a new hole, right next to the string. The mouse appreciated the gesture. Sacks don't stop mice. Tins do."
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Leave it. A mouse can't eat much.",
-                      "then": [
-                        {
-                          "text": "A mouse can't. A family of mice can, and does. Plus what they spoil. Decant the oats into tins."
-                        }
-                      ]
-                    }
-                  ]
-                }
+                      },
+                      {
+                        "skill": "pantry"
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -2096,15 +2073,93 @@
         "close": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "notFlag": "oatsTinned"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_oatsTied"
+                }
+              ]
+            },
+            "text": "You tie the hole shut with string. The next morning there's a new hole, right next to the string. The mouse appreciated the gesture. Sacks don't stop mice. Tins do.",
+            "do": [
+              {
+                "set": "r11_oatsTied"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "oatsTinned"
+                }
+              ]
+            },
+            "text": "The string's still there. So is the new hole beside it.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
               "notFlag": "oatsTinned"
             },
             "text": "You tie the hole shut with string. By morning there's a new hole, right beside the string. The mouse appreciated the gesture.",
             "tag": "chains_a"
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "notFlag": "oatsTinned"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_oatsSeen"
+                }
+              ]
+            },
+            "text": "You leave it. A mouse can't eat much. A family of mice can, and does. Plus what they spoil. The empty tins on the shelf have tight lids.",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "notFlag": "oatsTinned"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_oatsSeen"
+                }
+              ]
+            },
+            "text": "You leave it. A mouse can't eat much. A family of mice can, and does. Plus what they spoil. The empty tins on the shelf have tight lids.",
+            "tag": "r11menus"
+          }
         ]
       },
       "_verbs_chains_a": [
         "close"
+      ],
+      "_verbs_r11menus": [
+        "release",
+        "stay"
       ]
     },
     {
@@ -2410,52 +2465,12 @@
             }
           ]
         },
-        "take": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "Take what?",
-                "options": [
-                  {
-                    "text": "Salt",
-                    "then": [
-                      {
-                        "text": "You take a sack of salt.",
-                        "do": [
-                          {
-                            "give": "salt"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Flour",
-                    "then": [
-                      {
-                        "text": "You take a sack of flour.",
-                        "do": [
-                          {
-                            "give": "flour"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Nothing.",
-                    "then": [
-                      {
-                        "text": "You leave the shelf be."
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        }
+        "take": [
+          {
+            "tag": "r11menus",
+            "text": "On the shelf: salt sack, flour sack. Each where it's always been."
+          }
+        ]
       }
     },
     {
@@ -3386,6 +3401,74 @@
         "ask",
         "release"
       ]
+    },
+    {
+      "id": "r11_salt_pantry",
+      "name": "Salt Sack",
+      "rect": [
+        50,
+        200,
+        150,
+        70
+      ],
+      "actions": {
+        "look": "Salt Sack, on the shelf.",
+        "take": [
+          {
+            "text": "You take a sack of salt.",
+            "do": [
+              {
+                "give": "salt"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You take a sack of salt.",
+            "do": [
+              {
+                "give": "salt"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11menus"
+    },
+    {
+      "id": "r11_flour_pantry",
+      "name": "Flour Sack",
+      "rect": [
+        200,
+        200,
+        150,
+        70
+      ],
+      "actions": {
+        "look": "Flour Sack, on the shelf.",
+        "take": [
+          {
+            "text": "You take a sack of flour.",
+            "do": [
+              {
+                "give": "flour"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You take a sack of flour.",
+            "do": [
+              {
+                "give": "flour"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11menus"
     }
   ],
   "exits": [
@@ -3446,7 +3529,9 @@
     "tally",
     "spices",
     "beansack",
-    "r9_crock"
+    "r9_crock",
+    "r11_salt_pantry",
+    "r11_flour_pantry"
   ],
   "earlyExits": [
     "kitchen"

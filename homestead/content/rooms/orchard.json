@@ -1532,6 +1532,20 @@
           },
           {
             "text": "Green apples, small and hard. Ready in early fall."
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_bare"
+                },
+                {
+                  "phase": "Early Fall"
+                }
+              ]
+            },
+            "text": "No waxwings this year. You keep looking up for them anyway.",
+            "tag": "r11menus"
           }
         ],
         "take": [
@@ -1784,6 +1798,34 @@
         "look": [
           {
             "if": {
+              "flag": "r11_bare"
+            },
+            "text": "Bare canes. Not a berry, not a bird.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_bare"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Picked over, but not bare. Waxwings line the fence rail, masked like bandits, waiting to see what you leave them.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
               "flag": "gotBerries"
             },
             "text": "Picked over. Waxwings sit in a row on the fence wire, watching your basket."
@@ -1806,6 +1848,76 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_bare"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_bareWarn"
+                }
+              ]
+            },
+            "text": "You go back for the rest, and the rest after that, until the canes are stripped bare and your basket won't close. On the fence the waxwings watch you finish. Then they lift all at once and go over the house, and don't come down.",
+            "do": [
+              {
+                "set": "r11_bare"
+              },
+              {
+                "meter": {
+                  "spirit": -1,
+                  "food": 1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You picked the canes bare. The waxwings went over and didn't stop.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_bare"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach into the canes for the rest. On the fence rail the waxwings go still, every one of them, watching your hand.",
+            "do": [
+              {
+                "set": "r11_bareWarn"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "flag": "gotBerries"
@@ -1996,6 +2108,52 @@
             ],
             "tag": "r9depth"
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_bare"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You sit by the canes a while. Waxwings drop onto the fence one by one, sleek, masked, polite, and wait for you to finish. What you leave is what they get.",
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "gotBerries"
+                },
+                {
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_bare"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You stop seeing your berries. You see a bush that feeds whoever comes, this year a basket and a fence full of birds.",
+            "tag": "r11menus"
+          }
         ]
       },
       "_verbs_loops": [
@@ -2004,6 +2162,10 @@
       "_verbs_r9depth": [
         "use",
         "release"
+      ],
+      "_verbs_r11menus": [
+        "stay",
+        "soften"
       ]
     },
     {
@@ -2214,6 +2376,26 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "Bruised apples in the grass, buzzing with wasps. Deer prints come down the far draw to the edge of them and stop, the way deer stop when someone's been working nearby.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
               "flag": "applesStripped"
             },
             "text": "Not a windfall left. The wasps have gone looking elsewhere.",
@@ -2231,6 +2413,51 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You rake up every windfall, bruised or not, into baskets. Then the ladder. Two more days on the ladder. The orchard looks scrubbed.",
+            "do": [
+              {
+                "set": "applesStripped"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You stripped the orchard bare.",
+                  "thread": "apples"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "flag": "applesStripped"
@@ -2276,6 +2503,47 @@
           }
         ],
         "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You barrow the bruised seconds up the far draw and heap them at the edge of the trees. The deer find them at dusk.",
+            "do": [
+              {
+                "set": "applesFed"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You fed the deer the bruised apples.",
+                  "thread": "apples"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "with": "berries",
             "if": {
@@ -2405,6 +2673,48 @@
             ],
             "tag": "r9depth"
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You barrow the bruised seconds up the far draw and heap them at the edge of the trees. The deer find them at dusk.",
+            "do": [
+              {
+                "set": "applesFed"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You fed the deer the bruised apples.",
+                  "thread": "apples"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
       },
       "secret": {
@@ -2419,6 +2729,9 @@
       "_verbs_r9depth": [
         "use",
         "release"
+      ],
+      "_verbs_r11menus": [
+        "make"
       ]
     },
     {
@@ -2792,6 +3105,504 @@
         "listen": "Somebody did this for you, or for the birds. Same thing."
       },
       "tag": "story"
+    },
+    {
+      "id": "r11_high",
+      "name": "The High Fruit",
+      "rect": [
+        300,
+        170,
+        820,
+        90
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_rest"
+          },
+          {
+            "notFlag": "applesStripped"
+          },
+          {
+            "notFlag": "applesLeft"
+          },
+          {
+            "notFlag": "applesFed"
+          }
+        ]
+      },
+      "art": [
+        {
+          "circle": [
+            330,
+            200,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            427,
+            237,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            524,
+            224,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            621,
+            211,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            718,
+            248,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            815,
+            235,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            912,
+            222,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            1009,
+            209,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            1106,
+            246,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            423,
+            233,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            520,
+            220,
+            9
+          ],
+          "fill": "#c8402a"
+        },
+        {
+          "circle": [
+            617,
+            207,
+            9
+          ],
+          "fill": "#c8402a"
+        }
+      ],
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You go back up the ladder, and then up the tree past the ladder. Two more days on the ladder. The orchard looks scrubbed.",
+            "do": [
+              {
+                "set": "applesStripped"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You stripped the orchard bare.",
+                  "thread": "apples"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You go back up the ladder, and then up the tree past the ladder. Two more days on the ladder. The orchard looks scrubbed.",
+            "do": [
+              {
+                "set": "applesStripped"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You stripped the orchard bare.",
+                  "thread": "apples"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You go back up the ladder, and then up the tree past the ladder. Two more days on the ladder. The orchard looks scrubbed.",
+            "do": [
+              {
+                "set": "applesStripped"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You stripped the orchard bare.",
+                  "thread": "apples"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You go back up the ladder, and then up the tree past the ladder. Two more days on the ladder. The orchard looks scrubbed.",
+            "do": [
+              {
+                "set": "applesStripped"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You stripped the orchard bare.",
+                  "thread": "apples"
+                }
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You leave the treetops red, for the birds. By the time you've folded the ladder, the first waxwings are in them.",
+            "do": [
+              {
+                "set": "applesLeft"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You left the high apples on the trees.",
+                  "thread": "apples"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You leave the treetops red, for the birds. By the time you've folded the ladder, the first waxwings are in them.",
+            "do": [
+              {
+                "set": "applesLeft"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "bears_fruit"
+              },
+              {
+                "ripple": {
+                  "text": "You left the high apples on the trees.",
+                  "thread": "apples"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "You stop seeing apples you haven't picked. You see a table set high up, for somebody with wings.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "Red at the tops of the trees, past where any ladder reaches. A flock of something small and sleek is already working the far tree, talking all at once.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "Who else is it for? Waxwings, by the sound. And by the broad five-toed track at the old tree, something that eats a lot more than a waxwing.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_rest"
+                },
+                {
+                  "notFlag": "applesStripped"
+                },
+                {
+                  "notFlag": "applesLeft"
+                },
+                {
+                  "notFlag": "applesFed"
+                }
+              ]
+            },
+            "text": "A thin, high trilling from the treetops, hundreds of voices, like a creaking gate made of glass.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "take",
+        "make",
+        "open",
+        "use",
+        "release",
+        "stay",
+        "soften",
+        "look",
+        "ask",
+        "listen"
+      ]
     }
   ],
   "exits": [
@@ -2913,7 +3724,8 @@
     "berries",
     "screen",
     "swarm",
-    "swarm_box"
+    "swarm_box",
+    "r11_high"
   ],
   "earlyExits": [
     "land"

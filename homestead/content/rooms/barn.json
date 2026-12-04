@@ -1287,6 +1287,69 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r9_burrSeen"
                 },
                 {
@@ -1358,6 +1421,52 @@
           }
         ],
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r10clues"
+          },
           {
             "if": {
               "all": [
@@ -1854,7 +1963,7 @@
               {
                 "rules": [
                   {
-                    "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
+                    "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
                     "do": [
                       {
                         "swap": [
@@ -1899,7 +2008,7 @@
                       "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                       "then": [
                         {
-                          "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
+                          "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
                           "do": [
                             {
                               "swap": [
@@ -1976,6 +2085,52 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r10clues"
+          },
           {
             "with": "pail",
             "if": {
@@ -2276,7 +2431,7 @@
                       {
                         "rules": [
                           {
-                            "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
+                            "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
                             "do": [
                               {
                                 "swap": [
@@ -2321,7 +2476,7 @@
                               "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
                               "then": [
                                 {
-                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth, for the cold trough in the dairy.",
+                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
                                   "do": [
                                     {
                                       "swap": [
@@ -2647,6 +2802,71 @@
             "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
             "tag": "r9depth"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r10clues"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r10clues"
+          }
         ]
       },
       "_verbs_mind": [
@@ -2659,6 +2879,9 @@
       ],
       "_verbs_r9depth": [
         "take"
+      ],
+      "_verbs_r10clues": [
+        "ask"
       ]
     },
     {
@@ -4561,7 +4784,7 @@
       "if": {
         "has": "milk"
       },
-      "text": "Warm milk thickens fast. Behind the milking stand, a door to the dairy, where spring water runs through a stone trough."
+      "text": "Warm milk, in a warm barn. Somewhere behind the stand, water is running."
     },
     {
       "text": "Two does with tight, full udders, calling. A pail hangs on its hook.",

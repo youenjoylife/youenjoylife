@@ -817,6 +817,9 @@ function dflt(verb, name) {
 /* ---------------- actions ---------------- */
 /* Put the phone down: after a signature skill, or a long stretch of play, the game suggests
    trying something real outside (config.outside, config.outsideBreak). Never twice for the same thing. */
+/* r10: the Next line (the Thread's current observation, under the scene and when a step changes) can be
+   switched off in the Menu. On by default; remembered in this browser. */
+function nextLineOn() { try { return localStorage.getItem('hg_next') !== '0'; } catch (e) { return true; } }
 function outsideOn() {
   try { if (localStorage.getItem('hg_outside') === '0') return false; } catch (e) { /* storage blocked */ }
   return !navigator.webdriver || window.HG_OUTSIDE;
@@ -986,7 +989,7 @@ function threadNow() {
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
-  if (S.threadAt !== undefined && at !== S.threadAt && tn) { // r8 story: the plain Next line leads all game long; patterns show apart
+  if (S.threadAt !== undefined && at !== S.threadAt && tn && nextLineOn()) { // r8 story: the plain Next line leads all game long; patterns show apart (r10: unless switched off)
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
   }
@@ -1220,7 +1223,7 @@ function friendNudge() {
     const steps = (q.steps || []).filter((st) => test(st.show) && !test(st.done) && st.nudge);
     if (t === 'The Thread') {
       const waiting = (cfg().events || []).find((ev) => /^th\d+$/.test(ev.id) && !(G.S.fired || {})[ev.id] && ev.room && ev.room !== G.S.room && test(ev.if));
-      if (waiting) return `"You did what the note asked. Didn't they leave something else, back in the ${plainName(room(waiting.room).name).replace(/^The /, '').toLowerCase()}?"`;
+      if (waiting) return `"They always left a note where you'd just been working. Back in the ${plainName(room(waiting.room).name).replace(/^The /, '').toLowerCase()}, maybe?"`;
     }
     const st = t === 'The Thread' ? steps.pop() : steps[0];
     if (st && G.S.counts.talk_all % 6 === 5 && (cfg().seasonAsks || [])[phaseIndex()]) return '"' + cfg().seasonAsks[phaseIndex()] + '"';

@@ -1031,7 +1031,7 @@
         80
       ],
       "actions": {
-        "look": "Bleached, bone-dry grass and shreddy bark from a dead juniper. Tinder.",
+        "look": "Bleached, bone-dry grass and shreddy bark from a dead juniper. It would crackle in your fist like paper.",
         "take": [
           {
             "if": {
@@ -1220,7 +1220,7 @@
           },
           {
             "with": "milk",
-            "text": "The spring box is the source, but it's a long walk from the barn, and the milk warms in the pail while you stand here. The same spring runs down to the dairy, behind the milking stand: a stone trough, cold all year.",
+            "text": "The spring is cold enough to ache your wrist, but it's a long walk from the barn, and the milk warms in the pail while you stand here. All this cold water runs off downhill somewhere.",
             "tag": "fixes2"
           },
           {

@@ -271,8 +271,8 @@ land['onLeave'] = [  # all matching rules run, in order: the latest stage first,
       sset('r10_hgWarned'), i=ALL(F('headgateOpen'), NF('r10_hgWarned')))] + ol
 for r in land['onLeave'][:3]: r['tag'] = T
 # ---- the stove: letting go doesn't clear a choked flue, and it says so
-SMOKE_TXT = {"release": "You let go of needing it warm right now. The smoke goes on rolling out of the firebox door instead of up the pipe. Letting go of the heat doesn't clear the flue.",
-             "soften": "You stop fighting the stove. It isn't sulking: something is wrong up the pipe. The smoke wants to go up, and can't.",
+# (Release under a choked flue is r10clues' line; it carries the clue up the pipe.)
+SMOKE_TXT = {"soften": "You stop fighting the stove. It isn't sulking: something is wrong up the pipe. The smoke wants to go up, and can't.",
              "ask": "You ask the stove what it needs. It answers in smoke, rolling out of the door instead of up: a clear way up the flue."}
 for v, t in SMOKE_TXT.items():
     K.rules('kitchen', 'stove', v, R(t, i=SMK))

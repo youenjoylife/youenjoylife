@@ -713,7 +713,7 @@
             "text": "Sand at the bottom, then silt, then a good band of clay. Enough to bind, sand for strength."
           },
           {
-            "text": "A glass jar on a post. Yoshua's note: TEST YOUR SOIL BEFORE YOU BUILD WITH IT."
+            "text": "A glass jar on a post, empty but for a ring of dried mud at the bottom. Scratched into the post beside it: three lines, one over another. Thick, thin, thick."
           }
         ],
         "use": [
@@ -1414,7 +1414,7 @@
   ],
   "hint": [
     {
-      "text": "A half-built wall, a glass jar on a post. Before you build with earth, know what's in it. The clay bank is in the hills.",
+      "text": "A half-built wall, cracked top to bottom. A glass jar on a post, a ring of old mud dried in its bottom.",
       "if": {
         "not": {
           "any": [

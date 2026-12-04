@@ -1096,6 +1096,189 @@
                 {
                   "all": [
                     {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold iron, the firebox door open. On the grate, the winter fire: tinder, kindling crossed over, dry wood above. Only the damper handle on the pipe still lies flat, shut.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold iron, the firebox door open. On the grate, the start of a winter fire: tinder, and kindling crossed over it.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold iron, the firebox door open. On the grate, the start of a winter fire: a tinder bundle, loose.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "flag": "smoke_wait"
                     },
                     {
@@ -1351,6 +1534,54 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "with": "dough",
             "if": {
@@ -2644,100 +2875,512 @@
             "tag": "r9time"
           },
           {
-            "tag": "r8fix",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          },
+                          {
+                            "hasAny": [
+                              "ember_pot",
+                              "fire_plough"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_back"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          },
+                          {
+                            "notFlag": "smoke_wait"
+                          },
+                          {
+                            "notFlag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_warm"
+                          },
+                          {
+                            "hasAny": [
+                              "ember_pot",
+                              "fire_plough"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You set the tinder bundle down first, loose, a nest with air in it. A coal will catch this. It won't catch anything bigger.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "set": "r10_wfTinder"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "stoveLit"
+                        },
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_wait"
+                                  },
+                                  {
+                                    "notFlag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "text": " (With the stove going, you lay them on the hearth beside it, in the order they'll go in.)"
+                  }
+                ]
+              }
+            ],
             "with": "tinder_bundle",
+            "tag": "r10acts"
+          },
+          {
             "if": {
               "all": [
                 {
-                  "not": {
-                    "before": "Late Summer"
-                  }
-                },
-                {
-                  "notFlag": "winterFireLaid"
-                },
-                {
-                  "has": [
-                    "tinder_bundle",
-                    "kindling",
-                    "dry_wood"
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
                   ]
+                },
+                {
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          },
+                          {
+                            "hasAny": [
+                              "ember_pot",
+                              "fire_plough"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_back"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          },
+                          {
+                            "notFlag": "smoke_wait"
+                          },
+                          {
+                            "notFlag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_warm"
+                          },
+                          {
+                            "hasAny": [
+                              "ember_pot",
+                              "fire_plough"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
                 }
               ]
             },
-            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
-            "do": [
-              {
-                "take": [
-                  "tinder_bundle",
-                  "kindling",
-                  "dry_wood"
-                ]
-              },
-              {
-                "set": "winterFireLaid"
-              },
-              {
-                "meter": {
-                  "warmth": 1
-                }
-              },
-              {
-                "skill": "winter_fire"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              }
-            ]
-          },
-          {
-            "tag": "r8fix",
+            "text": "There's tinder on the grate already. More would only smother it.",
             "with": "tinder_bundle",
+            "tag": "r10acts"
+          },
+          {
             "if": {
               "all": [
                 {
-                  "not": {
-                    "before": "Late Summer"
-                  }
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "winterFireLaid"
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "notFlag": "r10_wfKindling"
                 }
               ]
             },
-            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
+            "text": "You cross the kindling over the tinder: a little cabin of sticks, leaning, so a flame can climb up between them.",
+            "do": [
+              {
+                "take": "kindling"
+              },
+              {
+                "set": "r10_wfKindling"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "stoveLit"
+                        },
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_wait"
+                                  },
+                                  {
+                                    "notFlag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "text": " (With the stove going, you lay them on the hearth beside it, in the order they'll go in.)"
+                  }
+                ]
+              }
+            ],
+            "with": "kindling",
+            "tag": "r10acts"
           },
           {
-            "tag": "r8fix",
-            "with": "kindling",
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                }
+              ]
+            },
+            "text": "Kindling on a bare grate. One coal could never catch a stick this thick. Whatever catches first has to go in first.",
+            "with": "kindling",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                }
+              ]
+            },
+            "text": "The kindling's in. Something bigger goes on it now.",
+            "with": "kindling",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                },
+                {
+                  "notFlag": "r10_wfWood"
+                },
+                {
                   "not": {
-                    "before": "Late Summer"
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
                   }
+                }
+              ]
+            },
+            "text": "Two splits of dry wood laid across the kindling, not packed: air has to get between them. It's all in. But the pipe above the stove is shut tight; the damper handle lies flat across it.",
+            "do": [
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "r10_wfWood"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "stoveLit"
+                        },
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_wait"
+                                  },
+                                  {
+                                    "notFlag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "text": " (With the stove going, you lay them on the hearth beside it, in the order they'll go in.)"
+                  }
+                ]
+              }
+            ],
+            "with": "dry_wood",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "winterFireLaid"
+                  "flag": "r10_wfKindling"
                 },
                 {
-                  "has": [
-                    "tinder_bundle",
-                    "kindling",
-                    "dry_wood"
+                  "notFlag": "r10_wfWood"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
                   ]
                 }
               ]
             },
-            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "text": "Two splits of dry wood laid across the kindling on the hearth, not packed: air has to get between them. The stove's already drawing; the damper's open. It's all ready.",
             "do": [
               {
-                "take": [
-                  "tinder_bundle",
-                  "kindling",
-                  "dry_wood"
+                "take": "dry_wood"
+              },
+              {
+                "set": "r10_wfWood"
+              },
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
                 ]
               },
               {
@@ -2756,90 +3399,84 @@
                   "spirit": 1
                 }
               }
-            ]
-          },
-          {
-            "tag": "r8fix",
-            "with": "kindling",
-            "if": {
-              "all": [
-                {
-                  "not": {
-                    "before": "Late Summer"
-                  }
-                },
-                {
-                  "notFlag": "winterFireLaid"
-                }
-              ]
-            },
-            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
-          },
-          {
-            "tag": "r8fix",
+            ],
             "with": "dry_wood",
+            "tag": "r10acts"
+          },
+          {
             "if": {
               "all": [
                 {
-                  "not": {
-                    "before": "Late Summer"
-                  }
-                },
-                {
-                  "notFlag": "winterFireLaid"
-                },
-                {
-                  "has": [
-                    "tinder_bundle",
-                    "kindling",
-                    "dry_wood"
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
                   ]
+                },
+                {
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "notFlag": "r10_wfKindling"
                 }
               ]
             },
-            "text": "Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
-            "do": [
-              {
-                "take": [
-                  "tinder_bundle",
-                  "kindling",
-                  "dry_wood"
-                ]
-              },
-              {
-                "set": "winterFireLaid"
-              },
-              {
-                "meter": {
-                  "warmth": 1
-                }
-              },
-              {
-                "skill": "winter_fire"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              }
-            ]
+            "text": "A split log on bare tinder would crush it flat, and a coal would only singe the bundle. Something smaller has to go between.",
+            "with": "dry_wood",
+            "tag": "r10acts"
           },
           {
-            "tag": "r8fix",
-            "with": "dry_wood",
             "if": {
               "all": [
                 {
-                  "not": {
-                    "before": "Late Summer"
-                  }
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "winterFireLaid"
+                  "notFlag": "r10_wfTinder"
                 }
               ]
             },
-            "text": "Not one piece at a time. The winter fire goes in all together: a tinder bundle, kindling, dry wood."
+            "text": "A split log on a bare grate. Nothing under it would catch from one coal. Start smaller. Much smaller.",
+            "with": "dry_wood",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "Enough wood. Too much and it can't breathe.",
+            "with": "dry_wood",
+            "tag": "r10acts"
           },
           {
             "with": "dry_grass",
@@ -3805,6 +4442,405 @@
         "make": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "has": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "The winter fire goes in small to big. You start it: the tinder bundle on the grate, loose.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "set": "r10_wfTinder"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "stoveLit"
+                        },
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_wait"
+                                  },
+                                  {
+                                    "notFlag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "text": " (With the stove going, you lay them on the hearth beside it, in the order they'll go in.)"
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "notFlag": "r10_wfKindling"
+                },
+                {
+                  "has": "kindling"
+                }
+              ]
+            },
+            "text": "Small to big: the kindling next, crossed over the tinder.",
+            "do": [
+              {
+                "take": "kindling"
+              },
+              {
+                "set": "r10_wfKindling"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "stoveLit"
+                        },
+                        {
+                          "not": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_wait"
+                                  },
+                                  {
+                                    "notFlag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "flag": "smoke_flown"
+                                  },
+                                  {
+                                    "notFlag": "smoke_fixed"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "text": " (With the stove going, you lay them on the hearth beside it, in the order they'll go in.)"
+                  }
+                ]
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                },
+                {
+                  "notFlag": "r10_wfWood"
+                },
+                {
+                  "has": "dry_wood"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "not": {
+                          "any": [
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_wait"
+                                },
+                                {
+                                  "notFlag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            },
+                            {
+                              "all": [
+                                {
+                                  "flag": "smoke_flown"
+                                },
+                                {
+                                  "notFlag": "smoke_fixed"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Small to big: dry split wood across the kindling. It's all in. The damper handle on the pipe lies flat, shut.",
+            "do": [
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "r10_wfWood"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                },
+                {
+                  "notFlag": "r10_wfWood"
+                },
+                {
+                  "has": "dry_wood"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Small to big: dry split wood across the kindling, on the hearth. The stove's already drawing.",
+            "do": [
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "r10_wfWood"
+              },
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "The winter fire needs what catches first, then what catches from that, then what burns: a tinder bundle, kindling, dry wood.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
               "before": "Late Summer"
             },
             "text": "A fire for cooking, it's lit with embers. The other kind, the one laid ahead for a cold night, can wait until the nights turn."
@@ -4128,6 +5164,226 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_wait"
+                          },
+                          {
+                            "notFlag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_flown"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          }
+                        ]
+                      },
+                      {
+                        "all": [
+                          {
+                            "flag": "smoke_back"
+                          },
+                          {
+                            "notFlag": "smoke_fixed"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                }
+              ]
+            },
+            "text": "You ask the stove what a winter fire needs. The firebox grate says: small things first. The damper handle on the pipe says: and then air.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfTinder"
+                },
+                {
+                  "notFlag": "r10_wfKindling"
+                }
+              ]
+            },
+            "text": "You ask it what's next. It has tinder. It wants what catches from tinder.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfKindling"
+                },
+                {
+                  "notFlag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You ask it what's next. It has tinder and kindling. It wants what burns long.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "notHas": "ember_pot"
+                }
+              ]
+            },
+            "text": "You ask the stove for a coal to carry. It gives one up: you scoop it into the old clay pot from the warming shelf and bed it in ash.",
+            "do": [
+              {
+                "give": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_flown"
                 },
                 {
@@ -4168,6 +5424,54 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
           {
             "if": {
               "all": [
@@ -4285,6 +5589,164 @@
             "text": "Smoke rolls out of the firebox and you shut it fast, coughing.",
             "tag": "r8bugs"
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "act": 3
+                },
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "notHas": "ember_pot"
+                }
+              ]
+            },
+            "text": "You scoop a live coal from the firebox with the ash shovel into the old clay pot from the warming shelf, and bed it in ash. Fire you can carry.",
+            "do": [
+              {
+                "give": "ember_pot"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r10_wfWood"
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
         ]
       },
       "_verbs_deepen": [
@@ -4298,6 +5760,10 @@
       ],
       "_verbs_r8bugs": [
         "open"
+      ],
+      "_verbs_r10acts": [
+        "take",
+        "close"
       ]
     },
     {

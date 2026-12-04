@@ -2886,92 +2886,7 @@
           ]
         },
         {
-          "choice": {
-            "prompt": "You stand in the wreck. What do you do?",
-            "options": [
-              {
-                "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
-                "then": [
-                  {
-                    "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
-                    "do": [
-                      {
-                        "set": "hailPull"
-                      },
-                      {
-                        "clock": 1
-                      },
-                      {
-                        "skill": "hail_recovery"
-                      },
-                      {
-                        "ripple": {
-                          "text": "After the hail, you sowed again.",
-                          "thread": "hail"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
-                "then": [
-                  {
-                    "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
-                    "do": [
-                      {
-                        "set": "hailTrim"
-                      },
-                      {
-                        "clock": 1.5
-                      },
-                      {
-                        "skill": "hail_recovery"
-                      },
-                      {
-                        "ripple": {
-                          "text": "After the hail, you kept the living.",
-                          "thread": "hail"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
-                "then": [
-                  {
-                    "text": "It's hard not to touch it. You sit by the beds a long time.",
-                    "do": [
-                      {
-                        "set": "hailSit"
-                      },
-                      {
-                        "evo": 2
-                      },
-                      {
-                        "skill": "hail_recovery"
-                      },
-                      {
-                        "ripple": {
-                          "text": "After the hail, you waited.",
-                          "thread": "hail"
-                        }
-                      },
-                      {
-                        "letgo": [
-                          "make",
-                          "hail"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r10_wreck"
         }
       ],
       "tag": "ripples"
@@ -3648,7 +3563,7 @@
           }
         ]
       },
-      "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows.",
+      "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows. It doesn't run. It's waiting for something.",
       "do": [
         {
           "rules": [
@@ -3662,197 +3577,11 @@
         },
         {
           "set": [
-            "stagDone",
             "stagHere"
           ]
         },
         {
           "mark": "stagDay"
-        },
-        {
-          "choice": {
-            "prompt": "The pale stag waits. What do you do?",
-            "options": [
-              {
-                "text": "Nock an arrow and draw.",
-                "then": [
-                  {
-                    "if": {
-                      "roll": [
-                        "stagArrow",
-                        50
-                      ]
-                    },
-                    "text": "The stag isn't there. The arrow flies into the hollow cottonwood. A hum, then bees like smoke. You run. The board was right: KNOW WHAT'S BEHIND IT.",
-                    "do": [
-                      {
-                        "unset": "stagHere"
-                      },
-                      {
-                        "set": [
-                          "stagMissed",
-                          "wildHive"
-                        ]
-                      },
-                      {
-                        "meter": {
-                          "spirit": -1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "Your arrow missed the stag and hit a wild hive.",
-                          "thread": "stag"
-                        }
-                      },
-                      {
-                        "grasp": "take"
-                      }
-                    ]
-                  },
-                  {
-                    "text": "The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down on a pole to hang in the butchery. Meat for the cold months, when the work is done.",
-                    "do": [
-                      {
-                        "unset": "stagHere"
-                      },
-                      {
-                        "set": [
-                          "stagTaken",
-                          "carcassDeer"
-                        ]
-                      },
-                      {
-                        "meter": {
-                          "food": 3
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "The pale stag was an old buck. He fed you all winter.",
-                          "thread": "stag"
-                        }
-                      },
-                      {
-                        "grasp": "take"
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "has": "bow"
-                }
-              },
-              {
-                "text": "Lower the bow. Just look at it.",
-                "then": [
-                  {
-                    "text": "You lower the bow. It walks up the draw and waits for you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.",
-                    "do": [
-                      {
-                        "unset": "stagHere"
-                      },
-                      {
-                        "set": "stagFollowed"
-                      },
-                      {
-                        "evo": 3
-                      },
-                      {
-                        "meter": {
-                          "spirit": 2
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "You stood still, and the pale stag waited for you up the draw.",
-                          "thread": "stag"
-                        }
-                      },
-                      {
-                        "letgo": [
-                          "take",
-                          "stag"
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "has": "bow"
-                }
-              },
-              {
-                "text": "Stand still. Just look at it.",
-                "then": [
-                  {
-                    "text": "You stand still. It walks up the draw and waits for you, the way a person would. Then it's gone. Where it stood: a salt lick, and a trail running north.",
-                    "do": [
-                      {
-                        "unset": "stagHere"
-                      },
-                      {
-                        "set": "stagFollowed"
-                      },
-                      {
-                        "evo": 3
-                      },
-                      {
-                        "meter": {
-                          "spirit": 2
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "You stood still, and the pale stag waited for you up the draw.",
-                          "thread": "stag"
-                        }
-                      },
-                      {
-                        "letgo": [
-                          "take",
-                          "stag"
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "notHas": "bow"
-                }
-              },
-              {
-                "text": "Shout and wave your arms. Drive it off the range.",
-                "then": [
-                  {
-                    "text": "You shout, and wave your arms, and it finishes looking at you. Then it turns and walks through the backstop as if the earth were fog. Where it stood, nothing: no track, no trail. Only the grass, flattened, slowly standing back up.",
-                    "do": [
-                      {
-                        "unset": "stagHere"
-                      },
-                      {
-                        "set": "stagShooed"
-                      },
-                      {
-                        "meter": {
-                          "spirit": -1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "You drove the pale stag off the range. It went through the backstop like fog, and left no trail.",
-                          "thread": "stag"
-                        }
-                      },
-                      {
-                        "grasp": "take"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ],
       "tag": "ripples",
@@ -4769,71 +4498,13 @@
           }
         ]
       },
-      "text": "Another Flatirons postcard from Delia, in the mailbox. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span>",
+      "text": "Another Flatirons postcard from Delia, in the mailbox. <i>\"Dear whoever's up there now. Last year there were two of them on the hill, one called {lastFriend}. I heard {lastDeed}. Some in town say it was the family come back. I don't believe that. Mostly. Write if you need eggs.\"</i> <span class=\"found\">✦ A voice: Delia, about last year.</span> <span class=\"dim\">From the gate you can see the hill she means.</span>",
       "do": [
         {
           "inc": "voices"
         },
         {
-          "choice": {
-            "prompt": "\"Last year there were two of them.\" Who were they?",
-            "options": [
-              {
-                "text": "It was me. I remember now.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about last year",
-                          "held": "It might have been the family come back. She doesn't believe that. Mostly.",
-                          "stance": "trust",
-                          "you": "It was me. I remember now."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Someone like me. Maybe there's always someone like me.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about last year",
-                          "held": "It might have been the family come back. She doesn't believe that. Mostly.",
-                          "stance": "open",
-                          "you": "Someone like me. Maybe there's always someone like me."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "I've never been here before. I'm almost sure.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about last year",
-                          "held": "It might have been the family come back. She doesn't believe that. Mostly.",
-                          "stance": "doubt",
-                          "you": "I've never been here before. I'm almost sure."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r10_deliaLast"
         }
       ]
     },
@@ -4863,7 +4534,7 @@
           }
         ]
       },
-      "text": "A letter in the mailbox, still sealed. Delia's handwriting again. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span> <span class=\"account\"><i>“I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes.”</i></span>",
+      "text": "A letter in the mailbox, still sealed. Delia's handwriting again. <span class=\"found\">✦ A voice: Delia, again.</span> <span class=\"account\"><i>“I never told anybody this. My last Tuesday on the route, at dusk, the hill above their place was bright as noon. Not fire. Not headlights. Just noon, in one place.”</i></span> <span class=\"account\"><i>“I thought I saw shapes walking up into it. Three, maybe. Maybe it was the dusk and my eyes.”</i></span> <span class=\"dim\">The hill she means is the one over the road. You can see it from the gate.</span>",
       "do": [
         {
           "skill": "v_delia2"
@@ -4872,65 +4543,7 @@
           "inc": "voices"
         },
         {
-          "choice": {
-            "prompt": "\"Three, maybe. Maybe it was the dusk.\" What do you make of it?",
-            "options": [
-              {
-                "text": "They found a way through. She saw something real.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about the light",
-                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
-                          "stance": "trust",
-                          "you": "They found a way through. She saw something real."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Tired eyes at dusk, and a dead radio. Grief tells stories.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about the light",
-                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
-                          "stance": "doubt",
-                          "you": "Tired eyes at dusk, and a dead radio. Grief tells stories."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "She saw something. What it was is the whole question.",
-                "then": [
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "believe": {
-                          "who": "Delia, about the light",
-                          "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
-                          "stance": "open",
-                          "you": "She saw something. What it was is the whole question."
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r10_deliaHill"
         }
       ]
     },
@@ -5975,88 +5588,10 @@
           }
         ]
       },
-      "text": "On Gate Road, just below the mailbox, a young deer lies where something struck it in the night. Still fresh. The crows are already waiting in the cottonwoods.",
+      "text": "On Gate Road, just below the mailbox, a young deer lies where something struck it in the night. Still fresh. The crows are already waiting in the cottonwoods. She's lying in the road where you'll have to decide about her.",
       "do": [
         {
-          "choice": {
-            "prompt": "The deer by the road.",
-            "options": [
-              {
-                "text": "Take what can be used.",
-                "then": [
-                  {
-                    "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
-                    "do": [
-                      {
-                        "meter": {
-                          "food": 2
-                        }
-                      },
-                      {
-                        "set": "roadDeerUsed"
-                      },
-                      {
-                        "ripple": {
-                          "text": "You took what the deer by the road could give.",
-                          "thread": "road"
-                        }
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "any": [
-                    {
-                      "flag": "butcheryTaught"
-                    },
-                    {
-                      "flag": "emmaRoadkill"
-                    }
-                  ]
-                }
-              },
-              {
-                "text": "Leave it for the crows and the coyotes.",
-                "then": [
-                  {
-                    "text": "By noon the crows have come, then the magpies, and at dusk, the coyote. In a week there's almost nothing left. The land doesn't waste anything either.",
-                    "do": [
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "You left the deer by the road to the crows and the coyotes.",
-                          "thread": "road"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Bury it at the edge of the field.",
-                "then": [
-                  {
-                    "text": "It takes all afternoon to dig. When it's done you stand there a while, not sure who the grave was for.",
-                    "do": [
-                      {
-                        "evo": 1
-                      },
-                      {
-                        "ripple": {
-                          "text": "You buried the deer by the road.",
-                          "thread": "road"
-                        }
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r10_roadDeer"
         }
       ]
     },
@@ -7082,111 +6617,6 @@
       "do": [
         {
           "set": "visitNow"
-        },
-        {
-          "choice": {
-            "prompt": "Ruth looks past you, up at the hills. What do you do?",
-            "options": [
-              {
-                "text": "Walk with them.",
-                "then": [
-                  {
-                    "text": "You go down toward the creek together. Ruth takes her time, and so do you. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
-                    "do": [
-                      {
-                        "set": "visitDone"
-                      },
-                      {
-                        "unset": "visitNow"
-                      },
-                      {
-                        "mark": "visitAt"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Offer them water from the spring.",
-                "then": [
-                  {
-                    "text": "Eli drinks two cups and fills a jar. \"Tastes like rock,\" he says. Ruth laughs. \"That's how you know it's good.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
-                    "do": [
-                      {
-                        "set": "visitDone"
-                      },
-                      {
-                        "unset": "visitNow"
-                      },
-                      {
-                        "mark": "visitAt"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Send them home with something you grew.",
-                "then": [
-                  {
-                    "text": "You fill a bag. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
-                    "do": [
-                      {
-                        "set": "visitDone"
-                      },
-                      {
-                        "unset": "visitNow"
-                      },
-                      {
-                        "mark": "visitAt"
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "hasAny": [
-                    "tomatoes",
-                    "squash",
-                    "bread",
-                    "eggs",
-                    "potatoes",
-                    "cured_potatoes",
-                    "onions",
-                    "cured_onions",
-                    "cabbage",
-                    "apples",
-                    "cheese",
-                    "butter"
-                  ]
-                }
-              },
-              {
-                "text": "Let them be.",
-                "then": [
-                  {
-                    "text": "You nod and go back to your work. A while later you look up. They're down by the creek, and Ruth is waving you over. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You find yourself looking out at the pasture.",
-                    "do": [
-                      {
-                        "set": "visitDone"
-                      },
-                      {
-                        "unset": "visitNow"
-                      },
-                      {
-                        "mark": "visitAt"
-                      },
-                      {
-                        "letgo": [
-                          "make",
-                          "ruth"
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
         }
       ],
       "tag": "visit"
@@ -7281,468 +6711,10 @@
         ]
       },
       "room": "garden",
-      "text": "<span class=\"down\">The sky goes green-black.</span> The first stones crack off the shed roof like thrown gravel. Your heart is going hard.",
+      "text": "<span class=\"down\">The sky goes green-black.</span> The first stones crack off the shed roof like thrown gravel. Your heart is going hard. The cloth is on the shed wall. The tomatoes are out in the open.",
       "do": [
         {
-          "choice": {
-            "prompt": "The hail is coming down. What do you do?",
-            "options": [
-              {
-                "text": "Run. Drag the hail cloth over the tomatoes.",
-                "then": [
-                  {
-                    "text": "You run. Stones bounce off your shoulders. You hold the cloth's corners down until it's over. Your hands shake for an hour.",
-                    "do": [
-                      {
-                        "set": [
-                          "st_hailFaced",
-                          "hailCover",
-                          "st_hailRan"
-                        ]
-                      },
-                      {
-                        "tighten": "use"
-                      },
-                      {
-                        "take": "hailcloth"
-                      },
-                      {
-                        "unset": "cloth_on_table"
-                      },
-                      {
-                        "rules": [
-                          {
-                            "if": {
-                              "notFlag": "hailDone"
-                            },
-                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
-                            "do": [
-                              {
-                                "set": "hailDone"
-                              },
-                              {
-                                "mark": "hailDay"
-                              },
-                              {
-                                "rules": [
-                                  {
-                                    "if": {
-                                      "flag": "hailCover"
-                                    },
-                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
-                                    "do": []
-                                  },
-                                  {
-                                    "if": {
-                                      "notFlag": "hailCover"
-                                    },
-                                    "text": "The tomatoes are shredded to the stalks.",
-                                    "do": [
-                                      {
-                                        "set": "tomatoesHailed"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "choice": {
-                                  "prompt": "You stand in the wreck. What do you do?",
-                                  "options": [
-                                    {
-                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
-                                      "then": [
-                                        {
-                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
-                                          "do": [
-                                            {
-                                              "set": "hailPull"
-                                            },
-                                            {
-                                              "clock": 1
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you sowed again.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
-                                      "then": [
-                                        {
-                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
-                                          "do": [
-                                            {
-                                              "set": "hailTrim"
-                                            },
-                                            {
-                                              "clock": 1.5
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you kept the living.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
-                                      "then": [
-                                        {
-                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
-                                          "do": [
-                                            {
-                                              "set": "hailSit"
-                                            },
-                                            {
-                                              "evo": 2
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you waited.",
-                                                "thread": "hail"
-                                              }
-                                            },
-                                            {
-                                              "letgo": [
-                                                "make",
-                                                "hail"
-                                              ]
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "notFlag": "hailCover"
-                }
-              },
-              {
-                "text": "Run. Hold the hail cloth down over the tomatoes.",
-                "then": [
-                  {
-                    "text": "You run. Stones bounce off your shoulders. The cloth is already over the tomatoes; you kneel and hold its edges down until it's over. Your hands shake for an hour.",
-                    "do": [
-                      {
-                        "set": [
-                          "st_hailFaced",
-                          "st_hailRan"
-                        ]
-                      },
-                      {
-                        "tighten": "use"
-                      },
-                      {
-                        "rules": [
-                          {
-                            "if": {
-                              "notFlag": "hailDone"
-                            },
-                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
-                            "do": [
-                              {
-                                "set": "hailDone"
-                              },
-                              {
-                                "mark": "hailDay"
-                              },
-                              {
-                                "rules": [
-                                  {
-                                    "if": {
-                                      "flag": "hailCover"
-                                    },
-                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
-                                    "do": []
-                                  },
-                                  {
-                                    "if": {
-                                      "notFlag": "hailCover"
-                                    },
-                                    "text": "The tomatoes are shredded to the stalks.",
-                                    "do": [
-                                      {
-                                        "set": "tomatoesHailed"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "choice": {
-                                  "prompt": "You stand in the wreck. What do you do?",
-                                  "options": [
-                                    {
-                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
-                                      "then": [
-                                        {
-                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
-                                          "do": [
-                                            {
-                                              "set": "hailPull"
-                                            },
-                                            {
-                                              "clock": 1
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you sowed again.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
-                                      "then": [
-                                        {
-                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
-                                          "do": [
-                                            {
-                                              "set": "hailTrim"
-                                            },
-                                            {
-                                              "clock": 1.5
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you kept the living.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
-                                      "then": [
-                                        {
-                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
-                                          "do": [
-                                            {
-                                              "set": "hailSit"
-                                            },
-                                            {
-                                              "evo": 2
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you waited.",
-                                                "thread": "hail"
-                                              }
-                                            },
-                                            {
-                                              "letgo": [
-                                                "make",
-                                                "hail"
-                                              ]
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ],
-                "if": {
-                  "flag": "hailCover"
-                }
-              },
-              {
-                "text": "Stay where you are. Watch it fall.",
-                "then": [
-                  {
-                    "text": "You stay. The stones slow in the air, every one of them holding the whole garden, small and upside down and bright. Then they fall, and it's over.",
-                    "do": [
-                      {
-                        "set": [
-                          "st_hailFaced",
-                          "st_hailStayed"
-                        ]
-                      },
-                      {
-                        "skill": "st_storm"
-                      },
-                      {
-                        "rules": [
-                          {
-                            "if": {
-                              "notFlag": "hailDone"
-                            },
-                            "text": "<span class=\"down\">Then sun, on a ruin.</span> Chard in ribbons, squash leaves like lace, beans stripped.",
-                            "do": [
-                              {
-                                "set": "hailDone"
-                              },
-                              {
-                                "mark": "hailDay"
-                              },
-                              {
-                                "rules": [
-                                  {
-                                    "if": {
-                                      "flag": "hailCover"
-                                    },
-                                    "text": "Under the hail cloth, the tomatoes stand untouched.",
-                                    "do": []
-                                  },
-                                  {
-                                    "if": {
-                                      "notFlag": "hailCover"
-                                    },
-                                    "text": "The tomatoes are shredded to the stalks.",
-                                    "do": [
-                                      {
-                                        "set": "tomatoesHailed"
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "choice": {
-                                  "prompt": "You stand in the wreck. What do you do?",
-                                  "options": [
-                                    {
-                                      "text": "Pull the ruined beds and sow again, right now, while there's summer left.",
-                                      "then": [
-                                        {
-                                          "text": "You and {friend} clear the wreck and sow bush beans, turnips, lettuce, radishes. Maybe ten weeks to frost. Maybe enough.",
-                                          "do": [
-                                            {
-                                              "set": "hailPull"
-                                            },
-                                            {
-                                              "clock": 1
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you sowed again.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Cut away only what's truly dead. Keep anything with a growing point, and sow in the gaps.",
-                                      "then": [
-                                        {
-                                          "text": "Slow work. You keep every crown with a living tip and sow beans in the gaps.",
-                                          "do": [
-                                            {
-                                              "set": "hailTrim"
-                                            },
-                                            {
-                                              "clock": 1.5
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you kept the living.",
-                                                "thread": "hail"
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    },
-                                    {
-                                      "text": "Leave it. Do nothing yet. Wait and see what the garden does.",
-                                      "then": [
-                                        {
-                                          "text": "It's hard not to touch it. You sit by the beds a long time.",
-                                          "do": [
-                                            {
-                                              "set": "hailSit"
-                                            },
-                                            {
-                                              "evo": 2
-                                            },
-                                            {
-                                              "skill": "hail_recovery"
-                                            },
-                                            {
-                                              "ripple": {
-                                                "text": "After the hail, you waited.",
-                                                "thread": "hail"
-                                              }
-                                            },
-                                            {
-                                              "letgo": [
-                                                "make",
-                                                "hail"
-                                              ]
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+          "set": "r10_hailNow"
         }
       ],
       "tag": "story"
@@ -8810,384 +7782,93 @@
       "tag": "r9verbs"
     },
     {
-      "id": "r9_rep_y_me2",
-      "room": "frontroom",
+      "id": "r10_hailAway",
       "if": {
         "all": [
           {
-            "skill": "y_me2"
+            "all": [
+              {
+                "flag": "r10_hailNow"
+              },
+              {
+                "notFlag": "st_hailFaced"
+              }
+            ]
           },
           {
-            "notFlag": "wrote_y_me2"
+            "not": {
+              "room": "garden"
+            }
           }
         ]
       },
+      "text": "Behind you, from the garden, a roar like gravel thrown on a tin roof, ten minutes of it. Then nothing at all.",
       "do": [
         {
-          "choice": {
-            "prompt": "You're still thinking about the page from the kidding board. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
-            "options": [
-              {
-                "text": "\"Both of us.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me2",
-                          0
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Tell Aja I said hi.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me2",
-                          1
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"I'm not sure I'm the one reading.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me2",
-                          2
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave the margin blank.",
-                "then": [
-                  {
-                    "text": "You leave it. Some pages are for reading.",
-                    "do": [
-                      {
-                        "set": "wrote_y_me2"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "always": true
-          }
+          "set": [
+            "st_hailFaced",
+            "st_hailAway"
+          ]
+        },
+        {
+          "unset": "r10_hailNow"
         }
       ],
-      "tag": "r9verbs"
+      "tag": "r10acts"
     },
     {
-      "id": "r9_rep_y_me3",
-      "room": "frontroom",
+      "id": "r10_deerGone",
       "if": {
         "all": [
           {
-            "skill": "y_me3"
+            "all": [
+              {
+                "flag": "r10_roadDeer"
+              },
+              {
+                "notFlag": "roadDeerUsed"
+              },
+              {
+                "notFlag": "r10_deerLeft"
+              },
+              {
+                "notFlag": "r10_deerBuried"
+              }
+            ]
           },
           {
-            "notFlag": "wrote_y_me3"
+            "act": 5
           }
         ]
       },
       "do": [
         {
-          "choice": {
-            "prompt": "You're still thinking about the page from the cottonwood roots. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
-            "options": [
-              {
-                "text": "\"I'm scared up here.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me3",
-                          0
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"I looked up. What was I supposed to see?\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me3",
-                          1
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Who are you writing to?\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me3",
-                          2
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave the margin blank.",
-                "then": [
-                  {
-                    "text": "You leave it. Some pages are for reading.",
-                    "do": [
-                      {
-                        "set": "wrote_y_me3"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "always": true
-          }
+          "set": "r10_deerLeft"
         }
       ],
-      "tag": "r9verbs"
+      "tag": "r10acts"
     },
     {
-      "id": "r9_rep_y_me4",
-      "room": "frontroom",
+      "id": "r10_ruthGone",
       "if": {
         "all": [
           {
-            "skill": "y_me4"
+            "flag": "visitNow"
           },
           {
-            "notFlag": "wrote_y_me4"
+            "act": 5
           }
         ]
       },
       "do": [
         {
-          "choice": {
-            "prompt": "You're still thinking about the page from the woodbox. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
-            "options": [
-              {
-                "text": "\"I keep your fire going.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me4",
-                          0
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Where did you go?\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me4",
-                          1
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"It feels like you're talking to me.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_me4",
-                          2
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave the margin blank.",
-                "then": [
-                  {
-                    "text": "You leave it. Some pages are for reading.",
-                    "do": [
-                      {
-                        "set": "wrote_y_me4"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "always": true
-          }
-        }
-      ],
-      "tag": "r9verbs"
-    },
-    {
-      "id": "r9_rep_y_r9pocket",
-      "room": "frontroom",
-      "if": {
-        "all": [
-          {
-            "skill": "y_r9pocket"
-          },
-          {
-            "notFlag": "wrote_y_r9pocket"
-          }
-        ]
-      },
-      "do": [
+          "unset": "visitNow"
+        },
         {
-          "choice": {
-            "prompt": "You're still thinking about the page from the coat pocket. There's room under the last line, and the notebook's pencil is on its string. What do you say back?",
-            "options": [
-              {
-                "text": "\"I saw a man too.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_r9pocket",
-                          0
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Tell Amiya it's only a coat.\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_r9pocket",
-                          1
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "\"Was it you, in the north field?\"",
-                "then": [
-                  {
-                    "text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.",
-                    "do": [
-                      {
-                        "reply": [
-                          "y_r9pocket",
-                          2
-                        ]
-                      },
-                      {
-                        "evo": 1
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "text": "Leave the margin blank.",
-                "then": [
-                  {
-                    "text": "You leave it. Some pages are for reading.",
-                    "do": [
-                      {
-                        "set": "wrote_y_r9pocket"
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "always": true
-          }
+          "set": "visitDone"
         }
       ],
-      "tag": "r9verbs"
+      "tag": "r10acts"
     }
   ],
   "verbs": [
@@ -17194,7 +15875,7 @@
         "flag": "win_hills"
       },
       "where": "gate",
-      "doneText": "Someone drew this place before you got here. Someone drew you.",
+      "doneText": "Someone drew this place before you got here. Someone drew you. And behind the second hill, someone's fire is still going.",
       "nudge": [
         "\"Glass fogs from the warm side. What is warm inside a cold lantern?\"",
         "\"Open the little lantern on the gatepost. Then look up at the hills.\""
@@ -17207,24 +15888,31 @@
           "t": "The fogged lantern",
           "done": {
             "flag": "win_seen"
-          }
+          },
+          "ahead": "A lantern on the gatepost, fogged from the inside."
         },
         {
           "t": "Open it",
           "done": {
             "flag": "win_drawn"
           },
-          "nudge": "\"Glass fogs on the warm side. Whatever is breathing in there, you'd have to open the little door to meet it.\""
+          "nudge": "\"Glass fogs on the warm side. Whatever is breathing in there, you'd have to open the little door to meet it.\"",
+          "ahead": "Glass fogs on the warm side."
         },
         {
           "t": "Find the drawing in the world",
           "done": {
             "flag": "win_hills"
           },
-          "nudge": "\"A drawing of a place is a kind of map. Go back to where it was drawn from, and look up.\""
+          "nudge": "\"A drawing of a place is a kind of map. Go back to where it was drawn from, and look up.\"",
+          "ahead": "The drawing was of a place. Somewhere, it's real."
         }
       ],
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "fades": {
+        "act": 5
+      },
+      "fadeText": "The lantern on the gatepost is only glass now. Whatever breathed in it has gone on ahead."
     },
     {
       "id": "woodpile",
@@ -18738,6 +17426,15 @@
           }
         ]
       }
+    },
+    {
+      "tag": "r10acts",
+      "id": "r10_hollows",
+      "glyph": "ring",
+      "title": "Read by lantern light: watch, soften, let go",
+      "when": {
+        "flag": "r10_hollowsDone"
+      }
     }
   ],
   "colour": {
@@ -19543,6 +18240,125 @@
           "past": "<b>You:</b> Was it you, in the north field?<br><b>Me:</b> Ask me in a year."
         }
       ]
+    },
+    "y_me1": {
+      "on": "y_me1",
+      "options": [
+        {
+          "text": "\"Put me on the list too.\"",
+          "past": "<b>Me:</b> (under someone's line about the list) Done. You're under goats, over the stove. Good company."
+        },
+        {
+          "text": "\"What scares you most?\"",
+          "past": "<b>Me:</b> (under a question in pencil) That nobody finds these.<br><b>Aja:</b> Somebody did."
+        },
+        {
+          "text": "\"I'm scared of all of it too.\"",
+          "past": "<b>Me:</b> (under a line in pencil) Then we're two. Two is a lot less than one, up here."
+        }
+      ]
+    },
+    "y_me5": {
+      "on": "y_me4",
+      "options": [
+        {
+          "text": "\"I'm here.\"",
+          "past": "<b>You:</b> I'm here.<br><b>Me:</b> I know. I can hear the page turn."
+        },
+        {
+          "text": "\"Don't go yet.\"",
+          "past": "<b>You:</b> Don't go yet.<br><b>Me:</b> Nobody really goes. Look at the fire."
+        },
+        {
+          "text": "\"Hi.\"",
+          "past": "<b>You:</b> Hi.<br><b>Me:</b> Hi. There you are."
+        }
+      ]
+    },
+    "y_mecoat": {
+      "on": "y_mecoat",
+      "options": [
+        {
+          "text": "\"I saw him too.\"",
+          "past": "<b>Me:</b> (under your line) Then he's real. Or we both need sleep."
+        },
+        {
+          "text": "\"Next time, go out to him.\"",
+          "past": "<b>Me:</b> (under your line) I did. He wasn't there. The grass was flat where he'd stood, and warm."
+        },
+        {
+          "text": "\"It's been a year. Who was it?\"",
+          "past": "<b>Me:</b> (under your line) You tell me. You've got the coat."
+        }
+      ]
+    },
+    "y_meknock": {
+      "on": "y_meknock",
+      "options": [
+        {
+          "text": "\"I hear it too.\"",
+          "past": "<b>Me:</b> (under your line) Then it's knocking for you now."
+        },
+        {
+          "text": "\"What did she mean, her hand on her belly?\"",
+          "past": "<b>Aja:</b> (under your line, rounder) That some doors open from the inside."
+        },
+        {
+          "text": "\"I'm not opening it.\"",
+          "past": "<b>Me:</b> (under your line) Good. You won't have to."
+        }
+      ]
+    },
+    "y_meblue": {
+      "on": "y_meblue",
+      "options": [
+        {
+          "text": "\"The crow gave it to me.\"",
+          "past": "<b>Amiya:</b> (in blue crayon) I TOLD YOU."
+        },
+        {
+          "text": "\"I'll keep it safe.\"",
+          "past": "<b>Amiya:</b> (in blue crayon) USE IT. THATS WHAT ITS FOR."
+        },
+        {
+          "text": "\"For who?\"",
+          "past": "<b>Amiya:</b> (in blue crayon) FOR YOU SILLY."
+        }
+      ]
+    },
+    "y_meswitch": {
+      "on": "y_meswitch",
+      "options": [
+        {
+          "text": "\"I see it.\"",
+          "past": "<b>Me:</b> (under your line) Then leave the switch where it is."
+        },
+        {
+          "text": "\"It's dark down here.\"",
+          "past": "<b>Me:</b> (under your line) It is, for a while. Then it's only dark, and you can see."
+        },
+        {
+          "text": "\"I turned it back on.\"",
+          "past": "<b>Me:</b> (under your line) Everyone does, once. Then they turn it off themselves."
+        }
+      ]
+    },
+    "y_r9crock": {
+      "on": "y_r9crock",
+      "options": [
+        {
+          "text": "\"Me too.\"",
+          "past": "<b>Amiya:</b> (in crayon) ME TOO TOO."
+        },
+        {
+          "text": "\"What was the pickle?\"",
+          "past": "<b>Me:</b> (under your line) Whatever you're holding."
+        },
+        {
+          "text": "\"Forty years is fast.\"",
+          "past": "<b>Me:</b> (under your line) Aja says I'm still at it."
+        }
+      ]
     }
   },
   "leaveNotes": [
@@ -19555,5 +18371,7 @@
     {
       "text": "The key is where the rain once went."
     }
-  ]
+  ],
+  "replyPrompt": "There's room under the last line, in pencil. What do you say back?",
+  "replyTip": "There's room in the margin, under the last line. You could write back: in your Notebook, or at the writing desk in the front room."
 }

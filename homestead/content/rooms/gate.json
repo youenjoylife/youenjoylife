@@ -991,6 +991,92 @@
       "o": 0.45,
       "id": "st_hands_glow",
       "tag": "story"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "r10_roadDeer"
+          },
+          {
+            "notFlag": "roadDeerUsed"
+          },
+          {
+            "notFlag": "r10_deerLeft"
+          },
+          {
+            "notFlag": "r10_deerBuried"
+          }
+        ]
+      },
+      "group": [
+        {
+          "ellipse": [
+            890,
+            935,
+            95,
+            30
+          ],
+          "fill": "#8a6a4a"
+        },
+        {
+          "ellipse": [
+            975,
+            925,
+            26,
+            18
+          ],
+          "fill": "#7a5a3a"
+        },
+        {
+          "line": [
+            830,
+            950,
+            790,
+            975
+          ],
+          "stroke": "#6a4a30",
+          "width": 5
+        },
+        {
+          "line": [
+            850,
+            952,
+            820,
+            985
+          ],
+          "stroke": "#6a4a30",
+          "width": 5
+        }
+      ],
+      "tag": "r10acts"
+    },
+    {
+      "if": {
+        "flag": "visitNow"
+      },
+      "group": [
+        {
+          "brush": "person",
+          "x": 1290,
+          "y": 880,
+          "s": 0.85,
+          "seed": 71,
+          "coat": "#4a6a8a",
+          "hairStyle": "long",
+          "hair": "#c8c8c8"
+        },
+        {
+          "brush": "person",
+          "x": 1370,
+          "y": 885,
+          "s": 0.8,
+          "seed": 73,
+          "coat": "#8a3a2a",
+          "hair": "#2a1a10"
+        }
+      ],
+      "tag": "r10acts"
     }
   ],
   "hotspots": [
@@ -1508,6 +1594,23 @@
                   "flag": "win_hills"
                 },
                 {
+                  "notFlag": "r10_smokeFound"
+                },
+                {
+                  "before": "First Frost"
+                }
+              ]
+            },
+            "text": "Three hills. Behind the second, the thread of smoke goes straight up into still air. Smoke always leans. This doesn't. From the foothills, you could walk to it.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
                   "notFlag": "n_hills"
                 },
                 {
@@ -1556,10 +1659,214 @@
             "text": "The hills don't make a sound. Then, once, very far, a screen door.",
             "tag": "deepen"
           }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaLast"
+                },
+                {
+                  "notFlag": "r10_delia1Done"
+                }
+              ]
+            },
+            "text": "You let your eyes go soft on the hill over the road. For a breath, at the edge of seeing, two figures stand on it against the sky. One of them raises a hand. Then it's grass. It was you. You remember now, the way you remember a dream at noon.",
+            "do": [
+              {
+                "set": "r10_delia1Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about last year",
+                  "held": "It might have been the family come back. She doesn't believe that. Mostly.",
+                  "stance": "trust",
+                  "you": "It was me. I remember now."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaHill"
+                },
+                {
+                  "notFlag": "r10_delia2Done"
+                }
+              ]
+            },
+            "text": "You let your eyes go soft on the hill, the way Delia's must have, tired, at the end of her route. For a breath the top of it is too bright, bright as noon, and you could swear there are shapes in it. Then it's dusk again. She saw something real.",
+            "do": [
+              {
+                "set": "r10_delia2Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about the light",
+                  "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
+                  "stance": "trust",
+                  "you": "They found a way through. She saw something real."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaLast"
+                },
+                {
+                  "notFlag": "r10_delia1Done"
+                }
+              ]
+            },
+            "text": "You stay at the gate and watch the hill until the light goes. Nobody stands on it. Somebody always might. Maybe there's always someone like you.",
+            "do": [
+              {
+                "set": "r10_delia1Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about last year",
+                  "held": "It might have been the family come back. She doesn't believe that. Mostly.",
+                  "stance": "open",
+                  "you": "Someone like me. Maybe there's always someone like me."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaHill"
+                },
+                {
+                  "notFlag": "r10_delia2Done"
+                }
+              ]
+            },
+            "text": "You stay at the gate and watch the hill until dusk, the hour she saw it. It goes blue, then gray. Nothing walks up it. Something did, once, or didn't. What it was is the whole question.",
+            "do": [
+              {
+                "set": "r10_delia2Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about the light",
+                  "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
+                  "stance": "open",
+                  "you": "She saw something. What it was is the whole question."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaLast"
+                },
+                {
+                  "notFlag": "r10_delia1Done"
+                }
+              ]
+            },
+            "text": "You let her postcard go. Two of them on a hill, last year. Nobody you know. You've never been here before. You're almost sure.",
+            "do": [
+              {
+                "set": "r10_delia1Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about last year",
+                  "held": "It might have been the family come back. She doesn't believe that. Mostly.",
+                  "stance": "doubt",
+                  "you": "I've never been here before. I'm almost sure."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_deliaHill"
+                },
+                {
+                  "notFlag": "r10_delia2Done"
+                }
+              ]
+            },
+            "text": "You let her story go. A tired woman, the last week of her route, at dusk, with a dead radio and a family missing. Grief tells stories. The hill is just a hill, going dark.",
+            "do": [
+              {
+                "set": "r10_delia2Done"
+              },
+              {
+                "believe": {
+                  "who": "Delia, about the light",
+                  "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
+                  "stance": "doubt",
+                  "you": "Tired eyes at dusk, and a dead radio. Grief tells stories."
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_deliaLast"
+                    },
+                    {
+                      "notFlag": "r10_delia1Done"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r10_deliaHill"
+                    },
+                    {
+                      "notFlag": "r10_delia2Done"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the hill what she saw. Wind in the grass. A hawk, very high. The hill doesn't answer questions about itself. What you make of it is up to you: how you look at it, or how long, or whether you let it go.",
+            "tag": "r10acts"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r10acts": [
+        "soften",
+        "stay",
+        "release",
+        "ask"
       ]
     },
     {
@@ -2219,6 +2526,41 @@
         "speak": [
           {
             "if": {
+              "flag": "r10_smokeFound"
+            },
+            "text": "Your breath on the glass. For a moment, from the other side, a small finger draws a star in it, and then a door, standing open.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "notFlag": "win_hills"
+                }
+              ]
+            },
+            "text": "Your breath on the glass. From the other side, a small finger draws three bumps in a row, and a line going up from behind the middle one. Then it fogs over.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_hills"
+                },
+                {
+                  "notFlag": "r10_smokeFound"
+                }
+              ]
+            },
+            "text": "Your breath on the glass. From the other side, a small finger draws a line going up, and up, off the edge of the glass. Smoke. Then the fog closes.",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
               "notFlag": "win_drawn"
             },
             "text": "You breathe on the glass. Your own breath fogs it, and for a moment, a small finger draws a line through it from the other side.",
@@ -2255,7 +2597,25 @@
         ]
       },
       "actions": {
-        "look": "A handful of chokecherries on the gatepost, where Eli left them. The birds haven't found them yet.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 5
+                },
+                {
+                  "flag": "visitDone"
+                }
+              ]
+            },
+            "text": "Eli's handful of chokecherries, still on the gatepost, black and wrinkled now. The frost got to them first, like she said. You try one: sweet, finally.",
+            "tag": "r10acts"
+          },
+          {
+            "text": "A handful of chokecherries on the gatepost, where Eli left them. The birds haven't found them yet."
+          }
+        ],
         "take": [
           {
             "text": "You cup them in your hand. Still warm from the post.",
@@ -2292,6 +2652,1456 @@
         "listen": "The dust is old. Your print is in it as if it always was."
       },
       "tag": "story"
+    },
+    {
+      "id": "r10_roaddeer",
+      "name": "Deer by the Road",
+      "rect": [
+        760,
+        880,
+        260,
+        110
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r10_roadDeer"
+          },
+          {
+            "notFlag": "roadDeerUsed"
+          },
+          {
+            "notFlag": "r10_deerLeft"
+          },
+          {
+            "notFlag": "r10_deerBuried"
+          }
+        ]
+      },
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You kneel by her and don't know where to begin. You'd waste most of her, and she'd still be dead. Someone who knows how could show you. Or you could let the road's other guests have her.",
+            "do": [
+              {
+                "set": "r10_deerTried"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You kneel by her and don't know where to begin. You'd waste most of her, and she'd still be dead. Someone who knows how could show you. Or you could let the road's other guests have her.",
+            "do": [
+              {
+                "set": "r10_deerTried"
+              }
+            ],
+            "with": "*",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You kneel by her and don't know where to begin. You'd waste most of her, and she'd still be dead. Someone who knows how could show you. Or you could let the road's other guests have her.",
+            "do": [
+              {
+                "set": "r10_deerTried"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You kneel by her and don't know where to begin. You'd waste most of her, and she'd still be dead. Someone who knows how could show you. Or you could let the road's other guests have her.",
+            "do": [
+              {
+                "set": "r10_deerTried"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You work quickly in the cool of the morning: backstrap, hindquarters, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You kneel by her and don't know where to begin. You'd waste most of her, and she'd still be dead. Someone who knows how could show you. Or you could let the road's other guests have her.",
+            "do": [
+              {
+                "set": "r10_deerTried"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "It takes all afternoon to dig, at the edge of the field. When it's done you stand there a while, not sure who the grave was for.",
+            "do": [
+              {
+                "set": "r10_deerBuried"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You buried the deer by the road.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You sit on the mailbox post and let the morning go by, and watch. By noon the crows have come, then the magpies, and at dusk, the coyote. In a week there's almost nothing left. The land doesn't waste anything either.",
+            "do": [
+              {
+                "set": "r10_deerLeft"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "roaddeer"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You left the deer by the road to the crows and the coyotes.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You let her be the road's, and the crows'. By noon the crows have come, then the magpies, and at dusk, the coyote. In a week there's almost nothing left. The land doesn't waste anything either.",
+            "do": [
+              {
+                "set": "r10_deerLeft"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "roaddeer"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You left the deer by the road to the crows and the coyotes.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "A young doe, this spring's, on her side on the gravel. Not a mark on her but the one. The crows in the cottonwoods are very patient.",
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You ask her nothing. She has nothing left to give but what she's already giving. A crow drops to the gravel ten feet off and waits, head tipped, to see what you'll do.",
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You stop seeing roadkill. A doe of this spring, who crossed this road a hundred times. The crows aren't waiting for her to be ugly. They're waiting for her to be food. So is the ground.",
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "Flies, already. The crows talking it over in the cottonwoods.",
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "take",
+        "use",
+        "open",
+        "close",
+        "make",
+        "stay",
+        "release",
+        "look",
+        "ask",
+        "soften",
+        "listen"
+      ]
+    },
+    {
+      "id": "r10_ruth",
+      "name": "Ruth and Eli",
+      "rect": [
+        1230,
+        560,
+        200,
+        330
+      ],
+      "if": {
+        "flag": "visitNow"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "Ruth stands with one hand on the truck's warm hood, looking up at the hills like she's reading something there. Eli is looking at the goats, and then at her, and then where she's looking.",
+            "tag": "r10acts"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You go down toward the creek together. Ruth takes her time, and so do you. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You stay at the pasture fence after they've gone, where she stood, and for a moment you can almost hear it: a herd moving in tall grass, far off, before you see it.",
+            "do": [
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthWalked"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You walked to the creek with Ruth and Eli, at her pace.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You ask if you can walk with them. \"It's your place,\" Ruth says. \"Come if you want.\" She takes your arm instead of Eli's. Ruth takes her time, and so do you. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking. You stay at the pasture fence after they've gone, where she stood, and for a moment you can almost hear it: a herd moving in tall grass, far off, before you see it.",
+            "do": [
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthWalked"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You walked to the creek with Ruth and Eli, at her pace.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You nod and leave them to it, and go back to your work. A while later you look up. They're down by the creek, and Ruth is waving you over, so you go. Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "letgo": [
+                  "make",
+                  "ruth"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You let Ruth and Eli be. Later she waved you down to the creek.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You stop seeing visitors on your land. You see someone come home to a place that kept going without her, and doesn't know her, and she doesn't mind. She doesn't need you to do anything. Maybe walk with her. Maybe let her be.",
+            "do": [
+              {
+                "set": "r10_ruthSoft"
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "Ruth is humming, under her breath, something with no words. Eli asks her a question you don't catch. She points at the creek.",
+            "tag": "r10acts"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "Ruth smiles at it. \"Keep it,\" she says. \"We didn't come for anything.\"",
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitNow"
+                },
+                {
+                  "notFlag": "r10_ruthToured"
+                }
+              ]
+            },
+            "text": "You start showing them around: the goats, the stove, the new beds, the compost. Ruth listens politely, and her eyes keep going past you, up to the hills, down to the creek. Eli kicks a stone. This isn't what they came for.",
+            "do": [
+              {
+                "set": "r10_ruthToured"
+              },
+              {
+                "grasp": "make"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "cabbage",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "cabbage"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "cured_onions",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "cured_onions"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "onions",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "onions"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "cured_potatoes",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "cured_potatoes"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "potatoes",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "bread",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "tomatoes",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You hold it out. Ruth weighs it in her hand and nods. \"Good dirt,\" she says. \"Somebody's been feeding it.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthGift"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You sent Ruth and Eli home with something you grew. \"Good dirt,\" she said.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You fill a cup at the spring and hold it out. Eli drinks two and fills a jar. \"Tastes like rock,\" he says. Ruth laughs. \"That's how you know it's good. Same spring. It was here first.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthWater"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You gave Ruth and Eli water from the spring. Eli took a jar of it home.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "You fill a cup at the spring and hold it out. Eli drinks two and fills a jar. \"Tastes like rock,\" he says. Ruth laughs. \"That's how you know it's good. Same spring. It was here first.\" Ruth stops where the ditch leaves the creek. \"It was wider here. Braided, my grandmother said, all through the willows.\" At the bend she finds the chokecherries without looking and pulls a branch down for Eli. \"Bitter now. After a frost they sweeten.\" Then she looks at the pasture a long time. \"Grass up to the horses' bellies. Bison, elk. You heard them before you saw them.\" She doesn't say it sadly. She says it the way you'd tell someone where you grew up. At the truck, Eli sets a handful of chokecherries on the gatepost. \"For your jam,\" Ruth says. \"Or the birds. Somebody will eat them.\" The pickup goes back down the road slowly, the way people drive when they're still looking.",
+            "do": [
+              {
+                "set": "visitDone"
+              },
+              {
+                "unset": "visitNow"
+              },
+              {
+                "mark": "visitAt"
+              },
+              {
+                "set": "r10_ruthWater"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You gave Ruth and Eli water from the spring. Eli took a jar of it home.",
+                  "thread": "visit"
+                }
+              }
+            ],
+            "tag": "r10acts"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitNow"
+                },
+                {
+                  "notFlag": "r10_ruthToured"
+                }
+              ]
+            },
+            "text": "You start showing them around: the goats, the stove, the new beds, the compost. Ruth listens politely, and her eyes keep going past you, up to the hills, down to the creek. Eli kicks a stone. This isn't what they came for.",
+            "do": [
+              {
+                "set": "r10_ruthToured"
+              },
+              {
+                "grasp": "make"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "They're polite about it. They didn't come for a tour.",
+            "tag": "r10acts"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitNow"
+                },
+                {
+                  "notFlag": "r10_ruthToured"
+                }
+              ]
+            },
+            "text": "You start showing them around: the goats, the stove, the new beds, the compost. Ruth listens politely, and her eyes keep going past you, up to the hills, down to the creek. Eli kicks a stone. This isn't what they came for.",
+            "do": [
+              {
+                "set": "r10_ruthToured"
+              },
+              {
+                "grasp": "make"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "They're polite about it. They didn't come for a tour.",
+            "tag": "r10acts"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitNow"
+                },
+                {
+                  "notFlag": "r10_ruthToured"
+                }
+              ]
+            },
+            "text": "You start showing them around: the goats, the stove, the new beds, the compost. Ruth listens politely, and her eyes keep going past you, up to the hills, down to the creek. Eli kicks a stone. This isn't what they came for.",
+            "do": [
+              {
+                "set": "r10_ruthToured"
+              },
+              {
+                "grasp": "make"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "They're polite about it. They didn't come for a tour.",
+            "tag": "r10acts"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "visitNow"
+                },
+                {
+                  "notFlag": "r10_ruthToured"
+                }
+              ]
+            },
+            "text": "You start showing them around: the goats, the stove, the new beds, the compost. Ruth listens politely, and her eyes keep going past you, up to the hills, down to the creek. Eli kicks a stone. This isn't what they came for.",
+            "do": [
+              {
+                "set": "r10_ruthToured"
+              },
+              {
+                "grasp": "make"
+              }
+            ],
+            "tag": "r10acts"
+          },
+          {
+            "if": {
+              "flag": "visitNow"
+            },
+            "text": "They're polite about it. They didn't come for a tour.",
+            "tag": "r10acts"
+          }
+        ]
+      },
+      "tag": "r10acts",
+      "_verbs_r10acts": [
+        "look",
+        "stay",
+        "ask",
+        "release",
+        "soften",
+        "listen",
+        "use",
+        "take",
+        "open",
+        "make",
+        "close"
+      ]
     }
   ],
   "exits": [

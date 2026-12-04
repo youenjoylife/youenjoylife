@@ -170,9 +170,33 @@ function loopTick() {
   });
 }
 // text tokens: {when flag,flag}...{/when}, {unless flag}...{/unless}, {reply:page}, {leftNote}
+/* r12 arc: text slots. config.textSlots[name] = [{if, text, tag?}]. A line that is exactly "{slot:name}" in an
+   ending's text becomes one paragraph per entry whose `if` holds (none: the line goes); "{slot:name}" inside any
+   other text becomes those entries joined by a space. Other builders add their own tagged entries to a slot. */
+function slotLines(name) { return ((cfg().textSlots || {})[name] || []).filter((x) => x && x.text && test(x.if)).map((x) => x.text); }
+function expandSlots(lines) {
+  const out = [];
+  (lines || []).forEach((l) => { const m = /^\s*\{slot:(\w+)\}\s*$/.exec(String(l)); if (m) slotLines(m[1]).forEach((x) => out.push(x)); else out.push(l); });
+  return out;
+}
+/* r12 arc: what you wrote and what you let go, said back to you. Your own lines are always escaped. */
+const VERB_WORD = { take: 'TAKE', use: 'USE', open: 'OPEN', make: 'MAKE', close: 'CLOSE', look: 'LOOK' };
+function goneWords() {
+  const g = (G.S && G.S.grip) || {}; const w = Object.keys(VERB_WORD).filter((v) => g[v] === 'gone' || (g[v] === 'ghost' && v !== 'look')).map((v) => VERB_WORD[v]);
+  return w.length < 2 ? (w[0] || '') : w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1];
+}
+function ownAll(n = 3) {
+  const L = ((G.S && G.S.ownLines) || []).map((x) => x.text).filter(Boolean); const seen = {};
+  const pick = L.filter((x) => (seen[x] ? false : (seen[x] = true))).slice(-n);
+  return pick.map((x) => `<span class="pencil">“${ownEsc(x)}”</span>`).join(' ');
+}
 function loopWords(t) {
   if (!G.S || String(t).indexOf('{') < 0) return t;
   return String(t)
+    .replace(/\{slot:(\w+)\}/g, (m, n) => slotLines(n).join(' '))
+    .replace(/\{own\}/g, () => ownEsc(ownLast()))
+    .replace(/\{ownAll\}/g, () => ownAll())
+    .replace(/\{goneWords\}/g, () => goneWords())
     .replace(/\{when ([\w,]+)\}([\s\S]*?)\{\/when\}/g, (m, f, x) => (f.split(',').every((k) => G.S.flags[k]) ? x : ''))
     .replace(/\{unless ([\w,]+)\}([\s\S]*?)\{\/unless\}/g, (m, f, x) => (f.split(',').some((k) => G.S.flags[k]) ? '' : x))
     .replace(/\{reply:(\w+)\}/g, (m, p) => replyHtml(p))

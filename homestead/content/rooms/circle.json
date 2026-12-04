@@ -856,15 +856,51 @@
             "text": "The pile steaming, the brine fizzing, Juniper chewing, the oven warm. None of it needs you. All of it is glad of you."
           }
         ],
-        "listen": {
-          "text": "Each place hums a note. Together, a chord you've heard all year.",
-          "do": [
-            {
-              "evo": 1
-            }
-          ]
-        }
-      }
+        "listen": [
+          {
+            "if": {
+              "notFlag": "r12_c1"
+            },
+            "text": "You listen, and the ring turns, slow, and each place gives back one thing as it passes. {slot:arc_ring} {slot:stakes_circle} {slot:arc_ring_verbs} {when r11_ownLine}Then, from every place at once, in a voice very like your own, the words you wrote in his margins: {ownAll}{/when} The ring slows, and stops, and at the edge of the light something is waiting for you to look up.",
+            "do": [
+              {
+                "set": "r12_c1"
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "flag": "r12_c1"
+            },
+            "text": "The ring turns on, quieter now, every place humming its one note. It's said what it had to say.",
+            "tag": "r12arc"
+          },
+          {
+            "text": "Each place hums a note. Together, a chord you've heard all year.",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r12_c1"
+            },
+            "text": "You stand in the middle of it all and the ring turns around you. Every place is saying something at once, too low to hear over your own heart.",
+            "tag": "r12arc"
+          }
+        ]
+      },
+      "_verbs_r12arc": [
+        "stay"
+      ]
     },
     {
       "id": "hand",
@@ -940,6 +976,27 @@
         ],
         "stay": [
           {
+            "if": {
+              "notFlag": "r12_c1"
+            },
+            "text": "You'd stay. You know you would. But not before you've heard the year out: the ring is still turning around you, every place going by.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r12_c1"
+                },
+                {
+                  "notFlag": "r12_c2"
+                }
+              ]
+            },
+            "text": "Almost. At the edge of the light, something is waiting for you to see it. You can feel it the way you feel someone looking.",
+            "tag": "r12arc"
+          },
+          {
             "text": "<i>Stay, and tend, for whoever comes next.</i>",
             "do": [
               {
@@ -969,6 +1026,45 @@
         ],
         "be": [
           {
+            "if": {
+              "notFlag": "r12_c1"
+            },
+            "text": "You try to only be, and the year comes crowding in, all of it at once, too much of it unsaid. The ring is still turning around you, slow, waiting to be heard.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r12_c1"
+                },
+                {
+                  "notFlag": "r12_c2"
+                }
+              ]
+            },
+            "text": "Almost. At the edge of the light, something is waiting for you to see it. You can feel it the way you feel someone looking.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "flag": "r12_c2"
+            },
+            "text": "There is the light, and the door, and no one standing apart from it, deciding. Your hands, which used to grab at everything, are open, and there's nothing in them, and nothing missing. You don't go in. There's no in. There's only here, all the way through.",
+            "do": [
+              {
+                "set": "ascended"
+              },
+              {
+                "skill": "t_circle"
+              },
+              {
+                "ending": "through"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
             "text": "There is the light, and the door, and no one standing apart from it, deciding. You don't go in. There's no in. There's only here, all the way through.",
             "do": [
               {
@@ -985,6 +1081,27 @@
           }
         ],
         "release": [
+          {
+            "if": {
+              "notFlag": "r12_c1"
+            },
+            "text": "You open your hands to let go, and find them empty already. Whatever is still holding on isn't in your hands. Around you the ring keeps turning, every place you tended going by, slow, as if it wants to be heard out first.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r12_c1"
+                },
+                {
+                  "notFlag": "r12_c2"
+                }
+              ]
+            },
+            "text": "Almost. At the edge of the light, something is waiting for you to see it. You can feel it the way you feel someone looking.",
+            "tag": "r12arc"
+          },
           {
             "text": "<i>Let go, and go in.</i>",
             "do": [
@@ -1043,6 +1160,116 @@
           ]
         }
       }
+    },
+    {
+      "id": "r12_edge",
+      "name": "The Edge of the Light",
+      "rect": [
+        380,
+        300,
+        190,
+        420
+      ],
+      "if": {
+        "flag": "r12_c1"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r12_c2"
+            },
+            "text": "They're still there at the edge of the light, in no hurry. {Friend}'s hand is warm in yours."
+          },
+          {
+            "text": "At the edge of the light, shapes, standing the way people stand at a gate when they've come to see someone off. You can't make them out by looking. They're not there to be looked at."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "r12_c2"
+            },
+            "text": "Breathing, and somebody trying not to laugh. Familiar. You'd have to stay with them to be sure."
+          },
+          {
+            "text": "Someone hums a bar, and stops."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r12_c2"
+            },
+            "text": "You ask who's there. Nobody answers. They aren't waiting to be asked anything. They're waiting for you to stop a moment and be with them."
+          },
+          {
+            "text": "Nobody answers. They're smiling."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r12_c2"
+            },
+            "text": "You stay, and let them come close. At the edge of the light, the people you let in this year, as they were the day you let them in. {slot:arc_people} {Friend}'s hand tightens in yours. Behind them all, three shapes you know from crayon: a tall man, a woman, a small girl, and something small in the woman's arms, or only the shimmer. The girl waves. The light in the middle is the same color as her drawing now. Nothing needs doing first.",
+            "do": [
+              {
+                "set": "r12_c2"
+              },
+              {
+                "evo": 1
+              }
+            ]
+          },
+          {
+            "text": "You stay with them a while longer. Nobody is in a hurry here."
+          }
+        ],
+        "take": [
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "tag": "r12arc"
+          }
+        ],
+        "use": [
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "with": "*",
+            "tag": "r12arc"
+          },
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "tag": "r12arc"
+          }
+        ],
+        "open": [
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "tag": "r12arc"
+          }
+        ],
+        "make": [
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "tag": "r12arc"
+          }
+        ],
+        "close": [
+          {
+            "text": "Your hand comes up to wave them in, the way you'd hurry a goat through a gate. Nobody moves. They aren't waiting to be let in. They're in.",
+            "tag": "r12arc"
+          }
+        ]
+      },
+      "tag": "r12arc",
+      "_verbs_r12arc": [
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
     }
   ],
   "exits": [
@@ -1060,6 +1287,29 @@
     }
   ],
   "hint": [
+    {
+      "tag": "r12arc",
+      "text": "At the edge of the light, shapes, waiting the way people wait at a gate.",
+      "if": {
+        "all": [
+          {
+            "flag": "r12_c1"
+          },
+          {
+            "notFlag": "r12_c2"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "tag": "r12arc",
+      "text": "The ring turns slowly around you, every place you tended saying something under its breath.",
+      "if": {
+        "notFlag": "r12_c1"
+      },
+      "urgent": 1
+    },
     {
       "tag": "r9time",
       "urgent": 1,

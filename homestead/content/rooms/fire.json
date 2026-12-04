@@ -964,7 +964,7 @@
             "if": {
               "notHas": "fire_plough"
             },
-            "text": "You need something to make a coal. Under the flat rock by the benches: the hand drill."
+            "text": "Bare hands and a cold ring. You'd need some way to make a coal."
           },
           {
             "if": {
@@ -1002,7 +1002,7 @@
                 }
               ]
             },
-            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile."
+            "text": "The nest flares up bright, burns for the space of a breath, and dies in your hands. There was nothing in it to pass the flame along to, nothing pencil- to thumb-thick."
           },
           {
             "tag": "fixes3",
@@ -1161,7 +1161,7 @@
                 }
               ]
             },
-            "text": "Dry grass for the nest, but the coal needs something finer at its heart: cattail fluff, from the creek bend in the hills."
+            "text": "The coal drops into the grass nest and sulks there, a red eye going gray. Grass this coarse won't take it. It wants something finer at its heart, fine as down."
           },
           {
             "tag": "handdrill",
@@ -1181,13 +1181,13 @@
                 }
               ]
             },
-            "text": "Cattail fluff for the heart, but nothing to build the nest from. Dry grass rattles all over the hills."
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn."
           },
           {
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend."
+            "text": "You spin until a coal glows in the notch, a real one, and you have nothing to put it in. It dies on the bare dirt while you look around for something fine and dry enough to catch it."
           },
           {
             "tag": "fixes3",
@@ -1654,7 +1654,7 @@
                 }
               ]
             },
-            "text": "A coal in a nest flares a few seconds, then dies unless fed. Kindling: thin dry sticks, pencil- to thumb-thick, from the box by the woodpile.",
+            "text": "The nest flares up bright, burns for the space of a breath, and dies in your hands. There was nothing in it to pass the flame along to, nothing pencil- to thumb-thick.",
             "with": "fire_plough"
           },
           {
@@ -1816,7 +1816,7 @@
                 }
               ]
             },
-            "text": "Dry grass for the nest, but the coal needs something finer at its heart: cattail fluff, from the creek bend in the hills.",
+            "text": "The coal drops into the grass nest and sulks there, a red eye going gray. Grass this coarse won't take it. It wants something finer at its heart, fine as down.",
             "with": "fire_plough"
           },
           {
@@ -1837,14 +1837,14 @@
                 }
               ]
             },
-            "text": "Cattail fluff for the heart, but nothing to build the nest from. Dry grass rattles all over the hills.",
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn.",
             "with": "fire_plough"
           },
           {
             "if": {
               "notHas": "tinder_bundle"
             },
-            "text": "Before you spin, have something ready to catch the coal: a tinder bundle, dry grass with cattail fluff at its heart. Dry grass rattles all over the hills; cattails stand in the wet ground at the creek bend.",
+            "text": "You spin until a coal glows in the notch, a real one, and you have nothing to put it in. It dies on the bare dirt while you look around for something fine and dry enough to catch it.",
             "with": "fire_plough"
           },
           {
@@ -2449,6 +2449,199 @@
         "listen": "It's warm. It doesn't burn down."
       },
       "tag": "story"
+    },
+    {
+      "id": "r9_grass",
+      "name": "Burning Grass",
+      "rect": [
+        980,
+        700,
+        320,
+        110
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r9_grassfire"
+          },
+          {
+            "notFlag": "r9_fireOut"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            990,
+            760,
+            300,
+            30
+          ],
+          "fill": "#c8521e"
+        },
+        {
+          "rect": [
+            1010,
+            740,
+            60,
+            22
+          ],
+          "fill": "#f0a030"
+        }
+      ],
+      "actions": {
+        "look": "A line of small flames walks through the dry grass, low and quick, toward the woodpile. The wind leans on it.",
+        "use": [
+          {
+            "with": "water_bucket",
+            "text": "You throw the water along the line of flame. A hiss, a stink of wet ash, and the line is broken. You stamp the last of it out and kick dirt over the ring too. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              },
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "spring_water",
+            "text": "You throw the water along the line of flame. A hiss, a stink of wet ash, and the line is broken. You stamp the last of it out and kick dirt over the ring too. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              },
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "Not with that. The flame is a step nearer the woodpile."
+          },
+          {
+            "text": "You beat it out with your coat while the wind tries to take it out of your hands, then kick dirt over the ring until it's black stubble and smoke. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "text": "You beat it out with your coat while the wind tries to take it out of your hands, then kick dirt over the ring until it's black stubble and smoke. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "text": "You kick dirt over the line of flame, and over the ring, until it's black stubble and smoke. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              }
+            ]
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand and watch it go. It doesn't need you to. It reaches the woodpile, and the woodpile takes it. By the time you're beating at it, half a winter has gone up.",
+            "do": [
+              {
+                "set": "r9_fireOut"
+              },
+              {
+                "meter": {
+                  "warmth": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "A chinook carried sparks into the woodpile while you stood by.",
+                  "thread": "fire"
+                }
+              }
+            ]
+          }
+        ],
+        "listen": "A dry crackle, quick as rain, moving away from you toward the wood.",
+        "speak": "You shout at it. The wind shouts louder.",
+        "soften": "Nothing about this wants softness. It's walking toward the woodpile.",
+        "release": "You let go, and the fire doesn't. It's walking toward the woodpile."
+      },
+      "tag": "r9depth"
     }
   ],
   "exits": [

@@ -320,7 +320,7 @@ K.rules('cellar', 'r9_shape', 'look', R(SHAPE, sset('r9_shapeSeen')))
 for v in ('take', 'open', 'use', 'make', 'close'):
     K.rules('cellar', 'r9_shape', v, R("You reach toward it and stop. Your hand doesn't want to. Your feet decide for you, and you're at the foot of the steps.", sset('r9_shapeSeen'), **({"w": "*"} if v == 'use' else {})))
 K.rules('cellar', 'r9_shape', 'use', R("You reach toward it and stop. Your hand doesn't want to.", sset('r9_shapeSeen')))
-K.rules('cellar', 'r9_shape', 'stay', R("You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do.", sset('r9_shapeSeen')))
+K.rules('cellar', 'r9_shape', 'stay', R("You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do. But you looked at it longer than before.", sset('r9_shapeSeen', 'r9_shapeFaced')))
 K.rules('cellar', 'r9_shape', 'listen', R("Nothing. Not even breathing. That's worse.", sset('r9_shapeSeen')))
 K.rules('cellar', 'r9_shape', 'ask', R("You ask who's there. Your voice goes into the dirt walls and doesn't come back.", sset('r9_shapeSeen')))
 K.rules('cellar', 'r9_shape', 'release', R("You try to let go of being afraid of it. You can't let go of something you're still holding this hard. It's still there, crouched.", sset('r9_shapeSeen')))
@@ -329,6 +329,7 @@ COAT = ("You stop bracing. You let your eyes go soft, the way they go at the riv
         "In its pocket your fingers find a pencil stub and a page folded small.")
 K.rules('cellar', 'r9_shape', 'soften', R(COAT, sset('r9_coatSeen'), evo(2), meter(spirit=1), skill('y_r9pocket'),
                                           ripple("The thing crouched in the cellar was a coat on a peg.", "cellar")))
+K.rules('cellar', 'r9_shape', 'soften', R("You try to let your eyes go soft, but they won't stay on it long enough. They keep sliding off to the bins, the steps, anywhere. You'd have to stay with it first.", sset('r9_shapeSeen'), i=NF('r9_shapeFaced')))
 skills['y_r9pocket'] = {"tag": T, "part": "Yoshua's Journal", "title": "In the pocket", "source": "story",
                         "hand": "Written as a conversation, Me and You, the way he argued with himself. Pencil, folded into the coat pocket.",
                         "text": ["<b>Me:</b> Amiya won't go in the cellar. She says there's a man down there.<br><b>You:</b> Is there?<br><b>Me:</b> My coat. I hung it there so she'd learn to look twice.<br><b>You:</b> Did she?<br><b>Me:</b> She looked once and saw a coat. I looked twice and saw a man. We're working on it."]}
@@ -369,16 +370,17 @@ KITE_LOOK = ("High in the cottonwood, a kite: red paper gone pink with sun, its 
 K.rules('river', 'r9_kite', 'look', R(KITE_LOOK, sset('r9_kiteSeen')))
 for v in ('take', 'use', 'open', 'make', 'close'):
     K.rules('river', 'r9_kite', v, R("You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
-                                     sset('r9_kiteSeen'), GRASP('take'), **({"w": "*"} if v == 'use' else {})))
+                                     sset('r9_kiteSeen', 'r9_kiteHeld'), GRASP('take'), **({"w": "*"} if v == 'use' else {})))
 K.rules('river', 'r9_kite', 'use', R("You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop.", sset('r9_kiteSeen')))
-K.rules('river', 'r9_kite', 'stay', R("You wait for the wind to do it. The wind comes; the tail only tightens on the branch. Waiting with the string still tied off is still holding on.", sset('r9_kiteSeen')))
+K.rules('river', 'r9_kite', 'stay', R("You take the string in your hand and wait for the wind to do it. The wind comes; the tail only tightens on the branch. Waiting with the string still tied off is still holding on.", sset('r9_kiteSeen', 'r9_kiteHeld')))
 K.rules('river', 'r9_kite', 'ask', R("You ask it to come down. It strains toward you on the string, and can't, and pulls the other way, up.", sset('r9_kiteSeen')))
-K.rules('river', 'r9_kite', 'soften', R("You stop seeing a snag. You see a kite doing what kites do: leaning into the wind, as hard as it can, with nothing to go on but the string.", sset('r9_kiteSeen')))
+K.rules('river', 'r9_kite', 'soften', R("You lay the string across your palm, loosely. You stop seeing a snag. You see a kite doing what kites do: leaning into the wind, as hard as it can, with nothing to go on but the string. It hums against your hand.", sset('r9_kiteSeen', 'r9_kiteHeld')))
 KITE = ("You untie the string from the low limb, knot by knot, and open your hand. For a breath nothing happens. Then the wind takes the slack, the kite lifts, and the tail "
         "unwinds itself from the branch, once, twice, three times, as easily as it went on. It goes up. It doesn't come down. The string runs out through your fingers, "
         "and you let it.")
 K.rules('river', 'r9_kite', 'release', R(KITE, sset('r9_kiteFree'), LETGO('take', 'kite'), evo(2), meter(spirit=2),
                                          ripple("You untied Amiya's kite from the cottonwood and let it go up. It didn't come down.", "kite")))
+K.rules('river', 'r9_kite', 'release', R("There's nothing in your hand to let go of. The string runs down out of the branches to the low limb, tied off, a long way from you.", sset('r9_kiteSeen'), i=NF('r9_kiteHeld')))
 K.puzzle(id='r9_kite', order=65, title="The Kite in the Cottonwood", where='river',
          line="A red kite caught high in the cottonwood, its string tied off below.",
          opens=F('r9_kiteSeen'), done=F('r9_kiteFree'),
@@ -409,7 +411,7 @@ CROCK = ("You open your hand. Your fingers slide out easy, empty. Then, because 
          "slides out across the shelf to you on its own.")
 CROCK0 = ("You let go of wanting what's in it. Then it's easy: you don't reach in at all. You tip the crock on its side, and the roll of paper slides out across the shelf to you on its own.")
 K.rules('pantry', 'r9_crock', 'release', R(CROCK, sset('r9_crockDone'), unset('r9_crockStuck'), LETGO('take', 'crock'), evo(2), skill('y_r9crock'), i=F('r9_crockStuck')),
-        R(CROCK0, sset('r9_crockDone'), LETGO('take', 'crock'), evo(2), skill('y_r9crock')))
+        R("There's nothing in your hand to open. The roll of paper sits at the bottom of the crock, out of reach, and the neck is as narrow as a wrist.", sset('r9_crockSeen')))
 skills['y_r9crock'] = {"tag": T, "part": "Yoshua's Journal", "title": "The pickle crock", "source": "story",
                        "hand": "Written as a conversation, Me and You. Rolled tight, tied with kite string.",
                        "text": ["<b>Me:</b> Amiya got her hand stuck in the pickle crock today. Screamed the house down.<br><b>You:</b> How did she get it out?<br><b>Me:</b> She let go of the pickle.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. Took me forty years."]}
@@ -527,7 +529,7 @@ for page, r in REPLIES.items():
     opts = [{"text": o['text'], "then": [{"text": "You write it small, under the last line, in pencil. Your handwriting looks strange next to his.", "do": [{"reply": [page, i]}, evo(1)]}]}
             for i, o in enumerate(r['options'])]
     opts.append({"text": "Leave the margin blank.", "then": [{"text": "You leave it. Some pages are for reading.", "do": [sset('wrote_' + page)]}]})
-    K.event({"id": "r9_rep_" + page, "if": ALL({"skill": page}, NF('wrote_' + page)),
+    K.event({"id": "r9_rep_" + page, "room": "frontroom", "if": ALL({"skill": page}, NF('wrote_' + page)),
              "do": [{"choice": {"prompt": f"You're still thinking about {r['where']}. {PROMPT}", "options": opts, "always": True}}]})
     on = skills.get(r['on'])
     if on and not any('{reply:' in t for t in on['text']):

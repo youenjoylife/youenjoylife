@@ -2845,7 +2845,7 @@
             "if": {
               "notFlag": "lanternLit"
             },
-            "text": "An empty tin lantern on its hook. The back of the cellar is black past it. It wants a light: a candle, or live coals carried in a pot from a fire.",
+            "text": "An empty tin lantern on its hook. The back of the cellar is black past it. Its cup is blackened, as if more than candles have burned in it.",
             "tag": "fixes3"
           },
           {
@@ -2904,7 +2904,7 @@
             "if": {
               "notFlag": "lanternLit"
             },
-            "text": "It wants something that burns: a candle, or live coals from a fire.",
+            "text": "Nothing in that will make light down here.",
             "tag": "fixes3"
           }
         ],
@@ -4054,10 +4054,13 @@
         ],
         "stay": [
           {
-            "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do.",
+            "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps, and you do. But you looked at it longer than before.",
             "do": [
               {
-                "set": "r9_shapeSeen"
+                "set": [
+                  "r9_shapeSeen",
+                  "r9_shapeFaced"
+                ]
               }
             ],
             "tag": "r9verbs"
@@ -4097,6 +4100,18 @@
           }
         ],
         "soften": [
+          {
+            "if": {
+              "notFlag": "r9_shapeFaced"
+            },
+            "text": "You try to let your eyes go soft, but they won't stay on it long enough. They keep sliding off to the bins, the steps, anywhere. You'd have to stay with it first.",
+            "do": [
+              {
+                "set": "r9_shapeSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "text": "You stop bracing. You let your eyes go soft, the way they go at the river in the dark, and the shape changes without moving. It isn't crouched. It's a long coat hung on a peg over the potato sacks, its hem on the floor, a wide hat on the peg above it. Just a coat. The coat from the north field. In its pocket your fingers find a pencil stub and a page folded small.",
             "do": [

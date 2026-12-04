@@ -3927,7 +3927,7 @@
                 }
               ]
             },
-            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night. Who's up at first light, hungry, before the slugs have gone to bed?",
+            "text": "Lace. Every outer leaf eaten to lace, and silver trails crossing the soil in the dew. Slugs, at night.",
             "do": [
               {
                 "set": "duck_lace"
@@ -4928,6 +4928,144 @@
         ]
       },
       "tag": "r8bugs"
+    },
+    {
+      "id": "r9_bramble",
+      "name": "Bramble, in the Beans",
+      "rect": [
+        430,
+        560,
+        200,
+        130
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r9_bram"
+          },
+          {
+            "notFlag": "r9_bramDone"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            530,
+            625,
+            70,
+            40
+          ],
+          "fill": "#8a6a48"
+        },
+        {
+          "ellipse": [
+            590,
+            595,
+            26,
+            20
+          ],
+          "fill": "#8a6a48"
+        }
+      ],
+      "actions": {
+        "look": "Bramble, knee-deep in the bean row, a vine hanging out of her mouth. She watches you with one gold eye and doesn't stop chewing.",
+        "take": [
+          {
+            "text": "She goes everywhere except out. Round the beds, over the beans, through the squash, delighted. By the time you've headed her off at the gate, a whole row is trampled flat.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "ripple": {
+                  "text": "A sag in the fence, and a goat in the beans.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "text": "She goes everywhere except out. Round the beds, over the beans, through the squash, delighted. By the time you've headed her off at the gate, a whole row is trampled flat.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "ripple": {
+                  "text": "A sag in the fence, and a goat in the beans.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "text": "She goes everywhere except out. Round the beds, over the beans, through the squash, delighted. By the time you've headed her off at the gate, a whole row is trampled flat.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "ripple": {
+                  "text": "A sag in the fence, and a goat in the beans.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "She sniffs your hand, takes it, and goes straight back to the beans."
+          },
+          {
+            "text": "She goes everywhere except out. Round the beds, over the beans, through the squash, delighted. By the time you've headed her off at the gate, a whole row is trampled flat.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "ripple": {
+                  "text": "A sag in the fence, and a goat in the beans.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          }
+        ],
+        "speak": "You call her. One ear turns. The beans win.",
+        "ask": "You ask her nicely. She considers it, the way goats consider things, and takes another bean.",
+        "listen": "Crunch. Crunch. A contented grunt. The sound of a goat who will not be coming when called.",
+        "stay": "You stand still. She takes one step toward you, thinks better of it, and takes a bean instead.",
+        "soften": "You stop seeing a thief. You see a goat who found a gap. The gap is still there.",
+        "release": "You let go of being angry. She keeps eating. The beans don't care how you feel."
+      },
+      "tag": "r9depth"
     }
   ],
   "exits": [

@@ -806,6 +806,50 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "<",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Empty boards. In the back corner, the ghost of an old pile pressed into the dirt: a pale band of something dry, a dark band of something wet, a pale band, a dark band, and every pale band twice as thick as the dark one under it.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    ">=",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "A pale, dry layer on the boards so far. Nothing on top of it yet.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
               "count": [
                 "layers",
                 ">=",
@@ -829,6 +873,55 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Big enough already. It wants the hot bay now.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "hasAny": [
+                    "leaves",
+                    "straw",
+                    "scraps",
+                    "manure_bucket"
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "<",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Not all at once, and not in a heap. One armful at a time, the way that old pile in the corner was laid.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "count": [
+                "layers",
+                "<",
+                1
+              ]
+            },
+            "text": "Empty boards. In the back corner, the ghost of an old pile pressed into the dirt: a pale band of something dry, a dark band of something wet, a pale band, a dark band, and every pale band twice as thick as the dark one under it.",
+            "tag": "r9depth"
+          },
           {
             "if": {
               "all": [
@@ -1141,6 +1234,427 @@
           }
         ],
         "use": [
+          {
+            "with": "leaves",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Big enough already. It wants the hot bay now, not more.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Big enough already. It wants the hot bay now, not more.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Big enough already. It wants the hot bay now, not more.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Big enough already. It wants the hot bay now, not more.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "leaves",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                3
+              ]
+            },
+            "text": "The brown layer is already thick: dry, light, springy. Any more and it'd be all bedding and no supper.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "leaves",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                1
+              ]
+            },
+            "text": "Another armful of dry on the dry. Thick and springy under your palm now, and it still smells of nothing.",
+            "do": [
+              {
+                "take": "leaves"
+              },
+              {
+                "inc": "r9_b"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "leaves",
+            "text": "A dry, rustling layer, light as nothing. It smells of dust.",
+            "do": [
+              {
+                "take": "leaves"
+              },
+              {
+                "inc": "r9_b"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                3
+              ]
+            },
+            "text": "The brown layer is already thick: dry, light, springy. Any more and it'd be all bedding and no supper.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                1
+              ]
+            },
+            "text": "Another armful of dry on the dry. Thick and springy under your palm now, and it still smells of nothing.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "inc": "r9_b"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "text": "A dry, rustling layer, light as nothing. It smells of dust.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "inc": "r9_b"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r9_b",
+                    ">=",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "The last thin green over the last thick brown, and the pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": "scraps"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r9_b",
+                    ">=",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Another thick brown, another thin green. Waist-high now, and still short of 3 by 3 by 3 feet.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": "scraps"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                2
+              ]
+            },
+            "text": "A thin green layer over the thick brown one. It settles with a soft sigh and smells of nothing worse than a garden. One layer, knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": "scraps"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "count": [
+                "r9_b",
+                "==",
+                1
+              ]
+            },
+            "text": "It goes onto the thin brown layer and soaks it through at once. A sharp, sour smell comes up, like a barn nobody has mucked out: ammonia. You fork it back off before the flies find it. Too wet, too rich for so little dry under it.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "text": "You tip it onto the bare boards. It slumps there, wet and sour, and the flies find it before you've straightened up. You scrape it back. Nothing under it to soak it up, nothing to let the air in.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r9_b",
+                    ">=",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    ">=",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "The last thin green over the last thick brown, and the pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r9_b",
+                    ">=",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Another thick brown, another thin green. Waist-high now, and still short of 3 by 3 by 3 feet.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "count": [
+                "r9_b",
+                ">=",
+                2
+              ]
+            },
+            "text": "A thin green layer over the thick brown one. It settles with a soft sigh and smells of nothing worse than a garden. One layer, knee-high, and nowhere near 3 by 3 by 3 feet. A pile this small can't hold its heat.",
+            "do": [
+              {
+                "reset": "r9_b"
+              },
+              {
+                "reset": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "count": [
+                "r9_b",
+                "==",
+                1
+              ]
+            },
+            "text": "It goes onto the thin brown layer and soaks it through at once. A sharp, sour smell comes up, like a barn nobody has mucked out: ammonia. You fork it back off before the flies find it. Too wet, too rich for so little dry under it.",
+            "tag": "r9depth"
+          },
+          {
+            "with": "manure_bucket",
+            "text": "You tip it onto the bare boards. It slumps there, wet and sour, and the flies find it before you've straightened up. You scrape it back. Nothing under it to soak it up, nothing to let the air in.",
+            "tag": "r9depth"
+          },
           {
             "with": "manure_bucket",
             "if": {
@@ -2741,14 +3255,16 @@
         200
       ],
       "actions": {
-        "look": {
-          "text": "A low, dark heap: crumbly, cool, smelling of forest floor after rain. Finished compost. Near the base, a corner of oilcloth, buried deep.",
-          "do": [
-            {
-              "skill": "compost_finished"
-            }
-          ]
-        },
+        "look": [
+          {
+            "text": "A low, dark heap: crumbly, cool, smelling of forest floor after rain. Finished compost.",
+            "do": [
+              {
+                "skill": "compost_finished"
+              }
+            ]
+          }
+        ],
         "use": [
           {
             "with": "loupe",

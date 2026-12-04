@@ -1630,6 +1630,65 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "any": [
+                        {
+                          "flag": "th5"
+                        },
+                        {
+                          "phase": "High Summer"
+                        }
+                      ]
+                    },
+                    {
+                      "notFlag": "r9_followed"
+                    },
+                    {
+                      "not": {
+                        "seen": "river"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "headgateOpen"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "before": "Early Summer"
+                      },
+                      {
+                        "phase": "Late Summer"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "The creek's running high with snowmelt. You crank the headgate up and water spreads across the pasture in a bright sheet. Deep soaking, the old way, by gravity alone. You walk the bright edge of it downhill, past your fence, through the willows, and hear where all water goes: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "headgateOpen"
+              },
+              {
+                "clock": 1
+              },
+              {
+                "skill": "ditch"
+              },
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "__never"
                 },
                 {
@@ -1765,8 +1824,463 @@
           {
             "text": "It's already closed."
           }
+        ],
+        "use": [
+          {
+            "with": "leaves",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "wet_grass",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "feather",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "note",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You let go of a leaf over the water and it's gone at once, downhill. You follow it along the ditch, through the willows, and then you hear it: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
-      }
+      },
+      "_verbs_r9depth": [
+        "use",
+        "release"
+      ]
     },
     {
       "id": "cistern",
@@ -2246,7 +2760,7 @@
                 }
               ]
             },
-            "text": "The old stack, gray and end-cracked, beside your pale new rows. One sounds like a bell, one like a boot. Knock them and hear it.",
+            "text": "The old stack, gray and end-cracked, beside your pale new rows. One sounds like a bell, one like a boot.",
             "do": [
               {
                 "focus": "woodpile"
@@ -2267,42 +2781,6 @@
           }
         ],
         "take": [
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "wood_stacked"
-                },
-                {
-                  "notFlag": "wood_knock"
-                }
-              ]
-            },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
-            "tag": "chains_e"
-          },
           {
             "if": {
               "has": "dry_wood"
@@ -2412,7 +2890,7 @@
             "if": {
               "pz": "woodpile"
             },
-            "text": "Whole rounds keep their water locked behind the bark. Split them first, so it has somewhere to go.",
+            "text": "You lay a wet round against the old stack. It sits there heavy and cold, sap beading at the cut ends, the bark tight all the way round it like a lid.",
             "tag": "chains_e"
           },
           {
@@ -2447,7 +2925,7 @@
                 }
               ]
             },
-            "text": "Two stacks side by side, yours pale, theirs gray. They keep quiet until they're knocked together. You'd need a piece of theirs in your hand.",
+            "text": "Two stacks side by side, yours pale, theirs gray. Wood keeps quiet until it's struck.",
             "tag": "chains_e"
           },
           {
@@ -2461,7 +2939,7 @@
                 }
               ]
             },
-            "text": "Knock it against what? Split and stack yours first. Then you'll have something to compare.",
+            "text": "Quiet. Wood keeps its own counsel until it's struck.",
             "tag": "chains_e"
           }
         ]
@@ -2788,6 +3266,32 @@
             "if": {
               "all": [
                 {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "Ditch water slides past, quick and quiet, toward the low corner of the land. A leaf rides it, turns once, and is gone into the willows.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "phase": "Early Fall"
@@ -2868,6 +3372,422 @@
         ],
         "use": [
           {
+            "with": "leaves",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "wet_grass",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "scraps",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "feather",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "note",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You drop it in. It turns once in the current and goes, quick, downhill past the headgate. You follow it along the ditch, through the willows, losing it and finding it, and then you hear what the water has always known about: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
             "with": "loupe",
             "text": "You raise the loupe. The world tilts and falls toward you. {Friend} grabs your hand, and you tumble past the edge of seeing...",
             "do": [
@@ -2876,6 +3796,67 @@
               }
             ],
             "tag": "r8bugs"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You let go of a leaf over the water and it's gone at once, downhill. You follow it along the ditch, through the willows, and then you hear it: a river. <span class=\"found\">✦ New place: Down to the river.</span>",
+            "do": [
+              {
+                "set": "r9_followed"
+              }
+            ],
+            "tag": "r9depth"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "flag": "th5"
+                    },
+                    {
+                      "phase": "High Summer"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_followed"
+                },
+                {
+                  "not": {
+                    "seen": "river"
+                  }
+                }
+              ]
+            },
+            "text": "You sit by the ditch a while. Everything that falls in goes the same way, downhill, toward the willows, as if it knew something.",
+            "tag": "r9depth"
           }
         ]
       },
@@ -2888,6 +3869,10 @@
       },
       "_verbs_r8bugs": [
         "use"
+      ],
+      "_verbs_r9depth": [
+        "release",
+        "stay"
       ]
     },
     {
@@ -2901,6 +3886,57 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_nest"
+                }
+              ]
+            },
+            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "Swifts drop in and out of the chimney cap. Under it, a thin, constant peeping, hungry.",
+            "tag": "r9depth"
+          },
           {
             "if": {
               "all": [
@@ -3015,6 +4051,70 @@
           }
         ],
         "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "Not with that. The nest is down the flue, out of reach of anything you're holding.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "do": [
+              {
+                "set": [
+                  "smoke_moved",
+                  "smoke_flown"
+                ]
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
           {
             "with": "wood_quarters",
             "text": "Against the north wall, in the shade, out of the wind? Wood dries in sun and moving air.",
@@ -3145,6 +4245,46 @@
                   "flag": "smoke_nest"
                 },
                 {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "do": [
+              {
+                "set": [
+                  "smoke_moved",
+                  "smoke_flown"
+                ]
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -3260,6 +4400,46 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "do": [
+              {
+                "set": [
+                  "smoke_moved",
+                  "smoke_flown"
+                ]
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
           {
             "if": {
               "all": [
@@ -3389,6 +4569,46 @@
                   "flag": "smoke_nest"
                 },
                 {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You climb the woodpile to the eave with the long-handled scoop and lift the nest out of the flue, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. Down in the kitchen the flue stands empty now, and cold.",
+            "do": [
+              {
+                "set": [
+                  "smoke_moved",
+                  "smoke_flown"
+                ]
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "You moved the swifts' nest to the barn eaves. They found it.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -3511,6 +4731,29 @@
                   "flag": "smoke_nest"
                 },
                 {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You call up the chimney. The peeping stops all at once, and waits for you to go away.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -3626,6 +4869,29 @@
           }
         ],
         "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "Peeping, constant, hungry. Then the parents come in like thrown stones, and it stops.",
+            "tag": "r9depth"
+          },
           {
             "if": {
               "all": [
@@ -3777,6 +5043,90 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_nest"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "flag": "r8_heardSwifts"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You wait by the wall and watch the chimney. Small dark birds circle it, and one folds its wings and drops straight down the flue. From inside, a thin peeping starts up. Swifts. Nesting in your chimney.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "do": [
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
                 },
                 {
@@ -3854,6 +5204,90 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_nest"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "flag": "r8_heardSwifts"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You wait by the wall and watch the chimney. Small dark birds circle it, and one folds its wings and drops straight down the flue. From inside, a thin peeping starts up. Swifts. Nesting in your chimney.",
+            "do": [
+              {
+                "set": "smoke_nest"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "do": [
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
                 },
                 {
@@ -3925,6 +5359,50 @@
             ],
             "tag": "r8grip"
           }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_nest"
+                },
+                {
+                  "flag": "smoke_back"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                },
+                {
+                  "notFlag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                }
+              ]
+            },
+            "text": "You leave them be. Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
+            "do": [
+              {
+                "set": "smoke_wait"
+              },
+              {
+                "mark": "smoke_waitAt"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You let the swifts finish growing up in your chimney.",
+                  "thread": "swifts"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          }
         ]
       },
       "_verbs_chains_a": [
@@ -3937,6 +5415,9 @@
       "_verbs_r8grip": [
         "stay",
         "release"
+      ],
+      "_verbs_r9depth": [
+        "soften"
       ]
     },
     {
@@ -4113,7 +5594,7 @@
                 }
               ]
             },
-            "text": "Three ducks, bills in the wet grass, hunting. Anything that crawls. Call them, and they'll follow you anywhere there's breakfast.",
+            "text": "Three ducks, bills in the wet grass, hunting. Anything that crawls. Up before you every morning, working the dew.",
             "do": [
               {
                 "focus": "ducks"
@@ -5423,7 +6904,7 @@
             "if": {
               "notFlag": "wood_knock"
             },
-            "text": "Your split pine, bark up on the rails, pale ends to the wind. Still wet inside. The old stack, a step away, is the one to ask."
+            "text": "Your split pine, bark up on the rails, pale ends to the wind. Still wet inside."
           },
           {
             "text": "Your split pine, bark up on the rails, pale ends to the wind. It smells like a forest drying."
@@ -5441,29 +6922,8 @@
                 }
               ]
             },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ]
+            "text": "You lift a split off your stack. Heavy, cold, wet in the hand. You set it back. It isn't yours to burn; it's next winter's.",
+            "tag": "r9depth"
           },
           {
             "text": "Leave it. It isn't yours to burn. It's next winter's."
@@ -5500,7 +6960,7 @@
                 }
               ]
             },
-            "text": "Two stacks side by side, yours pale, theirs gray. They keep quiet until they're knocked together. You'd need a piece of theirs in your hand."
+            "text": "Two stacks side by side, yours pale, theirs gray. Wood keeps quiet until it's struck."
           },
           {
             "text": "Nothing yet. Wood dries quietly."
@@ -5663,7 +7123,7 @@
                 }
               ]
             },
-            "text": "Your offering sits there. The crows are watching it from the cottonwood, and you. Walk away. Come back tomorrow."
+            "text": "Your offering sits there. The crows are watching it from the cottonwood, and you. Not one of them will come down while you stand here."
           },
           {
             "if": {
@@ -5734,7 +7194,7 @@
                 }
               ]
             },
-            "text": "On the stone, where the food was: a brass button with an anchor on it, polished by a beak. It's for you. Take it. That's how they know you got it.",
+            "text": "On the stone, where the food was: a brass button with an anchor on it, polished by a beak. The white-feathered crow watches your hand.",
             "do": [
               {
                 "unset": "crow_left"
@@ -5782,7 +7242,7 @@
                 }
               ]
             },
-            "text": "On the stone, where the food was: a blue glass bead, the blue of the sky right after rain. It's for you. Take it. That's how they know you got it.",
+            "text": "On the stone, where the food was: a blue glass bead, the blue of the sky right after rain. The white-feathered crow watches your hand.",
             "do": [
               {
                 "unset": "crow_left"
@@ -5810,7 +7270,7 @@
             "text": "The blue glass bead sits on the stone, waiting for your hand."
           },
           {
-            "text": "A flat stone at the foot of the crow post, swept clean. The white-feathered one watches you look at it. Leave it something to eat.",
+            "text": "A flat stone at the foot of the crow post, swept clean. The white-feathered one watches you look at it. Then it looks at your hands.",
             "do": [
               {
                 "focus": "crows"
@@ -6048,7 +7508,7 @@
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there.",
             "tag": "fixes3"
           },
           {
@@ -6056,7 +7516,7 @@
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come.",
+            "text": "Something's already there for them. The crows are watching you, not it.",
             "tag": "fixes3"
           },
           {
@@ -6093,7 +7553,7 @@
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there.",
             "tag": "fixes3"
           },
           {
@@ -6101,7 +7561,7 @@
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come.",
+            "text": "Something's already there for them. The crows are watching you, not it.",
             "tag": "fixes3"
           },
           {
@@ -6138,7 +7598,7 @@
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there.",
             "tag": "fixes3"
           },
           {
@@ -6146,7 +7606,7 @@
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come.",
+            "text": "Something's already there for them. The crows are watching you, not it.",
             "tag": "fixes3"
           },
           {
@@ -6183,7 +7643,7 @@
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it.",
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there.",
             "tag": "fixes3"
           },
           {
@@ -6191,7 +7651,7 @@
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come.",
+            "text": "Something's already there for them. The crows are watching you, not it.",
             "tag": "fixes3"
           },
           {
@@ -6228,154 +7688,154 @@
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "scraps",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "bread",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "bread",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "eggs",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "eggs",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "washed_eggs",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "washed_eggs",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "berries",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "berries",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "dried_berries",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "dried_berries",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "cheese",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "cheese",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "corn",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "corn",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "apples",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "apples",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "meat",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "meat",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "*",
             "if": {
               "flag": "crow_gift"
             },
-            "text": "Their gift is still on the stone. Take it first. That's how they know you got it."
+            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
           },
           {
             "with": "*",
             "if": {
               "flag": "crow_left"
             },
-            "text": "Something's already there for them. Walk away. Let them come."
+            "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
             "with": "scraps",
@@ -6659,7 +8119,102 @@
           },
           {
             "with": "*",
-            "text": "They want something to eat. Not that. Kitchen scraps would do, or a pinch of grain."
+            "text": "The crow looks at it, then at you, and doesn't come down. Not that."
+          },
+          {
+            "with": "berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You leave a share of the fruit on the flat stone. The white-feathered crow watches you go.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You leave a share of the fruit on the flat stone. The white-feathered crow watches you go.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You leave a share of the fruit on the flat stone. The white-feathered crow watches you go.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You leave a share of the fruit on the flat stone. The white-feathered crow watches you go.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "notFlag": "r9_shared"
+            },
+            "text": "You leave a share of the fruit on the flat stone. The white-feathered crow watches you go.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ],
+            "tag": "r9depth"
           }
         ],
         "take": [
@@ -7202,7 +8757,7 @@
             "text": "The bare patch, and her drawing in your head: stick, shadow, stone, sun at the top."
           },
           {
-            "text": "Pressed into the dirt under a pebble: a crayon drawing. A stick standing in the ground, its shadow a short gray line, a stone at the shadow's tip, and a sun at the very top of the sky, smiling. Under the ground, an arrow down to a small dark door. Along the bottom, in big letters: NOON.",
+            "text": "Pressed into the dirt under a pebble: a crayon drawing. A stick standing in the ground, its shadow a short gray line, a round gray stone at the shadow's tip with blue wavy lines scribbled under it, and a sun at the very top of the sky, smiling. Under the ground, an arrow down to a small dark door. Along the bottom, in big letters: NOON.",
             "do": [
               {
                 "set": "sunclock_seen"
@@ -7431,7 +8986,7 @@
           },
           {
             "with": "*",
-            "text": "The drawing has a stick and a stone. That's all."
+            "text": "Not that. In her drawing the stone is round and gray, with blue wavy lines under it."
           }
         ],
         "stay": [
@@ -8431,14 +9986,17 @@
       "to": "river",
       "label": "Down to the river",
       "hidden": {
-        "by": [
-          "headgate",
-          "pond",
-          "ditchbank"
-        ],
+        "by": [],
         "text": "Follow the ditch and you hear it first: a river.",
         "if": {
-          "flag": "th5"
+          "any": [
+            {
+              "flag": "r9_followed"
+            },
+            {
+              "seen": "river"
+            }
+          ]
         }
       },
       "show": {

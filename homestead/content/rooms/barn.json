@@ -766,6 +766,69 @@
                 {
                   "all": [
                     {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "flag": "__never"
                     },
                     {
@@ -929,6 +992,69 @@
             "tag": "r9verbs"
           },
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r9depth"
+          },
+          {
             "with": "bucket",
             "if": {
               "all": [
@@ -1027,6 +1153,69 @@
               }
             ],
             "tag": "r9verbs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r9depth"
           },
           {
             "if": {
@@ -1346,6 +1535,43 @@
                 {
                   "all": [
                     {
+                      "has": "pail"
+                    },
+                    {
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "milkWatched"
+                },
+                {
+                  "notFlag": "r9_letdown"
+                }
+              ]
+            },
+            "text": "You close the top between thumb and finger and squeeze down, the way he did. A thin dribble, and then nothing. The udder is tight and high, holding on to everything.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "flag": "__never"
                     },
                     {
@@ -1590,7 +1816,7 @@
                 }
               ]
             },
-            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Somebody in this barn knows how this is done, and it isn't you. The buckling, for one.",
+            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Her udder is tight and hard under your hands, holding everything up high.",
             "do": []
           },
           {
@@ -1751,6 +1977,44 @@
         ],
         "use": [
           {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "has": "pail"
+                    },
+                    {
+                      "not": {
+                        "marked": "milkedAt"
+                      }
+                    },
+                    {
+                      "notFlag": "goatsOut"
+                    },
+                    {
+                      "notFlag": "milkLearned"
+                    },
+                    {
+                      "not": {
+                        "act": 4
+                      }
+                    }
+                  ]
+                },
+                {
+                  "flag": "milkWatched"
+                },
+                {
+                  "notFlag": "r9_letdown"
+                }
+              ]
+            },
+            "text": "You close the top between thumb and finger and squeeze down, the way he did. A thin dribble, and then nothing. The udder is tight and high, holding on to everything.",
+            "tag": "r9depth"
+          },
+          {
             "tag": "mind",
             "if": {
               "all": [
@@ -1838,7 +2102,7 @@
                 }
               ]
             },
-            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Somebody in this barn knows how this is done, and it isn't you. The buckling, for one.",
+            "text": "Pull, and nothing. Juniper looks back at you, patient for now. Her udder is tight and hard under your hands, holding everything up high.",
             "do": [],
             "with": "pail"
           },
@@ -2240,6 +2504,69 @@
         ],
         "soften": [
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r9depth"
+          },
+          {
             "text": "Polished pale where a hundred necks rested and a hundred hands worked. Nothing about it is harsh.",
             "tag": "r8grip"
           }
@@ -2255,6 +2582,71 @@
             "text": "The stanchion creaks as Juniper shifts on it. Under that, the hiss of milk into the pail, if she's on it, or the hush if she isn't.",
             "tag": "r8grip"
           }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "has": "pail"
+                        },
+                        {
+                          "not": {
+                            "marked": "milkedAt"
+                          }
+                        },
+                        {
+                          "notFlag": "goatsOut"
+                        },
+                        {
+                          "notFlag": "milkLearned"
+                        },
+                        {
+                          "not": {
+                            "act": 4
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "milkWatched"
+                    },
+                    {
+                      "notFlag": "r9_letdown"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You bump her udder with the back of your hand, twice, short and firm, the way he does. Juniper shifts her weight and sighs. Under your palm the udder goes from hard to heavy and warm: the milk coming down.",
+            "do": [
+              {
+                "set": "r9_letdown"
+              }
+            ],
+            "tag": "r9depth"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "milkTried"
+                },
+                {
+                  "notFlag": "milkWatched"
+                },
+                {
+                  "notFlag": "milkLearned"
+                }
+              ]
+            },
+            "text": "Juniper sidesteps your hand and looks back at you as if you'd done it wrong.",
+            "tag": "r9depth"
+          }
         ]
       },
       "_verbs_mind": [
@@ -2264,6 +2656,9 @@
         "soften",
         "release",
         "listen"
+      ],
+      "_verbs_r9depth": [
+        "take"
       ]
     },
     {
@@ -3154,7 +3549,7 @@
                 }
               ]
             },
-            "text": "Bramble's buckling noses in under her and nurses. Watch: he bumps the udder, closes his mouth around the top of the teat, and swallows. He never pulls. The milk just comes.",
+            "text": "Bramble's buckling noses in under her. Watch: he bumps the udder, hard, twice, and waits. Then he closes his mouth around the top of the teat and swallows. He never pulls. The milk just comes.",
             "do": [
               {
                 "set": "milkWatched"
@@ -3857,6 +4252,208 @@
         "listen": "You leave it. It looks like it's where it belongs."
       },
       "tag": "story"
+    },
+    {
+      "id": "r9_graincan",
+      "name": "Grain Can",
+      "rect": [
+        720,
+        650,
+        90,
+        120
+      ],
+      "if": {
+        "act": 1
+      },
+      "art": [
+        {
+          "rect": [
+            730,
+            680,
+            70,
+            85
+          ],
+          "fill": "#7d7f80"
+        },
+        {
+          "rect": [
+            726,
+            672,
+            78,
+            12
+          ],
+          "fill": "#5b5d5e"
+        }
+      ],
+      "actions": {
+        "look": "A dented grain can by the stand, the lid tied on with string. The goats know its voice better than yours.",
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bram"
+                },
+                {
+                  "notFlag": "r9_bramDone"
+                }
+              ]
+            },
+            "text": "You rattle the grain can in the barn doorway. Far off in the garden, a head comes up. A minute later Bramble trots in, all innocence, as if it had been her idea. You shut her in and walk the fence till you find the sag, and prop it.",
+            "do": [
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "skill": "goats"
+              },
+              {
+                "ripple": {
+                  "text": "Bramble came home to the grain can.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          },
+          {
+            "text": "It rattles. In the pen, two heads come up, hopeful."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bram"
+                },
+                {
+                  "notFlag": "r9_bramDone"
+                }
+              ]
+            },
+            "text": "You rattle the grain can in the barn doorway. Far off in the garden, a head comes up. A minute later Bramble trots in, all innocence, as if it had been her idea. You shut her in and walk the fence till you find the sag, and prop it.",
+            "do": [
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "skill": "goats"
+              },
+              {
+                "ripple": {
+                  "text": "Bramble came home to the grain can.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          },
+          {
+            "text": "It rattles. In the pen, two heads come up, hopeful."
+          },
+          {
+            "with": "*",
+            "text": "Not that. The can is what they listen for."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bram"
+                },
+                {
+                  "notFlag": "r9_bramDone"
+                }
+              ]
+            },
+            "text": "You rattle the grain can in the barn doorway. Far off in the garden, a head comes up. A minute later Bramble trots in, all innocence, as if it had been her idea. You shut her in and walk the fence till you find the sag, and prop it.",
+            "do": [
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "skill": "goats"
+              },
+              {
+                "ripple": {
+                  "text": "Bramble came home to the grain can.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          },
+          {
+            "text": "It rattles. In the pen, two heads come up, hopeful."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bram"
+                },
+                {
+                  "notFlag": "r9_bramDone"
+                }
+              ]
+            },
+            "text": "You rattle the grain can in the barn doorway. Far off in the garden, a head comes up. A minute later Bramble trots in, all innocence, as if it had been her idea. You shut her in and walk the fence till you find the sag, and prop it.",
+            "do": [
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "skill": "goats"
+              },
+              {
+                "ripple": {
+                  "text": "Bramble came home to the grain can.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          },
+          {
+            "text": "It rattles. In the pen, two heads come up, hopeful."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_bram"
+                },
+                {
+                  "notFlag": "r9_bramDone"
+                }
+              ]
+            },
+            "text": "You rattle the grain can in the barn doorway. Far off in the garden, a head comes up. A minute later Bramble trots in, all innocence, as if it had been her idea. You shut her in and walk the fence till you find the sag, and prop it.",
+            "do": [
+              {
+                "set": "r9_bramDone"
+              },
+              {
+                "skill": "goats"
+              },
+              {
+                "ripple": {
+                  "text": "Bramble came home to the grain can.",
+                  "thread": "goats"
+                }
+              }
+            ]
+          },
+          {
+            "text": "It rattles. In the pen, two heads come up, hopeful."
+          }
+        ],
+        "listen": "You tip it. A dry hiss of grain. Somewhere a goat stops what she's doing."
+      },
+      "tag": "r9depth"
     }
   ],
   "onLeave": [

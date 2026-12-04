@@ -2674,7 +2674,10 @@
             "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               },
               {
                 "grasp": "take"
@@ -2698,7 +2701,10 @@
             "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               },
               {
                 "grasp": "take"
@@ -2712,7 +2718,10 @@
             "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               },
               {
                 "grasp": "take"
@@ -2726,7 +2735,10 @@
             "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               },
               {
                 "grasp": "take"
@@ -2740,7 +2752,10 @@
             "text": "You pull the string. The kite jerks, the branch holds, and somewhere up there a rib cracks. You stop before the paper tears. Pulling only winds the tail tighter.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               },
               {
                 "grasp": "take"
@@ -2751,10 +2766,13 @@
         ],
         "stay": [
           {
-            "text": "You wait for the wind to do it. The wind comes; the tail only tightens on the branch. Waiting with the string still tied off is still holding on.",
+            "text": "You take the string in your hand and wait for the wind to do it. The wind comes; the tail only tightens on the branch. Waiting with the string still tied off is still holding on.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               }
             ],
             "tag": "r9verbs"
@@ -2773,16 +2791,31 @@
         ],
         "soften": [
           {
-            "text": "You stop seeing a snag. You see a kite doing what kites do: leaning into the wind, as hard as it can, with nothing to go on but the string.",
+            "text": "You lay the string across your palm, loosely. You stop seeing a snag. You see a kite doing what kites do: leaning into the wind, as hard as it can, with nothing to go on but the string. It hums against your hand.",
             "do": [
               {
-                "set": "r9_kiteSeen"
+                "set": [
+                  "r9_kiteSeen",
+                  "r9_kiteHeld"
+                ]
               }
             ],
             "tag": "r9verbs"
           }
         ],
         "release": [
+          {
+            "if": {
+              "notFlag": "r9_kiteHeld"
+            },
+            "text": "There's nothing in your hand to let go of. The string runs down out of the branches to the low limb, tied off, a long way from you.",
+            "do": [
+              {
+                "set": "r9_kiteSeen"
+              }
+            ],
+            "tag": "r9verbs"
+          },
           {
             "text": "You untie the string from the low limb, knot by knot, and open your hand. For a breath nothing happens. Then the wind takes the slack, the kite lifts, and the tail unwinds itself from the branch, once, twice, three times, as easily as it went on. It goes up. It doesn't come down. The string runs out through your fingers, and you let it.",
             "do": [

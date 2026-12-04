@@ -2102,6 +2102,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "pz": "radio"
+                },
+                {
+                  "notFlag": "radio_gotWire"
+                }
+              ]
+            },
+            "text": "The plug, coiled neat on the floor. A long cord, longer than the room, the rubber gone stiff. There's a lot of copper in a cord this long.",
+            "tag": "r9depth"
+          },
+          {
+            "if": {
               "notFlag": "sawPlug"
             },
             "text": "The plug, on the floor. Not yanked out: the cord is coiled once around it, neatly, the way you'd set something down to come back to.",

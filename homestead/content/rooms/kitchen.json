@@ -2040,7 +2040,7 @@
                 }
               ]
             },
-            "text": "Fuel, and no flame to put to it. Up by the pipe, a little fire would have to come from somewhere.",
+            "text": "Fuel, and no flame to put to it. Cold air slides down the empty pipe onto your hands.",
             "tag": "r9time"
           },
           {
@@ -2472,7 +2472,7 @@
                 }
               ]
             },
-            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull. Something quick and bright, up by the pipe?",
+            "text": "There's already a sullen fire in there, choking on its own smoke. It rolls out of the firebox door instead of up the pipe, as if the air in the chimney were lying on it, cold and heavy.",
             "tag": "r9time"
           },
           {
@@ -2640,7 +2640,7 @@
                 }
               ]
             },
-            "text": "There's already a sullen fire in there, choking on its own smoke. More fire won't make the flue pull. Something quick and bright, up by the pipe?",
+            "text": "There's already a sullen fire in there, choking on its own smoke. It rolls out of the firebox door instead of up the pipe, as if the air in the chimney were lying on it, cold and heavy.",
             "tag": "r9time"
           },
           {
@@ -3505,7 +3505,7 @@
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold, and a cold flue won't pull. Something quick and bright, up by the pipe, might wake it.",
+            "text": "More fuel, more smoke. It rolls out of the firebox door instead of up the pipe, as if the air in the chimney were lying on it, cold and heavy.",
             "tag": "chains_a"
           },
           {
@@ -3527,7 +3527,7 @@
                 }
               ]
             },
-            "text": "More fuel, more smoke. The flue is cold, and a cold flue won't pull. Something quick and bright, up by the pipe, might wake it.",
+            "text": "More fuel, more smoke. It rolls out of the firebox door instead of up the pipe, as if the air in the chimney were lying on it, cold and heavy.",
             "tag": "chains_a"
           },
           {
@@ -3632,7 +3632,7 @@
             "if": {
               "notFlag": "stoveLit"
             },
-            "text": "The iron is cold to the wrist. Nothing in the firebox but old ash."
+            "text": "Cold iron. The ash in the firebox is old and gray as dust: nothing has burned in here for a long while."
           },
           {
             "with": "corn",
@@ -5984,7 +5984,7 @@
             "text": "The pump drips into the stone sink. Cistern water."
           },
           {
-            "text": "A stone sink and a red cast-iron pitcher pump. The handle swings dry and loose."
+            "text": "A stone sink and a red cast-iron pitcher pump. The handle swings dry and loose. On a nail beside it hangs a dented tin cup, its inside ringed with old water lines, as if someone always kept it full."
           }
         ],
         "use": [
@@ -5992,7 +5992,7 @@
             "if": {
               "notFlag": "pumpPrimed"
             },
-            "text": "Air. It needs priming: a little water down the top. There's water in the kettle on the stove.",
+            "text": "Air. The handle wheezes and gasps, dry all the way down.",
             "tag": "fixes3"
           },
           {
@@ -6141,13 +6141,13 @@
           },
           {
             "with": "*",
-            "text": "Nothing. It needs priming: a little water down the top."
+            "text": "Nothing. The handle wheezes, dry."
           },
           {
             "if": {
               "notFlag": "pumpPrimed"
             },
-            "text": "Air. It needs priming: a little water down the top."
+            "text": "Air. The handle wheezes and gasps, dry all the way down."
           },
           {
             "if": {
@@ -8139,7 +8139,7 @@
                 }
               ]
             },
-            "text": "A brown wheel of spokes on the white half. Too fine for eyes. Something for looking closer: the loupe, in the little drawer under the window in the herb cabinet."
+            "text": "A brown wheel of spokes on the white half. Too fine for eyes. Whoever pressed the flowers in the herb cabinet worked this small."
           },
           {
             "if": {
@@ -8319,7 +8319,12 @@
             ]
           },
           {
-            "text": "You lift the ring. The padlock holds."
+            "text": "You heave on the ring. The padlock holds. Brass keeps its promises."
+          }
+        ],
+        "take": [
+          {
+            "text": "You heave on the ring. The padlock holds. Brass keeps its promises."
           }
         ],
         "ask": [

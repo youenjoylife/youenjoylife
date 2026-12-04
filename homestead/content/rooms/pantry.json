@@ -3342,22 +3342,10 @@
             "tag": "r9verbs"
           },
           {
-            "text": "You let go of wanting what's in it. Then it's easy: you don't reach in at all. You tip the crock on its side, and the roll of paper slides out across the shelf to you on its own.",
+            "text": "There's nothing in your hand to open. The roll of paper sits at the bottom of the crock, out of reach, and the neck is as narrow as a wrist.",
             "do": [
               {
-                "set": "r9_crockDone"
-              },
-              {
-                "letgo": [
-                  "take",
-                  "crock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "skill": "y_r9crock"
+                "set": "r9_crockSeen"
               }
             ],
             "tag": "r9verbs"

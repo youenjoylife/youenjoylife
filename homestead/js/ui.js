@@ -854,14 +854,14 @@ function renderOverlay() {
     if (e.won && !G.S.flags.wonOnce) { G.S.flags.wonOnce = true; }
     archiveYear(end.title, o.ending || (e.won ? 'win' : 'lose'));
     if (end.white) {
-      const lines = end.text.slice(); if (end.holo && G.S.flags.crossedOnce) lines.splice(1, 0, "You've stood at this edge once before. This time, nobody asks you to go back.");
+      const lines = typeof expandSlots === 'function' ? expandSlots(end.text) : end.text.slice(); if (end.holo && G.S.flags.crossedOnce) lines.splice(1, 0, "You've stood at this edge once before. This time, nobody asks you to go back.");
       (end.more || []).filter((m) => test(m.if)).forEach((m) => lines.splice(Math.max(1, lines.length - 1), 0, m.text)); // what you tended comes with you
       { const yi = lines.findIndex((l) => /And one you know\. Yours\./.test(l)); const own = typeof ownLast === 'function' ? ownLast() : ''; if (yi >= 0 && own) lines.splice(yi + 1, 0, `<span class="pencil">“${ownEsc(own)}”</span>`); } // r11: one of the lines you wrote, in your own hand
       // white light, and no answers
       ov.innerHTML = `<div class="whiteout${end.holo ? ' holo' : ''}" role="dialog" aria-label="The end">${end.holo ? `<div class="holo-field" aria-hidden="true">${($('#paintimg') || {}).src ? `<img class="holo-a" src="${$('#paintimg').src}" alt=""><img class="holo-b" src="${$('#paintimg').src}" alt="">` : ''}<div class="holo-glow"></div></div>` : ''}${lines.map((p, i) => `<p style="--d:${2 + i * 4.2}s">${fill(p)}</p>`).join('')}<p class="w-end" style="--d:${3 + lines.length * 4.2 + 2}s">The end.</p><button class="w-again" id="b-new" style="--d:${3 + lines.length * 4.2 + 6}s">Start again at the gate</button></div>`;
       return;
     }
-    ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${end.text.map((p) => `<p>${fill(p)}</p>`).join('')}
+    ov.innerHTML = `<div class="sheet end"><div class="sheet-art">${paint(end.art || c.introArt || [], 1536, 640, 'wce')}</div><h2>${esc(end.title)}</h2>${(typeof expandSlots === 'function' ? expandSlots(end.text) : end.text).map((p) => `<p>${fill(p)}</p>`).join('')}
       ${end.final ? `<p class="final-line">${end.final}</p>` : ''}
       ${o.ending ? '' : '<h3>Winter stores</h3>'}<ul class="checks"${o.ending ? ' hidden' : ''}>${e.checks.map((x) => `<li class="${x.ok ? 'ok' : ''}">${x.ok ? '✓' : '○'} ${esc(x.label)}</li>`).join('')}</ul>
       ${(c.epilogue || []).filter((x) => test(x.if)).length ? `<h3>What became of everyone</h3>${c.epilogue.filter((x) => test(x.if)).map((x) => `<p>${fill(x.text)}</p>`).join('')}` : ''}

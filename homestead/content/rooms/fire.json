@@ -841,6 +841,42 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "echo_fire"
                 },
                 {
@@ -1376,25 +1412,101 @@
           },
           {
             "if": {
-              "act": 3
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    0
+                  ]
+                }
+              ]
             },
-            "text": "You sit, and stay. The sun goes; the stars come. {Friend} feeds the fire in silence. Your legs ache, then stop. In the darkest hour the fire sinks to a red eye, and something answers: a presence across the circle, attentive and warm, the way a field is attentive. It stays until the sky grays.",
+            "text": "You sit as the sun goes. The fire talks to itself; the stars come one at a time. {Friend} settles beside you without a word. Out past the ring the dark is very large and very quiet, as if it's leaning in to hear something.",
             "do": [
               {
-                "set": "nightVigil"
-              },
-              {
-                "evo": 8
-              },
-              {
-                "meter": {
-                  "spirit": 3
-                }
-              },
-              {
-                "clock": 1
+                "inc": "r12_vig"
               }
-            ]
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You sit on. The fire sinks lower. The dark past the ring is listening for something, and it isn't you talking.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You stay. The fire is a red eye now, and you notice you're holding it up with your attention, keeping it lit by wanting it.",
+            "tag": "r12arc"
           },
           {
             "text": "A long while by the fire. Something in you isn't ready to stay all night.",
@@ -1407,15 +1519,157 @@
             ]
           }
         ],
-        "listen": {
-          "text": "Pops, sighs, hissing sap. Almost a language.",
-          "do": [
-            {
-              "evo": 1
-            }
-          ]
-        },
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You listen past the fire. In the darkest hour, between one pop of sap and the next, something across the circle is listening back: attentive and warm, the way a field is attentive. The fire sinks to a red eye. Your hand is already reaching for a stick.",
+            "do": [
+              {
+                "inc": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "It's still there across the ring, listening back. The fire is very low. Your hand keeps drifting toward the woodpile.",
+            "tag": "r12arc"
+          },
+          {
+            "text": "Pops, sighs, hissing sap. Almost a language.",
+            "do": [
+              {
+                "evo": 1
+              }
+            ]
+          }
+        ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "with": "*",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          },
           {
             "if": {
               "all": [
@@ -2038,11 +2292,123 @@
         ],
         "release": [
           {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You let the fire go. You don't feed it. You watch it sink to a red eye, then a glow, then nearly nothing, and the dark comes all the way in to the ring and sits down beside you, and is not dark. It stays until the sky grays: a presence, attentive and warm, the way a field is attentive.",
+            "do": [
+              {
+                "set": "nightVigil"
+              },
+              {
+                "evo": 8
+              },
+              {
+                "meter": {
+                  "spirit": 3
+                }
+              },
+              {
+                "clock": 1
+              },
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Let go of what? Nothing has come out of the dark yet. You're still waiting for it, and the waiting is loud.",
+            "tag": "r12arc"
+          },
+          {
             "text": "You let go of making a fire happen. You sit by the cold ring as if it were lit. After a while the evening feels warm anyway.",
             "tag": "r8grip"
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the dark what it wants. It doesn't want anything. It's listening.",
+            "tag": "r12arc"
+          },
           {
             "if": {
               "all": [
@@ -2098,6 +2464,42 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "echo_fire"
                 },
                 {
@@ -2136,6 +2538,82 @@
             "text": "You have a tinder bundle already. The thistle nest can stay where it is, for whoever needs it next.",
             "tag": "r11breaks"
           }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "flag": "fireMade"
+                    },
+                    {
+                      "notFlag": "ringKilled"
+                    },
+                    {
+                      "notFlag": "nightVigil"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r12_vig",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You lay a stick on. The fire flares up bright and pushes the dark back to the trees, and whatever was across the circle goes with it, like a held breath let out. It's only night now, and a good fire, and nothing else. The ring wants a fire that's let be.",
+            "do": [
+              {
+                "reset": "r12_vig"
+              }
+            ],
+            "tag": "r12arc"
+          }
         ]
       },
       "_verbs_r8grip": [
@@ -2147,6 +2625,10 @@
       ],
       "_verbs_r11breaks": [
         "take"
+      ],
+      "_verbs_r12arc": [
+        "open",
+        "close"
       ]
     },
     {
@@ -3093,5 +3575,23 @@
       160,
       120
     ]
+  ],
+  "onLeave": [
+    {
+      "tag": "r12arc",
+      "if": {
+        "count": [
+          "r12_vig",
+          ">",
+          0
+        ]
+      },
+      "text": "Behind you the fire goes on talking to nobody, and the night closes over the ring without you.",
+      "do": [
+        {
+          "reset": "r12_vig"
+        }
+      ]
+    }
   ]
 }

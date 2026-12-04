@@ -1378,7 +1378,171 @@
             "text": "You've already noticed."
           },
           {
-            "text": "You sit and stay. You think about winter, the cellar, whether there's enough. Then you stop. Nothing is wrong. Nothing has been, under the worrying. You breathe. {Friend} breathes. The roots breathe. You stop trying to survive, and notice you are fine.",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You sit in the worn place, where they sat. At once your mind starts counting: jars on the shelves, rows of wood, days to the frost, what's missing. {slot:stakes_floor} The counting is loud in here, louder than anything.",
+            "do": [
+              {
+                "inc": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You sit longer. The counting gets louder, not quieter: sitting still isn't the same as being still. Under it, very faint, something in the room is breathing that isn't you.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You sit on with them. Your own breath is still the fast one.",
+            "tag": "r12arc"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">=",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You try to let the counting go. It clings, the way a thought does when you push it. It isn't the counting that has to go. It's the hurry in your breath.",
+            "tag": "r12arc"
+          },
+          {
+            "text": "You set down something you didn't know you carried: the idea that you had to earn being here. The room brightens.",
+            "do": [
+              {
+                "evo": 2
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You listen under the counting. Roots ticking in the walls. And breathing: slow, three breaths, a tall one, a round one, a small quick one, all around you in the dark, the way people breathe when they've sat somewhere a long time. Your own breath is the fast one. The counting goes on, but smaller, like a radio in another room.",
+            "do": [
+              {
+                "inc": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Three breaths, slow, and yours, fast.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You stand and listen. Only your own breath, too loud. The worn place is for sitting.",
+            "tag": "r12arc"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You let your breath go slow, and slower, until it falls in with theirs, and then you can't tell which of the four is yours. The counting stops, not because you stopped it: there's nothing for it to count. Nothing is wrong. Nothing has been, under the worrying. You stop trying to survive, and notice you are fine.",
             "do": [
               {
                 "set": "noticedFine"
@@ -1390,19 +1554,191 @@
                 "meter": {
                   "spirit": 3
                 }
+              },
+              {
+                "reset": "r12_floor"
               }
-            ]
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You soften around the counting, and it only gets more comfortable. Something else in the room is breathing.",
+            "tag": "r12arc"
           }
         ],
-        "release": {
-          "text": "You set down something you didn't know you carried: the idea that you had to earn being here. The room brightens.",
-          "do": [
-            {
-              "evo": 2
-            }
-          ]
-        }
-      }
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "with": "*",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "noticedFine"
+                },
+                {
+                  "count": [
+                    "r12_floor",
+                    ">",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Your hands want a job: sweep it, check the shelves, fix something. The floor is worn smooth by people sitting, not working. You've lost the thread of whatever was happening.",
+            "do": [
+              {
+                "reset": "r12_floor"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ]
+      },
+      "_verbs_r12arc": [
+        "listen",
+        "soften",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
     },
     {
       "id": "r11_bare",
@@ -3085,5 +3421,23 @@
     },
     "Every inch of wall is somebody's voice.",
     "Warm as bread, and lit by nothing you can find."
+  ],
+  "onLeave": [
+    {
+      "tag": "r12arc",
+      "if": {
+        "count": [
+          "r12_floor",
+          ">",
+          0
+        ]
+      },
+      "text": "The worn place stays worn, waiting, the way it waited for them.",
+      "do": [
+        {
+          "reset": "r12_floor"
+        }
+      ]
+    }
   ]
 }

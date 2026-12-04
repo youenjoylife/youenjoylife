@@ -4052,6 +4052,312 @@
         "listen": "The whole pile is breathing light. It always was."
       },
       "tag": "story"
+    },
+    {
+      "id": "r12_wheel",
+      "name": "The Last Forkful",
+      "rect": [
+        600,
+        330,
+        200,
+        90
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r12_loopCue"
+          },
+          {
+            "notFlag": "loopClosed"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "The last forkful you turned, steaming on top of the hot bay. A curl of carrot peel from your own supper. A tuft of Juniper's hair. A pig's bristle. A bean husk from the garden. Everything you've handled this summer, in one forkful."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">=",
+                1
+              ]
+            },
+            "text": "The same sound, going round the yard. You've heard it. Now it wants watching.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                0
+              ]
+            },
+            "text": "You listen. The pile hums, low. Under the hum, from the barn, Juniper chewing; from the pen, Fig grunting at the trough; from the kitchen, the pot lid ticking. One sound, going round the yard, passing through each place on its way to the next.",
+            "do": [
+              {
+                "inc": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                1
+              ]
+            },
+            "text": "You sit on the sunny bench and stay, and watch one thing go all the way round. Whey to the pigs. The pigs' bedding to the pile. The pile to the beds. The beds to the kitchen. The scraps to the pail. It takes all afternoon, and nobody carries it but you, and you hardly notice carrying it. You're still keeping score, though: so much in, so much out.",
+            "do": [
+              {
+                "inc": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                2
+              ]
+            },
+            "text": "You sit on. It goes round again. Your mind goes on keeping its tally: so much in, so much out, as if the wheel owed you.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                0
+              ]
+            },
+            "text": "You sit on the bench. The yard is busy without you: hens, flies, steam. You don't know what you're watching for. Under the pile's hum there's something you haven't listened to yet.",
+            "tag": "r12arc"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                2
+              ]
+            },
+            "text": "You stop counting what you've put in and what you've got out. Your shoulders come down. The pile breathes, and you breathe, and the wheel goes round with you on it instead of pushing it.",
+            "do": [
+              {
+                "set": "r12_loopSeen"
+              },
+              {
+                "reset": "r12_loop"
+              },
+              {
+                "evo": 2
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "<",
+                2
+              ]
+            },
+            "text": "You let your shoulders drop. Pleasant, but nothing comes clear. You haven't seen it go round yet.",
+            "tag": "r12arc"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "==",
+                2
+              ]
+            },
+            "text": "You try to let it go, and there's nothing to let go of: it isn't yours. Only the tally is, the one you've kept all summer without meaning to. That wants loosening, not dropping.",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                "<",
+                2
+              ]
+            },
+            "text": "You let go of it, whatever it is. It doesn't go anywhere. You haven't seen it whole yet.",
+            "tag": "r12arc"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask the pile what it wants. It wants nothing. It's busy.",
+            "tag": "r12arc"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "tag": "r12arc"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "with": "*",
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "with": "*",
+            "tag": "r12arc"
+          },
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "tag": "r12arc"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "tag": "r12arc"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "tag": "r12arc"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "count": [
+                "r12_loop",
+                ">",
+                0
+              ]
+            },
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one. Whatever you were watching has gone back to being chores.",
+            "do": [
+              {
+                "reset": "r12_loop"
+              }
+            ],
+            "tag": "r12arc"
+          },
+          {
+            "text": "You reach for the fork to turn it again. It's turned. It's hot. There's nothing to add and nothing to fix. Your hands keep wanting a job here, and the yard keeps not needing one.",
+            "tag": "r12arc"
+          }
+        ]
+      },
+      "tag": "r12arc",
+      "_verbs_r12arc": [
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "ask",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
     }
   ],
   "exits": [
@@ -4159,5 +4465,23 @@
   "earlyExits": [
     "land",
     "garden"
+  ],
+  "onLeave": [
+    {
+      "tag": "r12arc",
+      "if": {
+        "count": [
+          "r12_loop",
+          ">",
+          0
+        ]
+      },
+      "text": "Behind you the pile goes on turning, without anyone watching.",
+      "do": [
+        {
+          "reset": "r12_loop"
+        }
+      ]
+    }
   ]
 }

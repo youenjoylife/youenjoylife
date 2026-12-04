@@ -2107,7 +2107,7 @@
           }
         ]
       },
-      "text": "You dream of a child on the hill, drawing you in crayon. In the morning there's crayon dust on the sill. Bigu sits in it.",
+      "text": "You wake before dawn to rain on the roof, steady and soft. Outside, the sky is clear to the last star. The yard is dry. The path is dry. Only the garden is wet: every bed dark to its edges, and nothing else, as if someone had walked the rows with a can while you slept.",
       "do": [
         {
           "evo": 1
@@ -2120,43 +2120,14 @@
       "if": {
         "all": [
           {
-            "all": [
-              {
-                "flag": "bedsAmended"
-              },
-              {
-                "any": [
-                  {
-                    "flag": "tomatoesPicked"
-                  },
-                  {
-                    "flag": "dugPotatoes"
-                  },
-                  {
-                    "flag": "gotCabbage"
-                  },
-                  {
-                    "flag": "squashIn"
-                  }
-                ]
-              },
-              {
-                "flag": "pigsFed"
-              },
-              {
-                "flag": "pigManureIn"
-              },
-              {
-                "skill": "milking"
-              }
-            ]
+            "flag": "r12_loopSeen"
           },
           {
             "notFlag": "loopClosed"
           }
         ]
       },
-      "text": "<span class=\"phase\">The loop closes.</span> Goat to compost to garden to kitchen to pigs and back: every output is someone's input. It turns like a slow wheel, and the homestead seems to know you.",
+      "text": "<span class=\"phase\">The loop closes.</span> Goat to compost to garden to kitchen to pigs and back: every output is someone's input. It turns like a slow wheel, and you are one of its spokes, and the homestead seems to know you.",
       "do": [
         {
           "set": "loopClosed"
@@ -2291,7 +2262,7 @@
           }
         ]
       },
-      "text": "",
+      "text": "<span class=\"phase\">Their path.</span> Coming home at dusk you find your feet on a path you never wore: an older line through the grass round the pond, too faint to see by day. Theirs. Your feet knew it. You only noticed halfway, and kept going.",
       "do": [
         {
           "act": 4
@@ -2319,7 +2290,7 @@
       "if": {
         "act": 4
       },
-      "text": "Along the ditch you have the feeling someone is keeping pace with you on the far bank, like heat over a road. When you turn, there's only the water, and {friend} smiling strangely.",
+      "text": "Along the ditch someone keeps pace with you on the far bank, like heat over a road. You raise a hand, the way the figure did in the north field in spring. On the far bank a hand comes up at the same moment, the same way, and you can't tell any more which of you started it. Then there's only the water, and {friend} looking from you to the bank and back.",
       "do": [
         {
           "evo": 1
@@ -6661,7 +6632,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Tucked in the starter jar's lid, a note in a hand you know. Yours, from last year: <b>THE STARTER RISES WHILE YOU'RE NOT WATCHING. GO SEE THE GOATS.</b>",
+      "text": "<span class=\"found\">✦</span> Tucked in the starter jar's lid, a note in a hand you know. Yours, from last year: <b>THE STARTER RISES WHILE YOU'RE NOT WATCHING. I NEVER ONCE CAUGHT IT AT IT.</b>",
       "do": [
         {
           "set": "st_y2a"
@@ -6685,7 +6656,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Folded into the stanchion's pin, a note in a hand you know. Yours, from last year: <b>DON'T PULL HER UP. ASK. THEN GO SIT BY THE PILE.</b>",
+      "text": "<span class=\"found\">✦</span> Folded into the stanchion's pin, a note in a hand you know. Yours, from last year: <b>SHE WOULDN'T STEP UP FOR MY HANDS. SHE STEPPED UP FOR A QUESTION.</b>",
       "do": [
         {
           "set": "st_y2b"
@@ -6709,7 +6680,7 @@
           }
         ]
       },
-      "text": "<span class=\"found\">✦</span> Under the fork's handle, a note in a hand you know. Yours, from last year: <b>IT MAKES ITSELF. WALK DOWN TO THE WATER AND SAY NOTHING.</b>",
+      "text": "<span class=\"found\">✦</span> Under the fork's handle, a note in a hand you know. Yours, from last year: <b>IT MAKES ITSELF. I STOOD OVER IT ALL SUMMER ANYWAY, AFRAID IT WOULDN'T, UNTIL THE DAY I WENT DOWN TO THE WATER INSTEAD.</b>",
       "do": [
         {
           "set": "st_y2c"
@@ -8400,6 +8371,183 @@
         }
       ],
       "tag": "r12opening"
+    },
+    {
+      "id": "r12_frogs",
+      "room": "land",
+      "strange": true,
+      "if": {
+        "all": [
+          {
+            "actIs": [
+              3
+            ]
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "text": "Crossing the land at dusk, you catch yourself humming three notes you've hummed all week without noticing. At the pond the frogs stop, all at once, the way a room goes quiet. Then every one of them gives it back to you: your three notes, your wrong one in the middle, twice. You don't hum again on the way in. You're not sure what else is listening.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_sun",
+      "room": "garden",
+      "strange": true,
+      "if": {
+        "all": [
+          {
+            "actIs": [
+              3
+            ]
+          },
+          {
+            "flag": "hailDone"
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "text": "Standing in the beds after the storm you say it out loud, to nobody: one more week of sun, that's all they need. The next morning is so clear the peaks look close enough to touch. And the next. And the next. Seven of them, to the day, and then a soft rain at night. You don't ask the sky for anything else. It seemed to have heard.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_salt",
+      "room": "kitchen",
+      "strange": true,
+      "if": {
+        "act": 4
+      },
+      "text": "Your hand goes to a little shelf left of the stove for the salt before you've thought about it. There's no shelf. There are two nail holes in the earth wall, and a pale square where the smoke never reached. You never saw it there. Your hand did.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_loft",
+      "room": "barn",
+      "strange": true,
+      "if": {
+        "act": 4
+      },
+      "text": "A child laughs up in the loft, and you hear yourself say \"Careful on the ladder\" before you've thought it. The loft is empty. Hay dust turns in the light. Bigu looks up at the loft, then at you, as if you'd both heard the same thing.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_chalk",
+      "room": "dairy",
+      "strange": true,
+      "if": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "flag": "r11_ownLine"
+          }
+        ]
+      },
+      "text": "On the slate by the cooler, in chalk gone soft with years of damp, in careful capitals that aren't yours: <span class=\"pencil\">\"{own}\"</span> The words you wrote in pencil in his margin, a few weeks ago. The chalk is older than that. It's older than the last winter anyone spent here.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_face",
+      "room": "land",
+      "strange": true,
+      "if": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "seen": "river"
+          }
+        ]
+      },
+      "text": "Bent over the cistern for a drink, you see a face in the water with your eyes and someone else's tired smile, a man laughing at himself. For a breath you don't know which side of the water you're on. Then it's only you, and a leaf turning.",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r12arc"
+    },
+    {
+      "id": "r12_loopCue",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "bedsAmended"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "tomatoesPicked"
+                  },
+                  {
+                    "flag": "dugPotatoes"
+                  },
+                  {
+                    "flag": "gotCabbage"
+                  },
+                  {
+                    "flag": "squashIn"
+                  }
+                ]
+              },
+              {
+                "flag": "pigsFed"
+              },
+              {
+                "flag": "pigManureIn"
+              },
+              {
+                "skill": "milking"
+              }
+            ]
+          },
+          {
+            "notFlag": "loopClosed"
+          },
+          {
+            "notFlag": "r12_loopCue"
+          }
+        ]
+      },
+      "text": "Scraping the supper plates into the pig pail, you stop with the spoon in the air. Everything that's passed through your hands this summer has been going somewhere, round and round, and you've only ever seen it in pieces. Out in the compost yard the pile is steaming in the dusk, like the middle of something.",
+      "do": [
+        {
+          "set": "r12_loopCue"
+        }
+      ],
+      "tag": "r12arc"
     }
   ],
   "verbs": [
@@ -8907,7 +9055,7 @@
           "done": {
             "flag": "th3"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "Yoshua could never put a tool down straight. Aja said it was because he was always already halfway to the next thing.",
           "where": "compost"
         },
         {
@@ -8947,7 +9095,7 @@
           "done": {
             "flag": "th4"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "The trapdoor was Amiya's favorite door in the house. She said it was the only one that opened down.",
           "where": "kitchen",
           "stall": [
             "Bigu sits on the rug over the cellar trapdoor and won't move, the way cats sit on the one thing you need."
@@ -8990,7 +9138,7 @@
           "done": {
             "flag": "th5"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "Amiya kept her best drawings where the seeds were. She said they'd come up too.",
           "where": "garden"
         },
         {
@@ -9038,7 +9186,7 @@
           "done": {
             "flag": "th6"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "Every spring Aja was afraid the river would take the stones they'd set. It never took that one.",
           "where": "river"
         },
         {
@@ -9096,7 +9244,7 @@
           "done": {
             "flag": "th7"
           },
-          "why": "They always left the next note where you'd just been working."
+          "why": "Somebody here was always afraid of the wind taking things. Every cloth on the place is weighted at a corner."
         },
         {
           "t": "\"The year turns at night. We always sat up to watch it go.\"",
@@ -9120,7 +9268,7 @@
           "tag": "r8story",
           "nudge": [
             "\"Where did they sit, nights? The benches are worn smooth.\"",
-            "\"A fire, after dark, and nowhere else to be until the sky grays.\""
+            "\"The first night I sat up, I kept feeding the fire, and nothing came. Aja said I was keeping the dark away from whatever lives in it.\""
           ],
           "where": "fire",
           "stall": [
@@ -9181,7 +9329,7 @@
               }
             ]
           },
-          "why": "What do you see when you stop aiming? (Until summer's end, the year is yours: the river, the garden, whatever calls.)",
+          "why": "What do you see when you stop aiming?",
           "where": "range",
           "stall": [
             "At the far end of the north field, at the edge of a mist that shouldn't be there, something pale lifts its head. Then it's gone.",
@@ -9210,7 +9358,7 @@
           "done": {
             "flag": "th8"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "He was ashamed of the arrow. So he carved instead.",
           "where": "range"
         },
         {
@@ -9264,7 +9412,7 @@
           "done": {
             "flag": "th9"
           },
-          "why": "They always left the next note where you'd just been working.",
+          "why": "Aja kept the jar on its post for years, so nobody would forget the wall.",
           "where": "build"
         },
         {
@@ -9331,7 +9479,7 @@
           "tag": "r8story",
           "nudge": [
             "\"Under the hill, the floor is worn smooth in one place.\"",
-            "\"What wears a floor smooth like that? Not feet.\""
+            "\"The first time I sat there I did my sums the whole while: jars, cords, days. Aja sat beside me and only breathed, and after a while I couldn't hear my sums for her breathing.\""
           ],
           "where": "underhill",
           "stall": [
@@ -9362,7 +9510,7 @@
               }
             ]
           },
-          "why": "The fire is laid. You've sat where they sat. Let the days go by; go where you like; listen to things.",
+          "why": "The fire is laid. You've sat where they sat. Yoshua never wrote what their last days before the frost were like. He only drew the hill, over and over, with a light on it.",
           "tag": "r8story",
           "lead": true
         },
@@ -10402,8 +10550,10 @@
       "text": [
         "The circle turns inside out.",
         "Every place you tended is here at once, each one inside the others.",
+        "{slot:stakes_through}",
         "Then it's dusk, and you're at the gate. From the other side.",
         "Someone is standing in the road with a rusty bucket, afraid. You remember afraid.",
+        "{slot:arc_through}",
         "Four hands are writing on a scrap of paper. A quick, slanting one. A round, looping one. A child's careful capitals.",
         "And one you know. Yours.",
         "\"Start at the end. The beginning never was.\" April 3rd."
@@ -11285,7 +11435,9 @@
       "final": "\"This book has no ending, for life is not a line but a holographic circle.\"",
       "text": [
         "You look at the light a long time. Then back down the hill at the gate, the road, the silent town, and whoever will wake there next.",
+        "{slot:stakes_stay}",
         "You stay. You and {friend} tend the place this winter, and the next, and the next. You write your own pages and hide them. You build a cairn a week, down to the edge of town.",
+        "{slot:arc_stay}",
         "Years later, someone wakes in a silent city, finds a flyer on the refrigerator, and follows the little stones up the hill. Start a new game, and it will be them."
       ]
     },
@@ -18218,14 +18370,16 @@
         "when": {
           "act": 3
         },
-        "add": 0.06
+        "add": 0.06,
+        "text": "Colors you hadn't missed come back: the blue in the ditch water, the green under the willows, as if the place were answering you in its own paint."
       },
       {
         "id": "act4",
         "when": {
           "act": 4
         },
-        "add": 0.05
+        "add": 0.05,
+        "text": "The edges of things go soft with color, as if the drawing had been gone over by more than one hand, and one of the hands was yours."
       },
       {
         "id": "radio",
@@ -19150,5 +19304,358 @@
       },
       "sentence": true
     }
-  ]
+  ],
+  "textSlots": {
+    "stakes_circle": [],
+    "stakes_floor": [],
+    "stakes_through": [],
+    "stakes_stay": [],
+    "arc_ring": [
+      {
+        "tag": "r12arc",
+        "text": "The pail ringing on its hook, the first morning, when everything was still a chore."
+      },
+      {
+        "tag": "r12arc",
+        "text": "A goat stepping up onto the stand for a question, not a hand.",
+        "if": {
+          "flag": "goatAsked"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A burr worked out from under a collar, a hair at a time.",
+        "if": {
+          "flag": "r9_burrDone"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A skunk at dawn in the garlic, watched, not chased.",
+        "if": {
+          "flag": "diggerWatched"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Hailstones hanging in the air while you stood still in them.",
+        "if": {
+          "flag": "st_hailStayed"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Swifts pouring out of a chimney you didn't light.",
+        "if": {
+          "flag": "smoke_wait"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "An old trout let go, turning on clean gravel.",
+        "if": {
+          "flag": "oldOneFree"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Someone standing very still in a river, watched from above.",
+        "if": {
+          "flag": "heron_done"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Green wood split and stacked for a winter you won't see.",
+        "if": {
+          "flag": "wood_knock"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A blue crayon in a crow's beak, and then in your hand.",
+        "if": {
+          "flag": "crow_done"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A fire let go out, and the dark sitting down beside you.",
+        "if": {
+          "flag": "nightVigil"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A pale stag going up the draw, and no arrow.",
+        "if": {
+          "flag": "stagDone"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A cat on a warm stone, followed all the way there.",
+        "if": {
+          "flag": "bigu_done"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "A low door that opened for empty hands.",
+        "if": {
+          "flag": "deepOpen"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Fruit left high on the old trees, for the waxwings.",
+        "if": {
+          "any": [
+            {
+              "flag": "r9_shared"
+            },
+            {
+              "flag": "r11_bare"
+            }
+          ]
+        }
+      }
+    ],
+    "arc_ring_verbs": [
+      {
+        "tag": "r12arc",
+        "text": "Above it all, faint as breath on glass, the words you put down this year go round with the ring: {goneWords}. They don't come back to you. They go round, for someone else.",
+        "if": {
+          "any": [
+            {
+              "gripLoose": "take"
+            },
+            {
+              "gripLoose": "make"
+            },
+            {
+              "gripLoose": "use"
+            },
+            {
+              "gripLoose": "open"
+            }
+          ]
+        }
+      }
+    ],
+    "arc_people": [
+      {
+        "tag": "r12arc",
+        "text": "Jeda, dirt to the elbows and an opinion ready, and Oli on the fence rail, the way they stood the day you said stay.",
+        "if": {
+          "flag": "riverasStay"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Jeda and Oli, dusty from the valley road, waving the way people wave who got where they were going.",
+        "if": {
+          "flag": "riverasHelped"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Wendall, turning a board over in his hands, looking for the knot.",
+        "if": {
+          "flag": "wendallHere"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Berry, humming a bar and stopping, and starting again.",
+        "if": {
+          "flag": "berryHere"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Emma, on her heels by a ring of stones that isn't there, not looking up, smiling anyway.",
+        "if": {
+          "flag": "emmaMet"
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Ruth, with Eli's hand in hers, the way they stood looking at the pasture.",
+        "if": {
+          "any": [
+            {
+              "flag": "r10_ruthWalked"
+            },
+            {
+              "flag": "r10_ruthWater"
+            },
+            {
+              "flag": "r10_ruthSoft"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "At the very edge, on the road side, a woman and a boy with one pack between them, still walking away. You'd know them anywhere.",
+        "if": {
+          "all": [
+            {
+              "flag": "riverasTurned"
+            },
+            {
+              "notFlag": "riverasStay"
+            },
+            {
+              "notFlag": "riverasHelped"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Nobody else. You kept the gate to yourself this year, and the edge of the light is wide and empty. It doesn't mind. It waits a little longer anyway.",
+        "if": {
+          "not": {
+            "any": [
+              {
+                "flag": "riverasStay"
+              },
+              {
+                "flag": "riverasHelped"
+              },
+              {
+                "flag": "wendallHere"
+              },
+              {
+                "flag": "berryHere"
+              },
+              {
+                "flag": "emmaMet"
+              },
+              {
+                "any": [
+                  {
+                    "flag": "r10_ruthWalked"
+                  },
+                  {
+                    "flag": "r10_ruthWater"
+                  },
+                  {
+                    "flag": "r10_ruthSoft"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "arc_through": [
+      {
+        "tag": "r12arc",
+        "text": "On the gatepost, faint as breath on glass, the words you put down: {goneWords}. The one in the road will need them for a while. You leave them where a hand can reach.",
+        "if": {
+          "any": [
+            {
+              "gripLoose": "take"
+            },
+            {
+              "gripLoose": "make"
+            },
+            {
+              "gripLoose": "use"
+            },
+            {
+              "gripLoose": "open"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Behind you the gate stands open. You never did shut it again.",
+        "if": {
+          "any": [
+            {
+              "flag": "riverasStay"
+            },
+            {
+              "flag": "riverasHelped"
+            },
+            {
+              "flag": "wendallHere"
+            },
+            {
+              "flag": "berryHere"
+            },
+            {
+              "flag": "emmaMet"
+            },
+            {
+              "any": [
+                {
+                  "flag": "r10_ruthWalked"
+                },
+                {
+                  "flag": "r10_ruthWater"
+                },
+                {
+                  "flag": "r10_ruthSoft"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Far down the road, a woman and a boy with one pack between them. You'd open the gate for them now.",
+        "if": {
+          "all": [
+            {
+              "flag": "riverasTurned"
+            },
+            {
+              "notFlag": "riverasStay"
+            },
+            {
+              "notFlag": "riverasHelped"
+            }
+          ]
+        }
+      }
+    ],
+    "arc_stay": [
+      {
+        "tag": "r12arc",
+        "text": "You write {goneWords} on the gatepost in pencil, for whoever comes, so they'll have something to hold at first.",
+        "if": {
+          "any": [
+            {
+              "gripLoose": "take"
+            },
+            {
+              "gripLoose": "make"
+            },
+            {
+              "gripLoose": "use"
+            },
+            {
+              "gripLoose": "open"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r12arc",
+        "text": "Jeda keeps the cairns with you. Oli builds them too tall, and you let him.",
+        "if": {
+          "flag": "riverasStay"
+        }
+      }
+    ]
+  },
+  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line."
 }

@@ -10937,9 +10937,18 @@
           {
             "text": "Empty rails, waiting for wood that has to dry."
           }
+        ],
+        "listen": [
+          {
+            "text": "Wind across the rails, steady. Wood dries in moving air.",
+            "tag": "r11grammar"
+          }
         ]
       },
-      "tag": "r11breaks"
+      "tag": "r11breaks",
+      "_verbs_r11grammar": [
+        "listen"
+      ]
     },
     {
       "id": "r11_jeda",
@@ -12836,6 +12845,1068 @@
         "stay",
         "soften"
       ]
+    },
+    {
+      "id": "r11_lick",
+      "name": "Salt Lick",
+      "rect": [
+        1300,
+        330,
+        80,
+        100
+      ],
+      "if": {
+        "act": 3
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_lickDone"
+                }
+              ]
+            },
+            "text": "You look straight at her, the way you'd look at a thing you want. Her head comes up. A stamp, a snort, and she's gone into the pines. A stare is what a hunter does.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "flag": "r11_lickDone"
+            },
+            "text": "The cedar post at the edge of the north field, the salt on top licked into a saddle. The deer's hearts in the dust all round it. The three marks are warm.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "At the edge of the north field, a cedar post with a block of salt on top, licked by years of tongues into a smooth saddle. Three marks are burned into the post, all the way round it, so that none of them comes first: an eye, an open palm, a dot inside a ring. The dirt around it is trampled into small split hearts.",
+            "do": [
+              {
+                "set": "r11_lickSeen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the field, out loud. Your voice carries a long way at dusk. The pines go very still.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You turn away from the draw and the moment with it. When you look back, nothing's coming.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You speak to her, softly. She's gone at the first word, white tail up.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "flag": "r11_lickDone"
+            },
+            "text": "Up the draw, the evening coming down.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You listen past the wind. Up the draw, a twig, then another, unhurried: something coming down at dusk, the way it does every dusk. Now you know where they'll come from. You move round the post, so the air goes from them to you and not the other way.",
+            "do": [
+              {
+                "inc": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Twigs, nearer. They're coming the way you thought.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Her breath, and the grass, and your own heart, loud.",
+            "tag": "r11grammar"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "r11_lickDone"
+            },
+            "text": "You sit by the post a while. They'll come again at dusk, whether you're here or not.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You sit down in the grass on that side of the post and stay. Not a sound from you. The light goes long. A doe steps out of the pines, and stops, and looks at the post, and at you, a long time.",
+            "do": [
+              {
+                "inc": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You sit by the post and wait. The light goes. Up the draw, a sharp snort, and hooves going away. You were sitting where they could smell you. You never heard where they were coming from.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You stay, still. So does she, at the edge of the pines, looking. Somebody has to stop being a watcher first.",
+            "tag": "r11grammar"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You don't look straight at her. You let your eyes go soft, the way a field looks at things, and she stops being a deer you're watching and starts being a deer. She comes. She licks the salt three steps from you, her breath loud in the quiet, and a spotted fawn steps out behind her. When they've gone, there's something on the post you didn't see before: a flat tin nailed to the back of it, out of the rain. Inside, a drawing.",
+            "do": [
+              {
+                "skill": "r11_d_summer"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "At the salt lick you listened, stayed and softened, and a doe and her fawn came close enough to hear breathing.",
+                  "thread": "r11_lick"
+                }
+              },
+              {
+                "reset": "r11_lick"
+              },
+              {
+                "set": "r11_lickDone"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You let your eyes go soft on an empty field. Nothing's come yet to be soft with.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You go soft-eyed, still walking round the post, and a deer at the edge of the trees sees a thing that moves, and is gone.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You let go of wanting anything to come. The field is a field. The marks on the post stay cold.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You turn away from the draw and the moment with it. When you look back, nothing's coming.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You let her go before she's come. She takes you at your word and turns back into the trees.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Gray salt, licked into a saddle, gritty with dust. It isn't for you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "act": 3
+                    },
+                    {
+                      "before": "First Frost"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r11_lick",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the post, and the field empties. Up in the pines, a snort, and hooves going away. Hands are loud.",
+            "do": [
+              {
+                "reset": "r11_lick"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ]
+      },
+      "tag": "r11grammar",
+      "_verbs_r11grammar": [
+        "look",
+        "ask",
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
     }
   ],
   "exits": [
@@ -13166,6 +14237,23 @@
     "goats"
   ],
   "hint": [
+    {
+      "tag": "r11grammar",
+      "text": "At the edge of the north field, a post the deer have worn smooth.",
+      "if": {
+        "all": [
+          {
+            "act": 3
+          },
+          {
+            "notFlag": "r11_lickSeen"
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      }
+    },
     {
       "tag": "visit",
       "text": "The pasture. Ruth looked at it a long time.",

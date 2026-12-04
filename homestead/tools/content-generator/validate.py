@@ -63,7 +63,7 @@ for p in cfg.get('puzzles',[]):
         if k not in p: errs.append(f'puzzle {p.get("id")} missing {k}')
 print('puzzles', len(pz_ids))
 # The Grip: verbs, glyphs, hiddenTo; and (best effort) required steps that only a fading verb can do
-GRIP_VERBS={'take','use','open','make','close','clock','look'}; GLYPHS={'hand','circle','eye','palm','ring'}
+GRIP_VERBS={'take','use','open','make','close','clock','look'}; GLYPHS={'hand','circle','eye','palm','ring','fist','bare'}
 verb_ids={v['id'] for v in cfg['verbs']}
 for g in cfg.get('grip',[]):
     if g.get('verb') not in GRIP_VERBS: errs.append(f'grip verb {g.get("verb")}')

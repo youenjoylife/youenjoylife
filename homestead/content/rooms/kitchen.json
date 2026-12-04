@@ -8407,7 +8407,14 @@
         "ask": [
           {
             "if": {
-              "notFlag": "r11_k_beans"
+              "all": [
+                {
+                  "notFlag": "r11_k_beans"
+                },
+                {
+                  "has": "beans"
+                }
+              ]
             },
             "text": "You ask the stove about beans. The bean pot on the back of it has a pebble glued to its lid, and under it, in pencil: SOAK FIRST.",
             "do": [

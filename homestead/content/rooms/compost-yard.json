@@ -3230,6 +3230,36 @@
         ],
         "use": [
           {
+            "with": "pitchfork",
+            "if": {
+              "all": [
+                {
+                  "flag": "th3"
+                },
+                {
+                  "notFlag": "cellarKey"
+                }
+              ]
+            },
+            "text": "You dig into the aging bay. Warm in the middle still, twigs still twig-shaped, a seam of straw. One summer old, maybe. Nothing in it but what it was. Not black yet.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "th3"
+                },
+                {
+                  "notFlag": "cellarKey"
+                }
+              ]
+            },
+            "text": "Eggshells, a husk, a seam of straw. One summer old, maybe; it isn't black yet. Nothing buried in it.",
+            "tag": "r11grammar"
+          },
+          {
             "with": "compost_bucket",
             "text": "This is finished already. It goes on the beds.",
             "tag": "r10fair"
@@ -4039,7 +4069,7 @@
       "if": {
         "notFlag": "cellarKey"
       },
-      "text": "\"Something's buried in that finished pile. A corner of cloth. Feed the land first, the tag said.\""
+      "text": "\"Every bay is a different year. You can smell which is which.\""
     },
     {
       "if": {

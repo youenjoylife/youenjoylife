@@ -2439,7 +2439,16 @@
         "ask": [
           {
             "if": {
-              "notFlag": "r11_k_kraut"
+              "all": [
+                {
+                  "notFlag": "r11_k_kraut"
+                },
+                {
+                  "not": {
+                    "pz": "sourcrock"
+                  }
+                }
+              ]
             },
             "text": "You ask the crock. A paper tied to its neck with twine: SHRED. SALT. POUND TILL IT WEEPS. KEEP IT UNDER ITS OWN BRINE.",
             "do": [

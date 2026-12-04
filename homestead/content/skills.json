@@ -1038,7 +1038,8 @@
     "title": "Wrapped with the cellar key",
     "text": [
       "The goat will not be told. I'm learning to ask, which is humbling, because she's a goat.",
-      "The back of the cellar is the last thing you should open."
+      "The back of the cellar is the last thing you should open.",
+      "In the margin, beside the word ask, a small open hand, drawn twice, the second one bigger."
     ],
     "source": "story",
     "hand": "In Yoshua's quick, slanting hand, wrapped around the key and smelling of the heap. (Draft fragment, after Yoshua's books.)"
@@ -1048,7 +1049,8 @@
     "title": "In the loft chest",
     "text": [
       "I burned out so completely I couldn't hear a bird for a year.",
-      "The birds came back first. Then, slowly, whoever was wearing the costume."
+      "The birds came back first. Then, slowly, whoever was wearing the costume.",
+      "In the margin by the birds, a dot inside a ring, gone over so many times the pencil shines."
     ],
     "source": "story",
     "hand": "In Yoshua's quick, slanting hand, the oldest page in the chest. (Draft fragment, after Yoshua's books.)"
@@ -1115,7 +1117,8 @@
     "part": "Yoshua's Journal",
     "title": "Written on the wall of the room under the hill",
     "text": [
-      "Last night I tried to remember who I was. Nobody came. It was the most peaceful thing I've ever felt."
+      "Last night I tried to remember who I was. Nobody came. It was the most peaceful thing I've ever felt.",
+      "Under the line, charcoal: an open palm, fingers spread, as if pressed flat against the wall."
     ],
     "source": "story",
     "hand": "In Yoshua's quick, slanting hand, in charcoal, on the wall itself. (Draft fragment, after Yoshua's books.)"
@@ -1124,7 +1127,8 @@
     "part": "Yoshua's Journal",
     "title": "Scratched into the lintel stone",
     "text": [
-      "then perhaps life is more fluid than we were told it to be"
+      "then perhaps life is more fluid than we were told it to be",
+      "Cut beside the words, a circle, not quite closed where the nail slipped."
     ],
     "source": "story",
     "hand": "In Yoshua's quick, slanting hand, scratched with a nail. (After Yoshua's book, Conversations.)"
@@ -3687,7 +3691,8 @@
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. Pencil, folded into the coat pocket.",
     "text": [
-      "<b>Me:</b> Amiya won't go in the cellar. She says there's a man down there.<br><b>You:</b> Is there?<br><b>Me:</b> My coat. I hung it there so she'd learn to look twice.<br><b>You:</b> Did she?<br><b>Me:</b> She looked once and saw a coat. I looked twice and saw a man. We're working on it."
+      "<b>Me:</b> Amiya won't go in the cellar. She says there's a man down there.<br><b>You:</b> Is there?<br><b>Me:</b> My coat. I hung it there so she'd learn to look twice.<br><b>You:</b> Did she?<br><b>Me:</b> She looked once and saw a coat. I looked twice and saw a man. We're working on it.",
+      "In the margin by look twice, a small eye. Under it, smaller: twice."
     ]
   },
   "r9_d_kite": {
@@ -4053,6 +4058,472 @@
         ],
         "fill": "#3a3a3a"
       }
+    ]
+  },
+  "r11_d_spring": {
+    "tag": "r11grammar",
+    "part": "Amiya's Drawings",
+    "title": "JUNIPER SAYS YES IF YOU ASK",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A girl holding her hand out flat to a goat, nothing in it, and the goat sniffing it. Blossoms on the tree behind them, pink scribbles. In the corner, very carefully, an open hand. Under it: JUNIPER SAYS YES IF YOU ASK. On the back: 1."
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          0,
+          400,
+          800,
+          120
+        ],
+        "fill": "#8aa860"
+      },
+      {
+        "circle": [
+          620,
+          160,
+          70
+        ],
+        "fill": "#e8a8c0"
+      },
+      {
+        "circle": [
+          300,
+          230,
+          18.0
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          248.0,
+          300,
+          310.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          270.0,
+          270.0,
+          290.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          270.0,
+          330.0,
+          290.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          310.0,
+          278.0,
+          360.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          310.0,
+          322.0,
+          360.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "ellipse": [
+          470,
+          340,
+          70,
+          40
+        ],
+        "fill": "#e8e0d0"
+      },
+      {
+        "circle": [
+          700,
+          470,
+          26
+        ],
+        "fill": "none",
+        "stroke": "#c8504a",
+        "width": 4
+      }
+    ]
+  },
+  "r11_d_summer": {
+    "tag": "r11grammar",
+    "part": "Amiya's Drawings",
+    "title": "I CAN HEAR THEM COMING",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A girl lying in tall grass with her ear on the ground, and far off, very small, a deer. The grass is taller than she is, colored hard in summer yellow. In the corner, a dot inside a ring. Under it: I CAN HEAR THEM COMING. On the back: 2."
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          0,
+          320,
+          800,
+          200
+        ],
+        "fill": "#d8c050"
+      },
+      {
+        "ellipse": [
+          300,
+          380,
+          110,
+          26
+        ],
+        "fill": "#e8c8a0"
+      },
+      {
+        "ellipse": [
+          640,
+          300,
+          30,
+          18
+        ],
+        "fill": "#8a6a48"
+      },
+      {
+        "circle": [
+          700,
+          470,
+          26
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 4
+      },
+      {
+        "circle": [
+          700,
+          470,
+          6
+        ],
+        "fill": "#3a3a3a"
+      }
+    ]
+  },
+  "r11_d_fall": {
+    "tag": "r11grammar",
+    "part": "Amiya's Drawings",
+    "title": "LET IT GO ALL THE WAY ROUND",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A girl on a hill letting go of a kite's string, and the string going up in a loop, and apples red on the tree behind her. In the corner, a circle. Under it: LET IT GO ALL THE WAY ROUND. On the back: 3."
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          0,
+          400,
+          800,
+          120
+        ],
+        "fill": "#8aa860"
+      },
+      {
+        "poly": "560,70 610,130 560,190 510,130",
+        "fill": "#c8504a"
+      },
+      {
+        "circle": [
+          300,
+          250,
+          18.0
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          268.0,
+          300,
+          330.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          290.0,
+          270.0,
+          310.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          290.0,
+          330.0,
+          310.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          330.0,
+          278.0,
+          380.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          300,
+          330.0,
+          322.0,
+          380.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "circle": [
+          140,
+          200,
+          70
+        ],
+        "fill": "#3a7a3a"
+      },
+      {
+        "circle": [
+          120,
+          190,
+          12
+        ],
+        "fill": "#c8504a"
+      },
+      {
+        "circle": [
+          700,
+          470,
+          26
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 4
+      }
+    ]
+  },
+  "r11_d_winter": {
+    "tag": "r11grammar",
+    "part": "Amiya's Drawings",
+    "title": "STAYING IN. WATCHING THE SNOW",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "A girl in the window seat, knees up, very still, and snow coming down outside in big blue dots. The stove drawn behind her with orange scribbles. In the corner, an eye. Under it: STAYING IN. WATCHING THE SNOW. On the back: 4."
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "rect": [
+          200,
+          60,
+          400,
+          300
+        ],
+        "fill": "#dfe8f0"
+      },
+      {
+        "circle": [
+          280,
+          120,
+          8
+        ],
+        "fill": "#6a8ac8"
+      },
+      {
+        "circle": [
+          420,
+          180,
+          8
+        ],
+        "fill": "#6a8ac8"
+      },
+      {
+        "circle": [
+          520,
+          110,
+          8
+        ],
+        "fill": "#6a8ac8"
+      },
+      {
+        "circle": [
+          400,
+          260,
+          14.4
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          274.4,
+          400,
+          324.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          292.0,
+          376.0,
+          308.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          292.0,
+          424.0,
+          308.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          324.0,
+          382.4,
+          364.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "line": [
+          400,
+          324.0,
+          417.6,
+          364.0
+        ],
+        "stroke": "#3a3a3a",
+        "width": 5
+      },
+      {
+        "ellipse": [
+          700,
+          470,
+          30,
+          16
+        ],
+        "fill": "none",
+        "stroke": "#3a3a3a",
+        "width": 4
+      },
+      {
+        "circle": [
+          700,
+          470,
+          7
+        ],
+        "fill": "#3a3a3a"
+      }
+    ]
+  },
+  "r11_tinNote": {
+    "tag": "r11grammar",
+    "part": "Amiya's Drawings",
+    "title": "MY LAST GAME HAS NO MARKS",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "text": [
+      "In Amiya's tin, with the knitted ear: FOR THE NEW ONE. MY LAST GAME HAS NO MARKS. YOU MAKE THEM. UNDER THE HILL.",
+      "Under the four hollows on the lid, once you know to look: an open hand, a dot in a ring, a circle, an eye. Spring, summer, fall, winter. Ask, listen, let go, stay."
+    ]
+  },
+  "r11_y_sentence": {
+    "tag": "r11grammar",
+    "part": "Yoshua's Journal",
+    "title": "Written on the wall over the bare hollows",
+    "source": "story",
+    "hand": "In Yoshua's quick, slanting hand, in charcoal, on the wall over the hollows.",
+    "text": [
+      "<b>You:</b> (in the hollows, in marks, not words)",
+      "<b>Me:</b> Everyone who sits here says it a different way. We sat here and said it ours, and then there wasn't anybody left to finish it. The hollow with nothing in it finishes it. It always did."
     ]
   }
 }

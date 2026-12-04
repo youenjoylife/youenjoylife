@@ -5943,8 +5943,59 @@
         80
       ],
       "actions": {
-        "look": "Calendula, mint and yarrow by the cold frame.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "Calendula, mint and yarrow by the cold frame, still under the old row-cover cloth from the frosts, pinned at the corners. The yarrow has flowered pale in the half-dark under it, and the cloth crawls with small shadows on the inside.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "Calendula, mint and yarrow by the cold frame."
+          }
+        ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          },
           {
             "if": {
               "has": "herbs"
@@ -5958,6 +6009,196 @@
                 "give": "herbs"
               }
             ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "Under the cloth, a fine dry ticking, like rain on paper from the inside.",
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You unpin the frost cloth and lift it off the herb bed. Out of the yarrow comes a small cloud: ladybugs, hoverflies, little dark wasps no bigger than a comma, lifting into the light. They've been there all along, a few steps from the kale, shut in.",
+            "do": [
+              {
+                "set": "r11_aphOpen"
+              }
+            ],
+            "tag": "r11grammar"
           }
         ]
       },
@@ -5995,7 +6236,15 @@
         "skill": "page_sweetgrass",
         "evo": 1,
         "text": "Braided into the edge of the bed with the sweetgrass: a strip of paper."
-      }
+      },
+      "_verbs_r11grammar": [
+        "listen",
+        "open",
+        "release",
+        "ask",
+        "make",
+        "use"
+      ]
     },
     {
       "id": "aphids",
@@ -6054,6 +6303,59 @@
         "stay": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphLady"
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You resist. You just watch, a long morning. A ladybug lands, eats three aphids, cleans its face, and flies off low toward the herb bed by the cold frame. Nothing else comes. The aphids don't notice the loss.",
+            "do": [
+              {
+                "set": "r11_aphLady"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_aphLady"
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "Another morning of watching. One ladybug, maybe the same one, and back it goes to the herb bed. Whatever is keeping the help away, it isn't here in the kale.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
               "flag": "aphidsGone"
             },
             "text": "Already gone."
@@ -6081,13 +6383,60 @@
               {
                 "skill": "t_observation"
               }
-            ]
+            ],
+            "if": {
+              "flag": "r11_aphOpen"
+            }
           }
         ],
-        "listen": {
-          "text": "A busy sound in the leaves. Then, from the hedge, wings. Maybe let it come."
-        },
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "A busy sound in the leaves. And from the herb bed, under the cloth, wings that can't get out.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "A busy sound in the leaves. Then, from the hedge, wings. Maybe let it come."
+          }
+        ],
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "aphids"
+                    },
+                    {
+                      "notFlag": "aphidsGone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_aphOpen"
+                }
+              ]
+            },
+            "text": "You stop hating them. Up close they're green as glass. Over in the herb bed, under its gray cloth, something small and many is pressing at the inside.",
+            "tag": "r11grammar"
+          },
           {
             "text": "You stop hating them. Up close they're green as glass, and a ladybug larva is already walking the stem toward them.",
             "tag": "r8grip"

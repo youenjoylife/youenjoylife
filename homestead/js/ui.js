@@ -234,6 +234,8 @@ function newVerbs() {
     const v = fresh[fresh.length - 1];
     if (fresh.length <= 2) fresh.forEach((f) => G.out.push(`<span class="newverb">New: <b>${esc(f.label)}</b>. ${f.learn || ''}</span>`));
     else G.out.push(`<span class="newverb">New: ${fresh.map((f) => `<b>${esc(f.label)}</b>`).join(', ')}.</span>`);
+    // r11: each way of being has a mark; it comes clear on the Patterns page now
+    fresh.forEach((f) => { const k = (cfg().glyphKey || []).find((x) => x.verb === f.id && !x.when); if (k && typeof GLYPH !== 'undefined') G.out.push(`<span class="pattern">Its mark, in the margin of your Notebook: <b>${GLYPH[k.glyph] || ''}</b> ${esc(k.name)}. <span class="dim">(Patterns)</span></span>`); });
     if (typeof toast === 'function') setTimeout(() => toast(`New: ${v.label}. ${v.learn || ''}`), 50);
     G.ui.verbFlash = v.id;
     if (typeof gripSfx === 'function') gripSfx('grow');

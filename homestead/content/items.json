@@ -642,7 +642,7 @@
     },
     "milk": {
       "name": "Pail of Milk",
-      "look": "Warm raw goat's milk, alive with its own good bacteria. It needs to cool fast.",
+      "look": "Warm raw goat's milk, warm as your own hand. Already, at the rim, the smell is changing, faintly.",
       "glyph": {
         "shape": "bucket",
         "color": "#c8c8c0",
@@ -1675,16 +1675,42 @@
         "release": [
           {
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You tip a double handful out onto the grass. That night something heavy comes for it. In the morning it's gone and the grass is flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1720,16 +1746,42 @@
         "release": [
           {
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You tip a double handful out onto the grass. That night something heavy comes for it. In the morning it's gone and the grass is flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1756,16 +1808,42 @@
         "release": [
           {
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a share out onto the grass for whoever comes. The basket is lighter. Not empty.",
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You tip a double handful out onto the grass. That night something heavy comes for it. In the morning it's gone and the grass is flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }

@@ -1403,6 +1403,1662 @@
           ]
         }
       }
+    },
+    {
+      "id": "r11_bare",
+      "name": "Bare Hollows",
+      "rect": [
+        420,
+        730,
+        700,
+        80
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r11_bareDone"
+            },
+            "text": "Five hollows around the worn floor, and in four of them your marks, still faintly lit. The fifth is bare, and that's its mark. On the wall above, the line in his hand that answered you.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_beHeld"
+                }
+              ]
+            },
+            "text": "Four of the hollows hold your marks: {sentence}. The fifth is bare, a different shape from the others, no edge at all. Whatever goes there, you don't hold yet.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "count": [
+                "r11_bn",
+                "==",
+                4
+              ]
+            },
+            "text": "Four of the hollows hold your marks: {sentence}. The fifth is bare, a different shape from the others, no edge at all.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "Around the worn floor, cut into the clay where you'd sit, five hollows, bare: nothing cut in their floors at all. Under the first, in three hands, his, hers and a child's: SAY IT YOUR WAY. END WHERE WE ENDED.",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "r11_tinDone"
+                    },
+                    "text": " Amiya's note said: you make the marks."
+                  }
+                ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "count": [
+                        "r11_bn",
+                        ">",
+                        0
+                      ]
+                    },
+                    "text": " So far, yours: {sentence}."
+                  }
+                ]
+              },
+              {
+                "set": "r11_bareSeen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_b_ask"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You already said that. The marks let go of the clay, all of them at once, smooth again. A sentence that says one thing twice is a sentence you're holding on to.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an open hand, cut clean into the clay as if it had always been there.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_ask",
+                  "r11_p1_ask"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The second hollow takes it: an open hand. Beside your first mark it starts to read like something.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_ask",
+                  "r11_p2_ask"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The third: an open hand. The room is very quiet, listening to you say it.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_ask",
+                  "r11_p3_ask"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fourth: an open hand. One hollow left, bare, a different shape from the others: no edge at all.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_ask",
+                  "r11_p4_ask"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fifth hollow won't take that. It has no edge to cut a mark in.",
+            "tag": "r11grammar"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_b_listen"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You already said that. The marks let go of the clay, all of them at once, smooth again. A sentence that says one thing twice is a sentence you're holding on to.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: a dot in a ring, cut clean into the clay as if it had always been there.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_listen",
+                  "r11_p1_listen"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The second hollow takes it: a dot in a ring. Beside your first mark it starts to read like something.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_listen",
+                  "r11_p2_listen"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The third: a dot in a ring. The room is very quiet, listening to you say it.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_listen",
+                  "r11_p3_listen"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fourth: a dot in a ring. One hollow left, bare, a different shape from the others: no edge at all.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_listen",
+                  "r11_p4_listen"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fifth hollow won't take that. It has no edge to cut a mark in.",
+            "tag": "r11grammar"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_b_stay"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You already said that. The marks let go of the clay, all of them at once, smooth again. A sentence that says one thing twice is a sentence you're holding on to.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an eye, cut clean into the clay as if it had always been there.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_stay",
+                  "r11_p1_stay"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The second hollow takes it: an eye. Beside your first mark it starts to read like something.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_stay",
+                  "r11_p2_stay"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The third: an eye. The room is very quiet, listening to you say it.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_stay",
+                  "r11_p3_stay"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fourth: an eye. One hollow left, bare, a different shape from the others: no edge at all.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_stay",
+                  "r11_p4_stay"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fifth hollow won't take that. It has no edge to cut a mark in.",
+            "tag": "r11grammar"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_b_soften"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You already said that. The marks let go of the clay, all of them at once, smooth again. A sentence that says one thing twice is a sentence you're holding on to.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an open palm, cut clean into the clay as if it had always been there.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_soften",
+                  "r11_p1_soften"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The second hollow takes it: an open palm. Beside your first mark it starts to read like something.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_soften",
+                  "r11_p2_soften"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The third: an open palm. The room is very quiet, listening to you say it.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_soften",
+                  "r11_p3_soften"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fourth: an open palm. One hollow left, bare, a different shape from the others: no edge at all.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_soften",
+                  "r11_p4_soften"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fifth hollow won't take that. It has no edge to cut a mark in.",
+            "tag": "r11grammar"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_b_release"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You already said that. The marks let go of the clay, all of them at once, smooth again. A sentence that says one thing twice is a sentence you're holding on to.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: a circle, cut clean into the clay as if it had always been there.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_release",
+                  "r11_p1_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The second hollow takes it: a circle. Beside your first mark it starts to read like something.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_release",
+                  "r11_p2_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The third: a circle. The room is very quiet, listening to you say it.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_release",
+                  "r11_p3_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    3
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fourth: a circle. One hollow left, bare, a different shape from the others: no edge at all.",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_release",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "The fifth hollow won't take that. It has no edge to cut a mark in.",
+            "tag": "r11grammar"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "tag": "r11grammar"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "with": "*",
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "tag": "r11grammar"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "tag": "r11grammar"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    ">",
+                    0
+                  ]
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "Your hand on the clay smears the marks out, all of them. Hands don't write here.",
+            "do": [
+              {
+                "reset": "r11_bn"
+              },
+              {
+                "unset": [
+                  "r11_b_ask",
+                  "r11_b_listen",
+                  "r11_b_stay",
+                  "r11_b_soften",
+                  "r11_b_release"
+                ]
+              },
+              {
+                "unset": [
+                  "r11_p1_ask",
+                  "r11_p1_listen",
+                  "r11_p1_stay",
+                  "r11_p1_soften",
+                  "r11_p1_release",
+                  "r11_p2_ask",
+                  "r11_p2_listen",
+                  "r11_p2_stay",
+                  "r11_p2_soften",
+                  "r11_p2_release",
+                  "r11_p3_ask",
+                  "r11_p3_listen",
+                  "r11_p3_stay",
+                  "r11_p3_soften",
+                  "r11_p3_release",
+                  "r11_p4_ask",
+                  "r11_p4_listen",
+                  "r11_p4_stay",
+                  "r11_p4_soften",
+                  "r11_p4_release"
+                ]
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "Clay, smooth, cool. Nothing for hands to do.",
+            "tag": "r11grammar"
+          }
+        ],
+        "be": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "flag": "r11_p1_ask"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You don't cut anything into the fifth hollow. You just are, and it's filled: a hollow with nothing in it, and that's the mark. Your four light up, then all five. On the wall over them, in his hand, in charcoal, a line you're sure wasn't there a moment ago: <b>You:</b> {sentence}, ◌ Be. <b>Me:</b> You start by asking. It took me nine years to start there.",
+            "do": [
+              {
+                "set": "r11_bareDone"
+              },
+              {
+                "skill": "r11_y_sentence"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Under the hill you wrote a sentence in the marks, your own, and ended it in Be.",
+                  "thread": "r11_bare"
+                }
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "flag": "r11_p1_listen"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You don't cut anything into the fifth hollow. You just are, and it's filled: a hollow with nothing in it, and that's the mark. Your four light up, then all five. On the wall over them, in his hand, in charcoal, a line you're sure wasn't there a moment ago: <b>You:</b> {sentence}, ◌ Be. <b>Me:</b> You start with your ears. Aja does too. The goats taught her.",
+            "do": [
+              {
+                "set": "r11_bareDone"
+              },
+              {
+                "skill": "r11_y_sentence"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Under the hill you wrote a sentence in the marks, your own, and ended it in Be.",
+                  "thread": "r11_bare"
+                }
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "flag": "r11_p1_stay"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You don't cut anything into the fifth hollow. You just are, and it's filled: a hollow with nothing in it, and that's the mark. Your four light up, then all five. On the wall over them, in his hand, in charcoal, a line you're sure wasn't there a moment ago: <b>You:</b> {sentence}, ◌ Be. <b>Me:</b> You start where Amiya starts. Watching. She'll be glad.",
+            "do": [
+              {
+                "set": "r11_bareDone"
+              },
+              {
+                "skill": "r11_y_sentence"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Under the hill you wrote a sentence in the marks, your own, and ended it in Be.",
+                  "thread": "r11_bare"
+                }
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "flag": "r11_p1_soften"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You don't cut anything into the fifth hollow. You just are, and it's filled: a hollow with nothing in it, and that's the mark. Your four light up, then all five. On the wall over them, in his hand, in charcoal, a line you're sure wasn't there a moment ago: <b>You:</b> {sentence}, ◌ Be. <b>Me:</b> You start soft. I always had to end up there, after everything else.",
+            "do": [
+              {
+                "set": "r11_bareDone"
+              },
+              {
+                "skill": "r11_y_sentence"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Under the hill you wrote a sentence in the marks, your own, and ended it in Be.",
+                  "thread": "r11_bare"
+                }
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "r11_bn",
+                    "==",
+                    4
+                  ]
+                },
+                {
+                  "flag": "r11_p1_release"
+                },
+                {
+                  "notFlag": "r11_bareDone"
+                }
+              ]
+            },
+            "text": "You don't cut anything into the fifth hollow. You just are, and it's filled: a hollow with nothing in it, and that's the mark. Your four light up, then all five. On the wall over them, in his hand, in charcoal, a line you're sure wasn't there a moment ago: <b>You:</b> {sentence}, ◌ Be. <b>Me:</b> You start by letting go. Then what are the other three for? I'm smiling. I don't know either.",
+            "do": [
+              {
+                "set": "r11_bareDone"
+              },
+              {
+                "skill": "r11_y_sentence"
+              },
+              {
+                "evo": 4
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Under the hill you wrote a sentence in the marks, your own, and ended it in Be.",
+                  "thread": "r11_bare"
+                }
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "notFlag": "r11_bareDone"
+            },
+            "text": "You rest in it. The bare hollows wait for the rest of the sentence first: four marks of your own, then this.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "Five hollows around the worn floor, and in four of them your marks, still faintly lit. The fifth is bare, and that's its mark. On the wall above, the line in his hand that answered you.",
+            "tag": "r11grammar"
+          }
+        ]
+      },
+      "tag": "r11grammar",
+      "_verbs_r11grammar": [
+        "look",
+        "ask",
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close",
+        "be"
+      ]
     }
   ],
   "exits": [
@@ -1420,6 +3076,13 @@
     }
   ],
   "hint": [
+    {
+      "tag": "r11grammar",
+      "text": "Around the worn floor, at the edge where you'd sit, five small hollows with nothing in them.",
+      "if": {
+        "notFlag": "r11_bareSeen"
+      }
+    },
     "Every inch of wall is somebody's voice.",
     "Warm as bread, and lit by nothing you can find."
   ]

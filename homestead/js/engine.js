@@ -215,6 +215,7 @@ function fill(t) {
     .replace(/\{friend\}/g, G.S.friend || 'your friend')
     .replace(/\{Friend\}/g, G.S.friend || 'Your friend')
     .replace(/\{phase\}/g, phaseName())
+    .replace(/\{sentence\}/g, () => (typeof grammarSentence === 'function' ? grammarSentence() : '')) // r11: the marks you cut under the hill
     .replace(/\{(food|water|warmth|spirit)\}/g, (m, k) => G.S.meters[k])
     .replace(/\{(food|water|warmth)word\}/g, (m, k) => storeWord(k));
 }

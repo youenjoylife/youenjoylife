@@ -1469,6 +1469,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_groundShare"
+                },
+                {
+                  "notFlag": "r9_shared"
+                }
+              ]
+            },
+            "text": "Five long scratches on the old trunk at chest height, the bark hanging in strips. Above them, out of reach of anything that walks, the high apples, where the waxwings work.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "gotApples"
                 },
                 {
@@ -1681,16 +1695,103 @@
           {
             "with": "berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1700,16 +1801,28 @@
           {
             "with": "apples",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1719,16 +1832,28 @@
           {
             "with": "dried_berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1738,16 +1863,28 @@
           {
             "with": "chokecherries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1757,16 +1894,28 @@
           {
             "with": "plums",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -1982,16 +2131,103 @@
           {
             "with": "berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2001,16 +2237,28 @@
           {
             "with": "apples",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2020,16 +2268,28 @@
           {
             "with": "dried_berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2039,16 +2299,28 @@
           {
             "with": "chokecherries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2058,16 +2330,28 @@
           {
             "with": "plums",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2504,6 +2788,81 @@
         ],
         "use": [
           {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "flag": "r11_groundShare"
+                }
+              ]
+            },
+            "text": "You think of the five scratches on the old trunk, and keep your hand closed. The ground isn't where the birds eat.",
+            "tag": "r11grammar"
+          },
+          {
             "with": "*",
             "if": {
               "all": [
@@ -2547,16 +2906,28 @@
           {
             "with": "berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2566,16 +2937,28 @@
           {
             "with": "apples",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2585,16 +2968,28 @@
           {
             "with": "dried_berries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2604,16 +2999,28 @@
           {
             "with": "chokecherries",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -2623,16 +3030,28 @@
           {
             "with": "plums",
             "if": {
-              "notFlag": "r9_shared"
+              "all": [
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "notFlag": "r11_groundShare"
+                }
+              ]
             },
-            "text": "You tip a double handful back under the canes and along the old trees' roots, where the waxwings and the deer will find it. The basket is lighter. Not empty.",
+            "text": "You tip a double handful back under the canes and along the old trees' roots. That night something heavy comes for it. In the morning the pile is gone and the grass flattened in a wide ring, and on the old tree's trunk, fresh, five long scratches at the height of your chest, the bark hanging in strips. Fruit on the ground near a house is an invitation. The waxwings never got near it.",
             "do": [
               {
-                "set": "r9_shared"
+                "set": "r11_groundShare"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
               },
               {
                 "ripple": {
-                  "text": "You left a share of the fruit for whoever else was waiting on it.",
+                  "text": "Fruit tipped on the ground by the house brought a bear to the old tree in the night.",
                   "thread": "orchardShare"
                 }
               }
@@ -3455,6 +3874,9 @@
                   "text": "You left the high apples on the trees.",
                   "thread": "apples"
                 }
+              },
+              {
+                "set": "r9_shared"
               }
             ],
             "tag": "r11menus"
@@ -3496,6 +3918,9 @@
                   "text": "You left the high apples on the trees.",
                   "thread": "apples"
                 }
+              },
+              {
+                "set": "r9_shared"
               }
             ],
             "tag": "r11menus"
@@ -3602,6 +4027,102 @@
         "look",
         "ask",
         "listen"
+      ]
+    },
+    {
+      "id": "r11_crook",
+      "name": "Paper in the Crook",
+      "rect": [
+        520,
+        600,
+        70,
+        60
+      ],
+      "if": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "notFlag": "r11_d3"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Folded into the crook of the oldest tree, where a child could reach standing on the low limb: a drawing, the crayon gone soft with weather.",
+            "do": [
+              {
+                "set": "r11_d3"
+              },
+              {
+                "skill": "r11_d_fall"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "text": "You unfold it from the crook: a drawing, the crayon gone soft with weather.",
+            "do": [
+              {
+                "set": "r11_d3"
+              },
+              {
+                "skill": "r11_d_fall"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "Folded into the crook of the oldest tree: a drawing, the crayon gone soft with weather.",
+            "do": [
+              {
+                "set": "r11_d3"
+              },
+              {
+                "skill": "r11_d_fall"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "text": "Folded into the crook of the oldest tree: a drawing, the crayon gone soft with weather.",
+            "do": [
+              {
+                "set": "r11_d3"
+              },
+              {
+                "skill": "r11_d_fall"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "stay": [
+          {
+            "text": "Folded into the crook of the oldest tree: a drawing, the crayon gone soft with weather.",
+            "do": [
+              {
+                "set": "r11_d3"
+              },
+              {
+                "skill": "r11_d_fall"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ]
+      },
+      "tag": "r11grammar",
+      "_verbs_r11grammar": [
+        "ask",
+        "open",
+        "stay"
       ]
     }
   ],

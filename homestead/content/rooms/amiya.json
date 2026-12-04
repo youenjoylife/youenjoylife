@@ -1048,6 +1048,42 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r11_lidSeen"
+                },
+                {
+                  "notFlag": "crayon_home"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "crow_done"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "flag": "crowsFed"
+                          },
+                          {
+                            "flag": "crowsScared"
+                          },
+                          {
+                            "flag": "crowsShot"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "A red tin of crayons, sorted by color. Inside the lid, her signs: the dot in a ring by an ear, the eye by a watching cat, the open hand by a goat.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
               "flag": "crayon_home"
             },
             "text": "A red tin of crayons, sorted by color. For a breath, once, it was whole.",
@@ -1096,6 +1132,25 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "r11_lidSeen"
+                }
+              ]
+            },
+            "text": "You lift the lid of the crayon tin. Inside it, in her careful crayon, a row of her signs, each beside a little picture: a dot inside a ring, beside an ear pressed to the ground. An eye, beside a cat sitting very still at a mousehole. An open hand with nothing in it, beside a goat sniffing it. Then the colors, sorted, and the slot for blue.",
+            "do": [
+              {
+                "set": "r11_lidSeen"
+              }
+            ],
+            "tag": "r11grammar"
+          },
           {
             "text": "Red, orange, yellow, green, purple, pink, brown, and an empty slot. You close the lid gently."
           }
@@ -1179,6 +1234,13 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "flag": "r11_earHome"
+            },
+            "text": "A small bed under a patchwork quilt. The knitted goat lies on the pillow with both its ears now, looking pleased with itself.",
+            "tag": "r11grammar"
+          },
+          {
             "text": "A small bed under a patchwork quilt, the squares cut from somebody's old shirts. A knitted goat lies on the pillow, missing one ear, much loved."
           }
         ],
@@ -1193,6 +1255,1111 @@
           }
         ]
       }
+    },
+    {
+      "id": "r11_tin",
+      "name": "Tin Under the Bed",
+      "rect": [
+        640,
+        650,
+        200,
+        90
+      ],
+      "if": {
+        "act": 4
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "Amiya's tin, the lid open a finger's width, the four hollows still holding their marks: the open hand, the ring, the circle, the eye.",
+            "tag": "r11grammar"
+          },
+          {
+            "text": "Under the bed, pushed to the back where only a child could reach, a flat tin box. Scratched on its lid in careful capitals: MY DOOR GAME. Four bare hollows in a row, and over each one a tiny picture scratched with a pin: a blossom, a stalk of grass, an apple, a snowflake. Under them, smaller: IN ORDER OF THE YEAR. LIKE MY DRAWINGS.",
+            "do": [
+              {
+                "set": "r11_tinSeen"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Under the blossom, the first hollow takes a mark: an open hand comes up in it, like breath on glass, and stays.",
+            "do": [
+              {
+                "inc": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open hand comes up in the hollow under the stalk of grass, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open hand comes up in the hollow under the apple, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open hand comes up in the hollow under the snowflake, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Under the stalk of grass, a dot inside a ring comes up, and stays. Two.",
+            "do": [
+              {
+                "inc": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a dot in a ring comes up in the hollow under the blossom, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a dot in a ring comes up in the hollow under the apple, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a dot in a ring comes up in the hollow under the snowflake, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Under the snowflake, an eye, and the lid lifts a finger's width by itself. Inside, on a bed of cotton wool: a small knitted ear, gray, the same yarn as the goat on her pillow. And a note in crayon: FOR THE NEW ONE. MY LAST GAME HAS NO MARKS. YOU MAKE THEM. UNDER THE HILL. You tuck the ear into the knitted goat's head. It was only ever tucked, never sewn. The goat looks finished.",
+            "do": [
+              {
+                "skill": "r11_tinNote"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "set": "r11_earHome"
+              },
+              {
+                "ripple": {
+                  "text": "You read Amiya's four drawings in the order of the year, and her tin opened: Ask, Listen, Release, Stay.",
+                  "thread": "r11_tin"
+                }
+              },
+              {
+                "reset": "r11_tin"
+              },
+              {
+                "set": "r11_tinDone"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an eye comes up in the hollow under the blossom, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an eye comes up in the hollow under the stalk of grass, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an eye comes up in the hollow under the apple, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open palm comes up in the hollow under the blossom, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open palm comes up in the hollow under the stalk of grass, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open palm comes up in the hollow under the apple, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, an open palm comes up in the hollow under the snowflake, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Under the apple, a circle. Three.",
+            "do": [
+              {
+                "inc": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a circle comes up in the hollow under the blossom, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a circle comes up in the hollow under the stalk of grass, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "For a breath, a circle comes up in the hollow under the snowflake, and goes out, and the rest go dark with it. Inside the tin, something small rattles, like a laugh at a wrong guess.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "with": "*",
+            "tag": "r11grammar"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "flag": "r11_tinDone"
+            },
+            "text": "The tin is open. The game is played. The last one, her note says, is under the hill.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "The lid won't lift. It isn't stuck. It's waiting. MY DOOR GAME, it says.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "count": [
+                    "r11_tin",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "You pry at the lid, and the marks go out of the hollows, all of them at once. Hands don't play this game.",
+            "do": [
+              {
+                "reset": "r11_tin"
+              }
+            ],
+            "tag": "r11grammar"
+          }
+        ]
+      },
+      "tag": "r11grammar",
+      "_verbs_r11grammar": [
+        "look",
+        "ask",
+        "listen",
+        "stay",
+        "soften",
+        "release",
+        "take",
+        "use",
+        "open",
+        "make",
+        "close"
+      ]
     }
   ],
   "early": [
@@ -1216,6 +2383,20 @@
     }
   ],
   "hint": [
+    {
+      "tag": "r11grammar",
+      "text": "Something metal glints under the bed, at the very back.",
+      "if": {
+        "all": [
+          {
+            "act": 4
+          },
+          {
+            "notFlag": "r11_tinSeen"
+          }
+        ]
+      }
+    },
     {
       "text": "Drawings on every wall. Every sky the same blue."
     },

@@ -1628,6 +1628,23 @@
                   "notFlag": "win_hills"
                 },
                 {
+                  "flag": "r11_hillsWrong"
+                }
+              ]
+            },
+            "text": "Four hills from up here, the high one riding over the others. Her drawing had three. Whoever drew it wasn't standing where you're standing. Not at your height, anyway.",
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "notFlag": "win_hills"
+                },
+                {
                   "not": {
                     "all": [
                       {
@@ -1694,13 +1711,16 @@
                 },
                 {
                   "notFlag": "win_hills"
+                },
+                {
+                  "notFlag": "r11_hillsWrong"
                 }
               ]
             },
-            "text": "Three hills, the same three, in the same order. Where the drawing had smoke, a thread of smoke goes up from behind the second one, though nobody should be home. The drawing was a map.",
+            "text": "You look up from the gate at the hills. From where you stand there are four of them, the high country riding over the near ones, and no smoke anywhere. Her drawing had three.",
             "do": [
               {
-                "set": "win_hills"
+                "set": "r11_hillsWrong"
               }
             ],
             "tag": "chains_e"
@@ -1721,6 +1741,28 @@
           }
         ],
         "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "flag": "r11_hillsWrong"
+                },
+                {
+                  "notFlag": "win_hills"
+                }
+              ]
+            },
+            "text": "You crouch by the gatepost, down to the height of the drawing, and look out past the lantern. From down here the high one has sunk behind the others. Three hills, the same three, in the same order. Where the drawing had smoke, a thread of smoke goes up from behind the second one, though nobody should be home. The drawing was a map, drawn from a child's height.",
+            "do": [
+              {
+                "set": "win_hills"
+              }
+            ],
+            "tag": "r11grammar"
+          },
           {
             "if": {
               "all": [
@@ -1777,6 +1819,28 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "flag": "r11_hillsWrong"
+                },
+                {
+                  "notFlag": "win_hills"
+                }
+              ]
+            },
+            "text": "You crouch by the gatepost, down to the height of the drawing, and look out past the lantern. From down here the high one has sunk behind the others. Three hills, the same three, in the same order. Where the drawing had smoke, a thread of smoke goes up from behind the second one, though nobody should be home. The drawing was a map, drawn from a child's height.",
+            "do": [
+              {
+                "set": "win_hills"
+              }
+            ],
+            "tag": "r11grammar"
+          },
           {
             "if": {
               "all": [
@@ -2914,6 +2978,28 @@
                   "flag": "win_drawn"
                 },
                 {
+                  "flag": "r11_hillsWrong"
+                },
+                {
+                  "notFlag": "win_hills"
+                }
+              ]
+            },
+            "text": "You crouch by the gatepost, down to the height of the drawing, and look out past the lantern. From down here the high one has sunk behind the others. Three hills, the same three, in the same order. Where the drawing had smoke, a thread of smoke goes up from behind the second one, though nobody should be home. The drawing was a map, drawn from a child's height.",
+            "do": [
+              {
+                "set": "win_hills"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
                   "phase": "Early Fall"
                 }
               ]
@@ -2947,7 +3033,7 @@
             "text": "The little door swings. The drawing is gone, but the glass is still warm."
           },
           {
-            "text": "You open the little door. Warm air breathes out, smelling of bread. On the inside of the glass, drawn in the fog by a small finger: a gate, three hills, a house with smoke, and a stick person at the gate. Under it, careful letters: YOU. Then the fog closes over it.",
+            "text": "You open the little door. Warm air breathes out, smelling of bread. On the inside of the glass, drawn in the fog by a small finger: a gate, three hills, a house with smoke, and a stick person at the gate. Under it, careful letters: YOU. It's drawn low on the glass, at the height of a small face. Then the fog closes over it.",
             "do": [
               {
                 "set": [
@@ -3015,9 +3101,36 @@
           {
             "text": "Your breath on the glass. Nothing draws back. Not now."
           }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "win_drawn"
+                },
+                {
+                  "flag": "r11_hillsWrong"
+                },
+                {
+                  "notFlag": "win_hills"
+                }
+              ]
+            },
+            "text": "You crouch by the gatepost, down to the height of the drawing, and look out past the lantern. From down here the high one has sunk behind the others. Three hills, the same three, in the same order. Where the drawing had smoke, a thread of smoke goes up from behind the second one, though nobody should be home. The drawing was a map, drawn from a child's height.",
+            "do": [
+              {
+                "set": "win_hills"
+              }
+            ],
+            "tag": "r11grammar"
+          }
         ]
       },
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "_verbs_r11grammar": [
+        "stay"
+      ]
     },
     {
       "id": "chokecherries",

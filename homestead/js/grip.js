@@ -8,7 +8,7 @@
    r9: a grip with `earn` loosens through acts of letting go the player chooses, and grasping
    tightens it again (gripOf, lgPoints below). */
 const DOING = ['take', 'use', 'open', 'make', 'close'];
-const GLYPH = { hand: '✋', circle: '◯', eye: '👁', palm: '🖐', ring: '⊙' };
+const GLYPH = { hand: '✋', circle: '◯', eye: '👁', palm: '🖐', ring: '⊙', fist: '✊', bare: '◌' };
 function gripList() { return cfg().grip || []; }
 function gripState(v) { const g = G.S && G.S.grip; return (g && g[v]) || 'held'; }
 // doing verbs still in your hands: unlocked, and not gone
@@ -285,7 +285,28 @@ function patternsHtml() {
   const by = {}; got.forEach((p) => { by[p.glyph] = (by[p.glyph] || 0) + 1; });
   return `<div class="eyebrow">What keeps happening</div><h3>Patterns</h3>
     <p class="dim">Each time the land answers the same way, it leaves its mark here.</p>
-    ${got.length ? `<p class="glyphs">${Object.entries(by).map(([g, n]) => `<span title="${esc(g)}">${GLYPH[g] || '◯'}${n > 1 ? `<small>×${n}</small>` : ''}</span>`).join(' ')}</p><ul class="patterns">${got.map((p) => `<li><b>${GLYPH[p.glyph] || '◯'}</b> ${fill(p.title)}</li>`).join('')}</ul>` : '<p>Nothing yet. Keep watching.</p>'}`;
+    ${got.length ? `<p class="glyphs">${Object.entries(by).map(([g, n]) => `<span title="${esc(g)}">${GLYPH[g] || '◯'}${n > 1 ? `<small>×${n}</small>` : ''}</span>`).join(' ')}</p><ul class="patterns">${got.map((p) => `<li><b>${GLYPH[p.glyph] || '◯'}</b> ${fill(p.title)}</li>`).join('')}</ul>` : '<p>Nothing yet. Keep watching.</p>'}` + glyphKeyHtml();
+}
+/* r11: the marks. Each way of being has a mark (config.glyphKey: verb, glyph, name, when?, heir?). A mark
+   comes clear on the Patterns page once the verb is yours (and its `when`, if any): the key is learned,
+   one mark at a time, as the verbs are. config.glyphSigns: the inscriptions you've found in the world
+   ({text, when, done?, sentence?}); the bare hollows show the sentence you wrote in them. */
+function glyphKnown(k) { const S = G.S; return !!(S && (S.verbsKnown || {})[k.verb] && (!k.when || test(k.when))); }
+function grammarSentence() {
+  const S = G.S; if (!S) return ''; const key = cfg().glyphKey || []; const out = [];
+  for (let i = 1; i <= 5; i++) { const k = key.find((x) => S.flags['r11_p' + i + '_' + x.verb]); if (k) out.push(`${GLYPH[k.glyph] || '◯'} ${cap1(k.verb)}`); }
+  if (S.flags.r11_bareDone) out.push(`${GLYPH.bare} Be`);
+  return out.join(', ');
+}
+function glyphKeyHtml() {
+  const key = cfg().glyphKey || []; if (!key.length || !G.S) return '';
+  const known = key.filter(glyphKnown); const left = key.length - known.length;
+  const li = known.map((k) => { const gone = typeof gripState === 'function' && gripState(k.verb) === 'gone'; const heir = k.heir && key.find((x) => x.verb === k.heir);
+    return `<li><b class="glyphmark">${GLYPH[k.glyph] || '◯'}</b> ${esc(cap1(k.verb))} <span class="dim">(${esc(k.name)}${gone && heir ? `. Gone from your hands: where you see it, ${esc(heir.name)} ${GLYPH[heir.glyph] || ''} carries it now` : ''})</span></li>`; }).join('');
+  const signs = (cfg().glyphSigns || []).filter((g) => test(g.when));
+  return `<div class="eyebrow">The marks</div><p class="dim">${fill(cfg().glyphKeyText || '')}</p>
+    <ul class="patterns glyphkey">${li || '<li class="dim">None yet.</li>'}${left ? `<li class="dim">${'◦ '.repeat(left).trim()} <small>(${left} not yet clear to you)</small></li>` : ''}</ul>
+    ${signs.length ? `<div class="eyebrow">Marks you've found</div><ul class="patterns glyphsigns">${signs.map((g) => `<li>${fill(g.text)}${g.sentence && grammarSentence() ? ` <span class="pencil">Yours: ${grammarSentence()}</span>` : ''}${g.done && test(g.done) ? ' <span class="dim">✓</span>' : ''}</li>`).join('')}</ul>` : ''}`;
 }
 // how much pencil creeps in from the corners: more doing verbs held, more edge
 function gripEdgeLevel() {

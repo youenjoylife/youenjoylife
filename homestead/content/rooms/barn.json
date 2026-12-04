@@ -1851,6 +1851,28 @@
             "if": {
               "all": [
                 {
+                  "act": 2
+                },
+                {
+                  "flag": "milkLearned"
+                },
+                {
+                  "notFlag": "r11_beamEye"
+                }
+              ]
+            },
+            "text": "Polished pale where a hundred necks rested. Over it, carved in the end of the beam, an eye, worn dark by hands, and a line of notches under it like days counted.",
+            "do": [
+              {
+                "set": "r11_beamEye"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r11_balk"
                 },
                 {
@@ -5538,6 +5560,25 @@
         ],
         "listen": [
           {
+            "if": {
+              "all": [
+                {
+                  "act": 2
+                },
+                {
+                  "notFlag": "r11_beamEye"
+                }
+              ]
+            },
+            "text": "The beam creaks once. Low on its end, over the milking stand, something is carved, worn dark by hands: an eye, open, and under it a line of notches, dozens, like days counted. Somebody sat here waiting a long time, and learned to.",
+            "do": [
+              {
+                "set": "r11_beamEye"
+              }
+            ],
+            "tag": "r11grammar"
+          },
+          {
             "text": "The beam creaks once, the way old wood does when somebody leans on it. Nobody is leaning on it.",
             "tag": "deepen"
           }
@@ -7476,9 +7517,6 @@
                 "set": "r11_sickDone"
               },
               {
-                "clock": 2
-              },
-              {
                 "ripple": {
                   "text": "Bramble was off her feed. You sat with her, and kept her water fresh.",
                   "thread": "goats"
@@ -7625,9 +7663,6 @@
                 "set": "r11_sickDone"
               },
               {
-                "clock": 2
-              },
-              {
                 "ripple": {
                   "text": "Bramble was off her feed. You sat with her, and kept her water fresh.",
                   "thread": "goats"
@@ -7703,9 +7738,6 @@
               },
               {
                 "set": "r11_sickDone"
-              },
-              {
-                "clock": 2
               },
               {
                 "ripple": {

@@ -4170,6 +4170,25 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "notFlag": "r12_first"
+                }
+              ]
+            },
+            "text": "A small cob house, the color of the hillside, under a shaggy living roof. No smoke from the chimney. The door is shut, but not latched.",
+            "do": [
+              {
+                "set": "r12_sawHouse"
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
                 },
                 {
@@ -13907,6 +13926,49 @@
         "make",
         "close"
       ]
+    },
+    {
+      "id": "r12_barn",
+      "name": "The Red Barn",
+      "rect": [
+        985,
+        300,
+        175,
+        205
+      ],
+      "if": {
+        "notFlag": "dawnDone"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r12_slate"
+            },
+            "text": "The red barn, shut and barred. Inside, the goats shift and settle. On the door the chalk slate, its ticks running on past April, the last one bright and fresh."
+          },
+          {
+            "text": "The red barn, doors shut and barred from outside. Inside, something heavy shifts its weight, and a bell clanks once. On the door hangs a chalk slate: a tick for every milking, rows and rows of them, past the end of April, past May, the same hand all the way. The last tick is fresh. Chalk dust still sits on the ledge under it. Behind the barn, a goat path climbs the slope toward the hills, tufts of white hair snagged on the yucca.",
+            "do": [
+              {
+                "set": [
+                  "r12_sawBarn",
+                  "r12_slate"
+                ]
+              }
+            ]
+          }
+        ],
+        "open": "The bar won't lift: it's swollen into its brackets. Through the crack between the doors, warm dark, the smell of goat, and two pale faces turning toward you.",
+        "take": "The bar is swollen tight into its brackets. It isn't coming out tonight.",
+        "use": [
+          {
+            "with": "*",
+            "text": "The bar is swollen tight into its brackets. Nothing you're holding will shift it tonight."
+          }
+        ]
+      },
+      "tag": "r12opening"
     }
   ],
   "exits": [
@@ -14018,7 +14080,8 @@
       "label": "The foraging hills",
       "hidden": {
         "by": [
-          "hillside"
+          "hillside",
+          "r12_barn"
         ],
         "text": "A deer trail climbs into the foraging hills."
       },
@@ -14238,6 +14301,26 @@
   ],
   "hint": [
     {
+      "tag": "r12opening",
+      "text": "A cob house, its chimney cold. A red barn, doors shut, something shifting inside. A pond holding the last of the light.",
+      "if": {
+        "all": [
+          {
+            "notFlag": "r12_first"
+          },
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "not": {
+              "seen": "kitchen"
+            }
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
       "tag": "r11grammar",
       "text": "At the edge of the north field, a post the deer have worn smooth.",
       "if": {
@@ -14344,7 +14427,7 @@
       "urgent": 1
     },
     {
-      "text": "The chimney is still cold. The house is waiting for fire.",
+      "text": "The chimney is cold. Nothing moves on the whole slope but the grass.",
       "if": {
         "notFlag": "stoveLit"
       },
@@ -14426,7 +14509,8 @@
     "r9_doe",
     "r10_ruth",
     "r11_jeda",
-    "r11_wendall"
+    "r11_wendall",
+    "r12_barn"
   ],
   "earlyExits": [
     "kitchen",

@@ -1,7 +1,7 @@
 {
   "id": "fire",
   "name": "The Fire Circle",
-  "first": "A ring of blackened stones, log benches on two sides. Under a flat rock, in oilcloth: a notched cottonwood hearth board and a dry mullein stalk. A hand drill. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. Start with the hand drill. It's the oldest, and it teaches the most.\"",
+  "first": "A ring of blackened stones, log benches on two sides. Under a flat rock, in oilcloth: a notched cottonwood hearth board and a dry mullein stalk. A hand drill. No matches anywhere. Yoshua's note: \"The book teaches four ways to make fire. This is the oldest.\"",
   "desc": [
     {
       "if": {
@@ -2241,6 +2241,25 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "stoveLit"
+                },
+                {
+                  "flag": "r12_fLand"
+                }
+              ]
+            },
+            "text": "Log benches worn smooth. On the one that faces down the slope toward the road, a hollow worn pale in the wood, the width of someone who sat here a long time, watching the way you came up.",
+            "do": [
+              {
+                "set": "r12_bench"
+              }
+            ],
+            "tag": "r12opening"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "nightVigil"
                 },
                 {
@@ -2953,7 +2972,25 @@
   ],
   "hint": [
     {
-      "text": "A ring of stones, a grooved board, a hard stick. What would catch a coal?",
+      "tag": "r12opening",
+      "text": "A ring of stones, a grooved board, a hard stick. Three benches, one worn pale.",
+      "if": {
+        "all": [
+          {
+            "flag": "r12_fLand"
+          },
+          {
+            "notFlag": "fireMade"
+          },
+          {
+            "notHas": "tinder_bundle"
+          }
+        ]
+      },
+      "urgent": 1
+    },
+    {
+      "text": "A ring of stones, a grooved board, a hard stick.",
       "if": {
         "all": [
           {
@@ -2968,7 +3005,7 @@
       "urgent": 1
     },
     {
-      "text": "You have tinder. Now the hard part, with both arms.",
+      "text": "The board, the stick, and the dry bundle against your ribs.",
       "if": {
         "all": [
           {
@@ -2983,7 +3020,7 @@
       "urgent": 1
     },
     {
-      "text": "Fire you can carry: there's a clay pot with a wire bail.",
+      "text": "By the ring, a clay pot with a wire bail, its bottom black from coals.",
       "if": {
         "all": [
           {
@@ -3028,7 +3065,7 @@
       }
     },
     {
-      "text": "A fire you made yourself, in a ring of stones. Keep it fed, or carry embers home in the clay pot.",
+      "text": "A fire you made yourself, in a ring of stones.",
       "if": {
         "flag": "fireMade"
       }

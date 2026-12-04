@@ -8185,6 +8185,221 @@
         }
       ],
       "tag": "r11grammar"
+    },
+    {
+      "id": "r12_lookback",
+      "room": "land",
+      "deed": true,
+      "strange": true,
+      "if": {
+        "all": [
+          {
+            "flag": "unlocked"
+          },
+          {
+            "notFlag": "stoveLit"
+          },
+          {
+            "notFlag": "r12_lookback"
+          }
+        ]
+      },
+      "text": "You glance back down the track. Someone is standing at the gate, a rusty bucket in one hand, looking up at the house the way you did. You blink. The gatepost. The long shadow of the gate across the road. Nobody.",
+      "do": [
+        {
+          "set": "r12_lookback"
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_firstHouse",
+      "if": {
+        "all": [
+          {
+            "notFlag": "r12_first"
+          },
+          {
+            "any": [
+              {
+                "seen": "kitchen"
+              },
+              {
+                "flag": "r12_sawHouse"
+              }
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": [
+            "r12_first",
+            "r12_fHouse"
+          ]
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_firstLand",
+      "if": {
+        "all": [
+          {
+            "notFlag": "r12_first"
+          },
+          {
+            "any": [
+              {
+                "flag": "looked_land_pond"
+              },
+              {
+                "skill": "read_land"
+              },
+              {
+                "skill": "firewood"
+              },
+              {
+                "has": "kindling"
+              },
+              {
+                "seen": "fire"
+              }
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": [
+            "r12_first",
+            "r12_fLand"
+          ]
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_firstBeasts",
+      "if": {
+        "all": [
+          {
+            "notFlag": "r12_first"
+          },
+          {
+            "any": [
+              {
+                "flag": "r12_sawBarn"
+              },
+              {
+                "seen": "hills"
+              }
+            ]
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": [
+            "r12_first",
+            "r12_fBeasts"
+          ]
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_dawnHouse",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "dawnDone"
+              },
+              {
+                "notFlag": "barnAwake"
+              },
+              {
+                "notFlag": "r12_dawn"
+              }
+            ]
+          },
+          {
+            "flag": "r12_fHouse"
+          }
+        ]
+      },
+      "text": "Smoke stands straight up from your chimney into the still morning. Through the window you can see the fourth chair, still turned to the door. You leave it that way.",
+      "do": [
+        {
+          "set": "r12_dawn"
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_dawnLand",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "dawnDone"
+              },
+              {
+                "notFlag": "barnAwake"
+              },
+              {
+                "notFlag": "r12_dawn"
+              }
+            ]
+          },
+          {
+            "flag": "r12_fLand"
+          }
+        ]
+      },
+      "text": "Mist lies on the pond. Across it, the ring where you made your fire, and the benches around it white with frost, all but the worn one.",
+      "do": [
+        {
+          "set": "r12_dawn"
+        }
+      ],
+      "tag": "r12opening"
+    },
+    {
+      "id": "r12_dawnBeasts",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "dawnDone"
+              },
+              {
+                "notFlag": "barnAwake"
+              },
+              {
+                "notFlag": "r12_dawn"
+              }
+            ]
+          },
+          {
+            "flag": "r12_fBeasts"
+          }
+        ]
+      },
+      "text": "The goats are shouting now. On the slate by the barn door, with the stub of chalk on its ledge, you add a tick of your own. It's crooked next to the others.",
+      "do": [
+        {
+          "set": "r12_dawn"
+        }
+      ],
+      "tag": "r12opening"
     }
   ],
   "verbs": [
@@ -8426,10 +8641,10 @@
     ]
   },
   "intro": [
-    "The lights went out in the spring and didn't come back. One morning the town was empty: bread on the bakery racks, a car door hanging open, nobody anywhere.",
-    "Above town, someone had stacked little cairns beside a dirt road into the foothills, one every hundred steps. You followed them all day.",
-    "At evening the cairns end at a gate. Past it, a homestead waits in the dusk, strangely faded, like a place remembered rather than seen.",
-    "It's late spring. The season is your clock now. Learn this place before the first frost."
+    "The lights went out in the spring and stayed out. One morning the town was simply empty: bread on the bakery racks, a car door hanging open, a dog's bowl still full on a porch.",
+    "Someone had stacked little cairns beside a dirt road into the foothills, one every hundred steps, as if for a person who might lose their nerve. You followed them all day. Twice you were sure you heard steps behind yours. When you stopped, they stopped.",
+    "At dusk the cairns end at a gate. Past it, a homestead sits in the failing light, gray as pencil, like a drawing someone started and was called away from.",
+    "It's late spring. Up here the nights still freeze, and in the fall the frost comes back for good."
   ],
   "introArt": [
     {
@@ -8567,7 +8782,11 @@
             "flag": "unlocked"
           },
           "why": "The family's letter said the land would feed you, if you fed it first.",
-          "where": "gate"
+          "where": "gate",
+          "stallHere": [
+            "Rain has run down both gateposts for years. Only one of them wept rust.",
+            "A meadowlark lands on the chain, pecks once at the padlock's upturned face, and flies off."
+          ]
         },
         {
           "t": "The house is cold enough to see your breath.",
@@ -8612,10 +8831,10 @@
           "done": {
             "flag": "stoveLit"
           },
-          "why": "A warm house first. Everything else can wait a night.",
+          "why": "Up here the cold comes through the walls after dark.",
           "where": "kitchen",
           "stall": [
-            "The kitchen is cold enough to see your breath. The cookstove's door hangs open, waiting."
+            "The kitchen is cold enough to see your breath. The cookstove's door hangs open on old ash."
           ]
         },
         {
@@ -8626,7 +8845,7 @@
           "done": {
             "marked": "milkedAt"
           },
-          "why": "Their udders are full and aching. Milk is food, every single day.",
+          "why": "Their udders are full and aching. Somebody milked them every morning. This morning, nobody did.",
           "where": "barn"
         },
         {

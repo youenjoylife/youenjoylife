@@ -1535,6 +1535,2537 @@
         ],
         "use": [
           {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "With the stove going, the winter fire gets laid on the hearth beside it, ready for a cold night. Kindling on bare hearthstone, though: one coal could never catch a stick this thick. Whatever catches first goes down first.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "With the stove going, the winter fire gets laid on the hearth beside it. A split log on bare hearthstone, though: nothing under it would catch from one coal. Start smaller. Much smaller.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                }
+              ]
+            },
+            "text": "Cattail fluff alone flares and is gone in a breath; a coal would never hold in it. It's the heart of a tinder bundle, not the whole of one: bed it in dry grass first.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of tinder and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "It catches, and chokes again. Up the pipe, the cheeping. Whatever's up there, you'd see it from outside, at the chimney.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first, and you've fire to carry, but nothing that flares.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a twist of tinder from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first: something that flares, and a coal to light it.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of straw and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of straw until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a twist of straw from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a twist of straw until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of dry grass and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of dry grass until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a twist of dry grass from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_grass",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a twist of dry grass until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a pinch pulled from the tinder bundle and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a pinch pulled from the tinder bundle until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a pinch pulled from the tinder bundle from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a pinch pulled from the tinder bundle until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a tuft of cattail fluff and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a tuft of cattail fluff until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a tuft of cattail fluff from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a tuft of cattail fluff until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from the pot into a twist of tinder and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from the pot into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "A coal on its own glows in the firebox and does nothing for the pipe. It needs something that flares to catch in first: a twist of straw, dry grass, a pinch of tinder.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal off the hand drill into a twist of tinder and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal off the hand drill into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "A coal on its own glows in the firebox and does nothing for the pipe. It needs something that flares to catch in first: a twist of straw, dry grass, a pinch of tinder.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Wood won't warm a cold flue. The cold air sits in the pipe like a cork and pushes the smoke back down before a stick can catch. Something that flares, held up by the flue first.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Wood won't warm a cold flue. The cold air sits in the pipe like a cork and pushes the smoke back down before a stick can catch. Something that flares, held up by the flue first.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "wet_wood",
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Wood won't warm a cold flue. The cold air sits in the pipe like a cork and pushes the smoke back down before a stick can catch. Something that flares, held up by the flue first.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "cattail",
+            "if": {
+              "not": {
+                "any": [
+                  {
+                    "all": [
+                      {
+                        "flag": "smoke_back"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      },
+                      {
+                        "notFlag": "smoke_warm"
+                      },
+                      {
+                        "notFlag": "smoke_wait"
+                      },
+                      {
+                        "notFlag": "smoke_flown"
+                      }
+                    ]
+                  },
+                  {
+                    "all": [
+                      {
+                        "flag": "smoke_flown"
+                      },
+                      {
+                        "notFlag": "smoke_fixed"
+                      }
+                    ]
+                  }
+                ]
+              }
+            },
+            "text": "Fluff alone flares and is gone in a breath. Bed it in dry grass, and it's the heart of a tinder bundle.",
+            "tag": "r11breaks"
+          },
+          {
             "if": {
               "all": [
                 {
@@ -4446,6 +6977,637 @@
                 {
                   "all": [
                     {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of tinder and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You coax a coal from what you carry into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "It catches, and chokes again. Up the pipe, the cheeping. Whatever's up there, you'd see it from outside, at the chimney.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first, and you've fire to carry, but nothing that flares.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a twist of tinder from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first: something that flares, and a coal to light it.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "not": {
                         "before": "Late Summer"
                       }
@@ -5100,6 +8262,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You stop fighting the stove. It isn't sulking. The pipe is empty and cold, that's all, and cold air sinks.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "smoke_back"
                 },
                 {
@@ -5126,10 +8302,54 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
+                  "flag": "smoke_flown"
                 },
                 {
                   "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You let go of needing it warm right now. Cold air slides down the empty pipe. Nothing up there now; nothing will warm it but a small flame held inside.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "smoke_wait"
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_fixed"
+                }
+              ]
+            },
+            "text": "You let go of needing it warm right now. Up the flue, faint, the swifts.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "smoke_flown"
+                },
+                {
+                  "notFlag": "smoke_moved"
+                },
+                {
+                  "notFlag": "smoke_wait"
                 }
               ]
             },
@@ -5180,6 +8400,704 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "starter"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "not": {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_wait"
+                              },
+                              {
+                                "notFlag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "smoke_flown"
+                              },
+                              {
+                                "notFlag": "smoke_fixed"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "You ask the stove where a cold thing could wake up. Not over the fire: the warming shelf, warm as a hand. You set the crock there. By afternoon it has domed up and smells of yogurt and green apples.",
+            "do": [
+              {
+                "clock": 0.5
+              },
+              {
+                "mark": "fedAt"
+              },
+              {
+                "set": [
+                  "starterFed",
+                  "starter_warm"
+                ]
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the stove what it needs, and your hands answer for it: a coal from what you carry, into a twist of tinder, and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "You ask the stove what it needs, and your hands answer for it: a coal from what you carry, into a twist of tinder, until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "flag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                }
+              ]
+            },
+            "text": "It catches, and chokes again. Up the pipe, the cheeping. Whatever's up there, you'd see it from outside, at the chimney.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "ember_pot",
+                    "fire_plough"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first, and you've fire to carry, but nothing that flares.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You light a twist of tinder from the sulking coals in the firebox itself and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes again. Not cold, now. From high up the pipe, faint: cheeping. Something's living up there. You'd see it from outside.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "hasAny": [
+                    "straw",
+                    "dry_grass",
+                    "tinder_bundle",
+                    "cattail"
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You carry a coal in from the fire circle, where you've been cooking, and coax it into a twist of tinder until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes the flame and keeps it. The stove draws like a long breath out.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "straw"
+                    },
+                    "do": [
+                      {
+                        "take": "straw"
+                      }
+                    ]
+                  },
+                  {
+                    "if": {
+                      "has": "dry_grass"
+                    },
+                    "do": [
+                      {
+                        "take": "dry_grass"
+                      }
+                    ]
+                  },
+                  {}
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_warm"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "ember_pot",
+                      "fire_plough"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "hasAny": [
+                      "straw",
+                      "dry_grass",
+                      "tinder_bundle",
+                      "cattail"
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "all": [
+                          {
+                            "not": {
+                              "before": "Late Summer"
+                            }
+                          },
+                          {
+                            "notFlag": "winterFireLaid"
+                          }
+                        ]
+                      },
+                      {
+                        "any": [
+                          {
+                            "all": [
+                              {
+                                "notFlag": "r10_wfTinder"
+                              },
+                              {
+                                "has": "tinder_bundle"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfTinder"
+                              },
+                              {
+                                "notFlag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "kindling"
+                              }
+                            ]
+                          },
+                          {
+                            "all": [
+                              {
+                                "flag": "r10_wfKindling"
+                              },
+                              {
+                                "has": "dry_wood"
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "r10_wfWood"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first: something that flares, and a coal to light it.",
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "all": [
@@ -5913,6 +9831,59 @@
           {
             "with": "flour",
             "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "notFlag": "starterFed"
+                }
+              ]
+            },
+            "text": "You pour off half and stir in fresh flour and a splash of water, to a thick pancake batter. Then you wait for it to wake. It doesn't. The crock sits against the stone wall, cold to the touch, flat as a pond.",
+            "do": [
+              {
+                "set": [
+                  "starterFed",
+                  "starter_cold"
+                ]
+              },
+              {
+                "mark": "fedAt"
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
+            "with": "flour",
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "flag": "starterFed"
+                }
+              ]
+            },
+            "text": "You fed it already, and it hasn't moved. It isn't hunger. The crock is cold to the touch, pressed against the stone wall.",
+            "tag": "r11breaks"
+          },
+          {
+            "with": "flour",
+            "if": {
               "notFlag": "starterFed"
             },
             "text": "You pour off half, then stir in fresh flour and a splash of water from the jug, about equal parts, to a thick pancake batter. Within 4 to 8 hours it's bubbling and doubled.",
@@ -6139,6 +10110,37 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notFlag": "starter_warm"
+                },
+                {
+                  "notHas": "starter"
+                }
+              ]
+            },
+            "text": "You ask. Nothing stirs. The crock is cold to your hand, pressed against the stone wall. It isn't refusing you. It can't, from there. You lift it away from the wall, into your arms. Somewhere warm, then. Not hot.",
+            "do": [
+              {
+                "give": "starter"
+              },
+              {
+                "set": "starter_cold"
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "r11breaks"
+          },
           {
             "if": {
               "all": [
@@ -9053,7 +13055,7 @@
             "if": {
               "has": "dry_wood"
             },
-            "text": "Your arms are full already."
+            "text": "You've an armload of dry wood already; one is plenty for now."
           },
           {
             "if": {

@@ -1727,8 +1727,20 @@
               }
             ]
           }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "tracksRead"
+            },
+            "text": "Under the water's hush, the tracks keep their own quiet. Whoever made them came down here often, and waited at the edge.",
+            "tag": "r11breaks"
+          }
         ]
-      }
+      },
+      "_verbs_r11breaks": [
+        "listen"
+      ]
     },
     {
       "id": "beaver",
@@ -2349,10 +2361,31 @@
             "text": "You stop trying to see into the pool. The glare goes off the water, and there they are, a dozen trout, holding in the current, facing upstream, waiting for what drifts down.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "pz": "trout"
+            },
+            "text": "You ask the pool what it holds. The glare goes off the water and there they are, a dozen trout holding in the current, all facing upstream. Something small drifts down from the riffle; one rises, takes it, and sinks back. They don't chase. They wait for what the river brings them.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "not": {
+                "pz": "trout"
+              }
+            },
+            "text": "You ask the pool what it holds. The glare goes off the water and there they are, a dozen trout holding in the current, all facing upstream. Something small drifts down from the riffle; one rises, takes it, and sinks back. You leave them to it. They don't chase. They wait for what the river brings them.",
+            "tag": "r11breaks"
+          }
         ]
       },
       "_verbs_r8grip": [
         "release"
+      ],
+      "_verbs_r11breaks": [
+        "ask"
       ]
     },
     {
@@ -2860,6 +2893,75 @@
         "soften",
         "release"
       ]
+    },
+    {
+      "id": "r11_bigu",
+      "name": "Bigu, by the Tracks",
+      "rect": [
+        870,
+        800,
+        140,
+        100
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "th5"
+          },
+          {
+            "notFlag": "tracksRead"
+          },
+          {
+            "seen": "river"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Bigu sits at the water's edge beside a line of small tracks in the mud, very still. She looks at the tracks, then up, at the still water past them, and waits."
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask her what she's waiting for. She doesn't look at you. She looks at the tracks, and then up."
+          }
+        ],
+        "speak": [
+          {
+            "text": "You say her name. One ear turns. The rest of her keeps waiting."
+          }
+        ],
+        "listen": [
+          {
+            "text": "Bigu's purr, and the river, and under them both a long, patient quiet. Whatever comes here, comes if you wait."
+          }
+        ],
+        "take": [
+          {
+            "text": "She flows out of your hands and sits back down by the tracks, exactly where she was."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You crouch beside Bigu and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning. Then you look up, the way his page said. In the still water past the doe, your own face, waiting. Someone at the river was waiting to meet you.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "tracksRead"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r11breaks"
     }
   ],
   "exits": [

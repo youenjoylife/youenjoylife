@@ -3304,6 +3304,28 @@
         ],
         "ask": [
           {
+            "if": {
+              "all": [
+                {
+                  "gripGone": "take"
+                },
+                {
+                  "notFlag": "r9_crockStuck"
+                }
+              ]
+            },
+            "text": "You ask the crock for it, and your hand answers before the crock can: in through the neck, closing on the roll. Now your fist won't come back out. You pull. The crock comes with you, heavy, and knocks the shelf. You're caught, and the only thing holding you is your own hand.",
+            "do": [
+              {
+                "set": [
+                  "r9_crockSeen",
+                  "r9_crockStuck"
+                ]
+              }
+            ],
+            "tag": "r11breaks"
+          },
+          {
             "text": "You ask the crock for it. It's a crock. Its whole nature is to keep things.",
             "do": [
               {

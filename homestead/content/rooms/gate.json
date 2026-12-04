@@ -1622,6 +1622,35 @@
             "if": {
               "all": [
                 {
+                  "flag": "win_drawn"
+                },
+                {
+                  "notFlag": "win_hills"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "stoveLit"
+                      },
+                      {
+                        "phase": "Late Summer"
+                      },
+                      {
+                        "act": 3
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Three hills, the same three, in the same order as the drawing. But behind the second one the sky is empty: no smoke, nothing, a hawk turning. Whoever drew it drew something that isn't there. Or isn't there yet.",
+            "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "win_hills"
                 },
                 {

@@ -127,7 +127,9 @@ function replyHtml(page) {
   const r = ((G.S && G.S.replies) || {})[page]; const c = ((cfg().replies || {})[page]) || null;
   if (!r || !c || !replyVisible(page)) return '';
   const o = (c.options || [])[r.i]; if (!o || !o.past) return '';
-  return `<span class="pastreply">${o.past}</span>`;
+  // r11: your own line first, on its own line, then the answer under it (it says "under your line")
+  const mine = /<b>You:<\/b>/.test(o.past) ? '' : String(r.text || o.text || '').replace(/^"|"$/g, '');
+  return `<span class="pastreply">\n${mine ? `<span class="pastmine" style="display:block"><b>You:</b> <span class="pencil">${mine}</span></span>\n` : ''}<span style="display:block">${o.past}</span></span>`;
 }
 function writeReply(page, i) {
   const S = G.S; S.replies = S.replies || {};

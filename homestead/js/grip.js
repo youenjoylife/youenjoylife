@@ -123,16 +123,34 @@ function replyVisible(page) {
   const r = ((G.S && G.S.replies) || {})[page];
   return !!(r && typeof phaseIndex === 'function' && phaseIndex() > r.ph);
 }
+/* r11: your own words in the margin. Plain text only, at most 140 characters, kept in the save and
+   always escaped on the way out (braces too, so no {token} in it is ever filled). */
+const OWN_MAX = 140;
+function ownClean(t) { return String(t == null ? '' : t).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, OWN_MAX); }
+function ownEsc(t) { return String(t).replace(/[&<>"'{}\\]/g, (c) => '&#' + c.charCodeAt(0) + ';'); }
+function ownLast() { const L = (G.S && G.S.ownLines) || []; return L.length ? L[L.length - 1].text : ''; }
+// his answer, without the old "(under your line)" stage directions: the layout says it now
+function replyAnswer(past) {
+  return String(past || '').replace(/^<b>You:<\/b>[^<]*<br>/, '')
+    .replace(/\s*\((under your line(, rounder)?|under someone's line about the list|under a question in pencil|under a line in pencil|in blue crayon|in crayon)\)\s*/g, ' ');
+}
+function replyHand(ans) { return /^<b>Amiya:/.test(ans) ? 'in blue crayon' : /^<b>Aja:/.test(ans) ? "in Aja's rounder hand" : 'in his hand'; }
 function replyHtml(page) {
   const r = ((G.S && G.S.replies) || {})[page]; const c = ((cfg().replies || {})[page]) || null;
   if (!r || !c || !replyVisible(page)) return '';
-  const o = (c.options || [])[r.i]; if (!o || !o.past) return '';
-  return `<span class="pastreply">${o.past}</span>`;
+  const o = r.i >= 0 ? (c.options || [])[r.i] : null;
+  const past = o ? o.past : c.typed; if (!past) return '';
+  const ans = replyAnswer(past);
+  const mine = (o ? `<span class="myline"><b>You:</b> <span class="pencil">${String(o.text).replace(/^"|"$/g, '')}</span></span>` : '') +
+    (r.own ? `${o ? '<br>' : ''}<span class="myline">${o ? '' : '<b>You:</b> '}<span class="pencil">“${ownEsc(r.own)}”</span> <small class="dim">(in pencil, in your hand)</small></span>` : '');
+  return `<span class="pastreply"><br>${mine}<br><span class="dim under">Under your line, ${replyHand(ans)}:</span><br>${ans}</span>`;
 }
-function writeReply(page, i) {
+function writeReply(page, i, own) {
   const S = G.S; S.replies = S.replies || {};
   if (S.replies[page]) return;
+  const t = ownClean(own);
   S.replies[page] = { i, ph: typeof phaseIndex === 'function' ? phaseIndex() : 0 };
+  if (t) { S.replies[page].own = t; (S.ownLines = S.ownLines || []).push({ page, text: t }); S.flags.r11_ownLine = true; }
   S.flags['wrote_' + page] = true; S.flags.r9_wrote = true;
   S.counts.r9_replies = (S.counts.r9_replies || 0) + 1;
 }
@@ -157,7 +175,7 @@ function loopWords(t) {
     .replace(/\{when ([\w,]+)\}([\s\S]*?)\{\/when\}/g, (m, f, x) => (f.split(',').every((k) => G.S.flags[k]) ? x : ''))
     .replace(/\{unless ([\w,]+)\}([\s\S]*?)\{\/unless\}/g, (m, f, x) => (f.split(',').some((k) => G.S.flags[k]) ? '' : x))
     .replace(/\{reply:(\w+)\}/g, (m, p) => replyHtml(p))
-    .replace(/\{leftNote\}/g, () => { const n = (cfg().leaveNotes || [])[G.S.leftNote]; return n ? n.text : ''; });
+    .replace(/\{leftNote\}/g, () => { if (G.S.leftNote === 'own') return ownEsc(G.S.leftNoteText || ownLast()); const n = (cfg().leaveNotes || [])[G.S.leftNote]; return n ? n.text : ''; });
 }
 /* Visible letting go: a verb that loosens shivers into an outline on the bar; a verb that goes
    crumbles there for a moment before it leaves, and the verb that carries its work now glows.
@@ -290,15 +308,29 @@ function replyWaiting(page) { const S = G.S; return !!(S && (cfg().replies || {}
 function replyBoxHtml(page) {
   const S = G.S; const c = (cfg().replies || {})[page]; if (!S || !c) return '';
   const r = (S.replies || {})[page];
-  if (r) { const o = (c.options || [])[r.i]; return o ? `<p class="myreply"><b>You:</b> <span class="pencil">${fill(String(o.text).replace(/^"|"$/g, ''))}</span> <small class="dim">(in pencil, in your hand)</small></p>` : ''; }
+  if (r) {
+    if (c.on === page && replyVisible(page)) return ''; // the answer under it is on this page now, with your line above it
+    const o = r.i >= 0 ? (c.options || [])[r.i] : null;
+    const a = o ? `<b>You:</b> <span class="pencil">${fill(String(o.text).replace(/^"|"$/g, ''))}</span>` : '';
+    const b = r.own ? `${o ? '<br>' : '<b>You:</b> '}<span class="pencil">“${ownEsc(r.own)}”</span>` : '';
+    return a || b ? `<p class="myreply">${a}${b} <small class="dim">(in pencil, in your hand)</small></p>` : '';
+  }
   if (!replyWaiting(page)) return '';
-  return `<div class="nb-reply"><p class="dim">${fill(cfg().replyPrompt || 'There is room under the last line. What do you say back?')}</p><p><b>You:</b></p>${(c.options || []).map((o, i) => `<button class="ghost reply-opt" data-reply="${page}|${i}">${fill(o.text)}</button>`).join(' ')} <button class="ghost reply-opt dim" data-reply="${page}|-1">Leave the margin blank</button></div>`;
+  return `<div class="nb-reply"><p class="dim">${fill(cfg().replyPrompt || 'There is room under the last line. What do you say back?')}</p>` +
+    `<label class="reply-own-l"><span class="dim">In your own words, in pencil (up to ${OWN_MAX} letters):</span><textarea class="reply-own" data-page="${page}" maxlength="${OWN_MAX}" rows="2" autocomplete="off"></textarea></label>` +
+    `<p class="dim reply-or">Then a line to go with it, or only yours:</p><p><b>You:</b></p>` +
+    `${(c.options || []).map((o, i) => `<button class="ghost reply-opt" data-reply="${page}|${i}">${fill(o.text)}</button>`).join(' ')} <button class="ghost reply-opt reply-mine" data-reply="${page}|-2">Write only my own words</button> <button class="ghost reply-opt dim" data-reply="${page}|-1">Leave the margin blank</button></div>`;
 }
-function nbReply(page, i) {
+function nbReply(page, i, own) {
   if (!replyWaiting(page)) return;
+  const t = ownClean(own);
   begin();
-  if (i < 0) { G.S.flags['wrote_' + page] = true; say('You leave it. Some pages are for reading.'); }
-  else { run([{ reply: [page, i] }, { evo: 1 }]); say('You write it small, under the last line, in pencil. Your handwriting looks strange next to his.'); }
+  if (i === -2 && !t) { say('<span class="dim">The line is still empty. Write something on it first, or tap one of the lines.</span>'); finish(); return; }
+  if (i < 0 && i !== -2) { G.S.flags['wrote_' + page] = true; say('You leave it. Some pages are for reading.'); }
+  else {
+    writeReply(page, i, t); run([{ evo: 1 }]);
+    say(t ? 'You write it small, under the last line, in pencil, in your own words. Your handwriting looks strange next to his.' : 'You write it small, under the last line, in pencil. Your handwriting looks strange next to his.');
+  }
   finish();
 }
 function writeBackOpen() {

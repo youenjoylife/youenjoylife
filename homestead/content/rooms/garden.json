@@ -5280,49 +5280,55 @@
           "text": "",
           "do": [
             {
-              "choice": {
-                "prompt": "Sit on the shed step and let time pass?",
-                "options": [
-                  {
-                    "text": "A day or two.",
-                    "then": [
-                      {
-                        "text": "Shelling beans on the step, talking.",
-                        "do": [
-                          {
-                            "clock": 1
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "A week.",
-                    "then": [
-                      {
-                        "text": "A week of weeding and watering.",
-                        "do": [
-                          {
-                            "clock": 3.5
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "No, back to work.",
-                    "then": [
-                      {
-                        "text": "Back to it."
-                      }
-                    ]
-                  }
-                ]
-              }
+              "rules": [
+                {
+                  "do": [
+                    {
+                      "rules": [
+                        {
+                          "text": "You sit on the shed step shelling beans, talking. A day or two goes by.",
+                          "do": [
+                            {
+                              "clock": 1
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ],
+                  "tag": "r11menus"
+                }
+              ]
             }
           ]
-        }
-      }
+        },
+        "stay": [
+          {
+            "text": "You sit on the shed step shelling beans, talking. A day or two goes by.",
+            "do": [
+              {
+                "clock": 1
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "text": "You let a week go: weeding and watering, the days running together.",
+            "do": [
+              {
+                "clock": 3.5
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "_verbs_r11menus": [
+        "stay",
+        "release"
+      ]
     },
     {
       "id": "barrel",

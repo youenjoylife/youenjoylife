@@ -891,17 +891,25 @@
         380
       ],
       "actions": {
-        "look": {
-          "text": "Not light, exactly. A place where the air is folded, shimmering like heat, like the inside of a soap bubble. Deep in it, every place you tended, small and bright, each inside the next. And shapes that might be a tall man, a woman, a small girl. Or might only be the shimmer.",
-          "do": [
-            {
-              "skill": [
-                "page_door",
-                "page_everywhere"
-              ]
-            }
-          ]
-        },
+        "look": [
+          {
+            "if": {
+              "flag": "__never"
+            },
+            "tag": "r11menus"
+          },
+          {
+            "text": "Not light, exactly. A place where the air is folded, shimmering like heat, like the inside of a soap bubble. Deep in it, every place you tended, small and bright, each inside the next. And shapes that might be a tall man, a woman, a small girl. Or might only be the shimmer.",
+            "do": [
+              {
+                "skill": [
+                  "page_door",
+                  "page_everywhere"
+                ]
+              }
+            ]
+          }
+        ],
         "listen": [
           {
             "if": {
@@ -924,183 +932,41 @@
             ]
           }
         ],
-        "use": {
-          "text": "You can't use the light. You can only choose."
-        },
-        "stay": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                "options": [
-                  {
-                    "text": "Let go, and go in.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "through"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Stay, and tend, for whoever comes next.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "stay"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not yet. Stand here a little longer.",
-                    "then": [
-                      {
-                        "text": "No hurry. There never was."
-                      }
-                    ]
-                  }
-                ]
+        "use": [
+          {
+            "tag": "r11menus",
+            "text": "You can't use the light. There is nowhere to go, nowhere to get to. The door has been here the whole time. You could stay, and tend, for whoever comes next. Or let go, and go in. Or not yet: the path back is right behind you."
+          }
+        ],
+        "stay": [
+          {
+            "text": "<i>Stay, and tend, for whoever comes next.</i>",
+            "do": [
+              {
+                "set": "ascended"
+              },
+              {
+                "skill": "t_circle"
+              },
+              {
+                "ending": "stay"
               }
-            }
-          ]
-        },
-        "open": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                "options": [
-                  {
-                    "text": "Let go, and go in.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "through"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Stay, and tend, for whoever comes next.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "stay"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not yet. Stand here a little longer.",
-                    "then": [
-                      {
-                        "text": "You stand in the circle a little longer. There was never any hurry."
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        "ask": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                "options": [
-                  {
-                    "text": "Let go, and go in.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "through"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Stay, and tend, for whoever comes next.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "stay"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not yet. Stand here a little longer.",
-                    "then": [
-                      {
-                        "text": "No hurry. There never was."
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        },
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "text": "It's already open. It always was. There is nowhere to go, nowhere to get to. The door has been here the whole time. You could stay, and tend, for whoever comes next. Or let go, and go in. Or not yet: the path back is right behind you.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask it what to do. It doesn't answer, because it isn't a question. There is nowhere to go, nowhere to get to. The door has been here the whole time. You could stay, and tend, for whoever comes next. Or let go, and go in. Or not yet: the path back is right behind you.",
+            "tag": "r11menus"
+          }
+        ],
         "be": [
           {
             "text": "There is the light, and the door, and no one standing apart from it, deciding. You don't go in. There's no in. There's only here, all the way through.",
@@ -1116,124 +982,25 @@
               }
             ],
             "tag": "r10acts"
-          },
-          {
-            "text": "",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                  "options": [
-                    {
-                      "text": "Let go, and go in.",
-                      "then": [
-                        {
-                          "text": "",
-                          "do": [
-                            {
-                              "set": "ascended"
-                            },
-                            {
-                              "skill": "t_circle"
-                            },
-                            {
-                              "ending": "through"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Stay, and tend, for whoever comes next.",
-                      "then": [
-                        {
-                          "text": "",
-                          "do": [
-                            {
-                              "set": "ascended"
-                            },
-                            {
-                              "skill": "t_circle"
-                            },
-                            {
-                              "ending": "stay"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Not yet. Stand here a little longer.",
-                      "then": [
-                        {
-                          "text": "No hurry. There never was."
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ]
           }
         ],
-        "release": {
-          "text": "",
-          "do": [
-            {
-              "choice": {
-                "prompt": "There is nowhere to go, nowhere to get to. The door has been here the whole time. What do you do?",
-                "options": [
-                  {
-                    "text": "Let go, and go in.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "through"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Stay, and tend, for whoever comes next.",
-                    "then": [
-                      {
-                        "text": "",
-                        "do": [
-                          {
-                            "set": "ascended"
-                          },
-                          {
-                            "skill": "t_circle"
-                          },
-                          {
-                            "ending": "stay"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Not yet. Stand here a little longer.",
-                    "then": [
-                      {
-                        "text": "No hurry. There never was."
-                      }
-                    ]
-                  }
-                ]
+        "release": [
+          {
+            "text": "<i>Let go, and go in.</i>",
+            "do": [
+              {
+                "set": "ascended"
+              },
+              {
+                "skill": "t_circle"
+              },
+              {
+                "ending": "through"
               }
-            }
-          ]
-        }
+            ],
+            "tag": "r11menus"
+          }
+        ]
       },
       "art": [
         {

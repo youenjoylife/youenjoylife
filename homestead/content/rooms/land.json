@@ -4030,101 +4030,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_back"
-                },
-                {
-                  "notFlag": [
-                    "smoke_fixed",
-                    "smoke_wait"
-                  ]
-                }
-              ]
-            },
-            "text": "On the chimney cap, small dark birds. One folds its wings and drops straight down the flue like a dropped glove. Swifts. Nesting in your chimney.",
-            "do": [
-              {
-                "set": "smoke_nest"
-              },
-              {
-                "focus": "smoke"
-              },
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "flag": "smoke_wait"
                 },
                 {
@@ -4227,103 +4132,6 @@
               }
             ],
             "tag": "chains_d"
-          },
-          {
-            "with": "*",
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
           }
         ],
         "open": [
@@ -4366,102 +4174,6 @@
               }
             ],
             "tag": "r9depth"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
           },
           {
             "if": {
@@ -4533,102 +4245,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -4695,102 +4311,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "all": [
                     {
                       "flag": "smoke_back"
@@ -4835,102 +4355,6 @@
             },
             "text": "You call up the chimney. The peeping stops all at once, and waits for you to go away.",
             "tag": "r9depth"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
           },
           {
             "if": {
@@ -5005,102 +4429,6 @@
               }
             ],
             "tag": "r8grip"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_nest"
-                },
-                {
-                  "all": [
-                    {
-                      "flag": "smoke_back"
-                    },
-                    {
-                      "notFlag": [
-                        "smoke_fixed",
-                        "smoke_wait"
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            "text": "The swifts, down in your chimney. What do you do?",
-            "do": [
-              {
-                "choice": {
-                  "prompt": "The swifts' nest, down in your chimney.",
-                  "options": [
-                    {
-                      "text": "Let them be. Cook at the fire circle until they fly.",
-                      "then": [
-                        {
-                          "text": "Suppers at the fire circle, then. Every dusk they pour out of the chimney and stitch the sky together, and every dawn they drop back in.",
-                          "do": [
-                            {
-                              "set": "smoke_wait"
-                            },
-                            {
-                              "mark": "smoke_waitAt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "ripple": {
-                                "text": "You let the swifts finish growing up in your chimney.",
-                                "thread": "swifts"
-                              }
-                            },
-                            {
-                              "letgo": [
-                                "make",
-                                "ruth"
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Lift the nest out, gently, and wedge it under the barn eaves.",
-                      "then": [
-                        {
-                          "text": "You lift it out on a long-handled scoop, nestlings and all, and wedge it under the barn eaves. The parents scold you for an hour, then find it. One more twist of lit straw, and the stove draws clean.",
-                          "do": [
-                            {
-                              "set": [
-                                "smoke_fixed",
-                                "smoke_moved"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "warmth": 1
-                              }
-                            },
-                            {
-                              "evo": 1
-                            },
-                            {
-                              "ripple": {
-                                "text": "You moved the swifts' nest to the barn eaves. They found it.",
-                                "thread": "swifts"
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              }
-            ],
-            "tag": "chains_a"
           },
           {
             "if": {
@@ -10752,6 +10080,1902 @@
         "make",
         "close"
       ]
+    },
+    {
+      "id": "r11_jeda",
+      "name": "Jeda and Oli, at the Gate Path",
+      "rect": [
+        1180,
+        700,
+        170,
+        210
+      ],
+      "if": {
+        "any": [
+          {
+            "all": [
+              {
+                "flag": "r11_jeda"
+              },
+              {
+                "notFlag": "riverasDone"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "flag": "r11_jedaBack"
+              },
+              {
+                "notFlag": "r11_jedaBackDone"
+              }
+            ]
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            1240,
+            820,
+            26,
+            70
+          ],
+          "fill": "#6a5a7a"
+        },
+        {
+          "circle": [
+            1240,
+            738,
+            18
+          ],
+          "fill": "#c89a78"
+        },
+        {
+          "rect": [
+            1210,
+            760,
+            22,
+            60
+          ],
+          "fill": "#5a4a3a",
+          "r": 6
+        },
+        {
+          "ellipse": [
+            1300,
+            845,
+            18,
+            48
+          ],
+          "fill": "#4a6a8a"
+        },
+        {
+          "circle": [
+            1300,
+            788,
+            14
+          ],
+          "fill": "#c89a78"
+        }
+      ],
+      "actions": {
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "riverasDone",
+                  "helpers"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 3
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "companion": "Jeda"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "You open the gate and leave it open. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "helpers"
+                ]
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You stop counting: two more mouths, a dry summer, the hay. The numbers go quiet. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "riverasDone",
+                  "helpers"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 3
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "companion": "Jeda"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "You let go of last year's arithmetic. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "helpers"
+                ]
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You go in and fill their pack from the shelves: beans, a loaf, dried berries, and you draw a map to the valley farms on the back of a seed packet. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "riverasTurned"
+                }
+              ]
+            },
+            "text": "You close the gate between you. \"I'm sorry. Not this year either.\" Jeda nods. This time she doesn't look back.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "You fill their pack again and hand it over the gate, and close it. \"I'm sorry. We can't keep anyone this year.\" Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You close the gate between you, gently, the way you'd close it on anyone. \"I'm sorry. We can't feed anyone else this year.\" Jeda nods like she expected it. Oli looks back at the goats once. The quiet afterward is a different kind of quiet.",
+            "do": [
+              {
+                "set": [
+                  "riverasTurned",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -2
+                }
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "riverasTurned"
+                }
+              ]
+            },
+            "text": "You close the gate between you. \"I'm sorry. Not this year either.\" Jeda nods. This time she doesn't look back.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "You fill their pack again and hand it over the gate, and close it. \"I'm sorry. We can't keep anyone this year.\" Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Jeda looks at it, and at you, kindly. \"We can't eat that,\" she says. \"Or drink it.\"",
+            "tag": "r11menus"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "spring_water"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "water_bucket"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "backstrap",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "backstrap"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "charcuterie",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "charcuterie"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "honey",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "honey"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "greens",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "greens"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "chokecherries"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "plums"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "berries"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "dried_apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "tomatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "potatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "cold_milk"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "milk"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "beans"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "bread",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "set": [
+                  "riverasHelped",
+                  "riverasDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "mark": "r11_jedaLeft"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach for the strap of Oli's pack, to carry it in. Jeda's hand gets there first. She doesn't know you yet, and nobody's said anything.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "A woman and a boy, one pack between them, dust to the knees. The boy is watching the barn. The gate is half open behind them and half shut in front, the way you left it.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "Jeda and Oli again, thinner. The same pack, lighter. The gate between you is a gate, that's all.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "\"Water,\" Jeda says again. \"Directions. Maybe work.\" She doesn't say the rest. Oli does: \"Can I see the goats?\" Three things you could do, and none of them is asking.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "\"The valley farms had no room,\" Jeda says. \"I'm not asking twice.\" She means it. She's waiting for the gate to open, or to close.",
+            "tag": "r11menus"
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You say hello. Jeda says hello. Oli says, \"Do the goats have names?\" The gate stays exactly as open as it was.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Oli, whispering to Bigu through the gate rails: \"We had a goat. Her name was Pepper.\" Jeda's stomach, loud in the quiet. Nobody mentions it.",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You stand with them a while. Nobody decides anything. The gate is still between you, half open, half shut, and it's yours.",
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You stop seeing two more mouths. You see a tired woman and a boy who looks at goats like they're the first good thing in weeks. The gate is only a gate.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "open",
+        "release",
+        "make",
+        "close",
+        "use",
+        "take",
+        "look",
+        "ask",
+        "speak",
+        "listen",
+        "stay",
+        "soften"
+      ]
+    },
+    {
+      "id": "r11_wendall",
+      "name": "Wendall, at the Gate",
+      "rect": [
+        1180,
+        700,
+        170,
+        210
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_wendall"
+          },
+          {
+            "notFlag": "wendallHere"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1290,
+            760,
+            160,
+            90
+          ],
+          "fill": "#8a8a7a",
+          "r": 14
+        },
+        {
+          "ellipse": [
+            1235,
+            830,
+            30,
+            72
+          ],
+          "fill": "#6a5a48"
+        },
+        {
+          "circle": [
+            1235,
+            745,
+            20
+          ],
+          "fill": "#d8b898"
+        },
+        {
+          "ellipse": [
+            1235,
+            760,
+            16,
+            10
+          ],
+          "fill": "#e8e8e0"
+        }
+      ],
+      "actions": {
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You let go of being careful with strangers. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You put out your hand. He shakes it with a hand like a bark mitten. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You push the gate open with your boot and point at the woodpile. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "He looks at it and grins. \"Keep it. I'm only after a place to park.\" He's still on his side of the gate.",
+            "tag": "r11menus"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You keep the gate where it is, half shut. \"One night. Then we'll see.\" One night becomes a week. By the end of it, nobody remembers there was a question.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "An old man with white in his beard and sawdust in the white, cap in his hands, on the far side of a gate that isn't latched. He hasn't touched it. He won't.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You ask what he's after. \"A roof to put over somebody,\" he says. \"Mine's a van. I don't come in where I'm not let in.\"",
+            "tag": "r11menus"
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "\"Nice place,\" he says. \"Somebody built it right.\" He looks at the gate latch, and not at you. Waiting.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "The van ticking as it cools. Wendall humming something old. He doesn't reach for the gate.",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You stay where you are. So does he. It could go on all day. It's your gate.",
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You stop seeing a stranger. You see an old man who has been let in and turned away enough times to know to wait. The latch is up to you.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "open",
+        "release",
+        "take",
+        "make",
+        "use",
+        "close",
+        "look",
+        "ask",
+        "speak",
+        "listen",
+        "stay",
+        "soften"
+      ]
     }
   ],
   "exits": [
@@ -11252,7 +12476,9 @@
     "kindlingbox",
     "r9_hens",
     "r9_doe",
-    "r10_ruth"
+    "r10_ruth",
+    "r11_jeda",
+    "r11_wendall"
   ],
   "earlyExits": [
     "kitchen",

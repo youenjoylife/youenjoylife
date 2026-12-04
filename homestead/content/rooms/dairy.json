@@ -872,49 +872,26 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "The milk is chilled and the cream has risen. What do you want?",
-                  "options": [
-                    {
-                      "text": "Skim off the cream, and keep the skimmed milk too.",
-                      "then": [
-                        {
-                          "text": "You ladle off the thin cream into its own crock. Patience was the trick.",
-                          "do": [
-                            {
-                              "unset": "milkChilling"
-                            },
-                            {
-                              "give": "cream"
-                            },
-                            {
-                              "give": "cold_milk"
-                            },
-                            {
-                              "skill": "cream"
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Take the whole milk as it is, for cheese or yogurt.",
-                      "then": [
-                        {
-                          "text": "You lift out the cold milk.",
-                          "do": [
-                            {
-                              "unset": "milkChilling"
-                            },
-                            {
-                              "give": "cold_milk"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                "rules": [
+                  {
+                    "text": "You ladle off the thin cream into its own crock. Patience was the trick.",
+                    "do": [
+                      {
+                        "unset": "milkChilling"
+                      },
+                      {
+                        "give": "cream"
+                      },
+                      {
+                        "give": "cold_milk"
+                      },
+                      {
+                        "skill": "cream"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           },
@@ -1063,69 +1040,56 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Cultured butter: the cultured cream is thick and tangy. How cold should it be when you churn?",
-                  "options": [
-                    {
-                      "text": "Chilled hard: 34 to 38°F.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You chill it hard, 34 to 38°F, and churn. The cultured butter gathers in tangy white clumps: goat butter is white, not yellow. You wash it in cold water and press it.",
+                    "do": [
+                      {
+                        "take": "yogurt"
+                      },
+                      {
+                        "give": "butter"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "skill": "butter"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You chill it hard, 34 to 38°F, and churn. The cultured butter gathers in tangy white clumps: goat butter is white, not yellow. You wash it in cold water and press it.",
-                          "do": [
-                            {
-                              "take": "yogurt"
-                            },
-                            {
-                              "give": "butter"
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "skill": "butter"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
+                          "flag": "r11_k_butter"
+                        },
+                        {
+                          "skill": "butter"
+                        },
+                        {
+                          "flag": "r11_card_butter"
                         }
                       ]
                     },
-                    {
-                      "text": "Warm, to speed it up.",
-                      "then": [
-                        {
-                          "text": "The butterfat goes soft and greasy and won't gather. You've made warm, sad soup. Next time: chill it to 34 to 38°F first.",
-                          "do": [
-                            {
-                              "take": "yogurt"
-                            },
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
-                        }
-                      ]
-                    },
-                    {
-                      "text": "Just cool, around 60°F.",
-                      "then": [
-                        {
-                          "text": "Not cold enough. It churns and churns and never quite comes together. Chill it hard, 34 to 38°F.",
-                          "do": [
-                            {
-                              "clock": 0.5
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "Not cold enough. It churns and churns and never quite comes together. Chill it hard, 34 to 38°F.",
+                    "do": [
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "set": "r11_k_butter"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           },
@@ -1145,11 +1109,28 @@
             "text": "You churn slowly, not hurrying it. Your arms get the rhythm before your head does.",
             "tag": "r8grip"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_butter"
+            },
+            "text": "You ask the churn. Burned into the paddle handle: COLD. 34 TO 38. COLDER THAN YOU THINK.",
+            "do": [
+              {
+                "set": "r11_k_butter"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
       },
       "_verbs_r8grip": [
         "listen",
         "stay"
+      ],
+      "_verbs_r11menus": [
+        "ask"
       ]
     },
     {
@@ -1388,57 +1369,59 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Milk and rennet. How do you make the cheese?",
-                  "options": [
-                    {
-                      "text": "Warm the raw milk gently to 88-90°F, add active clabber for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
+                    "do": [
+                      {
+                        "take": "cold_milk"
+                      },
+                      {
+                        "give": "cheese"
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": [
+                          "cheese",
+                          "rennet"
+                        ]
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "skill": "raw_milk"
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
-                          "do": [
-                            {
-                              "take": "cold_milk"
-                            },
-                            {
-                              "give": "cheese"
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": [
-                                "cheese",
-                                "rennet"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "skill": "raw_milk"
-                            }
-                          ]
+                          "flag": "r11_k_cheese"
+                        },
+                        {
+                          "skill": "cheese"
                         }
                       ]
                     },
-                    {
-                      "text": "Boil the milk hard first, then add rennet.",
-                      "then": [
-                        {
-                          "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
-                          "do": [
-                            {
-                              "take": "cold_milk"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
+                    "do": [
+                      {
+                        "take": "cold_milk"
+                      },
+                      {
+                        "set": "r11_k_cheese"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -1665,57 +1648,59 @@
                     "text": "",
                     "do": [
                       {
-                        "choice": {
-                          "prompt": "Milk and rennet. How do you make the cheese?",
-                          "options": [
-                            {
-                              "text": "Warm the raw milk gently to 88-90°F, add active clabber for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
-                              "then": [
+                        "rules": [
+                          {
+                            "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "give": "cheese"
+                              },
+                              {
+                                "clock": 1
+                              },
+                              {
+                                "skill": [
+                                  "cheese",
+                                  "rennet"
+                                ]
+                              },
+                              {
+                                "meter": {
+                                  "spirit": 1
+                                }
+                              },
+                              {
+                                "skill": "raw_milk"
+                              }
+                            ],
+                            "if": {
+                              "any": [
                                 {
-                                  "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    },
-                                    {
-                                      "give": "cheese"
-                                    },
-                                    {
-                                      "clock": 1
-                                    },
-                                    {
-                                      "skill": [
-                                        "cheese",
-                                        "rennet"
-                                      ]
-                                    },
-                                    {
-                                      "meter": {
-                                        "spirit": 1
-                                      }
-                                    },
-                                    {
-                                      "skill": "raw_milk"
-                                    }
-                                  ]
+                                  "flag": "r11_k_cheese"
+                                },
+                                {
+                                  "skill": "cheese"
                                 }
                               ]
                             },
-                            {
-                              "text": "Boil the milk hard first, then add rennet.",
-                              "then": [
-                                {
-                                  "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
+                            "tag": "r11menus"
+                          },
+                          {
+                            "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "set": "r11_k_cheese"
+                              }
+                            ],
+                            "tag": "r11menus"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -1945,57 +1930,59 @@
                     "text": "",
                     "do": [
                       {
-                        "choice": {
-                          "prompt": "Milk and rennet. How do you make the cheese?",
-                          "options": [
-                            {
-                              "text": "Warm the raw milk gently to 88-90°F, add active clabber for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
-                              "then": [
+                        "rules": [
+                          {
+                            "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "give": "cheese"
+                              },
+                              {
+                                "clock": 1
+                              },
+                              {
+                                "skill": [
+                                  "cheese",
+                                  "rennet"
+                                ]
+                              },
+                              {
+                                "meter": {
+                                  "spirit": 1
+                                }
+                              },
+                              {
+                                "skill": "raw_milk"
+                              }
+                            ],
+                            "if": {
+                              "any": [
                                 {
-                                  "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    },
-                                    {
-                                      "give": "cheese"
-                                    },
-                                    {
-                                      "clock": 1
-                                    },
-                                    {
-                                      "skill": [
-                                        "cheese",
-                                        "rennet"
-                                      ]
-                                    },
-                                    {
-                                      "meter": {
-                                        "spirit": 1
-                                      }
-                                    },
-                                    {
-                                      "skill": "raw_milk"
-                                    }
-                                  ]
+                                  "flag": "r11_k_cheese"
+                                },
+                                {
+                                  "skill": "cheese"
                                 }
                               ]
                             },
-                            {
-                              "text": "Boil the milk hard first, then add rennet.",
-                              "then": [
-                                {
-                                  "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
+                            "tag": "r11menus"
+                          },
+                          {
+                            "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "set": "r11_k_cheese"
+                              }
+                            ],
+                            "tag": "r11menus"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2225,57 +2212,59 @@
                     "text": "",
                     "do": [
                       {
-                        "choice": {
-                          "prompt": "Milk and rennet. How do you make the cheese?",
-                          "options": [
-                            {
-                              "text": "Warm the raw milk gently to 88-90°F, add active clabber for its wild culture, stir in the rennet and let it set. Cut the curd, drain, salt, mold and press.",
-                              "then": [
+                        "rules": [
+                          {
+                            "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "give": "cheese"
+                              },
+                              {
+                                "clock": 1
+                              },
+                              {
+                                "skill": [
+                                  "cheese",
+                                  "rennet"
+                                ]
+                              },
+                              {
+                                "meter": {
+                                  "spirit": 1
+                                }
+                              },
+                              {
+                                "skill": "raw_milk"
+                              }
+                            ],
+                            "if": {
+                              "any": [
                                 {
-                                  "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    },
-                                    {
-                                      "give": "cheese"
-                                    },
-                                    {
-                                      "clock": 1
-                                    },
-                                    {
-                                      "skill": [
-                                        "cheese",
-                                        "rennet"
-                                      ]
-                                    },
-                                    {
-                                      "meter": {
-                                        "spirit": 1
-                                      }
-                                    },
-                                    {
-                                      "skill": "raw_milk"
-                                    }
-                                  ]
+                                  "flag": "r11_k_cheese"
+                                },
+                                {
+                                  "skill": "cheese"
                                 }
                               ]
                             },
-                            {
-                              "text": "Boil the milk hard first, then add rennet.",
-                              "then": [
-                                {
-                                  "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
-                                  "do": [
-                                    {
-                                      "take": "cold_milk"
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
+                            "tag": "r11menus"
+                          },
+                          {
+                            "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
+                            "do": [
+                              {
+                                "take": "cold_milk"
+                              },
+                              {
+                                "set": "r11_k_cheese"
+                              }
+                            ],
+                            "tag": "r11menus"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2293,11 +2282,28 @@
             "with": "*",
             "text": "Use Make on the press with chilled milk and rennet."
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_cheese"
+            },
+            "text": "You ask the press. Pinned to the follower board, in Aja's round hand: WARM, NEVER BOIL. 88-90. A SPOON OF CLABBER. RENNET. WAIT. CUT, DRAIN, SALT, MOLD, PRESS.",
+            "do": [
+              {
+                "set": "r11_k_cheese"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
       },
       "if": {
         "flag": "yearTwo"
-      }
+      },
+      "_verbs_r11menus": [
+        "ask"
+      ]
     },
     {
       "id": "crocks",

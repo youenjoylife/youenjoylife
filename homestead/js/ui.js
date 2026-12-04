@@ -854,6 +854,7 @@ function renderOverlay() {
     if (end.white) {
       const lines = end.text.slice(); if (end.holo && G.S.flags.crossedOnce) lines.splice(1, 0, "You've stood at this edge once before. This time, nobody asks you to go back.");
       (end.more || []).filter((m) => test(m.if)).forEach((m) => lines.splice(Math.max(1, lines.length - 1), 0, m.text)); // what you tended comes with you
+      { const yi = lines.findIndex((l) => /And one you know\. Yours\./.test(l)); const own = typeof ownLast === 'function' ? ownLast() : ''; if (yi >= 0 && own) lines.splice(yi + 1, 0, `<span class="pencil">“${ownEsc(own)}”</span>`); } // r11: one of the lines you wrote, in your own hand
       // white light, and no answers
       ov.innerHTML = `<div class="whiteout${end.holo ? ' holo' : ''}" role="dialog" aria-label="The end">${end.holo ? `<div class="holo-field" aria-hidden="true">${($('#paintimg') || {}).src ? `<img class="holo-a" src="${$('#paintimg').src}" alt=""><img class="holo-b" src="${$('#paintimg').src}" alt="">` : ''}<div class="holo-glow"></div></div>` : ''}${lines.map((p, i) => `<p style="--d:${2 + i * 4.2}s">${fill(p)}</p>`).join('')}<p class="w-end" style="--d:${3 + lines.length * 4.2 + 2}s">The end.</p><button class="w-again" id="b-new" style="--d:${3 + lines.length * 4.2 + 6}s">Start again at the gate</button></div>`;
       return;
@@ -1116,7 +1117,7 @@ function wire() {
     if (id === 'b-quest') { G.ui.overlay = { kind: 'quest' }; return renderOverlay(); }
     if (id === 'b-print-cards') return printCards();
     if (id === 'b-log') { G.ui.overlay = { kind: 'log' }; return renderOverlay(); }
-    if (t.dataset.reply !== undefined && G.ui.overlay && G.ui.overlay.kind === 'notebook') { const [pg, n] = t.dataset.reply.split('|'); nbReply(pg, +n); return renderOverlay(); } // r10: write back
+    if (t.dataset.reply !== undefined && G.ui.overlay && G.ui.overlay.kind === 'notebook') { const [pg, n] = t.dataset.reply.split('|'); const ta = [...document.querySelectorAll('#overlay textarea.reply-own')].find((x) => x.dataset.page === pg); nbReply(pg, +n, ta ? ta.value : ''); return renderOverlay(); } // r10: write back (r11: in your own words too)
     if (t.dataset.skill && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = t.dataset.skill; return renderOverlay(); }
     if (t.dataset.nbview && G.ui.overlay && G.ui.overlay.kind === 'notebook') { G.ui.overlay.open = null; G.ui.overlay.view = t.dataset.nbview; return renderOverlay(); }
     if (t.dataset.focus !== undefined && G.ui.overlay && G.ui.overlay.kind === 'quest') { G.S.focus = t.dataset.focus || null; if (t.dataset.focus) G.S.counts['pznudge_' + t.dataset.focus] = 0; return renderOverlay(); }

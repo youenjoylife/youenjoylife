@@ -4372,49 +4372,54 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Dry beans. How do you cook them?",
-                  "options": [
-                    {
-                      "text": "Pick out the pebbles, rinse, soak overnight, then simmer low and slow.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You pick out three pebbles and a very small twig, rinse, soak overnight, and let them simmer half a day on the back of the stove. Creamy, smoky, filling. A pot of beans goes a long way.",
+                    "do": [
+                      {
+                        "take": "beans"
+                      },
+                      {
+                        "meter": {
+                          "food": 1,
+                          "spirit": 1
+                        }
+                      },
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "skill": "beans"
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You pick out three pebbles and a very small twig, rinse, soak overnight, and let them simmer half a day on the back of the stove. Creamy, smoky, filling. A pot of beans goes a long way.",
-                          "do": [
-                            {
-                              "take": "beans"
-                            },
-                            {
-                              "meter": {
-                                "food": 1,
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "clock": 1
-                            },
-                            {
-                              "skill": "beans"
-                            }
-                          ]
+                          "flag": "r11_k_beans"
+                        },
+                        {
+                          "skill": "beans"
+                        },
+                        {
+                          "flag": "r11_card_beans"
                         }
                       ]
                     },
-                    {
-                      "text": "Straight into boiling water, dry, for an hour.",
-                      "then": [
-                        {
-                          "text": "An hour later: beans like gravel. Two more hours: beans like gravel that's tired. Soak them first. It saves fuel.",
-                          "do": [
-                            {
-                              "clock": 1
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "An hour later: beans like gravel. Two more hours: beans like gravel that's tired. Soak them first. It saves fuel.",
+                    "do": [
+                      {
+                        "clock": 1
+                      },
+                      {
+                        "set": "r11_k_beans"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           },
@@ -5180,6 +5185,18 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_beans"
+            },
+            "text": "You ask the stove about beans. The bean pot on the back of it has a pebble glued to its lid, and under it, in pencil: SOAK FIRST.",
+            "do": [
+              {
+                "set": "r11_k_beans"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -6835,75 +6852,68 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "You stir the ash into water and let it settle overnight. Now what?",
-                  "options": [
-                    {
-                      "text": "Gently pour off the clear water and leave the settled ash behind.",
-                      "then": [
+                "rules": [
+                  {
+                    "text": "You tilt the crock slowly, away from your face, and pour off the clear lye water. The ash stays behind. Careful: it's caustic.",
+                    "do": [
+                      {
+                        "take": "ash"
+                      },
+                      {
+                        "swap": [
+                          "water_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "give": "lye_water"
+                      },
+                      {
+                        "skill": "nixtamal"
+                      },
+                      {
+                        "clock": 0.5
+                      }
+                    ],
+                    "if": {
+                      "any": [
                         {
-                          "text": "You tilt the crock slowly, away from your face, and pour off the clear lye water. The ash stays behind. Careful: it's caustic.",
-                          "do": [
-                            {
-                              "take": "ash"
-                            },
-                            {
-                              "swap": [
-                                "water_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "give": "lye_water"
-                            },
-                            {
-                              "skill": "nixtamal"
-                            },
-                            {
-                              "clock": 0.5
-                            }
-                          ]
+                          "flag": "r11_k_nixtamal"
+                        },
+                        {
+                          "skill": "nixtamal"
+                        },
+                        {
+                          "flag": "r11_card_nixtamal"
                         }
                       ]
                     },
-                    {
-                      "text": "Stir it all back up and pour the whole lot in with the corn.",
-                      "then": [
-                        {
-                          "text": "Gritty, gray corn that tastes like a fireplace. Pour off the clear water and leave the ash behind.",
-                          "do": [
-                            {
-                              "take": "ash"
-                            },
-                            {
-                              "swap": [
-                                "water_bucket",
-                                "bucket"
-                              ]
-                            },
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "Gritty, gray corn that tastes like a fireplace. Pour off the clear water and leave the ash behind.",
+                    "do": [
+                      {
+                        "take": "ash"
+                      },
+                      {
+                        "swap": [
+                          "water_bucket",
+                          "bucket"
+                        ]
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
                         }
-                      ]
-                    },
-                    {
-                      "text": "Lift the crock up close to your face to see if it's clear.",
-                      "then": [
-                        {
-                          "do": [
-                            {
-                              "die": "lye_eyes"
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
+                      },
+                      {
+                        "set": "r11_k_nixtamal"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -6958,6 +6968,20 @@
               }
             ],
             "tag": "chains_a"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "r11_k_nixtamal"
+            },
+            "text": "You ask the crock. Painted on its shoulder: POUR OFF ONLY THE CLEAR. AWAY FROM YOUR FACE.",
+            "do": [
+              {
+                "set": "r11_k_nixtamal"
+              }
+            ],
+            "tag": "r11menus"
           }
         ]
       },
@@ -7032,6 +7056,9 @@
         "take",
         "make",
         "open"
+      ],
+      "_verbs_r11menus": [
+        "ask"
       ]
     },
     {
@@ -7338,85 +7365,97 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Before the loaf goes in, you test the heat: your hand held 6 inches from the oven floor. How long can you hold it?",
-                  "options": [
-                    {
-                      "text": "About a second. It's fierce.",
-                      "then": [
-                        {
-                          "text": "Too hot. The crust blackens before the middle sets. You eat the inside with {friend}, laughing, crusts to the hens.",
-                          "do": [
-                            {
-                              "take": "dough"
-                            },
-                            {
-                              "unset": "ovenHot"
-                            },
-                            {
-                              "skill": "sourdough"
-                            }
-                          ]
-                        }
-                      ]
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "r11_ov3"
                     },
-                    {
-                      "text": "Three or four seconds.",
-                      "then": [
-                        {
-                          "text": "Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
-                          "do": [
-                            {
-                              "take": "dough"
-                            },
-                            {
-                              "give": "bread"
-                            },
-                            {
-                              "unset": "ovenHot"
-                            },
-                            {
-                              "skill": "sourdough"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            },
-                            {
-                              "set": "breadBaked"
-                            }
-                          ]
-                        }
-                      ]
+                    "text": "Too cool. The loaf bakes pale and dense, with no crust to speak of. Still bread. Barely.",
+                    "do": [
+                      {
+                        "take": "dough"
+                      },
+                      {
+                        "give": "bread"
+                      },
+                      {
+                        "unset": "ovenHot"
+                      },
+                      {
+                        "skill": "sourdough"
+                      },
+                      {
+                        "set": "breadBaked"
+                      },
+                      {
+                        "unset": [
+                          "r11_ov1",
+                          "r11_ov2",
+                          "r11_ov3"
+                        ]
+                      }
+                    ],
+                    "tag": "r11menus"
+                  },
+                  {
+                    "if": {
+                      "flag": "r11_ov2"
                     },
-                    {
-                      "text": "Ten seconds, comfortably.",
-                      "then": [
-                        {
-                          "text": "Too cool. The loaf bakes pale and dense, with no crust to speak of. Still bread. Barely.",
-                          "do": [
-                            {
-                              "take": "dough"
-                            },
-                            {
-                              "give": "bread"
-                            },
-                            {
-                              "unset": "ovenHot"
-                            },
-                            {
-                              "skill": "sourdough"
-                            },
-                            {
-                              "set": "breadBaked"
-                            }
-                          ]
+                    "text": "Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
+                    "do": [
+                      {
+                        "take": "dough"
+                      },
+                      {
+                        "give": "bread"
+                      },
+                      {
+                        "unset": "ovenHot"
+                      },
+                      {
+                        "skill": "sourdough"
+                      },
+                      {
+                        "meter": {
+                          "spirit": 1
                         }
-                      ]
-                    }
-                  ]
-                }
+                      },
+                      {
+                        "set": "breadBaked"
+                      },
+                      {
+                        "unset": [
+                          "r11_ov1",
+                          "r11_ov2",
+                          "r11_ov3"
+                        ]
+                      }
+                    ],
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "You slide the loaf in without testing the heat. Too hot. The crust blackens before the middle sets. You eat the inside with {friend}, laughing, crusts to the hens.",
+                    "do": [
+                      {
+                        "take": "dough"
+                      },
+                      {
+                        "unset": "ovenHot"
+                      },
+                      {
+                        "skill": "sourdough"
+                      },
+                      {
+                        "unset": [
+                          "r11_ov1",
+                          "r11_ov2",
+                          "r11_ov3"
+                        ]
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -9147,59 +9186,22 @@
           "text": "",
           "do": [
             {
-              "choice": {
-                "prompt": "You thumb through the cards. Which one?",
-                "options": [
-                  {
-                    "text": "OVEN: hand six inches off the floor. …",
-                    "then": [
-                      {
-                        "text": "\"OVEN: hand six inches off the floor. Count three, four. If you can't make three, wait. If you can make ten, feed it.\""
-                      }
-                    ]
-                  },
-                  {
-                    "text": "NIXTAMAL: ash + water, settle overnig…",
-                    "then": [
-                      {
-                        "text": "\"NIXTAMAL: ash + water, settle overnight, pour off ONLY the clear. Simmer corn till the skins slip. Rinse, rinse, rinse.\""
-                      }
-                    ]
-                  },
-                  {
-                    "text": "BUTTER: cream from the cooler after t…",
-                    "then": [
-                      {
-                        "text": "\"BUTTER: culture the cream warm, 68-72°F, half a day to a day. Chill it to 34-38°F. Churn till it thumps. Wash cold.\""
-                      }
-                    ]
-                  },
-                  {
-                    "text": "BEANS: pick out the pebbles (there ar…",
-                    "then": [
-                      {
-                        "text": "\"BEANS: pick out the pebbles (there are always pebbles). Soak overnight. Low and slow.\""
-                      }
-                    ]
-                  },
-                  {
-                    "text": "FOR WHOEVER COMES NEXT: Cook together…",
-                    "then": [
-                      {
-                        "text": "\"FOR WHOEVER COMES NEXT: Cook together. It's the best part.\""
-                      }
-                    ]
-                  },
-                  {
-                    "text": "Close the box.",
-                    "then": [
-                      {
-                        "text": "You close the box. The cards smell like cinnamon and smoke."
-                      }
-                    ]
-                  }
-                ]
-              }
+              "rules": [
+                {
+                  "text": "You thumb through the cards, one after another, in a hand that isn't always the same hand:<br>\"OVEN: hand six inches off the floor. Count three, four. If you can't make three, wait. If you can make ten, feed it.\"<br>\"NIXTAMAL: ash + water, settle overnight, pour off ONLY the clear. Simmer corn till the skins slip. Rinse, rinse, rinse.\"<br>\"BUTTER: culture the cream warm, 68-72°F, half a day to a day. Chill it to 34-38°F. Churn till it thumps. Wash cold.\"<br>\"BEANS: pick out the pebbles (there are always pebbles). Soak overnight. Low and slow.\"<br>\"FOR WHOEVER COMES NEXT: Cook together. It's the best part.\"<br><span class=\"dim\">You close the box. The cards smell like cinnamon and smoke.</span>",
+                  "do": [
+                    {
+                      "set": [
+                        "r11_card_oven",
+                        "r11_card_nixtamal",
+                        "r11_card_butter",
+                        "r11_card_beans"
+                      ]
+                    }
+                  ],
+                  "tag": "r11menus"
+                }
+              ]
             }
           ]
         }

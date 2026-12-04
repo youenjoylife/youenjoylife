@@ -550,6 +550,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Juniper, all four feet planted, looking at you. Not at the stand. At you. The grain can is right there.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "milkLearned"
                 },
                 {
@@ -702,6 +716,39 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "tighten": "take"
+              },
+              {
+                "set": "st_juniperBalk"
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "mark": "r9_collar"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -1287,6 +1334,64 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "skill": "t_relationship"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "pail"
+                    },
+                    "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
+                    "do": [
+                      {
+                        "swap": [
+                          "pail",
+                          "milk"
+                        ]
+                      },
+                      {
+                        "unset": "dirtyMilk"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "mark": "milkedAt"
+                      },
+                      {
+                        "set": "loops_asked_milk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "set": "st_juniperBalk"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "all": [
@@ -1601,6 +1706,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Juniper, all four feet planted, looking at you. Not at the stand. At you. The grain can is right there.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -1736,90 +1855,43 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
-                  "options": [
-                    {
-                      "text": "Take her collar and pull her up. She's done it a hundred times.",
-                      "then": [
-                        {
-                          "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
-                          "do": [
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            },
-                            {
-                              "tighten": "take"
-                            },
-                            {
-                              "set": "st_juniperBalk"
-                            },
-                            {
-                              "grasp": "take"
-                            },
-                            {
-                              "mark": "r9_collar"
-                            }
-                          ]
-                        }
-                      ]
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "r11_balk"
                     },
-                    {
-                      "text": "Stand beside her. Offer the grain. Wait. Ask.",
-                      "then": [
-                        {
-                          "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
-                          "do": [
-                            {
-                              "set": "goatAsked"
-                            },
-                            {
-                              "evo": 3
-                            },
-                            {
-                              "skill": "t_relationship"
-                            },
-                            {
-                              "rules": [
-                                {
-                                  "if": {
-                                    "has": "pail"
-                                  },
-                                  "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
-                                  "do": [
-                                    {
-                                      "swap": [
-                                        "pail",
-                                        "milk"
-                                      ]
-                                    },
-                                    {
-                                      "unset": "dirtyMilk"
-                                    },
-                                    {
-                                      "clock": 0.5
-                                    },
-                                    {
-                                      "mark": "milkedAt"
-                                    },
-                                    {
-                                      "set": "loops_asked_milk"
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "set": "st_juniperBalk"
-                            }
-                          ]
+                    "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
+                    "do": [
+                      {
+                        "meter": {
+                          "spirit": -1
                         }
-                      ]
-                    }
-                  ]
-                }
+                      },
+                      {
+                        "tighten": "take"
+                      },
+                      {
+                        "set": "st_juniperBalk"
+                      },
+                      {
+                        "grasp": "take"
+                      },
+                      {
+                        "mark": "r9_collar"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
+                    "do": [
+                      {
+                        "set": "r11_balk"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           },
@@ -2001,85 +2073,118 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
-                  "options": [
-                    {
-                      "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
-                      "then": [
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
                         {
-                          "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
-                          "do": [
-                            {
-                              "swap": [
-                                "pail",
-                                "milk"
-                              ]
-                            },
-                            {
-                              "unset": "dirtyMilk"
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "mark": "milkedAt"
-                            },
-                            {
-                              "skill": "milking"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 1
-                              }
-                            }
-                          ]
+                          "act": 4
+                        },
+                        {
+                          "flag": "r11_slow"
                         }
                       ]
                     },
-                    {
-                      "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
-                      "then": [
-                        {
-                          "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
-                          "do": [
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                          "options": [
                             {
-                              "swap": [
-                                "pail",
-                                "milk"
+                              "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
+                              "then": [
+                                {
+                                  "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    },
+                                    {
+                                      "evo": 2
+                                    }
+                                  ]
+                                }
                               ]
-                            },
-                            {
-                              "unset": "dirtyMilk"
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "mark": "milkedAt"
-                            },
-                            {
-                              "skill": "milking"
-                            },
-                            {
-                              "meter": {
-                                "spirit": 2
-                              }
-                            },
-                            {
-                              "evo": 2
                             }
-                          ]
+                          ],
+                          "hands": "milking",
+                          "good": 0
                         }
-                      ],
-                      "if": {
-                        "act": 4
+                      },
+                      {
+                        "unset": "r11_slow"
                       }
-                    }
-                  ],
-                  "hands": "milking",
-                  "good": 0
-                }
+                    ],
+                    "tag": "r11menus"
+                  },
+                  {
+                    "do": [
+                      {
+                        "choice": {
+                          "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                          "options": [
+                            {
+                              "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                              "then": [
+                                {
+                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
+                                  "do": [
+                                    {
+                                      "swap": [
+                                        "pail",
+                                        "milk"
+                                      ]
+                                    },
+                                    {
+                                      "unset": "dirtyMilk"
+                                    },
+                                    {
+                                      "clock": 0.5
+                                    },
+                                    {
+                                      "mark": "milkedAt"
+                                    },
+                                    {
+                                      "skill": "milking"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 1
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ],
+                          "hands": "milking",
+                          "good": 0
+                        }
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
@@ -2348,60 +2453,43 @@
                     "text": "",
                     "do": [
                       {
-                        "choice": {
-                          "prompt": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
-                          "options": [
-                            {
-                              "text": "Take her collar and pull her up. She's done it a hundred times.",
-                              "then": [
-                                {
-                                  "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
-                                  "do": [
-                                    {
-                                      "meter": {
-                                        "spirit": -1
-                                      }
-                                    },
-                                    {
-                                      "tighten": "take"
-                                    },
-                                    {
-                                      "set": "st_juniperBalk"
-                                    },
-                                    {
-                                      "grasp": "take"
-                                    },
-                                    {
-                                      "mark": "r9_collar"
-                                    }
-                                  ]
-                                }
-                              ]
+                        "rules": [
+                          {
+                            "if": {
+                              "flag": "r11_balk"
                             },
-                            {
-                              "text": "Stand beside her. Offer the grain. Wait. Ask.",
-                              "then": [
-                                {
-                                  "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
-                                  "do": [
-                                    {
-                                      "set": "goatAsked"
-                                    },
-                                    {
-                                      "evo": 3
-                                    },
-                                    {
-                                      "skill": "t_relationship"
-                                    },
-                                    {
-                                      "set": "st_juniperBalk"
-                                    }
-                                  ]
+                            "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
+                            "do": [
+                              {
+                                "meter": {
+                                  "spirit": -1
                                 }
-                              ]
-                            }
-                          ]
-                        }
+                              },
+                              {
+                                "tighten": "take"
+                              },
+                              {
+                                "set": "st_juniperBalk"
+                              },
+                              {
+                                "grasp": "take"
+                              },
+                              {
+                                "mark": "r9_collar"
+                              }
+                            ],
+                            "tag": "r11menus"
+                          },
+                          {
+                            "text": "Juniper won't get up on the stand today. She plants her feet and looks at you.",
+                            "do": [
+                              {
+                                "set": "r11_balk"
+                              }
+                            ],
+                            "tag": "r11menus"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -2469,85 +2557,118 @@
                     "text": "",
                     "do": [
                       {
-                        "choice": {
-                          "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
-                          "options": [
-                            {
-                              "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
-                              "then": [
+                        "rules": [
+                          {
+                            "if": {
+                              "all": [
                                 {
-                                  "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
-                                  "do": [
-                                    {
-                                      "swap": [
-                                        "pail",
-                                        "milk"
-                                      ]
-                                    },
-                                    {
-                                      "unset": "dirtyMilk"
-                                    },
-                                    {
-                                      "clock": 0.5
-                                    },
-                                    {
-                                      "mark": "milkedAt"
-                                    },
-                                    {
-                                      "skill": "milking"
-                                    },
-                                    {
-                                      "meter": {
-                                        "spirit": 1
-                                      }
-                                    }
-                                  ]
+                                  "act": 4
+                                },
+                                {
+                                  "flag": "r11_slow"
                                 }
                               ]
                             },
-                            {
-                              "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
-                              "then": [
-                                {
-                                  "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
-                                  "do": [
+                            "do": [
+                              {
+                                "choice": {
+                                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                                  "options": [
                                     {
-                                      "swap": [
-                                        "pail",
-                                        "milk"
+                                      "text": "Slowly, as a ceremony: thank her, hum to her, and milk clean and unhurried.",
+                                      "then": [
+                                        {
+                                          "text": "You thank Juniper aloud, and mean it. You milk slowly, humming, {friend} on the harmony. The same chore, entirely different.",
+                                          "do": [
+                                            {
+                                              "swap": [
+                                                "pail",
+                                                "milk"
+                                              ]
+                                            },
+                                            {
+                                              "unset": "dirtyMilk"
+                                            },
+                                            {
+                                              "clock": 0.5
+                                            },
+                                            {
+                                              "mark": "milkedAt"
+                                            },
+                                            {
+                                              "skill": "milking"
+                                            },
+                                            {
+                                              "meter": {
+                                                "spirit": 2
+                                              }
+                                            },
+                                            {
+                                              "evo": 2
+                                            }
+                                          ]
+                                        }
                                       ]
-                                    },
-                                    {
-                                      "unset": "dirtyMilk"
-                                    },
-                                    {
-                                      "clock": 0.5
-                                    },
-                                    {
-                                      "mark": "milkedAt"
-                                    },
-                                    {
-                                      "skill": "milking"
-                                    },
-                                    {
-                                      "meter": {
-                                        "spirit": 2
-                                      }
-                                    },
-                                    {
-                                      "evo": 2
                                     }
-                                  ]
+                                  ],
+                                  "hands": "milking",
+                                  "good": 0
                                 }
-                              ],
-                              "if": {
-                                "act": 4
+                              },
+                              {
+                                "unset": "r11_slow"
                               }
-                            }
-                          ],
-                          "hands": "milking",
-                          "good": 0
-                        }
+                            ],
+                            "tag": "r11menus"
+                          },
+                          {
+                            "do": [
+                              {
+                                "choice": {
+                                  "prompt": "Juniper hops up onto the stand for her grain. {Friend} closes the stanchion.",
+                                  "options": [
+                                    {
+                                      "text": "Settle her with grain. Strip the first squirts into the cup, then squeeze, don't pull.",
+                                      "then": [
+                                        {
+                                          "text": "Juniper eats. The first squirts go into the dark strip cup: clean, no clots. Close, squeeze, release. The milk rings on the pail, then froths. Bramble next. You strain it through cloth. The pail is warm against your leg.",
+                                          "do": [
+                                            {
+                                              "swap": [
+                                                "pail",
+                                                "milk"
+                                              ]
+                                            },
+                                            {
+                                              "unset": "dirtyMilk"
+                                            },
+                                            {
+                                              "clock": 0.5
+                                            },
+                                            {
+                                              "mark": "milkedAt"
+                                            },
+                                            {
+                                              "skill": "milking"
+                                            },
+                                            {
+                                              "meter": {
+                                                "spirit": 1
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ],
+                                  "hands": "milking",
+                                  "good": 0
+                                }
+                              }
+                            ],
+                            "tag": "r11menus"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2606,6 +2727,39 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "act": 4
+                },
+                {
+                  "notFlag": "r11_slow"
+                }
+              ]
+            },
+            "text": "You stand with a hand on her warm flank and don't hurry anything. She sighs. So do you. Next time you milk, it'll be slow.",
+            "do": [
+              {
+                "set": "r11_slow"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You stand beside her with grain in your open hand. She looks at the grain, and then at you, a long time. She's waiting to be asked.",
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -2743,6 +2897,39 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "You pull. She pulls harder, and she has all day. The land doesn't respond to control. The barn goes gray at the edges, like a pencil sketch of itself.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "tighten": "take"
+              },
+              {
+                "set": "st_juniperBalk"
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "mark": "r9_collar"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "all": [
@@ -2804,6 +2991,64 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "skill": "t_relationship"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "pail"
+                    },
+                    "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
+                    "do": [
+                      {
+                        "swap": [
+                          "pail",
+                          "milk"
+                        ]
+                      },
+                      {
+                        "unset": "dirtyMilk"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "mark": "milkedAt"
+                      },
+                      {
+                        "set": "loops_asked_milk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "set": "st_juniperBalk"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -3041,6 +3286,100 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -3310,10 +3649,102 @@
         ],
         "listen": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "From the north field, thin and high, a yip. Then smaller ones, more than one, all talking at once, and then quiet.",
+            "tag": "r11menus"
+          },
+          {
             "text": "A low contented burble from the nest boxes, then the egg song, loud and proud: she wants everyone to know."
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You stay where you are, and look back at her. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You sit down in the grass by the coop door and stay there while the light goes long. The hens mutter and settle. Near dark she comes along the fence line, thin through the ribs, and behind her in the tall grass, three pups. She stops and looks at you for a long moment.",
+            "do": [
+              {
+                "set": "r11_coyDusk"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -3348,6 +3779,40 @@
         ],
         "close": [
           {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You latch the coop door, and check it, and latch it again. A habit, then. No more feathers at the door.",
+            "do": [
+              {
+                "set": "coopHabit"
+              },
+              {
+                "ripple": {
+                  "text": "After the coyote, you shut the coop every night.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
             "tag": "moments",
             "if": {
               "flag": "coopHabit"
@@ -3365,6 +3830,102 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
           {
             "with": "spring_water",
             "if": {
@@ -3446,6 +4007,26 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You ask the trail where it goes. It goes under the fence, toward the north field, where something is feeding someone.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "r9_brood"
@@ -3521,6 +4102,240 @@
             "text": "The barred hen clucks once at you from the floor, her chicks around her feet, and goes back to teaching them.",
             "tag": "r9verbs"
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You let her be what she is. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You stop seeing a thief. Somewhere out past the fence, something thin is feeding something small. The trail of feathers says where she'll come, and when: at dusk.",
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You let the hen go, and the anger with her. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You let the hen go. The feathers are still there, and the gap under the fence is still there, and she'll be back at dusk.",
+            "tag": "r11menus"
+          }
         ]
       },
       "anim": {
@@ -3533,6 +4348,11 @@
       ],
       "_verbs_r9verbs": [
         "ask"
+      ],
+      "_verbs_r11menus": [
+        "make",
+        "soften",
+        "release"
       ]
     },
     {
@@ -3813,48 +4633,55 @@
             "text": "",
             "do": [
               {
-                "choice": {
-                  "prompt": "Is it time?",
-                  "options": [
-                    {
-                      "text": "Yes. Quietly, gratefully, the two of you.",
-                      "then": [
-                        {
-                          "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
-                          "do": [
-                            {
-                              "set": [
-                                "bucklingTaken",
-                                "carcassBuckling"
-                              ]
-                            },
-                            {
-                              "clock": 0.5
-                            },
-                            {
-                              "meter": {
-                                "spirit": -1
-                              }
-                            }
-                          ]
-                        }
-                      ]
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "r11_buckThink"
                     },
-                    {
-                      "text": "Not today.",
-                      "then": [
-                        {
-                          "text": "He goes back to butting the fence post."
+                    "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
+                    "do": [
+                      {
+                        "set": [
+                          "bucklingTaken",
+                          "carcassBuckling"
+                        ]
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "meter": {
+                          "spirit": -1
                         }
-                      ]
-                    }
-                  ]
-                }
+                      },
+                      {
+                        "unset": "r11_buckThink"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  },
+                  {
+                    "text": "You kneel and put your hand on his neck. He stands for it, and leans into it, warm and solid. {Friend} looks at you, and doesn't say anything. Is it time?",
+                    "do": [
+                      {
+                        "set": "r11_buckThink"
+                      }
+                    ],
+                    "tag": "r11menus"
+                  }
+                ]
               }
             ]
           }
         ],
         "stay": [
+          {
+            "if": {
+              "flag": "r11_buckThink"
+            },
+            "text": "You stay with your hand on him a while longer. Nothing about it has to be decided this minute.",
+            "tag": "r11menus"
+          },
           {
             "text": "He stays close to his mother and watches you sideways. Louder than the does already. Come autumn he'll stretch his neck and curl his lip at every doe in the barn and pee on his own front legs: his idea of being handsome."
           }
@@ -3863,11 +4690,28 @@
           {
             "text": "A high, cracking bleat, practicing to be a buck."
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "flag": "r11_buckThink"
+            },
+            "text": "Not today. You take your hand away. He goes back to butting the fence post.",
+            "do": [
+              {
+                "unset": "r11_buckThink"
+              }
+            ],
+            "tag": "r11menus"
+          }
         ]
       },
       "if": {
         "notFlag": "bucklingTaken"
-      }
+      },
+      "_verbs_r11menus": [
+        "release"
+      ]
     },
     {
       "id": "bell",
@@ -4526,6 +5370,64 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "skill": "t_relationship"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "pail"
+                    },
+                    "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
+                    "do": [
+                      {
+                        "swap": [
+                          "pail",
+                          "milk"
+                        ]
+                      },
+                      {
+                        "unset": "dirtyMilk"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "mark": "milkedAt"
+                      },
+                      {
+                        "set": "loops_asked_milk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "set": "st_juniperBalk"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r9_bram"
                 },
                 {
@@ -4554,6 +5456,64 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_balk"
+                },
+                {
+                  "notFlag": "goatAsked"
+                }
+              ]
+            },
+            "text": "Grain in your open hand, you ask aloud: \"Would you?\" After a long minute she steps up, as if it were her idea. It was. Color seeps back into the barn, slow, the way milk fills a pail.",
+            "do": [
+              {
+                "set": "goatAsked"
+              },
+              {
+                "evo": 3
+              },
+              {
+                "skill": "t_relationship"
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "has": "pail"
+                    },
+                    "text": "You milk her slowly. She lets it all down, warm and steady, and Bramble steps up after without being asked.",
+                    "do": [
+                      {
+                        "swap": [
+                          "pail",
+                          "milk"
+                        ]
+                      },
+                      {
+                        "unset": "dirtyMilk"
+                      },
+                      {
+                        "clock": 0.5
+                      },
+                      {
+                        "mark": "milkedAt"
+                      },
+                      {
+                        "set": "loops_asked_milk"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "set": "st_juniperBalk"
+              }
+            ],
+            "tag": "r11menus"
+          },
           {
             "if": {
               "all": [
@@ -4688,6 +5648,2789 @@
         "listen": "You tip it. A dry hiss of grain. Somewhere a goat stops what she's doing."
       },
       "tag": "r9depth"
+    },
+    {
+      "id": "r11_feathers",
+      "name": "Feathers at the Coop Door",
+      "rect": [
+        700,
+        580,
+        280,
+        70
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_coy"
+          },
+          {
+            "notFlag": "r11_coyDone"
+          },
+          {
+            "notFlag": "coopHabit"
+          },
+          {
+            "notFlag": "coyoteTrap"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            740,
+            610,
+            9,
+            4
+          ],
+          "fill": "#e8e0d0"
+        },
+        {
+          "ellipse": [
+            780,
+            624,
+            9,
+            4
+          ],
+          "fill": "#b04a30"
+        },
+        {
+          "ellipse": [
+            820,
+            610,
+            9,
+            4
+          ],
+          "fill": "#b04a30"
+        },
+        {
+          "ellipse": [
+            860,
+            624,
+            9,
+            4
+          ],
+          "fill": "#e8e0d0"
+        },
+        {
+          "ellipse": [
+            900,
+            610,
+            9,
+            4
+          ],
+          "fill": "#b04a30"
+        },
+        {
+          "ellipse": [
+            940,
+            624,
+            9,
+            4
+          ],
+          "fill": "#b04a30"
+        }
+      ],
+      "actions": {
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You grab for a stone and she's gone, low and fast, and the grass behind her shivers in three places and is still. You latch the coop after that. She doesn't come back. Neither do the small ones.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteTrap",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "grasp": "take"
+              },
+              {
+                "ripple": {
+                  "text": "You threw a stone at the coyote. She didn't come back. Neither did the pups.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "do": [
+              {
+                "set": "coyoteTrap"
+              },
+              {
+                "ripple": {
+                  "text": "You set a trap for the coyote. It stayed empty.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You latch the coop door, and check it, and latch it again. A habit, then. No more feathers at the door.",
+            "do": [
+              {
+                "set": "coopHabit"
+              },
+              {
+                "ripple": {
+                  "text": "After the coyote, you shut the coop every night.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You stay where you are, and look back at her. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You sit down in the grass by the coop door and stay there while the light goes long. The hens mutter and settle. Near dark she comes along the fence line, thin through the ribs, and behind her in the tall grass, three pups. She stops and looks at you for a long moment.",
+            "do": [
+              {
+                "set": "r11_coyDusk"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You let her be what she is. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You stop seeing a thief. Somewhere out past the fence, something thin is feeding something small. The trail of feathers says where she'll come, and when: at dusk.",
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "You let the hen go, and the anger with her. Everybody has to eat. She goes on. After that you latch the coop at dusk, not against her exactly. For both of you.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "coyoteSeen"
+                ]
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You sat at dusk and saw the coyote and her pups. Everybody has to eat.",
+                  "thread": "coyote"
+                }
+              },
+              {
+                "set": "r11_coyDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You let the hen go. The feathers are still there, and the gap under the fence is still there, and she'll be back at dusk.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "From the north field, thin and high, a yip. Then smaller ones, more than one, all talking at once, and then quiet.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You ask the trail where it goes. It goes under the fence, toward the north field, where something is feeding someone.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_coyDusk"
+                }
+              ]
+            },
+            "text": "She's still out there, watching you, and the grass behind her is moving in three places.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "Red feathers, and a trail of them into the grass. In the dust: four toes, a neat oval, claws showing. At the gap under the fence, smaller prints, tumbling over each other.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "take",
+        "make",
+        "use",
+        "close",
+        "stay",
+        "soften",
+        "release",
+        "listen",
+        "ask",
+        "look"
+      ]
+    },
+    {
+      "id": "r11_bramsick",
+      "name": "Bramble, in the Corner",
+      "rect": [
+        240,
+        660,
+        210,
+        110
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_sick"
+          },
+          {
+            "notFlag": "r11_sickDone"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            345,
+            720,
+            80,
+            34
+          ],
+          "fill": "#7a5a40"
+        },
+        {
+          "ellipse": [
+            280,
+            735,
+            24,
+            16
+          ],
+          "fill": "#7a5a40"
+        },
+        {
+          "rect": [
+            400,
+            700,
+            36,
+            40
+          ],
+          "fill": "#6d7070",
+          "r": 4
+        }
+      ],
+      "actions": {
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_sickWater"
+                }
+              ]
+            },
+            "text": "Two days of sitting in the straw, and fresh water twice a day. You can't fix this. You can only be there. On the third morning she shoves you off the milking stool like nothing happened.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r11_sickDone"
+              },
+              {
+                "clock": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble was off her feed. You sat with her, and kept her water fresh.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_sickSat"
+                }
+              ]
+            },
+            "text": "You sit on. She's no worse. Her water still has chaff on it.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You sit down in the straw beside her. She doesn't look at you, but she doesn't move away either. Her water bucket has a skin of chaff on it, and she won't touch it.",
+            "do": [
+              {
+                "set": "r11_sickSat"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coaxed"
+                }
+              ]
+            },
+            "text": "You hold out a handful of grain. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r11_coaxed"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "with": "*",
+            "tag": "r11menus"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_sickSat"
+                }
+              ]
+            },
+            "text": "You tip out the stale water and fill her bucket fresh, and sit down beside it. Two days of sitting in the straw, and fresh water twice a day. You can't fix this. You can only be there. On the third morning she shoves you off the milking stool like nothing happened.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r11_sickDone"
+              },
+              {
+                "clock": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble was off her feed. You sat with her, and kept her water fresh.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You tip out the stale water and fill her bucket fresh. She sniffs it, and looks at you, and doesn't drink while you're standing over her.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "r11_sickWater"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_sickSat"
+                }
+              ]
+            },
+            "text": "You tip out the stale water and fill her bucket fresh, and sit down beside it. Two days of sitting in the straw, and fresh water twice a day. You can't fix this. You can only be there. On the third morning she shoves you off the milking stool like nothing happened.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r11_sickDone"
+              },
+              {
+                "clock": 2
+              },
+              {
+                "ripple": {
+                  "text": "Bramble was off her feed. You sat with her, and kept her water fresh.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You tip out the stale water and fill her bucket fresh. She sniffs it, and looks at you, and doesn't drink while you're standing over her.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "set": "r11_sickWater"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coaxed"
+                }
+              ]
+            },
+            "text": "You hold out a handful of grain. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r11_coaxed"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coaxed"
+                }
+              ]
+            },
+            "text": "You hold out a handful of grain. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r11_coaxed"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_coaxed"
+                }
+              ]
+            },
+            "text": "You hold out a handful of grain. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
+            "do": [
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "set": "r11_coaxed"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "wendallHere"
+                }
+              ]
+            },
+            "text": "Wendall rubs her jaw with his thumb. \"Seen it before,\" he says. \"Sometimes they just need a few days and somebody nearby.\"",
+            "do": [
+              {
+                "set": "r11_askedWen"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You ask her what's wrong. She closes her eyes. Whatever it is, it isn't something you can hand her.",
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You stop seeing a problem to fix. You see an old goat having a low day. She doesn't need handling. She needs somebody nearby, and water that isn't stale.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Her breathing, slow and even. Her cud, not moving. From the pen, Juniper calls her once, low.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_sick"
+                    },
+                    {
+                      "notFlag": "r11_sickDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r11_sickWater"
+                }
+              ]
+            },
+            "text": "Bramble in the corner, head low, ignoring everything. Her water bucket has a skin of chaff on it.",
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "Bramble in the corner, head low. Fresh water by her, untouched while you watch.",
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You let go of fixing her. You're still here, though. That might be the part that counts.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "stay",
+        "use",
+        "take",
+        "make",
+        "open",
+        "ask",
+        "soften",
+        "listen",
+        "look",
+        "release"
+      ]
+    },
+    {
+      "id": "r11_hay",
+      "name": "The Hay, Counted",
+      "rect": [
+        30,
+        280,
+        330,
+        90
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_hay"
+          },
+          {
+            "notFlag": "r11_hayDone"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            40,
+            300,
+            58,
+            40
+          ],
+          "fill": "#c8b060",
+          "r": 4
+        },
+        {
+          "rect": [
+            104,
+            308,
+            58,
+            40
+          ],
+          "fill": "#c8b060",
+          "r": 4
+        },
+        {
+          "rect": [
+            168,
+            300,
+            58,
+            40
+          ],
+          "fill": "#c8b060",
+          "r": 4
+        },
+        {
+          "rect": [
+            232,
+            308,
+            58,
+            40
+          ],
+          "fill": "#c8b060",
+          "r": 4
+        },
+        {
+          "rect": [
+            296,
+            300,
+            58,
+            40
+          ],
+          "fill": "#c8b060",
+          "r": 4
+        }
+      ],
+      "actions": {
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Nobody's trading hay for that.",
+            "tag": "r11menus"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "backstrap",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "backstrap"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "charcuterie",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "charcuterie"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "honey",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "honey"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "greens",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "greens"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "chokecherries"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "plums"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "berries"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "dried_apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "tomatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "potatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "cold_milk"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "milk"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "beans"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "with": "bread",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "text": "You load the cart: two sacks of beans and a crock of kraut, and walk it down the county road. Warm pails all winter.",
+            "do": [
+              {
+                "set": "keepBoth"
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You traded stores for hay.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You can't take more hay than there is. You count it again. Same number.",
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Bales along the loft edge, fewer than the winter is long. You count them twice and get the same number both times.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You ask the hay how long it will last. For two does in milk, not till spring. A dry doe eats a lot less than a milker. And beans buy hay, down the county road.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Hay settling. Two goats chewing, one slower than the other.",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You sit on a bale and do the arithmetic again. It doesn't change. Something has to.",
+            "tag": "r11menus"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You let go of the full loft you wanted. That still leaves the loft you have.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "use",
+        "make",
+        "take",
+        "look",
+        "ask",
+        "listen",
+        "stay",
+        "release"
+      ]
+    },
+    {
+      "id": "r11_bramold",
+      "name": "Bramble, Tapering Off",
+      "rect": [
+        60,
+        560,
+        170,
+        110
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_hay"
+          },
+          {
+            "notFlag": "r11_hayDone"
+          }
+        ]
+      },
+      "actions": {
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You let her milk go. You milk Bramble a little less each day until she's dry. A dry doe needs less hay. She'll milk again with the spring kids.",
+            "do": [
+              {
+                "set": "brambleDry"
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You dried Bramble off early.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_hay"
+                    },
+                    {
+                      "notFlag": "r11_hayDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "r11_butchThink"
+                }
+              ]
+            },
+            "text": "John comes with his knives. \"Clean and quick and grateful,\" he says. \"That's the whole of it.\" It is. Juniper calls for her for three days.",
+            "do": [
+              {
+                "set": "brambleGone"
+              },
+              {
+                "meter": {
+                  "food": 3,
+                  "spirit": -2
+                }
+              },
+              {
+                "skill": "hay_math"
+              },
+              {
+                "ripple": {
+                  "text": "You butchered Bramble. Juniper called for her three days.",
+                  "thread": "goats"
+                }
+              },
+              {
+                "set": "r11_hayDone"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "tag": "r11menus"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You put a hand on her neck and think about John and his knives. She leans her whole weight into your hand, the way she does.",
+            "do": [
+              {
+                "set": "r11_butchThink"
+              }
+            ],
+            "tag": "r11menus"
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Bramble, the older doe, grayer at the muzzle than in spring. Her udder is half what Juniper's is. She's tapering off on her own.",
+            "tag": "r11menus"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You see her the way she is: an old doe drying off with the season, the way she'd do anyway if you let her. A dry doe needs less hay.",
+            "tag": "r11menus"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You ask her. She looks at the hay, and at you, and goes back to chewing. Goats don't do arithmetic. That's your job.",
+            "tag": "r11menus"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "You sit with her. She leans on your knee. She's old, and the winter is long, and both of those things are true.",
+            "tag": "r11menus"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "She chews slower than Juniper. Her breath whistles a little, the way an old goat's does.",
+            "tag": "r11menus"
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Bramble watches you. Whatever you're deciding, it isn't that.",
+            "tag": "r11menus"
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Bramble watches you. Whatever you're deciding, it isn't that.",
+            "tag": "r11menus"
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "Bramble watches you. Whatever you're deciding, it isn't that.",
+            "tag": "r11menus"
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_hay"
+                },
+                {
+                  "notFlag": "r11_hayDone"
+                }
+              ]
+            },
+            "text": "She eats it, and looks for more. It doesn't change the hay.",
+            "tag": "r11menus"
+          }
+        ]
+      },
+      "tag": "r11menus",
+      "_verbs_r11menus": [
+        "release",
+        "take",
+        "look",
+        "soften",
+        "ask",
+        "stay",
+        "listen",
+        "make",
+        "open",
+        "close",
+        "use"
+      ]
     }
   ],
   "onLeave": [
@@ -4856,7 +8599,11 @@
     "trevor",
     "bell",
     "buckling",
-    "r9_graincan"
+    "r9_graincan",
+    "r11_feathers",
+    "r11_bramsick",
+    "r11_hay",
+    "r11_bramold"
   ],
   "earlyExits": [
     "land"

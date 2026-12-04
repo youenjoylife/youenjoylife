@@ -1383,14 +1383,6 @@
         "look": "A tin and a double boiler. Calendula in tallow soothes hands cracked by winter work.",
         "make": [
           {
-            "if": {
-              "not": {
-                "has": [
-                  "dried_herbs",
-                  "tallow"
-                ]
-              }
-            },
             "text": "You need dried herbs and tallow."
           },
           {

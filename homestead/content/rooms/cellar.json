@@ -1513,40 +1513,6 @@
           {
             "with": "onions",
             "text": "Green-necked and damp. Onions need curing first, or they rot."
-          },
-          {
-            "with": "meat",
-            "text": "The wrapped venison goes in the coldest corner.",
-            "do": [
-              {
-                "take": "meat"
-              },
-              {
-                "set": "st_meat"
-              },
-              {
-                "meter": {
-                  "food": 2
-                }
-              }
-            ]
-          },
-          {
-            "with": "charcuterie",
-            "text": "The cured haunch hangs from a hook. Weeks of salt and patience.",
-            "do": [
-              {
-                "take": "charcuterie"
-              },
-              {
-                "set": "st_charc"
-              },
-              {
-                "meter": {
-                  "food": 2
-                }
-              }
-            ]
           }
         ]
       }
@@ -2893,37 +2859,6 @@
           }
         ],
         "use": [
-          {
-            "with": "tallow",
-            "if": {
-              "all": [
-                {
-                  "notFlag": "lanternLit"
-                },
-                {
-                  "has": "ember_pot"
-                }
-              ]
-            },
-            "text": "You smear tallow into the blackened cup, twist a strip of rag into it for a wick, and touch a coal from the pot to it. Fat burns. A small, steady, yellow flame, smelling faintly of supper. The cellar shows itself.",
-            "do": [
-              {
-                "take": "tallow"
-              },
-              {
-                "set": "lanternLit"
-              }
-            ],
-            "tag": "r10fair"
-          },
-          {
-            "with": "tallow",
-            "if": {
-              "notFlag": "lanternLit"
-            },
-            "text": "Fat would burn in that blackened cup; it has before. It needs a flame to start it.",
-            "tag": "r10fair"
-          },
           {
             "with": "butter",
             "if": {
@@ -5763,8 +5698,59 @@
         200
       ],
       "actions": {
-        "look": "Sack of Salt, on the shelf.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendar_k3"
+                },
+                {
+                  "notFlag": "calendar_p3"
+                }
+              ]
+            },
+            "text": "Inked on the sack's tag: NOVEMBER. THE COLD, THEN THE CURES.",
+            "do": [
+              {
+                "set": "calendar_k3"
+              }
+            ],
+            "tag": "r12audit"
+          },
+          {
+            "text": "Sack of Salt, on the shelf."
+          }
+        ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_gut"
+                }
+              ]
+            },
+            "text": "Deep in the salt your fingers find a coil, hard as wire: gut, cleaned and dried. A tag in Yoshua's hand: STRINGS?",
+            "do": [
+              {
+                "give": "chord_gut"
+              },
+              {
+                "set": "chord_gut"
+              },
+              {
+                "focus": "chord"
+              }
+            ],
+            "tag": "r12audit"
+          },
           {
             "text": "You take a sack of salt.",
             "do": [
@@ -5775,6 +5761,31 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "chord"
+                },
+                {
+                  "notFlag": "chord_gut"
+                }
+              ]
+            },
+            "text": "Deep in the salt your fingers find a coil, hard as wire: gut, cleaned and dried. A tag in Yoshua's hand: STRINGS?",
+            "do": [
+              {
+                "give": "chord_gut"
+              },
+              {
+                "set": "chord_gut"
+              },
+              {
+                "focus": "chord"
+              }
+            ],
+            "tag": "r12audit"
+          },
           {
             "text": "You take a sack of salt.",
             "do": [

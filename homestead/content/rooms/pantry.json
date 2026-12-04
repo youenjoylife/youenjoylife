@@ -1987,6 +1987,25 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "oatsTinned"
+                },
+                {
+                  "notFlag": "mice_sifted"
+                }
+              ]
+            },
+            "text": "Two sacks of rolled oats. One has a neat chewed hole, and a trail of oats behind the shelf. Mice.",
+            "do": [
+              {
+                "set": "r11_oatsSeen"
+              }
+            ],
+            "tag": "r12audit"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "mice_sifted"
                 },
                 {

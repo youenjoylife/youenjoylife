@@ -2521,12 +2521,6 @@
           },
           {
             "if": {
-              "flag": "tooGreen"
-            },
-            "text": "Eye-watering ammonia. Too much nitrogen. It needs dry straw between layers and a turn."
-          },
-          {
-            "if": {
               "elapsed": [
                 "lastTurn",
                 8
@@ -2696,25 +2690,6 @@
           {
             "with": "straw",
             "if": {
-              "flag": "tooGreen"
-            },
-            "text": "You tuck dry straw down between the layers along the edge. The sharp smell softens. Turn it with the fork next time and work the rest in.",
-            "do": [
-              {
-                "unset": "tooGreen"
-              },
-              {
-                "take": "straw"
-              },
-              {
-                "skill": "compost_ratio"
-              }
-            ],
-            "tag": "fixes"
-          },
-          {
-            "with": "straw",
-            "if": {
               "flag": "hotPile"
             },
             "text": "You tuck the straw over the top like a blanket. It'll hold the heat and keep the rain off.",
@@ -2848,58 +2823,6 @@
               "flag": "hotDone"
             },
             "text": "Still cooling from its last turn. Wait a little.",
-            "with": "pitchfork"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "tooGreen"
-                },
-                {
-                  "has": "straw"
-                }
-              ]
-            },
-            "text": "You and {friend} turn it, tucking dry straw between layers. The ammonia fades to earth. Nitrogen, balanced with carbon.",
-            "do": [
-              {
-                "unset": "tooGreen"
-              },
-              {
-                "take": "straw"
-              },
-              {
-                "inc": "turns"
-              },
-              {
-                "mark": "lastTurn"
-              },
-              {
-                "clock": 1
-              },
-              {
-                "skill": [
-                  "compost_smell",
-                  "compost_turn"
-                ]
-              }
-            ],
-            "with": "pitchfork"
-          },
-          {
-            "if": {
-              "flag": "tooGreen"
-            },
-            "text": "Eyes watering, you turn it. Still ammonia. It needs dry straw between the layers.",
-            "do": [
-              {
-                "mark": "lastTurn"
-              },
-              {
-                "clock": 1
-              }
-            ],
             "with": "pitchfork"
           },
           {

@@ -931,3 +931,13 @@ ul.glyphsigns li { margin: 6px 0; }
 /* volume sliders */
 .vol { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 600 15px var(--font-display); color: var(--ink-soft); padding: 6px 4px; }
 .vol input[type=range] { flex: 1; max-width: 60%; accent-color: var(--sage); height: 28px; }
+
+/* r12 audit: tap targets at least 40px on phones held upright (landscape phones keep their compact bars) */
+@media (max-width: 860px) and (min-height: 501px) {
+  .tool, .verb, .big, .nb-l, #title .t-link, button.ghost, .mind-card button.ghost { min-height: 42px; }
+  .zoom-ctl button { width: 42px; height: 42px; }
+  .thread-past summary, .quest-more summary, .quest-done summary, .nb-more summary { padding-block: 11px; line-height: 20px; }
+  #game.immersive .tool, #game.immersive .verb { min-height: 42px; }
+  #game.immersive #verbbar, #game.immersive #side { top: calc(max(8px, env(safe-area-inset-top)) + 88px); }
+  #game.immersive #toast { top: calc(max(8px, env(safe-area-inset-top)) + 166px); }
+}

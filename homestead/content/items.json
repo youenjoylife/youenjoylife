@@ -4072,31 +4072,6 @@
       }
     },
     {
-      "tag": "chains_f",
-      "items": [
-        "hide",
-        "water_bucket"
-      ],
-      "text": "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river.",
-      "do": [
-        {
-          "set": "hide_soaked"
-        },
-        {
-          "unset": "hide_stiff"
-        },
-        {
-          "mark": "hideAt"
-        },
-        {
-          "clock": 0.5
-        }
-      ],
-      "if": {
-        "flag": "hide_stiff"
-      }
-    },
-    {
       "tag": "chains_d",
       "items": [
         "loupe",
@@ -4115,22 +4090,6 @@
         "skillet"
       ],
       "text": "You warm the skillet's old drippings on the stove. You peel the rushes, leaving one thin rib of green to hold each pith, and drag them slowly through the warm fat, again, again. Set and stiff, they burn small and steady, a little smoky. Rushlights.",
-      "do": [
-        {
-          "take": "cl_rush"
-        },
-        {
-          "give": "cl_rushlight"
-        }
-      ]
-    },
-    {
-      "tag": "chains_b",
-      "items": [
-        "cl_rush",
-        "tallow"
-      ],
-      "text": "You peel the rushes, leaving one thin rib of green to hold each pith, and drag them slowly through the warm fat, again, again. Set and stiff, they burn small and steady, a little smoky. Rushlights.",
       "do": [
         {
           "take": "cl_rush"
@@ -4241,15 +4200,6 @@
       "if": {
         "notFlag": "starter_warm"
       }
-    },
-    {
-      "tag": "chains",
-      "items": [
-        "pump_leather",
-        "tallow"
-      ],
-      "text": "Grease on a dry leather just sits there. It wants something else first.",
-      "do": []
     },
     {
       "tag": "chains",

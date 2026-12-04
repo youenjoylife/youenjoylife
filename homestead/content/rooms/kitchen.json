@@ -4524,47 +4524,6 @@
             "tag": "r9time"
           },
           {
-            "with": "soap_pot",
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_wait"
-                },
-                {
-                  "notFlag": "smoke_flown"
-                },
-                {
-                  "notFlag": "smoke_fixed"
-                }
-              ]
-            },
-            "text": "Cold iron. While the swifts are in the chimney, the cooking happens at the fire circle.",
-            "tag": "r9time"
-          },
-          {
-            "with": "soap_pot",
-            "if": {
-              "all": [
-                {
-                  "flag": "smoke_flown"
-                },
-                {
-                  "notFlag": "smoke_fixed"
-                }
-              ]
-            },
-            "text": "Cold iron. Nothing has burned in it since the swifts left; the flue is cold and won't draw.",
-            "tag": "r9time"
-          },
-          {
-            "with": "soap_pot",
-            "if": {
-              "notFlag": "stoveLit"
-            },
-            "text": "Cold iron. Nothing will cook on it until there's fire in the box.",
-            "tag": "r9time"
-          },
-          {
             "with": "beans_soaked",
             "if": {
               "all": [
@@ -6519,27 +6478,6 @@
             "tag": "chains_a"
           },
           {
-            "with": "soap_pot",
-            "if": {
-              "flag": "stoveLit"
-            },
-            "text": "On the back of the stove, gentle. You stir, and stir. Slowly it thickens, until a drizzle off the spoon sits on the surface a moment before it sinks. Trace.",
-            "do": [
-              {
-                "swap": [
-                  "soap_pot",
-                  "soap_traced"
-                ]
-              }
-            ],
-            "tag": "chains_a"
-          },
-          {
-            "with": "soap_pot",
-            "text": "The stove's cold. It needs gentle heat.",
-            "tag": "chains_a"
-          },
-          {
             "with": "starter",
             "if": {
               "all": [
@@ -6951,26 +6889,6 @@
                     "tag": "r11menus"
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "with": "skillet",
-            "if": {
-              "has": "tallow"
-            },
-            "text": "Thin tallow, baked on the back of the stove until it smokes and goes glossy. Seasoning that'll outlast you.",
-            "do": [
-              {
-                "take": "tallow"
-              },
-              {
-                "skill": "cast_iron"
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
               }
             ]
           }
@@ -11344,11 +11262,6 @@
             "tag": "chains_a"
           },
           {
-            "with": "soap_pot",
-            "text": "Far too hot. It would seize into lumps. Gentle heat.",
-            "tag": "chains_a"
-          },
-          {
             "with": "starter",
             "if": {
               "notFlag": "starter_warm"
@@ -11394,73 +11307,6 @@
             "do": [
               {
                 "rules": [
-                  {
-                    "if": {
-                      "flag": "r11_ov3"
-                    },
-                    "text": "Too cool. The loaf bakes pale and dense, with no crust to speak of. Still bread. Barely.",
-                    "do": [
-                      {
-                        "take": "dough"
-                      },
-                      {
-                        "give": "bread"
-                      },
-                      {
-                        "unset": "ovenHot"
-                      },
-                      {
-                        "skill": "sourdough"
-                      },
-                      {
-                        "set": "breadBaked"
-                      },
-                      {
-                        "unset": [
-                          "r11_ov1",
-                          "r11_ov2",
-                          "r11_ov3"
-                        ]
-                      }
-                    ],
-                    "tag": "r11menus"
-                  },
-                  {
-                    "if": {
-                      "flag": "r11_ov2"
-                    },
-                    "text": "Just right. In goes the loaf. The kitchen yard fills with the smell of bread. Out comes a crackling, chestnut-brown loaf that sings as it cools.",
-                    "do": [
-                      {
-                        "take": "dough"
-                      },
-                      {
-                        "give": "bread"
-                      },
-                      {
-                        "unset": "ovenHot"
-                      },
-                      {
-                        "skill": "sourdough"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "set": "breadBaked"
-                      },
-                      {
-                        "unset": [
-                          "r11_ov1",
-                          "r11_ov2",
-                          "r11_ov3"
-                        ]
-                      }
-                    ],
-                    "tag": "r11menus"
-                  },
                   {
                     "text": "You slide the loaf in without testing the heat. Too hot. The crust blackens before the middle sets. You eat the inside with {friend}, laughing, crusts to the hens.",
                     "do": [
@@ -14244,12 +14090,6 @@
       },
       "show": {
         "any": [
-          {
-            "has": "tallow"
-          },
-          {
-            "has": "hide"
-          },
           {
             "seen": "butchery"
           },

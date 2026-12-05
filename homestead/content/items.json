@@ -828,7 +828,18 @@
         "color": "#8a2a2a",
         "color2": "#5a1a1a"
       },
-      "size": 2
+      "size": 2,
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "r14_meatHung"
+            },
+            "text": "Wrapped venison, cool and dark, and it won't stay cool for long. It wants salt and a cool hook: the cellar beam has iron hooks for cured meat.",
+            "tag": "r14wonder"
+          }
+        ]
+      }
     },
     "haunch": {
       "name": "Venison Haunch",

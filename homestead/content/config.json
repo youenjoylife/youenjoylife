@@ -3466,6 +3466,29 @@
       "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows. It doesn't run. It's waiting for something.",
       "do": [
         {
+          "tag": "r14wonder",
+          "rules": [
+            {
+              "if": {
+                "flag": "r14_b2Still"
+              },
+              "text": "It's him. Paler than the buck at the field's edge, paler than the one in the mist. It looks at you the way he did when you stood still."
+            },
+            {
+              "if": {
+                "flag": "r14_shot1"
+              },
+              "text": "You shot a deer here once. This isn't that deer. It looks at you anyway, without blame, and waits."
+            },
+            {
+              "if": {
+                "flag": "r14_b2"
+              },
+              "text": "You've met it before, smaller, in the mist. It's let the mist go now."
+            }
+          ]
+        },
+        {
           "rules": [
             {
               "if": {
@@ -6669,7 +6692,7 @@
           }
         ]
       },
-      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span>",
+      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span><span class=\"r14q\">{when r9_wrote}<br><b>Me:</b> Somebody wrote in my margin: “{yoursFirst}”. I've been carrying it around all week, like a good stone in a pocket.{/when}</span>",
       "do": [
         {
           "skill": "y_me4"
@@ -7606,7 +7629,28 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "any": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "all": [
+                  {
+                    "flag": "unlocked"
+                  },
+                  {
+                    "seen": "kitchen"
+                  },
+                  {
+                    "count": [
+                      "steps",
+                      ">=",
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "not": {
@@ -10634,6 +10678,137 @@
         }
       ],
       "tag": "r13flow"
+    },
+    {
+      "id": "r14_buck1",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "before": "Late Summer"
+          },
+          {
+            "notFlag": [
+              "stagDone",
+              "stagHere",
+              "r14_b1",
+              "yearTwo"
+            ]
+          }
+        ]
+      },
+      "text": "At the far end of the lane, past the bales, a mule deer buck is browsing the edge of the north field. Ordinary, mostly: summer-red, his antlers still in velvet. Only he's paler about the muzzle than a young deer should be, and when you move he doesn't startle. He just looks.",
+      "do": [
+        {
+          "set": [
+            "r14_b1",
+            "r14_buckHere"
+          ]
+        },
+        {
+          "mark": "r14_b1At"
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_buck2",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "flag": "r14_b1"
+          },
+          {
+            "phaseIs": "High Summer"
+          },
+          {
+            "elapsed": [
+              "r14_b1At",
+              1
+            ]
+          },
+          {
+            "notFlag": [
+              "r14_b2",
+              "stagDone",
+              "stagHere",
+              "yearTwo"
+            ]
+          }
+        ]
+      },
+      "text": "He's back at the far end of the lane. The same buck, or nearly. His coat has gone the color of dry grass, and the pale at his muzzle has spread up over his face like frost on a window. A mist lies low in the north field that the sun isn't burning off.",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "r14_shot1"
+              },
+              "text": " It can't be him. You know where he went: into the cellar, in salt. He looks at you as if he knows that too, and doesn't mind."
+            },
+            {
+              "if": {
+                "flag": "r14_b1Still"
+              },
+              "text": " He looks at you the way he did when you stood still: as if you'd been introduced."
+            }
+          ]
+        },
+        {
+          "set": [
+            "r14_b2",
+            "r14_paleHere"
+          ]
+        },
+        {
+          "mark": "r14_b2At"
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_peg_said",
+      "if": {
+        "all": [
+          {
+            "flag": "r14_pegMarks"
+          },
+          {
+            "flag": "stagFollowed"
+          }
+        ]
+      },
+      "text": "<span class=\"pattern\">👁 🖐 ◯ Stay, soften, let go. First the standing still. The buck taught you that, before the stag asked for the rest.</span>",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_beKept",
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "seen": "circle"
+          },
+          {
+            "notFlag": "r9_beGrown"
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": "r9_beGrown"
+        }
+      ],
+      "tag": "r14wonder"
     }
   ],
   "verbs": [
@@ -12313,13 +12488,10 @@
           },
           {
             "flag": "st_kraut"
-          },
-          {
-            "flag": "st_butter"
           }
         ]
       },
-      "doneText": "Raw milk to butter and wild cheese, cabbage to kraut, scraps to vinegar.",
+      "doneText": "Raw milk to wild cheese, cabbage to kraut, scraps to vinegar.",
       "steps": [
         {
           "t": "Milk the goats",
@@ -12327,13 +12499,6 @@
             "skill": "milking"
           },
           "nudge": "\"Milk wants cold, fast.\""
-        },
-        {
-          "t": "Churn cultured raw butter",
-          "done": {
-            "flag": "st_butter"
-          },
-          "nudge": "\"Cream rises. Then it wants work.\""
         },
         {
           "t": "Press a raw-milk cheese and age it",
@@ -19200,7 +19365,11 @@
           }
         ]
       },
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "fades": {
+        "act": 5
+      },
+      "fadeText": "The white-feathered crow has gone wherever crows go in the cold. On the flat stone, one small blue thing, left for nobody in particular."
     },
     {
       "id": "bigu",
@@ -19262,7 +19431,11 @@
           }
         }
       ],
-      "tag": "chains_f"
+      "tag": "chains_f",
+      "fades": {
+        "act": 5
+      },
+      "fadeText": "Bigu has found her own warm stone for the winter. She doesn't need you to follow anymore. She looks back once, anyway."
     },
     {
       "id": "crayonwall",
@@ -20553,6 +20726,31 @@
           }
         ]
       }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_peg",
+      "glyph": "eye",
+      "title": "Stand still first; the rest comes after",
+      "when": {
+        "all": [
+          {
+            "flag": "r14_pegMarks"
+          },
+          {
+            "flag": "stagFollowed"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_post",
+      "glyph": "circle",
+      "title": "Read the gate you came in by",
+      "when": {
+        "flag": "r14_postDone"
+      }
     }
   ],
   "colour": {
@@ -21595,6 +21793,40 @@
       "done": {
         "flag": "nightVigil"
       }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_peg",
+      "text": "Under the bow peg at the range: 👁 🖐 ◯. Someone went over the eye twice in crayon.",
+      "when": {
+        "flag": "r14_pegMarks"
+      },
+      "done": {
+        "flag": "stagFollowed"
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_crayons",
+      "text": "Amiya's crayons: pink ✋, yellow ⊙, red ◯, blue 👁.",
+      "when": {
+        "flag": "r14_crayonKey"
+      },
+      "done": {
+        "flag": "r11_tinDone"
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_post",
+      "text": "Low on the gatepost: 👁 ⊙ ✋ 🖐 ◯, all five, left to right. Something in pencil under them.",
+      "when": {
+        "flag": "r14_postRead"
+      },
+      "done": {
+        "flag": "r14_postDone"
+      },
+      "sentence": true
     }
   ],
   "textSlots": {
@@ -22713,7 +22945,14 @@
         "tag": "r12arc",
         "text": "A pale stag going up the draw, and no arrow.",
         "if": {
-          "flag": "stagDone"
+          "all": [
+            {
+              "flag": "stagFollowed"
+            },
+            {
+              "notFlag": "r14_shot1"
+            }
+          ]
         }
       },
       {
@@ -22742,6 +22981,62 @@
               "flag": "r11_bare"
             }
           ]
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A buck at the field's edge that fed you, and a pale stag after him that you let go up the draw, with no arrow.",
+        "if": {
+          "all": [
+            {
+              "flag": "stagFollowed"
+            },
+            {
+              "flag": "r14_shot1"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A pale stag that knelt and was an old buck, and fed you all winter.",
+        "if": {
+          "flag": "stagTaken"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "An arrow in a hollow cottonwood, and bees like smoke.",
+        "if": {
+          "flag": "stagMissed"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A pale stag gone through the backstop like fog, before you'd seen it.",
+        "if": {
+          "flag": "stagShooed"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A buck at the field's edge, salted and hung from the cellar beam.",
+        "if": {
+          "all": [
+            {
+              "flag": "r14_meatHung"
+            },
+            {
+              "notFlag": "stagDone"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "Five marks on the gatepost, read at last, in your own hand.",
+        "if": {
+          "flag": "r14_postDone"
         }
       }
     ],
@@ -23137,5 +23432,53 @@
         ]
       }
     }
-  ]
+  ],
+  "replyWritten": {
+    "y_me1": "You write it on the feed tag, under the last line, small. The tag is soft with weather and the words go in as if they were expected.",
+    "y_me2": "You write under his line. The page is barn-damp and the pencil drags, so every word comes out a little darker than you meant it.",
+    "y_me3": "You write it beside the river page's water stain. When you lift the pencil, the stain has dried in the shape of a thumb.",
+    "y_me4": "You write it with the fire at your back. The page is warm, as if somebody had been holding it a long time before you.",
+    "y_me5": "You write it at the kitchen table, in the low fall light. Your hand is steadier than it was in the spring. You notice that.",
+    "y_mecoat": "You write it under the line about the coat, and you don't look up at the north field while you do. Then you do.",
+    "y_r9pocket": "You write it small, beside the pocket, where Amiya would find it if she's the one who reads it next.",
+    "y_meknock": "You write it with the house quiet. Under the floor, nothing knocks. It's listening.",
+    "y_meblue": "You write it in pencil, though the page seems to want blue.",
+    "y_meswitch": "You write it at the bottom of the cellar stairs, in the dark, by feel. Later, by daylight, the letters are straighter than you could have made them.",
+    "y_r9crock": "You write it under the crock page, small, and wipe your hand on your knee afterward, as if the pencil had gone sticky."
+  },
+  "replyBack": {
+    "y_me1": "The feed tag in your Notebook has a new line under yours, in pencil. Not your hand. His. It came overnight, the way frost does.",
+    "y_me2": "Someone has answered you on the barn page. The pencil is the same pencil. The hand isn't yours.",
+    "y_me3": "The river page has dried flat, and under your line, in his hand, there's an answer. The water stain has moved over to make room.",
+    "y_me4": "On the woodbox page, under your line, an answer, smelling faintly of smoke. You didn't hear anyone come in.",
+    "y_me5": "Under your last line on the kitchen page, his hand again, unhurried, as if he'd been sitting across the table.",
+    "y_mecoat": "Under your line about the coat, an answer. The pencil pressed hard, the way you press when you've been out in the cold.",
+    "y_r9pocket": "Beside the pocket, an answer to you. Some of the letters are a child's.",
+    "y_meknock": "Under your line on the knocking page, an answer, written small, the way you'd whisper in a house where someone's sleeping.",
+    "y_meblue": "Under your line on the crow page, an answer, and this one is in blue.",
+    "y_meswitch": "The switch page has an answer under your line. You read it by the cellar window, and it reads better in the dark.",
+    "y_r9crock": "Under your line on the crock page, an answer. The page smells of brine and of somebody laughing."
+  },
+  "glyphSeen": {
+    "ask": {
+      "flag": "r14_handMark",
+      "where": "burned into the edge of the milking stand"
+    },
+    "soften": {
+      "flag": "r14_palmMark",
+      "where": "burned into the pasture gate's top rail"
+    },
+    "stay": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    },
+    "listen": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    },
+    "release": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    }
+  }
 }

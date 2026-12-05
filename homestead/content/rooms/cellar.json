@@ -1494,6 +1494,27 @@
         "look": "Iron hooks for onion braids, cured meat, herbs.",
         "use": [
           {
+            "with": "meat",
+            "text": "You rub the venison with salt from the sack on the shelf, by its weight, the way the cure page has it, and hang it from the beam hooks, clear of the floor, where the cellar air moves around it. Meat for the cold months.",
+            "do": [
+              {
+                "take": "meat"
+              },
+              {
+                "set": "r14_meatHung"
+              },
+              {
+                "meter": {
+                  "food": 3
+                }
+              },
+              {
+                "skill": "dry_cure"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
             "with": "cured_onions",
             "text": "Onion braids, cured and dry. They'll keep.",
             "do": [

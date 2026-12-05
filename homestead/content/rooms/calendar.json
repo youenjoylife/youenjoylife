@@ -2311,6 +2311,1418 @@
                 }
               ]
             },
+            "text": "You read the cards before you pin anything. Eight of them, one line each. The wall fills from the left, Late Spring first, and a card won't sit where the year hasn't got to yet.",
+            "do": [
+              {
+                "set": "calendar_read"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendarDone"
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "gotSeedlings"
+                            },
+                            {
+                              "flag": "calendar_k1"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p1"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "tomatoesPlanted"
+                            },
+                            {
+                              "flag": "calendar_k2"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p2"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "compost_turn"
+                            },
+                            {
+                              "flag": "calendar_k4"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p4"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "potato_curing"
+                            },
+                            {
+                              "flag": "calendar_k5"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p5"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "squash_onions"
+                            },
+                            {
+                              "flag": "calendar_k7"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p7"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "winterFireLaid"
+                            },
+                            {
+                              "flag": "calendar_k8"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p8"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "any": [
+                                {
+                                  "flag": "garlicPlanted"
+                                },
+                                {
+                                  "flag": "soilCool"
+                                }
+                              ]
+                            },
+                            {
+                              "flag": "calendar_k6"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p6"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "dry_cure"
+                            },
+                            {
+                              "flag": "calendar_k3"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Which card goes up next?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Seeds indoors",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "gotSeedlings"
+                              },
+                              {
+                                "flag": "calendar_k1"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p1"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "text": "You pin a card: <b>STARTING TOMATO SEEDS INDOORS: Late Spring, or before.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p1",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Tomatoes out",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "tomatoesPlanted"
+                              },
+                              {
+                                "flag": "calendar_k2"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p2"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Tomatoes out</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>TRANSPLANTING TOMATOES OUT: Early Summer, after the last frost.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p2",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Turning the hot pile",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "compost_turn"
+                              },
+                              {
+                                "flag": "calendar_k4"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p4"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Turning the hot pile</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>TURNING THE HOT PILE: every 5-7 days, while it's hot.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p4",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Curing potatoes",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "potato_curing"
+                              },
+                              {
+                                "flag": "calendar_k5"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p5"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Curing potatoes</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>CURING POTATOES: right after digging, 10-14 days, before the cellar.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p5",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Squash and onions in",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "squash_onions"
+                              },
+                              {
+                                "flag": "calendar_k7"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p7"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Squash and onions in</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>SQUASH AND ONIONS IN: before the hard freeze.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p7",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The winter fire",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "winterFireLaid"
+                              },
+                              {
+                                "flag": "calendar_k8"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p8"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>The winter fire</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>LAYING THE WINTER FIRE: from Late Summer on, before the cold.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p8",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Garlic",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "any": [
+                                  {
+                                    "flag": "garlicPlanted"
+                                  },
+                                  {
+                                    "flag": "soilCool"
+                                  }
+                                ]
+                              },
+                              {
+                                "flag": "calendar_k6"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p6"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "squash_onions"
+                                      },
+                                      {
+                                        "flag": "calendar_k7"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p7"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "winterFireLaid"
+                                      },
+                                      {
+                                        "flag": "calendar_k8"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p8"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Garlic</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>PLANTING GARLIC: mid-October, soil below 60°F.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p6",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The cures",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "dry_cure"
+                              },
+                              {
+                                "flag": "calendar_k3"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p3"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "squash_onions"
+                                      },
+                                      {
+                                        "flag": "calendar_k7"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p7"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "winterFireLaid"
+                                      },
+                                      {
+                                        "flag": "calendar_k8"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p8"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "any": [
+                                          {
+                                            "flag": "garlicPlanted"
+                                          },
+                                          {
+                                            "flag": "soilCool"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "flag": "calendar_k6"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p6"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>The cures</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>STARTING A DRY CURE: when the cold comes.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p3",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendarDone"
+                },
+                {
+                  "flag": "calendar_new"
+                }
+              ]
+            },
+            "text": "The blank ones wait. Their lines say where to look.",
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "notFlag": "calendarDone"
+            },
+            "text": "Nothing you've lived yet fits a blank card. Read their lines again.",
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendar_read"
+                },
+                {
+                  "notFlag": "calendarDone"
+                }
+              ]
+            },
             "text": "Six painted bands, and eight blank cards, each with one line on it. You read them before you pin anything.",
             "do": [
               {
@@ -2991,9 +4403,1397 @@
             "text": "Read the year before you pin it up. (Best once you've learned some skills.)"
           }
         ],
-        "use": {
-          "text": "Use Make on the chart."
-        },
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendarDone"
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "gotSeedlings"
+                            },
+                            {
+                              "flag": "calendar_k1"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p1"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "tomatoesPlanted"
+                            },
+                            {
+                              "flag": "calendar_k2"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p2"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "compost_turn"
+                            },
+                            {
+                              "flag": "calendar_k4"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p4"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "potato_curing"
+                            },
+                            {
+                              "flag": "calendar_k5"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p5"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "squash_onions"
+                            },
+                            {
+                              "flag": "calendar_k7"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p7"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "flag": "winterFireLaid"
+                            },
+                            {
+                              "flag": "calendar_k8"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p8"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "any": [
+                                {
+                                  "flag": "garlicPlanted"
+                                },
+                                {
+                                  "flag": "soilCool"
+                                }
+                              ]
+                            },
+                            {
+                              "flag": "calendar_k6"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p6"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "any": [
+                            {
+                              "skill": "dry_cure"
+                            },
+                            {
+                              "flag": "calendar_k3"
+                            }
+                          ]
+                        },
+                        {
+                          "notFlag": "calendar_p3"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Which card goes up next?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Seeds indoors",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "gotSeedlings"
+                              },
+                              {
+                                "flag": "calendar_k1"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p1"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "text": "You pin a card: <b>STARTING TOMATO SEEDS INDOORS: Late Spring, or before.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p1",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Tomatoes out",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "tomatoesPlanted"
+                              },
+                              {
+                                "flag": "calendar_k2"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p2"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Tomatoes out</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>TRANSPLANTING TOMATOES OUT: Early Summer, after the last frost.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p2",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Turning the hot pile",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "compost_turn"
+                              },
+                              {
+                                "flag": "calendar_k4"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p4"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Turning the hot pile</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>TURNING THE HOT PILE: every 5-7 days, while it's hot.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p4",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Curing potatoes",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "potato_curing"
+                              },
+                              {
+                                "flag": "calendar_k5"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p5"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Curing potatoes</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>CURING POTATOES: right after digging, 10-14 days, before the cellar.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p5",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Squash and onions in",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "squash_onions"
+                              },
+                              {
+                                "flag": "calendar_k7"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p7"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Squash and onions in</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>SQUASH AND ONIONS IN: before the hard freeze.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p7",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The winter fire",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "flag": "winterFireLaid"
+                              },
+                              {
+                                "flag": "calendar_k8"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p8"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>The winter fire</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>LAYING THE WINTER FIRE: from Late Summer on, before the cold.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p8",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Garlic",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "any": [
+                                  {
+                                    "flag": "garlicPlanted"
+                                  },
+                                  {
+                                    "flag": "soilCool"
+                                  }
+                                ]
+                              },
+                              {
+                                "flag": "calendar_k6"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p6"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "squash_onions"
+                                      },
+                                      {
+                                        "flag": "calendar_k7"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p7"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "winterFireLaid"
+                                      },
+                                      {
+                                        "flag": "calendar_k8"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p8"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>Garlic</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>PLANTING GARLIC: mid-October, soil below 60°F.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p6",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "The cures",
+                      "if": {
+                        "all": [
+                          {
+                            "any": [
+                              {
+                                "skill": "dry_cure"
+                              },
+                              {
+                                "flag": "calendar_k3"
+                              }
+                            ]
+                          },
+                          {
+                            "notFlag": "calendar_p3"
+                          }
+                        ]
+                      },
+                      "then": [
+                        {
+                          "if": {
+                            "any": [
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "gotSeedlings"
+                                      },
+                                      {
+                                        "flag": "calendar_k1"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p1"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "tomatoesPlanted"
+                                      },
+                                      {
+                                        "flag": "calendar_k2"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p2"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "compost_turn"
+                                      },
+                                      {
+                                        "flag": "calendar_k4"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p4"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "potato_curing"
+                                      },
+                                      {
+                                        "flag": "calendar_k5"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p5"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "skill": "squash_onions"
+                                      },
+                                      {
+                                        "flag": "calendar_k7"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p7"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "flag": "winterFireLaid"
+                                      },
+                                      {
+                                        "flag": "calendar_k8"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p8"
+                                  }
+                                ]
+                              },
+                              {
+                                "all": [
+                                  {
+                                    "any": [
+                                      {
+                                        "any": [
+                                          {
+                                            "flag": "garlicPlanted"
+                                          },
+                                          {
+                                            "flag": "soilCool"
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "flag": "calendar_k6"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "notFlag": "calendar_p6"
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          "text": "You hold the card for <b>The cures</b> against the wall, and it won't sit. Something else in your hand belongs earlier in the year. The wall fills from the left, the way the year does.",
+                          "do": [
+                            {
+                              "inc": "calendar_miss"
+                            }
+                          ]
+                        },
+                        {
+                          "text": "You pin a card: <b>STARTING A DRY CURE: when the cold comes.</b>",
+                          "do": [
+                            {
+                              "set": [
+                                "calendar_p3",
+                                "calendar_new"
+                              ]
+                            },
+                            {
+                              "rules": [
+                                {
+                                  "if": {
+                                    "all": [
+                                      {
+                                        "flag": "calendar_p1"
+                                      },
+                                      {
+                                        "flag": "calendar_p2"
+                                      },
+                                      {
+                                        "flag": "calendar_p4"
+                                      },
+                                      {
+                                        "flag": "calendar_p5"
+                                      },
+                                      {
+                                        "flag": "calendar_p7"
+                                      },
+                                      {
+                                        "flag": "calendar_p8"
+                                      },
+                                      {
+                                        "flag": "calendar_p6"
+                                      },
+                                      {
+                                        "flag": "calendar_p3"
+                                      }
+                                    ]
+                                  },
+                                  "text": " The last card goes up, each season leaning on the one before. So that's how it fits.",
+                                  "do": [
+                                    {
+                                      "set": "calendarDone"
+                                    },
+                                    {
+                                      "skill": "calendar"
+                                    },
+                                    {
+                                      "meter": {
+                                        "spirit": 2
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "calendarDone"
+                },
+                {
+                  "flag": "calendar_new"
+                }
+              ]
+            },
+            "text": "The blank ones wait. Their lines say where to look.",
+            "tag": "r14wonder"
+          },
+          {
+            "text": "Use Make on the chart."
+          }
+        ],
         "stay": [
           {
             "if": {

@@ -3482,6 +3482,87 @@
         "open": [
           {
             "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_coy"
+                    },
+                    {
+                      "notFlag": "r11_coyDone"
+                    },
+                    {
+                      "notFlag": "coopHabit"
+                    },
+                    {
+                      "notFlag": "coyoteTrap"
+                    }
+                  ]
+                },
+                {
+                  "flag": "coopOut"
+                }
+              ]
+            },
+            "text": "You call the hens in, and they come, grumbling, feathers up. You drop the latch and lean on it. Shut, and latched. The gap under the fence can have the night.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "unset": "coopOut"
+              },
+              {
+                "ripple": {
+                  "text": "After the coyote, you shut the coop every night.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "Your hand goes to the latch, and stops: feathers at the door, and the trail going under the fence. You don't let them out. You drop the latch, check it, and check it again. Latched.",
+            "do": [
+              {
+                "set": [
+                  "coopHabit",
+                  "r11_coyDone"
+                ]
+              },
+              {
+                "unset": "coopOut"
+              },
+              {
+                "ripple": {
+                  "text": "After the coyote, you shut the coop every night.",
+                  "thread": "coyote"
+                }
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
               "flag": "coopOut"
             },
             "do": [
@@ -4012,6 +4093,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "set": "coopOut"
               }
             ]
           }
@@ -4069,6 +4153,27 @@
           }
         ],
         "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "An empty bucket won't keep anything out. The latch on the coop door would.",
+            "tag": "r13bugs"
+          },
           {
             "if": {
               "all": [
@@ -4144,7 +4249,7 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "You set it down and twist a snare from the spare wire on the coop wall, at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
             "do": [
               {
                 "set": "coyoteTrap"
@@ -4641,12 +4746,34 @@
         "open": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "gotSeparator"
+                },
+                {
+                  "notFlag": "swarm_box"
+                }
+              ]
+            },
+            "text": "The chest is empty now. Behind it, the stack of empty hive boxes, frames hung inside, smelling of old wax. You lift one down.",
+            "do": [
+              {
+                "give": "hive_box"
+              },
+              {
+                "set": "swarm_box"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
               "flag": "gotSeparator"
             },
             "text": "The chest is empty now."
           },
           {
-            "text": "Wrapped in a blanket: a hand-cranked cream separator. Under it, a barred hawk feather on a folded page. You carry the separator down to the dairy.",
+            "text": "Wrapped in a blanket: a hand-cranked cream separator. Under it, a barred hawk feather on a folded page. You carry the separator down to the dairy. (Behind the chest, the hive boxes wait.)",
             "do": [
               {
                 "set": "gotSeparator"
@@ -7568,6 +7695,21 @@
         ],
         "use": [
           {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "You hold out the empty bucket. She looks past it, at her own water bucket in the corner, stale and scummed, and shuts her eyes.",
+            "tag": "r13bugs"
+          },
+          {
             "if": {
               "all": [
                 {
@@ -7585,7 +7727,7 @@
                 }
               ]
             },
-            "text": "You hold out a handful of grain. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
+            "text": "You set down what you're holding and bring her a handful of grain from the bin instead. She turns her head from every handful. Some things won't be hurried. She shuts her eyes.",
             "do": [
               {
                 "meter": {

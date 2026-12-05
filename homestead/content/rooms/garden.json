@@ -2795,6 +2795,54 @@
             "if": {
               "all": [
                 {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "First Frost"
+                }
+              ]
+            },
+            "text": "The tomato vines are black and slumped where the frost found them.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "flag": "tomatoesPicked"
+                },
+                {
+                  "phase": "Late Summer"
+                }
+              ]
+            },
+            "text": "Picked over. The tomato vines are yellowing from the bottom up, a few green fruit left that won't ripen now.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                },
+                {
+                  "phase": "Early Fall"
+                }
+              ]
+            },
+            "text": "The last tomatoes splitting on yellowing vines, the nights already cold enough to stop them. Pick them before the frost does.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "aphidsGone"
                 },
                 {
@@ -4986,6 +5034,23 @@
             "if": {
               "all": [
                 {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "squashIn"
+                },
+                {
+                  "notFlag": "sk_squashFrost"
+                }
+              ]
+            },
+            "text": "Vines going gold and ragged, the leaves collapsing. The squash under them are hard-skinned and dull now, ripe. In before the killing frost.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "sk_squashFrost"
                 },
                 {
@@ -5735,6 +5800,23 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "ducks"
+                },
+                {
+                  "notFlag": "duck_done"
+                },
+                {
+                  "flag": "duck_lace"
+                }
+              ]
+            },
+            "text": "Still lace: the outer leaves eaten to doilies, fresh silver trails across the soil every morning. Whatever does this comes at night.",
+            "tag": "r13bugs"
+          },
           {
             "if": {
               "all": [
@@ -6636,7 +6718,7 @@
         "flag": "diggerHere"
       },
       "actions": {
-        "look": "Moss-backed, frost-striped, eyes holding a little light.",
+        "look": "A skunk, or nearly: moss-backed, frost-striped, eyes holding a little light.",
         "stay": [
           {
             "text": "You hold still. It noses up a fat gray cutworm, curled like a C. Crunch. Another. Every hole is a seedling saved. At sunrise it waddles off and looks back at you once.",
@@ -6936,6 +7018,20 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r13_bait"
+                },
+                {
+                  "notFlag": "swarm_boxed"
+                }
+              ]
+            },
+            "text": "The empty box on the stand, lid off. A bee lands on the rim, walks in, walks out, and flies off fast toward the orchard.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
               "flag": "swarm_hived"
             },
             "text": "The hive hums by the beds. Bees work the squash flowers, the clover, the bean blossoms. All of it, at once."
@@ -6945,6 +7041,61 @@
           }
         ],
         "use": [
+          {
+            "with": "hive_box",
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_swarmHang"
+                },
+                {
+                  "notFlag": "swarm_boxed"
+                },
+                {
+                  "notFlag": "r9_swarmGone"
+                }
+              ]
+            },
+            "text": "You set the empty box on the stand, lid off, frames hung inside, door to the morning, and step back. The old wax smell drifts off on the warm air, toward the orchard. Scouts look for exactly this: a dry, dark box that smells like bees once lived there. Now it's theirs to find.",
+            "do": [
+              {
+                "take": "hive_box"
+              },
+              {
+                "set": "r13_bait"
+              },
+              {
+                "markStep": "r13_baitAt"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "with": "hive_box",
+            "if": {
+              "all": [
+                {
+                  "flag": "r9_swarmGone"
+                },
+                {
+                  "notFlag": "swarm_boxed"
+                }
+              ]
+            },
+            "text": "A good home, but the orchard's gone quiet: the swarm has left. You set the box on the stand anyway, lid off, the old wax smell drifting. Swarms go looking all summer.",
+            "do": [
+              {
+                "take": "hive_box"
+              },
+              {
+                "set": "r13_bait"
+              },
+              {
+                "markStep": "r13_baitAt"
+              }
+            ],
+            "tag": "r13bugs"
+          },
           {
             "with": "hive_full",
             "text": "You set the box on the stand, door to the morning. In the first light they pour out to work. Fifty thousand bodies, one hum. You try to find where one bee ends and the hive begins, and can't. You try it on yourself, and can't find that either. There is no me, there is no you, what are we to do, but see right through?",
@@ -7029,7 +7180,26 @@
           "text": "Inside the hum, smaller hums. Inside those, smaller still."
         }
       },
-      "tag": "chains"
+      "tag": "chains",
+      "if": {
+        "any": [
+          {
+            "flag": "r9_swarmHang"
+          },
+          {
+            "flag": "swarm_boxed"
+          },
+          {
+            "flag": "swarm_hived"
+          },
+          {
+            "flag": "r13_bait"
+          },
+          {
+            "flag": "r9_swarmGone"
+          }
+        ]
+      }
     },
     {
       "id": "st_ring",

@@ -176,7 +176,7 @@
       }
     },
     "manure_bucket": {
-      "name": "Bucket of Fresh Manure",
+      "name": "Rusty Bucket of Manure",
       "look": "Fresh goat manure, wet and warm and rich. Not for the beds until it's been through a hot pile. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
@@ -247,7 +247,7 @@
       "keep": true
     },
     "compost_bucket": {
-      "name": "Bucket of Compost",
+      "name": "Rusty Bucket of Compost",
       "look": "Finished compost: dark, crumbly, earthy. Garden gold. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
@@ -351,7 +351,7 @@
       }
     },
     "water_bucket": {
-      "name": "Bucket of Water",
+      "name": "Rusty Bucket of Water",
       "look": "A full bucket. Heavy. Every drop counts. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
@@ -1438,7 +1438,7 @@
                 }
               ]
             },
-            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn."
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. Down that fine can't hold a flame by itself. It wants a loose nest of dry grass around it, to catch the flash and keep it long enough for kindling."
           },
           {
             "if": {
@@ -1556,7 +1556,7 @@
       }
     },
     "clay_soil": {
-      "name": "Bucket of Subsoil",
+      "name": "Rusty Bucket of Subsoil",
       "look": "Heavy subsoil, sticky when wet. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
@@ -1674,6 +1674,41 @@
         ],
         "release": [
           {
+            "tag": "r13bugs",
+            "if": {
+              "all": [
+                {
+                  "room": "orchard"
+                },
+                {
+                  "notFlag": "r9_shared"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "gotBerries"
+                    },
+                    {
+                      "flag": "gotApples"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You keep the basket, and leave the rest where it hangs instead. A waxwing drops onto the high branch before you've turned away.",
+            "do": [
+              {
+                "set": "r9_shared"
+              },
+              {
+                "ripple": {
+                  "text": "You left a share of the fruit for whoever else was waiting for it.",
+                  "thread": "orchardShare"
+                }
+              }
+            ]
+          },
+          {
             "if": {
               "all": [
                 {
@@ -1691,10 +1726,23 @@
             "if": {
               "all": [
                 {
-                  "notFlag": "r9_shared"
+                  "all": [
+                    {
+                      "notFlag": "r9_shared"
+                    },
+                    {
+                      "notFlag": "r11_groundShare"
+                    }
+                  ]
                 },
                 {
-                  "notFlag": "r11_groundShare"
+                  "room": "orchard"
+                },
+                {
+                  "flag": "r9_shared"
+                },
+                {
+                  "flag": "__never"
                 }
               ]
             },
@@ -1716,6 +1764,10 @@
               }
             ],
             "tag": "r9depth"
+          },
+          {
+            "tag": "r13bugs",
+            "text": "You think better of it. These are the keepers, for the cellar. If there's a share to leave, it's the fruit still on the trees."
           }
         ]
       }
@@ -1942,7 +1994,7 @@
       }
     },
     "spring_water": {
-      "name": "Bucket of Spring Water",
+      "name": "Rusty Bucket of Spring Water",
       "look": "Cold, clear spring water. Drinking water. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
         "shape": "bucket",
@@ -2159,7 +2211,7 @@
       }
     },
     "pig_manure": {
-      "name": "Bucket of Pig Bedding",
+      "name": "Rusty Bucket of Pig Bedding",
       "size": 2,
       "look": "Steaming pig-pen straw and manure: nitrogen and carbon together. For the compost bay. (Use it on itself, or Open it, to tip it out.)",
       "glyph": {
@@ -3363,6 +3415,46 @@
         ]
       },
       "tag": "r8bugs"
+    },
+    "duck_eggs": {
+      "name": "Duck Eggs",
+      "look": "Four eggs from the reeds, a little larger than a hen's. Rich yolks; better for baking.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#e8d8b8",
+        "color2": "#b8a080"
+      },
+      "actions": {
+        "eat": [
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "kitchen"
+                },
+                {
+                  "flag": "stoveLit"
+                }
+              ]
+            },
+            "text": "Duck eggs in the hot pan, yolks like small suns. Rich.",
+            "do": [
+              {
+                "take": "duck_eggs"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Raw? Cook them first. The stove's in the kitchen."
+          }
+        ]
+      },
+      "tag": "r13bugs"
     }
   },
   "recipes": [
@@ -3782,6 +3874,26 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    {
+      "tag": "r13bugs",
+      "name": "Tinder Bundle",
+      "needs": [
+        "dry_grass",
+        "cattail"
+      ],
+      "text": "You fold the dry grass and bark into a loose nest and tuck the cattail fluff into its heart. A tinder bundle.",
+      "do": [
+        {
+          "take": [
+            "dry_grass",
+            "cattail"
+          ]
+        },
+        {
+          "give": "tinder_bundle"
         }
       ]
     }

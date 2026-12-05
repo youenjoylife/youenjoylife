@@ -1535,6 +1535,11 @@
         ],
         "use": [
           {
+            "with": "squash",
+            "text": "Not here. The stove's heat comes and goes with the fire, and the sill's sun is gone by afternoon. Squash cure in steady heat, day after day, like the air under the old window on the cold frame.",
+            "tag": "r13bugs"
+          },
+          {
             "with": "kindling",
             "if": {
               "all": [
@@ -11048,6 +11053,11 @@
         ],
         "use": [
           {
+            "with": "squash",
+            "text": "An oven would cook them, not cure them. The stove's heat comes and goes with the fire, and the sill's sun is gone by afternoon. Squash cure in steady heat, day after day, like the air under the old window on the cold frame.",
+            "tag": "r13bugs"
+          },
+          {
             "with": "cold_milk",
             "text": "Far too hot. Warm as a body, not a loaf. The kettle's water, at the back of the stove.",
             "tag": "chains_b"
@@ -13456,6 +13466,11 @@
         ],
         "use": [
           {
+            "with": "squash",
+            "text": "Not here. The stove's heat comes and goes with the fire, and the sill's sun is gone by afternoon. Squash cure in steady heat, day after day, like the air under the old window on the cold frame.",
+            "tag": "r13bugs"
+          },
+          {
             "with": "claypot_wet",
             "text": "You set it in the window sun. By evening it's pale on the sunny side, dark on the other, and a crack runs between them. Too fast, and unevenly.",
             "do": [
@@ -14006,7 +14021,7 @@
         "by": [
           "pantrydoor"
         ],
-        "text": "The painted door opens on shelves running into the dark. A pantry."
+        "text": "You sweep the calico curtain aside: shelves running into the dark. A pantry."
       },
       "show": {
         "flag": "barnAwake"
@@ -14246,7 +14261,7 @@
       }
     },
     {
-      "text": "Behind a painted door, a smell of cumin and old oats.",
+      "text": "Behind a faded calico curtain, a smell of cumin and old oats.",
       "clue": 1,
       "if": {
         "unfound": "pantry"

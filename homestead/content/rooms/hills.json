@@ -1097,10 +1097,28 @@
             "text": "Grasshoppers, and the dry tick of seed heads. The hill is busy without you.",
             "tag": "deepen"
           }
+        ],
+        "use": [
+          {
+            "with": "cattail",
+            "text": "You fold the dry grass and bark into a loose nest and tuck the cattail fluff into its heart. A tinder bundle.",
+            "do": [
+              {
+                "take": "cattail"
+              },
+              {
+                "give": "tinder_bundle"
+              }
+            ],
+            "tag": "r13bugs"
+          }
         ]
       },
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r13bugs": [
+        "use"
       ]
     },
     {
@@ -1148,10 +1166,31 @@
             "text": "The heads are fluff now, not food. The roots in the wet ground are, dug and cooked, but that's a muddy afternoon.",
             "tag": "loops"
           }
+        ],
+        "use": [
+          {
+            "with": "dry_grass",
+            "text": "You fold the dry grass and bark into a loose nest and tuck the cattail fluff into its heart. A tinder bundle.",
+            "do": [
+              {
+                "take": "dry_grass"
+              },
+              {
+                "give": "tinder_bundle"
+              },
+              {
+                "skill": "cattail"
+              }
+            ],
+            "tag": "r13bugs"
+          }
         ]
       },
       "_verbs_loops": [
         "eat"
+      ],
+      "_verbs_r13bugs": [
+        "use"
       ]
     },
     {
@@ -2810,6 +2849,81 @@
             ],
             "tag": "r10acts"
           }
+        ],
+        "goto": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "win_hills"
+                    },
+                    {
+                      "notFlag": "r10_smokeFound"
+                    },
+                    {
+                      "not": {
+                        "act": 5
+                      }
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "stoveLit"
+                    },
+                    {
+                      "phase": "Late Summer"
+                    },
+                    {
+                      "act": 3
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You climb the second hill. On the far side, in a fold of ground you can't see from anywhere else: a ring of flat stones around a cooking fire, burned down to coals and still breathing. A clay oven beside it, its little door warm to the touch, smelling of bread. In the ash at the ring's edge, pressed by a small finger: a gate, three hills, a house with smoke. The lantern's drawing. But here the stick person at the gate is drawn from behind, and beside the fire stand three more, looking up the hill. At you. Nobody is here. The coals are the same orange as the ones in your stove.",
+            "do": [
+              {
+                "set": "r10_smokeFound"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "r10_ashdraw"
+              },
+              {
+                "ripple": {
+                  "text": "Behind the second hill you found their fire, still going, and a drawing of you in the ash.",
+                  "thread": "window"
+                }
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "notHas": "ember_pot"
+                    },
+                    "text": " You bank a coal from their ring into a clay pot that sits by the stones as if it were left for you. Fire you can carry.",
+                    "do": [
+                      {
+                        "give": "ember_pot"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "tag": "r13bugs"
+          }
         ]
       },
       "tag": "r10acts",
@@ -2826,6 +2940,9 @@
         "ask",
         "listen",
         "be"
+      ],
+      "_verbs_r13bugs": [
+        "goto"
       ]
     },
     {
@@ -3660,7 +3777,7 @@
         ],
         "stay": [
           {
-            "text": "You stand by the stake as the light goes. Up the draw, a twig. You hear them before anything else.",
+            "text": "You stand by the stake as the light goes. Up the draw, a twig. You hear them before anything else. They pass the stake without stopping and go on down, toward the salt lick on the land. Whatever the notches say, they say it there.",
             "do": [
               {
                 "set": "r11_stakeSeen"

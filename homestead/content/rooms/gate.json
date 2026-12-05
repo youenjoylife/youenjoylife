@@ -1209,6 +1209,35 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "r12_lockTurned"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "notFlag": "unlocked"
+                    }
+                  ]
+                },
+                {
+                  "has": "key"
+                }
+              ]
+            },
+            "text": "You fit the key. A finger's width, and it grates to a stop. The keyhole hangs downward now; a few grains ran out when you turned it, and the rest is packed hard in there, waiting to fall.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "has": "key"
                 },
                 {
@@ -1422,6 +1451,29 @@
           }
         ],
         "use": [
+          {
+            "with": "key",
+            "if": {
+              "all": [
+                {
+                  "flag": "r12_lockTurned"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You fit the key. A finger's width, and it grates to a stop. The keyhole hangs downward now; a few grains ran out when you turned it, and the rest is packed hard in there, waiting to fall.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r13bugs"
+          },
           {
             "with": "key",
             "if": {
@@ -4084,11 +4136,81 @@
                 }
               ]
             },
+            "text": "A young doe, this spring's, on her side on the gravel. Not a mark on her but the one. The crows in the cottonwoods are very patient. <span class=\"dim\">It's yours to decide: use what she gives, bury her, or leave her to the crows.</span>",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
             "text": "A young doe, this spring's, on her side on the gravel. Not a mark on her but the one. The crows in the cottonwoods are very patient.",
             "tag": "r10acts"
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "butcheryTaught"
+                    },
+                    {
+                      "flag": "emmaRoadkill"
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You ask what she can still give, and your hands know the answer. You work quickly in the cool of the morning, the way Emma said, and take her home in pieces wrapped in sacking. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": "roadDeerUsed"
+              },
+              {
+                "ripple": {
+                  "text": "You took what the deer by the road could give.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r13bugs"
+          },
           {
             "if": {
               "all": [
@@ -5051,6 +5173,52 @@
             "if": {
               "all": [
                 {
+                  "flag": "r12_lockTurned"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "It's locked. The keyhole hangs downward now, still packed with grit.",
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r12_lockTurned"
+                    },
+                    {
+                      "notFlag": "r12_lockClear"
+                    },
+                    {
+                      "notFlag": "unlocked"
+                    }
+                  ]
+                },
+                {
+                  "has": "key"
+                }
+              ]
+            },
+            "text": "You fit the key. A finger's width, and it grates to a stop. The keyhole hangs downward now; a few grains ran out when you turned it, and the rest is packed hard in there, waiting to fall.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "has": "key"
                 },
                 {
@@ -5175,6 +5343,29 @@
           }
         ],
         "use": [
+          {
+            "with": "key",
+            "if": {
+              "all": [
+                {
+                  "flag": "r12_lockTurned"
+                },
+                {
+                  "notFlag": "r12_lockClear"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You fit the key. A finger's width, and it grates to a stop. The keyhole hangs downward now; a few grains ran out when you turned it, and the rest is packed hard in there, waiting to fall.",
+            "do": [
+              {
+                "inc": "r12_keyTries"
+              }
+            ],
+            "tag": "r13bugs"
+          },
           {
             "with": "bucket",
             "if": {

@@ -818,7 +818,8 @@ function glyph(it) {
 function bookRef(ref) {
   // "Part Three: ..." is Book 1; "Book 2: ..." is the fermenting book.
   // page numbers come off whole ("p. 482 and PDF p. 490", "p. 249-250; PDF p. 248"), with the joins between them
-  return String(ref).replace(/\s*\("[^)]*"\)/g, '').replace(/(?:,\s*|\s+and\s+|\s+)?PDF pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\s+pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\.\s+(Book [12]:)/g, '; $1').replace(/\.\s+Neither book[^;]*/g, '')
+  // the book's section titles name a state; the game doesn't, so that word comes off on screen
+  return String(ref).replace(/\s+in Colorado\b/g, ' in the High Country').replace(/\bColorado\s+/g, '').replace(/\s*\("[^)]*"\)/g, '').replace(/(?:,\s*|\s+and\s+|\s+)?PDF pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\s+pp?\.\s*[\d\-–]+(?:\s*(?:,|and)\s*[\d\-–]+)*/g, '').replace(/\.\s+(Book [12]:)/g, '; $1').replace(/\.\s+Neither book[^;]*/g, '')
     .split(';').map((x) => x.trim().replace(/^(?:and|,)\s*/, '').replace(/[,\s]+$/, '')).filter(Boolean).join('; ').replace(/^Book 1:\s*/, '').replace(/Book 2:\s*/g, '"Fermenting With Your Best Friend," ').replace(/^(Part [A-Za-z]+)/, '"Doing It With Your Best Friend," $1').replace(/;\s*Book 1:\s*/g, '; ');
 }
 function meterIcon(k) {

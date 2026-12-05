@@ -1507,28 +1507,6 @@
             "tag": "fixes3"
           },
           {
-            "with": "hide",
-            "if": {
-              "flag": "hide_stiff"
-            },
-            "text": "You sink it in the water overnight. By morning it's limp and heavy again, and smells like the river.",
-            "do": [
-              {
-                "set": "hide_soaked"
-              },
-              {
-                "unset": "hide_stiff"
-              },
-              {
-                "mark": "hideAt"
-              },
-              {
-                "clock": 0.5
-              }
-            ],
-            "tag": "chains_f"
-          },
-          {
             "with": "claypot_fired",
             "text": "You dip it full and hold it up. Not a drop through. Water in a piece of the hill, in your hands.",
             "do": [
@@ -5585,7 +5563,7 @@
             "tag": "chains_e"
           },
           {
-            "text": "Khaki Campbells, bred in England for eggs: a bronze-green drake and two khaki ducks. They dunk their whole bills, and any water they find is mud a minute later."
+            "text": "Khaki Campbells, an old breed kept for its eggs: a bronze-green drake and two khaki ducks. They dunk their whole bills, and any water they find is mud a minute later."
           }
         ],
         "take": [
@@ -6620,6 +6598,33 @@
                   "flag": "bean_planted"
                 },
                 {
+                  "notFlag": "bean_podded"
+                },
+                {
+                  "all": [
+                    {
+                      "phase": "Early Fall"
+                    },
+                    {
+                      "elapsed": [
+                        "beanAt",
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The vine has gone brown and brittle on its stake of nothing, but the last pods still hang from it, dry as paper. They rattle when the wind moves them.",
+            "tag": "r12audit"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bean_planted"
+                },
+                {
                   "phase": "Late Summer"
                 }
               ]
@@ -6686,6 +6691,41 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "bean_planted"
+                },
+                {
+                  "notFlag": "bean_podded"
+                },
+                {
+                  "all": [
+                    {
+                      "phase": "Early Fall"
+                    },
+                    {
+                      "elapsed": [
+                        "beanAt",
+                        1
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "The vine is brown and brittle now, but the pod was waiting. It comes away dry and light and rattles. You hold it to your ear like a shell, and it sounds like a field full of people, working.",
+            "do": [
+              {
+                "give": "bean_pod"
+              },
+              {
+                "set": "bean_podded"
+              }
+            ],
+            "tag": "r12audit"
+          },
           {
             "if": {
               "all": [
@@ -7799,20 +7839,6 @@
             "text": "Something's already there for them. The crows are watching you, not it."
           },
           {
-            "with": "meat",
-            "if": {
-              "flag": "crow_gift"
-            },
-            "text": "Their gift is still on the stone, unclaimed. The crow won't come down for more while it sits there."
-          },
-          {
-            "with": "meat",
-            "if": {
-              "flag": "crow_left"
-            },
-            "text": "Something's already there for them. The crows are watching you, not it."
-          },
-          {
             "with": "*",
             "if": {
               "flag": "crow_gift"
@@ -8066,34 +8092,6 @@
             "do": [
               {
                 "take": "apples"
-              },
-              {
-                "set": "crow_left"
-              },
-              {
-                "mark": "crow_at"
-              },
-              {
-                "focus": "crows"
-              }
-            ]
-          },
-          {
-            "with": "meat",
-            "if": {
-              "all": [
-                {
-                  "notFlag": "crow_left"
-                },
-                {
-                  "notFlag": "crow_done"
-                }
-              ]
-            },
-            "text": "You leave it on the flat stone and walk away without looking back. Behind you, a click of a beak.",
-            "do": [
-              {
-                "take": "meat"
               },
               {
                 "set": "crow_left"
@@ -11527,44 +11525,6 @@
             "do": [
               {
                 "take": "backstrap"
-              },
-              {
-                "set": [
-                  "riverasHelped",
-                  "riverasDone"
-                ]
-              },
-              {
-                "meter": {
-                  "food": -1,
-                  "spirit": 1
-                }
-              },
-              {
-                "skill": "hospitality"
-              },
-              {
-                "mark": "r11_jedaLeft"
-              }
-            ],
-            "tag": "r11menus"
-          },
-          {
-            "with": "charcuterie",
-            "if": {
-              "all": [
-                {
-                  "flag": "r11_jeda"
-                },
-                {
-                  "notFlag": "riverasDone"
-                }
-              ]
-            },
-            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
-            "do": [
-              {
-                "take": "charcuterie"
               },
               {
                 "set": [

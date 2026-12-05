@@ -729,32 +729,6 @@
           {
             "with": "milk",
             "if": {
-              "flag": "dirtyMilk"
-            },
-            "text": "The milk smells of barn, hay and sourness. Bad hygiene at milking spoiled it. Into the compost pail.",
-            "do": [
-              {
-                "swap": [
-                  "milk",
-                  "pail"
-                ]
-              },
-              {
-                "unset": "dirtyMilk"
-              },
-              {
-                "meter": {
-                  "spirit": -1
-                }
-              },
-              {
-                "skill": "milking"
-              }
-            ]
-          },
-          {
-            "with": "milk",
-            "if": {
               "elapsed": [
                 "milkedAt",
                 2
@@ -1153,9 +1127,6 @@
                 },
                 {
                   "has": "nettle_rennet"
-                },
-                {
-                  "notHas": "rennet"
                 }
               ]
             },
@@ -1211,7 +1182,6 @@
                 {
                   "not": {
                     "hasAny": [
-                      "rennet",
                       "nettle_rennet",
                       "cheese_milk"
                     ]
@@ -1230,7 +1200,6 @@
                 },
                 {
                   "hasAny": [
-                    "rennet",
                     "nettle_rennet"
                   ]
                 }
@@ -1291,7 +1260,6 @@
                 },
                 {
                   "hasAny": [
-                    "rennet",
                     "nettle_rennet"
                   ]
                 },
@@ -1319,7 +1287,6 @@
                 },
                 {
                   "hasAny": [
-                    "rennet",
                     "nettle_rennet"
                   ]
                 }
@@ -1356,7 +1323,6 @@
                   },
                   {
                     "hasAny": [
-                      "rennet",
                       "nettle_rennet"
                     ]
                   }
@@ -1440,9 +1406,6 @@
                         },
                         {
                           "has": "nettle_rennet"
-                        },
-                        {
-                          "notHas": "rennet"
                         }
                       ]
                     },
@@ -1497,7 +1460,6 @@
                         {
                           "not": {
                             "hasAny": [
-                              "rennet",
                               "nettle_rennet",
                               "cheese_milk"
                             ]
@@ -1515,7 +1477,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         }
@@ -1574,7 +1535,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         },
@@ -1601,7 +1561,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         }
@@ -1635,7 +1594,6 @@
                           },
                           {
                             "hasAny": [
-                              "rennet",
                               "nettle_rennet"
                             ]
                           }
@@ -1722,9 +1680,6 @@
                         },
                         {
                           "has": "nettle_rennet"
-                        },
-                        {
-                          "notHas": "rennet"
                         }
                       ]
                     },
@@ -1779,7 +1734,6 @@
                         {
                           "not": {
                             "hasAny": [
-                              "rennet",
                               "nettle_rennet",
                               "cheese_milk"
                             ]
@@ -1797,7 +1751,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         }
@@ -1856,7 +1809,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         },
@@ -1883,7 +1835,6 @@
                         },
                         {
                           "hasAny": [
-                            "rennet",
                             "nettle_rennet"
                           ]
                         }
@@ -1917,289 +1868,6 @@
                           },
                           {
                             "hasAny": [
-                              "rennet",
-                              "nettle_rennet"
-                            ]
-                          }
-                        ]
-                      }
-                    },
-                    "text": "You need chilled milk and rennet: from the buckling's fourth stomach, or nettles simmered on a stove and strained."
-                  },
-                  {
-                    "text": "",
-                    "do": [
-                      {
-                        "rules": [
-                          {
-                            "text": "You and {friend} warm the raw milk, never boiling it, stir in a little clabber and the rennet, and wait. The milk sets like custard. You cut the curd, drain the whey, salt, mold and press, twelve hours, flip, twelve more. By the next day: a pale wheel that will grow its own wild rind in the cellar.",
-                            "do": [
-                              {
-                                "take": "cold_milk"
-                              },
-                              {
-                                "give": "cheese"
-                              },
-                              {
-                                "clock": 1
-                              },
-                              {
-                                "skill": [
-                                  "cheese",
-                                  "rennet"
-                                ]
-                              },
-                              {
-                                "meter": {
-                                  "spirit": 1
-                                }
-                              },
-                              {
-                                "skill": "raw_milk"
-                              }
-                            ],
-                            "if": {
-                              "any": [
-                                {
-                                  "flag": "r11_k_cheese"
-                                },
-                                {
-                                  "skill": "cheese"
-                                }
-                              ]
-                            },
-                            "tag": "r11menus"
-                          },
-                          {
-                            "text": "Boiled, it won't set: a crumbly mess. Gentle warmth, not a boil.",
-                            "do": [
-                              {
-                                "take": "cold_milk"
-                              },
-                              {
-                                "set": "r11_k_cheese"
-                              }
-                            ],
-                            "tag": "r11menus"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "with": "rennet",
-            "do": [
-              {
-                "rules": [
-                  {
-                    "if": {
-                      "all": [
-                        {
-                          "has": "cheese_milk"
-                        },
-                        {
-                          "has": "nettle_rennet"
-                        },
-                        {
-                          "notHas": "rennet"
-                        }
-                      ]
-                    },
-                    "text": "Into the warm milk, a little clabber and the nettle rennet, about 2 tablespoons per gallon. You wait, longer than the books say animal rennet takes. It sets soft, not firm, but it sets. Too soft for the press: you ladle the curd into cloth, hang it to drain, and salt it. A soft fresh cheese.",
-                    "do": [
-                      {
-                        "take": "cheese_milk"
-                      },
-                      {
-                        "take": "nettle_rennet"
-                      },
-                      {
-                        "give": "soft_cheese"
-                      },
-                      {
-                        "set": [
-                          "cheese_made",
-                          "cheese_warmed"
-                        ]
-                      },
-                      {
-                        "clock": 1
-                      },
-                      {
-                        "skill": [
-                          "cheese",
-                          "rennet"
-                        ]
-                      },
-                      {
-                        "skill": "raw_milk"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "Your first cheese, soft, set with nettles.",
-                          "thread": "cheese"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "if": {
-                      "all": [
-                        {
-                          "has": "cold_milk"
-                        },
-                        {
-                          "not": {
-                            "hasAny": [
-                              "rennet",
-                              "nettle_rennet",
-                              "cheese_milk"
-                            ]
-                          }
-                        }
-                      ]
-                    },
-                    "text": "Milk. The rennet from the last try went into milk that never set, so you need more: a kid's fourth stomach, or nettles simmered and strained. And warm the milk first, in the kettle's water at the back of the stove."
-                  },
-                  {
-                    "if": {
-                      "all": [
-                        {
-                          "has": "cheese_milk"
-                        },
-                        {
-                          "hasAny": [
-                            "rennet",
-                            "nettle_rennet"
-                          ]
-                        }
-                      ]
-                    },
-                    "text": "Into the warm milk, a little clabber and the rennet. You wait. It sets like custard, a clean break when you lift it on a knife. Cut the curd, cook it slowly toward 100°F, drain the whey, salt, mold, press: twelve hours, flip, twelve more. A pale wheel, ready to grow its own wild rind.",
-                    "do": [
-                      {
-                        "take": "cheese_milk"
-                      },
-                      {
-                        "give": "cheese"
-                      },
-                      {
-                        "set": [
-                          "cheese_made",
-                          "cheese_warmed"
-                        ]
-                      },
-                      {
-                        "clock": 1
-                      },
-                      {
-                        "skill": [
-                          "cheese",
-                          "rennet"
-                        ]
-                      },
-                      {
-                        "skill": "raw_milk"
-                      },
-                      {
-                        "meter": {
-                          "spirit": 1
-                        }
-                      },
-                      {
-                        "ripple": {
-                          "text": "Your first wheel, pressed and waiting to go down to the cellar for its rind.",
-                          "thread": "cheese"
-                        }
-                      }
-                    ]
-                  },
-                  {
-                    "if": {
-                      "has": "cheese_milk"
-                    },
-                    "text": "Warm milk, waiting. It needs rennet: a kid's fourth stomach, or nettles simmered and strained."
-                  },
-                  {
-                    "if": {
-                      "all": [
-                        {
-                          "has": "cold_milk"
-                        },
-                        {
-                          "hasAny": [
-                            "rennet",
-                            "nettle_rennet"
-                          ]
-                        },
-                        {
-                          "notFlag": "cheese_coldtry"
-                        }
-                      ]
-                    },
-                    "text": "You stir the rennet into the cold milk and wait. An hour. Two. Still milk, cold as the trough it came from. Rennet came out of something warm. Warm the milk first: the kettle's water, at the back of the stove.",
-                    "do": [
-                      {
-                        "set": "cheese_coldtry"
-                      },
-                      {
-                        "clock": 0.25
-                      }
-                    ]
-                  },
-                  {
-                    "if": {
-                      "all": [
-                        {
-                          "has": "cold_milk"
-                        },
-                        {
-                          "hasAny": [
-                            "rennet",
-                            "nettle_rennet"
-                          ]
-                        }
-                      ]
-                    },
-                    "text": "Still cold. Still milk. It wants warming first: the kettle's water, at the back of the stove, 88 to 90°F."
-                  },
-                  {
-                    "if": {
-                      "has": "cold_milk"
-                    },
-                    "text": "Milk, but no rennet. A kid's fourth stomach, or nettles simmered and strained. And warm the milk first, in the kettle's water at the back of the stove."
-                  },
-                  {
-                    "if": {
-                      "not": {
-                        "hasAny": [
-                          "cold_milk",
-                          "cheese_milk"
-                        ]
-                      }
-                    },
-                    "text": "You need milk, warmed to 88 to 90°F in the kettle's water at the back of the stove, and rennet: from the buckling's fourth stomach, or nettles simmered on a stove and strained."
-                  },
-                  {
-                    "if": {
-                      "not": {
-                        "all": [
-                          {
-                            "has": "cold_milk"
-                          },
-                          {
-                            "hasAny": [
-                              "rennet",
                               "nettle_rennet"
                             ]
                           }

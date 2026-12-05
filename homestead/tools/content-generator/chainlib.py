@@ -25,7 +25,8 @@ class Kit:
         self.cfg = _load('config.json')
         self.items = _load('items.json')
         self.rooms = {}
-        for f in _load('index.json')['rooms']:
+        ix = _load('index.json')
+        for f in ix['rooms'] + ix.get('parked', []):  # parked rooms: kept on disk and written to, not built
             r = _load('rooms/' + f); self.rooms[r['id']] = r
         self._clean()
 

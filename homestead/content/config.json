@@ -1977,9 +1977,6 @@
                             "flag": "st_berries"
                           },
                           {
-                            "flag": "st_meat"
-                          },
-                          {
                             "flag": "st_sauce"
                           },
                           {
@@ -2076,9 +2073,6 @@
               },
               {
                 "flag": "st_berries"
-              },
-              {
-                "flag": "st_meat"
               },
               {
                 "flag": "st_sauce"
@@ -2212,7 +2206,6 @@
           {
             "notFlag": "aphidsGone"
           },
-          {},
           {
             "notFlag": "aphids"
           }
@@ -4499,33 +4492,6 @@
       "deed": true
     },
     {
-      "id": "fr_straw",
-      "tag": "friend",
-      "if": {
-        "all": [
-          {
-            "friend": true
-          },
-          {
-            "notFlag": "friendAway"
-          },
-          {
-            "flag": "tooGreen"
-          },
-          {
-            "notHas": "straw"
-          }
-        ]
-      },
-      "text": "{Friend} drops a flake of straw at your feet. \"Smelled it from the road. Browns.\"",
-      "do": [
-        {
-          "give": "straw"
-        }
-      ],
-      "room": "compost"
-    },
-    {
       "id": "fr_lowday",
       "tag": "friend",
       "if": {
@@ -5117,18 +5083,7 @@
           ]
         },
         {
-          "rules": [
-            {
-              "if": {
-                "flag": "st_meat"
-              },
-              "do": [
-                {
-                  "inc": "sk_stores"
-                }
-              ]
-            }
-          ]
+          "rules": []
         },
         {
           "rules": [
@@ -7104,51 +7059,6 @@
         }
       ],
       "tag": "fixes3"
-    },
-    {
-      "id": "op_clip_echo1",
-      "if": {
-        "all": [
-          {
-            "flag": "op_clip_cult"
-          },
-          {
-            "skill": "v_wren"
-          }
-        ]
-      },
-      "text": "You think of the clipping, and the word you gave it. Cult. Wren didn't call it that. Wren said they handed over a shovel. Maybe both are true. Maybe neither.",
-      "tag": "deepen"
-    },
-    {
-      "id": "op_clip_echo2",
-      "if": {
-        "all": [
-          {
-            "flag": "op_clip_family"
-          },
-          {
-            "skill": "v_wren"
-          }
-        ]
-      },
-      "text": "A family doing things differently, you told the clipping. Wren says the same thing with a shovel in their hands. You were nearer than the paper.",
-      "tag": "deepen"
-    },
-    {
-      "id": "op_clip_echo3",
-      "if": {
-        "all": [
-          {
-            "flag": "op_clip_open"
-          },
-          {
-            "skill": "v_wren"
-          }
-        ]
-      },
-      "text": "You said you'd keep reading. You have. The accounts don't agree with each other, and somehow that helps.",
-      "tag": "deepen"
     },
     {
       "id": "trevor_meet",
@@ -17389,12 +17299,12 @@
       "where": "frontroom",
       "doneText": "The last note doesn't stop. It goes on under everything, the way it was going before you started.",
       "nudge": [
-        "\"Strings were animals once. What did the butchery keep, salted, that wasn't meat?\"",
-        "\"A coil of dried gut in the salt barrel. Soften it in warm water, dry it taut, string it, and play where you worked.\""
+        "\"Strings were animals once. What does the cellar keep, salted, that isn't food?\"",
+        "\"A coil of dried gut in the cellar's salt sack. Soften it in warm water, dry it taut, string it, and play where you worked.\""
       ],
       "hints": {
         "frontroom": "On its peg, the fiddle has a gap where a string should be.",
-        "butchery": "Something coiled, deep in the salt."
+        "cellar": "Something coiled, deep in the salt sack."
       },
       "steps": [
         {
@@ -22086,5 +21996,5 @@
       }
     ]
   },
-  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line."
+  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of (if, text, tag); add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line."
 }

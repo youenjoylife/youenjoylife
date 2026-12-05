@@ -8247,47 +8247,6 @@
             "tag": "r11menus"
           },
           {
-            "with": "charcuterie",
-            "if": {
-              "all": [
-                {
-                  "flag": "r11_hay"
-                },
-                {
-                  "notFlag": "r11_hayDone"
-                }
-              ]
-            },
-            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
-            "do": [
-              {
-                "take": "charcuterie"
-              },
-              {
-                "set": "keepBoth"
-              },
-              {
-                "meter": {
-                  "food": -1,
-                  "spirit": 1
-                }
-              },
-              {
-                "skill": "hay_math"
-              },
-              {
-                "ripple": {
-                  "text": "You traded stores for hay.",
-                  "thread": "goats"
-                }
-              },
-              {
-                "set": "r11_hayDone"
-              }
-            ],
-            "tag": "r11menus"
-          },
-          {
             "with": "honey",
             "if": {
               "all": [
@@ -9528,20 +9487,6 @@
         "if": {
           "marked": "milkedAt"
         }
-      }
-    },
-    {
-      "to": "butchery",
-      "label": "The butchery shed",
-      "hidden": {
-        "by": [
-          "pigs",
-          "gate"
-        ],
-        "text": "Past the pig pen, a shed with a stout beam and a hook. The butchery shed."
-      },
-      "show": {
-        "flag": "yearTwo"
       }
     }
   ],

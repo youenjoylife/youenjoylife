@@ -14,7 +14,6 @@
     "pantry.json",
     "icebox.json",
     "cellar.json",
-    "butchery.json",
     "kitchen.json",
     "frontroom.json",
     "amiya.json",
@@ -33,5 +32,8 @@
     "underhill.json",
     "circle.json",
     "river.json"
+  ],
+  "parked": [
+    "butchery.json"
   ]
 }

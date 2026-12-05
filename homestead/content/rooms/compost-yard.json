@@ -909,6 +909,123 @@
                 {
                   "count": [
                     "layers",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
                     ">=",
                     3
                   ]
@@ -1261,6 +1378,482 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "manure_bucket",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "scraps",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "straw",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    2
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "leaves",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "manure_bucket",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "scraps",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "straw",
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "count": [
+                    "layers",
+                    "==",
+                    1
+                  ]
+                },
+                {
+                  "count": [
+                    "r9_b",
+                    "==",
+                    0
+                  ]
+                },
+                {
+                  "not": {
+                    "flag": "hotPile"
+                  }
+                }
+              ]
+            },
+            "text": "Your hands know the rhythm now. You bring the barrow round: one trip to the leaf drift, one to the bales, one to the scrap pail, and lay it the way the ghost pile was laid, thick brown, thin green, thick brown, thin green. The pile stands about 3 by 3 by 3 feet: big enough to hold its own heat. Move it to the hot bay: a pitchfork and two pairs of hands.",
+            "do": [
+              {
+                "inc": "layers"
+              },
+              {
+                "inc": "layers"
+              },
+              {
+                "take": [
+                  "leaves",
+                  "straw",
+                  "scraps"
+                ]
+              },
+              {
+                "swapIf": [
+                  "manure_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "reset": "r9_b"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "skill": "compost_ratio"
+              },
+              {
+                "hands": "compost"
+              }
+            ],
+            "with": "leaves",
+            "tag": "r13flow"
+          },
           {
             "with": "thermometer",
             "if": {
@@ -3998,6 +4591,18 @@
       "actions": {
         "look": [
           {
+            "if": {
+              "notFlag": "r13_forkMarks"
+            },
+            "text": "The last forkful you turned, steaming on top of the hot bay. Everything you've handled this summer, in one forkful. The old fork stands in it, and burned into its handle, worn nearly smooth by hands, three marks: a dot in a ring, an eye, an open palm.",
+            "do": [
+              {
+                "set": "r13_forkMarks"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
             "text": "The last forkful you turned, steaming on top of the hot bay. A curl of carrot peel from your own supper. A tuft of Juniper's hair. A pig's bristle. A bean husk from the garden. Everything you've handled this summer, in one forkful."
           }
         ],
@@ -4332,6 +4937,21 @@
     "birds"
   ],
   "hint": [
+    {
+      "tag": "r13flow",
+      "text": "One good layer on the boards, laid like the ghost of the old pile. Your hands remember how it went.",
+      "if": {
+        "all": [
+          {
+            "count": [
+              "layers",
+              "==",
+              1
+            ]
+          }
+        ]
+      }
+    },
     {
       "tag": "puzzles",
       "urgent": 1,

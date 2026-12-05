@@ -288,6 +288,8 @@ function test(c) {
       case 'stepsSince': ok = (S.stepMarks || {})[v[0]] !== undefined && OPS[v[1]]((S.counts.steps || 0) - S.stepMarks[v[0]], v[2]); break;
       case 'replied': ok = replyVisible(v); break;
       case 'patGlyph': ok = arr(v).every((g) => (cfg().patterns || []).some((p) => p.glyph === g && (S.pat || {})[p.id] !== undefined)); break; // r10: you've lived a pattern with this mark
+      case 'verb': ok = arr(v).every((x) => typeof verbsNow === 'function' && verbsNow().some((y) => y.id === x)); break; // r13: that way is on your bar now
+      case 'notVerb': ok = arr(v).every((x) => !(typeof verbsNow === 'function' && verbsNow().some((y) => y.id === x))); break;
       case 'not': ok = !test(v); break;
       case 'any': ok = v.some(test); break;
       case 'all': ok = v.every(test); break;
@@ -940,6 +942,9 @@ function checkEvents() {
     if (!ev.room && G.seasonTurned) continue; // the season turning is enough for one step; the rest comes next
     if (big && G.bigThisStep) continue; // something big already happened this step; this one waits
     if (ev.strange && typeof strangeWaits === 'function' && strangeWaits()) continue; // r8 story: one strange thing per trip or day; the rest wait
+    const cued = ev.crisis && ev.cue && S.flags[ev.cue]; // its cue already was the day's trouble: the thing itself follows it
+    if (ev.crisis && !cued && crisisWaits()) continue; // r13: one new trouble a day, a few steps apart; the rest wait their turn
+    if (ev.scene && (G.bigThisStep || G.sceneStep)) continue; // r13: someone arriving is a scene of its own, never buried
     const ask = JSON.stringify(ev.do || '').match(/"prompt":\s*"((?:[^"\\]|\\.)*)"/);
     if (ask) {
       if (step - (S.counts.lastAsk !== undefined ? S.counts.lastAsk : -99) < 4) continue; // questions don't come back to back: four steps apart
@@ -952,12 +957,14 @@ function checkEvents() {
     if (pageEv) G.pageEvStep = true;
     G.S.fired[ev.id] = true;
     if (ev.strange && typeof strangeMark === 'function') strangeMark(); // r8 story
+    if (ev.crisis && !cued) crisisMark();
     if (quietFind(ev) && G.foundStep) { G.quietPages = true; run(ev.do); G.quietPages = false; continue; } // one find per step is told; the rest go quietly into the Notebook
     if (quietFind(ev)) G.foundStep = true;
     if (ev.text) say(ev.text);
     run(ev.do);
     if (ask && G.ui.choice) { S.counts.lastAsk = step; if (OPINION.test(ask[1])) { S.counts.lastOpinion = step; S.marks.lastOpinion = S.tick || 0; } }
     if (big) G.bigThisStep = true;
+    if (ev.scene) { G.sceneStep = true; G.bigThisStep = true; break; } // r13: an arrival is its own scene: nothing else piles on this step
     if (ev.text && !ev.room && !ev.quiet) break; // letters and visitors come one at a time; things found in a place show at once
   }
 }
@@ -1025,6 +1032,9 @@ function threadNow() {
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
+  // r13: a thread step done is closed out loud, before the next one shows
+  const q = (cfg().quests || []).find((x) => x.tag === 'thread'), was = q && S.threadAt !== undefined && S.threadAt >= 0 ? q.steps[S.threadAt] : null;
+  if (was && at !== S.threadAt && test(was.done) && nextLineOn()) say(`<span class="solved threaddone">✓ ${fill(was.t).replace(/<[^>]+>/g, '')}</span>`);
   if (S.threadAt !== undefined && at !== S.threadAt && tn && nextLineOn()) { // r8 story: the plain Next line leads all game long; patterns show apart (r10: unless switched off)
     say(`<span class="calling next">Next: <b>${fill(tn.step.t)}</b>${tn.step.why ? ' <span class="dim">' + fill(tn.step.why) + '</span>' : ''}</span>`);
     G.ui.threadFresh = true;
@@ -1091,14 +1101,14 @@ function finish() {
   if (G.S && G.S.started && !G.ui.overlay) spoilTick();
   if (G.S && !G.ui.overlay) checkEvents();
   if (G.S && G.morePages) { say(`<span class="skill page">✎ ${G.morePages === 1 ? 'Another page' : G.morePages + ' more pages'} added to your Notebook.</span>`); G.morePages = 0; }
-  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) puzzleTick();
+  if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands && !G.sceneStep) puzzleTick(); // r13: not on a step someone arrived
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) threadTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands && typeof gripTick === 'function') gripTick();
   if (G.S && G.S.started && !G.ui.overlay && !G.ui.choice && !G.ui.hands) offerOutside();
   if (G.S && G.S.started && typeof colourTick === 'function') colourTick(); // r8 story: color returns as you understand
   if (G.out.length) { G.S.log.push(G.out.join(' ')); if (G.S.log.length > 120) G.S.log.shift(); }
   if (G.pendingAutosave && !G.ui.overlay) { save(); G.pendingAutosave = false; }
-  G.bigThisStep = false; G.seasonTurned = false;
+  G.bigThisStep = false; G.seasonTurned = false; G.crisisStep = false; G.sceneStep = false;
   render();
   if (G.ui.hands && typeof runHands === 'function') runHands();
 }
@@ -1120,6 +1130,7 @@ function actHotspot(id) {
   const acts = h.actions || {};
   let done;
   if (typeof gripUse === 'function') gripUse(verb);
+  if (!sel && notYet(h, verb)) { discover(id); return finish(); } // r13: a puzzle you can't solve yet says so, in words that change
   if (verb === 'use' && sel) {
     const uses = arr(acts.use || []);
     done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
@@ -1144,6 +1155,19 @@ function actHotspot(id) {
   finish();
 }
 
+/* r13 flow: config.notYet = [{room, hs, verbs, ready, if?, lines, tail, do?}]. While `ready` is false, those verbs on
+   that thing say honestly that something in you isn't ready yet, a little further each time, never the same line twice
+   running: `lines` escalate once each, then `tail` turns over. `do` runs each time (a flag that you've met it). */
+function notYet(h, verb) {
+  const S = G.S; const e = (cfg().notYet || []).find((n) => n.room === S.room && n.hs === h.id && (n.verbs || []).includes(verb) && test(n.if) && !test(n.ready));
+  if (!e) return false;
+  const k = 'ny_' + e.hs, n = S.counts[k] || 0, L = e.lines || [], T = e.tail || [];
+  const t = n < L.length ? L[n] : T.length ? T[(n - L.length) % T.length] : L[L.length - 1];
+  S.counts[k] = n + 1;
+  say(`${fill(t)}${n >= 1 ? ' <span class="dim notyet">(Not yet. Something in you isn\'t ready for this. It will wait.)</span>' : ''}`);
+  run(e.do);
+  return true;
+}
 /* Go: tap a door, a gate or a path to walk through it. */
 function goVia(h) {
   const r = room();
@@ -1401,6 +1425,14 @@ function midwaySave() {
    Color: config.colour = {base, adds: [{when, add, text?}], perPattern, perGone, full, blue}.
    The world starts mostly pencil; each understanding adds color. S.colour only ever rises;
    when it rises the scene floods (ui.js colourRender) and a stop's text, if any, is said. */
+/* r13 flow: troubles (an event marked crisis: a swarm, a sick goat, a stranger at the gate) come one a day: the next
+   waits for a new day and at least six steps. Each has its own cue. */
+function crisisWaits() {
+  const S = G.S, m = S.crisis; if (G.crisisStep) return true;
+  if (!m) return false;
+  return !(Math.floor(S.tick || 0) > m.day && (S.counts.steps || 0) - m.step >= 6);
+}
+function crisisMark() { const S = G.S; G.crisisStep = true; S.crisis = { day: Math.floor(S.tick || 0), step: S.counts.steps || 0 }; (S.crisisLog = S.crisisLog || []).push(S.crisis); if (S.crisisLog.length > 40) S.crisisLog.shift(); }
 function strangeDay() { return Math.floor((G.S.tick || 0) * (cfg().daysPerTick || 3)); }
 function strangeWaits() {
   const S = G.S, m = S.strange; if (G.strangeStep) return true;

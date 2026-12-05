@@ -5544,6 +5544,28 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "r13_duckMarks"
+                },
+                {
+                  "notFlag": "duck_done"
+                },
+                {
+                  "act": 2
+                }
+              ]
+            },
+            "text": "Over the low door of the duck house, burned small into the lintel: an open hand, then an eye. Under them, in crayon, a slug, and a sun coming up.",
+            "do": [
+              {
+                "set": "r13_duckMarks"
+              }
+            ],
+            "tag": "r13flow"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "ducks"
                 },
                 {
@@ -13980,6 +14002,189 @@
         ]
       },
       "tag": "r12opening"
+    },
+    {
+      "id": "r13_berry",
+      "name": "Berry, on the Ditchbank",
+      "rect": [
+        980,
+        700,
+        150,
+        210
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r13_berryWait"
+          },
+          {
+            "notFlag": "berryHere"
+          },
+          {
+            "notFlag": "r13_berryOn"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Someone thin and sunburned, sitting on the ditchbank with a cloth seed bag in their lap, humming. Their eyes keep going past you to the beds."
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask what they're after. \"Somewhere to put these,\" Berry says, patting the bag. Beans in it, by the sound: dozens of kinds. \"And somewhere to be useful. I'm good with tomatoes. Bad with goats.\" They wait."
+          }
+        ],
+        "speak": [
+          {
+            "text": "\"Nice ditch,\" Berry says. \"Somebody dug it right.\" They hum another bar. They're waiting for you to say something that matters."
+          }
+        ],
+        "listen": [
+          {
+            "text": "The tune is old, with a turn in it you know from somewhere. Seeds whisper in the bag when they shift it on their knee."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You sit on the ditchbank too, a little way off. Berry hums. The water goes by. Nobody has decided anything yet, and it's yours to decide."
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing a stranger with a bag. You see someone who walks the ditches looking for gardens somebody loves, and stopped at yours."
+          }
+        ],
+        "open": [
+          {
+            "text": "\"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+            "do": [
+              {
+                "set": "berryHere"
+              },
+              {
+                "companion": "Berry"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Berry came up the ditch humming, and you said stay.",
+                  "thread": "berry"
+                }
+              }
+            ]
+          }
+        ],
+        "release": [
+          {
+            "text": "You let go of the arithmetic of one more mouth. \"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+            "do": [
+              {
+                "set": "berryHere"
+              },
+              {
+                "companion": "Berry"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Berry came up the ditch humming, and you said stay.",
+                  "thread": "berry"
+                }
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "text": "You take the seed bag to carry it in. \"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+            "do": [
+              {
+                "set": "berryHere"
+              },
+              {
+                "companion": "Berry"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Berry came up the ditch humming, and you said stay.",
+                  "thread": "berry"
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "text": "You make up a bed in the hayloft without being asked. \"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+            "do": [
+              {
+                "set": "berryHere"
+              },
+              {
+                "companion": "Berry"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Berry came up the ditch humming, and you said stay.",
+                  "thread": "berry"
+                }
+              }
+            ]
+          }
+        ],
+        "close": [
+          {
+            "text": "\"Not this year,\" you say. Berry nods as if they'd guessed, and presses a twist of bean seed into your hand anyway. \"For the beds,\" they say, and go on down the ditch, humming. You watch them to the willows.",
+            "do": [
+              {
+                "set": "r13_berryOn"
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Berry came up the ditch humming, and you sent them on with thanks.",
+                  "thread": "berry"
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "text": "Berry looks at it kindly. \"Keep it. I'm only after somewhere to be useful.\"",
+            "tag": "r13flow"
+          }
+        ]
+      },
+      "tag": "r13flow",
+      "_verbs_r13flow": [
+        "use"
+      ]
     }
   ],
   "exits": [

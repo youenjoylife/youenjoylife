@@ -290,6 +290,9 @@ function gripWords(t) {
   if (g.make === 'gone') t = t.replace(/\bUse Make\b/g, 'Use, empty-handed,').replace(/\bTry Make\b/g, 'Try Use, empty-handed');
   if (g.take === 'gone') t = t.replace(/\bTake it first\./g, 'Ask for it first.').replace(/\bTry Take\./g, 'Try Ask.').replace(/\bTake it\.(?= That's how they know)/g, 'Ask, and it comes to you.').replace(/\bYour hands will do\. Take it\./g, 'Your hands will do. Ask for it.').replace(/\bchoose Take and tap it in your pack twice\b/g, 'choose Use and tap it in your pack twice');
   if (g.open === 'gone') t = t.replace(/\(Open it\)/g, '(Ask it)');
+  // r14: once Use has gone, an instruction never says "use X on Y": you hold the thing out and Ask
+  if (g.use === 'gone') t = t.replace(/\b([Uu])se (the|your) ([a-z][a-z -]*?) on (the |your )?([a-z][a-z ]*?)(?=[.,;:!?)]|$)/g, (m, u, a1, x, a2, y) => (u === 'U' ? 'Hold ' : 'hold ') + a1 + ' ' + x + ' out with Ask, then Ask ' + (a2 || 'the ') + y)
+    .replace(/\(Use it on itself, or Open it, to tip it out\.\)/g, '(Release it to tip it out.)').replace(/\buse it on itself\b/g, 'release it');
   return t;
 }
 // hotspots that only exist once a verb has let go
@@ -390,7 +393,10 @@ function nbReply(page, i, own) {
   if (i < 0 && i !== -2) { G.S.flags['wrote_' + page] = true; say('You leave it. Some pages are for reading.'); }
   else {
     writeReply(page, i, t); run([{ evo: 1 }]);
-    say(t ? 'You write it small, under the last line, in pencil, in your own words. Your handwriting looks strange next to his.' : 'You write it small, under the last line, in pencil. Your handwriting looks strange next to his.');
+    // r14: each line you write back lands a little differently
+    const n = (G.S.counts.r9_replies || 1) - 1;
+    const W = ['Your handwriting looks strange next to his.', 'The pencil is blunt. You turn it to find a sharper edge and finish the line.', 'It sits under his words as if it had always been going to.', 'You blow the eraser crumbs off the page, though you erased nothing.', 'Your letters lean the way his do now. You notice, and leave them leaning.'];
+    say((t ? 'You write it small, under the last line, in pencil, in your own words. ' : 'You write it small, under the last line, in pencil. ') + W[n % W.length]);
   }
   finish();
 }

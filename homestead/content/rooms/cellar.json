@@ -3215,6 +3215,13 @@
         ],
         "listen": [
           {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "Nothing. The old wick in the lantern's cup is cold and dry. Without a flame it has nothing to say.",
+            "tag": "r14fair"
+          },
+          {
             "text": "The wick hisses softly. Beyond the light, the earth walls swallow every other sound.",
             "tag": "r8grip"
           }
@@ -5272,9 +5279,156 @@
         "use": {
           "with": "*",
           "text": "It doesn't want anything. It wants opening."
-        }
+        },
+        "ask": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ]
       },
-      "tag": "chains_g"
+      "tag": "chains_g",
+      "_verbs_r14fair": [
+        "ask",
+        "stay",
+        "release",
+        "soften",
+        "listen"
+      ]
     },
     {
       "id": "mainswitch",

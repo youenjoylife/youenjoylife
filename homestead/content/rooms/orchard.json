@@ -2587,6 +2587,26 @@
         ],
         "use": [
           {
+            "with": "garlic",
+            "text": "That's seed garlic, for planting, not drying. The garlic bed in the garden, once the soil is cold.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "potatoes",
+            "text": "Not in the sun: light turns them green. Potatoes cure in the dark corner of the shed, unwashed, one layer deep.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "squash",
+            "text": "Not on the screen. Squash cure hot: 80 to 85°F, under glass. The cold frame in the garden, lid down.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "onions",
+            "text": "Not in the sun. Onions cure in shade where the air moves: the dark corner of the shed, two or three weeks, until the necks are dry.",
+            "tag": "r14fair"
+          },
+          {
             "with": "apples",
             "if": {
               "notFlag": "applesDrying"

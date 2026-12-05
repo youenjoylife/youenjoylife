@@ -5034,6 +5034,20 @@
             "if": {
               "all": [
                 {
+                  "flag": "squashIn"
+                },
+                {
+                  "notFlag": "sk_squashFrost"
+                }
+              ]
+            },
+            "text": "Vines going gold and ragged, cut short. The squash are in; the vines are only vines now.",
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Early Fall"
                 },
                 {
@@ -8663,6 +8677,46 @@
           }
         ],
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                },
+                {
+                  "notFlag": "hailCover"
+                },
+                {
+                  "has": "hailcloth"
+                }
+              ]
+            },
+            "text": "White stones the size of marbles, bouncing knee-high off the paths. The tomatoes are out in the open, and the hail cloth is in your arms. Run.",
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "st_hailFaced"
+                },
+                {
+                  "notFlag": "hailCover"
+                },
+                {
+                  "flag": "cloth_on_table"
+                }
+              ]
+            },
+            "text": "White stones the size of marbles, bouncing knee-high off the paths. The tomatoes are out in the open, and the hail cloth is still over the hardening table. Run.",
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [

@@ -1211,6 +1211,131 @@
                 {
                   "all": [
                     {
+                      "flag": "r11_wendall"
+                    },
+                    {
+                      "notFlag": "wendallHere"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "riverasDone",
+                  "helpers"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 3
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You open the gate and leave it open. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "helpers"
+                ]
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "flag": "r12_lockTurned"
                     },
                     {
@@ -2174,7 +2299,8 @@
                   "who": "Delia, about last year",
                   "held": "It might have been the family come back. She doesn't believe that. Mostly.",
                   "stance": "trust",
-                  "you": "It was me. I remember now."
+                  "you": "It was me. I remember now.",
+                  "felt": true
                 }
               }
             ],
@@ -2201,7 +2327,8 @@
                   "who": "Delia, about the light",
                   "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                   "stance": "trust",
-                  "you": "They found a way through. She saw something real."
+                  "you": "They found a way through. She saw something real.",
+                  "felt": true
                 }
               }
             ],
@@ -2252,7 +2379,8 @@
                   "who": "Delia, about last year",
                   "held": "It might have been the family come back. She doesn't believe that. Mostly.",
                   "stance": "open",
-                  "you": "Someone like me. Maybe there's always someone like me."
+                  "you": "Someone like me. Maybe there's always someone like me.",
+                  "felt": true
                 }
               }
             ],
@@ -2279,7 +2407,8 @@
                   "who": "Delia, about the light",
                   "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                   "stance": "open",
-                  "you": "She saw something. What it was is the whole question."
+                  "you": "She saw something. What it was is the whole question.",
+                  "felt": true
                 }
               }
             ],
@@ -2308,7 +2437,8 @@
                   "who": "Delia, about last year",
                   "held": "It might have been the family come back. She doesn't believe that. Mostly.",
                   "stance": "doubt",
-                  "you": "I've never been here before. I'm almost sure."
+                  "you": "I've never been here before. I'm almost sure.",
+                  "felt": true
                 }
               }
             ],
@@ -2335,7 +2465,8 @@
                   "who": "Delia, about the light",
                   "held": "She saw a light like noon at dusk, and maybe three shapes walking into it. Her dead radio said one word.",
                   "stance": "doubt",
-                  "you": "Tired eyes at dusk, and a dead radio. Grief tells stories."
+                  "you": "Tired eyes at dusk, and a dead radio. Grief tells stories.",
+                  "felt": true
                 }
               }
             ],
@@ -5507,6 +5638,417 @@
         ]
       },
       "tag": "r12opening"
+    },
+    {
+      "id": "r14_bucket",
+      "name": "Rusty Bucket, Back on the Post",
+      "rect": [
+        1150,
+        400,
+        110,
+        90
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "lost": [
+              "bucket",
+              "manure_bucket",
+              "compost_bucket",
+              "water_bucket",
+              "clay_soil",
+              "spring_water",
+              "pig_manure"
+            ]
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "art": [
+        {
+          "ellipse": [
+            1205,
+            452,
+            44,
+            36
+          ],
+          "fill": "#8a5a3a"
+        },
+        {
+          "ellipse": [
+            1205,
+            420,
+            46,
+            10
+          ],
+          "fill": "#6a4028"
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "text": "The rusty bucket, upside down on the gatepost where you first found it. Somebody brought it home. Rust tears down the wood, the same as the first day."
+          }
+        ],
+        "take": [
+          {
+            "text": "You lift it off the post. The same rusty bucket. It's good to have it back in your hand.",
+            "do": [
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask for it, and lift it off the post. The same rusty bucket, back where buckets go home.",
+            "do": [
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "text": "You turn it right way up and take it. Empty, and yours again.",
+            "do": [
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "text": "You lift it off the post. The same rusty bucket. It's good to have it back in your hand.",
+            "do": [
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ],
+        "stay": [
+          {
+            "text": "It sits on the post the way it sat on your first evening. Then you take it down. There's water to carry.",
+            "do": [
+              {
+                "give": "bucket"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r14fair"
+    },
+    {
+      "id": "r14_wendall",
+      "name": "Wendall, at the Gate",
+      "rect": [
+        1180,
+        700,
+        170,
+        210
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r11_wendall"
+          },
+          {
+            "notFlag": "wendallHere"
+          }
+        ]
+      },
+      "art": [
+        {
+          "rect": [
+            1290,
+            760,
+            160,
+            90
+          ],
+          "fill": "#8a8a7a",
+          "r": 14
+        },
+        {
+          "ellipse": [
+            1235,
+            830,
+            30,
+            72
+          ],
+          "fill": "#6a5a48"
+        },
+        {
+          "circle": [
+            1235,
+            745,
+            20
+          ],
+          "fill": "#d8b898"
+        },
+        {
+          "ellipse": [
+            1235,
+            760,
+            16,
+            10
+          ],
+          "fill": "#e8e8e0"
+        }
+      ],
+      "actions": {
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You let go of being careful with strangers. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You put out your hand. He shakes it with a hand like a bark mitten. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You push the gate open with your boot and point at the woodpile. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "He looks at it and grins. \"Keep it. I'm only after a place to park.\" He's still on his side of the gate."
+          }
+        ],
+        "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You keep the gate where it is, half shut. \"One night. Then we'll see.\" One night becomes a week. By the end of it, nobody remembers there was a question.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              }
+            ]
+          }
+        ],
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "An old man with white in his beard and sawdust in the white, cap in his hands, on the far side of a gate that isn't latched. He hasn't touched it. He won't."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You ask what he's after. \"A roof to put over somebody,\" he says. \"Mine's a van. I don't come in where I'm not let in.\""
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "\"Nice place,\" he says. \"Somebody built it right.\" He looks at the gate latch, and not at you. Waiting."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "The van ticking as it cools. Wendall humming something old. He doesn't reach for the gate."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You stay where you are. So does he. It could go on all day. It's your gate."
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You stop seeing a stranger. You see an old man who has been let in and turned away enough times to know to wait. The latch is up to you."
+          }
+        ]
+      },
+      "tag": "r14fair"
     }
   ],
   "exits": [

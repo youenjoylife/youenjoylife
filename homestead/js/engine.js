@@ -312,7 +312,7 @@ function apply(k, v) {
     case 'text': say(v); break;
     case 'give': arr(v).forEach(give); break;
     case 'take': arr(v).forEach(drop); break;
-    case 'swap': drop(v[0]); give(v[1]); break;
+    case 'swap': { drop(v[0]); give(v[1]); const VS = cfg().vessels || {}; if (v[0] !== v[1] && VS[v[0]] !== undefined && VS[v[1]] !== undefined) say(`<span class="dim">(${VS[v[1]] ? 'Your rusty bucket holds ' + VS[v[1]] + ' now.' : 'Your rusty bucket is empty again.'})</span>`); break; } // r13: the bucket never changes silently
     case 'swapIf': if (has(v[0])) { drop(v[0]); give(v[1]); } break;
     case 'set': arr(v).forEach((f) => { const was = S.flags[f]; S.flags[f] = true; if (!was) (S.recentSet = S.recentSet || {})[f] = S.counts.steps || 0; if (!was && FIRST_SET[f]) Object.entries(FIRST_SET[f]).forEach(([m, d]) => meter(m, d)); }); break;
     case 'unset': arr(v).forEach((f) => { delete S.flags[f]; }); break;
@@ -455,7 +455,7 @@ function checkSeason() {
   if (idx < phases().length - 2) {
     const day = Math.floor(S.tick || 0), due = (S.seasonDue || {})[idx];
     if (due === undefined && S.waitWarned === idx) { /* told on an earlier day, while waiting: let it turn */ }
-    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
+    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; S.waitWarnStep = S.counts.steps || 0; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
     else if (day <= due) return;
     // r11: and only when you let a day go on purpose (Wait, a night's vigil, days of sitting): never while you just walk about
     if (!deliberateDay(due)) return;
@@ -881,7 +881,7 @@ function begin() { G.letgoStep = false; G.timeStep = false; G.pageEvStep = false
 function pour(id) {
   if (INDOOR.includes(G.S.room)) return false; // never indoors
   const o = (item(id).actions || {}).open; const rule = o && (Array.isArray(o) ? o[0] : o);
-  if (!rule || !['water_bucket', 'spring_water', 'manure_bucket', 'compost_bucket', 'clay_soil', 'pig_manure'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
+  if (!rule || !['water_bucket', 'spring_water', 'manure_bucket', 'compost_bucket', 'pig_manure'].includes(id) || !JSON.stringify(rule.do || '').includes('"bucket"')) return false;
   fire(o); return true;
 }
 /* signature skills done with your hands (js/minigame.js); tests and the Menu toggle keep the plain choice */
@@ -1063,9 +1063,13 @@ function waitAWhile() {
   begin();
   const S = G.S, idx = phaseIndex(), gate = (cfg().seasonGates || [])[idx];
   if (S.marks.frostWarn !== undefined) S.flags.frostWait = true;
-  if (gate && idx < phases().length - 2 && S.waitWarned !== idx && !seasonReady(0)) {
-    const turns = seasonReady(1);
-    if (turns) { S.waitWarned = idx; S.seasonHold = Math.floor(S.tick || 0); say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now. Or wait again, and let it turn.</span>`); return finish(); }
+  // r13: a wait never turns the season unless you were told so just now (the warning comes again if it was long ago: fifteen actions or more)
+  const steps = S.counts.steps || 0, ready = gate && idx < phases().length - 2 && seasonReady(0);
+  if (gate && idx < phases().length - 2 && (ready || seasonReady(1)) && (S.waitWarnStep === undefined || steps - S.waitWarnStep > 15)) {
+    S.waitWarned = idx; S.waitWarnStep = steps; if (!ready) S.seasonHold = Math.floor(S.tick || 0);
+    const tn = threadNow();
+    say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now.${tn ? ' (Still open: ' + fill(tn.step.t) + ')' : ''} Or wait again, right away, and let it turn.</span>`);
+    return finish();
   }
   advance(1); G.timeStep = true;
   const inside = INDOOR.includes(G.S.room);
@@ -1156,6 +1160,7 @@ function goVia(h) {
   });
   if (named) return actExit(named.to);
   begin();
+  if (h.actions && h.actions.goto && fire(h.actions.goto)) { discover(h.id); return finish(); } // r13: a thing you could walk to (the smoke behind the hill) answers Go
   const ways = knownExits(r).map((x) => x.label.toLowerCase());
   say(`You can't go through ${ref(h.name)}. ${ways.length ? `<span class="dim">From here: ${ways.join(', ')}.</span>` : ''}`);
   finish();

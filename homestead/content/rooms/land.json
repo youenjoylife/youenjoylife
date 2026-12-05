@@ -5593,6 +5593,57 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "duckEggs"
+                },
+                {
+                  "notHas": "duck_eggs"
+                },
+                {
+                  "not": {
+                    "pz": "ducks"
+                  }
+                }
+              ]
+            },
+            "text": "Four eggs in the reeds, a little larger than a hen's. More fat and protein; better for baking. Collect early, or they hide them.",
+            "do": [
+              {
+                "set": "duckEggs"
+              },
+              {
+                "give": "duck_eggs"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "duckEggs"
+                },
+                {
+                  "has": "duck_eggs"
+                },
+                {
+                  "not": {
+                    "pz": "ducks"
+                  }
+                }
+              ]
+            },
+            "text": "Four more in the reeds. You already have a handful of duck eggs; these can wait.",
+            "do": [
+              {
+                "set": "duckEggs"
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "ducks"
                 },
                 {
@@ -13959,8 +14010,8 @@
             ]
           }
         ],
-        "open": "The bar won't lift: it's swollen into its brackets. Through the crack between the doors, warm dark, the smell of goat, and two pale faces turning toward you.",
-        "take": "The bar is swollen tight into its brackets. It isn't coming out tonight.",
+        "open": "The bar won't lift: the evening damp has swollen it into its brackets. Through the crack between the doors, warm dark, the smell of goat, and two pale faces turning toward you.",
+        "take": "The bar is swollen tight into its brackets with the evening damp. It isn't coming out until the wood dries.",
         "use": [
           {
             "with": "*",

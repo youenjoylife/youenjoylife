@@ -747,7 +747,16 @@
         ]
       },
       "if": {
-        "notHas": "fire_plough"
+        "all": [
+          {
+            "notHas": "fire_plough"
+          },
+          {
+            "not": {
+              "skill": "page_fire"
+            }
+          }
+        ]
       }
     },
     {
@@ -887,7 +896,7 @@
                 }
               ]
             },
-            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the thistles go to seed. A tinder bundle, ready for a coal.",
             "do": [
               {
                 "give": "tinder_bundle"
@@ -1273,7 +1282,7 @@
                 }
               ]
             },
-            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn."
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. Down that fine can't hold a flame by itself. It wants a loose nest of dry grass around it, to catch the flash and keep it long enough for kindling."
           },
           {
             "if": {
@@ -1598,6 +1607,126 @@
         ],
         "use": [
           {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "ringKilled"
+                },
+                {
+                  "flag": "echo_fire"
+                },
+                {
+                  "notFlag": "r11_thistle"
+                },
+                {
+                  "notHas": "tinder_bundle"
+                }
+              ]
+            },
+            "text": "You lift the thistle nest out of the ashes whole and scrape the dirt off the old coals beneath. Hearth board, spindle, your weight on it. A coal; into the nest; your breath. Fire again, in a ring that knows the wind now.",
+            "do": [
+              {
+                "unset": "ringKilled"
+              },
+              {
+                "set": "r11_thistle"
+              },
+              {
+                "clock": 0.25
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "The ring is dead under the dirt since the chinook. Wood comes last: first a coal, a tinder nest to take it, then this.",
+            "tag": "r13bugs"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "all": [
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "not": {
+                    "count": [
+                      "r12_vig",
+                      ">",
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You lay split wood on the fire. It catches along one edge, crackles, and settles in to burn.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "with": "dry_wood",
+            "if": {
+              "notFlag": "fireMade"
+            },
+            "text": "Cold ash. Wood is the last thing a fire wants, not the first. First a coal from the hand drill, then a nest of fine dry tinder to take the coal, and then split wood to take the flame.",
+            "tag": "r13bugs"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "flag": "ringKilled"
+            },
+            "text": "The ring is dead under the dirt since the chinook. Wood comes last: first a coal, a tinder nest to take it, then this.",
+            "tag": "r13bugs"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "all": [
+                {
+                  "flag": "fireMade"
+                },
+                {
+                  "not": {
+                    "count": [
+                      "r12_vig",
+                      ">",
+                      0
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You lay kindling on the fire. It catches along one edge, crackles, and settles in to burn.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r13bugs"
+          },
+          {
+            "with": "kindling",
+            "if": {
+              "notFlag": "fireMade"
+            },
+            "text": "Cold ash. Wood is the last thing a fire wants, not the first. First a coal from the hand drill, then a nest of fine dry tinder to take the coal, and then kindling to take the flame.",
+            "tag": "r13bugs"
+          },
+          {
             "if": {
               "all": [
                 {
@@ -1684,7 +1813,7 @@
                 }
               ]
             },
-            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the thistles go to seed. A tinder bundle, ready for a coal.",
             "do": [
               {
                 "give": "tinder_bundle"
@@ -2189,7 +2318,7 @@
                 }
               ]
             },
-            "text": "The fluff takes the coal and flashes, and is gone in a breath. There was nothing around it to burn.",
+            "text": "The fluff takes the coal and flashes, and is gone in a breath. Down that fine can't hold a flame by itself. It wants a loose nest of dry grass around it, to catch the flash and keep it long enough for kindling.",
             "with": "fire_plough"
           },
           {
@@ -2423,7 +2552,7 @@
                 }
               ]
             },
-            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the thistles go to seed. A tinder bundle, ready for a coal.",
             "do": [
               {
                 "give": "tinder_bundle"
@@ -2510,7 +2639,7 @@
                 }
               ]
             },
-            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the cattail heads have gone to mush. A tinder bundle, ready for a coal.",
+            "text": "You lift the nest out of the ashes whole: dry grass, and at its heart thistle down, the land's tinder this late in the summer, when the thistles go to seed. A tinder bundle, ready for a coal.",
             "do": [
               {
                 "give": "tinder_bundle"

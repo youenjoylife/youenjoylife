@@ -1416,7 +1416,7 @@
                 }
               ]
             },
-            "text": "You take the sound ones back down. They want heat before they want the cellar.",
+            "text": "You take the sound ones back down. They want heat before they want the cellar: steady heat, day and night, the way glass traps the sun.",
             "do": [
               {
                 "give": "squash"
@@ -5617,6 +5617,13 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "flag": "r9_shapeFaced"
+            },
+            "text": "You stay with it again. Nothing changes, because you haven't: your eyes are still bracing, the way they did the first time. Staying isn't the part that's missing now. What's missing is a way of looking, and it may not be in your hands yet.",
+            "tag": "r13bugs"
+          },
           {
             "text": "You stay, facing it. It stays, facing you. Neither of you moves. After a while your heart says you should go back up the steps. You don't. You only let your eyes rest on the bins a moment. But you looked at it longer than before.",
             "do": [

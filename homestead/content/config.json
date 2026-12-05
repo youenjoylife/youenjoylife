@@ -2985,7 +2985,7 @@
           }
         ]
       },
-      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic. It hasn't seen you yet.",
+      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: a skunk, or something that was one once, cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic. It hasn't seen you yet.",
       "do": [
         {
           "set": [
@@ -5938,10 +5938,7 @@
           {
             "room": [
               "land",
-              "gate",
-              "garden",
-              "barn",
-              "kitchen"
+              "gate"
             ]
           },
           {
@@ -6186,6 +6183,9 @@
       "do": [
         {
           "set": "r10_roadDeer"
+        },
+        {
+          "mark": "r13_deerAt"
         }
       ]
     },
@@ -7250,7 +7250,7 @@
           }
         ]
       },
-      "text": "Across the clearing, in the old cold ring, a coal stirs and glows. Nobody touched it.",
+      "text": "At the far edge of the ashes, well apart from your fire, where you never set one, a coal stirs and glows. Nobody touched it.",
       "do": [
         {
           "set": "st_coals"
@@ -8142,10 +8142,13 @@
             "notFlag": "r9_swarmGone"
           },
           {
+            "notFlag": "r13_bait"
+          },
+          {
             "stepsSince": [
               "r9_swarmAt",
               ">=",
-              12
+              14
             ]
           }
         ]
@@ -8525,15 +8528,37 @@
           },
           {
             "act": 5
+          },
+          {
+            "any": [
+              {
+                "elapsed": [
+                  "r13_deerAt",
+                  2
+                ]
+              },
+              {
+                "not": {
+                  "marked": "r13_deerAt"
+                }
+              }
+            ]
           }
         ]
       },
       "do": [
         {
           "set": "r10_deerLeft"
+        },
+        {
+          "ripple": {
+            "text": "You let the crows and the coyotes decide about the deer by the road.",
+            "thread": "road"
+          }
         }
       ],
-      "tag": "r10acts"
+      "tag": "r10acts",
+      "text": "Down on Gate Road, the doe is gone. Nobody decided, so the crows and the coyotes did."
     },
     {
       "id": "r10_ruthGone",
@@ -9843,7 +9868,7 @@
               "if": {
                 "flag": "sk_woodGood"
               },
-              "text": "Your green stack has grayed at the ends in a single summer, stacked in the wind the way you learned. It is next winter's fire, drying itself."
+              "text": "Your green stack is starting to check and pale at the ends, stacked in the wind the way you learned. Still wet inside, but it is next winter's fire, drying itself."
             }
           ]
         }
@@ -9933,6 +9958,89 @@
         }
       ],
       "tag": "r12stakes"
+    },
+    {
+      "id": "r13_baitTaken",
+      "if": {
+        "all": [
+          {
+            "flag": "r13_bait"
+          },
+          {
+            "flag": "r9_swarmHang"
+          },
+          {
+            "notFlag": "swarm_boxed"
+          },
+          {
+            "notFlag": "r9_swarmGone"
+          },
+          {
+            "stepsSince": [
+              "r13_baitAt",
+              ">=",
+              4
+            ]
+          },
+          {
+            "stepsSince": [
+              "r9_swarmAt",
+              ">=",
+              2
+            ]
+          }
+        ]
+      },
+      "text": "From the garden, a roar like rain coming. The swarm comes over the beds in a slow brown coil, finds the box on the stand, and pours into it, the hum dropping and dropping until it's one low note. By dusk they're fanning at the door. They chose it. You only set it out.",
+      "do": [
+        {
+          "set": [
+            "swarm_boxed",
+            "swarm_moved",
+            "swarm_hived"
+          ]
+        },
+        {
+          "evo": 3
+        },
+        {
+          "meter": {
+            "spirit": 2,
+            "food": 1
+          }
+        },
+        {
+          "ripple": {
+            "text": "You set an empty hive on the old stand, and the swarm chose it.",
+            "thread": "swarm"
+          }
+        }
+      ],
+      "tag": "r13bugs"
+    },
+    {
+      "id": "r13_barDry",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "dawnDone"
+          },
+          {
+            "flag": "r12_sawBarn"
+          },
+          {
+            "notFlag": "r13_barDry"
+          }
+        ]
+      },
+      "text": "In the morning sun the barn bar has dried and shrunk in its brackets. One knock of your palm and it lifts out. The barn is open.",
+      "do": [
+        {
+          "set": "r13_barDry"
+        }
+      ],
+      "tag": "r13bugs"
     }
   ],
   "verbs": [
@@ -10378,7 +10486,7 @@
           "done": {
             "marked": "milkedAt"
           },
-          "why": "Their udders are full and aching. Somebody milked them every morning. This morning, nobody did.",
+          "why": "Their udders are full and aching. Whoever kept the ticks on the slate milked them. Since the last tick, nobody did.",
           "where": "barn"
         },
         {
@@ -10575,7 +10683,7 @@
           "where": "river"
         },
         {
-          "t": "\"The winter we picked the old trees bare, the waxwings never came.\"",
+          "t": "{unless orchardWatched}\"The winter we picked the old trees bare, the waxwings never came.\"{/unless}{when orchardWatched}The waxwings came while you sat under the trees. What you leave on the branches is what they get.{/when}",
           "show": {
             "flag": "th6"
           },
@@ -10584,15 +10692,25 @@
               {
                 "any": [
                   {
-                    "flag": "r9_shared"
+                    "any": [
+                      {
+                        "flag": "r9_shared"
+                      },
+                      {
+                        "flag": "r11_bare"
+                      }
+                    ]
                   },
                   {
-                    "flag": "r11_bare"
+                    "flag": "th7"
                   }
                 ]
               },
               {
-                "flag": "th7"
+                "flag": "applesFed"
+              },
+              {
+                "flag": "applesStripped"
               }
             ]
           },
@@ -10669,7 +10787,14 @@
                 "phase": "Early Fall"
               },
               {
-                "flag": "deepOpen"
+                "all": [
+                  {
+                    "flag": "deepOpen"
+                  },
+                  {
+                    "phase": "Late Summer"
+                  }
+                ]
               },
               {
                 "flag": "winterFireLaid"
@@ -10878,10 +11003,17 @@
           "show": {
             "all": [
               {
-                "flag": "noticedFine"
+                "all": [
+                  {
+                    "flag": "noticedFine"
+                  },
+                  {
+                    "flag": "winterFireLaid"
+                  }
+                ]
               },
               {
-                "flag": "winterFireLaid"
+                "before": "First Frost"
               }
             ]
           },
@@ -11983,7 +12115,7 @@
           "if": {
             "flag": "diggerWatched"
           },
-          "text": "The skunk in the garlic at dawn, eating what would have eaten the garden."
+          "text": "The moss-backed skunk in the garlic at dawn, eating what would have eaten the garden."
         },
         {
           "tag": "deepen",
@@ -16636,17 +16768,31 @@
       "if": {
         "flag": "riverasStay"
       },
-      "text": "<b>Jeda and Oli</b> stayed. By spring Oli milks faster than you, and Jeda has opinions about the compost."
+      "text": "<b>Jeda and Oli</b> stayed{when riverasTurned} (the second time they came){/when}. By spring Oli milks faster than you, and Jeda has opinions about the compost."
     },
     {
       "if": {
-        "flag": "riverasHelped"
+        "all": [
+          {
+            "flag": "riverasHelped"
+          },
+          {
+            "notFlag": "riverasStay"
+          }
+        ]
       },
       "text": "<b>Jeda and Oli</b> found work at a valley farm. Oli always asks after the goats."
     },
     {
       "if": {
-        "flag": "riverasTurned"
+        "all": [
+          {
+            "flag": "riverasTurned"
+          },
+          {
+            "notFlag": "riverasStay"
+          }
+        ]
       },
       "text": "<b>Jeda and Oli</b> went on down the road. You never learned where."
     },
@@ -19204,7 +19350,7 @@
     {
       "verb": "make",
       "heir": "use",
-      "ghostText": "MAKE goes faint. Something became, this time, without your hands in it.",
+      "ghostText": "MAKE goes faint. Your hands did the work, and then the rest was the wind's, or the yeast's, or time's. The becoming wasn't yours to hold.",
       "goneText": "MAKE crumbles off your list.",
       "heirText": "Your hands still know the work. Use, with nothing in them, and it gets done. (Use carries Make now.)",
       "earn": [
@@ -21753,7 +21899,7 @@
       },
       {
         "tag": "r12arc",
-        "text": "A skunk at dawn in the garlic, watched, not chased.",
+        "text": "The moss-backed skunk at dawn in the garlic, watched, not chased.",
         "if": {
           "flag": "diggerWatched"
         }
@@ -22086,5 +22232,14 @@
       }
     ]
   },
-  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line."
+  "textSlotsDoc": "Conditional lines placed into fixed spots. Each slot is a list of {if, text, tag}; add your own tagged entries, never replace the list. stakes_circle: in the ring at the circle (inline). stakes_floor: on first sitting on the worn floor (inline). stakes_through: paragraphs in the white-out after 'Every place you tended is here at once'. stakes_stay: paragraphs in the Keeper ending after its first line.",
+  "vessels": {
+    "bucket": "",
+    "manure_bucket": "manure",
+    "compost_bucket": "compost",
+    "water_bucket": "water",
+    "clay_soil": "subsoil",
+    "spring_water": "spring water",
+    "pig_manure": "pig bedding"
+  }
 }

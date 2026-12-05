@@ -282,7 +282,7 @@ function hiddenOk(h) { return !h.hiddenTo || gripState(h.hiddenTo) === 'gone'; }
 function hiddenToTick() {
   const S = G.S, r = room(); if (!r || r.micro) return;
   const seen = (S.hidSeen = S.hidSeen || {});
-  const fresh = (r.hotspots || []).filter((h) => h.hiddenTo && hiddenOk(h) && test(h.if) && !seen[r.id + ':' + h.id]);
+  const fresh = (r.hotspots || []).filter((h) => h.hiddenTo && hiddenOk(h) && test(h.if) && earlyOk(r.early, h.id, r) && !seen[r.id + ':' + h.id]); // r13: never point at a thing the place isn't showing yet
   if (!fresh.length) return;
   const vis = hotspots(r).filter((h) => h.id !== PILE_ID && !fresh.includes(h));
   fresh.forEach((h) => { seen[r.id + ':' + h.id] = true; });

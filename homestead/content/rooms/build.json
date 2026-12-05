@@ -1018,10 +1018,20 @@
             ],
             "tag": "chains_c"
           }
+        ],
+        "use": [
+          {
+            "with": "clay_soil",
+            "text": "Not on the sand pile. The clay and the sand meet on the mixing tarp, a little water, then your feet.",
+            "tag": "r13bugs"
+          }
         ]
       },
       "_verbs_chains_c": [
         "make"
+      ],
+      "_verbs_r13bugs": [
+        "use"
       ]
     },
     {

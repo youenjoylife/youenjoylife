@@ -778,6 +778,21 @@
                 },
                 {
                   "notFlag": "r13_hearthMarks"
+                },
+                {
+                  "any": [
+                    {
+                      "before": "Late Summer"
+                    },
+                    {
+                      "flag": "echo_fire"
+                    },
+                    {
+                      "not": {
+                        "flag": "fireMade"
+                      }
+                    }
+                  ]
                 }
               ]
             },

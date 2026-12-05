@@ -266,7 +266,8 @@ for eid, extra in [('yj_me4', QUOTE4)]:
 
 # ====================================================================== C. MARKS, EARLIER; AMIYA'S KEY; THE GATEPOST SENTENCE
 K.rules('barn', 'stanchion', 'look',
-        R("The milking stand, worn pale where knees have knelt. Burned small into its edge, rubbed shiny by hands: an open hand.", sset('r14_handMark'), i=NF('r14_handMark')))
+        R("A raised stand with a stanchion that closes gently around a goat's neck while she eats her grain. It holds her steady, so one person can milk alone. Burned small into its edge, rubbed shiny by hands: an open hand.", sset('r14_handMark'), i=ALL(NF('r14_handMark'), NF('milkLearned'), {"before": "Late Summer"})))
+K.rules('barn', 'bell', 'look', R("A small brass bell on the beam by the door, its rope worn pale where hands have pulled it. Burned into the wooden yoke it hangs from: an open hand.", sset('r14_handMark')))
 K.rules('barn', 'gate', 'look',
         R("The pasture gate. On its top rail, burned small where a hand would rest while you watch the goats go out: an open palm.", sset('r14_palmMark'), i=NF('r14_palmMark')))
 cfg['glyphSeen'] = {
@@ -335,7 +336,7 @@ for r in acts_of('underhill', 'r11_bare', 'look'):
 # ====================================================================== E. THE NIGHT WATCH: the hearthstone, first look
 for r in acts_of('fire', 'ring', 'look'):
     if r.get('tag') == 'r13flow' and 'hearthstone' in r.get('text', ''):
-        r['if'] = ALL(NF('nightVigil'), NF('r13_hearthMarks'))
+        r['if'] = ALL(NF('nightVigil'), NF('r13_hearthMarks'), ANY({"before": "Late Summer"}, F('echo_fire'), NOT(F('fireMade'))))
         r['text'] = ("Cold ash or live fire, the ring's flat hearthstone has marks on it, scratched with a nail and blackened by years of fires: an eye, a dot in a ring, "
                      "a circle, and a little crayon moon over them. Somebody's way of sitting up with the night, written down.")
 for r in acts_of('fire', 'ring', 'stay'):

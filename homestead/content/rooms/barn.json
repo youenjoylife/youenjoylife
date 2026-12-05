@@ -1849,9 +1849,19 @@
         "look": [
           {
             "if": {
-              "notFlag": "r14_handMark"
+              "all": [
+                {
+                  "notFlag": "r14_handMark"
+                },
+                {
+                  "notFlag": "milkLearned"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
             },
-            "text": "The milking stand, worn pale where knees have knelt. Burned small into its edge, rubbed shiny by hands: an open hand.",
+            "text": "A raised stand with a stanchion that closes gently around a goat's neck while she eats her grain. It holds her steady, so one person can milk alone. Burned small into its edge, rubbed shiny by hands: an open hand.",
             "do": [
               {
                 "set": "r14_handMark"
@@ -5114,6 +5124,15 @@
       ],
       "actions": {
         "look": [
+          {
+            "text": "A small brass bell on the beam by the door, its rope worn pale where hands have pulled it. Burned into the wooden yoke it hangs from: an open hand.",
+            "do": [
+              {
+                "set": "r14_handMark"
+              }
+            ],
+            "tag": "r14wonder"
+          },
           {
             "text": "A small brass bell on the beam by the door, its rope worn pale where hands have pulled it."
           }

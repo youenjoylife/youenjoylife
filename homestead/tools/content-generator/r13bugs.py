@@ -254,7 +254,7 @@ ap.append({"tag": T, "text": "You think better of it. These are the keepers, for
 
 # The road doe: decided by a verb, whichever verbs you still hold; and if you let her be, the land says so.
 DEER = ALL(F('r10_roadDeer'), NF('roadDeerUsed'), NF('r10_deerLeft'), NF('r10_deerBuried'))
-KNOW = ANY(F('butcheryTaught'), F('emmaRoadkill'))
+KNOW = F('emmaRoadkill')  # r13 merge: Emma's roadkill talk; the butchery (butcheryTaught) is parked since r12audit
 K.rules('gate', 'r10_roaddeer', 'ask',
         R("You ask what she can still give, and your hands know the answer. You work quickly in the cool of the morning, the way Emma said, and take her home in pieces wrapped in sacking. Nothing wasted. It's a strange thing, to be grateful to a road.",
           meter(food=2), sset('roadDeerUsed'), ripple("You took what the deer by the road could give.", "road"), i=ALL(DEER, KNOW)))

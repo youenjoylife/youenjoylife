@@ -4181,14 +4181,7 @@
                   ]
                 },
                 {
-                  "any": [
-                    {
-                      "flag": "butcheryTaught"
-                    },
-                    {
-                      "flag": "emmaRoadkill"
-                    }
-                  ]
+                  "flag": "emmaRoadkill"
                 }
               ]
             },

@@ -62,8 +62,7 @@ def folks(x, y, s=1.0):
     return {"if": F('visitNow'), "group": [
         {"brush": "person", "x": x, "y": y, "s": 0.9 * s, "seed": 61, "skin": "#b98458", "coat": "#4a6a8a", "pants": "#3a3a48", "hairStyle": "long", "hair": "#c8c4bc"},
         {"brush": "person", "x": x + 95 * s, "y": y + 4, "s": 0.82 * s, "seed": 62, "skin": "#b07a50", "coat": "#8a3a32", "pants": "#2e3440", "hair": "#1e1610", "flip": True}]}
-K.art('gate', folks(250, 1000))
-K.art('land', folks(570, 1005))
+# (Ruth and Eli are drawn by r10acts, beside their hotspot; drawing them here too showed them twice)
 
 # the chokecherries on the gatepost
 # (the chokecherries item is fixes3's: fruit only, never the pits)

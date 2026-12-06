@@ -1750,6 +1750,21 @@
             "if": {
               "all": [
                 {
+                  "flag": "r14_shot1"
+                },
+                {
+                  "notFlag": "archeryReady"
+                }
+              ]
+            },
+            "text": "He's broadside, head down. You don't draw. One deer from the north field this year was enough.",
+            "tag": "r14wonder"
+          },
+          {
+            "with": "bow",
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "deer_set"

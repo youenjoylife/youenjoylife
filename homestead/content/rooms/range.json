@@ -657,6 +657,143 @@
     {
       "raw": "<g transform=\"translate(640 170) rotate(-8) scale(.72)\"><path d=\"M0 0 C-30 -10 -60 -6 -86 6 C-60 0 -36 6 -10 10 Z\" fill=\"#5a3a24\"/><path d=\"M0 0 C30 -10 60 -6 86 6 C60 0 36 6 10 10 Z\" fill=\"#5a3a24\"/><ellipse cx=\"0\" cy=\"4\" rx=\"11\" ry=\"7\" fill=\"#e8d8c0\"/><path d=\"M-6 8 l6 22 l6 -22 z\" fill=\"#b8502a\"/><circle cx=\"0\" cy=\"-4\" r=\"5\" fill=\"#4a2a18\"/><path d=\"M-80 5 l-10 4 M80 5 l10 4\" stroke=\"#3a2010\" stroke-width=\"3\"/></g>",
       "detail4": 1
+    },
+    {
+      "if": {
+        "notFlag": "yearTwo"
+      },
+      "group": [
+        {
+          "rect": [
+            1390,
+            340,
+            26,
+            320
+          ],
+          "fill": "#6a5038",
+          "r": 2
+        },
+        {
+          "rect": [
+            1370,
+            380,
+            70,
+            10
+          ],
+          "fill": "#4a3828",
+          "r": 2,
+          "if": {
+            "all": [
+              {
+                "not": {
+                  "has": "bow"
+                }
+              },
+              {
+                "notFlag": "r14_bowTaken"
+              }
+            ]
+          }
+        },
+        {
+          "ellipse": [
+            1405,
+            470,
+            22,
+            90
+          ],
+          "fill": "none",
+          "stroke": "#7a5030",
+          "if": {
+            "not": {
+              "has": "bow"
+            }
+          }
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r14_buckHere"
+              },
+              {
+                "notFlag": "r14_b1Done"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r14_b1At",
+              1
+            ]
+          }
+        ]
+      },
+      "group": [
+        {
+          "brush": "muledeer",
+          "x": 1270,
+          "y": 440,
+          "s": 1.1,
+          "color": "#8a6448",
+          "antlers": true,
+          "flip": true
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "r14_paleHere"
+          },
+          {
+            "notFlag": "r14_b2Done"
+          },
+          {
+            "notFlag": "stagHere"
+          },
+          {
+            "before": "Late Summer"
+          }
+        ]
+      },
+      "group": [
+        {
+          "brush": "glow",
+          "x": 1280,
+          "y": 420,
+          "r": 260,
+          "color": "#ffffff",
+          "o": 0.55
+        },
+        {
+          "ellipse": [
+            1270,
+            520,
+            260,
+            24
+          ],
+          "fill": "#ffffff",
+          "opacity": 0.45
+        },
+        {
+          "brush": "muledeer",
+          "x": 1280,
+          "y": 430,
+          "s": 1.25,
+          "color": "#d8ccb8",
+          "antlers": true,
+          "flip": true
+        }
+      ],
+      "tag": "r14wonder"
     }
   ],
   "hotspots": [
@@ -1156,7 +1293,7 @@
                 }
               ]
             },
-            "text": "You nock and draw. The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down on a pole to hang in the butchery. Meat for the cold months, when the work is done.",
+            "text": "You nock and draw. The stag kneels, and changes: an old mule deer buck, teeth worn to the gums. He wouldn't have seen another winter. You and {friend} carry him down on a pole and hang him from the beam hooks in the cellar, clear of the floor. Meat for the cold months, when the work is done.",
             "do": [
               {
                 "unset": "stagHere"
@@ -1959,6 +2096,1058 @@
           }
         ]
       }
+    },
+    {
+      "id": "r14_peg",
+      "name": "Bow Peg on the Backstop Post",
+      "rect": [
+        1330,
+        330,
+        150,
+        330
+      ],
+      "if": {
+        "notFlag": "yearTwo"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "any": [
+                {
+                  "has": "bow"
+                },
+                {
+                  "flag": "r14_bowTaken"
+                }
+              ]
+            },
+            "text": "The peg on the backstop post, empty. Under the peg, cut small into the post: an eye, an open palm, a circle. Someone has gone over the eye in crayon, twice.",
+            "do": [
+              {
+                "set": "r14_pegMarks"
+              }
+            ]
+          },
+          {
+            "text": "On the backstop post, on a single peg out of the weather: a recurve bow, unstrung, wrapped in waxed cloth, and a quiver of arrows. Somebody hung it where it would be found. Under the peg, cut small into the post: an eye, an open palm, a circle. Someone has gone over the eye in crayon, twice.",
+            "do": [
+              {
+                "set": "r14_pegMarks"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "has": "bow"
+            },
+            "text": "You have it already. The peg is bare."
+          },
+          {
+            "text": "You lift the bow off its peg and string it. Your hands seem to know how. It's light, and quiet, and honest.",
+            "do": [
+              {
+                "give": "bow"
+              },
+              {
+                "set": [
+                  "r14_bowTaken",
+                  "r14_pegMarks"
+                ]
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "with": "bow",
+            "text": "You unstring the bow and hang it back on its peg, in its waxed cloth. The post looks right again.",
+            "do": [
+              {
+                "take": "bow"
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "Wind across the post. If the bow is on its peg, a low note in the string."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand by the post a while. The three marks under the peg are worn smooth at the edges, like something touched often, on the way past. The eye most of all.",
+            "do": [
+              {
+                "set": "r14_pegMarks"
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_buck",
+      "name": "A Buck at the Field's Edge",
+      "rect": [
+        1150,
+        330,
+        240,
+        230
+      ],
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r14_buckHere"
+              },
+              {
+                "notFlag": "r14_b1Done"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r14_b1At",
+              1
+            ]
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "has": "bow"
+            },
+            "text": "A mule deer buck at the edge of the north field, summer-red, the velvet on his antlers catching the light. Paler about the muzzle and the eyes than he should be. He looks at you a little longer than deer look, and at the bow in your hand."
+          },
+          {
+            "text": "A mule deer buck at the edge of the north field, summer-red, the velvet on his antlers catching the light. Paler about the muzzle and the eyes than he should be. He looks at you a little longer than deer look. On the backstop post, a bow on a peg."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_buckHere"
+                    },
+                    {
+                      "notFlag": "r14_b1Done"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                }
+              ]
+            },
+            "text": "You nock an arrow and draw, and breathe out, and let it go, the way the bow page says: breath, stance, draw, anchor. A clean shot. He runs a short way into the north field and lies down in the grass. You stand a long moment before you go to him. Then the work, right there and quick, so the meat cools. You carry home what you can, wrapped in the bow's waxed cloth: heavy, and dark, and enough.",
+            "do": [
+              {
+                "give": "meat"
+              },
+              {
+                "set": [
+                  "r14_shot1",
+                  "r14_b1Done"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              },
+              {
+                "skill": "archery"
+              },
+              {
+                "ripple": {
+                  "text": "You shot a buck at the edge of the north field. He fed you.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "with": "bow"
+          },
+          {
+            "with": "*",
+            "text": "He watches your hand, not what's in it. Not that."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_buckHere"
+                    },
+                    {
+                      "notFlag": "r14_b1Done"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                }
+              ]
+            },
+            "text": "You nock an arrow and draw, and breathe out, and let it go, the way the bow page says: breath, stance, draw, anchor. A clean shot. He runs a short way into the north field and lies down in the grass. You stand a long moment before you go to him. Then the work, right there and quick, so the meat cools. You carry home what you can, wrapped in the bow's waxed cloth: heavy, and dark, and enough.",
+            "do": [
+              {
+                "give": "meat"
+              },
+              {
+                "set": [
+                  "r14_shot1",
+                  "r14_b1Done"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              },
+              {
+                "skill": "archery"
+              },
+              {
+                "ripple": {
+                  "text": "You shot a buck at the edge of the north field. He fed you.",
+                  "thread": "stag"
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "You walk toward him with your hands out. He lets you come halfway down the lane, then lifts his head and goes, not fast, into the tall grass of the north field. Your hands were the wrong thing to bring. If you meant to take him, there's a bow on the peg.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Done",
+                  "r14_b1Left"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "You walk toward him with your hands out. He lets you come halfway down the lane, then lifts his head and goes, not fast, into the tall grass of the north field. Your hands were the wrong thing to bring. If you meant to take him, there's a bow on the peg.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Done",
+                  "r14_b1Left"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "You walk toward him with your hands out. He lets you come halfway down the lane, then lifts his head and goes, not fast, into the tall grass of the north field. Your hands were the wrong thing to bring. If you meant to take him, there's a bow on the peg.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Done",
+                  "r14_b1Left"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              }
+            ]
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "You stand still in the lane. He goes back to browsing, and each time he lowers his head he's a step nearer, until you can hear the grass tear. For a while there's only that. When he lifts his head and walks off into the north field, it's because he's finished, not because of you.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Still",
+                  "r14_b1Done"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You stood still, and the buck came close enough to hear him eat.",
+                  "thread": "stag"
+                }
+              }
+            ]
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "He's a deer, that's all: hungry, careful, beautiful in an ordinary way. He goes back to eating as if you'd said so out loud, a step nearer each time he lowers his head. When he's done he walks off into the north field without hurrying.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Still",
+                  "r14_b1Done"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You stood still, and the buck came close enough to hear him eat.",
+                  "thread": "stag"
+                }
+              }
+            ]
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_buckHere"
+                },
+                {
+                  "notFlag": "r14_b1Done"
+                }
+              ]
+            },
+            "text": "You let him be. You don't need anything from him today. He browses along the field's edge and out of sight.",
+            "do": [
+              {
+                "set": [
+                  "r14_b1Let",
+                  "r14_b1Done"
+                ]
+              },
+              {
+                "unset": "r14_buckHere"
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "text": "Grass tearing. His breath, through his nose. Then nothing: he's stopped eating to listen to you listening."
+          }
+        ],
+        "ask": [
+          {
+            "text": "He flicks an ear at you and goes on eating. Whatever you asked, he's heard it before."
+          }
+        ]
+      },
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_pale",
+      "name": "The Pale Buck",
+      "rect": [
+        1150,
+        300,
+        260,
+        250
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r14_paleHere"
+          },
+          {
+            "notFlag": "r14_b2Done"
+          },
+          {
+            "notFlag": "stagHere"
+          },
+          {
+            "before": "Late Summer"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "text": "Paler than a deer should be, and not white yet. He stands at the edge of the mist, and the mist stands with him. He doesn't graze. He's watching you to see what you'll do."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "count": [
+                    "r14_b2shot",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You draw. Your breath is wrong, and the arrow goes where your breath went: into the grass, a yard short. He doesn't run. He lowers his head, slowly, and lifts it, as if you'd said something he'd heard before.",
+            "do": [
+              {
+                "inc": "r14_b2shot"
+              },
+              {
+                "grasp": "take"
+              }
+            ],
+            "with": "bow"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                },
+                {
+                  "count": [
+                    "r14_b2shot",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You draw again, slower, and this time the arrow flies true, and goes through the place where he's standing, and through the mist, and thunks into the backstop. He's still there. He hasn't moved. Whatever this is, an arrow isn't how you meet it.",
+            "do": [
+              {
+                "inc": "r14_b2shot"
+              }
+            ],
+            "with": "bow"
+          },
+          {
+            "text": "He walks back into the mist before you can draw a third time. Not running. Just done. The mist goes with him.",
+            "do": [
+              {
+                "set": [
+                  "r14_b2Done",
+                  "r14_b2Gone"
+                ]
+              },
+              {
+                "unset": "r14_paleHere"
+              },
+              {
+                "ripple": {
+                  "text": "The pale buck let your arrows through, and went back into the mist.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "has": "bow"
+                }
+              ]
+            },
+            "with": "bow"
+          },
+          {
+            "with": "*",
+            "text": "He doesn't look at what's in your hand. He looks at you."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You walk toward him. With every step you take, he takes one back, exactly one, keeping the same distance, as if the distance were the thing he came to show you.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You try again, faster. He keeps the distance as easily as a shadow keeps to a wall. Coming at him only moves him. Something else is wanted; you can feel it the way you feel weather.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "text": "He turns and walks into the mist, unhurried, and the mist folds shut behind him. You stand in the lane with your hands out, holding nothing.",
+            "do": [
+              {
+                "set": [
+                  "r14_b2Done",
+                  "r14_b2Gone"
+                ]
+              },
+              {
+                "unset": "r14_paleHere"
+              },
+              {
+                "ripple": {
+                  "text": "The pale buck let your arrows through, and went back into the mist.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            }
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You walk toward him. With every step you take, he takes one back, exactly one, keeping the same distance, as if the distance were the thing he came to show you.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You try again, faster. He keeps the distance as easily as a shadow keeps to a wall. Coming at him only moves him. Something else is wanted; you can feel it the way you feel weather.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "text": "He turns and walks into the mist, unhurried, and the mist folds shut behind him. You stand in the lane with your hands out, holding nothing.",
+            "do": [
+              {
+                "set": [
+                  "r14_b2Done",
+                  "r14_b2Gone"
+                ]
+              },
+              {
+                "unset": "r14_paleHere"
+              },
+              {
+                "ripple": {
+                  "text": "The pale buck let your arrows through, and went back into the mist.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            }
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "You walk toward him. With every step you take, he takes one back, exactly one, keeping the same distance, as if the distance were the thing he came to show you.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_paleHere"
+                    },
+                    {
+                      "notFlag": "r14_b2Done"
+                    },
+                    {
+                      "notFlag": "stagHere"
+                    },
+                    {
+                      "before": "Late Summer"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_b2walk",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "You try again, faster. He keeps the distance as easily as a shadow keeps to a wall. Coming at him only moves him. Something else is wanted; you can feel it the way you feel weather.",
+            "do": [
+              {
+                "inc": "r14_b2walk"
+              }
+            ]
+          },
+          {
+            "text": "He turns and walks into the mist, unhurried, and the mist folds shut behind him. You stand in the lane with your hands out, holding nothing.",
+            "do": [
+              {
+                "set": [
+                  "r14_b2Done",
+                  "r14_b2Gone"
+                ]
+              },
+              {
+                "unset": "r14_paleHere"
+              },
+              {
+                "ripple": {
+                  "text": "The pale buck let your arrows through, and went back into the mist.",
+                  "thread": "stag"
+                }
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            }
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "You stop where you are. You stand still in the lane, longer than is comfortable, long enough to stop wanting anything from it, and he comes up out of the mist, step by step, until you can see the pale lashes on his eyes. Close enough to touch. You don't. He breathes once on your hand, warm. Then he turns and walks back into the mist, unhurried, and stops at its edge to look back at you, the way a person would. It feels like the first line of something. Stand still. The rest comes after.",
+            "do": [
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "r14_pegMarks"
+                    },
+                    "text": " On the backstop post, under the bow peg, the eye someone went over twice in crayon catches the light."
+                  }
+                ]
+              },
+              {
+                "set": [
+                  "r14_b2Still",
+                  "r14_b2Done"
+                ]
+              },
+              {
+                "unset": "r14_paleHere"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You stood still, and the pale buck came close enough to breathe on your hand.",
+                  "thread": "stag"
+                }
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "His breath, slower than yours. The mist moves when he breathes. You slow down a little without meaning to. He's waiting for something, and it isn't a sound."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "You ask him what he wants. He doesn't come. He doesn't go. He waits, the way you wait for someone to stop talking."
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "You try to see him softly, but inside you're still walking toward him. He waits for you to stop first."
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_paleHere"
+                },
+                {
+                  "notFlag": "r14_b2Done"
+                },
+                {
+                  "notFlag": "stagHere"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "You let him go. He doesn't go anywhere. He's waiting for you to stand still first."
+          }
+        ]
+      },
+      "tag": "r14wonder"
     }
   ],
   "exits": [
@@ -2036,7 +3225,10 @@
     "rules",
     "rack",
     "northfield",
-    "stag"
+    "stag",
+    "r14_peg",
+    "r14_buck",
+    "r14_pale"
   ],
   "earlyExits": [
     "land"

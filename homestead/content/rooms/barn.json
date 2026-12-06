@@ -1851,6 +1851,28 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "r14_handMark"
+                },
+                {
+                  "notFlag": "milkLearned"
+                },
+                {
+                  "before": "Late Summer"
+                }
+              ]
+            },
+            "text": "A raised stand with a stanchion that closes gently around a goat's neck while she eats her grain. It holds her steady, so one person can milk alone. Burned small into its edge, rubbed shiny by hands: an open hand.",
+            "do": [
+              {
+                "set": "r14_handMark"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "act": 2
                 },
                 {
@@ -4883,6 +4905,18 @@
         "look": [
           {
             "if": {
+              "notFlag": "r14_palmMark"
+            },
+            "text": "The pasture gate. On its top rail, burned small where a hand would rest while you watch the goats go out: an open palm.",
+            "do": [
+              {
+                "set": "r14_palmMark"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
               "flag": "barnGateOpen"
             },
             "text": "Open. The goats are out on pasture."
@@ -5090,6 +5124,15 @@
       ],
       "actions": {
         "look": [
+          {
+            "text": "A small brass bell on the beam by the door, its rope worn pale where hands have pulled it. Burned into the wooden yoke it hangs from: an open hand.",
+            "do": [
+              {
+                "set": "r14_handMark"
+              }
+            ],
+            "tag": "r14wonder"
+          },
           {
             "text": "A small brass bell on the beam by the door, its rope worn pale where hands have pulled it."
           }

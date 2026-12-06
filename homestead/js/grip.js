@@ -136,7 +136,21 @@ function askWords(t) {
    season has turned. config.replies[page] = {on: earlier page, options: [{text, past}]}. */
 function replyVisible(page) {
   const r = ((G.S && G.S.replies) || {})[page];
-  return !!(r && typeof phaseIndex === 'function' && phaseIndex() > r.ph);
+  if (!r) return false;
+  // r14: an answer comes the next morning (a day let go), or with the season, whichever is first
+  if (r.day !== undefined && Math.floor(G.S.tick || 0) > r.day) return true;
+  return !!(typeof phaseIndex === 'function' && phaseIndex() > r.ph);
+}
+/* r14: what you wrote, said back. {yours} is the last line you put in a margin (your own words, or the line you
+   chose), {yoursFirst} the first. Your own words are always escaped. */
+function yourLines() {
+  const S = G.S; const R = cfg().replies || {}; const out = [];
+  Object.keys((S && S.replies) || {}).forEach((page) => {
+    const r = S.replies[page]; const c = R[page] || {};
+    if (r.own) out.push(ownEsc(r.own));
+    else if (r.i >= 0 && (c.options || [])[r.i]) out.push(String(c.options[r.i].text).replace(/^"|"$/g, ''));
+  });
+  return out;
 }
 /* r11: your own words in the margin. Plain text only, at most 140 characters, kept in the save and
    always escaped on the way out (braces too, so no {token} in it is ever filled). */
@@ -165,7 +179,7 @@ function writeReply(page, i, own) {
   const S = G.S; S.replies = S.replies || {};
   if (S.replies[page]) return;
   const t = ownClean(own);
-  S.replies[page] = { i, ph: typeof phaseIndex === 'function' ? phaseIndex() : 0 };
+  S.replies[page] = { i, ph: typeof phaseIndex === 'function' ? phaseIndex() : 0, day: Math.floor(S.tick || 0) };
   if (t) { S.replies[page].own = t; (S.ownLines = S.ownLines || []).push({ page, text: t }); S.flags.r11_ownLine = true; }
   S.flags['wrote_' + page] = true; S.flags.r9_wrote = true;
   S.counts.r9_replies = (S.counts.r9_replies || 0) + 1;
@@ -173,6 +187,14 @@ function writeReply(page, i, own) {
 function loopTick() {
   const S = G.S; const R = cfg().replies || {};
   S.replyTold = S.replyTold || {};
+  // r14: the first page that wants an answer comes with a pencil, and says so, in the step you find it
+  if (!S.flags.r14_invited && !S.flags.r9_wrote) {
+    const pg = S.skills.slice().reverse().find((id) => replyWaiting(id));
+    if (pg) {
+      S.flags.r14_invited = true;
+      say(`<span class="skill page" data-skill="${pg}">✎ Tucked into the fold of the page, a stub of pencil on a bit of string. Under the last line there's room, as if somebody had left it for an answer. <span class="dim">(Tap here, or the page in your Notebook, to write back.)</span></span>`);
+    }
+  }
   Object.keys(S.replies || {}).forEach((page) => {
     if (S.replyTold[page] || !replyVisible(page)) return;
     S.replyTold[page] = true; S.flags['shown_' + page] = true;
@@ -180,7 +202,9 @@ function loopTick() {
     if (!on) return;
     if (S.skills.includes(on)) {
       if (S.nbRead) delete S.nbRead[on];
-      say(`<span class="skill page" data-skill="${on}">✎ An older page in Yoshua's journal has a line on it you don't remember writing. Not your handwriting. Your words.</span>`);
+      // r14: each answer arrives in its own way (config.replyBack[page]); the old line is the fallback
+      const back = (cfg().replyBack || {})[page];
+      say(`<span class="skill page" data-skill="${on}">✎ ${back ? fill(back) : "An older page in Yoshua's journal has a line on it you don't remember writing. Not your handwriting. Your words."}</span>`);
     }
   });
 }
@@ -211,6 +235,8 @@ function loopWords(t) {
     .replace(/\{slot:(\w+)\}/g, (m, n) => slotLines(n).join(' '))
     .replace(/\{own\}/g, () => ownEsc(ownLast()))
     .replace(/\{ownAll\}/g, () => ownAll())
+    .replace(/\{yours\}/g, () => { const L = yourLines(); return L.length ? L[L.length - 1] : ''; })
+    .replace(/\{yoursFirst\}/g, () => yourLines()[0] || '')
     .replace(/\{goneWords\}/g, () => goneWords())
     .replace(/\{when ([\w,]+)\}([\s\S]*?)\{\/when\}/g, (m, f, x) => (f.split(',').every((k) => G.S.flags[k]) ? x : ''))
     .replace(/\{unless ([\w,]+)\}([\s\S]*?)\{\/unless\}/g, (m, f, x) => (f.split(',').some((k) => G.S.flags[k]) ? '' : x))
@@ -393,10 +419,11 @@ function nbReply(page, i, own) {
   if (i < 0 && i !== -2) { G.S.flags['wrote_' + page] = true; say('You leave it. Some pages are for reading.'); }
   else {
     writeReply(page, i, t); run([{ evo: 1 }]);
-    // r14: each line you write back lands a little differently
+    // r14: each page takes your pencil in its own way (config.replyWritten[page]); a page with none gets one of a few plain lines, in turn
+    const w = (cfg().replyWritten || {})[page];
     const n = (G.S.counts.r9_replies || 1) - 1;
     const W = ['Your handwriting looks strange next to his.', 'The pencil is blunt. You turn it to find a sharper edge and finish the line.', 'It sits under his words as if it had always been going to.', 'You blow the eraser crumbs off the page, though you erased nothing.', 'Your letters lean the way his do now. You notice, and leave them leaning.'];
-    say((t ? 'You write it small, under the last line, in pencil, in your own words. ' : 'You write it small, under the last line, in pencil. ') + W[n % W.length]);
+    say(w ? fill(w) + (t ? ' <span class="dim">Your own words, in your own hand.</span>' : '') : (t ? 'You write it small, under the last line, in pencil, in your own words. ' : 'You write it small, under the last line, in pencil. ') + W[n % W.length]);
   }
   finish();
 }

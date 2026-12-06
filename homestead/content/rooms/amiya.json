@@ -1050,6 +1050,37 @@
             "if": {
               "all": [
                 {
+                  "flag": "r11_tinSeen"
+                },
+                {
+                  "notFlag": "crow_done"
+                }
+              ]
+            },
+            "text": "In the crayon tin, four stubs worn nearly to nothing, each wrapped in a paper band with a mark drawn on it in pencil: the pink one, an open hand; the yellow one, a dot in a ring; the red one, a circle. The blue one is gone, but its band is still here, empty, with an eye drawn on it. I GAVE MY BLUE TO THE CROW TO KEEP, says the wall.",
+            "do": [
+              {
+                "set": "r14_crayonKey"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "flag": "r11_tinSeen"
+            },
+            "text": "In the crayon tin, four stubs worn nearly to nothing, each wrapped in a paper band with a mark drawn on it in pencil: the pink one, an open hand; the yellow one, a dot in a ring; the red one, a circle. And the blue one, back in its band, with an eye drawn on it. Pink blossoms, yellow grass, red apples, blue snow.",
+            "do": [
+              {
+                "set": "r14_crayonKey"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r11_lidSeen"
                 },
                 {
@@ -1278,7 +1309,7 @@
             "tag": "r11grammar"
           },
           {
-            "text": "Under the bed, pushed to the back where only a child could reach, a flat tin box. Scratched on its lid in careful capitals: MY DOOR GAME. Four bare hollows in a row, and over each one a tiny picture scratched with a pin: a blossom, a stalk of grass, an apple, a snowflake. Under them, smaller: IN ORDER OF THE YEAR. LIKE MY DRAWINGS.",
+            "text": "Under the bed, pushed to the back where only a child could reach, a flat tin box. Scratched on its lid in careful capitals: MY DOOR GAME. Four bare hollows in a row, and over each one a tiny picture scratched with a pin: a blossom, a stalk of grass, an apple, a snowflake. Under them, smaller: IN ORDER OF THE YEAR. LIKE MY DRAWINGS. The pin-scratches are colored in with crayon: the blossom pink, the grass yellow, the apple red, the snowflake blue.",
             "do": [
               {
                 "set": "r11_tinSeen"

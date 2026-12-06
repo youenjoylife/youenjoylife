@@ -3318,7 +3318,8 @@
     "part": "Yoshua's Journal",
     "title": "Your fire",
     "text": [
-      "<b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.{reply:y_me5}"
+      "<b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.{reply:y_me5}",
+      "<span class=\"pastreply r14q\">{when r9_wrote}<br><b>Me:</b> Somebody wrote in my margin: “{yoursFirst}”. I've been carrying it around all week, like a good stone in a pocket.{/when}</span>"
     ],
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. The paper smells of woodsmoke. (Draft fragment, after Yoshua's books.)",
@@ -3392,7 +3393,8 @@
     "title": "Whoever's reading",
     "text": [
       "<b>Me:</b> Last one, probably.<br><b>You:</b> Who are you?<br><b>Me:</b> Whoever's reading. Hi. I've been writing to you the whole time.",
-      "{when r9_wrote}<span class=\"pastreply\"><b>Me:</b> You wrote back. I've got your answers here, in the margins, in our hands, from before you wrote them.</span>{/when}"
+      "{when r9_wrote}<span class=\"pastreply\"><b>Me:</b> You wrote back. I've got your answers here, in the margins, in our hands, from before you wrote them.</span>{/when}",
+      "<span class=\"pastreply r14q\">{when r9_wrote}<br><b>Me:</b> I copied your lines onto the inside of the cover, so I can't lose them. The first one is still the one I come back to: “{yoursFirst}”.{/when}</span>"
     ],
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. The last of them, on good paper, written slowly. (Draft fragment, after Yoshua's books.)",
@@ -3527,7 +3529,8 @@
     "part": "Yoshua's Journal",
     "title": "LEAVE IT",
     "text": [
-      "<b>Me:</b> I threw the main switch and taped it. LEAVE IT.<br><b>You:</b> Why?<br><b>Me:</b> You can't see the light on the hill with the porch light on.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. You'll see.{reply:y_meswitch}"
+      "<b>Me:</b> I threw the main switch and taped it. LEAVE IT.<br><b>You:</b> Why?<br><b>Me:</b> You can't see the light on the hill with the porch light on.<br><b>You:</b> That's it?<br><b>Me:</b> That's all of it. You'll see.{reply:y_meswitch}",
+      "<span class=\"pastreply r14q\">{when r9_wrote}<br><b>Aja:</b> He reads your lines out loud at supper. Last night it was “{yours}”. Amiya made him read it twice.{/when}</span>"
     ],
     "source": "story",
     "hand": "Written as a conversation, Me and You, the way he argued with himself. (Draft fragment, after Yoshua's books.)"

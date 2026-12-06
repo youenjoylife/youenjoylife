@@ -1818,6 +1818,30 @@
         "look": [
           {
             "if": {
+              "all": [
+                {
+                  "notFlag": "calendarOpen"
+                },
+                {
+                  "notFlag": "tokFeather"
+                },
+                {
+                  "not": {
+                    "has": "feather"
+                  }
+                }
+              ]
+            },
+            "text": "A narrow door, no keyhole. Three small hollows: a wavy line like water, a seed, a wing. Under them: BRING WHAT THE LAND IS MADE OF. Beside the wing, low down, in pencil, in a child's capitals: PAPAS FEATHER IS IN THE CHEST WITH THE MILK MACHINE.",
+            "do": [
+              {
+                "set": "r14_wingClue"
+              }
+            ],
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
               "flag": "calendarOpen"
             },
             "text": "The carved door stands open on the calendar room."

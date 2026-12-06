@@ -696,6 +696,23 @@
                   "flag": "jarTested"
                 },
                 {
+                  "notFlag": "wall_sand"
+                },
+                {
+                  "notFlag": "cobDone"
+                }
+              ]
+            },
+            "text": "Thin, thin, thick in the jar. Thick, thin, thick on the post. Whoever scratched the post built with earth that had a thick band at the bottom: more of the coarse stuff than this bank has. The sand pile is right there.",
+            "tag": "r14wonder"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
                   "flag": "wall_cracked"
                 },
                 {
@@ -708,9 +725,16 @@
           },
           {
             "if": {
-              "flag": "jarTested"
+              "all": [
+                {
+                  "flag": "jarTested"
+                },
+                {
+                  "flag": "wall_sand"
+                }
+              ]
             },
-            "text": "Sand at the bottom, then silt, then a good band of clay. Enough to bind, sand for strength."
+            "text": "Two settlings now, one on the other: thin, thin, thick, and then, with the sand, thick, thin, thick. Like the post. That's a wall."
           },
           {
             "text": "A glass jar on a post, empty but for a ring of dried mud at the bottom. Scratched into the post beside it: three lines, one over another. Thick, thin, thick."
@@ -722,7 +746,7 @@
             "if": {
               "notFlag": "jarTested"
             },
-            "text": "Jar a third full of subsoil, topped with water, shaken hard. By evening: sand, silt, then a good band of clay. This earth will build.",
+            "text": "Jar a third full of subsoil, topped with water, shaken hard. By evening it has settled into bands: a thin line of sand at the bottom, a thin line of silt, and then clay, a thick band of it, up to the water. Thin, thin, thick. The marks on the post beside it say thick, thin, thick.",
             "do": [
               {
                 "set": "jarTested"
@@ -969,7 +993,7 @@
                 }
               ]
             },
-            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay. The book's mix, near enough.",
+            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay. The book's mix, near enough. A handful goes in the jar with a scoop of the clay, shaken. By evening it reads thick, thin, thick, like the post.",
             "do": [
               {
                 "set": "wall_sand"
@@ -1010,7 +1034,7 @@
                 }
               ]
             },
-            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay.",
+            "text": "You shovel coarse, sharp sand onto the tarp: three, four shovels for every one of clay. The book's mix, near enough. A handful goes in the jar with a scoop of the clay, shaken. By evening it reads thick, thin, thick, like the post.",
             "do": [
               {
                 "set": "wall_sand"

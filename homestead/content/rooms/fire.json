@@ -774,20 +774,29 @@
             "if": {
               "all": [
                 {
-                  "act": 3
-                },
-                {
-                  "flag": "fireMade"
-                },
-                {
                   "notFlag": "nightVigil"
                 },
                 {
                   "notFlag": "r13_hearthMarks"
+                },
+                {
+                  "any": [
+                    {
+                      "before": "Late Summer"
+                    },
+                    {
+                      "flag": "echo_fire"
+                    },
+                    {
+                      "not": {
+                        "flag": "fireMade"
+                      }
+                    }
+                  ]
                 }
               ]
             },
-            "text": "The ring, and on its flat hearthstone, scratched with a nail and blackened by years of fires: an eye, a dot in a ring, a circle, and a little crayon moon over them.",
+            "text": "Cold ash or live fire, the ring's flat hearthstone has marks on it, scratched with a nail and blackened by years of fires: an eye, a dot in a ring, a circle, and a little crayon moon over them. Somebody's way of sitting up with the night, written down.",
             "do": [
               {
                 "set": "r13_hearthMarks"
@@ -1472,7 +1481,7 @@
                 }
               ]
             },
-            "text": "You sit as the sun goes. The fire talks to itself; the stars come one at a time. {Friend} settles beside you without a word. Out past the ring the dark is very large and very quiet, as if it's leaning in to hear something.",
+            "text": "You sit as the sun goes. The fire talks to itself; the stars come one at a time. {Friend} settles beside you without a word. Out past the ring the dark is very large and very quiet, as if it's leaning in to hear something. By your knee, the hearthstone's marks: an eye, a dot in a ring, a circle, under a crayon moon.",
             "do": [
               {
                 "inc": "r12_vig"

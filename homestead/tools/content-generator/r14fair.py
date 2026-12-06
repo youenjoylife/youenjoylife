@@ -317,7 +317,7 @@ everywhere("The fire ring, the benches, the hand drill under its rock, a clay po
            "The fire ring, the benches, the flat rock where the hand drill was kept, a clay pot for carrying embers.")
 # --- the starter, just fed
 K.rules('kitchen', 'starter', 'look', R("Fed not long ago. A few bubbles are only starting to come up the sides. Give it a few hours.",
-                                        i=ALL(F('starterFed'), {"notElapsed": ["fedAt", 0.5]})))
+                                        i=ALL(F("starterFed"), {"notElapsed": ["fedAt", 0.5]}, {"not": {"pz": "starter"}})))
 # --- the skunk digs in the beds, whatever is in them
 everywhere("eyes holding a little light. Nose-deep in the garlic.", "eyes holding a little light. Nose-deep in the beds.")
 # --- the circle: the hint names the edge and the way, not See

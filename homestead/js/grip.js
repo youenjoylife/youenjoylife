@@ -173,7 +173,9 @@ function replyHtml(page) {
   // r11: your own line first, on its own line (typed text escaped), then the answer under it
   const mine = (o ? `<span class="myline"><b>You:</b> <span class="pencil">${String(o.text).replace(/^"|"$/g, '')}</span></span>` : '') +
     (r.own ? `${o ? '<br>' : ''}<span class="myline">${o ? '' : '<b>You:</b> '}<span class="pencil">“${ownEsc(r.own)}”</span> <small class="dim">(in pencil, in your hand)</small></span>` : '');
-  return `<span class="pastreply">\n${mine}<br><span class="dim under">Under your line, ${replyHand(ans)}:</span><br>${ans}</span>`;
+  // r15: later in the year, a second line comes under the answer (config.replyLater[page]: text), once it has arrived
+  const lt = (cfg().replyLater || {})[page], later = lt && G.S.flags['r15_later_' + page] ? `<br><span class="dim under">Lower down, later, ${replyHand(lt)}:</span><br>${fill(lt)}` : '';
+  return `<span class="pastreply">\n${mine}<br><span class="dim under">Under your line, ${replyHand(ans)}:</span><br>${ans}${later}</span>`;
 }
 function writeReply(page, i, own) {
   const S = G.S; S.replies = S.replies || {};
@@ -194,6 +196,13 @@ function loopTick() {
       S.flags.r14_invited = true;
       say(`<span class="skill page" data-skill="${pg}">✎ Tucked into the fold of the page, a stub of pencil on a bit of string. Under the last line there's room, as if somebody had left it for an answer. <span class="dim">(Tap here, or the page in your Notebook, to write back.)</span></span>`);
     }
+  }
+  // r15: answers answered again, later in the year: one a day, from Early Fall, on a page whose first answer you've had (config.replyLater)
+  const LT = cfg().replyLater || {}, day = Math.floor(S.tick || 0);
+  if (typeof phaseIndex === 'function' && phaseIndex() >= (cfg().replyLaterFrom ?? 4) && S.replyLaterDay !== day) {
+    const pg = Object.keys(S.replies || {}).find((page) => LT[page] && S.replyTold[page] && !S.flags['r15_later_' + page] && S.replies[page].ph < phaseIndex() && (R[page] || {}).on && S.skills.includes(R[page].on));
+    if (pg) { S.flags['r15_later_' + pg] = true; S.replyLaterDay = day; const on = R[pg].on; if (S.nbRead) delete S.nbRead[on];
+      say(`<span class="skill page" data-skill="${on}">✎ ${fill(cfg().replyLaterText || 'A page you wrote on in the spring has another line under the answer now, lower down, as if somebody came back to it.')}</span>`); }
   }
   Object.keys(S.replies || {}).forEach((page) => {
     if (S.replyTold[page] || !replyVisible(page)) return;

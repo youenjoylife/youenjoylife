@@ -1565,6 +1565,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r14pace"
@@ -1639,6 +1672,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r14pace"
@@ -1681,6 +1747,107 @@
               }
             ],
             "tag": "r14pace"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    },
+                    {
+                      "notFlag": "r10_wfTinder"
+                    },
+                    {
+                      "has": [
+                        "tinder_bundle",
+                        "kindling",
+                        "dry_wood"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Small to big: the tinder bundle on the grate, loose, a nest with air in it; kindling crossed over it; dry split wood across the kindling. Then you reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "take": "kindling"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "with": "tinder_bundle",
@@ -1980,6 +2147,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -2400,6 +2600,39 @@
                   },
                   {}
                 ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -2603,6 +2836,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -2809,6 +3075,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -2895,6 +3194,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3101,6 +3433,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3181,6 +3546,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3381,6 +3779,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3461,6 +3892,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3661,6 +4125,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3745,6 +4242,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -3881,6 +4411,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -4276,6 +4839,119 @@
             },
             "text": "Fluff alone flares and is gone in a breath. Bed it in dry grass, and it's the heart of a tinder bundle.",
             "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "if": {
@@ -5030,6 +5706,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "with": "straw",
@@ -5120,6 +5829,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "with": "dry_grass",
@@ -5207,6 +5949,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "with": "tinder_bundle",
@@ -5292,6 +6067,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "with": "fire_plough",
@@ -5460,6 +6268,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "with": "ember_pot",
@@ -6225,6 +7066,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r8bugs"
@@ -6256,6 +7130,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r8bugs"
@@ -7138,6 +8045,106 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "not": {
+                        "before": "Late Summer"
+                      }
+                    },
+                    {
+                      "notFlag": "winterFireLaid"
+                    },
+                    {
+                      "notFlag": "r10_wfTinder"
+                    },
+                    {
+                      "has": [
+                        "tinder_bundle",
+                        "kindling",
+                        "dry_wood"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Small to big: the tinder bundle on the grate, loose, a nest with air in it; kindling crossed over it; dry split wood across the kindling. Then you reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "take": "kindling"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "not": {
                     "before": "Late Summer"
                   }
@@ -7277,6 +8284,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -7697,6 +8737,39 @@
                   },
                   {}
                 ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -7817,6 +8890,119 @@
             },
             "text": "Cold air slides down the pipe and out of the firebox door against your hand. A cold flue pushes smoke back down. It wants a small flame held up inside it first: something that flares, and a coal to light it.",
             "tag": "r11breaks"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "if": {
@@ -8828,6 +10014,39 @@
               },
               {
                 "evo": 1
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -9248,6 +10467,39 @@
                   },
                   {}
                 ]
+              },
+              {
+                "rules": [
+                  {
+                    "if": {
+                      "flag": "sk_fireCold"
+                    },
+                    "text": "Late, but it draws now: the winter fire catches from one coal, and by morning the house is warm.",
+                    "do": [
+                      {
+                        "unset": [
+                          "sk_fireCold",
+                          "houseCold"
+                        ]
+                      },
+                      {
+                        "set": "sk_fireWarm"
+                      },
+                      {
+                        "set": "houseWarm"
+                      },
+                      {
+                        "unripple": "On the first cold night the flue never drew, and the house was cold."
+                      },
+                      {
+                        "ripple": {
+                          "text": "After the frost, you warmed the flue, and the house drew after all.",
+                          "thread": "fire"
+                        }
+                      }
+                    ]
+                  }
+                ]
               }
             ],
             "tag": "r11breaks"
@@ -9388,6 +10640,119 @@
             },
             "text": "You ask the stove what it needs. It answers in smoke, rolling out of the door instead of up: a clear way up the flue.",
             "tag": "r10fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "if": {
@@ -9677,6 +11042,119 @@
                 {
                   "all": [
                     {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "not": {
                         "before": "Late Summer"
                       }
@@ -9862,6 +11340,119 @@
                 {
                   "all": [
                     {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
                       "not": {
                         "before": "Late Summer"
                       }
@@ -9982,6 +11573,119 @@
           }
         ],
         "close": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "all": [
+                        {
+                          "not": {
+                            "before": "Late Summer"
+                          }
+                        },
+                        {
+                          "notFlag": "winterFireLaid"
+                        }
+                      ]
+                    },
+                    {
+                      "flag": "r10_wfWood"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "smoke_back"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        },
+                        {
+                          "notFlag": "smoke_wait"
+                        },
+                        {
+                          "notFlag": "smoke_flown"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You reach up the pipe and turn the damper handle open, and wait for the draft to pull at your fingers. It doesn't: the pipe stays cold and still. The flue won't draw until it's warmed (a flare of tinder held up inside the firebox, by the flue). Tinder bundle, kindling crossed over, dry split wood above, damper set. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "unset": [
+                  "r10_wfTinder",
+                  "r10_wfKindling",
+                  "r10_wfWood"
+                ]
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "if": {
               "all": [
@@ -10891,6 +12595,38 @@
             "text": "The starter's flat. Feed it first and give it time to bubble up."
           },
           {
+            "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. The oven out back is still wet from the spring, so the loaf waits, wrapped, in the cool of the bread box until summer dries the oven.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "hands": "sourdough"
+              }
+            ],
+            "tag": "r15close",
+            "if": {
+              "before": "Early Summer"
+            }
+          },
+          {
             "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. Tomorrow: the oven.",
             "do": [
               {
@@ -10920,6 +12656,25 @@
           }
         ],
         "use": [
+          {
+            "with": "mushroom",
+            "if": {
+              "notFlag": "myc_print"
+            },
+            "text": "You cut the stem and set the cap gills-down on a clean page, half white paper and half dark, and turn a bowl over it so no air moves. You leave it overnight.",
+            "do": [
+              {
+                "take": "mushroom"
+              },
+              {
+                "set": "myc_print"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "with": "mushroom",
             "if": {
@@ -11445,6 +13200,20 @@
             "if": {
               "all": [
                 {
+                  "before": "Early Summer"
+                },
+                {
+                  "notFlag": "ovenHot"
+                }
+              ]
+            },
+            "text": "Out back, a domed cob oven, still dark with the spring wet. Somebody chalked on its little door: NOT TILL IT'S DRY. Come summer it's fired with embers carried out from the stove in the ember pot, and an armload of dry wood fed in for hours, until the dome is hot through.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "ovenHot"
                 },
                 {
@@ -11466,10 +13235,48 @@
             "text": "The oven is hot. Time to test it."
           },
           {
-            "text": "Out back, a domed cob oven. Fire it with dry wood until the dome is hot through."
+            "text": "Out back, a domed cob oven. It's fired with embers carried out from the stove in the ember pot, and an armload of dry wood fed in for hours, until the dome is hot through. Then your hand tells you when it's ready."
           }
         ],
         "use": [
+          {
+            "with": "dry_wood",
+            "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "Dry wood, yes, but it wants a fire to catch from: embers from the stove, carried out in the ember pot. Bring both.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "The oven's cold. It wants a fire to catch from: embers carried out from the stove in the ember pot, and an armload of dry wood, together.",
+            "tag": "r15clear"
+          },
+          {
+            "with": "dough",
+            "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "The oven's cold. It wants a fire to catch from: embers carried out from the stove in the ember pot, and an armload of dry wood, together. Then the dough.",
+            "tag": "r15clear"
+          },
+          {
+            "with": "starter",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "ovenHot"
+                },
+                {
+                  "flag": "starter_warm"
+                }
+              ]
+            },
+            "text": "The oven's cold. It wants a fire to catch from: embers carried out from the stove in the ember pot, and an armload of dry wood, together.",
+            "tag": "r15clear"
+          },
           {
             "with": "squash",
             "text": "An oven would cook them, not cure them. The stove's heat comes and goes with the fire, and the sill's sun is gone by afternoon. Squash cure in steady heat, day after day, like the air under the old window on the cold frame.",
@@ -11765,6 +13572,13 @@
         "make": [
           {
             "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "The oven's cold. It wants a fire to catch from: embers carried out from the stove in the ember pot, and an armload of dry wood, together.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
               "all": [
                 {
                   "flag": "ovenHot"
@@ -11883,6 +13697,13 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "notFlag": "ovenHot"
+            },
+            "text": "You ask the oven what it wants. The oven's cold. It wants a fire to catch from: embers carried out from the stove in the ember pot, and an armload of dry wood, together. Once it's hot, ask again, and your hand will tell you.",
+            "tag": "r15clear"
+          },
           {
             "if": {
               "all": [
@@ -13152,6 +14973,37 @@
             "if": {
               "all": [
                 {
+                  "flag": "readBoard"
+                },
+                {
+                  "notFlag": "r15_bigu1"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "pz": "bigu"
+                      },
+                      {
+                        "notFlag": "bigu_1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "A gray tabby, one ear tracking you. Her collar says Bigu. The cat off the notice board in town: LOST CAT (GRAY, ANSWERS TO BIGU). She doesn't look lost. She looks like the one thing in the house that knows exactly where it is.",
+            "do": [
+              {
+                "set": "r15_bigu1"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "bigu"
                 },
                 {
@@ -13655,6 +15507,254 @@
           {
             "text": "Crumbs."
           }
+        ],
+        "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "has": "flour"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "elapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "Starter, flour, water, salt, folded every half hour. This time it rises like breath. Pressing it down, you see the bubbles catch the light, and in them, for a second, hands. Many hands, folding, over many years. A small pair among them, flour to the wrist. Community: common unity.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "set": "starter_risen"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "ripple": {
+                  "text": "You found the warm place for the starter, and the bread rose.",
+                  "thread": "bread"
+                }
+              },
+              {
+                "hands": "sourdough"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                }
+              ]
+            },
+            "text": "Not yet. The starter's still waking up on the warm. Give it till it bubbles.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "flag": "starter_warm"
+                },
+                {
+                  "notFlag": "starter_risen"
+                },
+                {
+                  "not": {
+                    "has": "flour"
+                  }
+                }
+              ]
+            },
+            "text": "The starter's ready. You need flour too.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "starter"
+                },
+                {
+                  "has": "flour"
+                },
+                {
+                  "notFlag": "starter_warm"
+                }
+              ]
+            },
+            "text": "You mix it and wait. By morning the dough has hardly moved: dense, cold, sulking. The starter sits flat in its crock, cold as the stone wall behind it.",
+            "do": [
+              {
+                "set": "starter_cold"
+              },
+              {
+                "focus": "starter"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "flour"
+                },
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.1
+                  ]
+                }
+              ]
+            },
+            "text": "You fed the starter not long ago. It's only starting to stir. Give it a few hours to bubble up, then come back.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "not": {
+                "has": "flour"
+              }
+            },
+            "text": "Dough needs the starter and flour.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "not": {
+                "all": [
+                  {
+                    "flag": "starterFed"
+                  },
+                  {
+                    "elapsed": [
+                      "fedAt",
+                      0.1
+                    ]
+                  }
+                ]
+              }
+            },
+            "text": "The starter's flat. Feed it first and give it time to bubble up.",
+            "tag": "r15clear"
+          },
+          {
+            "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. The oven out back is still wet from the spring, so the loaf waits, wrapped, in the cool of the bread box until summer dries the oven.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "hands": "sourdough"
+              }
+            ],
+            "tag": "r15close",
+            "if": {
+              "before": "Early Summer"
+            }
+          },
+          {
+            "text": "You and {friend} mix starter, flour, water and salt, fold it every half hour, shape it, let it rise slow. Tomorrow: the oven.",
+            "do": [
+              {
+                "take": "flour"
+              },
+              {
+                "give": "dough"
+              },
+              {
+                "unset": "starterFed"
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "skill": "sourdough"
+              },
+              {
+                "hands": "sourdough"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "text": "Bread starts at the long table: the starter, flour from the bin, and your hands.",
+            "tag": "r15clear"
+          }
         ]
       },
       "art": [
@@ -13677,6 +15777,9 @@
           ],
           "fill": "#8a9a8a"
         }
+      ],
+      "_verbs_r15clear": [
+        "make"
       ]
     },
     {
@@ -13790,7 +15893,35 @@
             ]
           }
         ],
-        "eat": "Not even a match in it to make this a bad idea."
+        "eat": "Not even a match in it to make this a bad idea.",
+        "take": [
+          {
+            "if": {
+              "notFlag": "yearTwo"
+            },
+            "text": "You pick up the tin and shake it: nothing rattles. Inside, only a note in a quick, slanting hand: \"Last match, April 3rd. Learn the drill.\" You set it back on the shelf.",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ],
+            "tag": "r15clear"
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "yearTwo"
+            },
+            "text": "You pick up the tin and shake it: nothing rattles. Inside, only a note in a quick, slanting hand: \"Last match, April 3rd. Learn the drill.\" You set it back on the shelf.",
+            "do": [
+              {
+                "set": "readMatches"
+              }
+            ],
+            "tag": "r15clear"
+          }
+        ]
       },
       "art": [
         {
@@ -13807,7 +15938,11 @@
       "anim": {
         "type": "lid",
         "inside": "dark"
-      }
+      },
+      "_verbs_r15clear": [
+        "take",
+        "ask"
+      ]
     },
     {
       "id": "sill",
@@ -14770,5 +16905,8 @@
       430
     ]
   ],
-  "firstAwake": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a doorway through to the front room. A gray cat asleep on the woodbox, who clearly considers all of this hers."
+  "firstAwake": "The heart of the cob house: thick earth walls, a deep window, a black wood cookstove with a warming shelf. A crock of sourdough starter on the shelf. A long table, scarred and oiled. Through the back door, the cob oven squats in the yard. A curtained doorway to the pantry. The old refrigerator in the corner, dead since the lights went out. A trapdoor to the root cellar, and a doorway through to the front room. A gray cat asleep on the woodbox, who clearly considers all of this hers.",
+  "shownFirst": [
+    "matches"
+  ]
 }

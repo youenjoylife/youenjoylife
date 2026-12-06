@@ -3615,7 +3615,7 @@
             "tag": "r8grip"
           },
           {
-            "text": "The hens file out like a committee after a long meeting.",
+            "text": "The hens file out like a committee after a long meeting. The coop door stands open behind them; they're out until someone shuts them in at dusk.",
             "do": [
               {
                 "set": "coopOut"
@@ -3624,7 +3624,7 @@
             "tag": "r8grip"
           },
           {
-            "text": "The hens file out like a committee after a long meeting."
+            "text": "The hens file out like a committee after a long meeting. The coop door stands open behind them; they're out until someone shuts them in at dusk."
           }
         ],
         "take": [
@@ -3702,22 +3702,70 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "tag": "r11menus"
@@ -4176,6 +4224,249 @@
         ],
         "use": [
           {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You fill her dish and set it right by the nest box, where she can reach without standing. She drinks without getting up, a long time, her eyes closing between swallows.",
+            "do": [
+              {
+                "set": "r9_henWater"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r9_brood"
+                    },
+                    {
+                      "notFlag": "r9_henDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r9_henWater"
+                }
+              ]
+            },
+            "text": "You fill her dish and set it right by the nest box, where she can reach without standing. She drinks without getting up, a long time, her eyes closing between swallows.",
+            "do": [
+              {
+                "set": "r9_henWater"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "pig_manure",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "clay_soil",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "compost_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "manure_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
+            "with": "bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_coy"
+                },
+                {
+                  "notFlag": "r11_coyDone"
+                },
+                {
+                  "notFlag": "coopHabit"
+                },
+                {
+                  "notFlag": "coyoteTrap"
+                }
+              ]
+            },
+            "text": "You set it down by the coop door a moment. It won't keep anything out; the latch on the door would. (Or sit at dusk and see who comes.)",
+            "tag": "r15clear"
+          },
+          {
             "with": "bucket",
             "if": {
               "all": [
@@ -4271,22 +4562,70 @@
                 }
               ]
             },
-            "text": "You set it down and twist a snare from the spare wire on the coop wall, at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "with": "*",
@@ -4544,22 +4883,70 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "tag": "r11menus"
@@ -4887,6 +5274,22 @@
           },
           {
             "with": "*",
+            "if": {
+              "has": "bucket"
+            },
+            "text": "You set it down a moment and fork a bucketful of manure and bedding into the bucket you carry.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "manure_bucket"
+                ]
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "*",
             "text": "You'll want a bucket."
           }
         ]
@@ -4985,6 +5388,23 @@
             "if": {
               "all": [
                 {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "Bramble's buckling, half grown, curling his lip at the does. He was raised to feed the family this fall. <span class=\"dim\">(Ask {friend} to help you, for meat; Release him to the hay farmer's herd; or Stay, and keep him.)</span>",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "milkTried"
                 },
                 {
@@ -5017,6 +5437,78 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": false
+                }
+              ]
+            },
+            "text": "A two-person job, done with care. Not alone.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
+            "do": [
+              {
+                "set": [
+                  "bucklingTaken",
+                  "carcassBuckling",
+                  "r15_buckDone",
+                  "r15_buckMeat"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Bramble's buckling fed the family, the way he was raised to.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "friend": false
@@ -5077,6 +5569,42 @@
         "stay": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "You stay by the stall a long while, your hand on his neck, and he leans into it, warm and solid. Not this year. He'll winter here, and eat more hay than he's worth, and next fall he'll be the herd's buck, and somebody will have this choice again. Maybe you.",
+            "do": [
+              {
+                "set": [
+                  "r15_buckKept",
+                  "r15_buckDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You kept Bramble's buckling through the winter.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
               "flag": "r11_buckThink"
             },
             "text": "You stay with your hand on him a while longer. Nothing about it has to be decided this minute.",
@@ -5094,6 +5622,52 @@
         "release": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "You put a rope on him and walk him down Gate Road, Bramble calling after him twice and then not. The hay farmer looks him over, teeth and feet and shoulders, and nods: his old buck died in the spring. A handshake, and a promise of the pick of the kids off him, come spring. On the walk home your hand keeps closing on a rope that isn't there.",
+            "do": [
+              {
+                "set": [
+                  "r15_buckGone",
+                  "r15_buckTraded",
+                  "r15_buckDone"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "buckling"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You walked Bramble's buckling down the road to a herd that needed a buck.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
               "flag": "r11_buckThink"
             },
             "text": "Not today. You take your hand away. He goes back to butting the fence post.",
@@ -5104,13 +5678,97 @@
             ],
             "tag": "r11menus"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": false
+                }
+              ]
+            },
+            "text": "A two-person job, done with care. Not alone.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
+            "do": [
+              {
+                "set": [
+                  "bucklingTaken",
+                  "carcassBuckling",
+                  "r15_buckDone",
+                  "r15_buckMeat"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Bramble's buckling fed the family, the way he was raised to.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          }
         ]
       },
       "if": {
-        "notFlag": "bucklingTaken"
+        "all": [
+          {
+            "notFlag": "bucklingTaken"
+          },
+          {
+            "notFlag": "r15_buckGone"
+          }
+        ]
       },
       "_verbs_r11menus": [
         "release"
+      ],
+      "_verbs_r15close": [
+        "ask"
       ]
     },
     {
@@ -5415,7 +6073,7 @@
             "text": "Turnip and Fig, asleep in clean straw. Chalked on the pen: goat, pile, garden, kitchen, pigs, arrows in a circle."
           },
           {
-            "text": "Two pigs, Turnip and Fig: Turnip a red-gold Tamworth, the bacon pig, and Fig a black Berkshire with white feet and a white snout. Very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Under it, a line in chalk.",
+            "text": "Two pigs, Turnip and Fig: Turnip a red-gold Tamworth, the bacon pig, and Fig a black Berkshire with white feet and a white snout. Very interested in you. A board on the pen gate is chalked with a circle of arrows: GOAT → PILE → GARDEN → KITCHEN → PIGS → PILE. Some arrows are chalked over fresh, some faint. Under it, a line in chalk.",
             "do": [
               {
                 "skill": "t_loop"
@@ -5424,6 +6082,19 @@
           }
         ],
         "use": [
+          {
+            "with": "cheese_milk",
+            "text": "Warm milk in the trough. Turnip and Fig think it's the best thing that ever happened.",
+            "do": [
+              {
+                "take": "cheese_milk"
+              },
+              {
+                "set": "pigsFed"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "clabber",
             "text": "You tip the clabber into the trough. Turnip and Fig think it's the best thing that ever happened.",
@@ -7032,22 +7703,70 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "tag": "r11menus"
@@ -7128,22 +7847,70 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "tag": "r11menus"
@@ -7225,22 +7992,70 @@
                 }
               ]
             },
-            "text": "You set a snare at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+            "text": "The feathers, the trail under the fence. You stand there with your hands half-decided.",
             "do": [
               {
-                "set": "coyoteTrap"
-              },
-              {
-                "ripple": {
-                  "text": "You set a trap for the coyote. It stayed empty.",
-                  "thread": "coyote"
+                "choice": {
+                  "prompt": "Feathers at the coop door, and a trail going under the fence. Something is taking your hens. What do you do about her?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "Latch the coop every night from now on.",
+                      "then": [
+                        {
+                          "text": "You call the hens in and drop the latch, and check it, and latch it again. A habit, then: shut every night, from now on.",
+                          "do": [
+                            {
+                              "set": "coopHabit"
+                            },
+                            {
+                              "ripple": {
+                                "text": "After the coyote, you shut the coop every night.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Twist a snare from the spare wire and set it at the gap.",
+                      "then": [
+                        {
+                          "text": "You twist a snare from the spare wire on the coop wall and set it at the gap where the trail goes under the fence. Two nights, then three. The trap stays empty. Whatever she is, she's smarter than the trap.",
+                          "do": [
+                            {
+                              "set": "coyoteTrap"
+                            },
+                            {
+                              "ripple": {
+                                "text": "You set a trap for the coyote. It stayed empty.",
+                                "thread": "coyote"
+                              }
+                            },
+                            {
+                              "set": "r11_coyDone"
+                            },
+                            {
+                              "grasp": "take"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "Nothing yet. Come back at dusk and watch.",
+                      "then": [
+                        {
+                          "text": "You leave it for now. The feathers stay where they are, and so does the trail under the fence. At dusk she'll come along it again; you could be sitting there."
+                        }
+                      ]
+                    }
+                  ]
                 }
-              },
-              {
-                "set": "r11_coyDone"
-              },
-              {
-                "grasp": "take"
               }
             ],
             "with": "*",
@@ -9969,6 +10784,64 @@
       },
       "id": "r14_hens",
       "tag": "r14fair"
+    },
+    {
+      "id": "r15_chalk",
+      "name": "Chalk Circle on the Pen Gate",
+      "rect": [
+        1190,
+        720,
+        220,
+        60
+      ],
+      "if": {
+        "act": 2
+      },
+      "art": [
+        {
+          "rect": [
+            1200,
+            728,
+            200,
+            46
+          ],
+          "fill": "#3a3a34",
+          "r": 3
+        },
+        {
+          "path": "M1240 751 a60 16 0 1 0 120 0 a60 16 0 1 0 -120 0",
+          "stroke": "#e8e4d8",
+          "width": 3
+        }
+      ],
+      "actions": {
+        "look": [
+          {
+            "text": "A board on the pen gate, chalked with a circle of arrows: GOAT, PILE, GARDEN, KITCHEN, PIGS, and back to PILE. Someone has gone over some of the arrows again in fresh chalk, thick and white, as each one was walked this year. {slot:r15_chalk}"
+          }
+        ],
+        "ask": [
+          {
+            "text": "A board on the pen gate, chalked with a circle of arrows: GOAT, PILE, GARDEN, KITCHEN, PIGS, and back to PILE. Someone has gone over some of the arrows again in fresh chalk, thick and white, as each one was walked this year. {slot:r15_chalk}"
+          }
+        ],
+        "listen": [
+          {
+            "text": "Chalk dust, and the pigs breathing. {slot:r15_chalk}"
+          }
+        ],
+        "stay": [
+          {
+            "text": "You stand at the pen gate and trace the circle with your eyes. {slot:r15_chalk} Everything that leaves the barn comes back to it, one arrow at a time."
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing chores. You see a circle, and yourself walking it. {slot:r15_chalk}"
+          }
+        ]
+      },
+      "tag": "r15clear"
     }
   ],
   "onLeave": [

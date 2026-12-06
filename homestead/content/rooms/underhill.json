@@ -1878,6 +1878,45 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "count": [
+                        "r11_bn",
+                        "==",
+                        0
+                      ]
+                    },
+                    {
+                      "notFlag": "r11_bareDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_bareWarned"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an open hand, cut clean into the clay as if it had always been there. (Each mark goes in once. Say the same one twice in a sentence and the whole sentence lets go, and you start over.)",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_ask",
+                  "r11_p1_ask"
+                ]
+              },
+              {
+                "set": "r15_bareWarned"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "count": [
                     "r11_bn",
                     "==",
@@ -2061,6 +2100,45 @@
               }
             ],
             "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "count": [
+                        "r11_bn",
+                        "==",
+                        0
+                      ]
+                    },
+                    {
+                      "notFlag": "r11_bareDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_bareWarned"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: a dot in a ring, cut clean into the clay as if it had always been there. (Each mark goes in once. Say the same one twice in a sentence and the whole sentence lets go, and you start over.)",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_listen",
+                  "r11_p1_listen"
+                ]
+              },
+              {
+                "set": "r15_bareWarned"
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "if": {
@@ -2254,6 +2332,45 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "count": [
+                        "r11_bn",
+                        "==",
+                        0
+                      ]
+                    },
+                    {
+                      "notFlag": "r11_bareDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_bareWarned"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an eye, cut clean into the clay as if it had always been there. (Each mark goes in once. Say the same one twice in a sentence and the whole sentence lets go, and you start over.)",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_stay",
+                  "r11_p1_stay"
+                ]
+              },
+              {
+                "set": "r15_bareWarned"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "count": [
                     "r11_bn",
                     "==",
@@ -2442,6 +2559,45 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "count": [
+                        "r11_bn",
+                        "==",
+                        0
+                      ]
+                    },
+                    {
+                      "notFlag": "r11_bareDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_bareWarned"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: an open palm, cut clean into the clay as if it had always been there. (Each mark goes in once. Say the same one twice in a sentence and the whole sentence lets go, and you start over.)",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_soften",
+                  "r11_p1_soften"
+                ]
+              },
+              {
+                "set": "r15_bareWarned"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "count": [
                     "r11_bn",
                     "==",
@@ -2625,6 +2781,45 @@
               }
             ],
             "tag": "r11grammar"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "count": [
+                        "r11_bn",
+                        "==",
+                        0
+                      ]
+                    },
+                    {
+                      "notFlag": "r11_bareDone"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_bareWarned"
+                }
+              ]
+            },
+            "text": "The first hollow takes it: a circle, cut clean into the clay as if it had always been there. (Each mark goes in once. Say the same one twice in a sentence and the whole sentence lets go, and you start over.)",
+            "do": [
+              {
+                "inc": "r11_bn"
+              },
+              {
+                "set": [
+                  "r11_b_release",
+                  "r11_p1_release"
+                ]
+              },
+              {
+                "set": "r15_bareWarned"
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "if": {

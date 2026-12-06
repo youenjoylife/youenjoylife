@@ -2987,6 +2987,67 @@
         ],
         "use": [
           {
+            "with": "hardened",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "before": "Early Summer"
+                    },
+                    {
+                      "notFlag": "tomatoesPlanted"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "cc_frostOnce"
+                },
+                {
+                  "notFlag": "cc_dawnCold"
+                }
+              ]
+            },
+            "text": "You kneel with the first pot. The soil is cold under your fingers, and there's still snow on the north faces of the hills. One frosty night and they'd be black by morning. They wait in their pots a while longer, until the season turns.",
+            "do": [
+              {
+                "set": "cc_frostOnce"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "r15_strawed"
+                }
+              ]
+            },
+            "text": "You shake the straw out over the beds, a loose gold blanket, thick enough to keep the frost out of the top of the soil and the rain from washing it bare. They've done their year. Now they rest.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "r15_strawed"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "flag": "r15_strawed"
+            },
+            "text": "They have their blanket already.",
+            "tag": "r15clear"
+          },
+          {
             "with": "hailcloth",
             "if": {
               "all": [
@@ -3418,6 +3479,9 @@
             "text": "You set them in one by one. Snow still on the north faces of the hills.",
             "do": [
               {
+                "take": "hardened"
+              },
+              {
                 "set": "cc_frostOnce"
               },
               {
@@ -3622,6 +3686,68 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": [
+                    "Early Summer",
+                    "High Summer"
+                  ]
+                },
+                {
+                  "flag": "bedsAmended"
+                },
+                {
+                  "notFlag": "r15_firstPick"
+                },
+                {
+                  "notFlag": "r10_hailNow"
+                }
+              ]
+            },
+            "text": "You pick the first of the summer: chard leaves as big as your hand, a fistful of beans, a few green onions. They go to the kitchen, and the outer leaves and trimmings go in the scrap pail for the pigs. Garden to kitchen to pigs.",
+            "do": [
+              {
+                "set": "r15_firstPick"
+              },
+              {
+                "give": "scraps"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": [
+                    "Early Summer",
+                    "High Summer"
+                  ]
+                },
+                {
+                  "notFlag": "bedsAmended"
+                },
+                {
+                  "notFlag": "r15_firstPick"
+                },
+                {
+                  "notFlag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "hardening"
+                }
+              ]
+            },
+            "text": "A few chard leaves, thin and pale. The beds are hungry: finished compost would feed them, and then there'd be something worth picking.",
+            "tag": "r15clear"
+          },
           {
             "if": {
               "all": [
@@ -3983,6 +4109,178 @@
         "ask": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                },
+                {
+                  "flag": "poorBeds"
+                }
+              ]
+            },
+            "text": "You ask the vines, and they give: a modest harvest from hungry soil.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                },
+                {
+                  "flag": "tomatoesHailed"
+                }
+              ]
+            },
+            "text": "You ask the vines, and they give: what the hail left. A thin harvest.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "tomatoesPlanted"
+                },
+                {
+                  "phase": "Late Summer"
+                },
+                {
+                  "notFlag": "tomatoesPicked"
+                }
+              ]
+            },
+            "text": "You ask the vines, and they give: basket after basket. You eat your fill and simmer the rest into sauce for the cellar. The compost paid you back.",
+            "do": [
+              {
+                "set": "tomatoesPicked"
+              },
+              {
+                "give": "tomatoes"
+              },
+              {
+                "meter": {
+                  "food": 2
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "flag": "r15_strawed"
+                }
+              ]
+            },
+            "text": "You ask the beds what they need. Nothing now: they have their blanket of straw, and they're resting.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": [
+                    "Early Summer",
+                    "High Summer"
+                  ]
+                },
+                {
+                  "flag": "bedsAmended"
+                },
+                {
+                  "notFlag": "r15_firstPick"
+                },
+                {
+                  "notFlag": "r10_hailNow"
+                }
+              ]
+            },
+            "text": "You pick the first of the summer: chard leaves as big as your hand, a fistful of beans, a few green onions. They go to the kitchen, and the outer leaves and trimmings go in the scrap pail for the pigs. Garden to kitchen to pigs.",
+            "do": [
+              {
+                "set": "r15_firstPick"
+              },
+              {
+                "give": "scraps"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": [
+                    "Early Summer",
+                    "High Summer"
+                  ]
+                },
+                {
+                  "notFlag": "bedsAmended"
+                },
+                {
+                  "notFlag": "r15_firstPick"
+                },
+                {
+                  "notFlag": "r10_hailNow"
+                },
+                {
+                  "notFlag": "hardening"
+                }
+              ]
+            },
+            "text": "A few chard leaves, thin and pale. The beds are hungry: finished compost would feed them, and then there'd be something worth picking.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
               "phase": "Early Fall"
             },
             "text": "You ask the beds what they need. A blanket of straw before the ground freezes, and rest. They've done their year.",
@@ -3994,6 +4292,49 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "before": "Early Summer"
+                    },
+                    {
+                      "notFlag": "tomatoesPlanted"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "has": "hardened"
+                    },
+                    {
+                      "all": [
+                        {
+                          "flag": "hardening"
+                        },
+                        {
+                          "elapsed": [
+                            "hardenStart",
+                            2
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "You kneel with the first pot. The soil is cold under your fingers, and there's still snow on the north faces of the hills. One frosty night and they'd be black by morning. They wait in their pots a while longer, until the season turns.",
+            "do": [
+              {
+                "set": "cc_frostOnce"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "if": {
               "all": [
@@ -4729,6 +5070,37 @@
         ],
         "use": [
           {
+            "with": "straw",
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "notFlag": "r15_strawed"
+                }
+              ]
+            },
+            "text": "You shake the straw out over the beds, a loose gold blanket, thick enough to keep the frost out of the top of the soil and the rain from washing it bare. They've done their year. Now they rest.",
+            "do": [
+              {
+                "take": "straw"
+              },
+              {
+                "set": "r15_strawed"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "straw",
+            "if": {
+              "flag": "r15_strawed"
+            },
+            "text": "They have their blanket already.",
+            "tag": "r15clear"
+          },
+          {
             "with": "garlic",
             "if": {
               "all": [
@@ -4836,7 +5208,7 @@
             "if": {
               "flag": "cc_notched"
             },
-            "text": "Clove by clove, pointy end up, as deep and as far apart as the stake's notches. Next summer is in the ground.",
+            "text": "Clove by clove, pointy end up, as deep and as far apart as the stake's notches. Next summer is in the ground. You pull a blanket of straw over the bed against the freeze.",
             "do": [
               {
                 "take": "garlic"
@@ -4861,6 +5233,9 @@
                   "text": "You planted garlic in October for whoever is here next summer.",
                   "thread": "garden"
                 }
+              },
+              {
+                "set": "r15_strawed"
               }
             ],
             "tag": "chains_c"

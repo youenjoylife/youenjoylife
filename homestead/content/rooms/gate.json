@@ -3926,6 +3926,68 @@
                 {
                   "any": [
                     {
+                      "flag": "r14_shot1"
+                    },
+                    {
+                      "flag": "stagTaken"
+                    },
+                    {
+                      "skill": "hunt"
+                    },
+                    {
+                      "flag": "r14_meatHung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "emmaRoadkill"
+                }
+              ]
+            },
+            "text": "Your hands know this now. You roll her onto her back on the gravel and field dress her right there and quick, before the sun gets on her: heat's the enemy. You prop the cavity open so she cools, and carry her home in pieces wrapped in sacking, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": [
+                  "roadDeerUsed",
+                  "r15_deerDressed"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You dressed the doe by the road, the way your hands had learned.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
                       "flag": "emmaRoadkill"
                     }
                   ]
@@ -3978,6 +4040,131 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r14_shot1"
+                    },
+                    {
+                      "flag": "stagTaken"
+                    },
+                    {
+                      "skill": "hunt"
+                    },
+                    {
+                      "flag": "r14_meatHung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "emmaRoadkill"
+                }
+              ]
+            },
+            "text": "Your hands know this now. You roll her onto her back on the gravel and field dress her right there and quick, before the sun gets on her: heat's the enemy. You prop the cavity open so she cools, and carry her home in pieces wrapped in sacking, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": [
+                  "roadDeerUsed",
+                  "r15_deerDressed"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You dressed the doe by the road, the way your hands had learned.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "with": "*",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r14_shot1"
+                    },
+                    {
+                      "flag": "stagTaken"
+                    },
+                    {
+                      "skill": "hunt"
+                    },
+                    {
+                      "flag": "r14_meatHung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "emmaRoadkill"
+                }
+              ]
+            },
+            "text": "Your hands know this now. You roll her onto her back on the gravel and field dress her right there and quick, before the sun gets on her: heat's the enemy. You prop the cavity open so she cools, and carry her home in pieces wrapped in sacking, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": [
+                  "roadDeerUsed",
+                  "r15_deerDressed"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You dressed the doe by the road, the way your hands had learned.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [
@@ -4126,6 +4313,68 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r14_shot1"
+                    },
+                    {
+                      "flag": "stagTaken"
+                    },
+                    {
+                      "skill": "hunt"
+                    },
+                    {
+                      "flag": "r14_meatHung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "emmaRoadkill"
+                }
+              ]
+            },
+            "text": "Your hands know this now. You roll her onto her back on the gravel and field dress her right there and quick, before the sun gets on her: heat's the enemy. You prop the cavity open so she cools, and carry her home in pieces wrapped in sacking, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": [
+                  "roadDeerUsed",
+                  "r15_deerDressed"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You dressed the doe by the road, the way your hands had learned.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [
@@ -4314,6 +4563,58 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "r15_deerSat"
+                }
+              ]
+            },
+            "text": "You sit down on the gravel beside her a while, a hand on her flank, still warm where the sun has been on it. A crow lands, considers you, and leaves. {Friend} doesn't hurry you. When you get up, she's still yours to decide about: a grave at the field's edge (Make), or the crows and the coyote (Release){when r15_canDress}, or what she can still give, if your hands know the work (Ask){/when}.",
+            "do": [
+              {
+                "set": "r15_deerSat"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r10_roadDeer"
+                },
+                {
+                  "notFlag": "roadDeerUsed"
+                },
+                {
+                  "notFlag": "r10_deerLeft"
+                },
+                {
+                  "notFlag": "r10_deerBuried"
+                }
+              ]
+            },
+            "text": "You sit with her a while longer, until the shadows of the cottonwoods have moved across the road. Nothing about it has to be decided this minute. <span class=\"dim\">(Make a grave, Release her to the crows{when r15_canDress}, or Ask what she can still give{/when}.)</span>",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r10_roadDeer"
                 },
                 {
@@ -4415,7 +4716,7 @@
                 }
               ]
             },
-            "text": "A young doe, this spring's, on her side on the gravel. Not a mark on her but the one. The crows in the cottonwoods are very patient. <span class=\"dim\">It's yours to decide: use what she gives, bury her, or leave her to the crows.</span>",
+            "text": "A young doe, this spring's, on her side on the gravel. Not a mark on her but the one. The crows in the cottonwoods are very patient. <span class=\"dim\">It's yours to decide: Make her a grave at the field's edge, Release her to the crows, or, if your hands know the work, Ask what she can still give.</span>",
             "tag": "r13bugs"
           },
           {
@@ -4440,6 +4741,68 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r10_roadDeer"
+                    },
+                    {
+                      "notFlag": "roadDeerUsed"
+                    },
+                    {
+                      "notFlag": "r10_deerLeft"
+                    },
+                    {
+                      "notFlag": "r10_deerBuried"
+                    }
+                  ]
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "r14_shot1"
+                    },
+                    {
+                      "flag": "stagTaken"
+                    },
+                    {
+                      "skill": "hunt"
+                    },
+                    {
+                      "flag": "r14_meatHung"
+                    }
+                  ]
+                },
+                {
+                  "notFlag": "emmaRoadkill"
+                }
+              ]
+            },
+            "text": "Your hands know this now. You roll her onto her back on the gravel and field dress her right there and quick, before the sun gets on her: heat's the enemy. You prop the cavity open so she cools, and carry her home in pieces wrapped in sacking, the hide rolled for later. Nothing wasted. It's a strange thing, to be grateful to a road.",
+            "do": [
+              {
+                "meter": {
+                  "food": 2
+                }
+              },
+              {
+                "set": [
+                  "roadDeerUsed",
+                  "r15_deerDressed"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You dressed the doe by the road, the way your hands had learned.",
+                  "thread": "road"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [

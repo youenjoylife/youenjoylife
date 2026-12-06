@@ -673,6 +673,21 @@
         ],
         "use": [
           {
+            "with": "bucket",
+            "text": "The cooler's water runs through from the spring and out under the wall, cold as it comes. It's busy chilling. Fill a bucket at the spring itself.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "water_bucket",
+            "text": "The cooler has all the water it can use, running through. Yours is for somewhere else.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "spring_water",
+            "text": "The cooler has all the water it can use, running through. Yours is for somewhere else.",
+            "tag": "r14fair"
+          },
+          {
             "with": "yogurt",
             "if": {
               "flag": "churn_cold"
@@ -1006,6 +1021,9 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "give": "crock"
               }
             ]
           },

@@ -2679,6 +2679,39 @@
             "text": "You sit by it. Nothing. Maybe it needs a word to start.",
             "tag": "chains_g"
           }
+        ],
+        "use": [
+          {
+            "with": "bucket",
+            "if": {
+              "flag": "cisternClean"
+            },
+            "text": "You dip the bucket through the patched lid. It comes up full, clean and cold.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "water_bucket"
+                ]
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "with": "bucket",
+            "text": "Not this water: leaves, muck and a drowned mouse under a cracked lid. Nobody should drink it until it's cleaned, and that takes two. The spring and the pump give clean water.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "water_bucket",
+            "text": "It's full already. The cistern doesn't need it back.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "spring_water",
+            "text": "Spring water in the cistern? It would only go stale in there. Carry it where it's wanted.",
+            "tag": "r14fair"
+          }
         ]
       },
       "anim": {
@@ -2689,6 +2722,9 @@
         "speak",
         "listen",
         "stay"
+      ],
+      "_verbs_r14fair": [
+        "use"
       ]
     },
     {
@@ -7015,6 +7051,9 @@
             "do": [
               {
                 "set": "st_bell"
+              },
+              {
+                "set": "wood_knock"
               }
             ],
             "tag": "story"
@@ -8798,6 +8837,19 @@
         ],
         "use": [
           {
+            "with": "fire_plough",
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "The drill is for fire. Her drawing wants something plainer: a straight stick standing up in the dirt, and later a round river stone.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "warmstone",
+            "text": "Not the white-veined one: it holds warmth, and the stone in her drawing is plain and round and gray, with blue wavy lines under it. A river stone. The river has plenty.",
+            "tag": "r14fair"
+          },
+          {
             "with": "sunclock_stone",
             "if": {
               "all": [
@@ -9010,14 +9062,61 @@
           },
           {
             "with": "stone",
-            "text": "Not the white-veined one: it's spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain stones."
+            "text": "Not this one: the smooth stone from the spring is spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain round stones."
           },
           {
             "with": "*",
-            "text": "Not that. In her drawing the stone is round and gray, with blue wavy lines under it."
+            "text": "Not that. In her drawing the stone is round and gray, with blue wavy lines under it.",
+            "if": {
+              "flag": "sunclock_stick"
+            }
+          },
+          {
+            "with": "*",
+            "if": {
+              "all": [
+                {
+                  "notFlag": "sunclock_stick"
+                },
+                {
+                  "notFlag": "sunclock_done"
+                }
+              ]
+            },
+            "text": "Not that. Her drawing starts with a stick: something straight, standing up in the dirt, to throw a shadow.",
+            "tag": "r14fair"
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "sunclock_marked"
+                    },
+                    {
+                      "notFlag": "sunclock_open"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "sunclock_at",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Noon. The shadow of the stick has grown a finger past the stone since you set it. The sun is on its way back down the year. You feel it under your feet more than hear it: somewhere under the house, down where the cellar is, a soft knock, like a lid settling.",
+            "do": [
+              {
+                "set": "sunclock_open"
+              }
+            ],
+            "tag": "r14fair"
+          },
           {
             "if": {
               "any": [
@@ -9106,11 +9205,45 @@
             "text": "You leave the drawing where she put it, under its pebble. The stick in it is thin and straight and split small, like the ones in a kindling box.",
             "tag": "r10clues"
           }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "sunclock_marked"
+                    },
+                    {
+                      "notFlag": "sunclock_open"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "sunclock_at",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Noon. The shadow of the stick has grown a finger past the stone since you set it. The sun is on its way back down the year. You feel it under your feet more than hear it: somewhere under the house, down where the cellar is, a soft knock, like a lid settling.",
+            "do": [
+              {
+                "set": "sunclock_open"
+              }
+            ],
+            "tag": "r14fair"
+          }
         ]
       },
       "tag": "chains_g",
       "_verbs_r10clues": [
         "ask"
+      ],
+      "_verbs_r14fair": [
+        "listen"
       ]
     },
     {
@@ -9152,6 +9285,131 @@
           }
         ],
         "open": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_wendall"
+                    },
+                    {
+                      "notFlag": "wendallHere"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+            "do": [
+              {
+                "set": "wendallHere"
+              },
+              {
+                "companion": "Wendall"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jeda"
+                    },
+                    {
+                      "notFlag": "riverasDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "riverasDone",
+                  "helpers"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1,
+                  "spirit": 3
+                }
+              },
+              {
+                "skill": "hospitality"
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r11_jedaBack"
+                    },
+                    {
+                      "notFlag": "r11_jedaBackDone"
+                    }
+                  ]
+                },
+                {
+                  "flag": "unlocked"
+                }
+              ]
+            },
+            "text": "You open the gate and leave it open. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+            "do": [
+              {
+                "set": [
+                  "riverasStay",
+                  "helpers"
+                ]
+              },
+              {
+                "companion": "Jeda"
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "set": "r11_jedaBackDone"
+              },
+              {
+                "set": "gateOpen"
+              }
+            ],
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [
@@ -9563,38 +9821,58 @@
         ],
         "look": [
           {
+            "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble: they need running in, and only you can do it.",
+            "tag": "r14fair"
+          },
+          {
             "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble.",
-            "tag": "r9verbs",
-            "do": [
-              {
-                "set": "r10_hawkWatched"
-              }
-            ]
+            "tag": "r9verbs"
           }
         ],
         "stay": [
           {
+            "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you. They won't, on their own. Someone has to run them in.",
+            "tag": "r14fair"
+          },
+          {
             "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you.",
-            "tag": "r9verbs",
-            "do": [
-              {
-                "set": "r10_hawkWatched"
-              }
-            ]
+            "tag": "r9verbs"
           }
         ],
         "listen": [
           {
+            "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning. The hens need running in, now.",
+            "tag": "r14fair"
+          },
+          {
             "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning.",
-            "tag": "r9verbs",
-            "do": [
-              {
-                "set": "r10_hawkWatched"
-              }
-            ]
+            "tag": "r9verbs"
           }
         ],
         "ask": [
+          {
+            "text": "You ask them with your whole body: arms wide, running at them, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          },
           {
             "text": "You ask them to go in. They can't hear you. They can only hear the sky.",
             "tag": "r9verbs"
@@ -9602,24 +9880,47 @@
         ],
         "soften": [
           {
+            "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. The frozen one still needs someone to run it in.",
+            "tag": "r14fair"
+          },
+          {
             "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. It doesn't help the frozen one.",
-            "tag": "r9verbs",
-            "do": [
-              {
-                "set": "r10_hawkWatched"
-              }
-            ]
+            "tag": "r9verbs"
           }
         ],
         "release": [
           {
+            "text": "You let it be what it is. The shape tightens its circle. Letting it be is for the hawk; the hens still need running in.",
+            "tag": "r14fair"
+          },
+          {
             "text": "You let it be what it is. The shape tightens its circle.",
-            "tag": "r9verbs",
+            "tag": "r9verbs"
+          }
+        ],
+        "speak": [
+          {
+            "text": "You holler and run at them, arms out wide, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
             "do": [
               {
-                "set": "r10_hawkWatched"
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
               }
-            ]
+            ],
+            "tag": "r14fair"
           }
         ]
       },
@@ -9636,6 +9937,9 @@
         "ask",
         "soften",
         "release"
+      ],
+      "_verbs_r14fair": [
+        "speak"
       ]
     },
     {
@@ -11448,10 +11752,13 @@
                 }
               ]
             },
-            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. \"You'll want that.\"",
             "do": [
               {
-                "take": "spring_water"
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
               },
               {
                 "set": [
@@ -11486,10 +11793,13 @@
                 }
               ]
             },
-            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. \"You'll want that.\"",
             "do": [
               {
-                "take": "water_bucket"
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
               },
               {
                 "set": [
@@ -12056,10 +12366,13 @@
                 }
               ]
             },
-            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+            "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" Oli drinks it warm from the pail and hands the pail back, licking his lip.",
             "do": [
               {
-                "take": "milk"
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
               },
               {
                 "set": [
@@ -14200,9 +14513,7 @@
           }
         ]
       },
-      "via": [
-        "headgate"
-      ]
+      "via": []
     },
     {
       "to": "compost",
@@ -14305,7 +14616,7 @@
     },
     {
       "to": "fire",
-      "label": "The fire circle",
+      "label": "The fire circle, across the pond",
       "hidden": {
         "by": [
           "pond"
@@ -14370,7 +14681,8 @@
         ]
       },
       "via": [
-        "ditchbank"
+        "ditchbank",
+        "headgate"
       ]
     },
     {

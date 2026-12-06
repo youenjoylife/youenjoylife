@@ -1535,6 +1535,11 @@
         ],
         "use": [
           {
+            "with": "leaves",
+            "text": "Dry leaves flare and curl and are gone, faster than a coal can catch. Leaves are for the compost. Tinder wants dry grass, or cattail fluff in a grass nest.",
+            "tag": "r14fair"
+          },
+          {
             "with": "squash",
             "text": "Not here. The stove's heat comes and goes with the fire, and the sill's sun is gone by afternoon. Squash cure in steady heat, day after day, like the air under the old window on the cold frame.",
             "tag": "r13bugs"
@@ -4114,6 +4119,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -6896,6 +6919,16 @@
                 ]
               }
             ]
+          },
+          {
+            "with": "dry_grass",
+            "text": "A twist of it in the firebox is only a flare on its own. A fire goes in small to big: a tinder nest, a coal into it, kindling over that.",
+            "tag": "r14fair"
+          },
+          {
+            "with": "straw",
+            "text": "A twist of it in the firebox is only a flare on its own. A fire goes in small to big: a tinder nest, a coal into it, kindling over that.",
+            "tag": "r14fair"
           }
         ],
         "make": [
@@ -7574,6 +7607,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -7978,6 +8029,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ]
           }
@@ -9109,6 +9178,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -9373,6 +9460,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -9540,6 +9645,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -9648,6 +9771,24 @@
                 "meter": {
                   "spirit": 1
                 }
+              },
+              {
+                "tag": "r14fair",
+                "rules": [
+                  {
+                    "if": {
+                      "all": [
+                        {
+                          "flag": "smoke_flown"
+                        },
+                        {
+                          "notFlag": "smoke_fixed"
+                        }
+                      ]
+                    },
+                    "text": "But the pull dies as soon as it starts. Since the swifts left, the flue has been cold all the way up, and a cold flue won't draw. Warm it first: a flare of tinder, held up inside by the flue."
+                  }
+                ]
               }
             ],
             "tag": "r10acts"
@@ -9717,6 +9858,28 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "starterFed"
+                },
+                {
+                  "notElapsed": [
+                    "fedAt",
+                    0.5
+                  ]
+                },
+                {
+                  "not": {
+                    "pz": "starter"
+                  }
+                }
+              ]
+            },
+            "text": "Fed not long ago. A few bubbles are only starting to come up the sides. Give it a few hours.",
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [
@@ -14163,6 +14326,21 @@
   ],
   "onLeave": [],
   "hint": [
+    {
+      "tag": "r14fair",
+      "text": "The stove's flue is cold all the way up since the swifts left. It wants a flare of tinder held up inside before it will draw.",
+      "if": {
+        "all": [
+          {
+            "flag": "smoke_flown"
+          },
+          {
+            "notFlag": "smoke_fixed"
+          }
+        ]
+      },
+      "urgent": 1
+    },
     {
       "tag": "r12opening",
       "text": "A cold stove. A tin matchbox on the shelf. Through the back wall, faintly, the goats shifting in their straw.",

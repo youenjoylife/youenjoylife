@@ -2988,7 +2988,7 @@
           }
         ]
       },
-      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: a skunk, or something that was one once, cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the garlic. It hasn't seen you yet.",
+      "text": "Cone-shaped holes all through the beds. At gray dawn you see it: a skunk, or something that was one once, cat-sized, moss-backed, striped white as frost, eyes holding a little light. Nose-deep in the beds. It hasn't seen you yet.",
       "do": [
         {
           "set": [
@@ -4558,7 +4558,7 @@
           }
         ]
       },
-      "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, and a low line of flame starts walking toward the woodpile.",
+      "text": "A chinook comes roaring off the mountains. Sparks skitter from the ring into the dry grass, and a low line of flame starts walking toward the woodpile. Smother it, now: dirt, water, your coat.",
       "do": [
         {
           "set": "r9_grassfire"
@@ -5345,68 +5345,75 @@
                       {
                         "all": [
                           {
-                            "flag": "stoveLit"
-                          },
-                          {
-                            "not": {
-                              "all": [
-                                {
-                                  "flag": "smoke_back"
-                                },
-                                {
-                                  "notFlag": "smoke_fixed"
-                                },
-                                {
-                                  "notFlag": "smoke_wait"
-                                },
-                                {
-                                  "notFlag": "smoke_flown"
-                                }
-                              ]
-                            }
-                          },
-                          {
-                            "not": {
-                              "any": [
-                                {
+                            "all": [
+                              {
+                                "flag": "stoveLit"
+                              },
+                              {
+                                "not": {
                                   "all": [
                                     {
-                                      "flag": "smoke_wait"
+                                      "flag": "smoke_back"
+                                    },
+                                    {
+                                      "notFlag": "smoke_fixed"
+                                    },
+                                    {
+                                      "notFlag": "smoke_wait"
                                     },
                                     {
                                       "notFlag": "smoke_flown"
-                                    },
-                                    {
-                                      "notFlag": "smoke_fixed"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "all": [
-                                    {
-                                      "flag": "smoke_flown"
-                                    },
-                                    {
-                                      "notFlag": "smoke_fixed"
                                     }
                                   ]
                                 }
-                              ]
-                            }
+                              },
+                              {
+                                "not": {
+                                  "any": [
+                                    {
+                                      "all": [
+                                        {
+                                          "flag": "smoke_wait"
+                                        },
+                                        {
+                                          "notFlag": "smoke_flown"
+                                        },
+                                        {
+                                          "notFlag": "smoke_fixed"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "all": [
+                                        {
+                                          "flag": "smoke_flown"
+                                        },
+                                        {
+                                          "notFlag": "smoke_fixed"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "flag": "winterFireLaid"
                           }
                         ]
                       },
                       {
-                        "flag": "winterFireLaid"
+                        "meter": [
+                          "food",
+                          ">=",
+                          5
+                        ]
                       }
                     ]
                   },
                   {
-                    "meter": [
-                      "food",
-                      ">=",
-                      5
-                    ]
+                    "flag": "sk_cellarGood"
                   }
                 ]
               },
@@ -6076,7 +6083,7 @@
           }
         ]
       },
-      "text": "Feathers at the coop door at dawn, and a trail of them into the grass. One of the red hens is gone. In the dust: four toes, a neat oval, claws showing. Coyote. The trail of feathers goes out under the fence toward the north field.",
+      "text": "Feathers at the coop door at dawn, and a trail of them into the grass. One of the red hens is gone. In the dust: four toes, a neat oval, claws showing. Coyote. The trail of feathers goes out under the fence toward the north field. The coop door hangs open on its hinge. Latch it at dusk, or they'll be back.",
       "do": [
         {
           "meter": {
@@ -6937,7 +6944,7 @@
           }
         ]
       },
-      "text": "Thunderheads stacking over the peaks, white on top and green-black underneath. The crows have gone quiet. The air smells like a struck match.",
+      "text": "Thunderheads stacking over the peaks, white on top and green-black underneath. The crows have gone quiet. The air smells like a struck match. A hail sky, by tomorrow: anything tender in the garden wants covering before it breaks.",
       "do": [
         {
           "mark": "hailWarnAt"
@@ -7018,7 +7025,7 @@
           }
         ]
       },
-      "text": "The chimney's gone quiet. The young swifts were half grown when you found them; after two weeks of suppers at the fire circle, they've flown. The stove sits cold, its flue empty.",
+      "text": "The chimney's gone quiet. The young swifts were half grown when you found them; after two weeks of suppers at the fire circle, they've flown. The stove sits cold, its flue empty and cold all the way up. A flue that cold won't draw on its own: before any fire goes up it, it will want warming, with a flare of tinder held up inside the firebox.",
       "do": [
         {
           "set": "smoke_flown"
@@ -7095,7 +7102,7 @@
           }
         ]
       },
-      "text": "The chimney's gone quiet. The swifts have flown south for the winter. The stove sits cold, its flue empty.",
+      "text": "The chimney's gone quiet. The swifts have flown south for the winter. The stove sits cold, its flue empty and cold all the way up. A flue that cold won't draw on its own: before any fire goes up it, it will want warming, with a flare of tinder held up inside the firebox.",
       "do": [
         {
           "set": "smoke_flown"
@@ -7263,10 +7270,35 @@
         ]
       },
       "room": "garden",
-      "text": "<span class=\"down\">The sky goes green-black.</span> The first stones crack off the shed roof like thrown gravel. Your heart is going hard. The cloth is on the shed wall. The tomatoes are out in the open.",
+      "text": "<span class=\"down\">The sky goes green-black.</span> The first stones crack off the shed roof like thrown gravel. Your heart is going hard.",
       "do": [
         {
           "set": "r10_hailNow"
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "hailCover"
+              },
+              "text": "The hail cloth is pinned over the tomatoes on its hoops, already drumming. Its corners lift in the wind."
+            },
+            {
+              "if": {
+                "has": "hailcloth"
+              },
+              "text": "The hail cloth is in your arms. The tomatoes are out in the open."
+            },
+            {
+              "if": {
+                "flag": "cloth_on_table"
+              },
+              "text": "The hail cloth is still stretched over the hardening table. The tomatoes are out in the open."
+            },
+            {
+              "text": "The hail cloth is still rolled on the shed wall. The tomatoes are out in the open."
+            }
+          ]
         }
       ],
       "tag": "story"
@@ -8222,7 +8254,7 @@
           }
         ]
       },
-      "text": "The hens are out, scratching along the barn wall. Then the sparrows in the hedge go silent, all at once. Every hen freezes. High over the pasture, a shape turns one slow circle, and then another, lower.",
+      "text": "The hens are out, scratching along the barn wall. Then the sparrows in the hedge go silent, all at once. Every hen freezes. High over the pasture, a shape turns one slow circle, and then another, lower. The hens won't move on their own. Someone has to run them in, now.",
       "do": [
         {
           "set": "r9_hawkHere"
@@ -8248,13 +8280,16 @@
             "notFlag": "r9_hawkTook"
           },
           {
-            "room": "land"
+            "room": [
+              "land",
+              "barn"
+            ]
           },
           {
             "stepsSince": [
               "r9_hawkAt",
               ">=",
-              3
+              4
             ]
           }
         ]
@@ -8268,7 +8303,7 @@
               "if": {
                 "flag": "r10_hawkWatched"
               },
-              "text": "A burst of feathers by the barn wall, and a shadow going up heavy. The hens pour under the coop, all but one red one. A few feathers turn over in the dust. You were watching. Watching was the wrong thing."
+              "text": "A burst of feathers by the barn wall, and a shadow going up heavy. The hens pour under the coop, all but one red one. A few feathers turn over in the dust. They froze in the open, and nobody ran them in."
             },
             {
               "text": "A burst of feathers by the barn wall, and a shadow going up heavy. The hens pour under the coop, all but one red one. A few feathers turn over in the dust. They froze in the open, and nobody ran them in."
@@ -8621,7 +8656,7 @@
           }
         ]
       },
-      "text": "On the path by the coop, a barred brown feather, and a little scatter of down. The hens keep close to the barn wall today, one eye up.",
+      "text": "On the path by the coop, a barred brown feather, and a little scatter of down. The hens keep close to the barn wall today, one eye up. If the sparrows in the hedge ever go quiet all at once, they'll freeze in the open, and someone will have to run them in.",
       "do": [
         {
           "set": "r10_hawkSign"
@@ -8649,8 +8684,18 @@
           },
           {
             "not": {
-              "room": "land"
+              "room": [
+                "land",
+                "barn"
+              ]
             }
+          },
+          {
+            "stepsSince": [
+              "r9_hawkAt",
+              ">=",
+              4
+            ]
           }
         ]
       },
@@ -8982,7 +9027,7 @@
           }
         ]
       },
-      "text": "Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea.",
+      "text": "Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea. Her water bucket still wears its skin of chaff; fresh water and somebody sitting nearby might have brought her round sooner.",
       "do": [
         {
           "set": "r11_sickDone"
@@ -9631,7 +9676,7 @@
           }
         ]
       },
-      "text": "At dusk, from the north field, yipping: high, many-voiced, then one long note that stops all at once. In the barn the hens crowd the coop doorway long before dark, and the coop door swings on its hinge, unlatched.",
+      "text": "At dusk, from the north field, yipping: high, many-voiced, then one long note that stops all at once. In the barn the hens crowd the coop doorway long before dark, and the coop door swings on its hinge, unlatched. Whatever is out there yipping can push an unlatched door.",
       "do": [
         {
           "set": "sk_coyCue"
@@ -10399,7 +10444,7 @@
         },
         {
           "ripple": {
-            "text": "Berry came up the ditch humming, and you said stay.",
+            "text": "Berry came up the ditch humming, and stayed.",
             "thread": "berry"
           }
         }
@@ -10634,6 +10679,61 @@
         }
       ],
       "tag": "r13flow"
+    },
+    {
+      "id": "r14_bucketHome",
+      "if": {
+        "all": [
+          {
+            "flag": "bucketLifted"
+          },
+          {
+            "lost": [
+              "bucket",
+              "manure_bucket",
+              "compost_bucket",
+              "water_bucket",
+              "clay_soil",
+              "spring_water",
+              "pig_manure"
+            ]
+          },
+          {
+            "before": "First Frost"
+          }
+        ]
+      },
+      "text": "Somewhere behind you, a bucket knocks once against wood. Later you'll find it: the rusty bucket, upside down on the gatepost where you first found it. Whoever had it brought it home. (It's waiting at the gate.)",
+      "tag": "r14fair"
+    },
+    {
+      "id": "r14_woodKnock",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "wood_stacked"
+          },
+          {
+            "notFlag": "wood_knock"
+          },
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "not": {
+              "act": 5
+            }
+          }
+        ]
+      },
+      "text": "Your pale stack has had a season of wind through it. Wood tells you when it's ready, if you ask it the old way: a dry split from the gray stack, knocked against one of yours. Listen to the two of them.",
+      "do": [
+        {
+          "set": "r14_knockCue"
+        }
+      ],
+      "tag": "r14fair"
     }
   ],
   "verbs": [
@@ -13562,7 +13662,7 @@
         "{slot:stakes_stay}",
         "You stay. You and {friend} tend the place this winter, and the next, and the next. You write your own pages and hide them. You build a cairn a week, down to the edge of town.",
         "{slot:arc_stay}",
-        "Years later, someone wakes in a silent city, finds a flyer on the refrigerator, and follows the little stones up the hill. Start a new game, and it will be them."
+        "Years later, someone wakes in a silent city, finds a hand-lettered flyer with a crayon goat in the corner, and follows the little stones up the hill. Start a new game, and it will be them."
       ]
     },
     {
@@ -17367,7 +17467,14 @@
     },
     {
       "if": {
-        "notFlag": "mysterySolved"
+        "all": [
+          {
+            "notFlag": "mysterySolved"
+          },
+          {
+            "seen": "calendar"
+          }
+        ]
       },
       "text": "<b>The calendar room</b> still holds a secret. Maybe next year."
     },
@@ -19977,7 +20084,7 @@
       "heir": "ask",
       "ghostText": "TAKE goes faint on your list. You let something go, and it came anyway. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
       "goneText": "TAKE crumbles off your list, letter by letter.",
-      "heirText": "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now.)",
+      "heirText": "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now: to gather something, a harvest, an egg, a thing on a shelf, Ask it.)",
       "earn": [
         1,
         2
@@ -20073,7 +20180,7 @@
         ]
       },
       "tightenText": "MAKE darkens on your list again. You stood over it until it was yours to fix.",
-      "ritualText": "You sit down on the chopping block and look at your hands as if they were someone else's: the burn from the stove door, the split nail from the fork, clay still in the creases. They made a summer. You fold them in your lap, the way you'd fold a letter you won't send."
+      "ritualText": "You sit down where you are and look at your hands as if they were someone else's: the burn from the stove door, the split nail from the fork, clay still in the creases. They made a summer. You fold them in your lap, the way you'd fold a letter you won't send."
     },
     {
       "verb": "open",
@@ -20091,7 +20198,7 @@
       "ghostText": "OPEN goes faint. The low door opened for nothing in your hands. Doors have stopped looking like problems.",
       "goneText": "OPEN crumbles off your list.",
       "heirText": "Nothing here is shut to you. Ask, and it opens. (Ask carries Open now.)",
-      "ritualText": "Passing the gate, you lay your palm flat on the top rail, the way the low door taught you, and leave the latch alone. It swings a hand's width on its own, toward you, and stops."
+      "ritualText": "You lay your palm flat on the nearest wall, the way the low door taught you, and push nothing. Far off, at the gate, you know without seeing it, the latch lifts a hand's width on its own, and stops."
     },
     {
       "verb": "use",
@@ -20114,7 +20221,8 @@
       },
       "ghostText": "USE goes faint. The loop runs on its own now.",
       "goneText": "USE is gone. Things are already being used, by each other.",
-      "ritualText": "You reach for the bucket by the door and stop with your hand on the bail. It's already full. The cistern filled it; the pile warmed the beds; the beds fed the pail. Everything here is already being used, by everything else. You let the bail down gently."
+      "ritualText": "You reach for the bucket by the door and stop with your hand on the bail. It's already full. The cistern filled it; the pile warmed the beds; the beds fed the pail. Everything here is already being used, by everything else. You let the bail down gently.",
+      "heirText": "Your hands still carry things to where they're needed. (Choose Ask, tap a thing in your pack to hold it out, then tap where it goes: the shelf, the bed, the stove. Release only sets a thing down, in the pile, where it waits.)"
     },
     {
       "verb": "clock",
@@ -20756,7 +20864,7 @@
     },
     "land": {
       "soften": [
-        "You stop seeing all the work {the} needs. You see what's already growing.",
+        "You stop seeing a list of work. You see {the}, and what's already growing around it.",
         "Looked at kindly, {the} isn't neglected. It's resting."
       ],
       "release": [
@@ -22734,14 +22842,77 @@
         "tag": "r12arc",
         "text": "Fruit left high on the old trees, for the waxwings.",
         "if": {
-          "any": [
+          "all": [
             {
-              "flag": "r9_shared"
+              "any": [
+                {
+                  "flag": "r9_shared"
+                },
+                {
+                  "flag": "r11_bare"
+                }
+              ]
             },
             {
-              "flag": "r11_bare"
+              "notFlag": "applesStripped"
             }
           ]
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "An orchard picked to the last apple, and the waxwings going on over.",
+        "if": {
+          "flag": "applesStripped"
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "A warm wind, a line of sparks, and half a woodpile going up while you were somewhere else.",
+        "if": {
+          "all": [
+            {
+              "flag": "r9_fireOut"
+            },
+            {
+              "notFlag": "ringKilled"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "Bramble in the corner with her head low, and the days it took.",
+        "if": {
+          "flag": "sk_bramNeglect"
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "Squash gone soft on the shelf, weeping onto the plank, because nobody cured them first.",
+        "if": {
+          "all": [
+            {
+              "flag": "squash_soft"
+            },
+            {
+              "notFlag": "squash_rescued"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "A kraut crock never weighted, gone gray to the rim in the cold.",
+        "if": {
+          "flag": "sk_krautOff"
+        }
+      },
+      {
+        "tag": "r14fair",
+        "text": "Potatoes tipped into the bins with their skins still thin, and a week later the smell of it.",
+        "if": {
+          "flag": "r14_potMush"
         }
       }
     ],
@@ -22779,7 +22950,14 @@
         "tag": "r12arc",
         "text": "Jeda and Oli, dusty from the valley road, waving the way people wave who got where they were going.",
         "if": {
-          "flag": "riverasHelped"
+          "all": [
+            {
+              "flag": "riverasHelped"
+            },
+            {
+              "notFlag": "riverasStay"
+            }
+          ]
         }
       },
       {
@@ -22906,7 +23084,7 @@
       },
       {
         "tag": "r12arc",
-        "text": "Behind you the gate stands open. You never did shut it again.",
+        "text": "Behind you the gate stands open, the way you learned to leave it.",
         "if": {
           "any": [
             {

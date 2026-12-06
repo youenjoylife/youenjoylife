@@ -3577,7 +3577,7 @@
                   },
                   {
                     "tag": "moments",
-                    "text": "You latch the coop door. Something about the tracks by the river made you think of it.",
+                    "text": "You latch the coop door. Whatever was yipping at dusk can try it all it likes.",
                     "do": [
                       {
                         "set": "coopHabit"
@@ -4144,7 +4144,7 @@
           },
           {
             "tag": "moments",
-            "text": "You latch the coop door. Something about the tracks by the river made you think of it.",
+            "text": "You latch the coop door. Whatever was yipping at dusk can try it all it likes.",
             "do": [
               {
                 "set": "coopHabit"
@@ -5386,7 +5386,10 @@
             "text": "You tip the clabber into the trough. Turnip and Fig think it's the best thing that ever happened.",
             "do": [
               {
-                "take": "clabber"
+                "swap": [
+                  "clabber",
+                  "crock"
+                ]
               },
               {
                 "set": "pigsFed"
@@ -7695,6 +7698,21 @@
         ],
         "use": [
           {
+            "with": "pail",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                }
+              ]
+            },
+            "text": "The pail's for milk. Her water wants the rusty bucket, filled fresh at the spring or the pump.",
+            "tag": "r14fair"
+          },
+          {
             "with": "bucket",
             "if": {
               "all": [
@@ -7758,7 +7776,7 @@
                 }
               ]
             },
-            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "text": "Another handful. She turns her whole head away this time, toward the wall, and her nose ends up over her own water bucket, scummed with chaff. It isn't food she wants.",
             "with": "*",
             "tag": "r11menus"
           },
@@ -7966,7 +7984,7 @@
                 }
               ]
             },
-            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "text": "Another handful. She turns her whole head away this time, toward the wall, and her nose ends up over her own water bucket, scummed with chaff. It isn't food she wants.",
             "tag": "r11menus"
           }
         ],
@@ -8019,7 +8037,7 @@
                 }
               ]
             },
-            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "text": "Another handful. She turns her whole head away this time, toward the wall, and her nose ends up over her own water bucket, scummed with chaff. It isn't food she wants.",
             "tag": "r11menus"
           }
         ],
@@ -8072,11 +8090,28 @@
                 }
               ]
             },
-            "text": "Another handful. She turns her whole head away this time, toward the wall.",
+            "text": "Another handful. She turns her whole head away this time, toward the wall, and her nose ends up over her own water bucket, scummed with chaff. It isn't food she wants.",
             "tag": "r11menus"
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You ask her what's wrong. She closes her eyes, then opens them on her own water bucket in the corner, scummed with chaff, and back on you. Fresh water, then. And somebody nearby.",
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [
@@ -8095,7 +8130,7 @@
                 }
               ]
             },
-            "text": "Wendall rubs her jaw with his thumb. \"Seen it before,\" he says. \"Sometimes they just need a few days and somebody nearby.\"",
+            "text": "Wendall rubs her jaw with his thumb. \"Seen it before,\" he says. \"Sometimes they just need a few days and somebody nearby.\" He tips her bucket with his boot. \"And not that water. Fresh, then sit with her.\"",
             "do": [
               {
                 "set": "r11_askedWen"
@@ -8151,6 +8186,23 @@
           }
         ],
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_sick"
+                },
+                {
+                  "notFlag": "r11_sickDone"
+                },
+                {
+                  "flag": "r11_sickWater"
+                }
+              ]
+            },
+            "text": "Bramble in the corner, head low. Fresh water by her, untouched while you watch. Maybe if you sat with her a while, and stopped watching.",
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [
@@ -8892,10 +8944,13 @@
                 }
               ]
             },
-            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter.",
+            "text": "You put it in the cart, and two sacks of beans and a crock of kraut with it, and walk it down the county road. Warm pails all winter. You bring the pail home empty, swinging.",
             "do": [
               {
-                "take": "milk"
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
               },
               {
                 "set": "keepBoth"
@@ -9328,10 +9383,24 @@
       "if": {
         "all": [
           {
-            "flag": "r11_hay"
+            "all": [
+              {
+                "flag": "r11_hay"
+              },
+              {
+                "notFlag": "r11_hayDone"
+              }
+            ]
           },
           {
-            "notFlag": "r11_hayDone"
+            "any": [
+              {
+                "notFlag": "r11_sick"
+              },
+              {
+                "flag": "r11_sickDone"
+              }
+            ]
           }
         ]
       },
@@ -9597,6 +9666,266 @@
         "close",
         "use"
       ]
+    },
+    {
+      "name": "Hens, Frozen by the Wall",
+      "rect": [
+        690,
+        505,
+        170,
+        80
+      ],
+      "if": {
+        "all": [
+          {
+            "flag": "r9_hawkHere"
+          },
+          {
+            "notFlag": "r9_hawkSaved"
+          },
+          {
+            "notFlag": "r9_hawkTook"
+          }
+        ]
+      },
+      "actions": {
+        "take": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ],
+        "use": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ],
+        "open": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ],
+        "make": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ],
+        "close": [
+          {
+            "text": "You run at the hens with your arms out wide, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ],
+        "look": [
+          {
+            "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble: they need running in, and only you can do it."
+          },
+          {
+            "text": "The hens are frozen along the barn wall, every head cocked to one side, one eye on the sky. Nobody is moving. That's the trouble."
+          }
+        ],
+        "stay": [
+          {
+            "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you. They won't, on their own. Someone has to run them in."
+          },
+          {
+            "text": "You watch the shape turn. It's beautiful, the way it turns. The hens don't move, and neither do you."
+          }
+        ],
+        "listen": [
+          {
+            "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning. The hens need running in, now."
+          },
+          {
+            "text": "Nothing. That's what's wrong. The sparrows in the hedge have stopped, all at once, and the silence has a shape in it, turning."
+          }
+        ],
+        "ask": [
+          {
+            "text": "You ask them with your whole body: arms wide, running at them, shouting nonsense, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          },
+          {
+            "text": "You ask them to go in. They can't hear you. They can only hear the sky."
+          }
+        ],
+        "soften": [
+          {
+            "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. The frozen one still needs someone to run it in."
+          },
+          {
+            "text": "You stop seeing a hawk and a hen. You see a hungry thing and a frozen one. It doesn't help the frozen one."
+          }
+        ],
+        "release": [
+          {
+            "text": "You let it be what it is. The shape tightens its circle. Letting it be is for the hawk; the hens still need running in."
+          },
+          {
+            "text": "You let it be what it is. The shape tightens its circle."
+          }
+        ],
+        "speak": [
+          {
+            "text": "You holler and run at them, arms out wide, and they break and pour toward the barn ahead of you, complaining, every one. You slam the coop door behind the last. The shadow crosses the yard once, empty, and goes on up the valley.",
+            "do": [
+              {
+                "set": "r9_hawkSaved"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "ripple": {
+                  "text": "When the sparrows went quiet, you ran the hens in. The hawk went on up the valley.",
+                  "thread": "hens"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "id": "r14_hens",
+      "tag": "r14fair"
     }
   ],
   "onLeave": [

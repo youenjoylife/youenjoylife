@@ -3108,7 +3108,10 @@
             "text": "Clay, pressed in hard and smoothed with a wet thumb. When it dries, nothing small gets past.",
             "do": [
               {
-                "take": "clay_soil"
+                "swap": [
+                  "clay_soil",
+                  "bucket"
+                ]
               },
               {
                 "set": "mice_plugged"
@@ -3137,7 +3140,10 @@
             "text": "Clay, pressed in hard and smoothed with a wet thumb. When it dries, nothing small gets past.",
             "do": [
               {
-                "take": "clay_soil"
+                "swap": [
+                  "clay_soil",
+                  "bucket"
+                ]
               },
               {
                 "set": "mice_plugged"

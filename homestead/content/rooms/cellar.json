@@ -1103,6 +1103,9 @@
             "text": "You tip them in, thin skins and all. A thumb rubs the skin right off one.",
             "do": [
               {
+                "set": "r14_potMush"
+              },
+              {
                 "take": "potatoes"
               },
               {
@@ -3215,6 +3218,13 @@
         ],
         "listen": [
           {
+            "if": {
+              "notFlag": "lanternLit"
+            },
+            "text": "Nothing. The old wick in the lantern's cup is cold and dry. Without a flame it has nothing to say.",
+            "tag": "r14fair"
+          },
+          {
             "text": "The wick hisses softly. Beyond the light, the earth walls swallow every other sound.",
             "tag": "r8grip"
           }
@@ -3226,6 +3236,71 @@
           }
         ],
         "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "ember_pot"
+                }
+              ]
+            },
+            "text": "You ask the lantern what it wants. Fire, its cold cup says, carried down from somewhere that has some. A live coal from the pot, nested in its own dry ash, in the lantern's cup. A smoky, sullen light, but light. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "take": "ember_pot"
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "candles"
+                }
+              ]
+            },
+            "text": "You ask the lantern what it wants. Fire, its cold cup says, carried down from somewhere that has some. A tallow candle in the lantern. The cellar glows, all the way back to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r14fair"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "lanternLit"
+                },
+                {
+                  "has": "fire_plough"
+                }
+              ]
+            },
+            "text": "You ask the lantern what it wants. Fire, its cold cup says, carried down from somewhere that has some. You kneel on the cellar floor and spin the drill on its board until a coal drops into the lantern's cup, onto the twist of old wick still in there. It catches. The back of the cellar shows itself, all the way to the hillside.",
+            "do": [
+              {
+                "set": "lanternLit"
+              }
+            ],
+            "tag": "r14fair"
+          },
           {
             "if": {
               "all": [
@@ -5272,9 +5347,69 @@
         "use": {
           "with": "*",
           "text": "It doesn't want anything. It wants opening."
-        }
+        },
+        "release": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "do": [
+              {
+                "set": "sunclock_done"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You marked noon with a stick and a stone, and the cellar floor opened on the right day.",
+                  "thread": "sun"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ]
       },
-      "tag": "chains_g"
+      "tag": "chains_g",
+      "_verbs_r14fair": [
+        "release",
+        "soften"
+      ]
     },
     {
       "id": "mainswitch",

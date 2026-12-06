@@ -254,6 +254,7 @@ function test(c) {
       case 'has': ok = arr(v).every(has); break;
       case 'hasAny': ok = arr(v).some(has); break;
       case 'notHas': ok = arr(v).every((i) => !has(i)); break;
+      case 'lost': ok = arr(v).every((i) => !has(i) && !Object.values(S.dropped || {}).some((p) => (p || []).includes(i))); break; // r14: not carried, and not set down anywhere
       case 'friend': ok = ((!!S.friend && !S.flags.friendAway) || !!S.flags.helpers) === !!v; break;
       case 'phase': ok = phaseIndex() >= phaseIdx(v); break;
       case 'before': ok = phaseIndex() < phaseIdx(v); break;
@@ -606,8 +607,13 @@ function cap1(t) { return t ? t[0].toUpperCase() + t.slice(1) : t; }
 function releaseItem(id) {
   const it = item(id);
   if (it.keep) { say(`You try to let go of ${ref(it.name)}. Your hand opens, and it stays, lighter somehow. Not this. Not yet.`); return; }
-  drop(id);
-  say(`You open your hand and let ${ref(it.name)} go. It returns to where it came from. One less thing to carry.`);
+  // r14: letting go never destroys a thing. A full bucket is tipped out (outdoors) and the bucket kept; anything else
+  // is set down here, in the pile, and waits. Storing is a different act: hold it out with Ask, then Ask the place.
+  if (!pour(id)) {
+    drop(id);
+    const d = (G.S.dropped = G.S.dropped || {}); (d[G.S.room] = d[G.S.room] || []).push(id);
+    say(`You open your hand and let ${ref(it.name)} go. You set it down here, with the things you've let go, and it waits: letting go isn't throwing away. One less thing to carry.${typeof useGone === 'function' && useGone() ? ' <span class="dim">(To put it where it belongs instead, hold it out with Ask, then Ask the place: the shelf, the bin, the bed.)</span>' : ''}`);
+  }
   if (typeof gripLetgo === 'function' && Object.keys(((G.S.lg || {}).take) || {}).filter((k) => /^rel_/.test(k)).length < 2) gripLetgo('take', 'rel_' + id); // r9: letting go of what you carry loosens Take (twice at most)
   meter('spirit', 1); evolve(1);
 }

@@ -182,7 +182,7 @@ function beliefsHtml(end) {
     : n.doubt > n.trust + n.open ? 'You never quite trusted them. They would have told you to keep asking.'
     : 'You let them be more than one thing. That may be as close to the truth as anyone came.';
   const before = (G.S.past && G.S.past.beliefs) || [];
-  const rows = bs.map((b) => { const lb = before.find((x) => x.who === b.who); return `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>You said: ${esc(b.you)}</span>${lb ? `<span class="lastsaid">Last year you said: ${esc(lb.you)}${lb.stance !== b.stance ? ' <b>You\'ve changed your mind.</b>' : ''}</span>` : ''}</li>`; }).join('');
+  const rows = bs.map((b) => { const lb = before.find((x) => x.who === b.who); return `<li><b>${esc(b.who)}</b>${b.held ? `<em>${esc(b.held)}</em>` : ''}<span>${b.felt ? 'You came away thinking' : 'You said'}: ${esc(b.you)}</span>${lb ? `<span class="lastsaid">Last year you said: ${esc(lb.you)}${lb.stance !== b.stance ? ' <b>You\'ve changed your mind.</b>' : ''}</span>` : ''}</li>`; }).join('');
   return `<h3>${end ? 'What you came to believe' : 'What you believe so far'}</h3><ul class="beliefs">${rows}</ul>${end ? `<p class="final-line" style="font-size:18px">${lean}</p><p class="dim">"Don't take my word, or anyone's, as the ultimate truth. Question everything." (Yoshua)</p>` : ''}`;
 }
 

@@ -10,7 +10,7 @@
       "text": "The fire ring, the benches, the flat rock where the hand drill was, a clay pot for carrying embers."
     },
     {
-      "text": "The fire ring, the benches, the hand drill under its rock, a clay pot for carrying embers."
+      "text": "The fire ring, the benches, the flat rock where the hand drill was kept, a clay pot for carrying embers."
     }
   ],
   "art": [
@@ -1631,6 +1631,29 @@
           }
         ],
         "use": [
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "flag": "drillGlazed"
+                },
+                {
+                  "notFlag": "drillRough"
+                },
+                {
+                  "notFlag": "fireMade"
+                }
+              ]
+            },
+            "text": "You turn the drill over. The spindle's tip is glazed shiny, and so is its socket. The ring's stones are rough as a file: you scrub both against one until they're soft, raw wood again. Your thumbnail dents it now.",
+            "do": [
+              {
+                "set": "drillRough"
+              }
+            ],
+            "tag": "r14fair"
+          },
           {
             "with": "fire_plough",
             "if": {
@@ -3344,7 +3367,15 @@
         }
       ],
       "actions": {
-        "look": "A line of small flames walks through the dry grass, low and quick, toward the woodpile. The wind leans on it.",
+        "look": [
+          {
+            "text": "A line of small flames walks through the dry grass, low and quick, toward the woodpile. Anything that smothers it will do: dirt, water, your coat.",
+            "tag": "r14fair"
+          },
+          {
+            "text": "A line of small flames walks through the dry grass, low and quick, toward the woodpile. The wind leans on it."
+          }
+        ],
         "use": [
           {
             "with": "clay_soil",
@@ -3483,7 +3514,24 @@
           },
           {
             "with": "*",
-            "text": "Not with that. The flame is a step nearer the woodpile."
+            "text": "No time to think about what's in your hands. You drop it and beat the line of flame with your coat, blow after blow, then kick dirt over the ring until it's black stubble and smoke. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              }
+            ]
           },
           {
             "text": "You beat it out with your coat while the wind tries to take it out of your hands, then kick dirt over the ring until it's black stubble and smoke. On wind days, the fire stays cold.",
@@ -3571,12 +3619,46 @@
             ]
           }
         ],
-        "listen": "A dry crackle, quick as rain, moving away from you toward the wood.",
+        "listen": [
+          {
+            "text": "A dry crackle, quick as rain, moving away from you toward the wood. Smother it: dirt, water, your coat, anything. Now.",
+            "tag": "r14fair"
+          },
+          {
+            "text": "A dry crackle, quick as rain, moving away from you toward the wood."
+          }
+        ],
         "speak": "You shout at it. The wind shouts louder.",
         "soften": "Nothing about this wants softness. It's walking toward the woodpile.",
-        "release": "You let go, and the fire doesn't. It's walking toward the woodpile."
+        "release": "You let go, and the fire doesn't. It's walking toward the woodpile.",
+        "ask": [
+          {
+            "text": "You beat it out with your coat while the wind tries to take it out of your hands, then kick dirt over the ring until it's black stubble and smoke. On wind days, the fire stays cold.",
+            "do": [
+              {
+                "set": [
+                  "r9_fireOut",
+                  "ringKilled"
+                ]
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "ripple": {
+                  "text": "When the chinook took the sparks, you put the fire out before it reached the woodpile.",
+                  "thread": "fire"
+                }
+              }
+            ],
+            "tag": "r14fair"
+          }
+        ]
       },
-      "tag": "r9depth"
+      "tag": "r9depth",
+      "_verbs_r14fair": [
+        "ask"
+      ]
     }
   ],
   "exits": [
@@ -3607,6 +3689,13 @@
     }
   ],
   "hint": [
+    {
+      "tag": "r14fair",
+      "text": "A ring of stones, dirt kicked over its ashes since the chinook.",
+      "if": {
+        "flag": "ringKilled"
+      }
+    },
     {
       "tag": "r12opening",
       "text": "A ring of stones, a grooved board, a hard stick. Three benches, one worn pale.",

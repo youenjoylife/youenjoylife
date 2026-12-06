@@ -164,6 +164,11 @@ everywhere("The hens keep close to the barn wall today, one eye up.",
 everywhere("High over the pasture, a shape turns one slow circle, and then another, lower.",
            "High over the pasture, a shape turns one slow circle, and then another, lower. The hens won't move on their own. Someone has to run them in, now.")
 everywhere("You were watching. Watching was the wrong thing.", "They froze in the open, and nobody ran them in.")
+# watching is never the trap: the branch that read r10_hawkWatched (no longer set) says the same as the plain one; drop it
+for e in cfg['events']:
+    for d in e.get('do') or []:
+        if isinstance(d, dict) and isinstance(d.get('rules'), list):
+            d['rules'] = [r for r in d['rules'] if r.get('if') != {"flag": "r10_hawkWatched"}]
 hen = K.hs('land', 'r9_hens')
 RUN_IN = acts('land', 'r9_hens', 'take')[0]
 for verb in ('look', 'stay', 'listen', 'soften', 'release'):

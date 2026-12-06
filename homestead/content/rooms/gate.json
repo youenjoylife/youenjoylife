@@ -1177,6 +1177,99 @@
             "if": {
               "all": [
                 {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockTurned"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole hangs downward now, still packed with dried mud. You knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole is tipped up at the sky, packed with years of dried mud. You turn the padlock keyhole-down and knock it on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "all": [
                     {
                       "flag": "r12_lockTurned"
@@ -1419,6 +1512,93 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockTurned"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole hangs downward now, still packed with dried mud. You knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole is tipped up at the sky, packed with years of dried mud. You turn the padlock keyhole-down and knock it on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
           {
             "with": "key",
             "if": {
@@ -5134,6 +5314,99 @@
             "if": {
               "all": [
                 {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockTurned"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole hangs downward now, still packed with dried mud. You knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "has": "key"
+                },
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole is tipped up at the sky, packed with years of dried mud. You turn the padlock keyhole-down and knock it on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "r12_lockTurned"
                 },
                 {
@@ -5304,6 +5577,93 @@
           }
         ],
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockClear"
+                }
+              ]
+            },
+            "text": "You reach through the bars. The key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                },
+                {
+                  "flag": "r12_lockTurned"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole hangs downward now, still packed with dried mud. You knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "unlocked"
+                }
+              ]
+            },
+            "text": "You reach through the bars and fit the key. It grates to a stop a finger's width in: the keyhole is tipped up at the sky, packed with years of dried mud. You turn the padlock keyhole-down and knock it on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass. Then the key slides all the way in, turns stiffly, then all at once, and the shackle springs. You unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside. You leave the key in the lock. The gate swings wide with a long, dry creak.",
+            "do": [
+              {
+                "take": "key"
+              },
+              {
+                "set": [
+                  "r12_lockSeen",
+                  "r12_lockTurned",
+                  "r12_lockClear",
+                  "unlocked",
+                  "gateOpen",
+                  "r12_gateDone"
+                ]
+              }
+            ],
+            "with": "key",
+            "tag": "r14key"
+          },
           {
             "with": "key",
             "if": {

@@ -3072,42 +3072,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "wood_stacked"
-                },
-                {
-                  "notFlag": "wood_knock"
-                }
-              ]
-            },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
-            "tag": "r14fair"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "flag": "r11_woodOnOld"
                 },
                 {
@@ -3178,42 +3142,6 @@
           }
         ],
         "ask": [
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "wood_stacked"
-                },
-                {
-                  "notFlag": "wood_knock"
-                }
-              ]
-            },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
-            "tag": "r14fair"
-          },
           {
             "if": {
               "all": [
@@ -7144,42 +7072,6 @@
             "if": {
               "all": [
                 {
-                  "flag": "wood_stacked"
-                },
-                {
-                  "notFlag": "wood_knock"
-                }
-              ]
-            },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
-            "tag": "r14fair"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "act": 5
                 },
                 {
@@ -7299,52 +7191,11 @@
             "text": "You sit by your stack in the wind. The pale ends are a shade paler than this morning. It's drying while you sit. It was always going to.",
             "tag": "r8grip"
           }
-        ],
-        "ask": [
-          {
-            "if": {
-              "all": [
-                {
-                  "flag": "wood_stacked"
-                },
-                {
-                  "notFlag": "wood_knock"
-                }
-              ]
-            },
-            "text": "You knock a piece of yours against a piece from the old stack. Yours thuds, like a boot. Theirs rings clean and hollow, like a bell. A year, the ring says. Maybe two. Not for you. For whoever's here next winter.",
-            "do": [
-              {
-                "set": [
-                  "wood_thud",
-                  "wood_knock"
-                ]
-              },
-              {
-                "evo": 2
-              },
-              {
-                "meter": {
-                  "spirit": 1
-                }
-              },
-              {
-                "ripple": {
-                  "text": "You split green wood for a winter you won't see.",
-                  "thread": "woodpile"
-                }
-              }
-            ],
-            "tag": "r14fair"
-          }
         ]
       },
       "tag": "chains_e",
       "_verbs_r8grip": [
         "stay"
-      ],
-      "_verbs_r14fair": [
-        "ask"
       ]
     },
     {
@@ -9017,6 +8868,14 @@
           }
         ],
         "use": [
+          {
+            "with": "fire_plough",
+            "if": {
+              "notFlag": "sunclock_done"
+            },
+            "text": "The drill is for fire. Her drawing wants something plainer: a straight stick standing up in the dirt, and later a round river stone.",
+            "tag": "r14fair"
+          },
           {
             "with": "warmstone",
             "text": "Not the white-veined one: it holds warmth, and the stone in her drawing is plain and round and gray, with blue wavy lines under it. A river stone. The river has plenty.",

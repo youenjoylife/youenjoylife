@@ -258,13 +258,10 @@ look_open = next(r for r in acts('land', 'sunclock_spot', 'look') if 'sunclock_o
 for verb in ('stay', 'listen'):
     K.rules('land', 'sunclock_spot', verb, untagged(look_open))
 tin = next(r for r in acts('cellar', 'sunclock_hollow', 'open') if r.get('do'))
-for verb in ('ask', 'stay', 'release', 'soften', 'listen'):
+for verb in ('release', 'soften'):
     K.rules('cellar', 'sunclock_hollow', verb, R(tin['text'], *copy.deepcopy(tin['do']), i=NF('sunclock_done')))
-# --- Green Wood closes by ear too: knock your stack with Listen or Ask
+# --- Green Wood: the act-five bell on your own stack counts as the knock (and r14_woodKnock below closes it earlier)
 knock = next(r for r in acts('land', 'wood_stack', 'use') if 'wood_knock' in str(r.get('do')))
-for hid in ('wood_stack', 'seasoned'):
-    for verb in ('listen', 'ask'):
-        K.rules('land', hid, verb, R(knock['text'], *copy.deepcopy(knock['do']), i=ALL(F('wood_stacked'), NF('wood_knock'))))
 for r in acts('land', 'wood_stack', 'listen'):
     if r.get('text', '').startswith('You knock a split you stacked green') and {"set": "wood_knock"} not in (r.get('do') or []):
         r.setdefault('do', []).append({"set": "wood_knock"})
@@ -334,7 +331,11 @@ K.hint('fire', "A ring of stones, dirt kicked over its ashes since the chinook."
 slots['arc_ring'] += [
     {"tag": T, "text": "Squash gone soft on the shelf, weeping onto the plank, because nobody cured them first.", "if": ALL(F('squash_soft'), NF('squash_rescued'))},
     {"tag": T, "text": "A kraut crock never weighted, gone gray to the rim in the cold.", "if": F('sk_krautOff')},
+    {"tag": T, "text": "Potatoes tipped into the bins with their skins still thin, and a week later the smell of it.", "if": F('r14_potMush')},
 ]
+for r in acts('cellar', 'bins', 'use'):
+    if r.get('with') == 'potatoes' and {"die": "potato_mush"} in (r.get('do') or []) and {"set": "r14_potMush"} not in r['do']:
+        r['do'].insert(0, {"set": "r14_potMush"})
 # --- harvests: the drying screen points to where each one really goes; the squash vines don't regrow
 for it, t in (('onions', "Not in the sun. Onions cure in shade where the air moves: the dark corner of the shed, two or three weeks, until the necks are dry."),
               ('squash', "Not on the screen. Squash cure hot: 80 to 85°F, under glass. The cold frame in the garden, lid down."),
@@ -354,5 +355,21 @@ K.rules('barn', 'r11_bramsick', 'use', R("The pail's for milk. Her water wants t
 # --- the fire circle is across the pond: say so on the path
 for e in K.room('land')['exits']:
     if e['to'] == 'fire': e['label'] = 'The fire circle, across the pond'
+
+# --- Green Wood: by Late Summer the stack says plainly how to finish (the knock itself stays yours to do)
+K.event({"id": "r14_woodKnock", "room": "land", "if": ALL(F('wood_stacked'), NF('wood_knock'), {"phase": "Late Summer"}, {"not": {"act": 5}}),
+         "text": "Your pale stack has had a season of wind through it. Wood tells you when it's ready, if you ask it the old way: a dry split from the gray stack, knocked against one of yours. Listen to the two of them.",
+         "do": [sset('r14_knockCue')]})
+
+# --- asking the lantern says what it wants before your hands answer
+K.rules('cellar', 'lantern', 'ask', *[dict(untagged(r), text="You ask the lantern what it wants. Fire, its cold cup says, carried down from somewhere that has some. " + r['text'])
+                                      for r in acts('cellar', 'lantern', 'ask') if r.get('tag') != T and r.get('do') and 'lanternLit' in str(r.get('if'))])
+# --- the hand drill at the sun clock is for fire, not for the drawing
+K.rules('land', 'sunclock_spot', 'use', R("The drill is for fire. Her drawing wants something plainer: a straight stick standing up in the dirt, and later a round river stone.", w='fire_plough', i=NF('sunclock_done')))
+
+# --- Jeda and Oli appear once at the edge of the light: staying wins over helped-on-their-way
+for x in slots['arc_people']:
+    if x.get('text', '').startswith('Jeda and Oli, dusty from the valley road') and x.get('if') == F('riverasHelped'):
+        x['if'] = ALL(F('riverasHelped'), NF('riverasStay'))
 
 K.save()

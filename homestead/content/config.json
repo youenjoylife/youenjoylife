@@ -10705,6 +10705,35 @@
       },
       "text": "Somewhere behind you, a bucket knocks once against wood. Later you'll find it: the rusty bucket, upside down on the gatepost where you first found it. Whoever had it brought it home. (It's waiting at the gate.)",
       "tag": "r14fair"
+    },
+    {
+      "id": "r14_woodKnock",
+      "room": "land",
+      "if": {
+        "all": [
+          {
+            "flag": "wood_stacked"
+          },
+          {
+            "notFlag": "wood_knock"
+          },
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "not": {
+              "act": 5
+            }
+          }
+        ]
+      },
+      "text": "Your pale stack has had a season of wind through it. Wood tells you when it's ready, if you ask it the old way: a dry split from the gray stack, knocked against one of yours. Listen to the two of them.",
+      "do": [
+        {
+          "set": "r14_knockCue"
+        }
+      ],
+      "tag": "r14fair"
     }
   ],
   "verbs": [
@@ -22878,6 +22907,13 @@
         "if": {
           "flag": "sk_krautOff"
         }
+      },
+      {
+        "tag": "r14fair",
+        "text": "Potatoes tipped into the bins with their skins still thin, and a week later the smell of it.",
+        "if": {
+          "flag": "r14_potMush"
+        }
       }
     ],
     "arc_ring_verbs": [
@@ -22914,7 +22950,14 @@
         "tag": "r12arc",
         "text": "Jeda and Oli, dusty from the valley road, waving the way people wave who got where they were going.",
         "if": {
-          "flag": "riverasHelped"
+          "all": [
+            {
+              "flag": "riverasHelped"
+            },
+            {
+              "notFlag": "riverasStay"
+            }
+          ]
         }
       },
       {

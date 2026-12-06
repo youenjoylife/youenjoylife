@@ -919,11 +919,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -976,11 +971,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1394,11 +1384,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1452,11 +1437,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1510,11 +1490,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1568,11 +1543,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1626,11 +1596,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1687,11 +1652,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1748,11 +1708,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -1809,11 +1764,6 @@
                     "==",
                     0
                   ]
-                },
-                {
-                  "not": {
-                    "flag": "hotPile"
-                  }
                 }
               ]
             },
@@ -3008,6 +2958,68 @@
             "if": {
               "all": [
                 {
+                  "all": [
+                    {
+                      "flag": "hotPile"
+                    },
+                    {
+                      "notFlag": "hotDone"
+                    },
+                    {
+                      "notFlag": "pileDry"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "lastTurn",
+                    8
+                  ]
+                }
+              ]
+            },
+            "text": "Rotten eggs, even from here: it's sat too long without a turn and gone anaerobic. Turn it now.",
+            "do": [
+              {
+                "set": "anaerobic"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hotPile"
+                    },
+                    {
+                      "notFlag": "hotDone"
+                    },
+                    {
+                      "notFlag": "pileDry"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "lastTurn",
+                    5
+                  ]
+                },
+                {
+                  "notFlag": "anaerobic"
+                }
+              ]
+            },
+            "text": "Still steaming, but the middle has slumped and the smell is turning sweetish-sour. It's been most of a week since the fork: it wants turning soon, every 5 to 7 days while it's hot.",
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "phase": "Late Summer"
                 },
                 {
@@ -3085,16 +3097,28 @@
             "if": {
               "all": [
                 {
-                  "act": 1
+                  "all": [
+                    {
+                      "act": 1
+                    },
+                    {
+                      "phase": "High Summer"
+                    },
+                    {
+                      "notFlag": "hotDone"
+                    },
+                    {
+                      "flag": "hotPile"
+                    }
+                  ]
                 },
                 {
-                  "phase": "High Summer"
-                },
-                {
-                  "notFlag": "hotDone"
-                },
-                {
-                  "flag": "hotPile"
+                  "not": {
+                    "elapsed": [
+                      "lastTurn",
+                      5
+                    ]
+                  }
                 }
               ]
             },
@@ -3140,6 +3164,84 @@
           }
         ],
         "use": [
+          {
+            "with": "thermometer",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hotPile"
+                    },
+                    {
+                      "notFlag": "hotDone"
+                    },
+                    {
+                      "notFlag": "pileDry"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "lastTurn",
+                    8
+                  ]
+                }
+              ]
+            },
+            "text": "The needle sags to 110°F and keeps falling, and the smell that comes up with the probe is rotten eggs. It's gone anaerobic from sitting. Turn it now.",
+            "do": [
+              {
+                "set": "anaerobic"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "thermometer",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "hotPile"
+                    },
+                    {
+                      "notFlag": "hotDone"
+                    },
+                    {
+                      "notFlag": "pileDry"
+                    }
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "lastTurn",
+                    5
+                  ]
+                },
+                {
+                  "elapsed": [
+                    "hotStart",
+                    1
+                  ]
+                },
+                {
+                  "notFlag": "anaerobic"
+                }
+              ]
+            },
+            "text": "Deep in the middle, 140°F and slipping. It's been five days or more since it was turned: due for the fork, while it's hot.",
+            "do": [
+              {
+                "skill": "compost_heat"
+              },
+              {
+                "set": "tempChecked"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "compost_bucket",
             "text": "This is finished compost. It's done its cooking. It goes on the beds, not back in the pile.",
@@ -4358,6 +4460,22 @@
                 ]
               }
             ]
+          },
+          {
+            "with": "*",
+            "if": {
+              "has": "bucket"
+            },
+            "text": "You set it down a moment and fill the bucket you carry: a heavy bucketful of fresh manure.",
+            "do": [
+              {
+                "swap": [
+                  "bucket",
+                  "manure_bucket"
+                ]
+              }
+            ],
+            "tag": "r15clear"
           },
           {
             "with": "*",

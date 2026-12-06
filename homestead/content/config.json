@@ -1748,10 +1748,17 @@
       "if": {
         "all": [
           {
-            "flag": "riverasHelped"
+            "all": [
+              {
+                "flag": "riverasHelped"
+              },
+              {
+                "phase": "Early Fall"
+              }
+            ]
           },
           {
-            "phase": "Early Fall"
+            "notFlag": "riverasStay"
           }
         ]
       },
@@ -5030,6 +5037,20 @@
           "rules": [
             {
               "if": {
+                "flag": "st_squash"
+              },
+              "do": [
+                {
+                  "inc": "sk_stores"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
                 "flag": "st_potatoes"
               },
               "do": [
@@ -5225,10 +5246,17 @@
             },
             {
               "if": {
-                "count": [
-                  "sk_stores",
-                  ">=",
-                  4
+                "any": [
+                  {
+                    "count": [
+                      "sk_stores",
+                      ">=",
+                      4
+                    ]
+                  },
+                  {
+                    "flag": "harvestHome"
+                  }
                 ]
               },
               "do": [
@@ -7950,7 +7978,7 @@
           }
         ]
       },
-      "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're ready for the beds.",
+      "text": "On the hardening table, the tomatoes have gone dark-leaved and stocky. They've learned wind and sun. They're hardened. Ready for the beds as soon as the nights stop freezing: up here, not until the season turns. (Soil at dawn tells you; the thermometer knows.)",
       "tag": "r8bugs"
     },
     {
@@ -8097,6 +8125,9 @@
             "text": "A chinook carried sparks into the woodpile while you were away from the fire.",
             "thread": "fire"
           }
+        },
+        {
+          "set": "r15_pileBurned"
         }
       ],
       "tag": "r9depth"
@@ -8253,10 +8284,28 @@
             "notFlag": "r13_bait"
           },
           {
-            "stepsSince": [
-              "r9_swarmAt",
-              ">=",
-              14
+            "any": [
+              {
+                "all": [
+                  {
+                    "notHas": "hive_box"
+                  },
+                  {
+                    "stepsSince": [
+                      "r9_swarmAt",
+                      ">=",
+                      14
+                    ]
+                  }
+                ]
+              },
+              {
+                "stepsSince": [
+                  "r9_swarmAt",
+                  ">=",
+                  30
+                ]
+              }
             ]
           }
         ]
@@ -8837,7 +8886,7 @@
           }
         ]
       },
-      "text": "From the orchard, the hum climbs a note, then another. Scouts are coming back to the beard all at once. They've nearly chosen.",
+      "text": "From the orchard, the hum climbs a note, then another. Scouts are coming back to the beard all at once. They've nearly chosen. If it's going to be your hive, it had better be soon: an empty box, carried to the low limb.",
       "do": [
         {
           "set": "r10_swarmWarned"
@@ -9121,7 +9170,7 @@
           }
         ]
       },
-      "text": "Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea. Her water bucket still wears its skin of chaff; fresh water and somebody sitting nearby might have brought her round sooner.",
+      "text": "Some things won't be hurried. On the third day she eats on her own, and looks at you as if it was her idea. Goats come round faster with clean water and somebody sitting nearby; she came round anyway, in her own time.",
       "do": [
         {
           "set": "r11_sickDone"
@@ -9725,6 +9774,9 @@
                   },
                   {
                     "flag": "squashIn"
+                  },
+                  {
+                    "flag": "r15_firstPick"
                   }
                 ]
               },
@@ -11423,7 +11475,7 @@
           }
         ]
       },
-      "text": "You set the last of it down and straighten up, and the cellar is full. Not full of things: full of the summer, put by. {when st_potatoes}Potatoes in the dark bins. {/when}{when st_onions}Onions hanging in their braids. {/when}{when st_squash}Squash along the top shelf, not touching. {/when}{when st_apples}Apples one layer deep, away from the potatoes. {/when}The smell comes up around you: earth, sweet skins, cold stone. On the post by the steps there are pencil marks you never noticed, a tally for every fall, years of them, in three hands. The newest mark is in a fourth hand. It's yours. You don't remember making it. Overhead, through the open trapdoor, the geese are going over, calling, the way they must have every year somebody stood down here and counted.",
+      "text": "You set the last of it down and straighten up, and the cellar is full. Not full of things: full of the summer, put by. {when st_potatoes}Potatoes in the dark bins. {/when}{when st_onions}Onions hanging in their braids. {/when}{when st_squash}Squash along the top shelf, not touching. {/when}{when st_apples}Apples one layer deep, not touching. {/when}{when st_apples,st_potatoes}The apples well away from the potatoes. {/when}The smell comes up around you: earth, sweet skins, cold stone. On the post by the steps there are pencil marks you never noticed, a tally for every fall, years of them, in three hands. The newest mark is in a fourth hand. It's yours. You don't remember making it. Overhead, through the open trapdoor, the geese are going over, calling, the way they must have every year somebody stood down here and counted.",
       "do": [
         {
           "set": "harvestHome"
@@ -12235,7 +12287,7 @@
           "why": "The trapdoor was Amiya's favorite door in the house. She said it was the only one that opened down.",
           "where": "kitchen",
           "stall": [
-            "Bigu sits on the rug over the cellar trapdoor and won't move, the way cats sit on the one thing you need."
+            "Back in the kitchen, Bigu sits on the rug over the cellar trapdoor and won't move, the way cats sit on the one thing you need."
           ]
         },
         {
@@ -12435,7 +12487,7 @@
           "where": "fire",
           "stall": [
             "At dusk, from the fire circle, a crackle, though nobody's there. When you look, only the ring, and the long dark coming.",
-            "Bigu sits by the cold ring at sundown with her paws tucked under, facing the dark, as if she's saving you a place."
+            "Out at the fire circle, Bigu sits by the cold ring at sundown with her paws tucked under, facing the dark, as if she's saving you a place."
           ]
         },
         {
@@ -12472,7 +12524,7 @@
           "where": "kitchen",
           "stall": [
             "A cold draft finds you in the kitchen, sliding down the stovepipe in the night. The first real cold isn't far.",
-            "Bigu sits in front of the cookstove and stares at it, the way she stares at a door she wants opened."
+            "Back in the kitchen, Bigu sits in front of the cookstove and stares at it, the way she stares at a door she wants opened."
           ],
           "lead": true
         },
@@ -13438,10 +13490,17 @@
       "done": {
         "all": [
           {
-            "flag": "st_cheese"
+            "flag": "st_kraut"
           },
           {
-            "flag": "st_kraut"
+            "any": [
+              {
+                "notFlag": "yearTwo"
+              },
+              {
+                "flag": "st_cheese"
+              }
+            ]
           }
         ]
       },
@@ -13459,7 +13518,10 @@
           "done": {
             "flag": "st_cheese"
           },
-          "nudge": "\"The dairy has a press.\""
+          "nudge": "\"The dairy has a press.\"",
+          "show": {
+            "flag": "yearTwo"
+          }
         },
         {
           "t": "Ferment kraut with nothing but salt",
@@ -13480,7 +13542,10 @@
               }
             ]
           },
-          "nudge": "\"Scraps, water, a crock, time.\""
+          "nudge": "\"Scraps, water, a crock, time.\"",
+          "show": {
+            "flag": "yearTwo"
+          }
         },
         {
           "t": "Ferment a crock of chiles",
@@ -13494,7 +13559,10 @@
               }
             ]
           },
-          "nudge": "\"Chiles in brine.\""
+          "nudge": "\"Chiles in brine.\"",
+          "show": {
+            "flag": "yearTwo"
+          }
         }
       ],
       "show": {
@@ -21115,9 +21183,10 @@
     "elapsed": "a few more days",
     "noticedFine": "you, sitting on the worn floor under the hill",
     "harvestHome": "the harvest in and put by (or the rest let go)",
-    "loopClosed": "the farm's loop closing",
+    "loopClosed": "the farm's loop (next: {slot:r15_loopNext})",
     "nightVigil": "a night sat up with the fire",
-    "goatAsked": "Juniper, asked rather than made"
+    "goatAsked": "Juniper, asked rather than made",
+    "orDays": "or just a few more days: the season turns without it"
   },
   "grip": [
     {
@@ -21125,7 +21194,7 @@
       "heir": "ask",
       "ghostText": "TAKE goes faint on your list. You let something go, and it came anyway. Somewhere, in his hand: \"let go of any lessons, do not hold onto them once they have served their purpose.\"",
       "goneText": "TAKE crumbles off your list, letter by letter.",
-      "heirText": "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now: to gather something, a harvest, an egg, a thing on a shelf, Ask it.)",
+      "heirText": "From now on you Ask. Things answer in their own time, and not always yes. (Ask carries Take now: to gather something, a harvest, an egg, a thing on a shelf, Ask it. To set something down, Release it: it waits in a pile where you are.)",
       "earn": [
         1,
         2
@@ -22364,6 +22433,42 @@
   ],
   "spoil": [
     {
+      "tag": "r15clear",
+      "item": "milk",
+      "if": {
+        "all": [
+          {
+            "elapsed": [
+              "milkedAt",
+              1
+            ]
+          },
+          {
+            "not": {
+              "elapsed": [
+                "milkedAt",
+                2
+              ]
+            }
+          },
+          {
+            "not": {
+              "notElapsed": [
+                "r15_milkWarnAt",
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">The milk in your pail is still warm from the goat, and it's been most of a day. It wants the cold soon: the stone cooler in the dairy, today, or it turns.</span>",
+      "do": [
+        {
+          "mark": "r15_milkWarnAt"
+        }
+      ]
+    },
+    {
       "item": "milk",
       "if": {
         "elapsed": [
@@ -22868,26 +22973,66 @@
         "if": {
           "all": [
             {
-              "flag": "sk_gardenGood"
+              "all": [
+                {
+                  "flag": "sk_gardenGood"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "flag": "sk_cellarGood"
+                      },
+                      {
+                        "flag": "sk_woodGood"
+                      },
+                      {
+                        "flag": "sk_pileGood"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
-              "not": {
-                "any": [
-                  {
-                    "flag": "sk_cellarGood"
-                  },
-                  {
-                    "flag": "sk_woodGood"
-                  },
-                  {
-                    "flag": "sk_pileGood"
-                  }
-                ]
-              }
+              "flag": "r15_strawed"
             }
           ]
         },
         "text": "Garlic asleep under straw, in beds you fed before you planted them."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "all": [
+                {
+                  "flag": "sk_gardenGood"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "flag": "sk_cellarGood"
+                      },
+                      {
+                        "flag": "sk_woodGood"
+                      },
+                      {
+                        "flag": "sk_pileGood"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "notFlag": "r15_strawed"
+            }
+          ]
+        },
+        "text": "Garlic asleep in the cold ground, in beds you fed before you planted them."
       },
       {
         "tag": "r12stakes",
@@ -23385,26 +23530,66 @@
         "if": {
           "all": [
             {
-              "flag": "sk_gardenGood"
+              "all": [
+                {
+                  "flag": "sk_gardenGood"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "flag": "sk_cellarGood"
+                      },
+                      {
+                        "flag": "sk_woodGood"
+                      },
+                      {
+                        "flag": "sk_pileGood"
+                      }
+                    ]
+                  }
+                }
+              ]
             },
             {
-              "not": {
-                "any": [
-                  {
-                    "flag": "sk_cellarGood"
-                  },
-                  {
-                    "flag": "sk_woodGood"
-                  },
-                  {
-                    "flag": "sk_pileGood"
-                  }
-                ]
-              }
+              "flag": "r15_strawed"
             }
           ]
         },
         "text": "Garlic asleep under straw, in beds you fed before you planted them."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "all": [
+                {
+                  "flag": "sk_gardenGood"
+                },
+                {
+                  "not": {
+                    "any": [
+                      {
+                        "flag": "sk_cellarGood"
+                      },
+                      {
+                        "flag": "sk_woodGood"
+                      },
+                      {
+                        "flag": "sk_pileGood"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "notFlag": "r15_strawed"
+            }
+          ]
+        },
+        "text": "Garlic asleep in the cold ground, in beds you fed before you planted them."
       },
       {
         "tag": "r12stakes",
@@ -23977,12 +24162,12 @@
         "tag": "r14fair",
         "text": "A warm wind, a line of sparks, and half a woodpile going up while you were somewhere else.",
         "if": {
-          "all": [
+          "any": [
             {
-              "flag": "r9_fireOut"
+              "flag": "r15_pileBurned"
             },
             {
-              "notFlag": "ringKilled"
+              "flag": "sk_woodBurned"
             }
           ]
         }
@@ -24326,6 +24511,379 @@
         "if": {
           "flag": "riverasStay"
         }
+      }
+    ],
+    "r15_loopNext": [
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "not": {
+                "skill": "milking"
+              }
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "milk from the goats (GOAT)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "skill": "milking"
+            },
+            {
+              "not": {
+                "flag": "bedsAmended"
+              }
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "finished compost spread on the garden beds (PILE to GARDEN)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "skill": "milking"
+            },
+            {
+              "flag": "bedsAmended"
+            },
+            {
+              "not": {
+                "any": [
+                  {
+                    "flag": "tomatoesPicked"
+                  },
+                  {
+                    "flag": "dugPotatoes"
+                  },
+                  {
+                    "flag": "gotCabbage"
+                  },
+                  {
+                    "flag": "squashIn"
+                  },
+                  {
+                    "flag": "r15_firstPick"
+                  }
+                ]
+              }
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "something picked from the beds for the kitchen (GARDEN to KITCHEN)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "skill": "milking"
+            },
+            {
+              "flag": "bedsAmended"
+            },
+            {
+              "any": [
+                {
+                  "flag": "tomatoesPicked"
+                },
+                {
+                  "flag": "dugPotatoes"
+                },
+                {
+                  "flag": "gotCabbage"
+                },
+                {
+                  "flag": "squashIn"
+                },
+                {
+                  "flag": "r15_firstPick"
+                }
+              ]
+            },
+            {
+              "not": {
+                "flag": "pigsFed"
+              }
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "scraps, whey or windfalls in the pigs' trough (KITCHEN to PIGS)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "skill": "milking"
+            },
+            {
+              "flag": "bedsAmended"
+            },
+            {
+              "any": [
+                {
+                  "flag": "tomatoesPicked"
+                },
+                {
+                  "flag": "dugPotatoes"
+                },
+                {
+                  "flag": "gotCabbage"
+                },
+                {
+                  "flag": "squashIn"
+                },
+                {
+                  "flag": "r15_firstPick"
+                }
+              ]
+            },
+            {
+              "flag": "pigsFed"
+            },
+            {
+              "not": {
+                "flag": "pigManureIn"
+              }
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "a bucket of the pigs' bedding on the compost (PIGS to PILE)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "all": [
+                {
+                  "skill": "milking"
+                },
+                {
+                  "flag": "bedsAmended"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "tomatoesPicked"
+                    },
+                    {
+                      "flag": "dugPotatoes"
+                    },
+                    {
+                      "flag": "gotCabbage"
+                    },
+                    {
+                      "flag": "squashIn"
+                    },
+                    {
+                      "flag": "r15_firstPick"
+                    }
+                  ]
+                },
+                {
+                  "flag": "pigsFed"
+                },
+                {
+                  "flag": "pigManureIn"
+                }
+              ]
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "an afternoon in the compost yard, watching it all go round (Listen, then Stay, by the last forkful)"
+      }
+    ],
+    "r15_chalk": [
+      {
+        "tag": "r15clear",
+        "if": {
+          "skill": "milking"
+        },
+        "text": "GOAT: bright."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "not": {
+            "skill": "milking"
+          }
+        },
+        "text": "GOAT: faint."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "flag": "bedsAmended"
+        },
+        "text": "PILE to GARDEN: bright."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "not": {
+            "flag": "bedsAmended"
+          }
+        },
+        "text": "PILE to GARDEN: faint."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "any": [
+            {
+              "flag": "tomatoesPicked"
+            },
+            {
+              "flag": "dugPotatoes"
+            },
+            {
+              "flag": "gotCabbage"
+            },
+            {
+              "flag": "squashIn"
+            },
+            {
+              "flag": "r15_firstPick"
+            }
+          ]
+        },
+        "text": "GARDEN to KITCHEN: bright."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "not": {
+            "any": [
+              {
+                "flag": "tomatoesPicked"
+              },
+              {
+                "flag": "dugPotatoes"
+              },
+              {
+                "flag": "gotCabbage"
+              },
+              {
+                "flag": "squashIn"
+              },
+              {
+                "flag": "r15_firstPick"
+              }
+            ]
+          }
+        },
+        "text": "GARDEN to KITCHEN: faint."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "flag": "pigsFed"
+        },
+        "text": "KITCHEN to PIGS: bright."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "not": {
+            "flag": "pigsFed"
+          }
+        },
+        "text": "KITCHEN to PIGS: faint."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "flag": "pigManureIn"
+        },
+        "text": "PIGS to PILE: bright."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "not": {
+            "flag": "pigManureIn"
+          }
+        },
+        "text": "PIGS to PILE: faint."
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "all": [
+            {
+              "all": [
+                {
+                  "skill": "milking"
+                },
+                {
+                  "flag": "bedsAmended"
+                },
+                {
+                  "any": [
+                    {
+                      "flag": "tomatoesPicked"
+                    },
+                    {
+                      "flag": "dugPotatoes"
+                    },
+                    {
+                      "flag": "gotCabbage"
+                    },
+                    {
+                      "flag": "squashIn"
+                    },
+                    {
+                      "flag": "r15_firstPick"
+                    }
+                  ]
+                },
+                {
+                  "flag": "pigsFed"
+                },
+                {
+                  "flag": "pigManureIn"
+                }
+              ]
+            },
+            {
+              "notFlag": "loopClosed"
+            }
+          ]
+        },
+        "text": "Every arrow is bright now. In the middle of the circle, in smaller chalk: GO AND WATCH IT TURN. (The compost yard.)"
+      },
+      {
+        "tag": "r15clear",
+        "if": {
+          "flag": "loopClosed"
+        },
+        "text": "The whole circle is bright, and the middle is rubbed to a smudge, as if a thumb went round it once."
       }
     ]
   },

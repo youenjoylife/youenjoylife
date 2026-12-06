@@ -432,7 +432,7 @@
     },
     "hardened": {
       "name": "Hardened Tomatoes",
-      "look": "Sturdy, dark-leaved, used to wind. Ready for the beds after frost.",
+      "look": "Sturdy, dark-leaved, used to wind. Ready for the beds once the frosts are done: not before Early Summer, up here.",
       "glyph": {
         "shape": "seedling",
         "color": "#3f7a2a",
@@ -2982,7 +2982,35 @@
         "shape": "water",
         "color": "#f8eed8"
       },
-      "tag": "chains_b"
+      "tag": "chains_b",
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "yearTwo"
+            },
+            "text": "Milk brought up slowly in the kettle's water, to 88 to 90°F. Warm as the inside of a goat, a little less. There's no cheese press on the place this year; warm milk is for drinking, or for the pigs.",
+            "tag": "r15clear"
+          }
+        ],
+        "eat": [
+          {
+            "text": "You drink it warm, standing up, the way you'd drink it from the pail. It tastes of the hill.",
+            "do": [
+              {
+                "take": "cheese_milk"
+              },
+              {
+                "meter": {
+                  "food": 1,
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r15clear"
+          }
+        ]
+      }
     },
     "kraut_jar": {
       "name": "Jar of Water",

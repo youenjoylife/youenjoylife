@@ -1082,6 +1082,30 @@
         ],
         "use": [
           {
+            "with": "apples",
+            "if": {
+              "notFlag": "st_apples"
+            },
+            "text": "Not in with the potatoes: they gas each other. You set the apples in the far bin by the steps, one layer deep, not touching. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
             "with": "cured_potatoes",
             "text": "The cured potatoes go into the dark bins. They'll keep the winter.",
             "do": [
@@ -1201,6 +1225,30 @@
           }
         ],
         "use": [
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "st_apples"
+            },
+            "text": "Apples on the shelves, one layer deep, not touching. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "dried_berries",
             "text": "Dried berries, jarred and shelved. Summer, saved.",
@@ -1496,6 +1544,30 @@
       "actions": {
         "look": "Iron hooks for onion braids, cured meat, herbs.",
         "use": [
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "st_apples"
+            },
+            "text": "You hang the apples from the beam hooks in a net bag, one layer to a bag, away from everything. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "meat",
             "text": "You rub the venison with salt from the sack on the shelf, by its weight, the way the cure page has it, and hang it from the beam hooks, clear of the floor, where the cellar air moves around it. Meat for the cold months.",
@@ -2498,6 +2570,30 @@
         ],
         "use": [
           {
+            "with": "apples",
+            "if": {
+              "notFlag": "st_potatoes"
+            },
+            "text": "Apples one layer deep, not touching. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
             "with": "dried_apples",
             "text": "Dried apple rings in a crock with a cloth tied over. Summer, saved.",
             "do": [
@@ -2803,6 +2899,30 @@
           }
         ],
         "use": [
+          {
+            "with": "apples",
+            "if": {
+              "notFlag": "st_apples"
+            },
+            "text": "Not in the jars: apples keep whole. You clear the shelf beside them and lay the apples out one layer deep, not touching. Keepers.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "set": "st_apples"
+              },
+              {
+                "meter": {
+                  "food": 1
+                }
+              },
+              {
+                "skill": "orchard"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "cl_rushlight",
             "if": {

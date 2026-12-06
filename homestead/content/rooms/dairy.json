@@ -1,7 +1,7 @@
 {
   "id": "dairy",
   "name": "Dairy Room",
-  "first": "A cool stone room. Spring water runs cold through a stone trough all year. A churn, a cheese press, crocks. Whey and wet stone.",
+  "first": "A cool stone room. Spring water runs cold through a stone trough all year. A churn, crocks, and a bare place on the flagstones where something heavy used to stand. Whey and wet stone.",
   "desc": [
     {
       "text": "The cooler, the churn, the press and the crocks."
@@ -672,6 +672,43 @@
           }
         ],
         "use": [
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "milkChilling"
+                },
+                {
+                  "not": {
+                    "elapsed": [
+                      "milkedAt",
+                      2
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "The cooler's trough is long enough for two. You strain the new milk into a second crock and set it in the running cold beside the first. Chilled within the hour.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "set": "milkChilling"
+              },
+              {
+                "mark": "chillStart"
+              },
+              {
+                "skill": "milking"
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "bucket",
             "text": "The cooler's water runs through from the spring and out under the wall, cold as it comes. It's busy chilling. Fill a bucket at the spring itself.",

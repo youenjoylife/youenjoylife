@@ -3275,6 +3275,40 @@
         ],
         "take": [
           {
+            "text": "You stand another round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside. Quarters again, sticky and heavy: the last ones went somewhere, but there's plenty of green wood.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": "wood_seen"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "wood_split"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                },
+                {
+                  "lost": "wood_quarters"
+                },
+                {
+                  "notFlag": "r11_woodOnOld"
+                }
+              ]
+            },
+            "tag": "r15clear"
+          },
+          {
             "if": {
               "has": "wet_wood"
             },
@@ -3290,6 +3324,40 @@
           }
         ],
         "make": [
+          {
+            "text": "You stand another round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside. Quarters again, sticky and heavy: the last ones went somewhere, but there's plenty of green wood.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": "wood_seen"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "wood_split"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                },
+                {
+                  "lost": "wood_quarters"
+                },
+                {
+                  "notFlag": "r11_woodOnOld"
+                }
+              ]
+            },
+            "tag": "r15clear"
+          },
           {
             "if": {
               "flag": "wood_split"
@@ -3324,6 +3392,78 @@
             ],
             "tag": "chains_e"
           }
+        ],
+        "ask": [
+          {
+            "text": "You stand another round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside. Quarters again, sticky and heavy: the last ones went somewhere, but there's plenty of green wood.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": "wood_seen"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "wood_split"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                },
+                {
+                  "lost": "wood_quarters"
+                },
+                {
+                  "notFlag": "r11_woodOnOld"
+                }
+              ]
+            },
+            "tag": "r15clear"
+          }
+        ],
+        "use": [
+          {
+            "text": "You stand another round on the chopping block and bring the old maul down. It splits with a wet crack, pale inside. Quarters again, sticky and heavy: the last ones went somewhere, but there's plenty of green wood.",
+            "do": [
+              {
+                "take": "wet_wood"
+              },
+              {
+                "give": "wood_quarters"
+              },
+              {
+                "set": "wood_seen"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "if": {
+              "all": [
+                {
+                  "flag": "wood_split"
+                },
+                {
+                  "notFlag": "wood_stacked"
+                },
+                {
+                  "lost": "wood_quarters"
+                },
+                {
+                  "notFlag": "r11_woodOnOld"
+                }
+              ]
+            },
+            "tag": "r15clear"
+          }
         ]
       },
       "art": [
@@ -3357,6 +3497,10 @@
       ],
       "_verbs_chains_e": [
         "make"
+      ],
+      "_verbs_r15clear": [
+        "ask",
+        "use"
       ]
     },
     {
@@ -11023,6 +11167,14 @@
         ],
         "use": [
           {
+            "with": "wet_wood",
+            "if": {
+              "notFlag": "wood_stacked"
+            },
+            "text": "Whole rounds dry slowly, from the ends only. Split them first: the maul, on the rounds by the chopping block. Then the quarters go on the rails.",
+            "tag": "r15clear"
+          },
+          {
             "with": "wood_quarters",
             "text": "You lay your split pine on the empty rails beside the old stack, bark up, cut ends to the wind, a row off the ground in the sun.",
             "do": [
@@ -11711,6 +11863,2200 @@
           }
         ],
         "use": [
+          {
+            "with": "bread",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "bread"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "beans",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "beans"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "eggs",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "eggs"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "cheese"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "soft_cheese",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "soft_cheese"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "butter",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "butter"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "swap": [
+                  "milk",
+                  "pail"
+                ]
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" Oli drinks it warm from the pail and hands the pail back, licking his lip.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "cold_milk",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "cold_milk"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "potatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "potatoes"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "squash",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "squash"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "tomatoes",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "tomatoes"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "apples"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "dried_apples",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "dried_apples"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "berries"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "dried_berries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "dried_berries"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "plums",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "plums"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "chokecherries",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "chokecherries"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "greens",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "greens"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "honey",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "honey"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "backstrap",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "backstrap"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "trout",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" Oli is looking past you at the goats.",
+            "do": [
+              {
+                "take": "trout"
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "water_bucket",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" \" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. Oli is looking past you at the goats.",
+            "do": [
+              {
+                "swap": [
+                  "water_bucket",
+                  "bucket"
+                ]
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. \"You'll want that.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "with": "spring_water",
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You hand it over the gate. Jeda holds it in both hands a moment. \"Thank you.\" \" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. Oli is looking past you at the goats.",
+            "do": [
+              {
+                "swap": [
+                  "spring_water",
+                  "bucket"
+                ]
+              },
+              {
+                "choice": {
+                  "prompt": "And then? What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Take it for the road. I'll draw you a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "text": "You hand it over the gate, and then go and fill the rest of their pack: beans, a loaf, a map to the valley farms. Jeda squeezes your hand. \"We'll remember this place.\" She drinks, and Oli drinks, and she hands the rusty bucket back over the gate. \"You'll want that.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "with": "*",
             "if": {
@@ -12697,6 +15043,246 @@
               ]
             },
             "text": "\"Water,\" Jeda says again. \"Directions. Maybe work.\" She doesn't say the rest. Oli does: \"Can I see the goats?\" Three things you could do, and none of them is asking.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Jeda and Oli at the gate path, waiting on your answer. What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Here's food for the road, and a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You go in and fill their pack from the shelves: beans, a loaf, dried berries, and you draw a map to the valley farms on the back of a seed packet. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"I'm sorry. We can't feed anyone else this year.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You close the gate between you, gently, the way you'd close it on anyone. \"I'm sorry. We can't feed anyone else this year.\" Jeda nods like she expected it. Oli looks back at the goats once. The quiet afterward is a different kind of quiet.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasTurned",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "spirit": -2
+                              }
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet. Let them wait a moment.)",
+                      "then": [
+                        {
+                          "text": "You don't answer yet. Jeda nods, as if she expected that, and waits. Oli is already halfway through the rails toward the goats."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "\"The valley farms had no room,\" Jeda says. \"I'm not asking twice.\"",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Jeda and Oli at the gate path, waiting on your answer. What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jedaBack"
+                              },
+                              {
+                                "notFlag": "r11_jedaBackDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate and leave it open. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "companion": "Jeda"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            },
+                            {
+                              "set": "r11_jedaBackDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"I'm sorry. We can't feed anyone else this year.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jedaBack"
+                              },
+                              {
+                                "notFlag": "r11_jedaBackDone"
+                              }
+                            ]
+                          },
+                          "text": "You fill their pack again and hand it over the gate, and close it. \"I'm sorry. We can't keep anyone this year.\" Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
+                          "do": [
+                            {
+                              "meter": {
+                                "spirit": -2
+                              }
+                            },
+                            {
+                              "set": "r11_jedaBackDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet. Let them wait a moment.)",
+                      "then": [
+                        {
+                          "text": "You don't answer yet. Jeda nods, as if she expected that, and waits. Oli is already halfway through the rails toward the goats."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "\"Water,\" Jeda says again. \"Directions. Maybe work.\" She doesn't say the rest. Oli does: \"Can I see the goats?\" Three things you could do, and none of them is asking.",
             "tag": "r11menus"
           },
           {
@@ -12715,6 +15301,246 @@
           }
         ],
         "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jeda"
+                },
+                {
+                  "notFlag": "riverasDone"
+                }
+              ]
+            },
+            "text": "You say hello. Jeda says hello. Oli says, \"Do the goats have names?\"",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Jeda and Oli at the gate path, waiting on your answer. What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate the rest of the way and stand back from it. \"There's work here and there's room. Stay.\" Jeda's face does something complicated, then settles. Four at the long table that night; Bigu chooses Oli's lap. Two more hands. Two more mouths.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "riverasDone",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 3
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "companion": "Jeda"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Here's food for the road, and a map to the valley farms.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You go in and fill their pack from the shelves: beans, a loaf, dried berries, and you draw a map to the valley farms on the back of a seed packet. Jeda squeezes your hand. \"We'll remember this place.\"",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasHelped",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "food": -1,
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "skill": "hospitality"
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"I'm sorry. We can't feed anyone else this year.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jeda"
+                              },
+                              {
+                                "notFlag": "riverasDone"
+                              }
+                            ]
+                          },
+                          "text": "You close the gate between you, gently, the way you'd close it on anyone. \"I'm sorry. We can't feed anyone else this year.\" Jeda nods like she expected it. Oli looks back at the goats once. The quiet afterward is a different kind of quiet.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasTurned",
+                                "riverasDone"
+                              ]
+                            },
+                            {
+                              "meter": {
+                                "spirit": -2
+                              }
+                            },
+                            {
+                              "mark": "r11_jedaLeft"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet. Let them wait a moment.)",
+                      "then": [
+                        {
+                          "text": "You don't answer yet. Jeda nods, as if she expected that, and waits. Oli is already halfway through the rails toward the goats."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_jedaBack"
+                },
+                {
+                  "notFlag": "r11_jedaBackDone"
+                }
+              ]
+            },
+            "text": "\"The valley farms had no room,\" Jeda says. \"I'm not asking twice.\"",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "Jeda and Oli at the gate path, waiting on your answer. What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay. There's work here, and room.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jedaBack"
+                              },
+                              {
+                                "notFlag": "r11_jedaBackDone"
+                              }
+                            ]
+                          },
+                          "text": "You open the gate and leave it open. \"Stay. There's room now.\" Oli is in the barn before the sentence ends. Jeda stands at the gate a long moment, then comes in and closes it behind her.",
+                          "do": [
+                            {
+                              "set": [
+                                "riverasStay",
+                                "helpers"
+                              ]
+                            },
+                            {
+                              "companion": "Jeda"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 2
+                              }
+                            },
+                            {
+                              "set": "r11_jedaBackDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"I'm sorry. We can't feed anyone else this year.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_jedaBack"
+                              },
+                              {
+                                "notFlag": "r11_jedaBackDone"
+                              }
+                            ]
+                          },
+                          "text": "You fill their pack again and hand it over the gate, and close it. \"I'm sorry. We can't keep anyone this year.\" Jeda takes the pack. \"You did this once already,\" she says. This time she doesn't look back.",
+                          "do": [
+                            {
+                              "meter": {
+                                "spirit": -2
+                              }
+                            },
+                            {
+                              "set": "r11_jedaBackDone"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet. Let them wait a moment.)",
+                      "then": [
+                        {
+                          "text": "You don't answer yet. Jeda nods, as if she expected that, and waits. Oli is already halfway through the rails toward the goats."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "if": {
               "any": [
@@ -13111,6 +15937,95 @@
               ]
             },
             "text": "\"Nice place,\" he says. \"Somebody built it right.\" He looks at the gate latch, and not at you. Waiting.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay as long as you like.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_wendall"
+                              },
+                              {
+                                "notFlag": "wendallHere"
+                              }
+                            ]
+                          },
+                          "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+                          "do": [
+                            {
+                              "set": "wendallHere"
+                            },
+                            {
+                              "companion": "Wendall"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"One night. Then we'll see.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_wendall"
+                              },
+                              {
+                                "notFlag": "wendallHere"
+                              }
+                            ]
+                          },
+                          "text": "You keep the gate where it is, half shut. \"One night. Then we'll see.\" One night becomes a week. By the end of it, nobody remembers there was a question.",
+                          "do": [
+                            {
+                              "set": "wendallHere"
+                            },
+                            {
+                              "companion": "Wendall"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet.)",
+                      "then": [
+                        {
+                          "text": "Nothing yet. They wait, easy about it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "\"Nice place,\" he says. \"Somebody built it right.\" He looks at the gate latch, and not at you. Waiting.",
             "tag": "r11menus"
           }
         ],
@@ -13131,6 +16046,95 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_wendall"
+                },
+                {
+                  "notFlag": "wendallHere"
+                }
+              ]
+            },
+            "text": "You stay where you are. So does he. It could go on all day. It's your gate.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay as long as you like.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_wendall"
+                              },
+                              {
+                                "notFlag": "wendallHere"
+                              }
+                            ]
+                          },
+                          "text": "You lift the latch and swing the gate wide. \"Stay as long as you like.\" He parks by the woodpile. By evening there's a stack of split kindling that wasn't there this morning.",
+                          "do": [
+                            {
+                              "set": "wendallHere"
+                            },
+                            {
+                              "companion": "Wendall"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"One night. Then we'll see.\"",
+                      "then": [
+                        {
+                          "if": {
+                            "all": [
+                              {
+                                "flag": "r11_wendall"
+                              },
+                              {
+                                "notFlag": "wendallHere"
+                              }
+                            ]
+                          },
+                          "text": "You keep the gate where it is, half shut. \"One night. Then we'll see.\" One night becomes a week. By the end of it, nobody remembers there was a question.",
+                          "do": [
+                            {
+                              "set": "wendallHere"
+                            },
+                            {
+                              "companion": "Wendall"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet.)",
+                      "then": [
+                        {
+                          "text": "Nothing yet. They wait, easy about it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "if": {
               "all": [
@@ -14319,6 +17323,79 @@
         ],
         "speak": [
           {
+            "text": "\"Nice ditch,\" Berry says. \"Somebody dug it right.\" They hum another bar. They're waiting for you to say something that matters.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay.\"",
+                      "then": [
+                        {
+                          "text": "\"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+                          "do": [
+                            {
+                              "set": "berryHere"
+                            },
+                            {
+                              "companion": "Berry"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "Berry came up the ditch humming, and you said stay.",
+                                "thread": "berry"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Not this year.\"",
+                      "then": [
+                        {
+                          "text": "\"Not this year,\" you say. Berry nods as if they'd guessed, and presses a twist of bean seed into your hand anyway. \"For the beds,\" they say, and go on down the ditch, humming. You watch them to the willows.",
+                          "do": [
+                            {
+                              "set": "r13_berryOn"
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "Berry came up the ditch humming, and you sent them on with thanks.",
+                                "thread": "berry"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet.)",
+                      "then": [
+                        {
+                          "text": "Nothing yet. They wait, easy about it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
+          {
             "text": "\"Nice ditch,\" Berry says. \"Somebody dug it right.\" They hum another bar. They're waiting for you to say something that matters."
           }
         ],
@@ -14328,6 +17405,79 @@
           }
         ],
         "stay": [
+          {
+            "text": "You sit on the ditchbank too, a little way off. Berry hums. The water goes by. Nobody has decided anything yet, and it's yours to decide.",
+            "do": [
+              {
+                "choice": {
+                  "prompt": "What do you tell them?",
+                  "always": true,
+                  "options": [
+                    {
+                      "text": "\"Stay.\"",
+                      "then": [
+                        {
+                          "text": "\"Stay,\" you say. Berry's face opens. They stay for supper, and then for the season, and then nobody talks about leaving.",
+                          "do": [
+                            {
+                              "set": "berryHere"
+                            },
+                            {
+                              "companion": "Berry"
+                            },
+                            {
+                              "meter": {
+                                "spirit": 1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "Berry came up the ditch humming, and you said stay.",
+                                "thread": "berry"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "\"Not this year.\"",
+                      "then": [
+                        {
+                          "text": "\"Not this year,\" you say. Berry nods as if they'd guessed, and presses a twist of bean seed into your hand anyway. \"For the beds,\" they say, and go on down the ditch, humming. You watch them to the willows.",
+                          "do": [
+                            {
+                              "set": "r13_berryOn"
+                            },
+                            {
+                              "meter": {
+                                "spirit": -1
+                              }
+                            },
+                            {
+                              "ripple": {
+                                "text": "Berry came up the ditch humming, and you sent them on with thanks.",
+                                "thread": "berry"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "text": "(Not yet.)",
+                      "then": [
+                        {
+                          "text": "Nothing yet. They wait, easy about it."
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "tag": "r15clear"
+          },
           {
             "text": "You sit on the ditchbank too, a little way off. Berry hums. The water goes by. Nobody has decided anything yet, and it's yours to decide."
           }

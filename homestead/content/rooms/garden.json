@@ -1922,6 +1922,23 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "gotSeedlings"
+                },
+                {
+                  "notFlag": "tomatoesPlanted"
+                },
+                {
+                  "before": "High Summer"
+                }
+              ]
+            },
+            "text": "An old window for a lid, trapping the sun. Inside, Yoshua's tomato seedlings, already potted up, leggy and reaching for the light.",
+            "tag": "r14pace"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "squash_curing"
                 },
                 {
@@ -2007,6 +2024,35 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "gotSeedlings"
+                },
+                {
+                  "notFlag": "tomatoesPlanted"
+                },
+                {
+                  "before": "High Summer"
+                }
+              ]
+            },
+            "text": "You lift the old window. Under it, the tomato seedlings, already moved up into bigger pots with compost: somebody's careful work, the week before they left. They've only ever known glass. Out on the table first, in shade, a little more sun each day; then the fed beds.",
+            "do": [
+              {
+                "set": [
+                  "gotSeedlings",
+                  "gotPots",
+                  "cfOpen"
+                ]
+              },
+              {
+                "give": "bumped"
+              }
+            ],
+            "tag": "r14pace"
+          },
           {
             "if": {
               "all": [
@@ -2575,6 +2621,31 @@
           }
         ],
         "use": [
+          {
+            "with": "bumped",
+            "if": {
+              "notFlag": "cc_shade"
+            },
+            "text": "They've only ever known glass, so first you drag the table into the shed's shadow. Then out they go, for a few hours, and in; each day a little more sun. In a couple of days they'll be ready to gather.",
+            "do": [
+              {
+                "take": "bumped"
+              },
+              {
+                "set": [
+                  "cc_shade",
+                  "hardening"
+                ]
+              },
+              {
+                "mark": "hardenStart"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r14pace"
+          },
           {
             "with": "hailcloth",
             "if": {
@@ -3728,70 +3799,6 @@
             "if": {
               "all": [
                 {
-                  "all": [
-                    {
-                      "flag": "tomatoesPlanted"
-                    },
-                    {
-                      "phase": "Late Summer"
-                    },
-                    {
-                      "notFlag": "tomatoesPicked"
-                    }
-                  ]
-                },
-                {
-                  "pz": "trout"
-                },
-                {
-                  "notFlag": "fadeWarn_tomatoes"
-                }
-              ]
-            },
-            "text": "The tomatoes are ready. Picking them turns the season, and The Trout Line won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tomatoes"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "tomatoesPlanted"
-                    },
-                    {
-                      "phase": "Late Summer"
-                    },
-                    {
-                      "notFlag": "tomatoesPicked"
-                    }
-                  ]
-                },
-                {
-                  "pz": "ducks"
-                },
-                {
-                  "notFlag": "fadeWarn_tomatoes"
-                }
-              ]
-            },
-            "text": "The tomatoes are ready. Picking them turns the season, and Lace won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tomatoes"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "if": {
-              "all": [
-                {
                   "flag": "tomatoesPlanted"
                 },
                 {
@@ -3946,6 +3953,28 @@
           }
         ],
         "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "notFlag": "harvestHome"
+                },
+                {
+                  "notFlag": "harvestLet"
+                }
+              ]
+            },
+            "text": "You stand at the edge of the garden with the light going and let the rest of it go: whatever isn't in stays out, for the frost and the deer and the soil. The squash leaves rattle. It's lighter than you thought it would be.",
+            "do": [
+              {
+                "set": "harvestLet"
+              }
+            ],
+            "tag": "r14pace"
+          },
           {
             "text": "You let go of the garden you planned. The one that's here is doing fine.",
             "tag": "r8grip"
@@ -4959,10 +4988,37 @@
             "text": "The potatoes are still growing in there. Dig them first, then let the pigs at what's left.",
             "tag": "chains_e"
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "notFlag": "harvestHome"
+                },
+                {
+                  "notFlag": "harvestLet"
+                }
+              ]
+            },
+            "text": "You stand at the edge of the garden with the light going and let the rest of it go: whatever isn't in stays out, for the frost and the deer and the soil. The squash leaves rattle. It's lighter than you thought it would be.",
+            "do": [
+              {
+                "set": "harvestLet"
+              }
+            ],
+            "tag": "r14pace"
+          }
         ]
       },
       "_verbs_chains_e": [
         "use"
+      ],
+      "_verbs_r14pace": [
+        "release"
       ]
     },
     {
@@ -5016,8 +5072,35 @@
               }
             ]
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "notFlag": "harvestHome"
+                },
+                {
+                  "notFlag": "harvestLet"
+                }
+              ]
+            },
+            "text": "You stand at the edge of the garden with the light going and let the rest of it go: whatever isn't in stays out, for the frost and the deer and the soil. The squash leaves rattle. It's lighter than you thought it would be.",
+            "do": [
+              {
+                "set": "harvestLet"
+              }
+            ],
+            "tag": "r14pace"
+          }
         ]
-      }
+      },
+      "_verbs_r14pace": [
+        "release"
+      ]
     },
     {
       "id": "squash",
@@ -5210,8 +5293,35 @@
               }
             ]
           }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "notFlag": "harvestHome"
+                },
+                {
+                  "notFlag": "harvestLet"
+                }
+              ]
+            },
+            "text": "You stand at the edge of the garden with the light going and let the rest of it go: whatever isn't in stays out, for the frost and the deer and the soil. The squash leaves rattle. It's lighter than you thought it would be.",
+            "do": [
+              {
+                "set": "harvestLet"
+              }
+            ],
+            "tag": "r14pace"
+          }
         ]
-      }
+      },
+      "_verbs_r14pace": [
+        "release"
+      ]
     },
     {
       "id": "shed",
@@ -9651,6 +9761,21 @@
     "wind"
   ],
   "hint": [
+    {
+      "tag": "r14pace",
+      "text": "The tomatoes want to go out while it's still Early Summer: hardened off on the table, then into the beds.",
+      "if": {
+        "all": [
+          {
+            "phaseIs": "Early Summer"
+          },
+          {
+            "notFlag": "tomatoesPlanted"
+          }
+        ]
+      },
+      "urgent": 1
+    },
     {
       "tag": "r10fair",
       "text": "The old hive stand by the beds is empty, waiting for something.",

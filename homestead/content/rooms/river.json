@@ -1453,64 +1453,6 @@
             "tag": "r13flow"
           },
           {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "hailDone"
-                    },
-                    {
-                      "notFlag": "tracksRead"
-                    }
-                  ]
-                },
-                {
-                  "flag": "__never"
-                },
-                {
-                  "notFlag": "fadeWarn_tracks"
-                }
-              ]
-            },
-            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. The Swarm won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tracks"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "hailDone"
-                    },
-                    {
-                      "notFlag": "tracksRead"
-                    }
-                  ]
-                },
-                {
-                  "flag": "__never"
-                },
-                {
-                  "notFlag": "fadeWarn_tracks"
-                }
-              ]
-            },
-            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. Our Turn at the Headgate won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tracks"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
             "text": "Split hearts: deer. Small five-fingered hands: raccoon. Shut the coop at night. Fresh ones over old ones. Whoever comes here comes often.",
             "do": [
               {
@@ -1520,64 +1462,6 @@
           }
         ],
         "stay": [
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "hailDone"
-                    },
-                    {
-                      "notFlag": "tracksRead"
-                    }
-                  ]
-                },
-                {
-                  "flag": "__never"
-                },
-                {
-                  "notFlag": "fadeWarn_tracks"
-                }
-              ]
-            },
-            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. The Swarm won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tracks"
-              }
-            ],
-            "tag": "fixes3"
-          },
-          {
-            "if": {
-              "all": [
-                {
-                  "all": [
-                    {
-                      "flag": "hailDone"
-                    },
-                    {
-                      "notFlag": "tracksRead"
-                    }
-                  ]
-                },
-                {
-                  "flag": "__never"
-                },
-                {
-                  "notFlag": "fadeWarn_tracks"
-                }
-              ]
-            },
-            "text": "If you crouch here and wait for whatever comes, the day goes, and the season with it. Our Turn at the Headgate won't wait past it. Do it again when you're ready.",
-            "do": [
-              {
-                "set": "fadeWarn_tracks"
-              }
-            ],
-            "tag": "fixes3"
-          },
           {
             "text": "You crouch and wait. Much later a doe steps from the willows, drinks, looks right at you, and goes. You're grinning. Then you look up, the way his page said. In the still water past the doe, your own face, waiting. Someone at the river was waiting to meet you.",
             "do": [

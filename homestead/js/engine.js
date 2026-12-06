@@ -424,7 +424,7 @@ function learn(id) {
 function advance(n) {
   const S = G.S;
   S.tick = (S.tick || 0) + n; // days pass for things that take time: a pile heating, seedlings hardening
-  if (n >= 1) S.dayPassedAt = S.tick; // r11: a whole day let go on purpose (a wait, a vigil, days of sitting); only this turns a season
+  // r14: a harvest, a sickbed, a long job also take days, but only a day let go on purpose (Wait) turns a season (waitAWhile)
   // Presence falls from hoarding: carrying too much as the days go by.
   if ((S.act || 1) >= 3 && n >= 1 && slotsUsed() >= cfg().inventorySlots - 2) { say('<span class="down">You\'re carrying a lot, and your mind is carrying more.</span>'); meter('spirit', -1); }
 }
@@ -450,24 +450,50 @@ function deliberateDay(afterDay) {
   if (at === undefined) return false;
   return Math.floor(at) > (afterDay === undefined ? -1 : afterDay) && (S.tick || 0) - at < 1;
 }
+/* r14: what holds the season a day: someone waiting on you, an animal in trouble (config.seasonWaitFor [{if, text}]) */
+function seasonHeld() { return (cfg().seasonWaitFor || []).find((h) => test(h.if)) || null; }
+/* r14: what the season's turning still waits on, in plain words (config.gateWords) */
+function gateLeft() {
+  const g = (cfg().seasonGates || [])[phaseIndex()]; if (!g || !G.S || G.S.ended || test(g)) return [];
+  const W = cfg().gateWords || {};
+  const word = (c) => (c.flag ? W[c.flag] : c.meter ? W['meter:' + c.meter[0]] : null);
+  // what is still missing: every unmet part of an "all"; of an "any", the branch with the fewest named things left
+  // (a branch that only waits on days counts as nothing to do: it comes by waiting)
+  const left = (c) => {
+    if (!c || test(c)) return [];
+    if (c.all) return c.all.flatMap(left);
+    if (c.any) { const bs = c.any.map(left).filter((b) => b.length); return bs.length ? bs.sort((a, b) => a.length - b.length)[0] : []; }
+    const w = word(c); return w ? [w] : [];
+  };
+  const out = [...new Set(left(g))];
+  return out.length ? out : W.elapsed ? [W.elapsed] : [];
+}
+/* r14: before the frost, what is still out in the weather (config.frostOut [{if, text}]) */
+function frostOutLine() { const l = (cfg().frostOut || []).filter((x) => test(x.if)).map((x) => fill(x.text)); return l.length ? ' ' + l.join(' ') : ''; }
+function frostWarnText() { return '<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to bring in or tend, do it now.' + frostOutLine() + ' When you\'re ready, let a day go by (Wait).</span>'; }
 function checkSeason() {
   const S = G.S; const idx = phaseIndex();
   if (!seasonReady()) return;
+  // r14: the step that finishes a season's work keeps its own moment; the season's notice comes on the next one
+  if (S.gateSeen !== idx) { S.gateSeen = idx; if (!G.timeStep) return; }
   // r10: the season turns at a day's turning, never in the middle of a walk or a choice: the day its work
   // is done you're told, and it turns once a new day has come (by waiting, or by days passing)
   if (idx < phases().length - 2) {
     const day = Math.floor(S.tick || 0), due = (S.seasonDue || {})[idx];
     if (due === undefined && S.waitWarned === idx) { /* told on an earlier day, while waiting: let it turn */ }
-    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; S.waitWarnStep = S.counts.steps || 0; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by, the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
+    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; S.waitWarnStep = S.counts.steps || 0; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by (the Wait button), the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
     else if (day <= due) return;
     // r11: and only when you let a day go on purpose (Wait, a night's vigil, days of sitting): never while you just walk about
     if (!deliberateDay(due)) return;
   }
   // the year never ends by accident: the first frost is told a day ahead, and comes when you let a day go (or two days on)
   if (idx === phases().length - 2) {
-    if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; say('<span class="phase">The air smells of frost tonight.</span> <span class="dim">The first cold night is close, and with it the end of the year. Whatever you still want to tend, tend it now. When you\'re ready, let a day go by.</span>'); return; }
+    if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; S.frostWarnStep = S.counts.steps || 0; say(frostWarnText()); return; }
     if (!deliberateDay(Math.floor(S.marks.frostWarn))) return; // r11: the frost comes when you let a day go, never on a walk
   }
+  // r14: never in the middle of a scene: someone at the gate, a goat down, a choice left open. The day goes; the season waits a day.
+  const held = seasonHeld();
+  if (held) { const d = Math.floor(S.tick || 0); delete S.dayPassedAt; /* once the scene is over, it takes a fresh Wait */ if (S.heldSaid !== d) { S.heldSaid = d; say(`<span class="dim">The season would turn today, but not like this: ${fill(held.text)} It can wait a day.</span>`); } return; }
   S.season = idx + 1; S.marks['season' + S.season] = S.tick; S.lastTurnDay = Math.floor(S.tick || 0); delete S.seasonHold;
   const t = (cfg().phaseText || [])[S.season];
   say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
@@ -1031,10 +1057,15 @@ function puzzleTick() {
 function threadNow() {
   const q = G.S && (cfg().quests || []).find((x) => x.tag === 'thread'); if (!q || test(q.done)) return null;
   const open = (st) => test(st.show) && !test(st.done);
+  const ready = (st) => !st.ready || test(st.ready); // r14: a step the year hasn't reached yet never leads the Next line
   // r9 time: a step marked lead (the winter fire, the cellar, the floor, the frost, the light) goes first once it shows;
   // earlier steps you haven't done yet stay open in the Thread, to do when you like. Nothing is ticked for you.
-  let i = (q.steps || []).findIndex((st) => st.lead && open(st)); if (i < 0) i = (q.steps || []).findIndex(open);
-  return i < 0 ? null : { i, step: q.steps[i] };
+  let i = (q.steps || []).findIndex((st) => st.lead && open(st) && ready(st)); if (i < 0) i = (q.steps || []).findIndex((st) => open(st) && ready(st));
+  if (i >= 0) return { i, step: q.steps[i] };
+  const j = (q.steps || []).findIndex(open); if (j < 0) return null;
+  // r14: only steps that can't be done yet: say so, and point at what the season is waiting on, and at Wait
+  const st = q.steps[j], left = gateLeft();
+  return { i: j + 0.5, step: { t: st.waitText || 'Not yet: ' + st.t, why: (st.waitWhy ? st.waitWhy + ' ' : '') + (left.length ? 'Meanwhile the season is waiting on ' + left.join(', ') + '. ' : '') + 'When the day has nothing more for you, Wait lets it go by.', done: st.done, waiting: true } };
 }
 function threadTick() {
   const S = G.S, tn = threadNow(), at = tn ? tn.i : -1;
@@ -1081,13 +1112,19 @@ function waitAWhile() {
   if (S.marks.frostWarn !== undefined) S.flags.frostWait = true;
   // r13: a wait never turns the season unless you were told so just now (the warning comes again if it was long ago: fifteen actions or more)
   const steps = S.counts.steps || 0, ready = gate && idx < phases().length - 2 && seasonReady(0);
-  if (gate && idx < phases().length - 2 && (ready || seasonReady(1)) && (S.waitWarnStep === undefined || steps - S.waitWarnStep > 15)) {
+  if (gate && idx < phases().length - 2 && (ready || seasonReady(1)) && !seasonHeld() && (S.waitWarnStep === undefined || steps - S.waitWarnStep > 15)) {
     S.waitWarned = idx; S.waitWarnStep = steps; if (!ready) S.seasonHold = Math.floor(S.tick || 0);
     const tn = threadNow();
-    say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now.${tn ? ' (Still open: ' + fill(tn.step.t) + ')' : ''} Or wait again, right away, and let it turn.</span>`);
+    say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now.${tn && !tn.step.waiting ? ' (Still open: ' + fill(tn.step.t) + ')' : ''} Or wait again, right away, and let it turn.</span>`);
     return finish();
   }
-  advance(1); G.timeStep = true;
+  // r14: the frost is told the night before, and told again if that was long ago, with what is still out in the weather
+  if (gate && idx === phases().length - 2 && (ready || seasonReady(1)) && !seasonHeld() && (S.marks.frostWarn === undefined || (S.frostWarnStep !== undefined && steps - S.frostWarnStep > 15))) {
+    if (S.marks.frostWarn === undefined) { S.marks.frostWarn = S.tick || 0; if (!ready) S.seasonHold = Math.floor(S.tick || 0); }
+    S.frostWarnStep = steps; say(frostWarnText()); say('<span class="dim">Wait again, right away, and let it come.</span>');
+    return finish();
+  }
+  advance(1); G.timeStep = true; S.dayPassedAt = S.tick; // r14: only this, a day let go on purpose, turns a season
   const inside = INDOOR.includes(G.S.room);
   say(`<span class="dim">You let the day go by, doing small things. ${inside ? 'Light moves across the floor.' : 'Shadows move across the ground.'}</span>`);
   finish();
@@ -1436,7 +1473,8 @@ function midwaySave() {
 function crisisWaits() {
   const S = G.S, m = S.crisis; if (G.crisisStep) return true;
   if (!m) return false;
-  return !(Math.floor(S.tick || 0) > m.day && (S.counts.steps || 0) - m.step >= 6);
+  const gap = cfg().crisisGap || [1, 6]; // r14: [days, steps] between one new trouble and the next
+  return !(Math.floor(S.tick || 0) >= m.day + gap[0] && (S.counts.steps || 0) - m.step >= gap[1]);
 }
 function crisisMark() { const S = G.S; G.crisisStep = true; S.crisis = { day: Math.floor(S.tick || 0), step: S.counts.steps || 0 }; (S.crisisLog = S.crisisLog || []).push(S.crisis); if (S.crisisLog.length > 40) S.crisisLog.shift(); }
 function strangeDay() { return Math.floor((G.S.tick || 0) * (cfg().daysPerTick || 3)); }

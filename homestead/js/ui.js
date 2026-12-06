@@ -775,11 +775,8 @@ function hintFor(v) {
 
 /* what the turning of the season is waiting on, in plain words (config.gateWords) */
 function seasonWaits() {
-  const g = (cfg().seasonGates || [])[phaseIndex()]; if (!g || G.S.ended) return '';
-  const atoms = []; const walk = (c) => { if (!c) return; if (c.all) c.all.forEach(walk); else atoms.push(c); }; walk(g);
-  const W = cfg().gateWords || {};
-  const word = (c) => (c.flag ? W[c.flag] : c.meter ? W['meter:' + c.meter[0]] : c.elapsed ? W.elapsed : null);
-  const left = atoms.filter((c) => !test(c)).map(word).filter(Boolean);
+  if (!G.S || G.S.ended) return '';
+  const left = typeof gateLeft === 'function' ? gateLeft() : []; // r14: the gate read whole (its "any" too), in plain words
   return left.length ? `<p class="dim small">The season is waiting on: ${left.map(esc).join(', ')}.</p>` : '';
 }
 function seasonClock() {

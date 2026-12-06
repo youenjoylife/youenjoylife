@@ -5313,7 +5313,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway. On the back, in Aja's rounder hand: <i>She marked noon out there every week of our last summer, a scratch at the shadow's tip. When the shadow reached her last one, we went.</i>",
             "do": [
               {
                 "set": "sunclock_done"
@@ -5343,7 +5343,7 @@
             "text": "Empty now. The shape of the tin in the dirt."
           },
           {
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway. On the back, in Aja's rounder hand: <i>She marked noon out there every week of our last summer, a scratch at the shadow's tip. When the shadow reached her last one, we went.</i>",
             "do": [
               {
                 "set": "sunclock_done"
@@ -5374,7 +5374,7 @@
             "if": {
               "notFlag": "sunclock_done"
             },
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway. On the back, in Aja's rounder hand: <i>She marked noon out there every week of our last summer, a scratch at the shadow's tip. When the shadow reached her last one, we went.</i>",
             "do": [
               {
                 "set": "sunclock_done"
@@ -5402,7 +5402,7 @@
             "if": {
               "notFlag": "sunclock_done"
             },
-            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway.",
+            "text": "You lift the clay lid. A tin, and in the tin a folded paper, and on it, in crayon, a sun sitting on a hill, half down, smiling anyway. On the back, in Aja's rounder hand: <i>She marked noon out there every week of our last summer, a scratch at the shadow's tip. When the shadow reached her last one, we went.</i>",
             "do": [
               {
                 "set": "sunclock_done"

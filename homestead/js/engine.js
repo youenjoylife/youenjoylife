@@ -414,7 +414,11 @@ function learn(id) {
   if (sk.source === 'story' || sk.source === 'voice') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `You found ${whose || 'a page'}. It's in your Notebook now. Tap here to read it.` : cap(whose || 'a page') + '.'}</span>`);
   else if (sk.source === 'teaching') say(`<span class="skill page" data-skill="${id}">✎ ${tip ? `A teaching, copied into your Notebook: “${sk.title}”. Tap here to read it.` : `“${sk.title}”`}</span>`);
   else if (!quiet) say(`<span class="skill" data-skill="${key}">✎ ${(G.C.skills[key].nb || {}).title || sk.title}${tip ? ' <small>(in your Notebook)</small>' : ''}</span>`);
-  if ((cfg().replies || {})[id] && (G.S.counts.replyTip = (G.S.counts.replyTip || 0) + 1) <= 2 && cfg().replyTip) say(`<span class="dim reply-tip">${fill(cfg().replyTip)}</span>`); // r10: you can write back
+  if ((cfg().replies || {})[id] && cfg().replyTip) { // r10: you can write back (r15: every page with room says so, in its own few words)
+    const n = (G.S.counts.replyTip = (G.S.counts.replyTip || 0) + 1), more = cfg().replyTips || [];
+    if (n <= 2) say(`<span class="dim reply-tip">${fill(cfg().replyTip)}</span>`);
+    else if (more.length) say(`<span class="skill page reply-tip" data-skill="${id}">✎ ${fill(more[(n - 3) % more.length])}</span>`);
+  }
   // a glimmer, now and then, as you learn: the self loosening, slowly
   if (['book', 'general', 'teaching'].includes(sk.source)) {
     const n = (G.S.counts.glim = (G.S.counts.glim || 0) + 1);
@@ -482,7 +486,7 @@ function checkSeason() {
   if (idx < phases().length - 2) {
     const day = Math.floor(S.tick || 0), due = (S.seasonDue || {})[idx];
     if (due === undefined && S.waitWarned === idx) { /* told on an earlier day, while waiting: let it turn */ }
-    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; S.waitWarnStep = S.counts.steps || 0; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by (the Wait button), the season turns. Anything you meant to do in it, do it now.</span>`); } return; }
+    else if (due === undefined) { (S.seasonDue = S.seasonDue || {})[idx] = day; { S.waitWarned = idx; S.waitWarnStep = S.counts.steps || 0; say(`<span class="dim">The light has a different slant today. ${phaseName()}'s work is done. When you let a day go by (the Wait button), the season turns. ${fill(((cfg().seasonDoneText || [])[idx]) || 'Anything you meant to do in it, do it now.')}</span>`); } return; }
     else if (day <= due) return;
     // r11: and only when you let a day go on purpose (Wait, a night's vigil, days of sitting): never while you just walk about
     if (!deliberateDay(due)) return;
@@ -499,6 +503,8 @@ function checkSeason() {
   const t = (cfg().phaseText || [])[S.season];
   say(`<span class="phase">${S.season === phases().length - 1 ? 'The first frost.' : 'The season turns: ' + phases()[S.season] + '.'}</span>${t ? ' ' + t : ''}`);
   if (typeof sfx === 'function') sfx('phase');
+  // r15: the pages still waiting for a line from you, counted at the turn of the season
+  if (typeof replyWaiting === 'function' && cfg().replyWaitingText) { const w = (S.skills || []).filter((id) => replyWaiting(id)).length; if (w) say(`<span class="dim reply-tip">✎ ${fill(cfg().replyWaitingText).replace('{n}', w === 1 ? 'One page' : w + ' pages')}</span>`); }
   // the people who came keep the place running while you learn
   const help = (cfg().community || []).filter((h) => test(h.if));
   if (help.length && S.season < phases().length - 1) {
@@ -1032,8 +1038,12 @@ function puzzleTick() {
   for (const p of puzzleList()) if (!S.pz[p.id] && p.opens && test(p.done) && test(p.opens)) S.pz[p.id] = 'done'; // already solved along the way
   // a steady few: one opens at a time, a little apart, and only where you can get to; never more than the cap at once
   const busy = openPuzzles().length;
+  // r15: once a season's work is done (and you've been told), the land stops handing you new side mysteries in it: they keep for the next season
+  const ix = phaseIndex(), quiet = ix >= (cfg().pzQuietFrom ?? 99) && ((S.seasonDue || {})[ix] !== undefined || S.waitWarned === ix || (ix === phases().length - 2 && S.marks.frostWarn !== undefined));
+  // (a trouble that's happening, or the season's own work, still opens: config.pzLoud)
+  const loud = cfg().pzLoud || [];
   if (S.flags.stoveLit && busy < (cfg().puzzleCap || 3) && (busy < 2 || S.counts.pzGap >= 3)) { // the first night is for fire; side mysteries wait
-    const next = puzzleList().find((p) => !S.pz[p.id] && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
+    const next = puzzleList().find((p) => !S.pz[p.id] && !(quiet && !loud.includes(p.id)) && test(p.opens) && !(p.fades && test(p.fades)) && reachable(p.where));
     // (a puzzle whose season has already passed never opens; one that opens gets at least ten days before it can fade)
     if (next) {
       S.pz[next.id] = 'open'; S.counts.pzGap = 0; G.ui.threadFresh = true;
@@ -1116,7 +1126,7 @@ function waitAWhile() {
   if (gate && idx < phases().length - 2 && (ready || seasonReady(1)) && !seasonHeld() && (S.waitWarnStep === undefined || steps - S.waitWarnStep > 15)) {
     S.waitWarned = idx; S.waitWarnStep = steps; if (!ready) S.seasonHold = Math.floor(S.tick || 0);
     const tn = threadNow();
-    say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. Anything you meant to do in it, do it now.${tn && !tn.step.waiting ? ' (Still open: ' + fill(tn.step.t) + ')' : ''} Or wait again, right away, and let it turn.</span>`);
+    say(`<span class="dim">The light has a different slant today. If you let another day go by, ${phaseName()} is over. ${fill(((cfg().seasonDoneText || [])[idx]) || 'Anything you meant to do in it, do it now.')}${tn && !tn.step.waiting ? ' (Still open: ' + fill(tn.step.t) + ')' : ''} Or wait again, right away, and let it turn.</span>`);
     return finish();
   }
   // r14: the frost is told the night before, and told again if that was long ago, with what is still out in the weather
@@ -1174,7 +1184,7 @@ function actHotspot(id) {
   const acts = h.actions || {};
   let done;
   if (typeof gripUse === 'function') gripUse(verb);
-  if (!sel && notYet(h, verb)) { discover(id); return finish(); } // r13: a puzzle you can't solve yet says so, in words that change
+  if (notYet(h, verb, sel)) { discover(id); return finish(); } // r13: a puzzle you can't solve yet says so, in words that change (r15: an entry with `items` holds things held out too)
   if (verb === 'use' && sel) {
     const uses = arr(acts.use || []);
     done = fire(uses.filter((u) => u.with !== '*'), sel) || fire((item(sel).on || {})[id]) || pour(sel) || fire(uses.filter((u) => u.with === '*'), sel);
@@ -1202,13 +1212,14 @@ function actHotspot(id) {
 /* r13 flow: config.notYet = [{room, hs, verbs, ready, if?, lines, tail, do?}]. While `ready` is false, those verbs on
    that thing say honestly that something in you isn't ready yet, a little further each time, never the same line twice
    running: `lines` escalate once each, then `tail` turns over. `do` runs each time (a flag that you've met it). */
-function notYet(h, verb) {
-  const S = G.S; const e = (cfg().notYet || []).find((n) => n.room === S.room && n.hs === h.id && (n.verbs || []).includes(verb) && test(n.if) && !test(n.ready));
+function notYet(h, verb, sel) {
+  const S = G.S; const e = (cfg().notYet || []).find((n) => n.room === S.room && n.hs === h.id && (n.verbs || []).includes(verb) && (!sel || n.items) && test(n.if) && !test(n.ready));
   if (!e) return false;
   const k = 'ny_' + e.hs, n = S.counts[k] || 0, L = e.lines || [], T = e.tail || [];
   const t = n < L.length ? L[n] : T.length ? T[(n - L.length) % T.length] : L[L.length - 1];
   S.counts[k] = n + 1;
-  say(`${fill(t)}${n >= 1 ? ' <span class="dim notyet">(Not yet. Something in you isn\'t ready for this. It will wait.)</span>' : ''}`);
+  // r15: an entry may say its own "not yet" (a season the year hasn't reached, rather than something in you)
+  say(`${fill(t)}${n >= 1 ? ' <span class="dim notyet">(' + (e.why ? fill(e.why) : 'Not yet. Something in you isn\'t ready for this. It will wait.') + ')</span>' : ''}`);
   run(e.do);
   return true;
 }

@@ -4985,6 +4985,23 @@
             "if": {
               "all": [
                 {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "Bramble's buckling, half grown, curling his lip at the does. He was raised to feed the family this fall. <span class=\"dim\">(Ask {friend} to help you, for meat; Release him to the hay farmer's herd; or Stay, and keep him.)</span>",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "milkTried"
                 },
                 {
@@ -5017,6 +5034,78 @@
           }
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": false
+                }
+              ]
+            },
+            "text": "A two-person job, done with care. Not alone.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
+            "do": [
+              {
+                "set": [
+                  "bucklingTaken",
+                  "carcassBuckling",
+                  "r15_buckDone",
+                  "r15_buckMeat"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Bramble's buckling fed the family, the way he was raised to.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "friend": false
@@ -5077,6 +5166,42 @@
         "stay": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "You stay by the stall a long while, your hand on his neck, and he leans into it, warm and solid. Not this year. He'll winter here, and eat more hay than he's worth, and next fall he'll be the herd's buck, and somebody will have this choice again. Maybe you.",
+            "do": [
+              {
+                "set": [
+                  "r15_buckKept",
+                  "r15_buckDone"
+                ]
+              },
+              {
+                "meter": {
+                  "food": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You kept Bramble's buckling through the winter.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
               "flag": "r11_buckThink"
             },
             "text": "You stay with your hand on him a while longer. Nothing about it has to be decided this minute.",
@@ -5094,6 +5219,52 @@
         "release": [
           {
             "if": {
+              "all": [
+                {
+                  "flag": "r15_buckAsk"
+                },
+                {
+                  "notFlag": "r15_buckDone"
+                },
+                {
+                  "notFlag": "bucklingTaken"
+                }
+              ]
+            },
+            "text": "You put a rope on him and walk him down Gate Road, Bramble calling after him twice and then not. The hay farmer looks him over, teeth and feet and shoulders, and nods: his old buck died in the spring. A handshake, and a promise of the pick of the kids off him, come spring. On the walk home your hand keeps closing on a rope that isn't there.",
+            "do": [
+              {
+                "set": [
+                  "r15_buckGone",
+                  "r15_buckTraded",
+                  "r15_buckDone"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "letgo": [
+                  "take",
+                  "buckling"
+                ]
+              },
+              {
+                "ripple": {
+                  "text": "You walked Bramble's buckling down the road to a herd that needed a buck.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
               "flag": "r11_buckThink"
             },
             "text": "Not today. You take your hand away. He goes back to butting the fence post.",
@@ -5104,13 +5275,97 @@
             ],
             "tag": "r11menus"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": false
+                }
+              ]
+            },
+            "text": "A two-person job, done with care. Not alone.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r15_buckAsk"
+                    },
+                    {
+                      "notFlag": "r15_buckDone"
+                    },
+                    {
+                      "notFlag": "bucklingTaken"
+                    }
+                  ]
+                },
+                {
+                  "friend": true
+                }
+              ]
+            },
+            "text": "Calm, quick, grateful, {friend} beside you. You carry him to the butchery shed. You'll use all of him, even the fourth stomach, for rennet.",
+            "do": [
+              {
+                "set": [
+                  "bucklingTaken",
+                  "carcassBuckling",
+                  "r15_buckDone",
+                  "r15_buckMeat"
+                ]
+              },
+              {
+                "clock": 0.5
+              },
+              {
+                "meter": {
+                  "spirit": -1
+                }
+              },
+              {
+                "ripple": {
+                  "text": "Bramble's buckling fed the family, the way he was raised to.",
+                  "thread": "goats"
+                }
+              }
+            ],
+            "tag": "r15close"
+          }
         ]
       },
       "if": {
-        "notFlag": "bucklingTaken"
+        "all": [
+          {
+            "notFlag": "bucklingTaken"
+          },
+          {
+            "notFlag": "r15_buckGone"
+          }
+        ]
       },
       "_verbs_r11menus": [
         "release"
+      ],
+      "_verbs_r15close": [
+        "ask"
       ]
     },
     {

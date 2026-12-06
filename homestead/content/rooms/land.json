@@ -2356,7 +2356,7 @@
             "text": "Clean, covered, tight. Water stored for winter."
           },
           {
-            "text": "A concrete cistern, its lid cracked. Leaves and a drowned mouse got in. Nobody should drink this."
+            "text": "A concrete cistern, its lid cracked. Leaves and a drowned mouse got in. Nobody should drink this. Cleaning it is a job for two: one down the ladder bailing, one hauling up. With somebody beside you, you could Make a start."
           }
         ],
         "open": [
@@ -6447,7 +6447,33 @@
         ]
       },
       "actions": {
-        "look": "Bigu, the family's gray cat, sitting in a patch of sun in the middle of the path, as if the sun had been put there for her.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bigu"
+                },
+                {
+                  "notFlag": "bigu_1"
+                }
+              ]
+            },
+            "text": "Bigu gets up, stretches front, then back, and walks off along the path without looking at you. At the turn she stops, and looks back once.",
+            "do": [
+              {
+                "set": "bigu_1"
+              },
+              {
+                "focus": "bigu"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "text": "Bigu, the family's gray cat, sitting in a patch of sun in the middle of the path, as if the sun had been put there for her."
+          }
+        ],
         "speak": [
           {
             "if": {
@@ -6502,7 +6528,33 @@
         ]
       },
       "actions": {
-        "look": "Bigu on top of the woodpile, eyes half closed, watching everything and holding none of it.",
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "bigu"
+                },
+                {
+                  "notFlag": "bigu_1"
+                }
+              ]
+            },
+            "text": "Bigu gets up, stretches front, then back, and walks off along the path without looking at you. At the turn she stops, and looks back once.",
+            "do": [
+              {
+                "set": "bigu_1"
+              },
+              {
+                "focus": "bigu"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "text": "Bigu on top of the woodpile, eyes half closed, watching everything and holding none of it."
+          }
+        ],
         "speak": [
           {
             "if": {
@@ -7388,6 +7440,11 @@
           }
         ],
         "use": [
+          {
+            "with": "humseed",
+            "text": "You set the striped seed on the flat stone. The crow tips its head at it and walks away. When you pick it back up it's humming against your palm, louder than before. It doesn't want a stone. It wants soil: a bed you've fed.",
+            "tag": "r15close"
+          },
           {
             "with": "potatoes",
             "if": {
@@ -8741,6 +8798,83 @@
             "if": {
               "all": [
                 {
+                  "flag": "sunclock_done"
+                },
+                {
+                  "phaseIs": "First Frost"
+                }
+              ]
+            },
+            "text": "Along your noon line, past the stone, small scratches you didn't make, a week apart, and at the end of them one deep one, with a word pressed into the dirt beside it in crayon: GO. The stick's shadow lies past it now. The year has gone where it was going.",
+            "do": [
+              {
+                "set": "r15_sunRead"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sunclock_done"
+                },
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "all": [
+                    {
+                      "flag": "winterFireLaid"
+                    },
+                    {
+                      "flag": "noticedFine"
+                    },
+                    {
+                      "any": [
+                        {
+                          "flag": "harvestHome"
+                        },
+                        {
+                          "flag": "harvestLet"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "text": "Along your noon line, past the stone, small scratches you didn't make, a week apart, and at the end of them one deep one, with a word pressed into the dirt beside it in crayon: GO. Today the stick's noon shadow reaches it, exactly. Whatever the year wanted of you, it has.",
+            "do": [
+              {
+                "set": "r15_sunRead"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sunclock_done"
+                },
+                {
+                  "phaseIs": "Early Fall"
+                }
+              ]
+            },
+            "text": "Along your noon line, past the stone, small scratches you didn't make, a week apart, and at the end of them one deep one, with a word pressed into the dirt beside it in crayon: GO. Today the stick's noon shadow falls a hand short of it. The year isn't done with you yet.",
+            "do": [
+              {
+                "set": "r15_sunRead"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "flag": "sunclock_open"
                 },
                 {
@@ -9062,7 +9196,7 @@
           },
           {
             "with": "stone",
-            "text": "Not this one: the smooth stone from the spring is spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain round stones."
+            "text": "Not this one: the smooth stone is spoken for, a hollow by the carved door is waiting for it. The river has plenty of plain round stones."
           },
           {
             "with": "*",
@@ -9088,6 +9222,47 @@
           }
         ],
         "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sunclock_done"
+                },
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "winterFireLaid"
+                      },
+                      {
+                        "flag": "noticedFine"
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "harvestHome"
+                          },
+                          {
+                            "flag": "harvestLet"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Along your noon line, past the stone, small scratches you didn't make, a week apart, and at the end of them one deep one, with a word pressed into the dirt beside it in crayon: GO. Today the stick's noon shadow falls a hand short of it. The year isn't done with you yet.",
+            "do": [
+              {
+                "set": "r15_sunRead"
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [
@@ -9207,6 +9382,47 @@
           }
         ],
         "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "sunclock_done"
+                },
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "flag": "winterFireLaid"
+                      },
+                      {
+                        "flag": "noticedFine"
+                      },
+                      {
+                        "any": [
+                          {
+                            "flag": "harvestHome"
+                          },
+                          {
+                            "flag": "harvestLet"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "Along your noon line, past the stone, small scratches you didn't make, a week apart, and at the end of them one deep one, with a word pressed into the dirt beside it in crayon: GO. Today the stick's noon shadow falls a hand short of it. The year isn't done with you yet.",
+            "do": [
+              {
+                "set": "r15_sunRead"
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [

@@ -10923,6 +10923,25 @@
           {
             "with": "mushroom",
             "if": {
+              "notFlag": "myc_print"
+            },
+            "text": "You cut the stem and set the cap gills-down on a clean page, half white paper and half dark, and turn a bowl over it so no air moves. You leave it overnight.",
+            "do": [
+              {
+                "take": "mushroom"
+              },
+              {
+                "set": "myc_print"
+              },
+              {
+                "clock": 0.5
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "with": "mushroom",
+            "if": {
               "all": [
                 {
                   "pz": "mycelium"
@@ -13148,6 +13167,37 @@
       ],
       "actions": {
         "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "readBoard"
+                },
+                {
+                  "notFlag": "r15_bigu1"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "pz": "bigu"
+                      },
+                      {
+                        "notFlag": "bigu_1"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "A gray tabby, one ear tracking you. Her collar says Bigu. The cat off the notice board in town: LOST CAT (GRAY, ANSWERS TO BIGU). She doesn't look lost. She looks like the one thing in the house that knows exactly where it is.",
+            "do": [
+              {
+                "set": "r15_bigu1"
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [

@@ -920,7 +920,7 @@
             "if": {
               "pz": "trout"
             },
-            "text": "You step up to the riffle above the pool and let the grasshopper go in, line slack, and the current carries it down along the cut bank like anything else the river brings. A shadow lifts. A tug, hard.",
+            "text": "You step up to the riffle above the pool and let the grasshopper go in, line slack, and the current carries it down along the cut bank like anything else the river brings. A shadow lifts. A tug, hard. The line goes heavy and alive, and you walk her down into the shallows by hand: a brown trout, gold-bellied, gills working, in your wet hands. She isn't fighting. She's waiting to see what you'll do: keep her for supper, or let her go.",
             "do": [
               {
                 "set": "r11_trout"
@@ -1027,7 +1027,7 @@
                 }
               ]
             },
-            "text": "You stop casting at the shadows. You walk up to the riffle, open your hand, and let the grasshopper go into the current with the line slack behind it, like anything else the river brings. A shadow lifts. A tug, hard.",
+            "text": "You stop casting at the shadows. You walk up to the riffle, open your hand, and let the grasshopper go into the current with the line slack behind it, like anything else the river brings. A shadow lifts. A tug, hard. The line goes heavy and alive, and you walk her down into the shallows by hand: a brown trout, gold-bellied, gills working, in your wet hands. She isn't fighting. She's waiting to see what you'll do: keep her for supper, or let her go.",
             "do": [
               {
                 "set": "st_troutDrift"
@@ -1714,6 +1714,55 @@
             "if": {
               "all": [
                 {
+                  "notFlag": "tokStone"
+                },
+                {
+                  "seen": "frontroom"
+                },
+                {
+                  "notHas": "stone"
+                },
+                {
+                  "notFlag": "calendarOpen"
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "pz": "sunclock"
+                      },
+                      {
+                        "notFlag": "sunclock_marked"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "not": {
+                    "all": [
+                      {
+                        "pz": "sourcrock"
+                      },
+                      {
+                        "notFlag": "sourcrock_weighted"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "text": "You turn them over until one fits your palm the way the wavy hollow on the carved door is shaped: flat, gray, worn smooth by the water. You keep this one.",
+            "do": [
+              {
+                "give": "stone"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
                   "pz": "sunclock"
                 },
                 {
@@ -1837,6 +1886,60 @@
             "text": "Fast water on one side, slow on the other. The seam between them hums.",
             "tag": "deepen"
           }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tokStone"
+                },
+                {
+                  "seen": "frontroom"
+                },
+                {
+                  "notHas": "stone"
+                },
+                {
+                  "notFlag": "calendarOpen"
+                }
+              ]
+            },
+            "text": "One of them, flat and gray and worn smooth, is the exact shape of the wavy hollow on the carved door. You keep it.",
+            "do": [
+              {
+                "give": "stone"
+              }
+            ],
+            "tag": "r15close"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "tokStone"
+                },
+                {
+                  "seen": "frontroom"
+                },
+                {
+                  "notHas": "stone"
+                },
+                {
+                  "notFlag": "calendarOpen"
+                }
+              ]
+            },
+            "text": "One of them, flat and gray and worn smooth, is the exact shape of the wavy hollow on the carved door. You keep it.",
+            "do": [
+              {
+                "give": "stone"
+              }
+            ],
+            "tag": "r15close"
+          }
         ]
       },
       "_verbs_chains_d": [
@@ -1844,6 +1947,10 @@
       ],
       "_verbs_deepen": [
         "listen"
+      ],
+      "_verbs_r15close": [
+        "ask",
+        "soften"
       ]
     },
     {
@@ -1886,6 +1993,57 @@
           "Deep green water under a cut bank. Trout hold here, facing upstream."
         ],
         "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "She's already in your hands, in the shallows below the riffle: the brown trout off the old line, gills working, waiting to see what you'll do.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "trout"
+                },
+                {
+                  "flag": "trout_gotLine"
+                },
+                {
+                  "notFlag": "r11_trout"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "Not with your hands; they're too slow for the pool. The old line is the way: bait the trout would want, drifted down from the riffle above, like anything else the river brings.",
+            "tag": "r15close"
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "pz": "trout"
+                },
+                {
+                  "notFlag": "trout_gotLine"
+                },
+                {
+                  "notFlag": "trout_done"
+                }
+              ]
+            },
+            "text": "Not with your hands; they're too slow for the pool. Somebody fished here once: an old line is snagged in the willow roots where the bank is cut.",
+            "tag": "r15close"
+          },
           {
             "if": {
               "all": [

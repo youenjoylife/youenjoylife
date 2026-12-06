@@ -1529,6 +1529,21 @@
         "take": [
           {
             "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
+          },
+          {
+            "if": {
               "act": 3
             },
             "text": "You slide the drawing out.",
@@ -1540,6 +1555,91 @@
           },
           {
             "text": "Just seed packets."
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "notFlag": "gotLoupe"
+            },
+            "text": "The little drawer slides out at a touch. A brass loupe on a faded ribbon. Around the rim: LOOK CLOSER. EVERYTHING HERE IS ALIVE. It's warm.",
+            "do": [
+              {
+                "set": "gotLoupe"
+              },
+              {
+                "give": "loupe"
+              }
+            ],
+            "tag": "r15close"
           }
         ]
       },
@@ -1565,7 +1665,14 @@
       "anim": {
         "type": "drawer",
         "inside": "dark"
-      }
+      },
+      "_verbs_r15close": [
+        "ask",
+        "release",
+        "soften",
+        "use",
+        "listen"
+      ]
     },
     {
       "id": "drawers",

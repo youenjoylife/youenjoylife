@@ -2184,7 +2184,7 @@
     },
     "stone": {
       "name": "River Stone",
-      "look": "A smooth gray stone from the spring, worn round by running water.",
+      "look": "A smooth gray stone, worn round by running water.",
       "glyph": {
         "shape": "potato",
         "color": "#9a9a98",
@@ -2287,6 +2287,33 @@
       "keep": true,
       "actions": {
         "use": [
+          {
+            "if": {
+              "all": [
+                {
+                  "room": "range"
+                },
+                {
+                  "flag": "stagFollowed"
+                },
+                {
+                  "notFlag": "r15_whistleStag"
+                }
+              ]
+            },
+            "text": "One thin note up the draw. For a long moment nothing. Then from far up, past the trees, something answers: not a bugle, lower, an old buck's grunt, once. The trail north is still his.",
+            "do": [
+              {
+                "set": "r15_whistleStag"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r15close"
+          },
           {
             "if": {
               "room": "land"
@@ -2408,7 +2435,7 @@
       "look": "An old variety, carried for generations. In good soil it gives more than it takes.",
       "mystery": {
         "name": "Humming Seed",
-        "look": "A striped seed the size of a coin. Held to your ear, it hums.",
+        "look": "A striped seed the size of a coin. Held to your ear, it hums. It sounds like something that wants to be in the ground.",
         "reveal": "Carried hand to hand for generations. In good soil it gives more than it takes."
       },
       "on": {

@@ -3466,6 +3466,29 @@
       "text": "The range goes still. In a mist that wasn't there stands a stag the color of bone. Too big. Antlers like a winter tree. When it breathes, the grass bows. It doesn't run. It's waiting for something.",
       "do": [
         {
+          "tag": "r14wonder",
+          "rules": [
+            {
+              "if": {
+                "flag": "r14_b2Still"
+              },
+              "text": "It's him. Paler than the buck at the field's edge, paler than the one in the mist. It looks at you the way he did when you stood still."
+            },
+            {
+              "if": {
+                "flag": "r14_shot1"
+              },
+              "text": "You shot a deer here once. This isn't that deer. It looks at you anyway, without blame, and waits."
+            },
+            {
+              "if": {
+                "flag": "r14_b2"
+              },
+              "text": "You've met it before, smaller, in the mist. It's let the mist go now."
+            }
+          ]
+        },
+        {
           "rules": [
             {
               "if": {
@@ -3745,14 +3768,63 @@
       "if": {
         "all": [
           {
-            "phase": "Early Fall"
+            "all": [
+              {
+                "phase": "Early Fall"
+              },
+              {
+                "notFlag": "hayDone"
+              }
+            ]
           },
           {
-            "notFlag": "hayDone"
+            "any": [
+              {
+                "flag": "r11_sickDone"
+              },
+              {
+                "flag": "brambleGone"
+              },
+              {
+                "notFlag": "barnAwake"
+              },
+              {
+                "elapsed": [
+                  "season4",
+                  6
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "notFlag": "r11_sick"
+              },
+              {
+                "flag": "r11_sickDone"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "room": [
+                  "barn",
+                  "loft"
+                ]
+              },
+              {
+                "elapsed": [
+                  "season4",
+                  8
+                ]
+              }
+            ]
           }
         ]
       },
-      "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off. There's a sack of beans in the pantry and kraut in the cellar, and a hay farmer down the county road who trades.",
+      "text": "You count bales. A milking doe eats a lot of hay, and the loft isn't full. Bramble, the older, is already tapering off. There's a sack of beans in the pantry and kraut in the cellar, and a hay farmer down the county road who trades. Three ways it can go, and it's yours to pick: trade food for hay down the road (make a load, or hold out what you'd trade), let Bramble's milk go so she eats less, or let Bramble go altogether. The hay and Bramble are both here in the barn.",
       "do": [
         {
           "set": [
@@ -6134,25 +6206,32 @@
           {
             "all": [
               {
-                "flag": "barnAwake"
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "phaseIs": "Early Fall"
+                  },
+                  {
+                    "notFlag": "brambleGone"
+                  }
+                ]
               },
               {
-                "phase": "Late Summer"
-              },
-              {
-                "notFlag": "brambleGone"
+                "any": [
+                  {
+                    "flag": "r13_bramCue"
+                  },
+                  {
+                    "room": "barn"
+                  }
+                ]
               }
             ]
           },
           {
-            "any": [
-              {
-                "flag": "r13_bramCue"
-              },
-              {
-                "room": "barn"
-              }
-            ]
+            "notFlag": "r11_hay"
           }
         ]
       },
@@ -6676,7 +6755,7 @@
           }
         ]
       },
-      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span>",
+      "text": "<span class=\"found mepage\">✦</span> In the woodbox, under the kindling, a page that smells of smoke.<br><span class=\"mepage-text\"><b>Me:</b> You there?<br><b>You:</b> Reading by the fire. Your fire, actually.<br><b>Me:</b> Does it feel like I'm talking to you, or you to me?<br><b>You:</b> I can't tell anymore.</span><span class=\"r14q\">{when r9_wrote}<br><b>Me:</b> Somebody wrote in my margin: “{yoursFirst}”. I've been carrying it around all week, like a good stone in a pocket.{/when}</span>",
       "do": [
         {
           "skill": "y_me4"
@@ -7175,6 +7254,9 @@
       "do": [
         {
           "set": "visitNow"
+        },
+        {
+          "mark": "r14_ruthAt"
         }
       ],
       "tag": "visit",
@@ -7638,7 +7720,28 @@
       "if": {
         "all": [
           {
-            "flag": "barnAwake"
+            "any": [
+              {
+                "flag": "barnAwake"
+              },
+              {
+                "all": [
+                  {
+                    "flag": "unlocked"
+                  },
+                  {
+                    "seen": "kitchen"
+                  },
+                  {
+                    "count": [
+                      "steps",
+                      ">=",
+                      30
+                    ]
+                  }
+                ]
+              }
+            ]
           },
           {
             "not": {
@@ -8065,10 +8168,7 @@
             "act": 2
           },
           {
-            "phaseIs": [
-              "High Summer",
-              "Late Summer"
-            ]
+            "phaseIs": "High Summer"
           },
           {
             "notFlag": "r9_brood"
@@ -8099,8 +8199,8 @@
               },
               {
                 "phaseIs": [
-                  "High Summer",
-                  "Late Summer"
+                  "Early Summer",
+                  "High Summer"
                 ]
               },
               {
@@ -9061,9 +9161,12 @@
             ]
           },
           {
+            "flag": "r14_hayWarn"
+          },
+          {
             "elapsed": [
-              "r11_hayAt",
-              4
+              "r14_hayWarnAt",
+              1
             ]
           }
         ]
@@ -9091,9 +9194,12 @@
             ]
           },
           {
+            "flag": "r14_hayWarn"
+          },
+          {
             "elapsed": [
-              "r11_hayAt",
-              4
+              "r14_hayWarnAt",
+              1
             ]
           }
         ]
@@ -10551,8 +10657,8 @@
               },
               {
                 "phaseIs": [
-                  "High Summer",
-                  "Late Summer"
+                  "Early Summer",
+                  "High Summer"
                 ]
               },
               {
@@ -10589,26 +10695,33 @@
           {
             "all": [
               {
-                "flag": "barnAwake"
+                "all": [
+                  {
+                    "flag": "barnAwake"
+                  },
+                  {
+                    "phaseIs": "Early Fall"
+                  },
+                  {
+                    "notFlag": "brambleGone"
+                  }
+                ]
               },
               {
-                "phase": "Late Summer"
+                "not": {
+                  "room": "barn"
+                }
               },
               {
-                "notFlag": "brambleGone"
+                "notFlag": "r13_bramCue"
+              },
+              {
+                "notFlag": "r11_sick"
               }
             ]
           },
           {
-            "not": {
-              "room": "barn"
-            }
-          },
-          {
-            "notFlag": "r13_bramCue"
-          },
-          {
-            "notFlag": "r11_sick"
+            "notFlag": "r11_hay"
           }
         ]
       },
@@ -10734,6 +10847,850 @@
         }
       ],
       "tag": "r14fair"
+    },
+    {
+      "id": "r14_harvestHome",
+      "room": "cellar",
+      "deed": true,
+      "if": {
+        "all": [
+          {
+            "phaseIs": "Early Fall"
+          },
+          {
+            "flag": "squashIn"
+          },
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_apples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_apples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_potatoes"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_apples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_onions"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "any": [
+                      {
+                        "flag": "st_squash"
+                      },
+                      {
+                        "flag": "squash_curing"
+                      }
+                    ]
+                  },
+                  {
+                    "flag": "st_sauce"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_apples"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "st_kraut"
+                  },
+                  {
+                    "flag": "st_sauce"
+                  },
+                  {
+                    "flag": "st_dryapples"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "notFlag": "harvestHome"
+          }
+        ]
+      },
+      "text": "You set the last of it down and straighten up, and the cellar is full. Not full of things: full of the summer, put by. {when st_potatoes}Potatoes in the dark bins. {/when}{when st_onions}Onions hanging in their braids. {/when}{when st_squash}Squash along the top shelf, not touching. {/when}{when st_apples}Apples one layer deep, away from the potatoes. {/when}The smell comes up around you: earth, sweet skins, cold stone. On the post by the steps there are pencil marks you never noticed, a tally for every fall, years of them, in three hands. The newest mark is in a fourth hand. It's yours. You don't remember making it. Overhead, through the open trapdoor, the geese are going over, calling, the way they must have every year somebody stood down here and counted.",
+      "do": [
+        {
+          "set": "harvestHome"
+        },
+        {
+          "meter": {
+            "spirit": 1
+          }
+        },
+        {
+          "evo": 2
+        },
+        {
+          "ripple": {
+            "text": "You filled the cellar before the frost, and found a tally mark in your own hand on the cellar post.",
+            "thread": "garden"
+          }
+        }
+      ],
+      "tag": "r14pace"
+    },
+    {
+      "id": "r14_hayWarn",
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_hay"
+              },
+              {
+                "notFlag": "r11_hayDone"
+              }
+            ]
+          },
+          {
+            "elapsed": [
+              "r11_hayAt",
+              3
+            ]
+          },
+          {
+            "notFlag": "r14_hayWarn"
+          }
+        ]
+      },
+      "text": "<span class=\"calling\">The hay won't stretch while you think about it.</span> By tomorrow night you'll be rationing it whether you choose or not. In the barn: trade food for hay, let Bramble's milk go, or let her go. It's yours to decide.",
+      "do": [
+        {
+          "set": "r14_hayWarn"
+        },
+        {
+          "mark": "r14_hayWarnAt"
+        }
+      ],
+      "tag": "r14pace"
+    },
+    {
+      "id": "r14_tomsOut",
+      "if": {
+        "all": [
+          {
+            "phaseIs": "High Summer"
+          },
+          {
+            "notFlag": "tomatoesPlanted"
+          }
+        ]
+      },
+      "text": "Out in the garden, the tomatoes are in the beds. {Friend} set them out in the last days of Early Summer, while you were busy: \"They couldn't wait any longer,\" {friend} says. \"Late frost was behind us. Another week and they'd have missed the summer.\"",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "cloth_on_table"
+              },
+              "do": [
+                {
+                  "unset": [
+                    "cloth_on_table",
+                    "cc_shade"
+                  ]
+                },
+                {
+                  "give": "hailcloth"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "rules": [
+            {
+              "if": {
+                "notFlag": "bedsAmended"
+              },
+              "do": [
+                {
+                  "set": "poorBeds"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "take": "seedlings"
+        },
+        {
+          "take": "bumped"
+        },
+        {
+          "take": "hardened"
+        },
+        {
+          "unset": "hardening"
+        },
+        {
+          "set": [
+            "gotSeedlings",
+            "gotPots",
+            "tomatoesPlanted",
+            "r14_tomsByFriend"
+          ]
+        },
+        {
+          "mark": "plantedAt"
+        }
+      ],
+      "tag": "r14pace"
+    },
+    {
+      "id": "r14_buck1",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "before": "Late Summer"
+          },
+          {
+            "notFlag": [
+              "stagDone",
+              "stagHere",
+              "r14_b1",
+              "yearTwo"
+            ]
+          }
+        ]
+      },
+      "text": "At the far end of the lane, past the bales, a mule deer buck is browsing the edge of the north field. Ordinary, mostly: summer-red, his antlers still in velvet. Only he's paler about the muzzle than a young deer should be, and when you move he doesn't startle. He just looks.",
+      "do": [
+        {
+          "set": [
+            "r14_b1",
+            "r14_buckHere"
+          ]
+        },
+        {
+          "mark": "r14_b1At"
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_buck2",
+      "room": "range",
+      "if": {
+        "all": [
+          {
+            "flag": "r14_b1"
+          },
+          {
+            "phaseIs": "High Summer"
+          },
+          {
+            "elapsed": [
+              "r14_b1At",
+              1
+            ]
+          },
+          {
+            "notFlag": [
+              "r14_b2",
+              "stagDone",
+              "stagHere",
+              "yearTwo"
+            ]
+          }
+        ]
+      },
+      "text": "He's back at the far end of the lane. The same buck, or nearly. His coat has gone the color of dry grass, and the pale at his muzzle has spread up over his face like frost on a window. A mist lies low in the north field that the sun isn't burning off.",
+      "do": [
+        {
+          "rules": [
+            {
+              "if": {
+                "flag": "r14_shot1"
+              },
+              "text": " It can't be him. You know where he went: into the cellar, in salt. He looks at you as if he knows that too, and doesn't mind."
+            },
+            {
+              "if": {
+                "flag": "r14_b1Still"
+              },
+              "text": " He looks at you the way he did when you stood still: as if you'd been introduced."
+            }
+          ]
+        },
+        {
+          "set": [
+            "r14_b2",
+            "r14_paleHere"
+          ]
+        },
+        {
+          "mark": "r14_b2At"
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_peg_said",
+      "if": {
+        "all": [
+          {
+            "flag": "r14_pegMarks"
+          },
+          {
+            "flag": "stagFollowed"
+          }
+        ]
+      },
+      "text": "<span class=\"pattern\">👁 🖐 ◯ Stay, soften, let go. First the standing still. The buck taught you that, before the stag asked for the rest.</span>",
+      "do": [
+        {
+          "evo": 1
+        }
+      ],
+      "tag": "r14wonder"
+    },
+    {
+      "id": "r14_beKept",
+      "if": {
+        "all": [
+          {
+            "act": 5
+          },
+          {
+            "seen": "circle"
+          },
+          {
+            "notFlag": "r9_beGrown"
+          }
+        ]
+      },
+      "do": [
+        {
+          "set": "r9_beGrown"
+        }
+      ],
+      "tag": "r14wonder"
     }
   ],
   "verbs": [
@@ -11082,7 +12039,7 @@
     "<b>Use one thing on another:</b> Use, an item in your pack, then the target. Use an item on someone to share it.",
     "<b>Make</b> on a place (a compost bay, a cheese press, a cob tarp) to work there.",
     "<b>Your pack holds 20 slots.</b> Heavy things take two. To set something down, choose Take (or later Use) and tap it in your pack twice. It waits in that room.",
-    "<b>The seasons</b> turn when the work of each one is done, not on a clock. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
+    "<b>The seasons</b> turn when the work of each one is done, not on a clock, and only when you let a day go by (Wait). Nothing you do by hand turns one. The Quest panel says, as a clue, what the season asks. The year ends at the first frost.",
     "<b>The Thread</b> shows what the season asks and the notes the family left. What you decide changes what happens.",
     "<b>The Keeper's Loupe</b> is hidden in the house. Use it on something alive (hot compost, kraut, starter, raw milk, garden soil) to shrink down inside.",
     "<b>People come</b> as you learn: they take on the work you've learned, and some jobs wait for more hands. Ask whoever's working beside you; they notice things.",
@@ -11355,7 +12312,22 @@
           "stallHere": [
             "At the water's edge the tracks are fresh again, and beside them a flat place pressed into the mud, the size of someone crouching.",
             "Bigu, or something like her, has sat by the tracks so long the mud holds her shape. Whatever comes here comes to whoever waits."
-          ]
+          ],
+          "ready": {
+            "any": [
+              {
+                "verb": "stay"
+              },
+              {
+                "flag": "tracksRead"
+              },
+              {
+                "flag": "th6"
+              }
+            ]
+          },
+          "waitText": "The ditch runs downhill all day. Whatever is at the bottom of it wants someone who can sit still, and that hasn't come to you yet. It will.",
+          "waitWhy": "Tend the barn and the beds."
         },
         {
           "t": "At the water's edge, one flat stone sits too neatly.",
@@ -11537,7 +12509,22 @@
           "stall": [
             "At the far end of the north field, at the edge of a mist that shouldn't be there, something pale lifts its head. Then it's gone.",
             "The deer have stopped coming to the garden. All of them, at once, as if something called them north."
-          ]
+          ],
+          "ready": {
+            "any": [
+              {
+                "phase": "Late Summer"
+              },
+              {
+                "flag": "stagDone"
+              },
+              {
+                "flag": "th8"
+              }
+            ]
+          },
+          "waitText": "The north field, at summer's end. Yoshua's note says the pale one comes then, and not before.",
+          "waitWhy": "Whatever you meet there before then is only passing through."
         },
         {
           "t": "Where the pale one stood, the backstop post has fresh marks.",
@@ -11692,21 +12679,69 @@
           "lead": true
         },
         {
+          "tag": "r14pace",
+          "lead": true,
+          "where": "garden",
+          "t": "A wooden label among the squash vines: ALL IN BEFORE THE KILLING FROST.",
+          "show": {
+            "all": [
+              {
+                "phaseIs": "Early Fall"
+              },
+              {
+                "notFlag": "harvestHome"
+              },
+              {
+                "notFlag": "harvestLet"
+              }
+            ]
+          },
+          "done": {
+            "any": [
+              {
+                "flag": "harvestHome"
+              },
+              {
+                "flag": "harvestLet"
+              }
+            ]
+          },
+          "why": "Cut the squash and cure it under the cold frame's glass; potatoes cure in the warm dark of the shed, onions in its shade; apples go straight down. Cured, each goes to its place in the cellar: shelves, bins, hooks. The frost waits on this, or on you letting the rest go: Release, in the garden, on what's still growing.",
+          "stall": [
+            "The squash leaves have gone ragged and gold overnight. Under them the squash sit dull and heavy, waiting to be cut.",
+            "In the cellar, when you pass the trapdoor, a cold breath comes up: a lot of empty shelf down there."
+          ]
+        },
+        {
           "t": "The air smells of a frost that hasn't come yet.",
           "show": {
             "all": [
               {
                 "all": [
                   {
-                    "flag": "noticedFine"
+                    "all": [
+                      {
+                        "flag": "noticedFine"
+                      },
+                      {
+                        "flag": "winterFireLaid"
+                      }
+                    ]
                   },
                   {
-                    "flag": "winterFireLaid"
+                    "before": "First Frost"
                   }
                 ]
               },
               {
-                "before": "First Frost"
+                "any": [
+                  {
+                    "flag": "harvestHome"
+                  },
+                  {
+                    "flag": "harvestLet"
+                  }
+                ]
               }
             ]
           },
@@ -12413,13 +13448,10 @@
           },
           {
             "flag": "st_kraut"
-          },
-          {
-            "flag": "st_butter"
           }
         ]
       },
-      "doneText": "Raw milk to butter and wild cheese, cabbage to kraut, scraps to vinegar.",
+      "doneText": "Raw milk to wild cheese, cabbage to kraut, scraps to vinegar.",
       "steps": [
         {
           "t": "Milk the goats",
@@ -12427,13 +13459,6 @@
             "skill": "milking"
           },
           "nudge": "\"Milk wants cold, fast.\""
-        },
-        {
-          "t": "Churn cultured raw butter",
-          "done": {
-            "flag": "st_butter"
-          },
-          "nudge": "\"Cream rises. Then it wants work.\""
         },
         {
           "t": "Press a raw-milk cheese and age it",
@@ -17647,6 +18672,16 @@
         },
         {
           "flag": "noticedFine"
+        },
+        {
+          "any": [
+            {
+              "flag": "harvestHome"
+            },
+            {
+              "flag": "harvestLet"
+            }
+          ]
         }
       ]
     }
@@ -19307,7 +20342,11 @@
           }
         ]
       },
-      "tag": "chains_e"
+      "tag": "chains_e",
+      "fades": {
+        "act": 5
+      },
+      "fadeText": "The white-feathered crow has gone wherever crows go in the cold. On the flat stone, one small blue thing, left for nobody in particular."
     },
     {
       "id": "bigu",
@@ -19369,7 +20408,11 @@
           }
         }
       ],
-      "tag": "chains_f"
+      "tag": "chains_f",
+      "fades": {
+        "act": 5
+      },
+      "fadeText": "Bigu has found her own warm stone for the winter. She doesn't need you to follow anymore. She looks back once, anyway."
     },
     {
       "id": "crayonwall",
@@ -20076,7 +21119,11 @@
     "meter:water": "enough water stored",
     "meter:warmth": "enough warmth for winter",
     "elapsed": "a few more days",
-    "noticedFine": "you, sitting on the worn floor under the hill"
+    "noticedFine": "you, sitting on the worn floor under the hill",
+    "harvestHome": "the harvest in and put by (or the rest let go)",
+    "loopClosed": "the farm's loop closing",
+    "nightVigil": "a night sat up with the fire",
+    "goatAsked": "Juniper, asked rather than made"
   },
   "grip": [
     {
@@ -20222,7 +21269,7 @@
       "ghostText": "USE goes faint. The loop runs on its own now.",
       "goneText": "USE is gone. Things are already being used, by each other.",
       "ritualText": "You reach for the bucket by the door and stop with your hand on the bail. It's already full. The cistern filled it; the pile warmed the beds; the beds fed the pail. Everything here is already being used, by everything else. You let the bail down gently.",
-      "heirText": "Your hands still carry things to where they're needed. (Choose Ask, tap a thing in your pack to hold it out, then tap where it goes: the shelf, the bed, the stove. Release only sets a thing down, in the pile, where it waits.)"
+      "heirText": "Your hands still carry things to where they're needed. (Choose Ask, tap a thing in your pack to hold it out, then tap where it goes: the shelf, the bed, the stove. Release sets a thing you carry down, in the pile, where it waits; Released in the garden, what's still growing is left to the weather.)"
     },
     {
       "verb": "clock",
@@ -20660,6 +21707,31 @@
             "flag": "nightVigil"
           }
         ]
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_peg",
+      "glyph": "eye",
+      "title": "Stand still first; the rest comes after",
+      "when": {
+        "all": [
+          {
+            "flag": "r14_pegMarks"
+          },
+          {
+            "flag": "stagFollowed"
+          }
+        ]
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_post",
+      "glyph": "circle",
+      "title": "Read the gate you came in by",
+      "when": {
+        "flag": "r14_postDone"
       }
     }
   ],
@@ -21294,7 +22366,7 @@
     2,
     3,
     3,
-    2
+    4
   ],
   "spoil": [
     {
@@ -21703,6 +22775,40 @@
       "done": {
         "flag": "nightVigil"
       }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_peg",
+      "text": "Under the bow peg at the range: 👁 🖐 ◯. Someone went over the eye twice in crayon.",
+      "when": {
+        "flag": "r14_pegMarks"
+      },
+      "done": {
+        "flag": "stagFollowed"
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_crayons",
+      "text": "Amiya's crayons: pink ✋, yellow ⊙, red ◯, blue 👁.",
+      "when": {
+        "flag": "r14_crayonKey"
+      },
+      "done": {
+        "flag": "r11_tinDone"
+      }
+    },
+    {
+      "tag": "r14wonder",
+      "id": "r14_post",
+      "text": "Low on the gatepost: 👁 ⊙ ✋ 🖐 ◯, all five, left to right. Something in pencil under them.",
+      "when": {
+        "flag": "r14_postRead"
+      },
+      "done": {
+        "flag": "r14_postDone"
+      },
+      "sentence": true
     }
   ],
   "textSlots": {
@@ -22821,7 +23927,14 @@
         "tag": "r12arc",
         "text": "A pale stag going up the draw, and no arrow.",
         "if": {
-          "flag": "stagDone"
+          "all": [
+            {
+              "flag": "stagFollowed"
+            },
+            {
+              "notFlag": "r14_shot1"
+            }
+          ]
         }
       },
       {
@@ -22913,6 +24026,62 @@
         "text": "Potatoes tipped into the bins with their skins still thin, and a week later the smell of it.",
         "if": {
           "flag": "r14_potMush"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A buck at the field's edge that fed you, and a pale stag after him that you let go up the draw, with no arrow.",
+        "if": {
+          "all": [
+            {
+              "flag": "stagFollowed"
+            },
+            {
+              "flag": "r14_shot1"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A pale stag that knelt and was an old buck, and fed you all winter.",
+        "if": {
+          "flag": "stagTaken"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "An arrow in a hollow cottonwood, and bees like smoke.",
+        "if": {
+          "flag": "stagMissed"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A pale stag gone through the backstop like fog, before you'd seen it.",
+        "if": {
+          "flag": "stagShooed"
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "A buck at the field's edge, salted and hung from the cellar beam.",
+        "if": {
+          "all": [
+            {
+              "flag": "r14_meatHung"
+            },
+            {
+              "notFlag": "stagDone"
+            }
+          ]
+        }
+      },
+      {
+        "tag": "r14wonder",
+        "text": "Five marks on the gatepost, read at last, in your own hand.",
+        "if": {
+          "flag": "r14_postDone"
         }
       }
     ],
@@ -23315,5 +24484,297 @@
         ]
       }
     }
-  ]
+  ],
+  "frostOut": [
+    {
+      "if": {
+        "all": [
+          {
+            "notFlag": "squashIn"
+          },
+          {
+            "notFlag": "sk_squashFrost"
+          }
+        ]
+      },
+      "text": "The squash are still out on the vine."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "dugPotatoes"
+          }
+        ]
+      },
+      "text": "The potatoes are still in the ground."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "phase": "Late Summer"
+          },
+          {
+            "notFlag": "pulledOnions"
+          }
+        ]
+      },
+      "text": "The onions are still in their bed."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "tomatoesPlanted"
+          },
+          {
+            "notFlag": "tomatoesPicked"
+          }
+        ]
+      },
+      "text": "The last tomatoes are still on the vines."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "squash_curing"
+          },
+          {
+            "notFlag": "squash_cured"
+          }
+        ]
+      },
+      "text": "The squash curing under the cold frame's glass want bringing in."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "gotGarlic"
+          },
+          {
+            "notFlag": "garlicPlanted"
+          }
+        ]
+      },
+      "text": "The seed garlic isn't in the ground yet."
+    }
+  ],
+  "seasonWaitFor": [
+    {
+      "if": {
+        "all": [
+          {
+            "any": [
+              {
+                "all": [
+                  {
+                    "flag": "r11_jeda"
+                  },
+                  {
+                    "notFlag": "riverasDone"
+                  }
+                ]
+              },
+              {
+                "all": [
+                  {
+                    "flag": "r11_jedaBack"
+                  },
+                  {
+                    "notFlag": "r11_jedaBackDone"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "notElapsed": [
+                  "r11_jedaAt",
+                  4
+                ]
+              },
+              {
+                "notElapsed": [
+                  "r11_jedaBackAt",
+                  4
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Jeda and Oli are still at the gate path, waiting on your answer."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_wendall"
+              },
+              {
+                "notFlag": "wendallHere"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r11_wendallAt",
+              4
+            ]
+          }
+        ]
+      },
+      "text": "Wendall is still at the gate with his cap in his hands."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r13_berryWait"
+              },
+              {
+                "notFlag": "berryHere"
+              },
+              {
+                "notFlag": "r13_berryOn"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r13_berryAt",
+              4
+            ]
+          }
+        ]
+      },
+      "text": "Berry is still on the ditchbank, waiting to hear."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "flag": "visitNow"
+          },
+          {
+            "notElapsed": [
+              "r14_ruthAt",
+              2
+            ]
+          }
+        ]
+      },
+      "text": "Ruth and Eli are here."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_sick"
+              },
+              {
+                "notFlag": "r11_sickDone"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r11_sickAt",
+              4
+            ]
+          }
+        ]
+      },
+      "text": "Bramble is down in the corner of the barn."
+    },
+    {
+      "if": {
+        "all": [
+          {
+            "all": [
+              {
+                "flag": "r11_hay"
+              },
+              {
+                "notFlag": "r11_hayDone"
+              }
+            ]
+          },
+          {
+            "notElapsed": [
+              "r11_hayAt",
+              6
+            ]
+          }
+        ]
+      },
+      "text": "The hay is counted, and nothing's decided."
+    }
+  ],
+  "crisisGap": [
+    2,
+    12
+  ],
+  "replyWritten": {
+    "y_me1": "You write it on the feed tag, under the last line, small. The tag is soft with weather and the words go in as if they were expected.",
+    "y_me2": "You write under his line. The page is barn-damp and the pencil drags, so every word comes out a little darker than you meant it.",
+    "y_me3": "You write it beside the river page's water stain. When you lift the pencil, the stain has dried in the shape of a thumb.",
+    "y_me4": "You write it with the fire at your back. The page is warm, as if somebody had been holding it a long time before you.",
+    "y_me5": "You write it at the kitchen table, in the low fall light. Your hand is steadier than it was in the spring. You notice that.",
+    "y_mecoat": "You write it under the line about the coat, and you don't look up at the north field while you do. Then you do.",
+    "y_r9pocket": "You write it small, beside the pocket, where Amiya would find it if she's the one who reads it next.",
+    "y_meknock": "You write it with the house quiet. Under the floor, nothing knocks. It's listening.",
+    "y_meblue": "You write it in pencil, though the page seems to want blue.",
+    "y_meswitch": "You write it at the bottom of the cellar stairs, in the dark, by feel. Later, by daylight, the letters are straighter than you could have made them.",
+    "y_r9crock": "You write it under the crock page, small, and wipe your hand on your knee afterward, as if the pencil had gone sticky."
+  },
+  "replyBack": {
+    "y_me1": "The feed tag in your Notebook has a new line under yours, in pencil. Not your hand. His. It came overnight, the way frost does.",
+    "y_me2": "Someone has answered you on the barn page. The pencil is the same pencil. The hand isn't yours.",
+    "y_me3": "The river page has dried flat, and under your line, in his hand, there's an answer. The water stain has moved over to make room.",
+    "y_me4": "On the woodbox page, under your line, an answer, smelling faintly of smoke. You didn't hear anyone come in.",
+    "y_me5": "Under your last line on the kitchen page, his hand again, unhurried, as if he'd been sitting across the table.",
+    "y_mecoat": "Under your line about the coat, an answer. The pencil pressed hard, the way you press when you've been out in the cold.",
+    "y_r9pocket": "Beside the pocket, an answer to you. Some of the letters are a child's.",
+    "y_meknock": "Under your line on the knocking page, an answer, written small, the way you'd whisper in a house where someone's sleeping.",
+    "y_meblue": "Under your line on the crow page, an answer, and this one is in blue.",
+    "y_meswitch": "The switch page has an answer under your line. You read it by the cellar window, and it reads better in the dark.",
+    "y_r9crock": "Under your line on the crock page, an answer. The page smells of brine and of somebody laughing."
+  },
+  "glyphSeen": {
+    "ask": {
+      "flag": "r14_handMark",
+      "where": "burned into the edge of the milking stand"
+    },
+    "soften": {
+      "flag": "r14_palmMark",
+      "where": "burned into the pasture gate's top rail"
+    },
+    "stay": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    },
+    "listen": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    },
+    "release": {
+      "flag": "r13_hearthMarks",
+      "where": "scratched on the fire ring's hearthstone"
+    }
+  }
 }

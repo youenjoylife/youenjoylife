@@ -1535,6 +1535,208 @@
         ],
         "use": [
           {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "You pull a wisp of tinder from the winter fire laid in the box, coax a coal off the hand drill into it until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes it, up the pipe and away.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r14pace"
+          },
+          {
+            "with": "fire_plough",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "You pull a wisp of tinder from the winter fire laid in the box, coax a coal off the hand drill into it, and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes. Up the pipe, faint: cheeping.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r14pace"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_flown"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "You pull a wisp of tinder from the winter fire laid in the box, coax a coal from the pot into it until it flares, and hold it up inside the firebox, by the flue. A hollow whoomp, and this time the draft takes it, up the pipe and away.",
+            "do": [
+              {
+                "set": "smoke_fixed"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "evo": 1
+              }
+            ],
+            "tag": "r14pace"
+          },
+          {
+            "with": "ember_pot",
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "smoke_back"
+                    },
+                    {
+                      "notFlag": "smoke_fixed"
+                    },
+                    {
+                      "notFlag": "smoke_warm"
+                    },
+                    {
+                      "notFlag": "smoke_wait"
+                    },
+                    {
+                      "notFlag": "smoke_flown"
+                    }
+                  ]
+                },
+                {
+                  "flag": "winterFireLaid"
+                }
+              ]
+            },
+            "text": "You pull a wisp of tinder from the winter fire laid in the box, coax a coal from the pot into it, and hold it up inside the firebox, by the flue. A hollow whoomp as the draft catches, and then it chokes. Up the pipe, faint: cheeping.",
+            "do": [
+              {
+                "set": "smoke_warm"
+              },
+              {
+                "focus": "smoke"
+              }
+            ],
+            "tag": "r14pace"
+          },
+          {
+            "with": "tinder_bundle",
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "has": [
+                    "tinder_bundle",
+                    "kindling",
+                    "dry_wood"
+                  ]
+                }
+              ]
+            },
+            "text": "Small to big: the tinder bundle on the grate, loose, a nest with air in it; kindling crossed over it; dry split wood across the kindling. Then you reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "take": "kindling"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r14pace"
+          },
+          {
             "with": "leaves",
             "text": "Dry leaves flare and curl and are gone, faster than a coal can catch. Leaves are for the compost. Tinder wants dry grass, or cattail fluff in a grass nest.",
             "tag": "r14fair"
@@ -6932,6 +7134,59 @@
           }
         ],
         "make": [
+          {
+            "if": {
+              "all": [
+                {
+                  "not": {
+                    "before": "Late Summer"
+                  }
+                },
+                {
+                  "notFlag": "winterFireLaid"
+                },
+                {
+                  "notFlag": "r10_wfTinder"
+                },
+                {
+                  "has": [
+                    "tinder_bundle",
+                    "kindling",
+                    "dry_wood"
+                  ]
+                }
+              ]
+            },
+            "text": "Small to big: the tinder bundle on the grate, loose, a nest with air in it; kindling crossed over it; dry split wood across the kindling. Then you reach up the pipe and turn the damper handle open, and feel the draft start to pull at your fingers. A fire you could light in the dark with cold hands.",
+            "do": [
+              {
+                "take": "tinder_bundle"
+              },
+              {
+                "take": "kindling"
+              },
+              {
+                "take": "dry_wood"
+              },
+              {
+                "set": "winterFireLaid"
+              },
+              {
+                "meter": {
+                  "warmth": 1
+                }
+              },
+              {
+                "skill": "winter_fire"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r14pace"
+          },
           {
             "if": {
               "all": [

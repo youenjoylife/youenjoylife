@@ -6377,6 +6377,349 @@
         ]
       },
       "tag": "r14fair"
+    },
+    {
+      "id": "r14_post",
+      "name": "Marks on the Gatepost",
+      "rect": [
+        300,
+        640,
+        120,
+        160
+      ],
+      "if": {
+        "flag": "unlocked"
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r14_postDone"
+            },
+            "text": "Low on the gatepost, five small marks, warm under your hand still: the eye, the ring, the hand, the palm, the circle. Under them, in pencil, the line in your own hand."
+          },
+          {
+            "if": {
+              "verb": [
+                "stay",
+                "listen",
+                "ask",
+                "soften",
+                "release"
+              ]
+            },
+            "text": "Low on the gatepost, under the lichen, five small marks, cut deep once and worn smooth by hands: an eye, a dot in a ring, an open hand, an open palm, a circle. You can read every one of them now. A sentence, left to right, the way the low door reads. Under the last mark there's something in pencil, too faint to read from standing.",
+            "do": [
+              {
+                "set": [
+                  "r14_postSeen",
+                  "r14_postRead"
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Low on the gatepost, under the lichen, five small marks cut into the wood, worn almost smooth by hands. One might be an eye. One might be a hand. The rest are weather, or a language you can't read yet.",
+            "do": [
+              {
+                "set": "r14_postSeen"
+              }
+            ]
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_postRead"
+                    },
+                    {
+                      "notFlag": "r14_postDone"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_pn",
+                    "==",
+                    0
+                  ]
+                }
+              ]
+            },
+            "text": "Under your hand, the eye warms, and stays warm. The first word.",
+            "do": [
+              {
+                "inc": "r14_pn"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_postRead"
+                },
+                {
+                  "notFlag": "r14_postDone"
+                }
+              ]
+            },
+            "text": "The marks go cool under your hand, all at once. Whatever the sentence says, it doesn't say that there. Start where it starts.",
+            "do": [
+              {
+                "reset": "r14_pn"
+              }
+            ]
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_postRead"
+                    },
+                    {
+                      "notFlag": "r14_postDone"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_pn",
+                    "==",
+                    1
+                  ]
+                }
+              ]
+            },
+            "text": "Under your hand, the dot in its ring warms, and stays warm.",
+            "do": [
+              {
+                "inc": "r14_pn"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_postRead"
+                },
+                {
+                  "notFlag": "r14_postDone"
+                }
+              ]
+            },
+            "text": "The marks go cool under your hand, all at once. Whatever the sentence says, it doesn't say that there. Start where it starts.",
+            "do": [
+              {
+                "reset": "r14_pn"
+              }
+            ]
+          }
+        ],
+        "ask": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_postRead"
+                    },
+                    {
+                      "notFlag": "r14_postDone"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_pn",
+                    "==",
+                    2
+                  ]
+                }
+              ]
+            },
+            "text": "Under your hand, the open hand warms, and stays warm.",
+            "do": [
+              {
+                "inc": "r14_pn"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_postRead"
+                },
+                {
+                  "notFlag": "r14_postDone"
+                }
+              ]
+            },
+            "text": "The marks go cool under your hand, all at once. Whatever the sentence says, it doesn't say that there. Start where it starts.",
+            "do": [
+              {
+                "reset": "r14_pn"
+              }
+            ]
+          }
+        ],
+        "soften": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_postRead"
+                    },
+                    {
+                      "notFlag": "r14_postDone"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_pn",
+                    "==",
+                    3
+                  ]
+                }
+              ]
+            },
+            "text": "Under your hand, the open palm warms, and stays warm.",
+            "do": [
+              {
+                "inc": "r14_pn"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_postRead"
+                },
+                {
+                  "notFlag": "r14_postDone"
+                }
+              ]
+            },
+            "text": "The marks go cool under your hand, all at once. Whatever the sentence says, it doesn't say that there. Start where it starts.",
+            "do": [
+              {
+                "reset": "r14_pn"
+              }
+            ]
+          }
+        ],
+        "release": [
+          {
+            "if": {
+              "all": [
+                {
+                  "all": [
+                    {
+                      "flag": "r14_postRead"
+                    },
+                    {
+                      "notFlag": "r14_postDone"
+                    }
+                  ]
+                },
+                {
+                  "count": [
+                    "r14_pn",
+                    "==",
+                    4
+                  ]
+                }
+              ]
+            },
+            "text": "The circle warms, last, and all five are warm at once under your hand, like a hand held back. Kneeling, you can read the pencil under them now. It's your handwriting. It's older than the gate's paint.{when r9_wrote} It says: “{yoursFirst}”.{/when}{unless r9_wrote} It says: I GOT HERE. I'M STILL HERE.{/unless} Under it, in his slanting hand: <b>Me:</b> You read the gate. Then you can read all of it. Go on in.",
+            "do": [
+              {
+                "set": "r14_postDone"
+              },
+              {
+                "evo": 2
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "ripple": {
+                  "text": "You read the sentence on the gatepost, and it was in your hand.",
+                  "thread": "gate"
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r14_postRead"
+                },
+                {
+                  "notFlag": "r14_postDone"
+                }
+              ]
+            },
+            "text": "The marks go cool under your hand, all at once. Whatever the sentence says, it doesn't say that there. Start where it starts.",
+            "do": [
+              {
+                "reset": "r14_pn"
+              }
+            ]
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "notFlag": "r14_postDone"
+            },
+            "text": "Your hand on the post rubs at the lichen, nothing else. The marks aren't for hands."
+          }
+        ],
+        "open": [
+          {
+            "if": {
+              "notFlag": "r14_postDone"
+            },
+            "text": "Your hand on the post rubs at the lichen, nothing else. The marks aren't for hands."
+          }
+        ],
+        "use": [
+          {
+            "if": {
+              "notFlag": "r14_postDone"
+            },
+            "text": "Your hand on the post rubs at the lichen, nothing else. The marks aren't for hands."
+          }
+        ],
+        "make": [
+          {
+            "if": {
+              "notFlag": "r14_postDone"
+            },
+            "text": "Your hand on the post rubs at the lichen, nothing else. The marks aren't for hands."
+          }
+        ]
+      },
+      "tag": "r14wonder"
     }
   ],
   "exits": [

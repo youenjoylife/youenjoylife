@@ -313,6 +313,7 @@ function apply(k, v) {
   const S = G.S;
   switch (k) {
     case 'text': say(v); break;
+    case 'tag': break; // r14 merge: a chain tag on an effect (Kit bookkeeping), not an effect
     case 'give': arr(v).forEach(give); break;
     case 'take': arr(v).forEach(drop); break;
     case 'swap': { drop(v[0]); give(v[1]); const VS = cfg().vessels || {}; if (v[0] !== v[1] && VS[v[0]] !== undefined && VS[v[1]] !== undefined) say(`<span class="dim">(${VS[v[1]] ? 'Your rusty bucket holds ' + VS[v[1]] + ' now.' : 'Your rusty bucket is empty again.'})</span>`); break; } // r13: the bucket never changes silently

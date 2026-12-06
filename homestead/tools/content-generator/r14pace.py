@@ -93,15 +93,21 @@ steps.insert(steps.index(fr), {"tag": T, "lead": True, "where": "garden",
                                "show": ALL(EF, NF('harvestHome'), NF('harvestLet')),
                                "done": IN,
                                "why": ("Cut the squash and cure it under the cold frame's glass; potatoes cure in the warm dark of the shed, onions in its shade; "
-                                       "apples go straight down. Cured, each goes to its place in the cellar: shelves, bins, hooks. The frost waits on this (or on you letting the rest go, in the garden)."),
+                                       "apples go straight down. Cured, each goes to its place in the cellar: shelves, bins, hooks. The frost waits on this, or on you letting the rest go: Release, in the garden, on what's still growing."),
                                "stall": ["The squash leaves have gone ragged and gold overnight. Under them the squash sit dull and heavy, waiting to be cut.",
                                          "In the cellar, when you pass the trapdoor, a cold breath comes up: a lot of empty shelf down there."]})
 if 'harvestHome' not in json.dumps(fr['show']): fr['show'] = ALL(fr['show'], IN)
 # letting the rest go: a choice, not a clock
-LET = ("You stand at the edge of the garden with the light going and let the rest of it go: whatever isn't in stays out, for the frost and the deer and the soil. "
-       "The squash leaves rattle. It's lighter than you thought it would be.")
+LET = ("You stand at the edge of the garden with the light going and let the rest of it go: whatever is still growing stays out, for the frost and the deer and the soil. "
+       "What you've already picked is yours and stays where you put it. The squash leaves rattle. It's lighter than you thought it would be.")
 for hid in ('squash', 'beds', 'potatoes', 'onions'):
     K.rules('garden', hid, 'release', R(LET, sset('harvestLet'), i=ALL(EF, NF('harvestHome'), NF('harvestLet'))))
+# merge: one meaning for Release, said plainly. On a thing you carry it sets it down in the pile (r14fair);
+# on what is still growing in the garden it leaves the rest of the harvest to the weather.
+for g in cfg['grip']:
+    if g['verb'] == 'use' and 'Release only sets a thing down' in g.get('heirText', ''):
+        g['heirText'] = g['heirText'].replace("Release only sets a thing down, in the pile, where it waits.)",
+                                              "Release sets a thing you carry down, in the pile, where it waits; Released in the garden, what's still growing is left to the weather.)")
 
 # the night before the frost: what is still out in the weather
 cfg['frostOut'] = [

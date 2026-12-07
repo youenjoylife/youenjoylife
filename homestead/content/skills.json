@@ -4528,5 +4528,194 @@
       "<b>You:</b> (in the hollows, in marks, not words)",
       "<b>Me:</b> Everyone who sits here says it a different way. We sat here and said it ours, and then there wasn't anybody left to finish it. The hollow with nothing in it finishes it. It always did."
     ]
+  },
+  "page_woods": {
+    "part": "Amiya's Drawings",
+    "title": "ALL THE TREES ARE ONE TREE",
+    "source": "story",
+    "hand": "One of Amiya's drawings, in crayon.",
+    "tag": "r16woods",
+    "text": [
+      "A row of white trees with black eyes, every eye drawn with eyelashes, and under the ground a long brown line joining all their feet. A girl is lying on the ground with her ear to it. Underneath, dictated: \"All the trees are one tree holding hands under the ground. When you're scared in the woods it's only one tree looking at you, and it's nice.\""
+    ],
+    "art": [
+      {
+        "rect": [
+          0,
+          0,
+          800,
+          520
+        ],
+        "fill": "#fbf6e8",
+        "r": 0,
+        "noEdge": true
+      },
+      {
+        "path": "M60 400 Q400 430 740 400",
+        "stroke": "#7a4a2a",
+        "width": 8,
+        "fill": "none"
+      },
+      {
+        "rect": [
+          80,
+          120,
+          26,
+          280
+        ],
+        "fill": "#f4f0e8",
+        "stroke": "#4a4038",
+        "width": 3
+      },
+      {
+        "rect": [
+          210,
+          120,
+          26,
+          280
+        ],
+        "fill": "#f4f0e8",
+        "stroke": "#4a4038",
+        "width": 3
+      },
+      {
+        "rect": [
+          340,
+          120,
+          26,
+          280
+        ],
+        "fill": "#f4f0e8",
+        "stroke": "#4a4038",
+        "width": 3
+      },
+      {
+        "rect": [
+          470,
+          120,
+          26,
+          280
+        ],
+        "fill": "#f4f0e8",
+        "stroke": "#4a4038",
+        "width": 3
+      },
+      {
+        "rect": [
+          600,
+          120,
+          26,
+          280
+        ],
+        "fill": "#f4f0e8",
+        "stroke": "#4a4038",
+        "width": 3
+      },
+      {
+        "ellipse": [
+          93,
+          200,
+          9,
+          5
+        ],
+        "fill": "#2a2420"
+      },
+      {
+        "ellipse": [
+          223,
+          260,
+          9,
+          5
+        ],
+        "fill": "#2a2420"
+      },
+      {
+        "ellipse": [
+          353,
+          200,
+          9,
+          5
+        ],
+        "fill": "#2a2420"
+      },
+      {
+        "ellipse": [
+          483,
+          260,
+          9,
+          5
+        ],
+        "fill": "#2a2420"
+      },
+      {
+        "ellipse": [
+          613,
+          200,
+          9,
+          5
+        ],
+        "fill": "#2a2420"
+      },
+      {
+        "circle": [
+          93,
+          110,
+          40
+        ],
+        "fill": "#e8c040"
+      },
+      {
+        "circle": [
+          223,
+          110,
+          40
+        ],
+        "fill": "#e8c040"
+      },
+      {
+        "circle": [
+          353,
+          110,
+          40
+        ],
+        "fill": "#e8c040"
+      },
+      {
+        "circle": [
+          483,
+          110,
+          40
+        ],
+        "fill": "#e8c040"
+      },
+      {
+        "circle": [
+          613,
+          110,
+          40
+        ],
+        "fill": "#e8c040"
+      },
+      {
+        "line": [
+          540,
+          470,
+          660,
+          470
+        ],
+        "stroke": "#3a8a4a",
+        "width": 6
+      },
+      {
+        "circle": [
+          530,
+          466,
+          14
+        ],
+        "fill": "none",
+        "stroke": "#3a8a4a",
+        "width": 5
+      }
+    ]
   }
 }

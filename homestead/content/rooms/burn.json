@@ -1,0 +1,1796 @@
+{
+  "id": "burn",
+  "name": "The Old Burn",
+  "ambient": [
+    "wind"
+  ],
+  "first": "The trail tops a rise and the trees stop being trees. A fire went through here years ago: black spars still standing, silver ones fallen, and under them a floor of new green so bright it almost hurts. It should feel like a graveyard. It doesn't, quite.",
+  "desc": [
+    {
+      "if": {
+        "flag": "r16_planted"
+      },
+      "text": "The old burn: black spars, fireweed, and a row of tiny pines in the black where you planted them."
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "text": "The old burn, black spars standing up out of a sea of magenta fireweed."
+    },
+    {
+      "text": "Black spars, silver logs, fireweed and young pines. The smell of old smoke."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 520,
+      "sunX": 667
+    },
+    {
+      "brush": "range",
+      "y": 300,
+      "amp": 110,
+      "color": "#8a96a8",
+      "snow": true,
+      "seed": 181,
+      "depth": 300,
+      "n": 24
+    },
+    {
+      "brush": "range",
+      "y": 380,
+      "amp": 50,
+      "color": "#5a6a5a",
+      "seed": 182,
+      "depth": 260,
+      "n": 16
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#6a7a4a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#5a7a3a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#6a7a3a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#7a6a40",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a5a3a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#bcb8ae",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 380,
+      "colors": [
+        "#5a4630",
+        "#7a6440",
+        "#4a5a30"
+      ],
+      "size": 2
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 600,
+      "colors": [
+        "#1a1410",
+        "#2a221c",
+        "#3a3028"
+      ],
+      "size": 3
+    },
+    {
+      "brush": "grass",
+      "area": [
+        0,
+        470,
+        1536,
+        554
+      ],
+      "n": 600
+    },
+    {
+      "rect": [
+        120,
+        480,
+        16,
+        380
+      ],
+      "fill": "#b8b4ac",
+      "r": 3
+    },
+    {
+      "line": [
+        128,
+        560,
+        92,
+        530
+      ],
+      "stroke": "#b8b4ac",
+      "width": 5
+    },
+    {
+      "rect": [
+        300,
+        409,
+        22,
+        451
+      ],
+      "fill": "#1e1a18",
+      "r": 3
+    },
+    {
+      "line": [
+        308,
+        489,
+        348,
+        459
+      ],
+      "stroke": "#1e1a18",
+      "width": 5
+    },
+    {
+      "rect": [
+        520,
+        338,
+        16,
+        522
+      ],
+      "fill": "#b8b4ac",
+      "r": 3
+    },
+    {
+      "line": [
+        528,
+        418,
+        492,
+        388
+      ],
+      "stroke": "#b8b4ac",
+      "width": 5
+    },
+    {
+      "rect": [
+        760,
+        447,
+        22,
+        413
+      ],
+      "fill": "#1e1a18",
+      "r": 3
+    },
+    {
+      "line": [
+        768,
+        527,
+        808,
+        497
+      ],
+      "stroke": "#1e1a18",
+      "width": 5
+    },
+    {
+      "rect": [
+        980,
+        376,
+        16,
+        484
+      ],
+      "fill": "#b8b4ac",
+      "r": 3
+    },
+    {
+      "line": [
+        988,
+        456,
+        952,
+        426
+      ],
+      "stroke": "#b8b4ac",
+      "width": 5
+    },
+    {
+      "rect": [
+        1180,
+        305,
+        22,
+        555
+      ],
+      "fill": "#1e1a18",
+      "r": 3
+    },
+    {
+      "line": [
+        1188,
+        385,
+        1228,
+        355
+      ],
+      "stroke": "#1e1a18",
+      "width": 5
+    },
+    {
+      "rect": [
+        1400,
+        414,
+        16,
+        446
+      ],
+      "fill": "#b8b4ac",
+      "r": 3
+    },
+    {
+      "line": [
+        1408,
+        494,
+        1372,
+        464
+      ],
+      "stroke": "#b8b4ac",
+      "width": 5
+    },
+    {
+      "rect": [
+        80,
+        820,
+        440,
+        20
+      ],
+      "fill": "#a8a49c",
+      "r": 8
+    },
+    {
+      "rect": [
+        900,
+        870,
+        380,
+        18
+      ],
+      "fill": "#2a2420",
+      "r": 8
+    },
+    {
+      "brush": "pine",
+      "x": 1290,
+      "y": 260,
+      "s": 1.0
+    },
+    {
+      "group": [
+        {
+          "poly": [
+            [
+              300,
+              880
+            ],
+            [
+              314,
+              840
+            ],
+            [
+              328,
+              880
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              370,
+              876
+            ],
+            [
+              384,
+              832
+            ],
+            [
+              398,
+              876
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              440,
+              872
+            ],
+            [
+              454,
+              824
+            ],
+            [
+              468,
+              872
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              510,
+              880
+            ],
+            [
+              524,
+              840
+            ],
+            [
+              538,
+              880
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              580,
+              876
+            ],
+            [
+              594,
+              832
+            ],
+            [
+              608,
+              876
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              650,
+              872
+            ],
+            [
+              664,
+              824
+            ],
+            [
+              678,
+              872
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              720,
+              880
+            ],
+            [
+              734,
+              840
+            ],
+            [
+              748,
+              880
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              790,
+              876
+            ],
+            [
+              804,
+              832
+            ],
+            [
+              818,
+              876
+            ]
+          ],
+          "fill": "#4a7a3a"
+        },
+        {
+          "poly": [
+            [
+              860,
+              872
+            ],
+            [
+              874,
+              824
+            ],
+            [
+              888,
+              872
+            ]
+          ],
+          "fill": "#4a7a3a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "any": [
+          {
+            "phaseIs": "High Summer"
+          },
+          {
+            "phaseIs": "Late Summer"
+          }
+        ]
+      },
+      "group": [
+        {
+          "circle": [
+            100,
+            760,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            197,
+            801,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            294,
+            842,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            391,
+            763,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            488,
+            804,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            585,
+            845,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            682,
+            766,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            779,
+            807,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            876,
+            848,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            973,
+            769,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1070,
+            810,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1167,
+            851,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1264,
+            772,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1361,
+            813,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            158,
+            854,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            255,
+            775,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            352,
+            816,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            449,
+            857,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            546,
+            778,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            643,
+            819,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            740,
+            860,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            837,
+            781,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            934,
+            822,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1031,
+            863,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1128,
+            784,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1225,
+            825,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1322,
+            866,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            119,
+            787,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            216,
+            828,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            313,
+            869,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            410,
+            790,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            507,
+            831,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            604,
+            872,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            701,
+            793,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            798,
+            834,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            895,
+            875,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            992,
+            796,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1089,
+            837,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1186,
+            878,
+            6
+          ],
+          "fill": "#c8407a"
+        },
+        {
+          "circle": [
+            1283,
+            799,
+            6
+          ],
+          "fill": "#c8407a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            100,
+            760,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            197,
+            801,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            294,
+            842,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            391,
+            763,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            488,
+            804,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            585,
+            845,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            682,
+            766,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            779,
+            807,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            876,
+            848,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            973,
+            769,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1070,
+            810,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1167,
+            851,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1264,
+            772,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1361,
+            813,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            158,
+            854,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            255,
+            775,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            352,
+            816,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            449,
+            857,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            546,
+            778,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            643,
+            819,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            740,
+            860,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            837,
+            781,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            934,
+            822,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1031,
+            863,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1128,
+            784,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1225,
+            825,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            1322,
+            866,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            119,
+            787,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            216,
+            828,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        },
+        {
+          "circle": [
+            313,
+            869,
+            7
+          ],
+          "fill": "#f4f0ec",
+          "opacity": 0.8
+        }
+      ]
+    },
+    {
+      "brush": "stones",
+      "area": [
+        620,
+        940,
+        120,
+        40
+      ],
+      "n": 3,
+      "size": 22,
+      "color": "#9a9088"
+    },
+    {
+      "rect": [
+        640,
+        946,
+        70,
+        10
+      ],
+      "fill": "#d88a30",
+      "r": 4,
+      "opacity": 0.8
+    },
+    {
+      "if": {
+        "flag": "r16_planted"
+      },
+      "group": [
+        {
+          "poly": [
+            [
+              1040,
+              990
+            ],
+            [
+              1046,
+              968
+            ],
+            [
+              1052,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1066,
+              990
+            ],
+            [
+              1072,
+              968
+            ],
+            [
+              1078,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1092,
+              990
+            ],
+            [
+              1098,
+              968
+            ],
+            [
+              1104,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1118,
+              990
+            ],
+            [
+              1124,
+              968
+            ],
+            [
+              1130,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1144,
+              990
+            ],
+            [
+              1150,
+              968
+            ],
+            [
+              1156,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1170,
+              990
+            ],
+            [
+              1176,
+              968
+            ],
+            [
+              1182,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1196,
+              990
+            ],
+            [
+              1202,
+              968
+            ],
+            [
+              1208,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1222,
+              990
+            ],
+            [
+              1228,
+              968
+            ],
+            [
+              1234,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1248,
+              990
+            ],
+            [
+              1254,
+              968
+            ],
+            [
+              1260,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        },
+        {
+          "poly": [
+            [
+              1274,
+              990
+            ],
+            [
+              1280,
+              968
+            ],
+            [
+              1286,
+              990
+            ]
+          ],
+          "fill": "#6ac04a"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 260,
+      "colors": [
+        "#ffffff",
+        "#eef2f6"
+      ],
+      "size": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "r16b_spars",
+      "name": "Black Spars",
+      "rect": [
+        100,
+        360,
+        260,
+        420
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "before": "High Summer"
+            },
+            "text": "Dead trees still standing, black where the fire touched them, silver where the bark fell off since. Dozens of them. When the wind comes they lean together and groan. Every instinct you have says: wrong place, go back."
+          },
+          {
+            "text": "The black spars. They groan when the wind comes, the same as before. It sounds less like a warning now and more like old people getting up out of chairs."
+          }
+        ],
+        "listen": "Creak. A long groan, wood on wood. A knock, as one spar leans into another. Then wind, then nothing.",
+        "use": "You put your palm on a black trunk. Charcoal comes off on your skin. Under the black, the wood is hard and sound. The fire took the bark and left the tree."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_fireweed",
+      "name": "Fireweed",
+      "rect": [
+        380,
+        700,
+        520,
+        150
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Red shoots coming up through the ash in thousands, like the burn is growing hair."
+          },
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "Fireweed in bloom: tall spires of bright magenta, a whole slope of it, humming with bees. The black spars stand up out of a sea of pink."
+          },
+          {
+            "if": {
+              "phaseIs": "Late Summer"
+            },
+            "text": "The fireweed spires are still blooming at the top and going to seed at the bottom, pink above and silver below."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "The fireweed has gone to fluff. When the wind comes the whole burn smokes white with seed, going everywhere, starting over everywhere."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Fireweed stalks gone red and then brown, standing up through the snow like a burned forest of its own."
+          },
+          {
+            "text": "Tall green stems everywhere among the black, each one hung with long narrow leaves. They came because of the fire. That's their whole name."
+          }
+        ],
+        "take": "You leave it. It's busy healing the hill.",
+        "listen": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Dry stalks ticking in the wind."
+          },
+          {
+            "text": "A hum, low and steady. Bees, working the slope."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_cones",
+      "name": "Sealed Cones",
+      "rect": [
+        1220,
+        250,
+        160,
+        300
+      ],
+      "actions": {
+        "look": "One pine came through the fire with its bark scorched and kept going. Its branches are crowded with old cones, some of them years old, and they're shut. Sealed tight, glued with resin, not a scale open. Yoshua's note, tacked to the trunk under a rusted nail, gone soft as cloth: \"Some pines keep their cones shut for years. They only open in a fire's heat. What looks like the end is what they were waiting for.\"",
+        "take": [
+          {
+            "if": {
+              "notFlag": "r16_gotCone"
+            },
+            "text": "You twist one old cone off. Heavy, hard, shut like a fist. Resin on your fingers, sweet and sticky. It's been waiting longer than you've been alive, maybe. You put it in your pocket. It can wait a little longer.",
+            "do": [
+              {
+                "give": "r16_cone"
+              },
+              {
+                "set": "r16_gotCone"
+              }
+            ]
+          },
+          {
+            "if": {
+              "all": [
+                {
+                  "lost": "r16_cone"
+                },
+                {
+                  "notFlag": "r16_coneOpen"
+                }
+              ]
+            },
+            "text": "You twist another sealed cone off the scorched pine. It can wait with you.",
+            "do": [
+              {
+                "give": "r16_cone"
+              }
+            ]
+          },
+          {
+            "text": "You have one. One is enough. The tree needs the rest."
+          }
+        ],
+        "listen": "Nothing. Sealed things are quiet."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_ash",
+      "name": "Burned Ground",
+      "rect": [
+        1000,
+        880,
+        300,
+        110
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r16_planted"
+            },
+            "text": "A bare patch of black, the hottest place the fire burned. Here the ground is still dark, and on top of it, ten tiny pines, each no taller than your finger, standing in a row where you pressed them in. Ten. Every one."
+          },
+          {
+            "text": "A bare black patch where the fire burned hottest. Nothing has come back here yet. It looks like the ground is holding its breath."
+          }
+        ],
+        "use": [
+          {
+            "with": "r16_seeds",
+            "text": "You kneel and press the winged seeds into the black ground, one by one, ten of them, a finger's width under the char. The fire was the worst thing that ever happened to this hill, and it was also what opened the door. You came up here afraid of a lot of things: the dark under the pines, the groaning trees, the drop at the top. Kneeling here with ash on your knees, you notice you're not, and haven't been for a while. When you stand up, something is already green in the row. You don't question it.",
+            "do": [
+              {
+                "take": "r16_seeds"
+              },
+              {
+                "set": "r16_planted"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              }
+            ]
+          },
+          {
+            "with": "*",
+            "text": "Not this. The ground here is waiting for something that came out of fire."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_planted"
+            },
+            "text": "You stand on the black patch. The ash is soft. Nothing's afraid here anymore; it's all already happened."
+          },
+          {
+            "if": {
+              "flag": "r16_planted"
+            },
+            "text": "You stand by the row of tiny pines. They don't need anything from you. You stay anyway.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_flatstone",
+      "name": "Flat Stone",
+      "rect": [
+        600,
+        920,
+        160,
+        80
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r16_cairn"
+                },
+                {
+                  "notHas": "r16_stone"
+                }
+              ]
+            },
+            "text": "A flat stone half-buried by a burned stump, the size of two hands and flat as a plate. One face is crusted with bright orange lichen, round splotches grown together; the other face, the one in the dirt, is pale and bare. Lichen grows slowly and only where the light reaches. This side looked at the sky for a long, long time."
+          },
+          {
+            "text": "A pale flat dent in the ash where a stone used to sit."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "all": [
+                {
+                  "notFlag": "r16_cairn"
+                },
+                {
+                  "notHas": "r16_stone"
+                }
+              ]
+            },
+            "text": "You lift it out. Heavy, flat, cold on the pale side and sun-warm on the lichen side. It didn't fall here from the burn. It rolled here from somewhere higher.",
+            "do": [
+              {
+                "give": "r16_stone"
+              }
+            ]
+          },
+          {
+            "text": "Nothing there now but the dent it left."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_holes",
+      "name": "Woodpecker Holes",
+      "rect": [
+        740,
+        300,
+        140,
+        300
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Summer"
+            },
+            "text": "A bright blue bird sits in one of the woodpecker holes, a mountain bluebird, the blue of a gas flame. It flies off and comes back with a beetle. Someone's nesting."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The holes are empty now. Snow has drifted into the lower ones."
+          },
+          {
+            "text": "A black spar riddled with holes, some fresh and pale inside. Something comes to burns on purpose to eat the beetles that come to burned trees."
+          }
+        ],
+        "listen": "Tapping. Then a sound like someone shaking a box of thumbtacks: chicks, inside the spar, wanting more."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_young",
+      "name": "Young Pines",
+      "rect": [
+        260,
+        760,
+        400,
+        120
+      ],
+      "actions": {
+        "look": "Little pines all through the burn, knee-high, waist-high, all about the same age. They came up the spring after the fire, all at once, like a crowd that had been waiting outside a door.",
+        "stay": "You stand among them. They're barely taller than Amiya. In fifty years this'll be dark under them again, and someone will be afraid of it, and that's fine."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_charcoal",
+      "name": "Charcoal",
+      "rect": [
+        80,
+        800,
+        440,
+        60
+      ],
+      "actions": {
+        "look": "A fallen trunk burned through to charcoal, black and glittery, broken in squares like a crocodile's back.",
+        "take": "You break off a bit and draw a circle on your palm with it. You don't know why. It feels like the right mark.",
+        "use": "It crumbles in your hand like old bread and leaves your fingers black. The fire's handwriting, everywhere."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_morels",
+      "name": "Something in the Ash",
+      "rect": [
+        900,
+        780,
+        120,
+        90
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Odd honeycombed caps poking up out of the ash, brown and wrinkled. Mushrooms come after fires. You know what Yoshua's notebook says about mushrooms."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Snow on the ash."
+          },
+          {
+            "text": "Ash and needles and a bit of green."
+          }
+        ],
+        "eat": "Never eat a mushroom you can't positively identify. You don't know these. You leave them."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_smell",
+      "name": "The Smell",
+      "rect": [
+        500,
+        450,
+        400,
+        180
+      ],
+      "actions": {
+        "look": "Under the green smell of the fireweed: smoke. Old smoke, years old, in the wood and the dirt. Your body knows that smell before your mind does: run.",
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_smoke"
+            },
+            "text": "You don't run. You stand in the smell of old smoke and let your body say what it says. Run. Run. It's over. It's been over for years. Your heart slows down. The fireweed nods. The thing your body was afraid of happened a long time ago, and this is what came after.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r16_smoke"
+              }
+            ]
+          },
+          {
+            "text": "Old smoke and fireweed. It doesn't say run anymore. It says: after."
+          }
+        ],
+        "listen": "Wind through dead branches, a sound like something breathing out."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_rings",
+      "name": "Cut Stump",
+      "rect": [
+        1060,
+        640,
+        120,
+        100
+      ],
+      "actions": {
+        "look": "A stump someone sawed flat after the fire, to clear the trail. The rings are tight and many, and near the middle, one ring is black: an older fire, long before this one. The tree lived through it and kept going for a hundred more rings.",
+        "use": "You count in from the bark to the black ring, lose track, start again, lose track. It doesn't matter how many. It's enough that it's there, and then more rings after it.",
+        "stay": "You sit on the stump. It's warm. Every ring under you is a year this tree didn't know was coming."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16b_trail",
+      "name": "Trail to the Ridge",
+      "rect": [
+        1380,
+        560,
+        150,
+        220
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Above the burn, a white line of snow on bare rock, and the sky."
+          },
+          {
+            "text": "Above the burn the trees give out entirely and the trail goes up over bare gray rock, toward nothing but sky."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    }
+  ],
+  "exits": [
+    {
+      "to": "aspens",
+      "label": "Down to the aspens"
+    },
+    {
+      "to": "ridge",
+      "label": "Up onto the ridge",
+      "via": [
+        "r16b_trail"
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It smells like smoke. Old smoke. I keep wanting to run.\""
+    },
+    {
+      "text": "\"Look how green it is under the black.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "One scorched pine kept all its cones shut.",
+      "if": {
+        "notFlag": "r16_gotCone"
+      }
+    },
+    "Black above, green below."
+  ]
+}

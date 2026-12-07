@@ -1,0 +1,760 @@
+{
+  "id": "pinewood",
+  "name": "The Pine Wood",
+  "ambient": [
+    "wind",
+    "birds"
+  ],
+  "first": "The game trail leaves the hills and goes in under the pines, and the light changes all at once, as if somebody drew a curtain. Needles hush your feet. It's very quiet. The quiet feels like it's listening.",
+  "desc": [
+    {
+      "if": {
+        "before": "High Summer"
+      },
+      "text": "Ponderosa pines, a needle floor, dim and still. Something somewhere is watching. Probably."
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "text": "Snow on the pine boughs, the needle floor pale, every sound muffled."
+    },
+    {
+      "text": "Ponderosa pines, the needle floor, the blazed trees going uphill. It smells like vanilla in here, and it's yours now, the quiet."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 520,
+      "sunX": 527
+    },
+    {
+      "brush": "range",
+      "y": 300,
+      "amp": 110,
+      "color": "#8a96a8",
+      "snow": true,
+      "seed": 161,
+      "depth": 300,
+      "n": 24
+    },
+    {
+      "brush": "range",
+      "y": 380,
+      "amp": 50,
+      "color": "#5a6a5a",
+      "seed": 162,
+      "depth": 260,
+      "n": 16
+    },
+    {
+      "brush": "forest",
+      "y": 440,
+      "x0": -20,
+      "x1": 1556,
+      "n": 110,
+      "s": 0.4
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#7a8a50",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#7a8a4a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a8a50",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a7c4c",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a6c44",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#c8c4ba",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 380,
+      "colors": [
+        "#5a4630",
+        "#7a6440",
+        "#4a5a30"
+      ],
+      "size": 2
+    },
+    {
+      "brush": "grass",
+      "area": [
+        0,
+        470,
+        1536,
+        554
+      ],
+      "n": 500,
+      "k": 0.7
+    },
+    {
+      "brush": "pine",
+      "x": 140,
+      "y": 190,
+      "s": 1.5
+    },
+    {
+      "brush": "pine",
+      "x": 420,
+      "y": 250,
+      "s": 1.2
+    },
+    {
+      "brush": "pine",
+      "x": 1120,
+      "y": 230,
+      "s": 1.3
+    },
+    {
+      "brush": "pine",
+      "x": 1400,
+      "y": 170,
+      "s": 1.6
+    },
+    {
+      "brush": "pine",
+      "x": 780,
+      "y": 300,
+      "s": 0.9
+    },
+    {
+      "brush": "rocks",
+      "area": [
+        1180,
+        840,
+        260,
+        90
+      ],
+      "n": 4,
+      "size": 34,
+      "color": "#7a8a70"
+    },
+    {
+      "brush": "bush",
+      "x": 640,
+      "y": 900,
+      "r": 70,
+      "n": 40,
+      "berries": 10,
+      "seed": 162
+    },
+    {
+      "brush": "stones",
+      "area": [
+        880,
+        760,
+        160,
+        60
+      ],
+      "n": 14,
+      "size": 10,
+      "color": "#6a5038"
+    },
+    {
+      "path": "M640 1024 Q700 820 760 700 T800 470",
+      "stroke": "#9a8460",
+      "width": 26,
+      "fill": "none",
+      "opacity": 0.35
+    },
+    {
+      "rect": [
+        948,
+        560,
+        60,
+        180
+      ],
+      "fill": "#4a3624",
+      "r": 8
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        0,
+        900,
+        600,
+        120
+      ],
+      "n": 20
+    },
+    {
+      "brush": "birds",
+      "x": 600,
+      "y": 120,
+      "w": 300,
+      "h": 60,
+      "n": 3
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 260,
+      "colors": [
+        "#ffffff",
+        "#eef2f6"
+      ],
+      "size": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "r16w_trunks",
+      "name": "Ponderosa Trunks",
+      "rect": [
+        60,
+        380,
+        200,
+        330
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "The sun has warmed the bark and the whole wood smells like a bakery. You stand with your face against a tree like a fool and nobody sees."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Snow caught in the cracks of the bark, white lines in the orange, like the puzzle's been drawn on."
+          },
+          {
+            "text": "Tall pines with bark in thick orange plates, each plate edged in black, fitted together like a puzzle that was never in a box. Put your nose in a crack: vanilla, or butterscotch. Nobody believes you until they try it."
+          }
+        ],
+        "take": "A plate of bark flakes off in your hand, light as paper. Under it, a smaller plate, and under that a smaller one. You put it back. It doesn't go back.",
+        "listen": "A creak high up, where two trunks rub in the wind. Then nothing. Then the creak again, patient as a door.",
+        "use": "You knock on the trunk. It doesn't answer, but it doesn't seem to mind."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_needles",
+      "name": "Needle Floor",
+      "rect": [
+        300,
+        900,
+        300,
+        110
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Needles still damp from the snowmelt, dark and springy. Little pale shoots pushing up through, the first of the year."
+          },
+          {
+            "if": {
+              "phaseIs": "Late Summer"
+            },
+            "text": "Needles dry as straw, crackling. Dry enough to remind you that a wood like this is waiting for something."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Snow on the needles, but thin; the pines hold most of it up in their arms."
+          },
+          {
+            "text": "A floor of brown needles, inches deep, soft as a carpet. Your footsteps vanish into it. Nothing grows here but what the pines allow."
+          }
+        ],
+        "take": "A handful of needles, long, in bundles of three. You let them go. There are a few billion more.",
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_satNeedles"
+            },
+            "text": "You sit on the needles. They're warmer than the air. After a while the wood forgets you're there and starts up again: a nuthatch, a squirrel, the long hush of wind in the tops.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_satNeedles"
+              }
+            ]
+          },
+          {
+            "text": "You sit again. The wood goes on without you, which is restful."
+          }
+        ],
+        "listen": "Underfoot, a faint tick, tick: needles settling as the day warms."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_blazes",
+      "name": "Old Blazes",
+      "rect": [
+        500,
+        420,
+        180,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The old cuts, rimmed with snow. Every eye looking uphill, as if something up there is worth seeing."
+          },
+          {
+            "text": "Old cuts in the bark at head height, one per tree, uphill as far as you can see. Somebody marked a trail here a long time ago. The trees grew bark lips over every cut, and now each one looks like an eye, and every eye is looking uphill."
+          }
+        ],
+        "use": "You run your thumb along a healed cut. The tree took the wound and made a lid for it. Then it went on growing.",
+        "listen": "They're quiet. They've been looking uphill for a hundred years without saying a word about it."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_midden",
+      "name": "Squirrel Midden",
+      "rect": [
+        1080,
+        680,
+        180,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "The squirrel with the tufted ears runs up and down, cheeks stuffed, burying and burying. It knows what's coming."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Little tracks in the snow from the midden to the trunk and back. The squirrel is home. It planned for this."
+          },
+          {
+            "text": "A heap of stripped cone scales at the foot of a pine, piled knee high: years of a squirrel's dinners. A gray squirrel with tufted ears watches you from a branch, chewing."
+          }
+        ],
+        "take": "You leave its pantry alone. It's worked harder than you this year.",
+        "speak": "\"Hello.\" The squirrel stops chewing. It considers you. It goes back to chewing.",
+        "listen": "Scolding, from above. Long, offended, and very specific."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_snag",
+      "name": "Dead Snag",
+      "rect": [
+        1300,
+        280,
+        150,
+        330
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Drumming from the snag: a woodpecker telling the whole wood this tree is taken."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The snag is quiet now. One hole has a little snow in its lip, like a mouth that ate some."
+          },
+          {
+            "text": "A dead pine, still standing, silver and stripped, full of holes in neat rows. Something drums on it, somewhere you can't see."
+          }
+        ],
+        "listen": "Rat-a-tat-tat. Stop. Rat-a-tat-tat. Not looking for food. Just saying here I am, as loud as it can.",
+        "use": "You knock back. Rat-a-tat. The drumming stops. Then, from somewhere else, an answer."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_shelf",
+      "name": "Shelf Fungus",
+      "rect": [
+        930,
+        560,
+        100,
+        170
+      ],
+      "actions": {
+        "look": "A stump with shelves growing out of it, hard and pale-edged and banded like tree rings of their own. It's eating the stump very, very slowly.",
+        "eat": "No. You can't name it for certain, and up here that's the only rule: what you can't name, you don't eat.",
+        "take": "It's harder than wood. It doesn't want to come, and you don't make it."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_kinnik",
+      "name": "Kinnikinnick",
+      "rect": [
+        600,
+        820,
+        170,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Tiny pink bell flowers hanging under the leaves of the low mat."
+          },
+          {
+            "if": {
+              "phaseIs": "Late Summer"
+            },
+            "text": "Small red berries in the kinnikinnick, bright as beads against the needles."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "Red berries in the kinnikinnick. The birds will want these when the snow comes."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Red berries and green leaves poking up through the snow. Somebody's winter pantry, left out on purpose."
+          },
+          {
+            "text": "A low mat of small, shiny, leathery leaves over the ground, the kind of green that stays all winter."
+          }
+        ],
+        "eat": "You try one berry. Mealy, nearly tasteless. You leave the rest for whoever needs it more.",
+        "take": "You leave it. It holds the slope together with its whole small body."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_web",
+      "name": "Web Between Saplings",
+      "rect": [
+        240,
+        580,
+        160,
+        140
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "A web full of morning dew, every strand a line of tiny lamps."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "An enormous web, the spider fat with summer. She's building every night now, and taking it down every morning."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The web is empty. Frost drew it white before it broke. You can still see the shape of it in the air."
+          },
+          {
+            "text": "A web strung between two saplings, perfect, a spider waiting at the center with her legs drawn in."
+          }
+        ],
+        "use": "You put your finger near and the whole web trembles. The spider doesn't move. She's not afraid of you. She's waiting to see what you are.",
+        "speak": "\"Good work.\" She doesn't need you to say so."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_watcher",
+      "name": "Something Watching",
+      "rect": [
+        700,
+        520,
+        130,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "r16_stump"
+            },
+            "text": "Something stands between the trees, dark, about your height, not moving. Your neck prickles. You don't look away and it doesn't look away. A long time. Then a cloud moves and it's a stump with a broken limb, that's all, and your heart is pounding anyway.",
+            "do": [
+              {
+                "set": "r16_stump"
+              }
+            ]
+          },
+          {
+            "if": {
+              "before": "Early Fall"
+            },
+            "text": "The stump you were afraid of. Dark, your height, its broken arm out. It looks like a man waiting for a ride. You nod to it on your way past now."
+          },
+          {
+            "text": "The stump. Somebody has hung a pine cone on its broken arm, like a lantern. Maybe you did, and forgot."
+          }
+        ],
+        "speak": [
+          {
+            "if": {
+              "all": [
+                {
+                  "flag": "r16_stump"
+                },
+                {
+                  "notFlag": "r16_stumpHi"
+                }
+              ]
+            },
+            "text": "\"Good morning.\" It doesn't answer, but it was a stump the whole time, and you said good morning anyway. Something in you unclenches.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_stumpHi"
+              }
+            ]
+          },
+          {
+            "text": "\"Good morning.\" It feels normal now, saying good morning to a stump."
+          }
+        ],
+        "listen": "Nothing. That was the scary part, before. Now it's just quiet."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_shaft",
+      "name": "Shaft of Sun",
+      "rect": [
+        820,
+        120,
+        160,
+        380
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "The sun shaft is hot and gold, and a single moth is going up and down in it like it's an elevator."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The beam comes down full of falling snow, each flake lit up for a moment on its way down."
+          },
+          {
+            "text": "One beam of sun comes down through a hole in the canopy, full of floating dust and seeds, and lands on one patch of needles as if pointing."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_shaft"
+            },
+            "text": "You stand where the beam lands. Warm on your face. The rest of the wood is dim and the patch you stand in is bright, and for a second it feels like you've been chosen for something. Then the cloud comes and you're just in the woods. Both feel right.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_shaft"
+              }
+            ]
+          },
+          {
+            "text": "Warm, then not. You don't need it to stay."
+          }
+        ],
+        "take": "You close your hand on it. Your hand is lit up. You open it. Still lit up. You can't take it, but you can be in it."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_moss",
+      "name": "Mossy Rocks",
+      "rect": [
+        1160,
+        820,
+        300,
+        120
+      ],
+      "actions": {
+        "look": "A spill of rocks under the pines, every one wearing a thick green coat of moss on the north and the top. Shade stones. They've been sitting in the dark a long time.",
+        "take": [
+          {
+            "text": "You turn one over. Moss on the top, moss on the north, wet black underneath. It's been in the shade its whole life. Nothing that sat high on a ridge in the sun would look like this. You put it back."
+          }
+        ],
+        "use": "You press the moss. Water comes out like a sponge."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16w_trail",
+      "name": "Trail Uphill",
+      "rect": [
+        700,
+        300,
+        140,
+        180
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Tracks in the snow on the trail uphill: deer, and something smaller, and now yours."
+          },
+          {
+            "text": "The game trail goes on uphill, between the blazed trees, toward a pale shimmer where the pines thin out."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    }
+  ],
+  "exits": [
+    {
+      "to": "hills",
+      "label": "Back down to the hills"
+    },
+    {
+      "to": "aspens",
+      "label": "Uphill, to the aspens",
+      "via": [
+        "r16w_trail"
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It's so quiet up here. Not empty quiet. Full quiet.\""
+    },
+    {
+      "text": "\"Don't eat anything up here we can't name.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "The blazes on the trees all face uphill.",
+      "if": {
+        "notFlag": "r16_cairn"
+      }
+    },
+    "Ponderosa, needles, quiet. The wood is listening; so can you."
+  ]
+}

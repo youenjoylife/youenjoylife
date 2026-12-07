@@ -1,0 +1,904 @@
+{
+  "id": "ridge",
+  "name": "The Ridge",
+  "ambient": [
+    "wind"
+  ],
+  "first": "Above the burn the trail gives out onto bare gray rock and suddenly the whole valley is under you: the hills, the land, the roof of the house no bigger than a thumbnail. Wind. A broken cairn. Nothing between you and the sky.",
+  "desc": [
+    {
+      "if": {
+        "flag": "r16_cairn"
+      },
+      "text": "The ridge: wind, rock, the whole valley, and the mended cairn pointing home."
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "text": "The ridge, snow blowing across bare rock, the valley white below."
+    },
+    {
+      "text": "Wind, bare rock, a broken cairn, and the whole valley far below."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 760,
+      "sunX": 1100
+    },
+    {
+      "brush": "range",
+      "y": 220,
+      "amp": 140,
+      "color": "#a8b0c4",
+      "snow": true,
+      "seed": 191,
+      "depth": 320,
+      "n": 28
+    },
+    {
+      "brush": "range",
+      "y": 420,
+      "amp": 60,
+      "color": "#7a8a78",
+      "seed": 192,
+      "depth": 260,
+      "n": 22
+    },
+    {
+      "brush": "forest",
+      "y": 560,
+      "x0": -20,
+      "x1": 1556,
+      "n": 150,
+      "s": 0.22
+    },
+    {
+      "rect": [
+        560,
+        590,
+        220,
+        70
+      ],
+      "fill": "#9a8a5a",
+      "r": 20,
+      "opacity": 0.7
+    },
+    {
+      "rect": [
+        640,
+        600,
+        14,
+        12
+      ],
+      "fill": "#6a4a30"
+    },
+    {
+      "rect": [
+        690,
+        612,
+        18,
+        10
+      ],
+      "fill": "#7a3a2a"
+    },
+    {
+      "ellipse": [
+        600,
+        640,
+        16,
+        6
+      ],
+      "fill": "#6a9ab8"
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#9a9a88",
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#94966e",
+      "if": {
+        "phaseIs": "Early Summer"
+      }
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#a09a72",
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#a8966a",
+      "if": {
+        "phaseIs": "Late Summer"
+      }
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#a88a60",
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "poly": [
+        [
+          0,
+          760
+        ],
+        [
+          300,
+          700
+        ],
+        [
+          700,
+          730
+        ],
+        [
+          1100,
+          690
+        ],
+        [
+          1536,
+          720
+        ],
+        [
+          1536,
+          1024
+        ],
+        [
+          0,
+          1024
+        ]
+      ],
+      "fill": "#e4e4e0",
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "brush": "rocks",
+      "area": [
+        100,
+        760,
+        1300,
+        200
+      ],
+      "n": 9,
+      "size": 44,
+      "color": "#8a8a84"
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        760,
+        1536,
+        260
+      ],
+      "n": 300,
+      "colors": [
+        "#d88a30",
+        "#c8c060",
+        "#8a9a6a"
+      ],
+      "size": 3
+    },
+    {
+      "brush": "pine",
+      "x": 1350,
+      "y": 420,
+      "s": 1.1
+    },
+    {
+      "group": [
+        {
+          "rect": [
+            1000,
+            720,
+            90,
+            34
+          ],
+          "fill": "#8a8680",
+          "r": 8
+        },
+        {
+          "rect": [
+            1010,
+            690,
+            70,
+            32
+          ],
+          "fill": "#9a948c",
+          "r": 8
+        },
+        {
+          "rect": [
+            1022,
+            662,
+            48,
+            30
+          ],
+          "fill": "#8a8680",
+          "r": 8
+        }
+      ]
+    },
+    {
+      "if": {
+        "flag": "r16_cairn"
+      },
+      "group": [
+        {
+          "rect": [
+            1026,
+            640,
+            44,
+            22
+          ],
+          "fill": "#9a948c",
+          "r": 6
+        },
+        {
+          "rect": [
+            1030,
+            640,
+            36,
+            6
+          ],
+          "fill": "#d88a30",
+          "r": 3
+        }
+      ]
+    },
+    {
+      "brush": "birds",
+      "x": 200,
+      "y": 120,
+      "w": 400,
+      "h": 80,
+      "n": 2
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "brush": "speckle",
+      "area": [
+        0,
+        0,
+        1536,
+        760
+      ],
+      "n": 200,
+      "colors": [
+        "#ffffff"
+      ],
+      "size": 2.5
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "r16r_cairn",
+      "name": "Broken Cairn",
+      "rect": [
+        980,
+        620,
+        140,
+        150
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "flag": "r16_cairn"
+            },
+            "text": "A cairn, the stones you stacked, the flat one on top with its orange lichen face up to the sky where it belongs. Through the notch between the top two stones you can sight straight down the mountain to the house."
+          },
+          {
+            "text": "A cairn: stones stacked chest high, the kind people build so whoever comes up here in fog can find the trail. The top one has fallen off and gone. Where it sat, the stone below has a pale, clean, flat scar the size of two hands. Whatever goes back up there has to sit flat. And it has to be a stone that spent its life looking at the sky, not hiding from it."
+          }
+        ],
+        "use": [
+          {
+            "with": "r16_stone",
+            "text": "You set the flat stone on top, orange lichen up, pale side down, the way it sat for a hundred years. It settles into its scar with a small click, like a lid going on a jar. You crouch to check it's steady, and your eye lines up with the notch between the top two stones. Framed in it, perfectly, far below: the roof of the house, the pond, the gate. Someone built this to point home. Whoever walked these woods scared and lost in the fog only had to find the cairn and look through it.",
+            "do": [
+              {
+                "take": "r16_stone"
+              },
+              {
+                "set": "r16_cairn"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "with": "stone",
+            "text": "You hold the river stone up to the scar. It's smooth and round all over, and it rocks on the flat. Water shaped it; it never sat on anything. It would roll off in the first wind."
+          },
+          {
+            "with": "*",
+            "if": {
+              "notFlag": "r16_cairn"
+            },
+            "text": "That won't sit in the flat pale scar. It needs a flat stone, one that faced the sky."
+          },
+          {
+            "if": {
+              "flag": "r16_cairn"
+            },
+            "text": "The cairn is whole. It doesn't need anything else."
+          },
+          {
+            "text": "The top stone's gone. Something flat has to go back up there, something that faced the sky. Not anything from here: the stones up here are all chunks, and none of them fits the scar."
+          }
+        ],
+        "take": "You don't take a cairn apart. Someone might need it."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_line",
+      "name": "Through the Notch",
+      "rect": [
+        1030,
+        630,
+        40,
+        40
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "Through the notch: the house, and a thread of smoke from its chimney, and the whole valley gone gold around it."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Through the notch: the house, its roof white, smoke going straight up in the still cold. Home, from a long way off."
+          },
+          {
+            "text": "Through the notch in the cairn: the house, the pond, the gate, small and clear and exactly where they are. If you ever get lost up here you'll only have to find this."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_sighted"
+            },
+            "text": "You keep your eye at the notch a long time. Down there is everything you were afraid of losing in the spring. From up here it looks like it was always going to be fine. Maybe it was. Maybe you made it fine. You can't tell the difference from this high, and you find you don't need to.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_sighted"
+              }
+            ]
+          },
+          {
+            "text": "Home, through the notch. Still there."
+          }
+        ]
+      },
+      "tag": "r16woods",
+      "if": {
+        "flag": "r16_cairn"
+      }
+    },
+    {
+      "id": "r16r_view",
+      "name": "The Homestead, Far Below",
+      "rect": [
+        480,
+        560,
+        400,
+        140
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "Far below, the land is green in patches and brown in patches: the parts you've woken up and the parts still asleep."
+          },
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "Far below, the land shimmers in the heat. You can see the garden, a green square, from here. You did that."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "Far below, everything gold, and the dark line of the river bending past the bottom of the land like a hand around a cup."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Far below, white. Smoke from the chimney. Someone's keeping the fire in. It's you, later."
+          },
+          {
+            "text": "The whole homestead, down there in the fold of the hills: the house no bigger than your thumbnail, the barn, the dark spot of the pond. A thread of road. It looks like a drawing someone made of it."
+          }
+        ],
+        "listen": "From this high you can hear nothing of it. Not a goat, not a door. Only wind, and your own breath."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_wind",
+      "name": "Wind",
+      "rect": [
+        0,
+        0,
+        1536,
+        120
+      ],
+      "actions": {
+        "look": "You can't see it, but you can see everything it touches: grass laid flat, the one pine bent the same way all its life, your own sleeve snapping.",
+        "listen": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Wind with snow in it, hissing across the rock."
+          },
+          {
+            "text": "Wind across bare rock, a long steady roar like a river in the air."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_wind"
+            },
+            "text": "You lean into the wind until it holds you up. For a moment you're not standing on the ridge, you're standing on the wind, and it's holding you the way water holds a swimmer.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_wind"
+              }
+            ]
+          },
+          {
+            "text": "You lean into the wind again. It still holds."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_hawk",
+      "name": "Hawk",
+      "rect": [
+        200,
+        120,
+        360,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "No hawk now. Only gray sky, and the snow taking its time."
+          },
+          {
+            "text": "A hawk turning circles over the valley, red tail flashing when it banks. It doesn't flap. It doesn't have to."
+          }
+        ],
+        "stay": "You watch the hawk go round and round without moving its wings, riding air that comes up off the warm rocks. It's not trying. It just knows where the lift is.",
+        "speak": "\"Show me.\" The hawk tips one wing and slides off down the valley. That's either an answer or not."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_pine",
+      "name": "Wind-bent Pine",
+      "rect": [
+        1260,
+        360,
+        220,
+        380
+      ],
+      "actions": {
+        "look": "An old pine growing out of a crack in the rock, every branch on one side, all pointing downwind like a flag. It's been bent by the same wind its whole life, and it isn't broken. It just grew into the shape the wind made room for.",
+        "use": "You put your hand on the trunk. Hard as bone, smooth where the wind has polished it.",
+        "listen": "The wind in its needles, a high thin whistle, like someone far off calling a dog."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_slab",
+      "name": "Granite Slab",
+      "rect": [
+        140,
+        800,
+        420,
+        130
+      ],
+      "actions": {
+        "look": "A long flat slab of gray granite, warm in the sun, the perfect size for a person to lie on.",
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_slab"
+            },
+            "text": "You lie on the warm rock and look straight up. Nothing above you but sky. Nothing under you but a mountain. For a while you can't tell which one you're lying on. You came here afraid of everything and now here you are, lying on the top of the world, and the world's fine with it.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r16_slab"
+              }
+            ]
+          },
+          {
+            "text": "You lie on the warm rock a while and watch clouds. They don't go anywhere in particular."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_lichen",
+      "name": "Lichen",
+      "rect": [
+        600,
+        860,
+        340,
+        120
+      ],
+      "actions": {
+        "look": "Lichen on every rock: orange, yellow-green, gray, in round splotches that have grown into each other, like maps of places nobody has named. Some of these patches are older than the house. They only grow where the sky can see them.",
+        "take": "It's part of the rock now. You'd need a chisel, and you'd be taking a hundred years."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_clouds",
+      "name": "Clouds",
+      "rect": [
+        700,
+        100,
+        500,
+        220
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Summer"
+            },
+            "text": "A thunderhead building over the peaks, white on top and black underneath, getting taller every minute. Up here you don't wait to see where it goes."
+          },
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "A thunderhead building over the peaks, black-bellied, growing fast. On a ridge you go down before it arrives, not after."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "High thin clouds, mares' tails, combed out by wind you can't feel down here."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "A gray lid of cloud, low enough to touch, snow coming out of it a flake at a time."
+          },
+          {
+            "text": "Clouds over the peaks, white, piled, in no hurry."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_ravens",
+      "name": "Ravens",
+      "rect": [
+        600,
+        300,
+        260,
+        140
+      ],
+      "actions": {
+        "look": "Two ravens tumbling over the ridge, flipping upside down on purpose, croaking at each other. They're not hunting. They're playing.",
+        "speak": "\"Hey.\" One raven answers with a sound exactly like a drop of water falling into a bucket. Then a sound like a door creaking. Then it laughs.",
+        "listen": "Croaks, clicks, a bell-like knock. A whole language you don't speak, but it sounds like jokes."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_edge",
+      "name": "The Edge",
+      "rect": [
+        0,
+        640,
+        180,
+        160
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "before": "High Summer"
+            },
+            "text": "The rock simply ends. Past it: air, and far below, treetops like moss. Your legs go weak. You step back without deciding to."
+          },
+          {
+            "text": "The edge, where the rock ends and the air starts. Your legs still notice. But your legs aren't the whole of you anymore."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Summer"
+                },
+                {
+                  "notFlag": "r16_edge"
+                }
+              ]
+            },
+            "text": "You go to the edge and sit down on it, slow, and put your feet over. Everything in you says no. You breathe. You keep breathing. After a long time, the no gets quiet, and what's left is: air, light, far-off treetops, a hawk going round below your feet. Below your feet. You stay until it's just beautiful.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 2
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r16_edge"
+              }
+            ]
+          },
+          {
+            "if": {
+              "flag": "r16_edge"
+            },
+            "text": "You sit at the edge again, feet over. It's just beautiful now."
+          },
+          {
+            "text": "You get close, then stop. Not yet. That's all right. The edge will still be here."
+          }
+        ],
+        "listen": "Wind coming up the cliff from far below, smelling of pines."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16r_down",
+      "name": "The Way Down",
+      "rect": [
+        1380,
+        820,
+        156,
+        180
+      ],
+      "actions": {
+        "look": "A steep scramble down the face of the ridge, straight toward the homestead. Faster than the way you came, if you trust your feet."
+      },
+      "tag": "r16woods"
+    }
+  ],
+  "exits": [
+    {
+      "to": "burn",
+      "label": "Down to the old burn"
+    },
+    {
+      "to": "land",
+      "label": "Scramble straight down to the land",
+      "via": [
+        "r16r_down"
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"Is that our house? It's so small.\""
+    },
+    {
+      "text": "\"I'm not going near the edge. You go.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "The cairn's top stone is gone. Its scar is flat and pale.",
+      "if": {
+        "notFlag": "r16_cairn"
+      }
+    },
+    "Wind, rock, sky, and home far below."
+  ]
+}

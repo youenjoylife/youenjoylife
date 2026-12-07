@@ -3874,12 +3874,71 @@
         ]
       },
       "tag": "r11grammar"
+    },
+    {
+      "id": "r16_trail",
+      "name": "Game Trail into the Pines",
+      "rect": [
+        110,
+        330,
+        200,
+        220
+      ],
+      "if": {
+        "any": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "fireMade"
+          }
+        ]
+      },
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "A game trail climbs into the snowy pines above the hills, and in the snow, deer prints going up."
+          },
+          {
+            "text": "A narrow game trail leaves the clay bank and climbs into the pines above the hills, hoof-printed, dark under the trees. You can't see where it goes."
+          }
+        ],
+        "listen": "From up in the pines: wind, a woodpecker, and under it, a quiet that goes a long way back."
+      },
+      "tag": "r16woods"
     }
   ],
   "exits": [
     {
       "to": "land",
       "label": "Back down to the land"
+    },
+    {
+      "to": "pinewood",
+      "label": "Up the game trail, into the woods",
+      "tag": "r16woods",
+      "via": [
+        "r16_trail"
+      ],
+      "hidden": {
+        "by": [
+          "r16_trail"
+        ],
+        "text": "The game trail climbs from the hills into the pines. Above them, the woods, and above the woods a ridge."
+      },
+      "show": {
+        "any": [
+          {
+            "phase": "Early Summer"
+          },
+          {
+            "flag": "fireMade"
+          }
+        ]
+      }
     }
   ],
   "friend": [

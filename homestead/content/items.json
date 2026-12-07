@@ -3521,6 +3521,39 @@
         ]
       },
       "tag": "r13bugs"
+    },
+    "r16_cone": {
+      "name": "Sealed Cone",
+      "look": "A pine cone from the old burn, shut tight with resin, heavy as a stone. Yoshua's note on the tree: \"They only open in a fire's heat.\" Not a summer fire. A real one, when the cold comes.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#6a4a2a",
+        "color2": "#9a7040"
+      },
+      "keep": true,
+      "tag": "r16woods"
+    },
+    "r16_seeds": {
+      "name": "Winged Seeds",
+      "look": "A handful of small dark pine seeds, each with one papery wing, from the cone the fire opened. They came out of fire. They belong back where the fire was.",
+      "glyph": {
+        "shape": "seedling",
+        "color": "#4a3a2a",
+        "color2": "#c8b088"
+      },
+      "keep": true,
+      "tag": "r16woods"
+    },
+    "r16_stone": {
+      "name": "Flat Lichen Stone",
+      "look": "A flat stone the size of two hands, one face crusted with orange lichen, the other pale and bare. The lichen side looked at the sky for a very long time. Somewhere high up, it must have sat on top of something.",
+      "glyph": {
+        "shape": "potato",
+        "color": "#9a948c",
+        "color2": "#d88a30"
+      },
+      "keep": true,
+      "tag": "r16woods"
     }
   },
   "recipes": [

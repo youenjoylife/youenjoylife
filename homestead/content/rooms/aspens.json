@@ -1,0 +1,8603 @@
+{
+  "id": "aspens",
+  "name": "The Aspen Grove",
+  "ambient": [
+    "wind",
+    "birds",
+    "creek"
+  ],
+  "first": "Above the pines the trunks turn white. A grove of aspen, hundreds of slim pale trunks, every leaf trembling though you can't feel any wind. The bark is covered in black marks shaped like eyes.",
+  "desc": [
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "text": "The aspen grove, all gold. Light comes down through it like through a church window."
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "text": "The aspen grove, bare, white trunks against white snow, black eyes everywhere."
+    },
+    {
+      "text": "White trunks, trembling leaves, the eyes in the bark, the seep."
+    }
+  ],
+  "art": [
+    {
+      "brush": "sky",
+      "h": 520,
+      "sunX": 597
+    },
+    {
+      "brush": "range",
+      "y": 300,
+      "amp": 110,
+      "color": "#8a96a8",
+      "snow": true,
+      "seed": 171,
+      "depth": 300,
+      "n": 24
+    },
+    {
+      "brush": "range",
+      "y": 380,
+      "amp": 50,
+      "color": "#5a6a5a",
+      "seed": 172,
+      "depth": 260,
+      "n": 16
+    },
+    {
+      "brush": "forest",
+      "y": 440,
+      "x0": -20,
+      "x1": 1556,
+      "n": 110,
+      "s": 0.4
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#7a8a50",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Spring"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#7a8a4a",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a8a50",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "High Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a7c4c",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Late Summer"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#8a6c44",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "Early Fall"
+      }
+    },
+    {
+      "rect": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "fill": "#c8c4ba",
+      "r": 0,
+      "noEdge": true,
+      "if": {
+        "phaseIs": "First Frost"
+      }
+    },
+    {
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 380,
+      "colors": [
+        "#5a4630",
+        "#7a6440",
+        "#4a5a30"
+      ],
+      "size": 2
+    },
+    {
+      "brush": "grass",
+      "area": [
+        0,
+        470,
+        1536,
+        554
+      ],
+      "n": 900
+    },
+    {
+      "rect": [
+        90,
+        480,
+        22,
+        420
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            101,
+            540,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            101,
+            630,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            101,
+            720,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            101,
+            810,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            56,
+            480,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            93,
+            457,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            130,
+            434,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            77,
+            471,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            114,
+            448,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            61,
+            425,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            98,
+            462,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            135,
+            439,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            82,
+            476,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            119,
+            453,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            66,
+            430,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            103,
+            467,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            140,
+            444,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            87,
+            421,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            56,
+            480,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            93,
+            457,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            130,
+            434,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            77,
+            471,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            114,
+            448,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            61,
+            425,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            98,
+            462,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            135,
+            439,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            82,
+            476,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            119,
+            453,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            66,
+            430,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            103,
+            467,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            140,
+            444,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            87,
+            421,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            56,
+            480,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            93,
+            457,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            130,
+            434,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            77,
+            471,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            114,
+            448,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            61,
+            425,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            98,
+            462,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            135,
+            439,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            82,
+            476,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            119,
+            453,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            66,
+            430,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            103,
+            467,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            140,
+            444,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            87,
+            421,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            56,
+            480,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            93,
+            457,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            130,
+            434,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            77,
+            471,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            114,
+            448,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            61,
+            425,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            98,
+            462,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            135,
+            439,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            82,
+            476,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            119,
+            453,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            66,
+            430,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            103,
+            467,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            140,
+            444,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            87,
+            421,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            56,
+            480,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            93,
+            457,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            130,
+            434,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            77,
+            471,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            114,
+            448,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            61,
+            425,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            98,
+            462,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            135,
+            439,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            82,
+            476,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            119,
+            453,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            66,
+            430,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            103,
+            467,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            140,
+            444,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            87,
+            421,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        230,
+        427,
+        26,
+        473
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            241,
+            487,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            241,
+            577,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            241,
+            667,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            241,
+            757,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            196,
+            427,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            233,
+            404,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            270,
+            381,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            217,
+            418,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            254,
+            395,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            201,
+            372,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            238,
+            409,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            386,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            222,
+            423,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            259,
+            400,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            206,
+            377,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            243,
+            414,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            280,
+            391,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            227,
+            368,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            196,
+            427,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            233,
+            404,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            270,
+            381,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            217,
+            418,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            254,
+            395,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            201,
+            372,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            238,
+            409,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            386,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            222,
+            423,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            259,
+            400,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            206,
+            377,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            243,
+            414,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            280,
+            391,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            227,
+            368,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            196,
+            427,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            233,
+            404,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            270,
+            381,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            217,
+            418,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            254,
+            395,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            201,
+            372,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            238,
+            409,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            386,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            222,
+            423,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            259,
+            400,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            206,
+            377,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            243,
+            414,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            280,
+            391,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            227,
+            368,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            196,
+            427,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            233,
+            404,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            270,
+            381,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            217,
+            418,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            254,
+            395,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            201,
+            372,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            238,
+            409,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            386,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            222,
+            423,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            259,
+            400,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            206,
+            377,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            243,
+            414,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            280,
+            391,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            227,
+            368,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            196,
+            427,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            233,
+            404,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            270,
+            381,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            217,
+            418,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            254,
+            395,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            201,
+            372,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            238,
+            409,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            275,
+            386,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            222,
+            423,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            259,
+            400,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            206,
+            377,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            243,
+            414,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            280,
+            391,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            227,
+            368,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        330,
+        374,
+        30,
+        526
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            341,
+            434,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            341,
+            524,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            341,
+            614,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            341,
+            704,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            341,
+            794,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            296,
+            374,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            333,
+            351,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            328,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            317,
+            365,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            354,
+            342,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            301,
+            319,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            338,
+            356,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            375,
+            333,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            322,
+            370,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            359,
+            347,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            306,
+            324,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            343,
+            361,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            380,
+            338,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            327,
+            315,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            296,
+            374,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            333,
+            351,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            328,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            317,
+            365,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            354,
+            342,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            301,
+            319,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            338,
+            356,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            375,
+            333,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            322,
+            370,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            359,
+            347,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            306,
+            324,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            343,
+            361,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            380,
+            338,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            327,
+            315,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            296,
+            374,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            333,
+            351,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            328,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            317,
+            365,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            354,
+            342,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            301,
+            319,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            338,
+            356,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            375,
+            333,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            322,
+            370,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            359,
+            347,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            306,
+            324,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            343,
+            361,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            380,
+            338,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            327,
+            315,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            296,
+            374,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            333,
+            351,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            328,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            317,
+            365,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            354,
+            342,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            301,
+            319,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            338,
+            356,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            375,
+            333,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            322,
+            370,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            359,
+            347,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            306,
+            324,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            343,
+            361,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            380,
+            338,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            327,
+            315,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            296,
+            374,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            333,
+            351,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            370,
+            328,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            317,
+            365,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            354,
+            342,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            301,
+            319,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            338,
+            356,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            375,
+            333,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            322,
+            370,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            359,
+            347,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            306,
+            324,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            343,
+            361,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            380,
+            338,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            327,
+            315,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        470,
+        321,
+        22,
+        579
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            481,
+            381,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            481,
+            471,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            481,
+            561,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            481,
+            651,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            481,
+            741,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            436,
+            321,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            473,
+            298,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            510,
+            275,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            457,
+            312,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            494,
+            289,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            441,
+            266,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            478,
+            303,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            515,
+            280,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            462,
+            317,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            499,
+            294,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            446,
+            271,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            483,
+            308,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            520,
+            285,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            467,
+            262,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            436,
+            321,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            473,
+            298,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            510,
+            275,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            457,
+            312,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            494,
+            289,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            441,
+            266,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            478,
+            303,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            515,
+            280,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            462,
+            317,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            499,
+            294,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            446,
+            271,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            483,
+            308,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            520,
+            285,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            467,
+            262,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            436,
+            321,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            473,
+            298,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            510,
+            275,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            457,
+            312,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            494,
+            289,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            441,
+            266,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            478,
+            303,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            515,
+            280,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            462,
+            317,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            499,
+            294,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            446,
+            271,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            483,
+            308,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            520,
+            285,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            467,
+            262,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            436,
+            321,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            473,
+            298,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            510,
+            275,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            457,
+            312,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            494,
+            289,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            441,
+            266,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            478,
+            303,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            515,
+            280,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            462,
+            317,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            499,
+            294,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            446,
+            271,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            483,
+            308,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            520,
+            285,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            467,
+            262,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            436,
+            321,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            473,
+            298,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            510,
+            275,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            457,
+            312,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            494,
+            289,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            441,
+            266,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            478,
+            303,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            515,
+            280,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            462,
+            317,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            499,
+            294,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            446,
+            271,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            483,
+            308,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            520,
+            285,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            467,
+            262,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        610,
+        428,
+        26,
+        472
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            621,
+            488,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            621,
+            578,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            621,
+            668,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            621,
+            758,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            576,
+            428,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            613,
+            405,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            650,
+            382,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            597,
+            419,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            634,
+            396,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            581,
+            373,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            618,
+            410,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            387,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            602,
+            424,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            639,
+            401,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            586,
+            378,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            623,
+            415,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            660,
+            392,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            607,
+            369,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            576,
+            428,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            613,
+            405,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            650,
+            382,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            597,
+            419,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            634,
+            396,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            581,
+            373,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            618,
+            410,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            387,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            602,
+            424,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            639,
+            401,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            586,
+            378,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            623,
+            415,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            660,
+            392,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            607,
+            369,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            576,
+            428,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            613,
+            405,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            650,
+            382,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            597,
+            419,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            634,
+            396,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            581,
+            373,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            618,
+            410,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            387,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            602,
+            424,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            639,
+            401,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            586,
+            378,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            623,
+            415,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            660,
+            392,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            607,
+            369,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            576,
+            428,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            613,
+            405,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            650,
+            382,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            597,
+            419,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            634,
+            396,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            581,
+            373,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            618,
+            410,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            387,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            602,
+            424,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            639,
+            401,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            586,
+            378,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            623,
+            415,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            660,
+            392,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            607,
+            369,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            576,
+            428,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            613,
+            405,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            650,
+            382,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            597,
+            419,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            634,
+            396,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            581,
+            373,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            618,
+            410,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            655,
+            387,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            602,
+            424,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            639,
+            401,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            586,
+            378,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            623,
+            415,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            660,
+            392,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            607,
+            369,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        760,
+        375,
+        30,
+        525
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            771,
+            435,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            771,
+            525,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            771,
+            615,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            771,
+            705,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            771,
+            795,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            726,
+            375,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            352,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            800,
+            329,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            747,
+            366,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            784,
+            343,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            731,
+            320,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            768,
+            357,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            805,
+            334,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            752,
+            371,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            789,
+            348,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            736,
+            325,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            773,
+            362,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            810,
+            339,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            757,
+            316,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            726,
+            375,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            352,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            800,
+            329,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            747,
+            366,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            784,
+            343,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            731,
+            320,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            768,
+            357,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            805,
+            334,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            752,
+            371,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            789,
+            348,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            736,
+            325,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            773,
+            362,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            810,
+            339,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            757,
+            316,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            726,
+            375,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            352,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            800,
+            329,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            747,
+            366,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            784,
+            343,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            731,
+            320,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            768,
+            357,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            805,
+            334,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            752,
+            371,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            789,
+            348,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            736,
+            325,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            773,
+            362,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            810,
+            339,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            757,
+            316,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            726,
+            375,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            352,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            800,
+            329,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            747,
+            366,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            784,
+            343,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            731,
+            320,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            768,
+            357,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            805,
+            334,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            752,
+            371,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            789,
+            348,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            736,
+            325,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            773,
+            362,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            810,
+            339,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            757,
+            316,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            726,
+            375,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            763,
+            352,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            800,
+            329,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            747,
+            366,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            784,
+            343,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            731,
+            320,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            768,
+            357,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            805,
+            334,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            752,
+            371,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            789,
+            348,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            736,
+            325,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            773,
+            362,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            810,
+            339,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            757,
+            316,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        880,
+        322,
+        22,
+        578
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            891,
+            382,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            891,
+            472,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            891,
+            562,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            891,
+            652,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            891,
+            742,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            846,
+            322,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            883,
+            299,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            920,
+            276,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            867,
+            313,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            904,
+            290,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            851,
+            267,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            888,
+            304,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            925,
+            281,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            872,
+            318,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            909,
+            295,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            856,
+            272,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            893,
+            309,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            286,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            877,
+            263,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            846,
+            322,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            883,
+            299,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            920,
+            276,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            867,
+            313,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            904,
+            290,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            851,
+            267,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            888,
+            304,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            925,
+            281,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            872,
+            318,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            909,
+            295,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            856,
+            272,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            893,
+            309,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            286,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            877,
+            263,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            846,
+            322,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            883,
+            299,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            920,
+            276,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            867,
+            313,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            904,
+            290,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            851,
+            267,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            888,
+            304,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            925,
+            281,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            872,
+            318,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            909,
+            295,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            856,
+            272,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            893,
+            309,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            286,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            877,
+            263,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            846,
+            322,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            883,
+            299,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            920,
+            276,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            867,
+            313,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            904,
+            290,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            851,
+            267,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            888,
+            304,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            925,
+            281,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            872,
+            318,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            909,
+            295,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            856,
+            272,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            893,
+            309,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            286,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            877,
+            263,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            846,
+            322,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            883,
+            299,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            920,
+            276,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            867,
+            313,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            904,
+            290,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            851,
+            267,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            888,
+            304,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            925,
+            281,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            872,
+            318,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            909,
+            295,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            856,
+            272,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            893,
+            309,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            930,
+            286,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            877,
+            263,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        1010,
+        429,
+        26,
+        471
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            1021,
+            489,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1021,
+            579,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1021,
+            669,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1021,
+            759,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            976,
+            429,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1013,
+            406,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1050,
+            383,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            997,
+            420,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1034,
+            397,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            981,
+            374,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1018,
+            411,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1055,
+            388,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1002,
+            425,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1039,
+            402,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            986,
+            379,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1023,
+            416,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1060,
+            393,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1007,
+            370,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            976,
+            429,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1013,
+            406,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1050,
+            383,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            997,
+            420,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1034,
+            397,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            981,
+            374,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1018,
+            411,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1055,
+            388,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1002,
+            425,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1039,
+            402,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            986,
+            379,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1023,
+            416,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1060,
+            393,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1007,
+            370,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            976,
+            429,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1013,
+            406,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1050,
+            383,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            997,
+            420,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1034,
+            397,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            981,
+            374,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1018,
+            411,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1055,
+            388,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1002,
+            425,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1039,
+            402,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            986,
+            379,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1023,
+            416,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1060,
+            393,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1007,
+            370,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            976,
+            429,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1013,
+            406,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1050,
+            383,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            997,
+            420,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1034,
+            397,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            981,
+            374,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1018,
+            411,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1055,
+            388,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1002,
+            425,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1039,
+            402,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            986,
+            379,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1023,
+            416,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1060,
+            393,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1007,
+            370,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            976,
+            429,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1013,
+            406,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1050,
+            383,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            997,
+            420,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1034,
+            397,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            981,
+            374,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1018,
+            411,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1055,
+            388,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1002,
+            425,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1039,
+            402,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            986,
+            379,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1023,
+            416,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1060,
+            393,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1007,
+            370,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        1150,
+        376,
+        30,
+        524
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            1161,
+            436,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1161,
+            526,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1161,
+            616,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1161,
+            706,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1161,
+            796,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            1116,
+            376,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1153,
+            353,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1190,
+            330,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1137,
+            367,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1174,
+            344,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1121,
+            321,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1158,
+            358,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1195,
+            335,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1142,
+            372,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            349,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1126,
+            326,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1163,
+            363,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1200,
+            340,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1147,
+            317,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1116,
+            376,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1153,
+            353,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1190,
+            330,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1137,
+            367,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1174,
+            344,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1121,
+            321,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1158,
+            358,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1195,
+            335,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1142,
+            372,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            349,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1126,
+            326,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1163,
+            363,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1200,
+            340,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1147,
+            317,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1116,
+            376,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1153,
+            353,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1190,
+            330,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1137,
+            367,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1174,
+            344,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1121,
+            321,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1158,
+            358,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1195,
+            335,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1142,
+            372,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            349,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1126,
+            326,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1163,
+            363,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1200,
+            340,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1147,
+            317,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1116,
+            376,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1153,
+            353,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1190,
+            330,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1137,
+            367,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1174,
+            344,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1121,
+            321,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1158,
+            358,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1195,
+            335,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1142,
+            372,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            349,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1126,
+            326,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1163,
+            363,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1200,
+            340,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1147,
+            317,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            1116,
+            376,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1153,
+            353,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1190,
+            330,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1137,
+            367,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1174,
+            344,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1121,
+            321,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1158,
+            358,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1195,
+            335,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1142,
+            372,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1179,
+            349,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1126,
+            326,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1163,
+            363,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1200,
+            340,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1147,
+            317,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        1290,
+        323,
+        22,
+        577
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            1301,
+            383,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1301,
+            473,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1301,
+            563,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1301,
+            653,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1301,
+            743,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            1256,
+            323,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1293,
+            300,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1330,
+            277,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1277,
+            314,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1314,
+            291,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1261,
+            268,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1298,
+            305,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1335,
+            282,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1282,
+            319,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1319,
+            296,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1266,
+            273,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1303,
+            310,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1340,
+            287,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            264,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1256,
+            323,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1293,
+            300,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1330,
+            277,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1277,
+            314,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1314,
+            291,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1261,
+            268,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1298,
+            305,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1335,
+            282,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1282,
+            319,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1319,
+            296,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1266,
+            273,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1303,
+            310,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1340,
+            287,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            264,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1256,
+            323,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1293,
+            300,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1330,
+            277,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1277,
+            314,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1314,
+            291,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1261,
+            268,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1298,
+            305,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1335,
+            282,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1282,
+            319,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1319,
+            296,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1266,
+            273,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1303,
+            310,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1340,
+            287,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            264,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1256,
+            323,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1293,
+            300,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1330,
+            277,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1277,
+            314,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1314,
+            291,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1261,
+            268,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1298,
+            305,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1335,
+            282,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1282,
+            319,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1319,
+            296,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1266,
+            273,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1303,
+            310,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1340,
+            287,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            264,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            1256,
+            323,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1293,
+            300,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1330,
+            277,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1277,
+            314,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1314,
+            291,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1261,
+            268,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1298,
+            305,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1335,
+            282,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1282,
+            319,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1319,
+            296,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1266,
+            273,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1303,
+            310,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1340,
+            287,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1287,
+            264,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "rect": [
+        1420,
+        430,
+        26,
+        470
+      ],
+      "fill": "#ece8dc",
+      "r": 6
+    },
+    {
+      "group": [
+        {
+          "ellipse": [
+            1431,
+            490,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1431,
+            580,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1431,
+            670,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        },
+        {
+          "ellipse": [
+            1431,
+            760,
+            8,
+            4
+          ],
+          "fill": "#2a2420"
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Spring"
+      },
+      "group": [
+        {
+          "circle": [
+            1386,
+            430,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1423,
+            407,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1460,
+            384,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1407,
+            421,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1444,
+            398,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1391,
+            375,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1428,
+            412,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1465,
+            389,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1412,
+            426,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1449,
+            403,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1396,
+            380,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1433,
+            417,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1470,
+            394,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1417,
+            371,
+            9
+          ],
+          "fill": "#a8c060",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1386,
+            430,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1423,
+            407,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1460,
+            384,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1407,
+            421,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1444,
+            398,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1391,
+            375,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1428,
+            412,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1465,
+            389,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1412,
+            426,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1449,
+            403,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1396,
+            380,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1433,
+            417,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1470,
+            394,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1417,
+            371,
+            9
+          ],
+          "fill": "#7aa040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "High Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1386,
+            430,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1423,
+            407,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1460,
+            384,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1407,
+            421,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1444,
+            398,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1391,
+            375,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1428,
+            412,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1465,
+            389,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1412,
+            426,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1449,
+            403,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1396,
+            380,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1433,
+            417,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1470,
+            394,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1417,
+            371,
+            9
+          ],
+          "fill": "#6a9038",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Late Summer"
+      },
+      "group": [
+        {
+          "circle": [
+            1386,
+            430,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1423,
+            407,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1460,
+            384,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1407,
+            421,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1444,
+            398,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1391,
+            375,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1428,
+            412,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1465,
+            389,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1412,
+            426,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1449,
+            403,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1396,
+            380,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1433,
+            417,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1470,
+            394,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1417,
+            371,
+            9
+          ],
+          "fill": "#8a9a40",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "if": {
+        "phaseIs": "Early Fall"
+      },
+      "group": [
+        {
+          "circle": [
+            1386,
+            430,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1423,
+            407,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1460,
+            384,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1407,
+            421,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1444,
+            398,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1391,
+            375,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1428,
+            412,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1465,
+            389,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1412,
+            426,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1449,
+            403,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1396,
+            380,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1433,
+            417,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1470,
+            394,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        },
+        {
+          "circle": [
+            1417,
+            371,
+            9
+          ],
+          "fill": "#e8c040",
+          "opacity": 0.9
+        }
+      ]
+    },
+    {
+      "brush": "flowers",
+      "area": [
+        0,
+        900,
+        1536,
+        120
+      ],
+      "n": 30
+    },
+    {
+      "brush": "stones",
+      "area": [
+        1150,
+        930,
+        200,
+        60
+      ],
+      "n": 10,
+      "size": 12,
+      "color": "#8a8a90"
+    },
+    {
+      "rect": [
+        1120,
+        944,
+        260,
+        30
+      ],
+      "fill": "#6a90a8",
+      "r": 14,
+      "opacity": 0.6
+    },
+    {
+      "rect": [
+        640,
+        940,
+        300,
+        36
+      ],
+      "fill": "#d8d0c0",
+      "r": 16
+    },
+    {
+      "if": {
+        "phaseIs": "First Frost"
+      },
+      "brush": "speckle",
+      "area": [
+        0,
+        450,
+        1536,
+        574
+      ],
+      "n": 260,
+      "colors": [
+        "#ffffff",
+        "#eef2f6"
+      ],
+      "size": 3
+    }
+  ],
+  "hotspots": [
+    {
+      "id": "r16a_eyes",
+      "name": "Eyes in the Bark",
+      "rect": [
+        450,
+        520,
+        140,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "before": "High Summer"
+            },
+            "text": "Black marks on the white bark, shaped like eyes, where old branches fell away. Hundreds of them on hundreds of trunks. Every one is looking at you. You know they're not. They're looking at you."
+          },
+          {
+            "text": "The eyes in the bark. You notice you've stopped thinking they're watching you. They're watching with you, the same way you're facing: out, at the light coming through."
+          }
+        ],
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_eyesStill"
+            },
+            "text": "You stand still among the eyes until it stops feeling like being watched and starts feeling like being kept company. That takes longer than you'd like, and less time than you feared.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "evo": 1
+              },
+              {
+                "set": "r16_eyesStill"
+              }
+            ]
+          },
+          {
+            "text": "You stand among them. Good company."
+          }
+        ],
+        "speak": "\"I see you too.\" It's the kind of thing you'd feel silly saying anywhere else."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_leaves",
+      "name": "Trembling Leaves",
+      "rect": [
+        700,
+        120,
+        500,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "New leaves, small and lime-bright, the color of the inside of a lime. The grove looks lit from within."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "Gold. The whole grove has gone gold at once, the way it does, every tree the same day. You stand under it and the light is gold on your hands."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Bare white trunks and a carpet of brown-gold leaves under the snow. The grove has let go of everything at once and doesn't seem worried about it."
+          },
+          {
+            "text": "Round leaves on long flat stems, so every breath of air sets them shaking. The whole grove shivers while you stand perfectly still in it."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Nothing. No leaves to clap. The silence is so big you can hear your own blood."
+          },
+          {
+            "text": "A sound like rain, or like a crowd far off clapping softly. It's the leaves. There's no wind you can feel. They tremble anyway."
+          }
+        ],
+        "take": [
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "You catch a falling gold leaf before it hits the ground. Amiya says that's a wish. You don't make one. You just keep the catch."
+          },
+          {
+            "text": "You leave them on the trees. They're busy."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_carving",
+      "name": "Carved Trunk",
+      "rect": [
+        230,
+        480,
+        140,
+        220
+      ],
+      "actions": {
+        "look": "Old letters cut into a trunk, swollen and blackened as the tree grew around them: a Y and an A inside a lopsided heart. Below it, newer, smaller, cut by someone short: an A and a little hand with five fingers spread.",
+        "use": "You don't add your initials. It feels like their tree. Then you put your hand flat beside the little carved hand, and that seems like enough.",
+        "speak": "\"They were here.\" Saying it out loud makes it true in a different way."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_roots",
+      "name": "Roots",
+      "rect": [
+        560,
+        880,
+        240,
+        110
+      ],
+      "actions": {
+        "secret": {
+          "verb": "look",
+          "times": 2,
+          "skill": "page_woods",
+          "evo": 1,
+          "text": "Tucked between two roots, in a jar with a tight lid, gone cloudy: a drawing."
+        },
+        "look": "Where the soil's worn off the slope, the roots show: one root runs from this trunk to that one, and on to the next, and the next. The trunks aren't separate trees, maybe. Maybe it's one tree, standing up in a hundred places at once.",
+        "listen": "You put your ear to the ground. Nothing you can hear. But you have the strong impression of a conversation going on without you, very slowly, about water.",
+        "take": "You don't dig. Whatever's down there is holding hands with itself, and you'd be breaking that."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_seep",
+      "name": "Seep",
+      "rect": [
+        1120,
+        900,
+        260,
+        90
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Spring"
+            },
+            "text": "The seep is running hard with snowmelt. Yellow flowers along it, shining like buttered coins."
+          },
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "The seep has shrunk to a dark patch, but it's still wet. Every creature in the grove knows exactly where it is."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The seep has frozen into a little white glacier, water still moving underneath, you can hear it."
+          },
+          {
+            "text": "A wet seep where water comes out of the hillside and spreads over the ground without ever making a stream. Mud, tracks, and moss so green it looks lit."
+          }
+        ],
+        "listen": "A trickle so quiet it's almost not a sound. Water finding its way out, a drop at a time, the way it has since before anyone was here.",
+        "use": "You don't drink it. It isn't drinking water until it's been made safe, and you have nothing here to make it safe."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_creekstone",
+      "name": "Round Stone",
+      "rect": [
+        1300,
+        840,
+        100,
+        70
+      ],
+      "actions": {
+        "look": "A stone at the seep's edge, gray and round as an egg, worn smooth all over by water. Not a flat edge on it.",
+        "take": "You pick it up. Smooth, round, cold all over. Water shaped this; it would roll off anything you set it on. You put it back by the seep where it belongs."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_rub",
+      "name": "Rubbed Sapling",
+      "rect": [
+        900,
+        560,
+        110,
+        280
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Late Summer"
+            },
+            "text": "Strips of velvet hang from the scraped sapling, soft and bloody. Something big rubbed its new antlers clean here, last night."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "The sapling is shredded now. From far off up the slope, a sound like a rusty gate being played as a flute, rising and rising and breaking: bugling. The big animals are calling each other."
+          },
+          {
+            "text": "A young aspen with the bark scraped off at waist height, raw and pale, scored with long strokes. Something big with antlers did this."
+          }
+        ],
+        "listen": [
+          {
+            "if": {
+              "all": [
+                {
+                  "phaseIs": "Early Fall"
+                },
+                {
+                  "notFlag": "r16_bugle"
+                }
+              ]
+            },
+            "text": "Far up the slope, the high wild bugle of an elk, climbing and cracking, then grunts. The hair on your arms stands up. Not fear, exactly. The sound is just so much bigger than you.",
+            "do": [
+              {
+                "set": "r16_bugle"
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Wind in the grove. Whatever did this is off somewhere, being very large."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_grouse",
+      "name": "Something in the Grass",
+      "rect": [
+        100,
+        820,
+        170,
+        120
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "notFlag": "r16_grouse"
+            },
+            "text": "You step toward a hummock of grass and it EXPLODES: a gray-brown bird the size of a hen bursts up under your feet in a roar of wings. Your heart leaps into your throat and you shout something. The bird lands on a branch ten feet off and looks at you, unimpressed. A grouse. You start laughing and can't stop.",
+            "do": [
+              {
+                "set": "r16_grouse"
+              }
+            ]
+          },
+          {
+            "text": "The grouse is back in the grass. You know where it is now. It knows you know. Neither of you does anything about it."
+          }
+        ],
+        "speak": "\"You scared me.\" The grouse, in the grass, says nothing. It also scared itself, you think."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_columbine",
+      "name": "Columbine",
+      "rect": [
+        380,
+        880,
+        150,
+        110
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Summer"
+            },
+            "text": "Columbine in bloom: blue-and-white flowers with long spurs trailing back like comet tails. They nod when nothing's touching them."
+          },
+          {
+            "if": {
+              "phaseIs": "High Summer"
+            },
+            "text": "The columbine is in seed now, little upturned cups of black seed, waiting for something to tip them."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "The columbine has gone back underground. You know where it is. It'll be here next year."
+          },
+          {
+            "text": "A clump of lacy leaves in the shade of the trunks, nothing much."
+          }
+        ],
+        "take": "You leave it. It's the kind of flower that's more beautiful because you didn't pick it."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_log",
+      "name": "Fallen Aspen",
+      "rect": [
+        640,
+        920,
+        300,
+        70
+      ],
+      "actions": {
+        "look": "A fallen aspen lying across the grove floor, soft and gray, a line of mushrooms on its north side and a chipmunk's highway along its top.",
+        "stay": [
+          {
+            "if": {
+              "notFlag": "r16_log"
+            },
+            "text": "You sit on the log. It gives a little under you, soft as an old couch. A chipmunk comes along the top of it, stops dead a foot from your hand, thinks about it, and goes around you. You've been accepted as furniture.",
+            "do": [
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              },
+              {
+                "set": "r16_log"
+              }
+            ]
+          },
+          {
+            "text": "You sit on the old log a while. It doesn't mind."
+          }
+        ],
+        "eat": "Not the mushrooms. Never eat a mushroom you can't positively identify."
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_sky",
+      "name": "Gap in the Canopy",
+      "rect": [
+        1220,
+        60,
+        260,
+        200
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "Early Summer"
+            },
+            "text": "Blue through the gap, and a towering white cloud with a dark bottom building over the peaks. Afternoon storms up here come fast."
+          },
+          {
+            "if": {
+              "phaseIs": "Early Fall"
+            },
+            "text": "The gap is gold all round the edges, blue in the middle. Like looking out from the inside of a coin."
+          },
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Gray, low, close. A few flakes coming down through the bare branches, taking their time."
+          },
+          {
+            "text": "A hole in the leaves, blue sky through it, and a hawk crossing it once like a thought."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    },
+    {
+      "id": "r16a_trail",
+      "name": "Trail to the Burn",
+      "rect": [
+        1380,
+        460,
+        140,
+        260
+      ],
+      "actions": {
+        "look": [
+          {
+            "if": {
+              "phaseIs": "First Frost"
+            },
+            "text": "Beyond the grove the trail climbs into the old burn, black spars against the snow."
+          },
+          {
+            "text": "Beyond the last white trunks, the trail climbs into something black and silver: standing dead trees, a lot of them."
+          }
+        ]
+      },
+      "tag": "r16woods"
+    }
+  ],
+  "exits": [
+    {
+      "to": "pinewood",
+      "label": "Down to the pine wood"
+    },
+    {
+      "to": "burn",
+      "label": "Up to the old burn",
+      "via": [
+        "r16a_trail"
+      ]
+    }
+  ],
+  "friend": [
+    {
+      "text": "\"It's so quiet up here. Not empty quiet. Full quiet.\""
+    },
+    {
+      "text": "\"Don't eat anything up here we can't name.\""
+    }
+  ],
+  "hint": [
+    {
+      "text": "The aspens go gold all together, one day in the fall.",
+      "if": {
+        "before": "Early Fall"
+      }
+    },
+    "Every leaf trembling. Every trunk an eye."
+  ]
+}

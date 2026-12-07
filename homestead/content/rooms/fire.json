@@ -1641,6 +1641,45 @@
         ],
         "use": [
           {
+            "with": "r16_cone",
+            "if": {
+              "all": [
+                {
+                  "phase": "Early Fall"
+                },
+                {
+                  "flag": "fireMade"
+                }
+              ]
+            },
+            "text": "You set the sealed cone at the edge of the coals. For a long while nothing. Then a crackle, and a smell of hot resin, and one scale lifts, then the next, then all of them at once, opening like a hand that's been a fist for years. Out of it, onto the hearthstone, tumble small dark seeds, each with one papery wing. You gather them up before the draft takes them. It was waiting for exactly this: the cold coming, and the fire you'd make against it. You'd think fire would be the end of it. It was the door.",
+            "do": [
+              {
+                "swap": [
+                  "r16_cone",
+                  "r16_seeds"
+                ]
+              },
+              {
+                "set": "r16_coneOpen"
+              },
+              {
+                "evo": 1
+              },
+              {
+                "meter": {
+                  "spirit": 1
+                }
+              }
+            ],
+            "tag": "r16woods"
+          },
+          {
+            "with": "r16_cone",
+            "text": "You hold the sealed cone near the coals. The resin softens and smells sweet, but the cone stays shut. A summer fire isn't the one it's waiting for. Not yet; when the nights turn cold and you need a fire for real.",
+            "tag": "r16woods"
+          },
+          {
             "with": "fire_plough",
             "if": {
               "all": [

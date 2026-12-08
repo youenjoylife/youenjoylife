@@ -775,7 +775,8 @@ function register(m){
 const hookLines=(k,s)=>HOOKS[k].flatMap(fn=>{try{const r=fn(s);return r?[].concat(r):[]}catch(e){console.warn(k,e);return[]}});
 /* yard hub: at most one hook choice per visit, rotating, so places still get their slots */
 const yardExtra=s=>{const o=HOOKS.yard.flatMap(fn=>{try{const r=fn(s);return !r||!r.length?[]:typeof r[0]=='string'?[r]:r}catch(e){console.warn('yard',e);return[]}});return o.length?[o[(s.visits||0)%o.length]]:[]};
-const nightLines=s=>hookLines('nightfall',s);
+/* nightfall: at most two lines from the story files, taking turns by visit, so the night summary never piles up */
+const nightLines=s=>{const L=hookLines('nightfall',s);if(L.length<=2)return L;const i=(s.visits||0)%L.length;return [L[i],L[(i+1)%L.length]]};
 const chapterOf=s=>s.chap||(CHAPTERS[0]&&CHAPTERS[0].id)||'';
 const nextChapter=id=>{const i=CHAPTERS.findIndex(c=>c.id==id);return i>=0?CHAPTERS[i+1]||null:null};
 const enterChapter=id=>s=>{const c=CHAPTERS.find(x=>x.id==id);s.chap=id;if(c&&c.enter)c.enter(s)};

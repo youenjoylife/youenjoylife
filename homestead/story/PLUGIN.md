@@ -73,7 +73,7 @@ A node's bed key is `n.bed` if set, else its art name. A bed function gets a kit
 - Leave a place with `HS.back()`: it returns to the yard and advances the dusk (`s.visits++`). Every place should end there.
 
 ## Nightfall
-`hooks.nightfall(s)` returns one short sentence about what the player did in your part today, or nothing if they never went there. Lines join the night summary after its first line.
+`hooks.nightfall(s)` returns one short sentence about what the player did in your part today, or nothing if they never went there. Lines join the night summary after its first line. At most two hook lines show on a given night, taking turns by visit, so keep yours able to stand alone.
 
 ## Extra choices on someone else's node
 `hooks.choices:{soil:s=>[["Go down into it","garden_mroot"]]}` appends to that node's choices. Return `[]` once used. Keep the total at 3 or fewer.

@@ -241,18 +241,18 @@ HS.register({id:'ch1',hotspots:{
  ],
  inside:[
   {id:'stove',label:'The stove',at:[270,520,140,150],t:s=>[s.stove?"The iron ticks as it gives up its heat, slowly, the way it was made to.":"Cold cast iron.",{e:"Small dry wood (1-3 inches), burned hot. One 2-3 hour morning fire can warm a well-insulated room all day."},{l:"Don't let the heat leave until it's given you everything it has."}],snd:['iron_open_1',{v:.08}]},
-  {id:'woodbox',label:'The woodbox',at:[485,640,80,60],t:"The woodbox is full, split small, sorted by size. Someone filled it before you came. You will fill it before you go."},
+  {id:'woodbox',label:'The woodbox',when:s=>!s.stove,at:[485,640,80,60],t:"The woodbox is full, split small, sorted by size. Someone filled it before you came. You will fill it before you go."},
   {id:'lamp',label:'The lamp',at:[860,560,60,90],t:s=>s.lamp?"The flame stands in its glass, steady. The whole room has arranged itself around it.":"An oil lamp, wick trimmed, glass clean. Waiting, the way everything here waits.",snd:['glass_1',{v:.06}]},
   {id:'letter',label:'The letter',at:[665,630,70,40],t:s=>s.letterOpen?[{l:"When you fail, and you will, it isn't the end of anything. It is how the land talks back."},"You read that line twice."]:"Your name, in a hand you don't know.",snd:['paper_1',{v:.1}]},
   {id:'window',label:'The window',at:[1100,365,140,150],t:"The window is dark glass now. In it, the room, faint, and a person standing in it.",opens:["Stand at the window","housewindow"]},
-  {id:'table',label:'The long table',at:[790,660,180,40],t:"The table is scrubbed pale, scored with a thousand small knife marks. Bread was cut here, and onions, and letters were written. It holds all of it without remembering any of it.",snd:['wood_knock_1',{v:.06}]}
+  {id:'table',label:'The long table',when:s=>!!s.stove,at:[790,660,180,40],t:"The table is scrubbed pale, scored with a thousand small knife marks. Bread was cut here, and onions, and letters were written. It holds all of it without remembering any of it.",snd:['wood_knock_1',{v:.06}]}
  ],
  garden:[
   {id:'door',label:'The cellar door',at:[1200,540,110,110],t:["Over the door in the earth, carved into the lintel:",{l:"May we be malleable, malleable with our ideas, our ideals, our beliefs, our bodies, our minds, our relationships."}],snd:['hinge_1',{v:.06}]},
-  {id:'moon',label:'The moon',at:[1300,170,80,80],t:"The moon is up over the hill. It lights the garden without picking favourites: the squash, the dead vines, you."},
+  {id:'moon',label:'The moon',when:s=>(s.visits||0)>=2,at:[1300,170,80,80],t:"The moon is up over the hill. It lights the garden without picking favourites: the squash, the dead vines, you."},
   {id:'squash',label:'The squash',at:[400,760,160,90],t:["Heavy squash in the rows, skins hard as wood.",{e:"Harvest everything before the first killing frost. Cure squash at 80-85°F for 10-14 days: cured, it keeps 4-6 months."}],snd:['wood_knock_1',{v:.06,rate:.7}]},
   {id:'fork',label:'The fork',at:[740,720,70,120],t:"The fork has a smooth dark patch on the handle, the shape of a palm. Your palm almost fits it.",snd:['mud_2',{v:.08}]},
-  {id:'poles',label:'The leaning poles',at:[240,500,90,110],t:"Bean poles leaning together, tied at the top. Nothing on them now. Next year, something will climb them that isn't born yet."},
+  {id:'poles',label:'The leaning poles',when:s=>(s.visits||0)<2,at:[240,500,90,110],t:"Bean poles leaning together, tied at the top. Nothing on them now. Next year, something will climb them that isn't born yet."},
   {id:'soil',label:'The soil',at:[620,850,140,50],t:["You press a hand flat on the soil. It's cooler than the air.",{v:"Underneath you, more lives than there are stars above."}],snd:['mud_1',{v:.08}]}
  ],
  cellar:[

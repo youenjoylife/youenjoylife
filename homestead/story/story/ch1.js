@@ -1,6 +1,6 @@
 /* Homestead, Chapter One: places, nodes and the things you can touch.
  Loaded by index.html as a plain script. Story text only: art, sound and engine live in index.html. */
-Object.assign(N,{
+HS.register({id:'ch1',chapter:{id:'ch1',order:1,title:'Chapter One',start:'start',end:'chapter'},nodes:{
  start:{art:'black',where:'',t:["The lights went out.","Not the power. Everything. The hum in the walls, the glow of the screens, the far sound of traffic. Silence so complete you hear your pulse."],c:[["Wait in the dark","wait"],["Reach for the door","door"]]},
  wait:{art:'black',t:["You wait. Your eyes don't adjust, because there is nothing to adjust to.","Then, very faintly, a smell you don't expect in a city apartment: woodsmoke."],c:[["Follow the smell","road"]]},
  door:{art:'black',t:["Your hand finds the door. It is cool, and it opens onto night air, not a hallway.","Somewhere a dog barks once and stops, as if it thought better of it."],c:[["Walk","road"]]},
@@ -86,28 +86,30 @@ Object.assign(N,{
  bfelt:{art:'butch',t:s=>[["Let it be heavy. It is.","Maybe. The stag will have its own opinion.","Gratitude seems to be what this room was built from."][s.bft-1]],c:[["Stay with the cold a moment","bcircle",way('sit')],back()]},
 
  /* ---- nightfall ---- */
- end:{art:'end',where:'Nightfall',t:s=>endText(s),c:[["The land","end2",s=>s.who='land'],["The animals","end2",s=>s.who='animals'],["The house","end2",s=>s.who='house']]},
+ end:{art:'end',where:'Nightfall',t:s=>{const o=endText(s);o.splice(1,0,...HS.nightLines(s));return o},c:[["The land","end2",s=>s.who='land'],["The animals","end2",s=>s.who='animals'],["The house","end2",s=>s.who='house']]},
  end2:{art:'end',t:s=>["Maybe. Or maybe it was the hands that came before yours, still in everything they built: the cairns, the gate, the order of the knives. Or maybe it was you, remembering something you had always known.",(s.lamp||s.stove?"You go in to the warm house":"You lie down by the house wall, wrapped in the wool blanket")+" and listen to the land breathe.",s.stag=='taken'?"Just before sleep, at the far edge of the field: something pale. Another one, or the same. It doesn't seem to matter to it.":"Just before sleep, at the far edge of the field: something pale, watching the house. Then not.",{v:"Let go, and go in."}],c:s=>(s.marks||[]).length>=2?[["Look at the house wall","endmarks"],["Sleep","chapter"]]:[["Sleep","chapter"]]},
- chapter:{art:'chapter',where:'',t:["Chapter One ends here.",{v:"Chapter Two: coming."}],c:[["Start over","start",s=>reset()]]},
+ chapter:{art:'chapter',where:'',t:s=>{const nx=HS.nextChapter('ch1');return ["Chapter One ends here.",{v:nx?nx.title+".":"Chapter Two: coming."}]},
+   c:s=>{const nx=HS.nextChapter('ch1');return nx?[["Wake",nx.start,HS.enterChapter(nx.id)],["Start over","start",s=>reset()]]:[["Start over","start",s=>reset()]]}},
 
  /* ---- put it down: the homestead notices the screen ---- */
  pause:{art:'same',t:s=>[s.pauses>1?"The wind moves through the grass, and for a moment you are aware of your own hands, and what is in them.":"Something in the yard goes quiet, the way a room does when someone is about to speak.",{v:"You're on a phone right now. Are you feeling inspired? Ready to put this down and actually go do something?"}],c:s=>[["Yes, I'm going","away"],["What could I do?","ideas"],["Not yet",s.resume]]},
  ideas:{art:'same',t:["Something small. Something real.",{v:"Which one calls to you?"}],c:s=>{const o=[];if(s.lit)o.push(["Light a candle and sit with it","card",s=>s.card=0]);if(s.water||s.done.includes('water'))o.push(["Go outside and find moving water","card",s=>s.card=1]);if(s.milk||s.garden||s.stove)o.push(["Cook something slowly","card",s=>s.card=2]);if(s.stagSeen||s.milk)o.push(["Go out and notice an animal","card",s=>s.card=3]);o.push(["Walk a while without your phone","card",s=>s.card=4]);return o.slice(-3)}},
  card:{art:'chapter',where:'',t:s=>[{l:["Light a candle. Sit with it. Nothing else needs doing.","Go outside and find moving water: a creek, a gutter after rain, a tap left running into your hand. Listen to it.","Cook something slowly. Stay with it while it cooks.","Go out and notice an animal. A bird, a dog, an ant. Watch it until it forgets you.","Walk a while without your phone. Let your feet choose."][s.card]},"Take it with you."],c:[["Go","away"]]},
  away:{art:'chapter',where:'',t:[{v:"Go. The homestead will keep."}],c:s=>[["I'm back",s.resume]]}
-});
-['matches','drillslow','milkgood','potatoes2','creekfelt','shootslow','bcool','stovelit','gateleave'].forEach(k=>{const g=N[k].fx;N[k].fx=s=>{g&&g(s);s.skilled=1}});
-const QUIET=['pause','ideas','card','away','end','end2','chapter','start','wait','door','road','look','gate','gatewait'];
-const PLACES=[['The fire circle','fire'],['The barn','barn'],['The water','water'],['The house','house'],['The range in the north field','range'],['The garden and the root cellar','garden'],['The butchery shed','butch']];
+}});
+HS.register({id:'ch1',skilled:['matches','drillslow','milkgood','potatoes2','creekfelt','shootslow','bcool','stovelit','gateleave'],
+ quiet:['pause','ideas','card','away','end','end2','chapter','start','wait','door','road','look','gate','gatewait'],
+ places:[['The fire circle','fire'],['The barn','barn'],['The water','water'],['The house','house'],['The range in the north field','range'],['The garden and the root cellar','garden'],['The butchery shed','butch']]});
 function yardText(s){
-  if(s.visits==0)return ["You stand in the yard. Nothing moves, but you feel watched, not unkindly. As if the land itself has been expecting you.",{v:"Where do you want to go?"}];
+  const extra=HS.hookLines('yardText',s);
+  if(s.visits==0)return ["You stand in the yard. Nothing moves, but you feel watched, not unkindly. As if the land itself has been expecting you.",...extra,{v:"Where do you want to go?"}];
   const sky=["The sky has turned a deeper blue.","The first stars are out over the barn.","The ridges have gone dark. Only the far edge of the sky still holds a little light.","Night has nearly come. The land is waiting, patient as ever.","Night. The stars are thick, and the cold comes up out of the ground."][Math.min(s.visits-1,4)];
   const o=[sky+(s.lit?" Your fire is a small gold eye in the dark.":"")+(s.lamp?" The house window glows.":"")+(!s.stag&&!s.stagSeen?" At the far edge of the field, something pale watches, then isn't there.":"")];
   const w=topWay(s);if((s.visits==2||s.visits==4)&&w&&s.ways[w]>=2)o.push({v:WAYS[w]});
-  o.push({v:s.visits>=3?"Go on, or let the night come?":"Where next?"});return o;
+  o.push(...extra,{v:s.visits>=3?"Go on, or let the night come?":"Where next?"});return o;
 }
 function yardChoices(s){
-  const left=PLACES.filter(([_,k])=>!s.done.includes(k));
+  const left=HS.yardExtra(s).concat(PLACES.filter(([_,k,w])=>!s.done.includes(k)&&(!w||w(s))).map(([l,k])=>[l,k]));
   if(!left.length)return [["Let the night come","end"]];
   return s.visits>=3?left.slice(0,2).concat([["Let the night come","end"]]):left.slice(0,3);
 }
@@ -120,8 +122,8 @@ function endText(s){
 
 
 /* ================= going deeper: the second layer of each place ================= */
-QUIET.push('lookdown','endmarks');
-Object.assign(N,{
+HS.register({id:'ch1',quiet:['lookdown','endmarks']});
+HS.register({id:'ch1',nodes:{
  /* ---- the road ---- */
  lookdown:{art:'road',t:["You lie down on the road. It still holds a little of the day's warmth.","At first you are a person looking up at the sky. After a while that gets harder to say. There is the sky, and the looking, and no clear place where one stops and the other begins.","A cricket somewhere near your ear. You let it be the only thing happening."],c:[["Get up and follow the cairns","gate"]]},
 
@@ -162,13 +164,13 @@ Object.assign(N,{
    if(m.length==4)o.push("The pieces you carried in your pocket all day are one line. You read it all the way through, slowly:",{l:P.join(" ")},"Someone stood here and scratched it, and someone before them stacked the cairns, and now you. For a moment you can't find the line between any of you.",{v:"Let go, and go in."});
    else o.push(...m.map(i=>({l:P[i]})),"The rest is out there somewhere, scratched small where hands rest. The land will keep it until you come back.",{v:"Nothing here is hidden. It is only waiting to be noticed."});
    return o},c:[["Sleep","chapter"]]}
-});
+}});
 
 /* ================= the picture: things you can touch =================
  at:[x,y,rx,ry] in scene units (1600 x 900). t shows in the text area; t2 on a second touch.
  snd plays a sound; mark is a piece of the thread; opens adds a choice to a hidden node. */
 const notLit=s=>!s.lit;
-Object.assign(HOT,{
+HS.register({id:'ch1',hotspots:{
  black:[
   {id:'light',label:'The point of light',at:[800,500,90,90],t:(s,n)=>n.k=='door'?"Through the door, a few stars. You had forgotten they were always there, behind the glow.":n.k=='wait'?"The smoke has a direction. So does the dark, it turns out.":"A pinprick of light, or the memory of one. You can't tell if it's out there or behind your eyes.",snd:'tick'},
   {id:'hands',label:'Your hands',at:[470,740,150,110],t:["You hold your hands up in front of your face and can't see them. You can feel them, though. Warm. Yours. That is something to start from."],t2:"Still there.",snd:['cloth_1',{v:.08}]},
@@ -286,4 +288,4 @@ Object.assign(HOT,{
   {id:'ridge',label:'The dark ridge',when:(s,n)=>n.k=='chapter',at:[400,780,240,80],t:"The ridge is a line of no-stars along the bottom of the sky. Somewhere behind it, a house, a fire burned down to coals, a goat asleep standing up."},
   {id:'drift',label:'The slow turning',when:(s,n)=>n.k=='chapter',at:[1250,500,200,140],t:"If you watch long enough, the whole sky turns, slowly, around one still point. Everything moving. Something not."}
  ]
-});
+}});

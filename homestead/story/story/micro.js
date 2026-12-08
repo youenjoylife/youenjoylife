@@ -7,7 +7,7 @@ const MJ=(j,m)=>s=>{s.mj=s.mj||{};const v=s.mj[j]||'';if(!v.includes(m))s.mj[j]=
 const RISE=(j,to)=>["Rise back up",to,s=>{s.mj=s.mj||{};if(!s.mj[j])s.mj[j]='l';s.mup=s.mup||[];if(!s.mup.includes(j))s.mup.push(j)}];
 const mb=(s,j)=>((s.mj||{})[j]||'').includes('b');
 const ON=["Go on","@from"];
-Object.assign(N,{
+HS.register({id:'micro',micro:['mstarter','msoil','mbrine','mmilk','mcompost'],nodes:{
  /* ---- the sourdough starter ---- */
  st0:{art:'mstarter',hid:1,where:'Inside the starter',t:["You lean over the jar until the smell of it fills your whole head: sour, warm, a little like apples, a little like beer.","Then the glass is not in front of you any more. It is around you. Bubbles the size of rooms rise slowly past, and the light comes through them the colour of honey.",{v:"Something here is very busy, and very old, and does not know your name."}],c:[["Ask what they are doing","stl1",MJ('st','l')],["Let go of your size","stb1",MJ('st','b')]]},
  stl1:{art:'mstarter',hid:1,d:1,t:["A round cell drifts past, big as a cart, with a smaller round cell swelling out of its side like a bud on a branch. Wild yeast, making a daughter.","It is eating. Flour holds starch, and the flour's own enzymes cut the starch into sugars. The yeast takes the sugars in and breathes out two things: carbon dioxide, which is every bubble around you, and a little alcohol.",{v:"Every loaf that ever rose was lifted by breath this small."}],c:[["And the sour?","stl2",MJ('st','l')],["Watch the bud let go","stb2",MJ('st','b')]]},
@@ -64,22 +64,23 @@ Object.assign(N,{
  cob2:{art:'mcompost',hid:1,d:2,cool:1,t:["The summer is in here. Squash vines, pea shells, potato peelings. Each one was a plant reaching for light, and now it is food for creatures with no use for light at all.","They will become soil, and the soil will become a plant, and the plant will become someone's supper, and someone, one day, will become soil.","You float in the middle of it. You don't feel like the end of anything. You feel like a middle."],c:[["Rise toward the surface","cone",MJ('co','b')]]},
  cone:{art:'mcompost',hid:1,d:1,t:s=>["You rise through the warmth, past the white threads and the timbers of straw, up out of the hum.",mb(s,'co')?"At the surface the cold night touches your face, and you are a person with a hand in a heap. The heap is warm. So are you. It turns out to be the same warm.":"Carbon, nitrogen, air, and time. And more workers than there are stars, asking only to be fed and turned.",{v:"What's finished is never finished. It's food."}],c:[RISE('co','coback')]},
  coback:{art:'garden',where:'The garden',t:s=>["You draw your hand out of the heap. Steam rises from the hole, a small ghost in the moonlight.",s.cturn?"The fork is leaning right there. You turn the heap, forkful by forkful, until your back is warm too.":"You pat the side of it, the way you'd pat an animal, and leave it to its work."],c:[ON]}
-});
+}});
 const MICRO_NODES=Object.keys(N).filter(k=>MIC.has(N[k].art)).concat(['stback','soback','brback','miback','coback']);
-QUIET.push(...MICRO_NODES);
+HS.register({id:'micro',quiet:MICRO_NODES});
 
 /* ---- the doors in: objects in the ordinary scenes ---- */
-HOT.inside.push({id:'starter',label:'The jar on the table',at:[1060,600,45,55],t:["A jar with a cloth tied over its mouth. Inside, a pale paste pocked with small holes. It smells sour and alive, like bread that hasn't happened yet.",{l:"Feed it, and it feeds you."}],t2:"A bubble rises in the jar and breaks. Someone in there is breathing.",opens:["Lean down into the jar","st0"],snd:'bub'});
+HS.register({id:'micro',hotspots:{inside:[{id:'starter',label:'The jar on the table',at:[1060,600,45,55],t:["A jar with a cloth tied over its mouth. Inside, a pale paste pocked with small holes. It smells sour and alive, like bread that hasn't happened yet.",{l:"Feed it, and it feeds you."}],t2:"A bubble rises in the jar and breaks. Someone in there is breathing.",opens:["Lean down into the jar","st0"],snd:'bub'}]}});
 const soilHot=HOT.garden.find(h=>h.id=='soil');if(soilHot)soilHot.opens=["Go down into it","so0"];
-HOT.garden.push({id:'heap',label:'The compost heap',at:[1010,790,110,60],t:["A low heap of straw and old vines, steaming faintly in the cold. Someone built it in layers: dry, green, dry, green.","When you hold your hand near it, it is warm, like something sleeping."],opens:["Put your hand into the warmth","co0"],snd:['crumble_1',{v:.06,rate:.8}]});
-HOT.cellar.push({id:'crock',label:'The crock',at:[1040,780,70,80],t:["A stoneware crock with a flat stone for a lid. Under the stone, cabbage pressed down beneath its brine, keeping.",{l:"Everything under the brine."}],opens:["Lift the lid and look in","br0"],snd:['jar_1',{v:.06,rate:.7}]});
+HS.register({id:'micro',hotspots:{garden:[{id:'heap',label:'The compost heap',at:[1010,790,110,60],t:["A low heap of straw and old vines, steaming faintly in the cold. Someone built it in layers: dry, green, dry, green.","When you hold your hand near it, it is warm, like something sleeping."],opens:["Put your hand into the warmth","co0"],snd:['crumble_1',{v:.06,rate:.8}]}]}});
+HS.register({id:'micro',hotspots:{cellar:[{id:'crock',label:'The crock',at:[1040,780,70,80],t:["A stoneware crock with a flat stone for a lid. Under the stone, cabbage pressed down beneath its brine, keeping.",{l:"Everything under the brine."}],opens:["Lift the lid and look in","br0"],snd:['jar_1',{v:.06,rate:.7}]}]}});
 const pailHot=HOT.barn.find(h=>h.id=='pail');if(pailHot){const w=pailHot.when;pailHot.when=(s,n)=>!s.milk&&(!w||w(s,n))}
-HOT.barn.push({id:'milk',label:'The milk in the pail',when:s=>s.milk,at:[895,745,70,70],t:"The milk is still warm, and the lantern floats on it, a small gold coin.",opens:["Look into the milk","mi0"],snd:['pail_1',{v:.05}]});
-{const c0=N.soil.c;N.soil.c=s=>(s.been||[]).includes('so0')?c0:c0.concat([["Go down into it","so0",s=>s.zo=[620,850]]])}
-{const c0=N.milkgood.c;N.milkgood.c=s=>(s.been||[]).includes('mi0')?c0:c0.concat([["Look into the warm milk","mi0",s=>s.zo=[895,745]]])}
+HS.register({id:'micro',hotspots:{barn:[{id:'milk',label:'The milk in the pail',when:s=>s.milk,at:[895,745,70,70],t:"The milk is still warm, and the lantern floats on it, a small gold coin.",opens:["Look into the milk","mi0"],snd:['pail_1',{v:.05}]}]}});
+HS.register({id:'micro',hooks:{choices:{
+ soil:s=>(s.been||[]).includes('so0')?[]:[["Go down into it","so0",s=>s.zo=[620,850]]],
+ milkgood:s=>(s.been||[]).includes('mi0')?[]:[["Look into the warm milk","mi0",s=>s.zo=[895,745]]]}}});
 
 /* ---- things to touch, down there ---- */
-Object.assign(HOT,{
+HS.register({id:'micro',hotspots:{
  mstarter:[
   {id:'yeast',label:'The budding yeast',at:[560,420,130,105],t:"A wild yeast, budding. The daughter will let go when she's ready, and begin budding herself. Nobody here has ever had only one mother.",t2:[{v:"Two, from one, from one, from one. All the way back."}],snd:'bub'},
   {id:'lacto',label:'The crowded grains',at:[1120,385,140,120],t:"Lactic acid bacteria, packed like rice in a sack. Each one a little sourer than it was a moment ago. Together they are the tang in every slice.",snd:'click'},
@@ -114,7 +115,7 @@ Object.assign(HOT,{
   {id:'air',label:'The air pocket',at:[300,700,120,90],t:(s,n)=>n.air?"The air pocket, wide open now. The heat-lovers crowd toward it like people to a window.":"An air pocket, shrinking. At its edges the hum is quieter. Without air, the heap would sour."},
   {id:'worm',label:'The worm',when:(s,n)=>n.cool,at:[1200,760,170,60],t:"A worm, nosing in from the cooler edge. It swallows soil and leaves better soil behind. When the worms come, the heap is nearly done.",snd:'click'}
  ]
-});
+}});
 
 /* ---- nightfall remembers what you went into ---- */
 const MLINE={st:["the starter on the table, eating and breathing and souring on its own schedule","the starter on the table, breathing, with a small part of you still breathing in it"],
@@ -125,4 +126,4 @@ function microLine(s){
   const p=(s.mup||[]).map(j=>j=='so'?(s.pest=='kill'?"the soil, one grub fewer, and the question of who would have eaten it":s.pest=='watch'?"the soil, where a grub is still chewing its small share":"the soil, where something glows faintly around a grub"):MLINE[j][mb(s,j)?1:0]);
   return p.length?"Under all of it, small lives keep going: "+p.join("; ")+".":"";
 }
-{const t0=N.end.t;N.end.t=s=>{const o=t0(s),l=microLine(s);if(l)o.splice(1,0,l);return o}}
+HS.register({id:'micro',hooks:{nightfall:microLine}});

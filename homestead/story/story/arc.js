@@ -370,7 +370,9 @@ const ART={
  arc_msnow:(s,n)=>{const d=n.d||0;let o=A.mdefs(['#3a4a70','#18203a','#060812'],'#e8f0ff')+A.mbase([[800,450,600,.35],[400,250,260,.3],[1250,700,300,.25]]);
   const arm=`<path d="M0 0V-300M0 -90l-60 -60M0 -90l60 -60M0 -170l-50 -50M0 -170l50 -50M0 -240l-30 -30M0 -240l30 -30" stroke="#f4f8ff" stroke-width="10" stroke-linecap="round" opacity=".85"/><path d="M0 0V-300" stroke="#ffffff" stroke-width="3"/>`;
   o+=`<g class="${d==2?'mspin':'mbreathe'}" style="transform-origin:800px 450px">${[0,60,120,180,240,300].map(a=>`<g transform="translate(800 450) rotate(${a})">${arm}</g>`).join('')}<circle cx="800" cy="450" r="40" fill="#f4f8ff" opacity=".6"/></g>`;
-  o+=A.bubs(470,d==1?20:10,[0,0,1600,900],3,8,'#e8f0ff','mdr');if(d==2)o+=A.glowAt(800,450,420,.5);
+  /* light caught at each arm's tip, a prism edge, and the rest of the snowfall drifting past */
+  o+=A.glowAt(800,450,200,.55)+[0,60,120,180,240,300].map((a,i)=>{const x=f(800+Math.sin(a*Math.PI/180)*300),y=f(450-Math.cos(a*Math.PI/180)*300);return `<g class="mpulse" style="animation-delay:-${i*.7}s;animation-duration:5s">${A.glowAt(x,y,60,.8)}<circle cx="${x}" cy="${y}" r="5" fill="#fff"/></g>`}).join('')+`<g opacity=".35"><circle cx="796" cy="450" r="330" fill="none" stroke="#ffb0e0" stroke-width="2"/><circle cx="804" cy="450" r="330" fill="none" stroke="#a0fff0" stroke-width="2"/></g>`;
+  o+=A.snow(472,26,0,1600,'#eef4ff',1.3)+A.bubs(470,d==1?20:10,[0,0,1600,900],3,8,'#e8f0ff','mdr');if(d==2)o+=A.glowAt(800,450,420,.5);
   return o+A.mlens},
  arc_table:(s,n)=>{let o=A.defs(A.PAL.night,`<linearGradient id="arctw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e2218"/><stop offset="1" stop-color="#4a3626"/></linearGradient>`)+`<rect width="${W}" height="${H}" fill="url(#arctw)"/>`;
   o+=`<ellipse cx="800" cy="460" rx="700" ry="380" fill="url(#warm)" opacity=".7" class="pulse"/><path d="M800 0V250" stroke="#120c08" stroke-width="4"/><g class="flk" style="animation-duration:2.6s"><path d="M780 250h40l-6 70h-28Z" fill="#ffd690" opacity=".9"/></g>`;
@@ -413,18 +415,18 @@ const LDEF=A.LDEF;
 const LIVE={
  arc_dawn:(s,n)=>LDEF+(n.pre?A.glow(1250,590,60,40,.7):n.eve?A.ffly(600,140,760,700,860,8):A.glow(820,600-Math.min(s.arc_t||0,3)*70,360,200,.25,'pulse')+`<g class="drift" style="animation-duration:30s"><path d="M1200 330l10 6l10 -6M1260 350l8 5l8 -5M1170 360l8 5l8 -5" stroke="#1a1418" stroke-width="2.5" fill="none"/></g>`),
  arc_wall:()=>LDEF+A.motes(601,1000,1560,160,760,18,'#ffe8c0')+`<path d="M1420 160L1000 900H1300L1560 540Z" fill="url(#lw)" opacity=".12" class="pulse slow"/>`,
- arc_orchard:()=>LDEF+A.motes(602,100,1500,300,700,26,'#ffe9a0')+A.motes(603,200,1500,200,600,16,'#fbe8ee'),
+ arc_orchard:()=>LDEF+A.motes(602,100,1500,300,700,26,'#ffe9a0')+A.leaves(603,12,100,1500,300,['#fbe8ee','#f4c8d8','#ffffff']),
  arc_north:(s,n)=>LDEF+(n.stag?A.breathAt(n.stag==2?1376:1352,520):'')+(n.coat?'':''),
  arc_summer:(s,n)=>LDEF+(n.eve?A.ffly(604,100,900,640,860,12):A.motes(605,0,1600,400,800,20,'#fff0b0')),
- arc_grass:()=>LDEF+A.motes(606,0,1600,300,800,24,'#fff4c0'),
+ arc_grass:()=>LDEF+A.rays(900,380,6,700,70,96,619,.8)+A.motes(606,0,1600,300,800,24,'#fff4c0'),
  arc_river:()=>LDEF+A.rips(607,[[400,720,90],[800,680,120],[1100,760,140],[1400,700,80]]),
  arc_screen:()=>LDEF+A.motes(608,200,1000,400,700,14,'#fff0c0'),
  arc_storm:(s,n)=>LDEF+(n.st==1?A.glow(1220,500,200,140,.35):n.st==2?A.rips(609,[[600,800,100],[1000,840,120],[300,860,90]]):''),
- arc_fall:(s,n)=>LDEF+(n.eve?A.ffly(610,200,800,700,860,4):'')+A.motes(611,0,1600,200,800,18,'#e8a040'),
+ arc_fall:(s,n)=>LDEF+(n.eve?A.ffly(610,200,800,700,860,4):'')+A.leaves(611,14,0,1600,160,['#e8a040','#d8702a','#f0c060','#b8502a']),
  arc_apples:()=>LDEF+A.motes(612,700,1200,700,880,12,'#f0d070'),
- arc_kite:()=>LDEF+A.motes(613,0,1600,300,700,22,'#e8a040'),
+ arc_kite:()=>LDEF+A.motes(613,0,1600,300,700,12,'#e8a040')+A.leaves(620,8,200,1600,200,['#e8a040','#d8702a','#f0c060']),
  arc_wood:()=>LDEF+A.motes(614,0,1600,300,800,10,'#e8a040'),
- arc_winter:(s,n)=>LDEF+A.glow(110+104*1.05,360+130*1.05,140,100,.55),
+ arc_winter:(s,n)=>LDEF+A.glow(110+104*1.05,360+130*1.05,140,100,.55)+A.snow(621,n.eve?22:34,0,1600),
  arc_window:()=>LDEF+A.glow(250,540,220,160,.4)+flakes(615,40,120,580).replace(/<circle cx="([\d.]+)"/g,(m,x)=>`<circle cx="${f(650+(+x)/W*520)}"`),
  arc_table:()=>LDEF+A.motes(616,500,1100,260,560,16),
  arc_bins:(s,n)=>LDEF+A.motes(617,500,1300,200,800,18,'#c8bedc')+(n.door==2?A.glow(1150,560,200,160,.6):''),

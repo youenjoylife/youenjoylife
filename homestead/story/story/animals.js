@@ -102,7 +102,7 @@ const ART={
   if(n.coy)o+=`<g opacity=".85"><path d="M1380 650q30 -20 70 -10l20 -24l6 24q16 4 18 16l-30 6l-10 40h-8l-4 -34q-30 6 -50 0l-6 34h-8Z" fill="#1a1612"/>${[0,1,2].map(i=>`<ellipse cx="${1300-i*44}" cy="${700+i*6}" rx="18" ry="10" fill="#1a1612"/>`).join('')}</g>`;
   return o+grass(366,820,900,300,mix(p.grass,'#000000',.5),30,80,2.2)},
  /* the north trail: aspens with eyes, mist, the tracks going on */
- animals_trail:(s,n)=>{const p=PAL[pk(s)=='dusk'?'late':pk(s)];let o=defs(p,ASP)+skyL(p,800,520)+stars(120,371,420)+ridge(372,470,120,p.far)+mist(500,.16,373)+aspens(374,0,1600,560,22,.5)+mist(560,.12,375)+land(p,600);
+ animals_trail:(s,n)=>{const p=PAL[pk(s)=='dusk'?'late':pk(s)];let o=defs(p,ASP)+skyL(p,800,520)+stars(120,371,420)+ridge(372,470,120,p.far)+mist(500,.16,373)+aspens(374,0,1600,560,22,.5)+`<rect width="${W}" height="600" fill="${p.sky[1]}" opacity=".38"/>`+A.haze(520,200,p.sky[2],.3)+mist(560,.12,375)+land(p,600);
   o+=`<path d="M560 ${H}C660 780 760 660 790 590H812C842 660 940 780 1040 ${H}Z" fill="${mix(p.ground,'#3a3448',.35)}"/>`+tracks([[792,620,.5],[808,660,.6],[786,712,.75],[812,770,.9],[790,840,1.1]]);
   o+=aspens(376,0,520,920,5,1.4)+aspens(377,1080,1600,920,5,1.4)+grass(378,600,900,700,p.grass,8,30,1.3);
   if(n.bed)o+=`<ellipse cx="1060" cy="790" rx="150" ry="40" fill="${mix(p.grass,'#000000',.4)}"/><ellipse cx="1060" cy="788" rx="120" ry="28" fill="${mix(p.grass,'#c8c0a0',.15)}" opacity=".6"/>`;
@@ -184,7 +184,7 @@ const LIVE={
  animals_pasture:(s,n)=>LDEF+(n.season=='autumn'?motes(452,0,1600,500,880,14,'#f0c070'):ffly(453,100,1500,620,860,5)),
  animals_coop:()=>LDEF+glow(300,210,170,170,.45)+motes(454,500,1500,200,640,14),
  animals_coopyard:(s,n)=>LDEF+(n.k=='animals_latch'?'':glow(330,580,120,90,.4))+(n.coy?breathAt(1470,640):''),
- animals_trail:(s,n)=>LDEF+ffly(455,100,1500,600,860,5)+(n.stag?breathAt(950,500):''),
+ animals_trail:(s,n)=>LDEF+ffly(455,100,1500,600,860,5)+A.leaves(459,7,200,1400,60,['#e8b84a','#d8a040','#c88a3a'])+(n.stag?breathAt(950,500):''),
  animals_ridge:(s,n)=>LDEF+`<g class="wind">${grass(456,740,900,240,'#141812',24,70,1.8)}</g>`+(n.stag&&!n.down?breathAt(n.near?1250:1320,n.near?560:610):''),
  animals_bx:(s,n)=>LDEF+`<ellipse cx="1250" cy="330" rx="300" ry="240" fill="url(#lc)" class="pulse slow"/>`+motes(457,1020,1480,160,700,14,'#dfe6f4'),
  animals_hide:()=>LDEF+glow(330,350,150,150,.45)+ffly(458,600,1500,640,860,4)

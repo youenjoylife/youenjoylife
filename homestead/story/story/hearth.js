@@ -66,6 +66,7 @@ const ART={
   for(let i=0;i<24;i++){const x=150+(i%6)*72+r()*10,y=560+Math.floor(i/6)*66+r()*10,S=30+r()*16;o+=`<rect x="${f(x)}" y="${f(y)}" width="${f(S*1.6)}" height="${f(S)}" rx="6" fill="#1a0806" opacity=".8" stroke="#ff7a2a" stroke-width="2.5" stroke-opacity="${f(.4+r()*.5)}"/>`}
   for(let i=0;i<7;i++){const x=700+i*120+r()*40,h=260+r()*240;o+=`<g transform="translate(${f(x)} 900)"><g class="mbreathe" style="${A.anim(r,6,3)}"><path d="M-50 0C-60 ${f(-h*.4)} -10 ${f(-h*.6)} 0 ${f(-h)}C14 ${f(-h*.6)} 60 ${f(-h*.4)} 50 0Z" fill="#ffb060" opacity=".22"/><path d="M-24 0C-28 ${f(-h*.3)} -4 ${f(-h*.45)} 0 ${f(-h*.7)}C6 ${f(-h*.45)} 28 ${f(-h*.3)} 24 0Z" fill="#ffe8b0" opacity=".2"/></g></g>`}
   for(let i=0;i<(d==2?26:16);i++)o+=`<g class="mrise" style="${A.anim(r,24,14)}"><circle cx="${f(r()*W)}" cy="${f(500+r()*400)}" r="${f(2+r()*4)}" fill="#ffd890"/></g>`;
+  o+=`<g opacity=".8">${A.hyph(253,7,[130,560,600,820],'#ff7a2a',2.4,1,'#ffe0a0')}</g>`+A.glowAt(800,880,360,.55);
   if(n.smoke)for(let i=0;i<8;i++)o+=`<ellipse class="mdr" style="${A.anim(r,14,9)}" cx="${f(r()*W)}" cy="${f(100+r()*500)}" rx="${f(160+r()*200)}" ry="${f(40+r()*50)}" fill="#b0a4d0" opacity=".16" filter="url(#mbl)"/>`;
   if(d==2)o+=`<g class="mbreathe" style="animation-duration:9s">${[60,110,160,210,260,310,360].map((R,i)=>`<circle cx="800" cy="450" r="${R}" fill="none" stroke="#ffd8a0" stroke-width="${i%3?1.5:3}" opacity=".22"/>`).join('')}</g>`+A.ring(12,380,`<path d="M0 -24q12 24 0 48q-12 -24 0 -48Z" fill="#ffc070" opacity=".5"/>`);
   return o+A.motes(252,0,1600,100,850,20,'#ffe0a0')+A.mlens},
@@ -186,6 +187,9 @@ const ART={
  /* dreams: the house remembering */
  hearth_dream:(s,n)=>{const v=n.dv||'',r=rng(241);let o=A.mdefs(['#3a2c5a','#1a1430','#08060f'],'#f0c890')+A.mbase([[800,450,700,.3],[380,300,300,.22],[1260,640,320,.22]]);
   o+=`<g class="drift" style="animation-duration:70s" opacity="${v=='none'?.08:.3}"><path d="M440 760C436 600 450 470 500 420L1100 420C1150 470 1164 600 1160 760Z" fill="none" stroke="#f0c890" stroke-width="3"/><path d="M400 430C520 320 1080 320 1200 430" fill="none" stroke="#a8c890" stroke-width="3"/><path d="M590 640V560Q590 520 640 520Q690 520 690 560V640Z" fill="#f0c890" opacity=".25"/><path d="M900 760V620Q900 580 950 580Q1000 580 1000 620V760Z" fill="none" stroke="#f0c890" stroke-width="2"/></g>`;
+  /* the dream is lit from inside: a warm window in the remembered house, threads of thought, slow rising bubbles */
+  if(!v)o+=`<g class="mpulse" style="animation-duration:7s">${A.glowAt(640,590,170,.6)}<path d="M590 640V560Q590 520 640 520Q690 520 690 560V640Z" fill="#ffdca0" opacity=".45"/></g>`+`<g opacity=".5">${A.hyph(245,6,[100,120,1500,800],'#f0c890',1.6,1,'#fff0d0')}</g>`;
+  if(v!='none')o+=A.bubs(244,14,[150,300,1450,1000],8,30,'#f8e8c8');
   if(v=='build'){for(let i=0;i<7;i++){const y=880-i*48;o+=`<path d="M300 ${y}Q800 ${f(y-14-r()*10)} 1300 ${y}V${y+46}H300Z" fill="${mix('#6a4a34','#a87a52',i/7)}" opacity="${f(.35+i*.06)}"/>`;for(let k=0;k<6;k++)o+=`<path d="M${f(340+r()*900)} ${f(y+10+r()*20)}q14 -10 28 0" stroke="#f0d8a8" stroke-width="2" fill="none" opacity=".4"/>`}o+=A.glowAt(800,620,260,.3)}
   if(v=='table'){o+=`<path d="M560 560H1040L1180 700H420Z" fill="#f0c890" opacity=".08"/><path d="M560 560H1040L1180 700H420Z" fill="none" stroke="#f0d8a8" stroke-width="3" opacity=".6"/>`;[[560,500,1],[800,470,.9],[1000,510,.6]].forEach(([x,y,k])=>{o+=`<g transform="translate(${x} ${y}) scale(${k})"><g class="mbreathe" style="animation-duration:${f(5+r()*3)}s"><circle cy="-70" r="34" fill="url(#mgl)" opacity=".9"/><path d="M-50 40Q-50 -30 0 -36Q50 -30 50 40Z" fill="url(#mgl)" opacity=".8"/></g></g>`});o+=`<g transform="translate(1180 560)"><path d="M-36 -90V60M36 -90V60M-36 -20H36M-44 20H44" stroke="#f0d8a8" stroke-width="3" opacity=".45"/><path d="M-16 -60q16 12 32 0" stroke="#ffe8b0" stroke-width="3" fill="none" class="mpulse"/></g>`}
   if(v=='fire'){for(let i=14;i>=0;i--){const k=1-i/16,x=800+Math.sin(i*.7)*180*(1-k*.4),y=880-Math.pow(i/14,.7)*440;o+=`<g transform="translate(${f(x)} ${f(y)}) scale(${f(k*1.1)})">${A.glowAt(0,-30,90,.5)}<path class="flk" style="animation-duration:${f(1.2+r())}s" d="M-22 0C-24 -30 -8 -46 0 -76C4 -48 24 -32 22 0Z" fill="#ffb060" opacity=".85"/><path d="M-30 4H30" stroke="#5a3a28" stroke-width="6"/></g>`}o+=`<path d="M440 900L560 760" stroke="#8a6a44" stroke-width="12" stroke-linecap="round"/><circle cx="562" cy="758" r="8" fill="#ffb060" class="mpulse"/>`}
@@ -196,12 +200,12 @@ const ART={
 
 /* ================= the living layer: one focal motion per scene ================= */
 const LIVE={
- hearth_ring:(s,n)=>{const md=ringMode(s,n);return A.LDEF+(md=='lit'?A.glow(800,640,260,200,.35)+A.motes(148,700,900,480,700,12,'#ffc070'):md=='coal'?A.glow(800,740,240,80,.3,'pulse'):'')},
+ hearth_ring:(s,n)=>{const md=ringMode(s,n);return A.LDEF+(md=='lit'?A.glow(800,640,260,200,.35)+A.sparks(149,800,500,110,12)+A.motes(148,700,900,480,700,12,'#ffc070'):md=='coal'?A.glow(800,740,240,80,.3,'pulse'):'')},
  hearth_wood:()=>A.LDEF+A.glow(1560,720,300,220,.35),
  hearth_burn:(s,n)=>A.LDEF+A.glow(800,620,320,160,n.ash?.2:.45),
- hearth_kitchen:s=>A.LDEF+(s.stove?A.glow(355,505,260,160,.4)+A.motes(191,300,700,300,600,10):A.motes(192,1250,1410,200,420,8,'#dfe6f4')),
+ hearth_kitchen:s=>A.LDEF+(s.stove?A.glow(355,505,260,160,.4)+A.steam(560,356,3,34,190)+A.motes(191,300,700,300,600,10):A.motes(192,1250,1410,200,420,8,'#dfe6f4')),
  hearth_bench:s=>A.LDEF+(s.stove?A.glow(800,620,700,90,.3,'pulse'):''),
- hearth_table:()=>A.LDEF+A.glow(800,470,300,220,.45)+A.motes(193,560,1040,300,560,10),
+ hearth_table:()=>A.LDEF+A.glow(800,470,300,220,.45)+A.steam(692,600,2,26,189)+A.steam(980,606,2,24,188)+A.motes(193,560,1040,300,560,10),
  hearth_oven:(s,n)=>A.LDEF+(n.lit?A.glow(920,650,200,140,.5)+A.motes(194,860,980,380,600,10,'#ffc070'):n.morn?'':A.ffly(195,100,1500,700,880,6)),
  hearth_lamp:(s,n)=>A.LDEF+A.glow(640,470,n.low?120:300,n.low?100:240,n.low?.4:.5)+(n.low?'':A.motes(196,400,900,200,600,12)),
  hearth_desk:()=>A.LDEF+A.motes(197,200,1400,100,800,14),

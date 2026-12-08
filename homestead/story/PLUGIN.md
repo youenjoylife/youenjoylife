@@ -26,6 +26,7 @@ Adding a file takes one line. Files run in order once the engine kit exists, and
 | `waters.js` | pond, creek, ditch, rain | `waters_` |
 | `garden.js` | soil, seeds, compost, fruit, cellar | `garden_` |
 | `arc.js` | chapters, days, seasons, how it chains | `arc_` |
+| `deep.js` | small-world journeys added later: inside an egg, the grain of a log, a jar of settling earth | `deep_` |
 
 Prefix every new node id, art key, bed key, sfx name and top-level state field (`s.hearth_bread`, not `s.bread`). Wrap the whole file in `(()=>{ ... })();` so your helpers never collide with another file (a duplicate top-level `const` breaks the whole page). Do not edit `ch1.js`, `micro.js` or another builder's file. Reach into them only through hooks.
 

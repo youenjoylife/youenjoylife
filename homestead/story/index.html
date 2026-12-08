@@ -1,0 +1,373 @@
+<title>Homestead: Chapter One</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, patient, a little mysterious
+   IDEA a storybook seen through your own eyes: one painted view, a few lines, one to three choices
+   PICTURE quiet painterly SVG: layered ridges, atmospheric light, seeded strokes, silhouettes, gentle motion
+   COLOUR dusk violet ground, ember gold for the voice and choices, sage for the land
+   TYPE Alegreya for everything
+   LAYOUT scene on top, story and choices below in one column */
+:root{color-scheme:dark;--bg:#15121d;--ink:#efe7d8;--dim:#ada392;--gold:#f0b458;--card:#1f1a29;--edge:#372f45}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Georgia,serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.scene{position:relative;width:100%;aspect-ratio:16/9;max-height:60svh;overflow:hidden;background:#000}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
+.scene::before{content:"";position:absolute;inset:auto 0 0 0;height:18%;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
+.story{padding:18px max(5vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));flex:1}
+.text p{margin:0 0 12px}
+.voice{font-style:italic;color:var(--gold)}
+.letter{font-style:italic;border-left:2px solid var(--edge);padding-left:14px;color:#e4dccb}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choices button{font:inherit;font-size:18px;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 16px;min-height:52px;cursor:pointer;display:flex;gap:12px;align-items:center}
+.choices button:hover,.choices button:focus-visible{border-color:var(--gold);outline:none;background:#282136}
+.choices button b{color:var(--gold);font-weight:600;min-width:1.2em}
+.foot{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px;margin-top:22px}
+.foot button{font:inherit;color:var(--dim);background:none;border:0;cursor:pointer;text-decoration:underline;padding:8px 0}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sfade{animation:sf 1.1s ease}
+@keyframes sf{from{opacity:.15}to{opacity:1}}
+.flk{transform-box:fill-box;transform-origin:50% 100%;animation:flk 1.4s ease-in-out infinite alternate}
+@keyframes flk{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.93,1.07) skewX(2deg)}100%{transform:scale(1.05,.94) skewX(-2.5deg)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.78}to{opacity:1}}
+.emb{animation:emb 4.5s linear infinite}
+@keyframes emb{0%{transform:translate(0,0);opacity:0}12%{opacity:1}100%{transform:translate(30px,-300px);opacity:0}}
+.smk{transform-box:fill-box;transform-origin:50% 50%;animation:smk 10s linear infinite}
+@keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:.5}100%{transform:translate(60px,-320px) scale(1.8);opacity:0}}
+.tw{animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.shim{animation:shim 5s ease-in-out infinite alternate}
+@keyframes shim{from{transform:translateX(-14px);opacity:.15}to{transform:translateX(14px);opacity:.7}}
+.drift{animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.fade,.sfade,.flk,.pulse,.emb,.smk,.tw,.shim,.drift,.sway{animation:none}.emb,.smk{opacity:0}}
+</style>
+
+<div class="wrap">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="story">
+    <div id="text" class="text" aria-live="polite"></div>
+    <div id="choices" class="choices"></div>
+    <div class="foot"><span id="where"></span><button id="restart" type="button">Start over</button></div>
+  </div>
+</div>
+
+<script>
+{
+/* ================= art kit: seeded strokes, layered light ================= */
+const W=1600,H=900;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hx=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const f=n=>Math.round(n*10)/10;
+const PAL={
+ dusk:{sky:['#1c1932','#4d3658','#d07f5c'],sun:'#f3a766',far:'#5d4a66',mid:'#3a3047',hill:'#262433',ground:'#1b1f1b',grass:'#2f3a2a',lite:'#e9a370'},
+ late:{sky:['#100f23','#2b2448','#7a4d5e'],sun:'#c8785c',far:'#3e3553',mid:'#2b2639',hill:'#1d1c27',ground:'#141714',grass:'#232b22',lite:'#c88b6a'},
+ night:{sky:['#05060e','#0d1027','#1f2142'],sun:'#4b4f86',far:'#20233b',mid:'#171a2b',hill:'#11131c',ground:'#0b0d0c',grass:'#18201a',lite:'#8f9cc8'}
+};
+const defs=(p,extra='')=>`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset=".58" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${p.sky[2]}"/></linearGradient>
+<linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[2]}"/><stop offset=".45" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${mix(p.sky[0],'#000000',.4)}"/></linearGradient>
+<radialGradient id="sun"><stop offset="0" stop-color="${p.sun}" stop-opacity=".75"/><stop offset="1" stop-color="${p.sun}" stop-opacity="0"/></radialGradient>
+<radialGradient id="warm"><stop offset="0" stop-color="#ffd590" stop-opacity=".9"/><stop offset=".3" stop-color="#f19a4c" stop-opacity=".4"/><stop offset="1" stop-color="#e0683a" stop-opacity="0"/></radialGradient>
+<radialGradient id="cool"><stop offset="0" stop-color="#cfe0f0" stop-opacity=".55"/><stop offset="1" stop-color="#9fb6d6" stop-opacity="0"/></radialGradient>
+<filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+${extra}</defs>`;
+const skyL=(p,sx=800,sy=600)=>`<rect width="${W}" height="${H}" fill="url(#sky)"/><ellipse cx="${sx}" cy="${sy}" rx="820" ry="280" fill="url(#sun)"/>`;
+function stars(n,seed,maxY=520,op=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=f(r()*W),y=f(Math.pow(r(),1.5)*maxY),rad=f(.5+r()*r()*1.9),a=f((.25+r()*.75)*op),tw=r()<.22;o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#f4efe6" opacity="${a}"${tw?` class="tw" style="animation-delay:-${f(r()*4)}s"`:''}/>`}return o}
+function milky(seed){const r=rng(seed);let o=`<g transform="rotate(-18 800 300)"><ellipse cx="800" cy="260" rx="900" ry="70" fill="#a8a6d8" opacity=".13" filter="url(#blur)"/><ellipse cx="760" cy="270" rx="600" ry="28" fill="#d6d2f0" opacity=".1" filter="url(#blur)"/>`;for(let i=0;i<260;i++){o+=`<circle cx="${f(r()*1800-100)}" cy="${f(260+(r()+r()+r()-1.5)*70)}" r="${f(.3+r()*.8)}" fill="#fff" opacity="${f(.2+r()*.6)}"/>`}return o+'</g>'}
+function ridge(seed,base,amp,col,step=14){const r=rng(seed),p=[r()*6.3,r()*6.3,r()*6.3],q=[.0025+r()*.002,.009+r()*.005,.03+r()*.02];let d=`M0 ${H} L`;for(let x=0;x<=W;x+=step){const y=base-amp*(Math.sin(x*q[0]+p[0])*.6+Math.sin(x*q[1]+p[1])*.3+Math.sin(x*q[2]+p[2])*.1)-r()*amp*.05;d+=`${x} ${f(y)} L`}return `<path d="${d}${W} ${H}Z" fill="${col}"/>`}
+const mist=(y,op,seed,col='#c9c2d8')=>{const r=rng(seed);let o=`<g class="drift" style="animation-delay:-${f(r()*30)}s">`;for(let i=0;i<4;i++)o+=`<ellipse cx="${f(r()*W)}" cy="${f(y+(r()-.5)*40)}" rx="${f(300+r()*300)}" ry="${f(20+r()*22)}" fill="${col}" opacity="${op}" filter="url(#blur)"/>`;return o+'</g>'};
+function grass(seed,y0,y1,n,col,h0,h1,w=1.3){const r=rng(seed);let d='';for(let i=0;i<n;i++){const x=r()*W,t=r(),y=y0+(y1-y0)*t,h=(h0+(h1-h0)*r())*(.35+t),l=(r()-.5)*h*.7;d+=`M${f(x)} ${f(y)}q${f(l*.2)} ${f(-h*.6)} ${f(l)} ${f(-h)}`}return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`}
+function cattails(seed,x0,x1,yb,n,col='#1a1814',head='#3a2a1c',sc=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(110+r()*170)*sc,b=(r()-.5)*40*sc,y=yb+r()*30*sc;o+=`<g class="sway" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(5+r()*4)}s"><path d="M${f(x)} ${f(y)}q${f(b*.3)} ${f(-h*.5)} ${f(b)} ${f(-h)}" stroke="${col}" stroke-width="${f(2.2*sc)}" fill="none"/><path d="M${f(x)} ${f(y)}q${f(-b*.8-10)} ${f(-h*.4)} ${f(-b-26*sc)} ${f(-h*.75)}" stroke="${col}" stroke-width="${f(3*sc)}" fill="none" opacity=".8"/>${r()<.75?`<rect x="${f(x+b-5*sc)}" y="${f(y-h+14*sc)}" width="${f(10*sc)}" height="${f(34*sc)}" rx="${f(5*sc)}" fill="${head}"/>`:''}</g>`}return o}
+function trees(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),s=sz*(.7+r()*.6),h=170*s;o+=`<path d="M${f(x-5*s)} ${yb} q${f(4*s)} ${f(-h*.4)} ${f(-2*s)} ${f(-h*.6)} h${f(12*s)} q${f(-4*s)} ${f(h*.2)} ${f(2*s)} ${f(h*.6)}Z" fill="${col}"/>`;for(let k=0;k<9;k++)o+=`<ellipse cx="${f(x+(r()-.5)*110*s)}" cy="${f(yb-h*.6-r()*h*.55)}" rx="${f((30+r()*34)*s)}" ry="${f((24+r()*24)*s)}" fill="${col}"/>`}return o}
+function spruces(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(60+r()*90)*sz,y=yb+r()*40*sz,w=h*.24;o+=`<path d="M${f(x)} ${f(y-h)} L${f(x+w)} ${f(y)} L${f(x-w)} ${f(y)}Z" fill="${col}"/>`}return o}
+const cairn=(x,y,s,col,rim)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[0,0,34,13],[-2,-21,27,11],[3,-38,21,9],[-1,-52,15,7],[1,-63,9,6]].map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="${col}"/><path d="M${a-c*.8} ${b-d*.4} q${c*.8} ${-d*1.1} ${c*1.6} 0" stroke="${rim}" stroke-width="1.6" fill="none" opacity=".6"/>`).join('')}</g>`;
+function shimmer(seed,x0,x1,y0,y1,n,col){const r=rng(seed);let o='';for(let i=0;i<n;i++){const y=y0+(y1-y0)*r(),w=10+r()*70*(.4+(y-y0)/(y1-y0+1));o+=`<path d="M${f(x0+(x1-x0)*r())} ${f(y)}h${f(w)}" stroke="${col}" stroke-width="${f(1+r()*1.5)}" stroke-linecap="round" class="shim" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(4+r()*4)}s"/>`}return o}
+const STAG='M60 105C70 88 110 84 150 86C175 87 192 82 205 70C218 56 228 36 240 22L246 14C252 12 258 16 262 20L286 38C290 42 286 48 280 47L262 44C252 50 244 62 236 78C228 96 226 112 222 124L224 170L230 228L222 230L214 176L208 136L202 180L206 228L198 230L190 182L186 140C160 146 130 146 108 140L100 180L96 228L88 230L86 184L80 150L72 186L76 228L68 230L62 186C56 160 54 140 56 128C50 124 46 116 50 108C52 104 56 104 60 105Z';
+const ANTL='M247 16C238 -8 226 -30 214 -60M240 -2L252 -28M231 -22L244 -50M221 -42L226 -72M253 14C252 -12 249 -34 243 -64M252 -8L266 -30M249 -30L260 -56M244 20L226 12L240 30';
+const stag=(x,y,s,o=1,col='#ece6d8',flip=0)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-160 -230)" opacity="${o}"><ellipse cx="170" cy="110" rx="230" ry="170" fill="url(#cool)" opacity=".55"/><path d="${STAG}" fill="${col}"/><path d="${ANTL}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const GOAT='M40 92C58 72 140 66 186 72C194 58 200 44 206 32C210 22 220 16 230 18L262 40C266 46 262 52 254 50L236 46C232 60 224 78 214 92C212 110 206 124 200 130L204 190L196 192L190 140L184 192L176 192L176 136C150 140 110 140 84 134L84 192L76 192L72 140L66 192L58 192L58 134C46 128 36 116 36 104C30 100 28 92 32 88C34 86 38 88 40 92Z';
+const goat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-150 -192)"><ellipse cx="150" cy="194" rx="120" ry="10" fill="#000" opacity=".35"/><path d="${GOAT}" fill="url(#goatg)"/><path d="M220 20C214 4 200 -6 188 -4M226 26L208 38L224 36M252 50L248 66" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="138" rx="15" ry="10" fill="#7a5a44"/><path d="M186 72C200 60 214 36 226 24" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".7"/><path d="M60 92C100 74 150 70 186 74" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".55"/></g>`;
+function fire(x,y,s,lit,seed=3){const r=rng(seed);let back='',front='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,sx=Math.cos(a)*120,sy=Math.sin(a)*34,st=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(24+r()*8)}" ry="${f(14+r()*5)}" fill="#26232a"/><path d="M${f(sx-18)} ${f(sy-6)} q18 -12 36 0" stroke="${lit?'#f0a35e':'#6c6678'}" stroke-width="2.5" fill="none" opacity="${lit?f(.4+.5*Math.max(0,-Math.sin(a))+.2):.35}"/>`;if(Math.sin(a)<0)back+=st;else front+=st}
+ let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
+ if(lit)o+=`<ellipse cx="0" cy="-70" rx="520" ry="360" fill="url(#warm)" class="pulse"/><ellipse cx="0" cy="12" rx="300" ry="70" fill="#f0964a" opacity=".22"/>`;
+ o+=back+`<path d="M-70 6L60 -14M-50 -16L74 8" stroke="#1b1513" stroke-width="16" stroke-linecap="round"/>`;
+ if(lit){o+=`<path d="M-60 -2L50 -18M-44 -14L62 4" stroke="#ff9a4a" stroke-width="3" opacity=".7" stroke-linecap="round"/>`;
+  [[0,'#b8431f',1,1.5],[0,'#ee7f34',.72,1.15],[0,'#ffc66a',.45,.95],[-26,'#e06a2c',.5,1.3],[28,'#e27330',.55,1.7]].forEach(([dx,c,k,du])=>{o+=`<path class="flk" style="animation-duration:${du}s" d="M${dx-58*k} 0C${dx-60*k} ${-70*k} ${dx-20*k} ${-110*k} ${dx} ${-190*k}C${dx+10*k} ${-120*k} ${dx+62*k} ${-80*k} ${dx+56*k} 0Z" fill="${c}"/>`});
+  for(let i=0;i<12;i++)o+=`<circle cx="${f((r()-.5)*70)}" cy="${f(-40-r()*30)}" r="${f(1.4+r()*1.8)}" fill="#ffd38a" class="emb" style="animation-delay:-${f(r()*4.5)}s;animation-duration:${f(3+r()*3)}s"/>`}
+ else o+=`<ellipse cx="0" cy="-2" rx="60" ry="14" fill="#4a4448"/>`;
+ for(let i=0;i<3;i++)o+=`<ellipse cx="${f((r()-.5)*30)}" cy="${lit?-200:-30}" rx="40" ry="30" fill="#a49cb0" opacity=".25" filter="url(#soft)" class="smk" style="animation-delay:-${f(i*3.3)}s"/>`;
+ return o+front+'</g>'}
+function house(x,y,s,lit,smoke,seed=5){let o=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="200" cy="204" rx="240" ry="16" fill="#000" opacity=".35"/>`;
+ if(lit)o+=`<ellipse cx="110" cy="140" rx="260" ry="160" fill="url(#warm)" class="pulse"/>`;
+ o+=`<path d="M0 204C-2 140 6 92 30 66L372 66C394 92 402 140 400 204Z" fill="url(#cob)"/><path d="M-26 74C40 -6 360 -6 426 74C380 62 20 62 -26 74Z" fill="#2c3626"/>`+grass(seed,22,70,160,'#4a5a3a',8,26,1.6).replace('<path','<path transform="translate(-26 0) scale(.28 1)"');
+ o+=`<path d="M70 162V124Q70 96 104 96Q138 96 138 124V162Z" fill="${lit?'#ffcd7c':'#15141e'}"/><path d="M104 96V162M70 128H138" stroke="#3a2a1c" stroke-width="4"/>`;
+ o+=`<path d="M244 204V136Q244 104 276 104Q308 104 308 136V204Z" fill="#2a1a10"/><circle cx="296" cy="160" r="4" fill="#a98a5a"/><rect x="318" y="6" width="26" height="50" fill="#3c2f28"/>`;
+ if(smoke)for(let i=0;i<3;i++)o+=`<ellipse cx="331" cy="-6" rx="22" ry="16" fill="#9c96a6" opacity=".3" filter="url(#soft)" class="smk" style="animation-delay:-${i*3.3}s"/>`;
+ return o+'</g>'}
+function barn(x,y,s,glow){let o=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="170" cy="262" rx="210" ry="14" fill="#000" opacity=".35"/><path d="M0 260V110L48 42L170 0L292 42L340 110V260Z" fill="#3b2121"/>`;for(let i=1;i<17;i++)o+=`<path d="M${i*20} ${i<3||i>14?100:40} V260" stroke="#2a1616" stroke-width="2"/>`;
+ o+=`<path d="M120 260V150H220V260Z" fill="#241212"/><path d="M120 150L220 260M220 150L120 260" stroke="#4e2f28" stroke-width="5"/><path d="M48 42L170 0L292 42" stroke="#5a3a30" stroke-width="4" fill="none"/>`;
+ if(glow)o+=`<ellipse cx="170" cy="210" rx="90" ry="70" fill="url(#warm)" class="pulse"/><rect x="168" y="152" width="4" height="106" fill="#ffcf80"/>`;
+ return o+'</g>'}
+const cob=`<linearGradient id="cob" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5c44"/><stop offset=".7" stop-color="#4e3a2c"/><stop offset="1" stop-color="#2e231c"/></linearGradient>`;
+const land=(p,y,seed)=>`<path d="M0 ${y} Q400 ${y-30} 800 ${y-10} T${W} ${y-20} V${H} H0Z" fill="${p.ground}"/>`;
+const pk=s=>s.visits>=4?'night':s.visits>=2?'late':'dusk';
+
+/* ================= scenes ================= */
+const ART={
+ black:(s,n)=>`<rect width="${W}" height="${H}" fill="#000"/>`+(n.k=='wait'?`<g opacity=".5"><ellipse cx="800" cy="520" rx="60" ry="40" fill="#5a5560" filter="url(#soft)" class="smk"/><ellipse cx="820" cy="520" rx="50" ry="36" fill="#5a5560" filter="url(#soft)" class="smk" style="animation-delay:-5s"/></g>`:'')+(n.k=='door'?`<rect x="740" y="250" width="120" height="420" fill="#0e1026"/>${stars(30,21,0)}`.replace(/cy="0"/g,'cy="300"'):''),
+ road:()=>{const p=PAL.night;let o=defs(p)+skyL(p,800,640)+milky(4)+stars(260,7,560)+ridge(11,560,90,p.far)+mist(560,.16,2)+ridge(12,640,50,p.mid)+`<path d="M640 ${H} C700 760 760 660 792 600 L808 600 C842 660 900 760 960 ${H}Z" fill="#1d1c2a"/><path d="M700 ${H} C740 780 780 680 798 600" stroke="#2a2938" stroke-width="3" fill="none"/>`;
+  [[880,860,1.4],[840,740,.95],[822,680,.66],[812,640,.46],[806,616,.32]].forEach(([x,y,k])=>o+=cairn(x,y,k*1.6,'#3c3a48','#9aa0c8'));
+  return o+grass(3,620,900,700,'#1a2019',10,40,1.4)+grass(4,760,900,300,'#121611',30,70,2.2)},
+ gate:()=>{const p=PAL.dusk;return defs(p,cob)+skyL(p,700,560)+stars(40,3,300,.7)+ridge(21,470,120,p.far)+mist(500,.12,5)+ridge(22,560,40,p.mid)+trees(8,1080,1500,560,5,'#221f2a',.8)+house(560,430,.52,false,false)+barn(900,402,.48,false)+land(p,600)+grass(6,590,900,800,p.grass,8,36,1.3)+
+  `<rect x="300" y="420" width="34" height="480" fill="#2a1f18"/><rect x="1266" y="420" width="34" height="480" fill="#2a1f18"/><rect x="270" y="396" width="1060" height="44" rx="6" fill="#3a2b20"/><path d="M280 400h1040" stroke="${p.lite}" stroke-width="2" opacity=".5"/><text x="800" y="427" text-anchor="middle" font-family="Alegreya,serif" font-style="italic" font-size="26" fill="#cfae84" opacity=".85">Let go, and go in.</text>`+
+  [0,1,2,3,4].map(i=>`<rect x="334" y="${560+i*64}" width="932" height="16" fill="#3a2c22"/><path d="M334 ${561+i*64}h932" stroke="${p.lite}" stroke-width="1.5" opacity=".35"/>`).join('')+`<path d="M340 870L1260 570" stroke="#3a2c22" stroke-width="16"/>`+grass(7,800,900,260,'#151a14',30,80,2.2)},
+ yard:(s)=>{const p=PAL[pk(s)];let o=defs(p,cob)+skyL(p,820,560)+stars(s.visits>=4?240:s.visits>=2?120:30,11,480)+(s.visits>=4?milky(9):'')+ridge(31,440,130,p.far)+mist(470,.12,7)+ridge(32,520,60,p.mid)+trees(14,960,1560,540,7,mix(p.mid,'#000000',.3),.9)+barn(1060,300,.95,true)+house(110,360,1.05,s.lamp||s.house,s.stove);
+  o+=land(p,560)+grass(8,560,900,900,p.grass,6,30,1.2);
+  if(s.visits>=1&&!s.stag)o+=stag(1480,560,.32,.6);
+  o+=`<ellipse cx="430" cy="790" rx="300" ry="62" fill="url(#wat)"/>`+shimmer(5,180,640,750,840,14,p.lite)+cattails(9,140,340,800,14,'#141512','#2e2419',.8)+fire(860,700,.7,s.lit)+grass(10,780,900,320,'#0f120e',30,70,2)+cattails(13,1380,1600,900,8,'#0d0e0c','#221a12',1.2);
+  return o},
+ fire:(s)=>{const p=PAL[s.lit?'night':pk(s)];return defs(p)+skyL(p,800,620)+stars(220,5,500)+ridge(41,520,110,p.far)+mist(530,.12,8)+ridge(42,600,40,p.mid)+trees(15,0,520,620,4,'#0e0f15',1.2)+land(p,640)+grass(11,630,900,600,p.grass,6,26,1.2)+(s.lit?'':`<g transform="translate(330 760)"><path d="M0 0h200l-20-40h-160Z" fill="#3a2a1e"/><path d="M10 -40h180M20 -20h170" stroke="#5a4430" stroke-width="10"/><ellipse cx="260" cy="-6" rx="50" ry="18" fill="#8a7a52"/></g>`)+fire(800,770,2,s.lit,4)+grass(12,820,900,240,'#0e110d',30,80,2.2)},
+ barn:(s)=>{const g=`<linearGradient id="goatg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d9b88a"/><stop offset=".5" stop-color="#8a6a4c"/><stop offset="1" stop-color="#2e2219"/></linearGradient>`;let o=defs(PAL.dusk,g)+`<rect width="${W}" height="${H}" fill="#140e0a"/>`;const r=rng(17);
+  for(let x=0;x<W;x+=46)o+=`<rect x="${x}" y="0" width="44" height="640" fill="${mix('#2a1d14','#3a2818',r())}"/><path d="M${x+10+r()*20} ${r()*200}v${200+r()*300}" stroke="#1a120c" stroke-width="2" opacity=".6"/>`;
+  o+=`<rect y="0" width="${W}" height="70" fill="#0c0806"/><rect x="0" y="600" width="${W}" height="300" fill="#2a1e12"/><ellipse cx="1180" cy="300" rx="800" ry="560" fill="url(#warm)" class="pulse" opacity=".85"/>`;
+  o+=`<path d="M1180 70V214" stroke="#0c0806" stroke-width="4"/><g class="flk" style="animation-duration:2.4s"><rect x="1158" y="214" width="44" height="64" rx="10" fill="#ffd690" opacity=".9"/><ellipse cx="1180" cy="250" rx="8" ry="16" fill="#fff4d0"/></g><path d="M1150 214h60M1150 280h60" stroke="#1a120c" stroke-width="7"/>`;
+  o+=grass(19,620,900,700,'#7a5a30',8,30,1.3)+grass(20,640,900,240,'#a07a40',8,24,1.1)+`<path d="M1300 640C1320 470 1580 460 ${W} 500V640Z" fill="#5a4426"/>`+grass(21,520,650,260,'#c09858',20,50,1.3).replace('<path','<path transform="translate(560 0) scale(.65 1)"');
+  for(let i=0;i<26;i++)o+=`<circle cx="${f(900+r()*560)}" cy="${f(120+r()*420)}" r="${f(1+r()*1.6)}" fill="#ffe0a0" class="tw" style="animation-delay:-${f(r()*3)}s"/>`;
+  o+=goat(700,780,1.75)+`<g transform="translate(860 700)"><path d="M0 0h70l-8 90h-54Z" fill="#7a7a80"/><ellipse cx="35" cy="0" rx="35" ry="8" fill="${s.milk?'#f2ebdc':'#2a2a30'}"/><path d="M2 4l66 0" stroke="#cfcfd6" stroke-width="2" opacity=".6"/></g><g transform="translate(420 760)"><rect x="0" y="0" width="90" height="16" rx="4" fill="#3a2818"/><path d="M10 16l-8 70M80 16l8 70M45 16v70" stroke="#2a1c10" stroke-width="7"/></g>`;
+  return o},
+ water:(s,n)=>{const p=PAL[pk(s)];let o=defs(p)+skyL(p,800,520)+stars(s.visits>=2?160:40,9,430)+ridge(51,450,140,p.far)+mist(470,.14,3)+ridge(52,520,50,p.mid)+trees(16,0,1600,560,14,mix(p.mid,'#000000',.35),.75);
+  o+=`<path d="M0 560Q800 540 ${W} 566V${H}H0Z" fill="url(#wat)"/><ellipse cx="800" cy="600" rx="700" ry="40" fill="url(#sun)" opacity=".6"/>`;
+  if(n.stag)o+=stag(1120,574,.55,.95)+`<g transform="translate(0 1148) scale(1 -1)" opacity=".22">${stag(1120,574,.55,1)}</g>`;
+  o+=shimmer(7,0,1600,580,860,70,p.lite)+mist(600,.1,11,'#d8d0e4')+cattails(17,0,420,900,22,'#0e0f0d','#231a12',1.5)+cattails(18,1250,1600,900,18,'#0e0f0d','#231a12',1.4)+grass(22,860,900,200,'#0b0d0a',30,70,2);
+  return o},
+ ditch:(s,n)=>{const p=PAL[pk(s)>'d'?pk(s):'late'];const up=n.k=='gateup';let o=defs(p)+skyL(p,800,520)+stars(120,23,440)+ridge(61,460,150,p.far)+mist(480,.14,6)+ridge(62,540,60,p.mid)+trees(24,0,560,600,6,'#14141b',1)+trees(25,1040,1600,600,6,'#14141b',1)+land(p,600)+grass(26,590,900,700,p.grass,8,34,1.3);
+  o+=`<path d="M560 ${H}C660 780 760 660 790 600H810C840 660 940 780 1040 ${H}Z" fill="url(#wat)"/>`+shimmer(9,640,960,640,890,30,p.lite);
+  o+=`<g transform="translate(800 640)"><rect x="-120" y="-90" width="18" height="140" fill="#2a2018"/><rect x="102" y="-90" width="18" height="140" fill="#2a2018"/><rect x="-130" y="-104" width="260" height="20" fill="#3a2c20"/><rect x="-102" y="${up?-80:-40}" width="204" height="70" fill="#4a3826"/><path d="M-102 ${up?-60:-20}h204M-102 ${up?-40:0}h204" stroke="#2a2018" stroke-width="3"/><path d="M0 -104V-150" stroke="#2a2018" stroke-width="6"/><circle cx="0" cy="-160" r="26" fill="none" stroke="#3a2c20" stroke-width="6"/><path d="M-26 -160h52M0 -186v52" stroke="#3a2c20" stroke-width="4"/><path d="M-110 -100h220" stroke="${p.lite}" stroke-width="2" opacity=".4"/>${up?`<path d="M-100 -8q50 20 100 0t100 0" stroke="#e8e0f0" stroke-width="3" fill="none" class="shim"/>`:''}</g>`;
+  return o+cattails(27,380,620,900,10,'#0d0e0c','#221a12',1.2)+cattails(28,1000,1240,900,10,'#0d0e0c','#221a12',1.2)+grass(29,840,900,220,'#0b0d0a',30,70,2)},
+ creek:(s)=>{const p=PAL.late;let o=defs(p)+skyL(p,800,480)+stars(200,31,420)+ridge(71,380,200,p.far)+mist(420,.16,9)+ridge(72,500,110,p.mid)+spruces(32,0,1600,560,60,'#14151d',1.2)+land(p,600)+grass(33,600,900,500,p.grass,8,30,1.3);
+  o+=`<path d="M720 560C700 640 520 700 460 ${H}H1100C1000 760 860 660 820 560Z" fill="url(#wat)"/>`;const r=rng(35);
+  for(let i=0;i<14;i++){const x=520+r()*560,y=620+r()*260,k=.5+(y-600)/300;o+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(30*k+r()*20)}" ry="${f(14*k)}" fill="#1c1b22"/><path d="M${f(x-24*k)} ${f(y-6*k)}q${f(24*k)} ${f(-12*k)} ${f(48*k)} 0" stroke="${p.lite}" stroke-width="2" fill="none" opacity=".45"/><path d="M${f(x-40*k)} ${f(y+8*k)}q${f(40*k)} ${f(8*k)} ${f(80*k)} 0" stroke="#f0ecf6" stroke-width="2.5" fill="none" class="shim" style="animation-duration:${f(1.5+r())}s;animation-delay:-${f(r()*2)}s"/>`}
+  return o+shimmer(36,520,1080,600,890,40,'#e8e2f0')+spruces(37,0,300,900,4,'#0a0b0f',3)+spruces(38,1320,1600,900,4,'#0a0b0f',3)},
+ house:(s)=>{const p=PAL[pk(s)];return defs(p,cob)+skyL(p,700,560)+stars(s.visits>=2?140:30,41,380)+ridge(81,420,100,p.far)+mist(430,.12,4)+trees(42,1180,1600,520,4,'#141319',1.2)+land(p,520)+house(300,160,2.5,s.lamp||s.doorOpen,s.stove,43)+(s.doorOpen?`<path d="M990 670V500Q990 420 1070 420Q1150 420 1150 500V670" fill="#ffcc78" opacity=".9"/><ellipse cx="1070" cy="560" rx="400" ry="260" fill="url(#warm)" class="pulse"/>`:'')+grass(44,640,900,700,p.grass,10,40,1.4)+grass(45,800,900,240,'#0d100c',30,80,2.2)},
+ inside:(s)=>{const dark=!s.lamp&&!s.stove;let o=defs(PAL.night,`<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1e"/><stop offset="1" stop-color="#5c4532"/></linearGradient>`)+`<rect width="${W}" height="${H}" fill="url(#wall)"/><path d="M0 0Q800 90 ${W} 0V60Q800 140 0 60Z" fill="#241910"/>`;const r=rng(51);
+  for(let i=0;i<40;i++)o+=`<path d="M${f(r()*W)} ${f(100+r()*560)}q${f(20+r()*40)} ${f(-6+r()*12)} ${f(60+r()*80)} 0" stroke="#6a5038" stroke-width="2" fill="none" opacity=".35"/>`;
+  o+=`<path d="M960 520V300Q960 210 1100 210Q1240 210 1240 300V520Z" fill="#0d1027"/>${stars(30,52,600)}`.replace(/<circle cx="(\d+\.?\d*)" cy="(\d+\.?\d*)"/g,(m,a,b)=>`<circle cx="${f(970+a/W*260)}" cy="${f(220+b/600*290)}"`)+`<path d="M1100 210V520M960 360H1240" stroke="#2a1d12" stroke-width="8"/><path d="M950 524H1250" stroke="#2a1d12" stroke-width="14"/>`;
+  o+=`<rect y="700" width="${W}" height="200" fill="#20160e"/>`;for(let i=0;i<9;i++)o+=`<path d="M0 ${700+i*24}H${W}" stroke="#2c2016" stroke-width="2"/>`;
+  o+=`<g transform="translate(150 360)"><rect x="40" y="-360" width="34" height="380" fill="#121010"/><rect x="0" y="40" width="240" height="240" rx="10" fill="#151213"/><rect x="0" y="20" width="240" height="30" rx="6" fill="#1e1a1a"/><path d="M20 280v60M220 280v60" stroke="#121010" stroke-width="14"/><rect x="40" y="110" width="160" height="90" rx="8" fill="#0a0808"/>${s.stove?`<ellipse cx="120" cy="160" rx="420" ry="300" fill="url(#warm)" class="pulse"/><rect x="56" y="140" width="128" height="10" rx="5" fill="#ffae55" class="pulse"/><rect x="56" y="164" width="128" height="10" rx="5" fill="#f07a35" class="pulse"/>`:''}<path d="M4 24H236" stroke="${s.stove?'#f0a060':'#3a3436'}" stroke-width="3" opacity=".6"/></g>`;
+  o+=`<path d="M420 640H1160L1200 668H380Z" fill="#4e3624"/><rect x="380" y="668" width="820" height="20" fill="#3a2818"/><path d="M420 688v160M1160 688v160M500 688v130M1080 688v130" stroke="#2a1c10" stroke-width="18"/><path d="M420 642H1160" stroke="#a07850" stroke-width="2" opacity="${dark?.2:.6}"/>`;
+  o+=s.letterOpen?`<g transform="translate(600 628) rotate(-4)"><rect x="0" y="0" width="120" height="16" fill="#e8dcc0"/><rect x="10" y="-6" width="110" height="10" fill="#d8ccb0"/></g>`:`<g transform="translate(610 620) rotate(-6)"><rect width="110" height="26" fill="#e9ddc2"/><path d="M0 0L55 16L110 0" stroke="#b8a888" stroke-width="2" fill="none"/></g>`;
+  o+=`<g transform="translate(860 520)"><ellipse cx="0" cy="118" rx="36" ry="10" fill="#2a2018"/><path d="M-26 118Q-30 80 0 70Q30 80 26 118Z" fill="#6a4a2a"/><path d="M-16 70Q-28 30 -10 -8H10Q28 30 16 70Z" fill="${s.lamp?'#fff0c8':'#8a8890'}" opacity="${s.lamp?.55:.35}"/>${s.lamp?`<ellipse cx="0" cy="40" rx="560" ry="400" fill="url(#warm)" class="pulse"/><ellipse class="flk" cx="0" cy="40" rx="7" ry="18" fill="#ffd27a"/>`:''}</g>`;
+  if(dark)o+=`<rect width="${W}" height="${H}" fill="#05060e" opacity=".55"/><ellipse cx="1100" cy="560" rx="420" ry="300" fill="url(#cool)" opacity=".5"/>`;
+  return o},
+ garden:(s,n)=>{const p=PAL[pk(s)=='dusk'?'late':pk(s)];let o=defs(p)+skyL(p,700,520)+stars(160,61,400)+`<circle cx="1300" cy="170" r="34" fill="#efe8d6" opacity=".9"/><circle cx="1300" cy="170" r="140" fill="url(#cool)"/>`+ridge(91,450,120,p.far)+mist(470,.14,12)+`<path d="M900 ${H}V560C1000 440 1400 400 ${W} 470V${H}Z" fill="${p.hill}"/>`+grass(62,440,700,300,p.grass,8,26,1.2).replace('<path','<path clip-path="url(#hc)"');
+  o=o.replace('</defs>',`<clipPath id="hc"><path d="M900 ${H}V560C1000 440 1400 400 ${W} 470V${H}Z"/></clipPath></defs>`);
+  o+=`<g transform="translate(1200 520)"><path d="M-110 120V10Q-110 -90 0 -90Q110 -90 110 10V120Z" fill="#2a2830"/><path d="M-80 120V20Q-80 -60 0 -60Q80 -60 80 20V120Z" fill="${n.k=='cellarfelt'||s.cellar?'#3a2818':'#2e2016'}"/><path d="M-80 30H80M-80 70H80M0 -60V120" stroke="#1a120c" stroke-width="4"/><circle cx="50" cy="60" r="5" fill="#8a7a5a"/><path d="M-104 0Q-104 -84 0 -84Q104 -84 104 0" stroke="${p.lite}" stroke-width="2" fill="none" opacity=".4"/></g>`;
+  o+=`<path d="M0 560Q500 540 900 570V${H}H0Z" fill="${p.ground}"/>`;
+  for(let i=0;i<7;i++){const x0=40+i*120,x1=-300+i*260;o+=`<path d="M${x0} 570Q${(x0+x1)/2-40} 740 ${x1} ${H}" stroke="#2a2018" stroke-width="${10+i*6}" fill="none" opacity=".7"/>`}
+  const r=rng(63);for(let i=0;i<14;i++){const x=80+r()*760,y=620+r()*260,k=.5+(y-600)/300;o+=`<path d="M${f(x)} ${f(y)}q${f(30*k)} ${f(-30*k)} ${f(70*k)} ${f(-10*k)}t${f(60*k)} ${f(10*k)}" stroke="#2c2a1e" stroke-width="${f(3*k)}" fill="none"/>`+(r()<.5?`<ellipse cx="${f(x+40*k)}" cy="${f(y)}" rx="${f(26*k)}" ry="${f(18*k)}" fill="#8a5a30"/><path d="M${f(x+20*k)} ${f(y-8*k)}q${f(20*k)} ${f(-10*k)} ${f(40*k)} 0" stroke="${p.lite}" stroke-width="2" fill="none" opacity=".5"/>`:'')}
+  o+=`<g fill="none" stroke="#1c1a16" stroke-width="5"><path d="M180 600L240 420L300 600M240 420L230 600"/><path d="M560 590L610 440L660 590"/></g>`;
+  if(n.k=='potatoes2')for(let i=0;i<7;i++)o+=`<ellipse cx="${f(380+r()*180)}" cy="${f(800+r()*50)}" rx="${f(16+r()*8)}" ry="${f(12+r()*4)}" fill="#a08460"/>`;
+  return o+grass(64,820,900,260,'#0c0e0b',30,70,2)},
+ cellar:()=>{let o=defs(PAL.late)+`<rect width="${W}" height="${H}" fill="#0d0b09"/>`;const r=rng(71);
+  for(let y=0;y<H;y+=46)for(let x=(y/46%2)*40-40;x<W;x+=84)o+=`<rect x="${f(x+r()*6)}" y="${f(y+r()*4)}" width="${f(74+r()*6)}" height="40" rx="10" fill="${mix('#1c1712','#2a221a',r())}"/>`;
+  o+=`<path d="M640 0H960L1060 ${H}H540Z" fill="#8a7a9a" opacity=".1" filter="url(#soft)"/><rect x="700" y="0" width="200" height="120" fill="#4c3e5e"/><ellipse cx="800" cy="300" rx="420" ry="360" fill="url(#cool)" opacity=".5"/>`;
+  for(let i=0;i<5;i++)o+=`<rect x="${640-i*40}" y="${180+i*90}" width="${320+i*80}" height="20" fill="#2e2620"/><path d="M${640-i*40} ${180+i*90}h${320+i*80}" stroke="#9a8ab0" stroke-width="2" opacity="${.5-i*.08}"/>`;
+  [[60,200],[60,420],[1180,200],[1180,420]].forEach(([x,y])=>{o+=`<rect x="${x}" y="${y+120}" width="360" height="14" fill="#2e2216"/>`;for(let j=0;j<6;j++){const h=70+r()*40,c=['#7a4a2a','#a8783a','#5a6a3a','#8a3a2a'][j%4];o+=`<rect x="${x+10+j*58}" y="${f(y+120-h)}" width="44" height="${f(h)}" rx="8" fill="${c}" opacity=".55"/><path d="M${x+22+j*58} ${f(y+126-h)}v${f(h-20)}" stroke="#d8d0e8" stroke-width="3" opacity="${x>600?.35:.2}"/>`}});
+  o+=`<g transform="translate(120 700)"><rect width="300" height="150" fill="#2a2016"/><path d="M0 50h300M0 100h300" stroke="#1a140e" stroke-width="4"/><ellipse cx="150" cy="0" rx="150" ry="16" fill="#6a5a40"/></g><g transform="translate(1200 760)">${[0,1,2].map(i=>`<ellipse cx="${60+i*90}" cy="40" rx="48" ry="38" fill="#8a5a2c"/><path d="M${30+i*90} 20q30 -18 60 0" stroke="#d8b080" stroke-width="2" fill="none" opacity=".5"/>`).join('')}</g>`;
+  return o},
+ range:(s,n)=>{const p=PAL[pk(s)=='dusk'?'late':pk(s)];let o=defs(p)+skyL(p,900,540)+stars(140,81,420)+ridge(101,440,110,p.far)+mist(470,.14,13)+ridge(102,520,40,p.mid)+trees(82,0,1600,560,12,'#121219',.8)+land(p,560)+grass(83,560,900,1000,p.grass,6,30,1.2);
+  const bale=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-90" y="-110" width="180" height="120" rx="12" fill="#6a5a36"/>${grass(84,-100,10,90,'#8a7848',6,18,1.2).replace('<path','<path transform="translate(-90 0) scale(.11 1)"')}<circle cx="0" cy="-50" r="44" fill="none" stroke="#c8b898" stroke-width="5" opacity=".6"/><circle cx="0" cy="-50" r="24" fill="none" stroke="#9a4a3a" stroke-width="6" opacity=".7"/><circle cx="0" cy="-50" r="7" fill="#c8b898" opacity=".7"/></g>`;
+  o+=bale(1000,600,.6)+bale(560,660,1);
+  if(n.stag)o+=stag(1220,590,.62,.95);
+  if(s.stag=='taken'&&n.k=='stagtake')o+=mist(590,.25,14,'#dcd6e6');
+  o+=`<ellipse cx="800" cy="860" rx="260" ry="40" fill="#3a3a30" opacity=".5"/>`;
+  if(n.held)o+=`<g transform="translate(260 0)"><path d="M120 120C20 300 20 600 140 900" stroke="#3a2618" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M120 120C20 300 20 600 140 900" stroke="#8a6a44" stroke-width="3" fill="none" opacity=".6"/><path d="M120 120L${n.k=='stagdraw'?320:150} 520L140 900" stroke="#d8d0c0" stroke-width="2" fill="none"/>${n.k=='stagdraw'?`<path d="M320 520L${1220-260} 520" stroke="#c8b890" stroke-width="4"/><path d="M${1220-262} 512l24 8l-24 8Z" fill="#9a9aa2"/>`:''}</g>`;
+  else if(!s.bow)o+=`<g transform="translate(1330 470)"><rect x="-8" y="0" width="16" height="430" fill="#2a2018"/><path d="M-30 40C-80 120 -80 260 -30 340" stroke="#4a3220" stroke-width="10" fill="none"/><path d="M-30 40V340" stroke="#d8d0c0" stroke-width="1.5"/><rect x="10" y="60" width="30" height="140" rx="10" fill="#3a2a1c"/><path d="M18 60l-6 -40M26 60l0 -44M34 60l6 -40" stroke="#c8b890" stroke-width="2"/></g>`;
+  return o+grass(85,820,900,300,'#0c0e0b',30,80,2.2)},
+ butch:(s)=>{let o=defs(PAL.night,`<pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 0H10M0 0V10" stroke="#8aa0b8" stroke-width=".7" opacity=".35"/></pattern>`)+`<rect width="${W}" height="${H}" fill="#0e1318"/>`;const r=rng(91);
+  for(let x=0;x<W;x+=60)o+=`<rect x="${x}" y="0" width="58" height="700" fill="${mix('#151c22','#1d252c',r())}"/>`;
+  o+=`<rect x="980" y="160" width="460" height="360" fill="#1e2c3c"/><rect x="980" y="160" width="460" height="360" fill="url(#mesh)"/><path d="M1210 160V520M980 340H1440" stroke="#10161c" stroke-width="10"/><ellipse cx="1210" cy="420" rx="700" ry="460" fill="url(#cool)" opacity=".55"/>`;
+  o+=`<rect y="0" width="${W}" height="80" fill="#0a0d10"/><rect x="0" y="80" width="${W}" height="36" fill="#241c16"/><circle cx="600" cy="140" r="22" fill="none" stroke="#5a5a62" stroke-width="6"/><path d="M600 162V340" stroke="#8a7a62" stroke-width="4"/><path d="M500 340H700M520 340l-20 40M680 340l20 40" stroke="#6a6e78" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M500 336H700" stroke="#c8d4e0" stroke-width="2" opacity=".5"/>`;
+  if(s.stag=='taken')o+=`<path d="M540 380C520 480 540 620 600 680C660 620 680 480 660 380Z" fill="#cfd2d8" opacity=".55"/><path d="M560 400C550 500 560 600 600 650" stroke="#e8ecf0" stroke-width="2" fill="none" opacity=".5"/>`;
+  o+=`<rect x="140" y="230" width="320" height="10" fill="#2a2018"/>`;[[170,'M0 0h10v40c20 10 30 40 20 80l-30 -20Z'],[240,'M0 0h10v40c14 30 14 70 0 100l-10 -30Z'],[310,'M0 0h10v40l40 50l-50 10Z'],[400,'M0 0h10v40h40v80h-50Z']].forEach(([x,d])=>o+=`<g transform="translate(${x} 240)"><rect x="-2" y="0" width="14" height="40" fill="#2a1c12"/><path d="${d}" fill="#7a8692"/><path d="${d}" stroke="#d0dce8" stroke-width="1.5" fill="none" opacity=".5"/></g>`);
+  o+=`<rect y="700" width="${W}" height="200" fill="#12171c"/><path d="M200 640H1100L1140 668H160Z" fill="#9aa2a8"/><rect x="160" y="668" width="980" height="22" fill="#5a6066"/><path d="M220 690v170M1080 690v170" stroke="#2a3036" stroke-width="20"/><g transform="translate(1280 640)"><rect width="150" height="200" rx="18" fill="#2a2420"/><path d="M0 50h150M0 150h150" stroke="#4a3c30" stroke-width="6"/><ellipse cx="75" cy="0" rx="75" ry="14" fill="#e8e6e0"/></g>`;
+  return o+mist(600,.08,15,'#c8d8e8')},
+ end:(s)=>{const p=PAL.night;return defs(p,cob)+skyL(p,800,560)+milky(19)+stars(320,13,560)+ridge(111,460,140,p.far)+mist(480,.14,16)+ridge(112,540,60,p.mid)+trees(17,1000,1600,560,6,'#0c0d14',.9)+stag(1440,560,.32,.7)+land(p,580)+house(240,380,.95,true,true)+fire(1000,720,.6,true,6)+grass(18,580,900,900,p.grass,6,30,1.2)+grass(19,820,900,280,'#080a08',30,80,2.2)},
+ same:(s)=>{const n=view(s.resume||'yard');return ART[n.art](s,n)+`<rect width="${W}" height="${H}" fill="#05060c" opacity=".35"/>`},
+ chapter:()=>{const p=PAL.night;return defs(p)+`<rect width="${W}" height="${H}" fill="#05060c"/>`+milky(23)+stars(400,29,900)+ridge(121,760,60,'#07080d')}
+};
+
+/* ================= story ================= */
+const way=w=>s=>{s.ways[w]=(s.ways[w]||0)+1};
+const both=(...a)=>s=>a.forEach(g=>g&&g(s));
+const back=(label="Go back to the yard",g)=>[label,"yard",both(g,s=>s.visits++)];
+const WAYS={watch:"You keep looking before you touch. The land seems to like being looked at.",try:"Your hands have failed at something already today. They seem none the worse for it.",ask:"You keep asking. Strange, how often something answers.",sit:"You keep sitting down. Things come closer when you do.",feel:"You keep feeling your way. Your hands know more than you thought."};
+const topWay=s=>{let b='',m=0;for(const k in s.ways)if(s.ways[k]>m){m=s.ways[k];b=k}return b};
+const N={
+ start:{art:'black',where:'',t:["The lights went out.","Not the power. Everything. The hum in the walls, the glow of the screens, the far sound of traffic. Silence so complete you hear your pulse."],c:[["Wait in the dark","wait"],["Reach for the door","door"]]},
+ wait:{art:'black',t:["You wait. Your eyes don't adjust, because there is nothing to adjust to.","Then, very faintly, a smell you don't expect in a city apartment: woodsmoke."],c:[["Follow the smell","road"]]},
+ door:{art:'black',t:["Your hand finds the door. It is cool, and it opens onto night air, not a hallway.","Somewhere a dog barks once and stops, as if it thought better of it."],c:[["Walk","road"]]},
+ road:{art:'road',where:'The road',t:["A road under more stars than you have ever seen. Every hundred steps or so, a careful stack of stones, a cairn, leading upward.","Someone built these for whoever would come next."],c:[["Follow the cairns","gate"],["Stop and look up","look"]]},
+ look:{art:'road',t:["You stop. The sky is so full it looks crowded. A pale river of light runs through the middle of it.","You notice you are not afraid. You notice that you expected to be."],c:[["Keep walking","gate"]]},
+ gate:{art:'gate',where:'The gate',t:["The last cairn stands at a five-bar gate. Beyond it: a cob house with grass growing on its roof, a dark red barn, a ring of stones, a pond edged with cattails.","Carved into the beam over the gate, worn smooth by hands:",{v:"Let go, and go in."}],c:[["Go in","yard"],["Stand here a while","gatewait"]]},
+ gatewait:{art:'gate',t:["You stand at the gate. Nothing hurries you.","After a while you notice the gate was never latched. It swings a little in the breeze, the way a door is left open for someone expected."],c:[["Go in","yard"]]},
+ yard:{art:'yard',where:'The homestead',t:s=>yardText(s),c:s=>yardChoices(s)},
+
+ /* ---- fire circle ---- */
+ fire:{art:'fire',where:'The fire circle',t:s=>s.lit?["The fire is going. It doesn't need you right now, and that feels like a kind of welcome."]:["A ring of stones, swept clean. Beside it, a basket of dry grass and cattail fluff, a heap of twigs, and split wood stacked under a lean-to, as if someone knew you were coming.",{v:"Do you want to make a fire?"}],c:s=>s.lit?[["Sit with it","firesit"],back()]:[["Yes. Let me try","firehow",way('try')],["Let me look first","firewatch",way('watch')],["No. I'll just sit","firesit",way('sit')]]},
+ firewatch:{art:'fire',t:["There is no teacher here. So you look at what is here.","The things are laid out like a sentence, smallest to largest: fluff, grass, twigs no thicker than a match, sticks like fingers, then the split wood. Only dry wood. None of it green.","Small things catch first, and hand their heat up to the next. You can feel the idea of it before you understand it."],c:[["Now I'll try","firehow"]]},
+ firehow:{art:'fire',t:["Beside the wood: a small box of matches, and a straight dry stalk with a notched board of soft wood.",{v:"How do you want to begin?"}],c:[["The matches","matches"],["The hand drill","drill"]]},
+ matches:{art:'fire',fx:s=>{s.lit=1;s.how='matches'},t:["You strike one. It catches. You hold it under the grass, then feed the twigs, then the sticks, the way the pile seemed to ask.","It works. You're glad the box was there.","You notice there are only a few matches left in it."],c:[["Watch the fire","firewhy"]]},
+ drill:{art:'fire',t:["You set the stalk in the notch and spin it between your palms, pressing down. Your hands slide to the bottom; you lift them back up, spin again.","A thread of smoke. Then your arms burn, and the smoke dies."],c:[["Spin harder","drillhard",way('try')],["Slow down and breathe","drillslow",way('feel')],["Put it down and sit a while","drillslow",both(way('sit'),s=>s.rested=1)]]},
+ drillhard:{art:'fire',t:["You spin as hard as you can. Faster. The stalk jumps out of the notch. Your palms sting.","Nothing laughs at you. The stones just wait."],c:[["Try again, slower","drillslow",way('try')],["Use the matches after all","matches"]]},
+ drillslow:{art:'fire',fx:s=>{s.lit=1;s.how='drill'},t:s=>[s.rested?"You sit back and watch the light go out of the sky. When you pick up the stalk again, your hands feel like someone else's: slower, surer.":"You breathe out. Long strokes, steady, pressing down, not rushing.","Smoke rises and keeps rising. Dark dust gathers in the notch, and in it, a coal, glowing as if it had been in there the whole time, waiting for you to quit.","You tip it into the grass and breathe on it, gently, then a little more. The bundle blooms into flame in your hands.",{v:"It is not always this kind. Some take a month of tries."}],c:[["Set it in the ring","firewhy"]]},
+ firewhy:{art:'fire',t:s=>[s.how=='drill'?"You made this. Your hands are still shaking a little.":"The fire settles in and begins to talk to itself.",{v:"What draws you to the fire?"}],c:[["Warmth. Safety.","firefelt",s=>s.ff=1],["It feels like company","firefelt",s=>s.ff=2],["I don't know yet","firefelt",s=>s.ff=3]]},
+ firefelt:{art:'fire',t:s=>[["The fire doesn't promise you safety. It keeps you warm while you work out what safety means now.","You sit closer. You could swear the fire leans toward you, the way someone leans in to listen.","That's all right. The fire doesn't know either. It burns anyway."][s.ff-1]],c:[back()]},
+ firesit:{art:'fire',t:["You sit by the stones. After a while you realize the quiet isn't empty. It's full of small things: a cricket, the grass settling, your own breath.",{v:"Sitting is also a way of beginning."}],c:[back()]},
+
+ /* ---- barn ---- */
+ barn:{art:'barn',where:'The barn',t:["A lantern hangs lit in the barn, though you didn't see anyone light it. A goat lifts her head and looks at you, chewing, unimpressed. Her udder is full.","A clean pail sits beside a low stool.",{v:"Do you want to milk her?"}],c:[["Yes. I'll just try","milktry",way('try')],["Let me watch her first","milkwatch",way('watch')],["Not tonight","barnleave"]]},
+ milktry:{art:'barn',t:["You grab and pull. She steps sideways and sets one hoof squarely in the pail. It clangs over.","She looks at you. You look at her.",{v:"What would you like to do with that?"}],c:[["Try again, differently","milkfeel",way('try')],["Ask her","milkask",way('ask')],["Leave her be","barnleave"]]},
+ milkwatch:{art:'barn',t:["You lean on the post and watch. She notices everything: your breath, the scrape of your boot, the moth at the lantern.","When a swallow startles in the rafters, her whole body tightens, and the full udder seems to close like a hand.",{v:"What does she need from you, before she gives anything?"}],c:[["Calm","milkfeel",s=>s.need2='calm'],["Time","milkfeel",s=>s.need2='time'],["To be asked","milkask",way('ask')]]},
+ milkask:{art:'barn',t:["You feel foolish. You ask anyway, out loud, quietly. \"May I?\"","Her ear turns toward you. She goes on chewing. Something in your own hands loosens, and you notice they had been afraid."],c:[["Sit down beside her","milkfeel",way('feel')]]},
+ milkfeel:{art:'barn',t:s=>[s.need2=='time'?"You wait until she forgets you're new.":"You let your breath slow until hers does.","You sit low, your shoulder against her warm flank so she knows where you are. A damp cloth for the udder. Then your hand, closing around the teat from the top down.","Squeeze, don't pull. Rhythm, not strength. You don't get it right. Then, almost by accident, you do."],c:[["Keep going","milkgood"]]},
+ milkgood:{art:'barn',fx:s=>s.milk=1,t:["The first stream misses entirely. The second rings against the pail. Then a rhythm, and the sound changes as it fills, from ringing to a soft hiss in foam.","She goes back to her hay. She has decided you will do.",{v:"Who taught you that? The barn? The goat? You?"}],c:[["Strain it and set it somewhere cool","milkcool"]]},
+ milkcool:{art:'barn',t:["You strain it through a cloth into a clean jar and set it in the cold water of the trough. Milk is alive, the barn seems to say. Keep it cool and it keeps.",{v:"How do you feel, right now?"}],c:[["Proud","barnfelt",s=>s.bf=1],["Humbled","barnfelt",s=>s.bf=2],["Strangely at home","barnfelt",s=>s.bf=3]]},
+ barnfelt:{art:'barn',t:s=>[["Good. Let it be a small pride, the kind that wants to come back in the morning.","Good. She would agree, if she cared to.","The lantern ticks. The goat sighs through her nose. Nobody argues."][s.bf-1]],c:[back()]},
+ barnleave:{art:'barn',t:["You leave her chewing. She'll still be here. You have a feeling the barn will still be teaching tomorrow."],c:[back()]},
+
+ /* ---- water ---- */
+ water:{art:'water',where:'The pond',t:["Cattails, still water, the sky laid flat on it. A ditch runs in from somewhere uphill, and you can hear it moving before you see it.",{v:"What do you want here?"}],c:[["To drink","drink"],["To follow that sound","ditch",way('feel')],["Just to listen","listen",way('sit')]]},
+ drink:{art:'water',t:["You kneel. The water is clear at the edge, and you are very thirsty.","But something in you hesitates. Still water. Animals drink here. You don't know where it has been.",{v:"Where does it come from, before it comes here?"}],c:[["Follow the ditch uphill","ditch",way('watch')],["Go back to the yard","yard",s=>s.visits++]]},
+ ditch:{art:'ditch',where:'The ditch',t:["You follow the moving water up between willows, where the ground goes soft underfoot. It meets a wooden gate set into the bank: a board in a frame, a wheel on top, raised a hand's width.","Someone set it just so.",{v:"Do you touch it?"}],c:[["Lift it a little","gateup",way('try')],["Leave it as it is, and watch","gateleave",way('watch')],["Keep following, up to the creek","creek"]]},
+ gateup:{art:'ditch',t:["You turn the wheel. The board rises and the ditch leaps, brimming, faster. Far below, you hear the pond change its voice.","Then, a little way down, water spills over a low place in the bank and starts across the field where nothing asked for it.","You lower the board back to where it was. The water settles. So do you.",{v:"Small changes up here travel a long way down."}],c:[["Go on to the creek","creek"],back()]},
+ gateleave:{art:'ditch',t:["You crouch and watch. The water bends around a stone, slows on the inside of a curve, hurries where the ditch narrows. It knows the land better than you do.","Willows lean where it pools. Grass greens where it seeps. The whole slope is a map, if you look long enough.",{v:"Some say watch a whole year before you change anything."}],c:[["Go on to the creek","creek"]]},
+ creek:{art:'creek',where:'The creek',t:["The ditch takes its water from a creek: loud, cold, coming down out of the dark high country between spruce.","You put your hand in. It aches almost at once.",{v:"Moving water, coming from somewhere you have never been. That's a beginning. Why are you drawn to it?"}],c:[["It's alive","creekfelt",s=>s.wf=1],["It's going somewhere","creekfelt",s=>s.wf=2],["I'm not, really. I'm cold","creekfelt",s=>s.wf=3]]},
+ creekfelt:{art:'creek',fx:s=>s.water=1,t:s=>[["It is. It doesn't stop being alive just because you're watching.","The creek doesn't wait for you. It doesn't leave you behind, either.","Honest. The creek doesn't mind. You'll come back in daylight, maybe, and see where it begins."][s.wf-1]],c:[back("Walk back down to the yard")]},
+ listen:{art:'water',t:["You sit on the bank. Frogs start again, one by one, as if they'd been waiting for you to settle.","A pale shape drinks at the far edge of the pond. A stag. It lifts its head and looks straight at you.",{v:"You have nothing in your hands. What do you feel?"}],c:[["Wonder","stagpond",s=>s.sp=1],["Hunger","stagpond",s=>s.sp=2],["Nervous","stagpond",s=>s.sp=3]]},
+ stagpond:{art:'water',stag:1,fx:s=>s.stagSeen=1,t:s=>[["It holds your eyes a long moment, then turns and walks, not runs, into the dark.","Honest. The thought of meat crosses you, and the stag seems to know it. It doesn't run. It just goes.","Your heart is going hard. The stag watches you until you breathe out, and only then turns away. As if it was waiting for that."][s.sp-1],{v:s.sp==2?"Would you know what to do with it, if you did take it? There is a shed on this land that teaches that.":"You have a feeling you'll meet again."}],c:[back()]},
+
+ /* ---- house ---- */
+ house:{art:'house',where:'The house',t:["The house is low and round-shouldered, its walls smooth earth, grass growing on its roof. The door is heavy wood.","You have the oddest feeling it is aware of you.",{v:"Knock, or just go in?"}],c:[["Knock","knock",way('ask')],["Go in","housein"]]},
+ knock:{art:'house',t:["You knock. Nobody answers. But the house settles, a long low creak in the timbers, the way a person shifts in a chair to make room."],c:[["Go in","housein"]]},
+ housein:{art:'inside',fx:s=>{s.doorOpen=1;s.house=1},t:s=>[s.hs?"The room waits around you, patient as an animal.":"The door opens before you push. Inside: a cold stove, a long table, a bed under a wool blanket, an oil lamp. On the table, a letter with your name on it.",{v:"What first?"}],c:s=>{const o=[];if(!s.stove)o.push(["The stove","stove"]);if(!s.lamp)o.push(["The lamp","lamp"]);if(!s.letter)o.push(["The letter","letter"]);if(o.length<3)o.push(["Sit at the table","houserest"]);return o.slice(0,3)}},
+ stove:{art:'inside',fx:s=>s.hs=1,t:["Cast iron, cold as a stone in a creek. A woodbox beside it, full of split wood, dry and grey.",{v:"How do you want to light it?"}],c:s=>[["Small, and patient","stovelit",way('feel')],["Big, to warm the room fast","stovesmoke",way('try')]].concat(s.lit?[["The way the fire circle taught me","stovelit",way('watch')]]:[])},
+ stovesmoke:{art:'inside',t:["You pack it full. It roars, then sulks, then fills the room with smoke that stings your eyes. You open the door and stand coughing in the dusk.","When you come back, it has burned down to a quiet bed of coals, and the iron has begun to tick."],c:[["Feed it small, now","stovelit"]]},
+ stovelit:{art:'inside',fx:s=>s.stove=1,t:["Small fire, long heat. The iron ticks as it warms. The house has been cold a long time, and it warms slowly, the way a person wakes."],c:[["Look around the room","housein"]]},
+ lamp:{art:'inside',fx:s=>{s.lamp=1;s.hs=1},t:["You lift the glass and light the wick. Warm light fills the room and spills out the window across the yard.","For the first time since the dark, you feel held."],c:[["Look around the room","housein"]]},
+ letter:{art:'inside',fx:s=>{s.letter=1;s.hs=1},t:["Your name, in a hand you don't know. The paper is soft from waiting.",{v:"Are you ready to know who knew you were coming?"}],c:[["Open it","letteropen",way('ask')],["Not yet","housein",s=>s.letterLater=1]]},
+ letteropen:{art:'inside',fx:s=>s.letterOpen=1,t:[{l:"Whoever you are: the house knows more than I did. Let it teach you."},{l:"Nothing here needs to be done all at once. Watch before you change anything. When you fail, and you will, it isn't the end of anything. It is how the land talks back."},{l:"The land doesn't respond to control. It responds to relationship. The stag will come. Don't hurry it."},"There is no name at the bottom. Only a small drawing of a cairn."],c:[["Fold it and keep it","housein"]]},
+ houserest:{art:'inside',t:["You sit at the long table. The chair fits you as if it had been waiting for your shape.",{v:"What is this house to you, so far?"}],c:[["Shelter","yard",both(s=>s.hf='shelter',s=>s.visits++)],["A teacher","yard",both(s=>s.hf='teacher',s=>s.visits++)],["I don't know yet","yard",both(s=>s.hf='unknown',s=>s.visits++)]]},
+
+ /* ---- garden and root cellar ---- */
+ garden:{art:'garden',where:'The garden',t:["The garden has gone to seed in the dusk: dead vines, heavy squash lying in the rows, a few tall poles leaning together. Into the hillside beyond, a low wooden door: the root cellar.",{v:"Where do your hands want to go?"}],c:[["Into the soil","soil",way('feel')],["Dig where the dead vines are","potatoes",way('try')],["The cellar door","cellar"]]},
+ soil:{art:'garden',t:["You kneel and push your hand in. It is cool, and gives, and crumbles. It smells sweet, almost like bread. Something small moves away from your fingers.","You stay longer than you meant to.",{v:"What are you noticing?"}],c:[["That it's alive","potatoes",s=>s.sn=1],["That I've never done this","potatoes",s=>s.sn=2]]},
+ potatoes:{art:'garden',t:s=>[s.sn==1?"Alive, and full of things you can't see. You keep that.":s.sn==2?"Then this is the first time. There is only ever one of those.":"","A fork leans in the row. You drive it in hard and lift, and there, speared clean through, is a potato.",{v:"Try again?"}].filter(Boolean),c:[["Dig wider, slower","potatoes2",way('try')],["Use my hands","potatoes2",way('feel')]]},
+ potatoes2:{art:'garden',fx:s=>s.garden=1,t:["They come up out of the dark like eggs from a nest, pale and cold.","You brush the loose soil off gently and don't wash them. They want a warm, dark rest before the cellar, to thicken their skins. The garden seems to know this the way you know your own name."],c:[["Carry them to the cellar","cellar"]]},
+ cellar:{art:'cellar',where:'The root cellar',fx:s=>s.cellar=1,t:["Stone steps down into the hill. The air changes: cool, still, a little damp, smelling of earth and apples.","Shelves of jars catch what's left of the dusk. Bins of sand for roots. Squash up high, where it's drier.","The cellar keeps things the way the ground does: cool and dark and patient.",{v:"How do you feel, down here?"}],c:[["Safe","cellarfelt",s=>s.cf=1],["Closed in","cellarfelt",s=>s.cf=2],["Curious","cellarfelt",s=>s.cf=3]]},
+ cellarfelt:{art:'garden',t:s=>[["Safe. The hill holds you the way it holds the jars.","That's all right. You climb back into the open air, and the hill doesn't mind.","You open one jar and smell it. Summer, from some summer you weren't here for."][s.cf-1]],c:[back()]},
+
+ /* ---- archery range and the stag ---- */
+ range:{art:'range',where:'The range',t:["At the edge of the north field, straw bales with faded rings. On a post, a bow and a quiver of arrows. The ground in front of the post is worn bare, the shape of someone standing.",{v:"Do you pick it up?"}],c:[["Pick it up and shoot","shoot1",way('try')],["Stand where they stood, and look first","rangewatch",way('watch')],["Leave it hanging","rangestag"]]},
+ rangewatch:{art:'range',t:["You stand in the worn place. The grass leans one way: the wind. The near bale is pocked all over its middle. The far one has only a few holes, low.","Thousands of arrows, you think, shot slowly enough to notice what each one taught."],c:[["Take down the bow","shoot1"]]},
+ shoot1:{art:'range',held:1,fx:s=>s.bow=1,t:["You nock an arrow, draw, and let go. The string slaps your forearm. The arrow skips through the grass, well short.",{v:"A miss is information. What do you want to do with it?"}],c:[["Again, harder","shootfast",way('try')],["Breathe, and again","shootslow",way('feel')],["Sit with the miss a while","shootslow",both(way('sit'),s=>s.satMiss=1)]]},
+ shootfast:{art:'range',held:1,t:["You draw harder and loose faster. The arrow goes wide and high and vanishes into the dusk.","You notice your jaw is clenched. You notice you're trying to win something."],c:[["Breathe, and again","shootslow",way('try')]]},
+ shootslow:{art:'range',held:1,t:s=>[s.satMiss?"You sit in the grass and look at where the arrow fell. It tells you about your feet, your breath, the way you snatched at the end.":"You let the breath go out of you before you draw.","Breath, stance, draw, anchor. The release comes out of all of it, almost on its own. The arrow lands in the straw, outside the rings. The next one, closer.","Then the field goes very still."],c:[["Look up","rangestag"]]},
+ rangestag:{art:'range',stag:1,held:0,fx:s=>s.stagSeen=1,t:s=>[s.bow?"At the far end of the field, something pale. The stag, close enough. An arrow is still in your hand.":"As you turn from the post, something pale at the far end of the field. The stag. Close enough that, with a bow, you could try.",{v:s.bow?"Do you attempt it? Do you feel capable? What would it take? If it fell, would you know what to do?":"What do you feel?"}],c:s=>s.bow?[["Nock the arrow","stagdraw"],["I don't feel ready","stagnotready"],["Just stay","stagstay",s=>s.need='stay']]:[["I wouldn't be ready, even with a bow","stagnotready"],["Just stay","stagstay",s=>s.need='stay']]},
+ stagdraw:{art:'range',stag:1,held:1,t:["You draw. The stag lifts its head and looks straight at you, down the whole length of the arrow. Your arms begin to shake.",{v:"If it falls, what then?"}],c:s=>(s.butch?[["I know what comes after. Release.","stagtake"]]:[["I... don't know","stagnotready"]]).concat([["Lower the bow","stagstay",s=>s.need='stay']])},
+ stagtake:{art:'range',fx:s=>s.stag='taken',t:["You let it go. It is clean. The stag takes three steps and kneels in the grass as if it had decided to, and lies down.","You walk to it. It is warm, and very large, and the field is so quiet you can hear the creek. You put your hand on its neck and leave it there.","Then you do what the shed taught you, slowly, and carry it there, and hang it where the cool air moves.",{v:"Life and death are not opposites. They feed one another."}],c:[back("Walk back to the yard, slowly")]},
+ stagnotready:{art:'range',stag:1,t:["Honest. The stag doesn't move.",{v:"What would it take?"}],c:[["Knowing what comes after","stagstay",s=>s.need='after'],["Steadier hands","stagstay",s=>s.need='hands'],["I don't want to","stagstay",s=>s.need='stay']]},
+ stagstay:{art:'range',stag:1,fx:s=>{if(s.stag!='taken')s.stag='stayed'},t:s=>[{after:"If it fell, it would be meat and hide and a long night's work, and you would not know where to begin. There is a cool shed by the barn with the tools hung in order. It teaches that.",hands:"Thousands of arrows. One at a time, slowly. The bales will be here tomorrow.",stay:"You stay. You let your hands be empty."}[s.need],"The stag grazes, closer than seems possible, then lifts its head once more and walks into the trees.",{v:"You have a feeling you'll meet again."}],c:s=>(s.need=='after'&&!s.done.includes('butch')?[["Go to the butchery shed","butch",s=>s.visits++]]:[]).concat([back()])},
+
+ /* ---- butchery ---- */
+ butch:{art:'butch',where:'The butchery shed',t:s=>["A cool shed beside the barn, its walls half screen. A beam with a pulley and a steel gambrel. Knives on a rail, in order. A scrubbed table. A barrel of salt.","Words are burned into the door frame: Death is not avoidable at any scale.",{v:"Why have you come here?"}],c:s=>[["To learn to feed myself","butchways",s=>s.bw=1]].concat(s.stagSeen?[["Because of the stag","butchways",s=>s.bw=2]]:[]).concat([["I'm not sure. It frightens me","butchways",s=>s.bw=3]])},
+ butchways:{art:'butch',t:s=>[["That is reason enough to stand here.","The stag. Of course. This place holds the other half of that question.","Good. Fear means you are taking it seriously."][s.bw-1],"There is no animal here tonight. Only the tools, the cold, and the order they hang in.",{v:"How do you want to learn this?"}],c:[["Look at each thing, slowly","bwatch",way('watch')],["Close my eyes and feel it through","bfeel",way('feel')],["Ask the room","bask",way('ask')]]},
+ bwatch:{art:'butch',t:["The gambrel, for hanging by the hind legs, right after, so it bleeds out fully. A small curved knife, for opening without cutting the gut. A skinning knife, worn thin. A saw and a cleaver, for breaking it down along its joints.","The walls are screen so the cold can move through. Everything in here is about keeping it cool."],c:[["Stay a little longer","bcool"]]},
+ bfeel:{art:'butch',t:["You close your eyes and imagine it: the weight of it on the hook. The warmth leaving. Your hands opening it carefully, not cutting the gut. The hide coming away. The body coming apart at its joints, where it was always meant to.","You open your eyes. Your hands are steady. You didn't expect that."],c:[["Stay a little longer","bcool"]]},
+ bask:{art:'butch',t:["You ask, out loud, how it's done. The room says nothing. But on the beam, in the same burned letters, you notice:",{l:"Bleed it. Open it without cutting the gut. Skin it soon. Keep it cool."},"And under that, smaller: The first time, work with an experienced hand."],c:[["Stay a little longer","bcool"]]},
+ bcool:{art:'butch',fx:s=>s.butch=1,t:["Skin, gut, break it down, keep it cool. That's the whole of it, and none of it, until your hands have done it.","Below forty degrees, as fast as you can, the cold seems to say.",{v:"How do you feel about this?"}],c:[["Heavy","bfelt",s=>s.bft=1],["Ready, I think","bfelt",s=>s.bft=2],["Grateful, strangely","bfelt",s=>s.bft=3]]},
+ bfelt:{art:'butch',t:s=>[["Let it be heavy. It is.","Maybe. The stag will have its own opinion.","Gratitude seems to be what this room was built from."][s.bft-1]],c:[back()]},
+
+ /* ---- nightfall ---- */
+ end:{art:'end',where:'Nightfall',t:s=>endText(s),c:[["The land","end2",s=>s.who='land'],["The animals","end2",s=>s.who='animals'],["The house","end2",s=>s.who='house']]},
+ end2:{art:'end',t:s=>["Maybe. Or maybe it was the hands that came before yours, still in everything they built: the cairns, the gate, the order of the knives. Or maybe it was you, remembering something you had always known.",(s.lamp||s.stove?"You go in to the warm house":"You lie down by the house wall, wrapped in the wool blanket")+" and listen to the land breathe.",s.stag=='taken'?"Just before sleep, at the far edge of the field: something pale. Another one, or the same. It doesn't seem to matter to it.":"Just before sleep, at the far edge of the field: something pale, watching the house. Then not.",{v:"Let go, and go in."}],c:[["Sleep","chapter"]]},
+ chapter:{art:'chapter',where:'',t:["Chapter One ends here.",{v:"Chapter Two: coming."}],c:[["Start over","start",s=>reset()]]},
+
+ /* ---- put it down: the homestead notices the screen ---- */
+ pause:{art:'same',t:s=>[s.pauses>1?"The wind moves through the grass, and for a moment you are aware of your own hands, and what is in them.":"Something in the yard goes quiet, the way a room does when someone is about to speak.",{v:"You're on a phone right now. Are you feeling inspired? Ready to put this down and actually go do something?"}],c:s=>[["Yes, I'm going","away"],["What could I do?","ideas"],["Not yet",s.resume]]},
+ ideas:{art:'same',t:["Something small. Something real.",{v:"Which one calls to you?"}],c:s=>{const o=[];if(s.lit)o.push(["Light a candle and sit with it","card",s=>s.card=0]);if(s.water||s.done.includes('water'))o.push(["Go outside and find moving water","card",s=>s.card=1]);if(s.milk||s.garden||s.stove)o.push(["Cook something slowly","card",s=>s.card=2]);if(s.stagSeen||s.milk)o.push(["Go out and notice an animal","card",s=>s.card=3]);o.push(["Walk a while without your phone","card",s=>s.card=4]);return o.slice(-3)}},
+ card:{art:'chapter',where:'',t:s=>[{l:["Light a candle. Sit with it. Nothing else needs doing.","Go outside and find moving water: a creek, a gutter after rain, a tap left running into your hand. Listen to it.","Cook something slowly. Stay with it while it cooks.","Go out and notice an animal. A bird, a dog, an ant. Watch it until it forgets you.","Walk a while without your phone. Let your feet choose."][s.card]},"Take it with you."],c:[["Go","away"]]},
+ away:{art:'chapter',where:'',t:[{v:"Go. The homestead will keep."}],c:s=>[["I'm back",s.resume]]}
+};
+['matches','drillslow','milkgood','potatoes2','creekfelt','shootslow','bcool','stovelit','gateleave'].forEach(k=>{const g=N[k].fx;N[k].fx=s=>{g&&g(s);s.skilled=1}});
+const QUIET=['pause','ideas','card','away','end','end2','chapter','start','wait','door','road','look','gate','gatewait'];
+const PLACES=[['The fire circle','fire'],['The barn','barn'],['The water','water'],['The house','house'],['The range in the north field','range'],['The garden and the root cellar','garden'],['The butchery shed','butch']];
+function yardText(s){
+  if(s.visits==0)return ["You stand in the yard. Nothing moves, but you feel watched, not unkindly. As if the land itself has been expecting you.",{v:"Where do you want to go?"}];
+  const sky=["The sky has turned a deeper blue.","The first stars are out over the barn.","The ridges have gone dark. Only the far edge of the sky still holds a little light.","Night has nearly come. The land is waiting, patient as ever.","Night. The stars are thick, and the cold comes up out of the ground."][Math.min(s.visits-1,4)];
+  const o=[sky+(s.lit?" Your fire is a small gold eye in the dark.":"")+(s.lamp?" The house window glows.":"")+(!s.stag&&!s.stagSeen?" At the far edge of the field, something pale watches, then isn't there.":"")];
+  const w=topWay(s);if((s.visits==2||s.visits==4)&&w&&s.ways[w]>=2)o.push({v:WAYS[w]});
+  o.push({v:s.visits>=3?"Go on, or let the night come?":"Where next?"});return o;
+}
+function yardChoices(s){
+  const left=PLACES.filter(([_,k])=>!s.done.includes(k));
+  if(!left.length)return [["Let the night come","end"]];
+  return s.visits>=3?left.slice(0,2).concat([["Let the night come","end"]]):left.slice(0,3);
+}
+function endText(s){
+  const did=[s.lit?(s.how=='drill'?"Your fire, made with your own hands, has burned down to a red heart.":"Your fire has burned down to a red heart."):"",s.milk?"A jar of milk is cooling in the trough.":"",s.lamp?"Lamplight in the house window.":"",s.letterOpen?"The letter is folded in your pocket.":s.letter?"The letter is still on the table, unopened.":"",s.garden?"Potatoes resting in the dark.":"",s.water?"Your hand still remembers the cold of the creek.":"",s.stag=='taken'?"In the cool shed, the stag hangs where the air moves.":s.stag=='stayed'?"Somewhere in the trees, the stag.":""].filter(Boolean).join(" ");
+  const L={watch:"You watched before you moved. The land noticed.",try:"You tried, and missed, and tried again. Nothing here held it against you.",ask:"You asked: the goat, the room, the house. Things answered in their own way.",sit:"You sat with things until they came closer.",feel:"You felt your way, hands first."};
+  const w=topWay(s);
+  return ["Night comes all the way down. "+did,"You came here with nothing, and you don't know what happened to the world. But you made choices, and each one opened something.",w?L[w]:"You wandered, and that is a way too.",{v:"Who taught you today?"}];
+}
+
+/* ================= engine ================= */
+let S;
+function reset(){S={node:'start',visits:0,done:[],ways:{},lit:0,milk:0,house:0,doorOpen:0,stagSeen:0,stag:'',bow:0,butch:0}}
+const el=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PK=PLACES.map(x=>x[1]);
+function go(k,fn){
+  if(fn)fn(S);
+  const n=N[k];if(!n)return;
+  if(!QUIET.includes(S.node)){S.cc=(S.cc||0)+1;
+    const since=S.cc-(S.lp||0);
+    if((S.pauses||0)<3&&!QUIET.includes(k)&&((k=='yard'&&S.skilled&&since>=4)||since>=11)){S.lp=S.cc;S.skilled=0;S.pauses=(S.pauses||0)+1;S.resume=k;S.node='pause';render();return}}
+  if(PK.includes(k)&&!S.done.includes(k))S.done.push(k);
+  if(n.fx)n.fx(S);
+  S.node=k;render();
+}
+const view=k=>{const n=N[k];return{...n,k}};
+function render(){
+  if(window.__story&&window.__story.quiet)return;
+  const n=view(S.node);
+  el('scene').innerHTML=`<svg class="sfade" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice">${ART[n.art](S,n)}</svg>`;
+  const t=typeof n.t=='function'?n.t(S):n.t;
+  el('text').innerHTML=t.map(x=>typeof x=='string'?`<p>${esc(x)}</p>`:x.l?`<p class="letter">${esc(x.l)}</p>`:`<p class="voice">${esc(x.v)}</p>`).join('');
+  el('text').className='text fade';void el('text').offsetWidth;
+  const c=typeof n.c=='function'?n.c(S):n.c;
+  el('choices').innerHTML=c.map((x,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b>${esc(x[0])}</button>`).join('');
+  el('choices').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=c[+b.dataset.i];go(x[1],x[2])};
+  if(n.where!==undefined)S.where=n.where;
+  el('where').textContent=S.where||'';
+}
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const b=el('choices').querySelectorAll('button')[+e.key-1];if(b)b.click()});
+el('restart').onclick=()=>{reset();render()};
+window.__story={N,ART,view,go,render,get S(){return S},set S(v){S=v},reset};
+function start(d){S=d&&d.node&&N[d.node]?d:null;if(!S)reset();render()}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>

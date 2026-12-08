@@ -614,7 +614,7 @@ const SNOW=['arc_snow_1','arc_snow_2','arc_snow_3'];
 const bees=(k,v=.04)=>k.every([2,6],()=>k.play(['arc_bee_1','arc_bee_2'],{v:k.R(v*.5,v),pan:k.R(-.8,.8),w:.3}));
 const BEDS={
  arc_dawn:k=>{k.wind(.06);k.birds(1);k.goatFar(.5,.04);k.loop('loop_trickle_1',.05,{pan:-.6,lp:1600});k.every([20,50],()=>k.play('arc_cat',{v:.03,pan:-.5,lp:2500}))},
- arc_dusk:k=>{k.wind(.05,380);k.crick(.14);k.frogs(.03,-.4);k.owls(.035);return 3},
+ arc_dusk:k=>{const w=k.season=='winter';k.wind(w?.08:.05,w?300:380);k.crick(.14);k.frogs(.03,-.4);k.owls(.035);if(w){k.loop('loop_fire_1',.07,{lp:800,pan:-.5});k.crackle(3,.008,-.5,1500)}return 3},
  arc_thawb:k=>{k.loop('loop_drips_1',.18,{w:.5});k.loop('loop_trickle_1',.12,{pan:.4});k.wind(.05,300);k.owls(.03);return 4},
  arc_wall:k=>{k.noise('brown',{f:120,v:.04});k.every([4,10],()=>k.play(k.BIRDS,{v:.035,lp:1400,pan:.7,w:.3}));k.every([14,30],()=>k.play('tick_1',{v:.02,rate:.6,pan:.3}))},
  arc_orchard:k=>{k.wind(.05);k.birds(.6);bees(k,.06);k.noise('pink',{t:'bandpass',f:230,q:5,v:.012,lfo:[.3,.6]})},

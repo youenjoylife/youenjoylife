@@ -166,54 +166,120 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 </div>
 
 <script>
-/* ================= sound: layered beds per place, recorded one-shots, synthesized foley ================= */
+/* ================= sound: a mix bus, four reverb spaces, layered beds per place that never quite repeat, recorded one-shots, synthesized foley ================= */
 window.HS=(()=>{
-const KEY='homestead_story_sound',LEVEL=.85;
+const KEY='homestead_story_sound',LEVEL=1.12;
 let muted=false;try{muted=localStorage.getItem(KEY)==='off'}catch(e){}
-let ctx=null,master=null,bus=null,wet=null,on=false,bed=null,bedKey='',lastK='',lastArt='',lastS=null,lastN=null;
-const bufs={},pend={},NZ={};
+let ctx=null,master=null,bus=null,bedBus=null,wet=null,on=false,bed=null,bedKey='',lastK='',lastArt='',lastS=null,lastN=null;
+const bufs={},pend={},NZ={},IRS={};
 const R=(a,b)=>a+Math.random()*(b-a),P=a=>a[Math.floor(Math.random()*a.length)],now=()=>ctx.currentTime;
-const BIRDS=['bird_blackbird_1','bird_blackbird_2','bird_blackbird_3','bird_robin_1','bird_robin_2','bird_small_1','bird_small_2','bird_small_3'];
-const STEPS={dirt:['step_dirt_1','step_dirt_2','step_dirt_3','step_dirt_4','step_dirt_5'],grass:['step_grass_1','step_grass_2','step_grass_3','step_grass_4'],stone:['step_stone_1','step_stone_2','step_stone_3']};
+const BIRDS=['bird_blackbird_1','bird_blackbird_2','bird_blackbird_3','bird_blackbird_4','bird_robin_1','bird_robin_2','bird_robin_3','bird_robin_4','bird_robin_5','bird_small_1','bird_small_2','bird_small_3','bird_small_4'];
+const STEPS={dirt:['step_dirt_1','step_dirt_2','step_dirt_3','step_dirt_4','step_dirt_5'],grass:['step_grass_1','step_grass_2','step_grass_3','step_grass_4'],stone:['step_stone_1','step_stone_2','step_stone_3'],
+  wood:['step_wood_1','step_wood_2','step_wood_3','step_wood_4','step_wood_5'],snow:['step_snow_1','step_snow_2','step_snow_3','step_snow_4','step_snow_5'],soft:['step_soft_1','step_soft_2','step_soft_3']};
 const GOATS=['goat_1','goat_2','goat_3','goat_5'];
+const CREAKS=['creak_1','creak_2','creak_3','creak_4','creak_5'];
+/* one pentatonic scale (D) for every tuned glint, bowl and swell, so random notes still agree with each other */
+const PENTA=[146.83,164.81,185,220,246.94];
+const note=(deg,oct=0)=>PENTA[((deg%5)+5)%5]*Math.pow(2,oct+Math.floor(deg/5));
 /* registry extensions: beds by place key, one-shots by node id, zoom-in arts (see story/PLUGIN.md) */
 const BEDX={},SFXN={},MICS=new Set(['mstarter','msoil','mbrine','mmilk','mcompost']);
+/* level trims (dB) per bed key, measured in a headless browser (weighted RMS over the bus) so places sit together:
+   against open air, water sits 1.5 dB over, a lit fire 3, a storm 4; barns 3 under, small worlds 3, rooms and cellars 4, the dark 10.
+   A trim can be a function of state (a kitchen with the stove going). Beds go through bedBus (+4 dB) so trims stay small. A bed with no trim still works. */
+const BEDBUS=1.58;
+const TRIM={start:1.5,wait:-0.9,road:-3.4,gate:-2.1,water:4.5,ditch0:-3.5,ditch1:-6,creek:-4.9,inside00:7.5,inside01:7.5,inside10:-5.6,garden:-1.5,cellar:3.3,range0:-3.4,range1:-5.7,butch:6.3,end:-4.1,chapter:2,
+  msoil:-2,mbrine:-0.8,mmilk:-3.6,mcompost:-1.6,hearth_wood:-1.9,hearth_ringcoal:-3.4,hearth_ring:-5,hearth_kitchen:S=>S.stove?-3:7.2,hearth_ringout:-3.5,hearth_mflame:-4,hearth_burn:-2.9,hearth_bench:5,hearth_kitchensup:-4,
+  hearth_oven:1.5,hearth_table:6.9,hearth_ovenlit:-2.2,hearth_lamp:8,hearth_desk:6.9,hearth_bed:3.7,hearth_dream:1.3,animals_kid:-2.9,animals_pasture:1.7,animals_coop:8,animals_coopyard:1,animals_trail:1.4,
+  animals_ridge:-2.2,animals_vstag:-2.1,animals_bx:5.9,animals_hide:-0.9,waters_woods:0.9,waters_forage:1.7,waters_mroot:-2.8,waters_ridge:-4.2,waters_mbody:1.3,waters_storm:-1.9,waters_rain:0.9,
+  waters_spring:3.2,waters_low:5,waters_pool:-3,waters_msnow:0.9,waters_night:-0.9,garden_shed:8,garden_bays:2.9,garden_orchard:-2.8,garden_crocks:4.9,garden_mvinegar:-2,arc_wall:7.8,arc_orchard:3.2,
+  arc_north:1.5,arc_dusk:-1,arc_card:1.7,arc_summer:-4,arc_grass:-3.7,arc_mroots:-2.3,arc_river:-0.9,arc_screen:-0.9,arc_still:4.5,arc_storm:-1.6,arc_fall:2.5,arc_apples:4,arc_kite:-6.8,arc_wood:5.1,
+  arc_winter:4.5,arc_bins:2.2,arc_table:1.6,arc_msnow:1.4,arc_window:-3.3,arc_mvoid:2.8,inside11:-5.6,dark:4,arc_thawb:2.1,fire1:-6.7,yard:-3.1};
 
+/* ---------- the bus: beds and one-shots -> master -> glue compressor -> limiter; sends -> two crossfading convolvers ---------- */
+let rvA=null,rvB=null,cvA=null,cvB=null,rvCur='',useA=true;
 function mk(){
   if(ctx)return true;
   try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;ctx=new AC();}catch(e){ctx=null;return false}
   try{
     master=ctx.createGain();master.gain.value=0;
-    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-24;comp.knee.value=14;comp.ratio.value=3.5;comp.attack.value=.02;comp.release.value=.4;
-    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-6;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.15;
-    master.connect(comp);comp.connect(lim);lim.connect(ctx.destination);
-    bus=ctx.createGain();bus.connect(master);
+    const warm=ctx.createBiquadFilter();warm.type='lowshelf';warm.frequency.value=140;warm.gain.value=1.5;
+    const air=ctx.createBiquadFilter();air.type='highshelf';air.frequency.value=9000;air.gain.value=-2;
+    const comp=ctx.createDynamicsCompressor();comp.threshold.value=-22;comp.knee.value=12;comp.ratio.value=2.2;comp.attack.value=.03;comp.release.value=.6;
+    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.001;lim.release.value=.12;
+    master.connect(warm);warm.connect(air);air.connect(comp);comp.connect(lim);lim.connect(ctx.destination);
+    bus=ctx.createGain();bus.connect(master);bedBus=ctx.createGain();bedBus.gain.value=BEDBUS;bedBus.connect(bus);
   }catch(e){ctx=null;return false}
-  try{const cv=ctx.createConvolver();cv.buffer=impulse(3.2);wet=ctx.createGain();wet.gain.value=.55;wet.connect(cv);cv.connect(master)}catch(e){wet=null}
+  try{
+    wet=ctx.createGain();wet.gain.value=.5;
+    const hp=filt('highpass',180,.6),lp=filt('lowpass',7500,.5);wet.connect(hp);hp.connect(lp);
+    cvA=ctx.createConvolver();cvB=ctx.createConvolver();cvA.normalize=cvB.normalize=false;
+    rvA=ctx.createGain();rvB=ctx.createGain();rvA.gain.value=rvB.gain.value=0;
+    lp.connect(cvA);lp.connect(cvB);cvA.connect(rvA);cvB.connect(rvB);rvA.connect(master);rvB.connect(master);
+    space('out',0);
+  }catch(e){wet=null}
   return true;
 }
-function impulse(sec){const L=Math.floor(ctx.sampleRate*sec),b=ctx.createBuffer(2,L,ctx.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<L;i++){lp+=(Math.random()*2-1-lp)*.35;d[i]=lp*Math.pow(1-i/L,3.2)}}return b}
+/* synthesized impulse responses: decay time, how fast the highs die, early reflections, density */
+const SPACE={
+  room:{rt:.75,lp0:6500,lp1:1400,er:9,erMax:.035,pre:.004,sparse:0,ret:.95},
+  barn:{rt:1.15,lp0:5200,lp1:1100,er:7,erMax:.06,pre:.008,sparse:0,ret:1},
+  cellar:{rt:1.7,lp0:3800,lp1:700,er:12,erMax:.045,pre:.006,sparse:0,ret:1.1},
+  out:{rt:1.9,lp0:5200,lp1:900,er:3,erMax:.18,pre:.02,sparse:.85,ret:.55},
+  micro:{rt:5.5,lp0:9000,lp1:2600,er:0,erMax:0,pre:.03,sparse:0,ret:1.35}
+};
+function irMake(kind){
+  if(IRS[kind])return IRS[kind];
+  const p=SPACE[kind],sr=ctx.sampleRate,L=Math.floor(sr*Math.min(7,p.rt*1.25+p.pre+.1)),b=ctx.createBuffer(2,L,sr);
+  let e=0;
+  for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;const pre=Math.floor(p.pre*sr);
+    for(let i=pre;i<L;i++){const t=(i-pre)/sr,k=t/(L/sr);
+      const fc=p.lp0*Math.pow(p.lp1/p.lp0,Math.min(1,t/p.rt)),a=1-Math.exp(-2*Math.PI*fc/sr);
+      let w=Math.random()*2-1;if(p.sparse&&t<.25&&Math.random()<p.sparse*(1-t/.25))w=0;
+      lp+=(w-lp)*a;d[i]=lp*Math.pow(10,-3*t/p.rt)*Math.min(1,t/.004)*(1-Math.pow(k,6))}
+    for(let j=0;j<p.er;j++){const at=pre+Math.floor(R(.003,p.erMax)*sr),g=R(.25,.7)*(c?R(.6,1):1)*(1-j/(p.er+1));if(at<L)d[at]+=g*(Math.random()<.5?-1:1)}
+    for(let i=0;i<L;i++)e+=d[i]*d[i]}
+  const s=1/Math.sqrt(e/2);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<L;i++)d[i]*=s}
+  return IRS[kind]=b;
+}
+/* the reverb follows you: equal-power crossfade between two convolvers */
+function space(kind,dur=2.5){
+  if(!wet||!kind||kind==rvCur)return;rvCur=kind;
+  try{const cv=useA?cvB:cvA,g=useA?rvB:rvA,o=useA?rvA:rvB;useA=!useA;
+    cv.buffer=irMake(kind);ramp(g.gain,SPACE[kind].ret,dur);ramp(o.gain,0,dur)}catch(e){}
+}
+/* equal-power ramp from wherever the param is now */
+function hold(p){const t=now();try{if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(t);else{const v=p.value;p.cancelScheduledValues(t);p.setValueAtTime(v,t)}}catch(e){}return t}
+function ramp(p,to,dur){
+  const from=p.value,t=hold(p);if(dur<=0){try{p.setValueAtTime(to,t)}catch(e){}return}
+  const n=48,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1);c[i]=to>from?from+(to-from)*Math.sin(x*Math.PI/2):to+(from-to)*Math.cos(x*Math.PI/2)}
+  try{p.setValueCurveAtTime(c,t+.005,dur)}catch(e){try{p.linearRampToValueAtTime(to,t+dur)}catch(_){}}
+}
 function noise(type){
   if(NZ[type])return NZ[type];
-  const L=ctx.sampleRate*6,b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);
+  const L=ctx.sampleRate*8,b=ctx.createBuffer(1,L,ctx.sampleRate),d=b.getChannelData(0);
   let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,last=0;
   for(let i=0;i<L;i++){const w=Math.random()*2-1;
     if(type=='white')d[i]=w*.5;
     else if(type=='pink'){b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;d[i]=(b0+b1+b2+b3+b4+b5+w*.5362)*.11}
     else{last=(last+.02*w)/1.02;d[i]=last*3.2}}
-  // soften the loop seam
-  const F=2000;for(let i=0;i<F;i++){const k=i/F;d[L-F+i]=d[L-F+i]*(1-k)+d[i]*k}
+  const F=4000;for(let i=0;i<F;i++){const k=i/F;d[L-F+i]=d[L-F+i]*Math.cos(k*Math.PI/2)+d[i]*Math.sin(k*Math.PI/2)}
   return NZ[type]=b;
 }
 function out(pan=0,w=0,dest){
   const g=ctx.createGain();let n=g;
-  if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p}
+  if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,pan));g.connect(p);n=p;g.pan=p.pan}
   n.connect(dest||bus);
   if(w>0&&wet){const s=ctx.createGain();s.gain.value=w;n.connect(s);s.connect(wet)}
   return g;
 }
 function filt(type,f,q){const x=ctx.createBiquadFilter();x.type=type;x.frequency.value=f;if(q!=null)x.Q.value=q;return x}
 function lfo(param,rate,depth,list){const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=rate;g.gain.value=depth;o.connect(g);g.connect(param);o.start();if(list)list.push(o);return o}
+/* slow random walk around a value: nothing in a bed ever moves on a fixed cycle */
+function drift(b,param,base,depth,span=[6,16],lo=-1e9,hi=1e9,delay=0){
+  const step=()=>{if(!b.alive)return;try{const s=R(span[0],span[1]);param.setTargetAtTime(Math.max(lo,Math.min(hi,base*(1+R(-depth,depth)))),now(),s/3);b.tm.push(setTimeout(step,s*1000))}catch(e){}};
+  b.tm.push(setTimeout(step,delay*1000+R(0,span[0]*500)));
+}
+const driftPan=(b,g,base,depth=.18)=>{if(g.pan){const st=()=>{if(!b.alive)return;try{g.pan.setTargetAtTime(Math.max(-1,Math.min(1,base+R(-depth,depth))),now(),3)}catch(e){}b.tm.push(setTimeout(st,R(7,18)*1000))};b.tm.push(setTimeout(st,R(2,8)*1000))}};
 function load(nm){
   if(bufs[nm])return Promise.resolve(bufs[nm]);
   if(pend[nm])return pend[nm];
@@ -235,37 +301,52 @@ function play(nm,o={}){
   });
 }
 /* ---------- beds ---------- */
-function Bed(){const g=ctx.createGain();g.gain.value=0;g.connect(bus);return{g,src:[],tm:[],alive:true}}
+/* b.g is where layers go; it drifts slowly. b.x does the crossfade. */
+function Bed(key){const x=ctx.createGain();x.gain.value=0;x.connect(bedBus);const g=ctx.createGain();g.connect(x);return{g,x,key,src:[],tm:[],alive:true}}
 function endBed(b,fade){
   if(!b)return;b.alive=false;b.tm.forEach(clearTimeout);
-  try{const t=now();b.g.gain.cancelScheduledValues(t);b.g.gain.setValueAtTime(b.g.gain.value,t);b.g.gain.linearRampToValueAtTime(0,t+fade)}catch(e){}
-  setTimeout(()=>{b.src.forEach(s=>{try{s.stop()}catch(e){}});try{b.g.disconnect()}catch(e){}},fade*1000+200);
+  try{ramp(b.x.gain,0,fade)}catch(e){}
+  setTimeout(()=>{b.src.forEach(s=>{try{s.stop()}catch(e){}});try{b.x.disconnect()}catch(e){}},fade*1000+300);
 }
+const WIN=(()=>{const n=256,c=new Float32Array(n);for(let i=0;i<n;i++)c[i]=Math.sin(Math.PI*i/(n-1));return c})();
+/* peak to RMS of a loop file; very spiky loops (drips, the barn) get their tallest transients rounded off so a quiet cellar never jumps */
+const CREST={};
+function crest(nm,buf){if(CREST[nm])return CREST[nm];const d=buf.getChannelData(0);let pk=0,s=0,n=0;for(let i=0;i<d.length;i+=3){const a=Math.abs(d[i]);if(a>pk)pk=a;s+=d[i]*d[i];n++}const r=Math.sqrt(s/Math.max(1,n))||1e-4;return CREST[nm]=[20*Math.log10(pk/r),r]}
+const SOFTC={};
+function soft(T){T=Math.min(1,T);const k=T.toFixed(3);if(SOFTC[k])return SOFTC[k];const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;c[i]=T*Math.tanh(x/T)}return SOFTC[k]=c}
+/* a recorded loop, played as overlapping windows from random places in the file (sin windows at half overlap keep the power flat),
+   so a 3 second fire never sounds like 3 seconds going round */
 function loopS(b,nm,v,o={}){
   load(nm).then(buf=>{
     if(!buf||!b.alive||!on)return;
-    try{const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=o.rate||1;
-      let n=s;if(o.lp){const f=filt('lowpass',o.lp);n.connect(f);n=f}if(o.hp){const f=filt('highpass',o.hp);n.connect(f);n=f}
-      const g=out(o.pan||0,o.w||0,b.g);g.gain.setValueAtTime(0,now());g.gain.linearRampToValueAtTime(v,now()+2);n.connect(g);
-      if(o.lfo)lfo(g.gain,o.lfo,v*.35,b.src);
-      s.start(now()+.02,R(0,buf.duration*.9));b.src.push(s);
+    try{const g=out(o.pan||0,o.w||0,b.g);let head=g;
+      if(o.hp){const f=filt('highpass',o.hp);f.connect(head);head=f}
+      if(o.lp){const f=filt('lowpass',o.lp);f.connect(head);head=f;drift(b,f.frequency,o.lp,.18,[8,20],200,18000)}
+      const [cr,rms]=crest(nm,buf);if(cr>24){const ws=ctx.createWaveShaper();ws.curve=soft(rms*8);ws.oversample='2x';ws.connect(head);head=ws}
+      g.gain.setValueAtTime(0,now());g.gain.linearRampToValueAtTime(v,now()+2);
+      drift(b,g.gain,v,o.lfo?.4:.25,[6,18],0,1,2.2);driftPan(b,g,o.pan||0,.12);
+      const dur=buf.duration,G=Math.max(1.2,Math.min(5,dur*.45)),hop=G/2,rate=o.rate||1;let nx=now()+.03;
+      const grain=t=>{const s=ctx.createBufferSource();s.buffer=buf;s.loop=true;s.playbackRate.value=rate*R(.985,1.015);
+        const e=ctx.createGain();e.gain.value=0;e.gain.setValueCurveAtTime(WIN,t,G);s.connect(e);e.connect(head);s.start(t,R(0,dur));s.stop(t+G+.05)};
+      const pump=()=>{if(!b.alive||!on)return;const t=now();if(nx<t)nx=t+.03;try{while(nx<t+2.5){grain(nx);nx+=hop*R(.97,1.03)}}catch(e){}b.tm.push(setTimeout(pump,450))};pump();
     }catch(e){}
   });
 }
 function noiseL(b,type,o){
-  try{const s=ctx.createBufferSource();s.buffer=noise(type);s.loop=true;
+  try{const s=ctx.createBufferSource();s.buffer=noise(type);s.loop=true;s.playbackRate.value=R(.97,1.03);
     const f=filt(o.t||'lowpass',o.f||800,o.q);s.connect(f);
     const g=out(o.pan||0,o.w||0,b.g);g.gain.value=o.v;f.connect(g);
-    if(o.lfo)lfo(g.gain,o.lfo[0],o.v*o.lfo[1],b.src);
-    if(o.flfo)lfo(f.frequency,o.flfo[0],o.flfo[1],b.src);
-    s.start(now()+.02,R(0,5));b.src.push(s);
+    if(o.lfo)drift(b,g.gain,o.v,Math.min(.8,o.lfo[1]),[Math.max(.8,.4/o.lfo[0]),Math.max(2,1.4/o.lfo[0])],0,1);else drift(b,g.gain,o.v,.2,[8,20],0,1);
+    if(o.flfo)drift(b,f.frequency,o.f||800,Math.min(.8,o.flfo[1]/(o.f||800)),[Math.max(1,.4/o.flfo[0]),Math.max(3,1.4/o.flfo[0])],30,16000);
+    s.start(now()+.02,R(0,7));b.src.push(s);
   }catch(e){}
 }
 function crk(b,f,rate,v,pan){
   try{const o=ctx.createOscillator();o.frequency.value=f;
     const am=ctx.createGain();am.gain.value=.5;const sq=ctx.createOscillator();sq.type='square';sq.frequency.value=R(24,34);const sg=ctx.createGain();sg.gain.value=.5;sq.connect(sg);sg.connect(am.gain);
     const ch=ctx.createGain();ch.gain.value=.5;const lf=ctx.createOscillator();lf.type='square';lf.frequency.value=rate;const lg=ctx.createGain();lg.gain.value=.5;lf.connect(lg);lg.connect(ch.gain);
-    const g=out(pan,.25,b.g);g.gain.value=v;o.connect(am);am.connect(ch);ch.connect(g);
+    const bp=filt('bandpass',f,6);const g=out(pan,.25,b.g);g.gain.value=v;o.connect(am);am.connect(ch);ch.connect(bp);bp.connect(g);
+    drift(b,g.gain,v,.6,[3,9],0,1);drift(b,lf.frequency,rate,.08,[4,10]);
     const t=now()+R(0,1);o.start(t);sq.start(t);lf.start(t);b.src.push(o,sq,lf);
   }catch(e){}
 }
@@ -273,29 +354,44 @@ function every(b,span,fn,first){
   const go=()=>{if(!b.alive||!on)return;try{fn()}catch(e){}b.tm.push(setTimeout(go,R(span[0],span[1])*1000))};
   b.tm.push(setTimeout(go,(first!=null?first:R(span[0]*.3,span[1]*.8))*1000));
 }
+/* one ember pop: a bright snap, and for the big ones a woody body under it */
 function pop(t,v,d,pan){
-  const s=ctx.createBufferSource();s.buffer=noise('white');const big=v>.05;
-  const f=filt('bandpass',big?R(500,1400):R(1400,5200),R(.8,2.2));const g=out(pan,0,d);const dur=big?R(.02,.06):R(.004,.025);
-  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*3);s.connect(f);f.connect(g);s.start(t,R(0,5));s.stop(t+dur*3+.03);
+  const big=v>.05,s=ctx.createBufferSource();s.buffer=noise('white');
+  const f=filt('bandpass',big?R(1800,3200):R(1400,5200),R(.8,2.2));const g=out(pan,big?.15:0,d);const dur=big?R(.012,.03):R(.004,.025);
+  g.gain.setValueAtTime(v*(big?.7:1),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*3);s.connect(f);f.connect(g);s.start(t,R(0,7));s.stop(t+dur*3+.03);
+  if(big){const s2=ctx.createBufferSource();s2.buffer=noise('white');const f2=filt('bandpass',R(350,800),R(2,4));const g2=out(pan,.15,d);
+    g2.gain.setValueAtTime(v*.8,t);g2.gain.exponentialRampToValueAtTime(.0001,t+R(.05,.09));s2.connect(f2);f2.connect(g2);s2.start(t,R(0,7));s2.stop(t+.12)}
 }
 function crackle(b,rate,v,pan=0,lp=0){
   let d=b.g;if(lp){const f=filt('lowpass',lp);f.connect(b.g);d=f}
-  const tick=()=>{if(!b.alive||!on)return;try{const t0=now(),k=Math.round(rate*.25*R(.2,1.8));for(let i=0;i<k;i++){const big=Math.random()<.07;pop(t0+R(.03,.28),big?v*R(2,3.2):v*R(.2,1),d,pan+R(-.25,.25))}}catch(e){}b.tm.push(setTimeout(tick,250))};tick();
+  const tick=()=>{if(!b.alive||!on)return;try{const t0=now(),k=Math.round(rate*.25*R(.2,1.8));for(let i=0;i<k;i++){const big=Math.random()<.07;pop(t0+R(.03,.28),big?v*R(1.6,2.6):v*R(.2,1),d,pan+R(-.25,.25))}}catch(e){}b.tm.push(setTimeout(tick,250))};tick();
 }
 /* ---------- synthesized voices ---------- */
 function env(g,t,a,v,d){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
-function frog(v,pan,dest){const t=now()+.02,n=2+Math.floor(Math.random()*4),f0=R(85,150),sp=1/R(11,19);
-  for(let i=0;i<n;i++){const o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.15,t+i*sp);o.frequency.linearRampToValueAtTime(f0,t+i*sp+.05);
-    const f=filt('bandpass',R(500,900),3);const g=out(pan,.3,dest);env(g,t+i*sp,.008,v,.06);o.connect(f);f.connect(g);o.start(t+i*sp);o.stop(t+i*sp+.12)}}
-function owl(v,pan,dest){const t=now()+.02;[[0,.5],[.95,.18],[1.2,.6]].forEach(([d,l])=>{const o=ctx.createOscillator();const f=R(340,370);o.frequency.setValueAtTime(f*1.03,t+d);o.frequency.linearRampToValueAtTime(f*.94,t+d+l);
-  const g=out(pan,.9,dest);g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(v,t+d+.07);g.gain.setValueAtTime(v,t+d+l*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d+l+.12);const lp=filt('lowpass',900);o.connect(lp);lp.connect(g);o.start(t+d);o.stop(t+d+l+.2)})}
-function bugle(v,pan,dest){const t=now()+.05,o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1250,t+.9);o.frequency.setValueAtTime(1250,t+1.6);o.frequency.exponentialRampToValueAtTime(700,t+2.3);
+/* a frog: a buzzy pulse train through two throat formants, a soft click on each pulse */
+function frog(v,pan,dest){const t=now()+.02,n=2+Math.floor(Math.random()*4),f0=R(85,150),sp=1/R(11,19),fa=R(450,800),fb=fa*R(1.9,2.4);
+  const g=out(pan,.3,dest);g.gain.value=1;const b1=filt('bandpass',fa,3),b2=filt('bandpass',fb,4),m2=ctx.createGain();m2.gain.value=.45;b1.connect(g);b2.connect(m2);m2.connect(g);
+  for(let i=0;i<n;i++){const ti=t+i*sp,o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f0*1.15,ti);o.frequency.linearRampToValueAtTime(f0,ti+.05);
+    const e=ctx.createGain();env(e,ti,.008,v,.06);o.connect(e);e.connect(b1);e.connect(b2);o.start(ti);o.stop(ti+.12)}}
+/* an owl: a breathy, slightly wavering hoot with a soft second partial */
+function owl(v,pan,dest){const t=now()+.02;[[0,.5],[.95,.18],[1.2,.6]].forEach(([d,l])=>{const f=R(340,370),o=ctx.createOscillator(),o2=ctx.createOscillator();
+  o.frequency.setValueAtTime(f*1.03,t+d);o.frequency.linearRampToValueAtTime(f*.94,t+d+l);o2.frequency.setValueAtTime(f*2.06,t+d);o2.frequency.linearRampToValueAtTime(f*1.88,t+d+l);
+  const g=out(pan,.9,dest),m2=ctx.createGain();m2.gain.value=.08;g.gain.setValueAtTime(.0001,t+d);g.gain.linearRampToValueAtTime(v,t+d+.07);g.gain.setValueAtTime(v,t+d+l*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d+l+.12);
+  const lp=filt('lowpass',1100);o.connect(lp);o2.connect(m2);m2.connect(lp);lp.connect(g);o.start(t+d);o.stop(t+d+l+.2);o2.start(t+d);o2.stop(t+d+l+.2);
+  const s=ctx.createBufferSource();s.buffer=noise('pink');const bp=filt('bandpass',f,6);const ng=ctx.createGain();ng.gain.value=.5;s.connect(bp);bp.connect(ng);ng.connect(g);s.start(t+d,R(0,6));s.stop(t+d+l+.2)})}
+/* the stag: a rising whistle with harmonics through a throat formant, breath under it, a grunt at the end */
+function bugle(v,pan,dest){const t=now()+.05,o=ctx.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(420,t);o.frequency.exponentialRampToValueAtTime(1250,t+.9);o.frequency.setValueAtTime(1250,t+1.6);o.frequency.exponentialRampToValueAtTime(700,t+2.3);
   lfo(o.frequency,6.5,14);const g=out(pan,1,dest);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+1.7);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);
-  const lp=filt('lowpass',1500);o.connect(lp);lp.connect(g);o.start(t);o.stop(t+2.6);
-  const s=ctx.createBufferSource();s.buffer=noise('pink');const bp=filt('bandpass',300,1);const g2=out(pan,1,dest);env(g2,t+2.2,.15,v*.8,.9);s.connect(bp);bp.connect(g2);s.start(t+2.2,R(0,4));s.stop(t+3.4)}
-function breath(v,pan,dest,at=0){const t=now()+.02+at,s=ctx.createBufferSource();s.buffer=noise('pink');const f=filt('bandpass',R(380,520),.8);const g=out(pan,.3,dest);
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.25);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);s.connect(f);f.connect(g);s.start(t,R(0,4));s.stop(t+1.8)}
-function pulse(v){const t=now()+.02;[0,.3].forEach((d,i)=>{const o=ctx.createOscillator();o.frequency.setValueAtTime(58,t+d);o.frequency.exponentialRampToValueAtTime(38,t+d+.2);const g=out(0,0);env(g,t+d,.02,v*(i?.6:1),.22);o.connect(g);o.start(t+d);o.stop(t+d+.3)})}
+  const lp=filt('lowpass',1700,.7),bp=filt('bandpass',1300,1.2),m=ctx.createGain();m.gain.value=.6;o.connect(lp);lp.connect(g);o.connect(bp);bp.connect(m);m.connect(g);o.start(t);o.stop(t+2.6);
+  const a=ctx.createBufferSource();a.buffer=noise('pink');const ab=filt('bandpass',1800,1.5);const ag=out(pan,1,dest);env(ag,t,.4,v*.25,2);a.connect(ab);ab.connect(ag);a.start(t,R(0,6));a.stop(t+2.6);
+  const s=ctx.createBufferSource();s.buffer=noise('pink');const bp2=filt('bandpass',300,1);const g2=out(pan,1,dest);env(g2,t+2.2,.15,v*.8,.9);s.connect(bp2);bp2.connect(g2);s.start(t+2.2,R(0,4));s.stop(t+3.4)}
+/* a breath: warm low air with a little hiss of the lips over it */
+function breath(v,pan,dest,at=0){const t=now()+.02+at;
+  [[R(380,520),.8,1],[R(1600,2400),1.2,.3]].forEach(([fq,q,k])=>{const s=ctx.createBufferSource();s.buffer=noise('pink');const f=filt('bandpass',fq,q);f.frequency.setValueAtTime(fq,t);f.frequency.linearRampToValueAtTime(fq*.85,t+1.5);const g=out(pan,.3,dest);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*k,t+.3);g.gain.exponentialRampToValueAtTime(.0001,t+1.7);s.connect(f);f.connect(g);s.start(t,R(0,6));s.stop(t+1.9)})}
+/* a heartbeat: a low thump with a soft felt of noise in it */
+function pulse(v){const t=now()+.02;[0,.3].forEach((d,i)=>{const vv=v*(i?.6:1),o=ctx.createOscillator();o.frequency.setValueAtTime(62,t+d);o.frequency.exponentialRampToValueAtTime(38,t+d+.2);const g=out(0,.05);env(g,t+d,.015,vv,.24);o.connect(g);o.start(t+d);o.stop(t+d+.32);
+  const s=ctx.createBufferSource();s.buffer=noise('brown');const f=filt('lowpass',160);const g2=out(0,0);env(g2,t+d,.01,vv*.7,.12);s.connect(f);f.connect(g2);s.start(t+d,R(0,6));s.stop(t+d+.2)})}
 function friction(n,f0,f1,v,dies,gap){const t0=now()+.15;
   for(let i=0;i<n;i++){const k=n>1?i/(n-1):0,t=t0+i*(.48+gap),s=ctx.createBufferSource();s.buffer=noise('white');
     const f=filt('bandpass',f0+(f1-f0)*k,3.5);f.frequency.setValueAtTime(f0+(f1-f0)*k,t);f.frequency.linearRampToValueAtTime((f0+(f1-f0)*k)*1.25,t+.4);
@@ -309,98 +405,174 @@ function milk(){const t0=now()+.5;
 function bow(hit,far){const t=now()+.05;
   const o=ctx.createOscillator();o.type='triangle';o.frequency.setValueAtTime(104,t);o.frequency.exponentialRampToValueAtTime(78,t+.3);const g=out(0,.2);env(g,t,.004,.16,.35);const lp=filt('lowpass',900);o.connect(lp);lp.connect(g);o.start(t);o.stop(t+.45);
   const s=ctx.createBufferSource();s.buffer=noise('white');const f=filt('lowpass',1400);const g2=out(0,0);env(g2,t,.002,.12,.04);s.connect(f);f.connect(g2);s.start(t,R(0,5));s.stop(t+.1);
-  const w=ctx.createBufferSource();w.buffer=noise('white');const bp=filt('bandpass',2600,2);bp.frequency.setValueAtTime(2600,t+.03);bp.frequency.exponentialRampToValueAtTime(800,t+.45);const g3=out(.35,.2);env(g3,t+.03,.06,.05,.35);w.connect(bp);bp.connect(g3);w.start(t+.03,R(0,5));w.stop(t+.6);
+  const w=ctx.createBufferSource();w.buffer=noise('white');const bp=filt('bandpass',2600,2);bp.frequency.setValueAtTime(2600,t+.03);bp.frequency.exponentialRampToValueAtTime(800,t+.45);const g3=out(.35,.2);if(g3.pan){g3.pan.setValueAtTime(-.1,t+.03);g3.pan.linearRampToValueAtTime(.6,t+.45)}env(g3,t+.03,.06,.05,.35);w.connect(bp);bp.connect(g3);w.start(t+.03,R(0,5));w.stop(t+.6);
   if(hit)play(hit,{v:far?.06:.14,rate:.75,at:far?.9:.55,pan:.4,w:far?.7:.3,lp:far?900:0})}
 function surge(){const t=now()+.3,s=ctx.createBufferSource();s.buffer=noise('pink');const f=filt('lowpass',700);f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(1400,t+2.5);const g=out(-.2,.3);
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.16,t+2);g.gain.setValueAtTime(.16,t+4);g.gain.linearRampToValueAtTime(.0001,t+8);s.connect(f);f.connect(g);s.start(t,R(0,2));s.stop(t+8.2)}
-function whoosh(){const t=now()+.1,s=ctx.createBufferSource();s.buffer=noise('brown');const f=filt('lowpass',380);const g=out(-.2,.3);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);s.connect(f);f.connect(g);s.start(t,R(0,2));s.stop(t+3.4)}
-/* the small worlds: hush, hum, bubbles, glints, the long swoop in and out */
+/* a whoosh of air that crosses the room */
+function whoosh(){const t=now()+.1,s=ctx.createBufferSource();s.buffer=noise('brown');const f=filt('lowpass',380);f.frequency.setValueAtTime(260,t);f.frequency.linearRampToValueAtTime(520,t+.8);f.frequency.linearRampToValueAtTime(240,t+3);
+  const g=out(-.5,.3);if(g.pan){g.pan.setValueAtTime(-.5,t);g.pan.linearRampToValueAtTime(.4,t+3)}g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.3,t+.6);g.gain.exponentialRampToValueAtTime(.0001,t+3.2);s.connect(f);f.connect(g);s.start(t,R(0,2));s.stop(t+3.4)}
+/* the small worlds: hush, hum, bubbles, glints */
 const MA=a=>MICS.has(a||'');
-function bub(v,pan,dest,at=0){const t=now()+.02+at,o=ctx.createOscillator(),f0=R(260,900);o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*R(1.6,2.4),t+R(.05,.12));const g=out(pan,.5,dest);env(g,t,.004,v,R(.06,.14));o.connect(g);o.start(t);o.stop(t+.3)}
-function chime(v,pan,dest,lo){const t=now()+.02,o=ctx.createOscillator();o.frequency.value=lo?R(700,1100):R(2000,3200);const g=out(pan,.85,dest);env(g,t,.003,v,R(.4,.9));o.connect(g);o.start(t);o.stop(t+1.1)}
-function hum(b,fq,v,pan=0){try{const o=ctx.createOscillator(),o2=ctx.createOscillator();o.frequency.value=fq;o2.frequency.value=fq*1.5+R(-.4,.4);const g=out(pan,.6,b.g);g.gain.value=v;const g2=ctx.createGain();g2.gain.value=.4;o.connect(g);o2.connect(g2);g2.connect(g);lfo(g.gain,R(.05,.12),v*.5,b.src);o.start();o2.start();b.src.push(o,o2)}catch(e){}}
+function bub(v,pan,dest,at=0){const t=now()+.02+at,o=ctx.createOscillator(),f0=R(260,900);o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*R(1.6,2.4),t+R(.05,.12));const g=out(pan,.5,dest);env(g,t,.004,v,R(.06,.14));o.connect(g);o.start(t);o.stop(t+.3);
+  const s=ctx.createBufferSource();s.buffer=noise('white');const f=filt('bandpass',f0*2,8);const g2=out(pan,.4,dest);env(g2,t,.001,v*.5,.02);s.connect(f);f.connect(g2);s.start(t,R(0,7));s.stop(t+.06)}
+/* a glint: a tiny bell, tuned to the scale; partials of a struck bar, the high ones dying first */
+function chime(v,pan,dest,lo){const t=now()+.02,f=note(Math.floor(R(0,10)),lo?1:2),d=R(.6,1.2);
+  [[1,1,1],[2.756,.4,.55],[5.404,.18,.3],[8.933,.07,.18]].forEach(([m,a,k])=>{const fq=f*m;if(fq>ctx.sampleRate*.45)return;const o=ctx.createOscillator();o.frequency.value=fq*R(.998,1.002);const g=out(pan,.85,dest);env(g,t,.003,v*a,d*k);o.connect(g);o.start(t);o.stop(t+d*k+.1)})}
+function hum(b,fq,v,pan=0){try{const g=out(pan,.6,b.g);g.gain.value=v;const lp=filt('lowpass',fq*5,.5);lp.connect(g);
+  [[1,0,1],[1,R(.2,.5),.6],[1.5,R(-.3,.3),.35],[2,R(-.4,.4),.18]].forEach(([m,det,a])=>{const o=ctx.createOscillator();o.type=m==1&&det?'triangle':'sine';o.frequency.value=fq*m+det;const og=ctx.createGain();og.gain.value=a;o.connect(og);og.connect(lp);drift(b,og.gain,a,.5,[5,14],0,2);o.start();b.src.push(o)});
+  drift(b,g.gain,v,.5,[6,16],0,1)}catch(e){}}
 function hush(b,v,fq=380){noiseL(b,'brown',{f:fq,v,lfo:[R(.06,.1),.45],w:.3});noiseL(b,'pink',{t:'bandpass',f:fq*1.6,q:.7,v:v*.25,lfo:[R(.04,.08),.6],flfo:[R(.03,.06),fq*.5]})}
-function swoop(up){const t=now()+.05,s=ctx.createBufferSource();s.buffer=noise('pink');const fl=filt('bandpass',up?300:1800,1.2);fl.frequency.setValueAtTime(up?300:1800,t);fl.frequency.exponentialRampToValueAtTime(up?2200:220,t+1.6);const g=out(0,.6);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.22,t+.7);g.gain.exponentialRampToValueAtTime(.0001,t+2.2);s.connect(fl);fl.connect(g);s.start(t,R(0,3));s.stop(t+2.4);
-  const o=ctx.createOscillator();o.frequency.setValueAtTime(up?110:330,t);o.frequency.exponentialRampToValueAtTime(up?330:90,t+1.8);const og=out(0,.7);env(og,t,.6,.03,1.4);o.connect(og);o.start(t);o.stop(t+2.2)}
-function tick(){if(!on)return;try{const t=now()+.005,o=ctx.createOscillator();o.frequency.value=R(1750,1950);const g=out(0,.05);env(g,t,.002,.018,.04);o.connect(g);o.start(t);o.stop(t+.08)}catch(e){}}
-function steps(kind,n,gap=.5,v=.14){for(let i=0;i<n;i++)play(STEPS[kind],{v:v*R(.75,1.1),at:.1+i*gap*R(.9,1.1),pan:i%2?.07:-.07,w:.08,jit:.08})}
+/* a slow chord that belongs to one small world: each voice two detuned oscillators, each fading in and out on its own */
+function pad(b,root,v=.006){try{const lp=filt('lowpass',root*6,.4);const g=out(0,.9,b.g);g.gain.value=0;lp.connect(g);g.gain.setValueAtTime(0,now());g.gain.linearRampToValueAtTime(1,now()+6);drift(b,lp.frequency,root*6,.35,[8,20],150,6000);
+  [1,1.5,2,2.25,3].forEach((m,i)=>{const vg=ctx.createGain();vg.gain.value=v*(i<3?1:.5);vg.connect(lp);drift(b,vg.gain,v*(i<3?1:.5),.85,[6,18],0,1);
+    [-1,1].forEach(sg=>{const o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=root*m*(1+sg*.0025);const pn=ctx.createStereoPanner?ctx.createStereoPanner():null;
+      if(pn){pn.pan.value=sg*R(.2,.6);o.connect(pn);pn.connect(vg)}else o.connect(vg);o.start(now()+R(0,2));b.src.push(o)})})}catch(e){}}
+/* going into a small world: a soft chord swells and opens, three glints climb, the air falls away. Coming back: the chord turns over and settles, and you breathe out */
+function portal(into,art){
+  try{const t=now()+.05,h=[...(art||'x')].reduce((a,c)=>a+c.charCodeAt(0),0),root=note(h%5,0);
+    const chord=into?[1,1.5,2,3]:[2,1.5,1,.75];
+    chord.forEach((m,i)=>{const at=t+(into?i*.18:0);[-1,1].forEach(sg=>{const o=ctx.createOscillator();o.type=i?'sine':'triangle';const f=root*m*(1+sg*.003);
+      if(into){o.frequency.setValueAtTime(f*.985,at);o.frequency.linearRampToValueAtTime(f,at+1.2)}else{o.frequency.setValueAtTime(f*1.01,at);o.frequency.linearRampToValueAtTime(f*(i==3?1:.995),at+2.5)}
+      const lp=filt('lowpass',into?500:2400,.7);lp.frequency.setValueAtTime(into?500:2400,at);lp.frequency.exponentialRampToValueAtTime(into?2600:420,at+2.6);
+      const g=out(sg*.35*(i+1)/4,.9);const pk=(into?.022:.018)/(1+i*.5);g.gain.setValueAtTime(.0001,at);g.gain.linearRampToValueAtTime(pk,at+(into?1.4:.5));g.gain.exponentialRampToValueAtTime(.0001,at+(into?4.6:3.6));
+      o.connect(lp);lp.connect(g);o.start(at);o.stop(at+4.8)})});
+    if(into)[0,1,2].forEach(i=>{const at=t+.9+i*.42,f=root*4*[1,1.5,2][i];[[1,1],[2.756,.3]].forEach(([m,a])=>{const o=ctx.createOscillator();o.frequency.value=f*m;const g=out([-.5,.1,.55][i],1);env(g,at,.004,.012*a,1.6*(m>1?.4:1));o.connect(g);o.start(at);o.stop(at+1.8)})});
+    const s=ctx.createBufferSource();s.buffer=noise('pink');const fl=filt('bandpass',into?1800:300,1.1);fl.frequency.setValueAtTime(into?1800:300,t);fl.frequency.exponentialRampToValueAtTime(into?240:1600,t+2.2);
+    const g=out(0,.6);if(g.pan){g.pan.setValueAtTime(into?-.3:.3,t);g.pan.linearRampToValueAtTime(into?.3:-.3,t+2.2)}g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(into?.1:.08,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);s.connect(fl);fl.connect(g);s.start(t,R(0,4));s.stop(t+2.8);
+    if(!into)breath(.025,0,null,1.6);
+  }catch(e){}
+}
+const swoop=up=>portal(!up,lastArt);
+/* put it down: a struck bowl, its partials beating slowly, ringing out into the quiet */
+function bowl(v=.03,low){try{const t=now()+.15,f=low?PENTA[0]:PENTA[3];
+  [[1,1,9],[2.71,.45,6],[5.15,.2,3.5],[8.4,.08,2]].forEach(([m,a,d])=>[-1,1].forEach(sg=>{const o=ctx.createOscillator();o.frequency.value=f*m*(1+sg*.0012*m);const g=out(sg*.25,.7);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*a*.5,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);o.start(t);o.stop(t+d+.1)}));
+  const s=ctx.createBufferSource();s.buffer=noise('white');const bp=filt('bandpass',f*4,2);const g=out(0,.4);env(g,t,.002,v*.5,.05);s.connect(bp);bp.connect(g);s.start(t,R(0,7));s.stop(t+.1)}catch(e){}}
+/* the tap of a choice: a soft wooden tok, barely there */
+function tick(){if(!on)return;try{const t=now()+.005,o=ctx.createOscillator();o.frequency.setValueAtTime(R(620,720),t);o.frequency.exponentialRampToValueAtTime(480,t+.05);const g=out(0,.08);env(g,t,.002,.014,.06);o.connect(g);o.start(t);o.stop(t+.1);
+  const s=ctx.createBufferSource();s.buffer=noise('white');const f=filt('bandpass',R(2200,2800),3);const g2=out(0,.05);env(g2,t,.001,.008,.012);s.connect(f);f.connect(g2);s.start(t,R(0,7));s.stop(t+.03)}catch(e){}}
+function steps(kind,n,gap=.5,v=.14,o={}){const L=STEPS[kind]||STEPS.dirt;for(let i=0;i<n;i++)play(L,{v:v*R(.75,1.1)*(o.fade?1-i/(n+1):1),at:(o.at||.1)+i*gap*R(.9,1.1),pan:(o.pan||0)+(i%2?.07:-.07),w:o.w==null?.08:o.w,jit:.08,lp:o.lp||0})}
 
 /* ---------- places ---------- */
 const OUT=['road','gate','yard','fire','water','ditch','creek','house','garden','range','end'];
 const SOFT=['water','ditch','creek','garden','range'];
+/* the kind of space an art is: it picks the reverb, the generic layers and the footsteps */
+const SPACES={inside:'room',hearth_kitchen:'room',hearth_bench:'room',hearth_table:'room',hearth_lamp:'room',hearth_desk:'room',hearth_bed:'room',arc_wall:'room',arc_window:'room',arc_table:'room',
+  barn:'barn',animals_pen:'barn',animals_loft:'barn',animals_kid:'barn',animals_coop:'barn',butch:'barn',animals_bx:'barn',garden_shed:'barn',
+  cellar:'cellar',garden_crocks:'cellar',arc_bins:'cellar',arc_under:'cellar',hearth_dream:'micro'};
+const VOID=['black','chapter','arc_card','same'];
+const spaceOf=a=>MA(a)?'micro':VOID.includes(a)?'':SPACES[a]||'out';
+const SEASONS={arc_ch3:'summer',arc_ch4:'fall',arc_ch5:'winter'};
+const seasonOf=S=>SEASONS[(S&&S.chap)||'']||'spring';
 function placeKey(k,n,S){
   if(['pause','ideas','card','away'].includes(k))return'hush';
-  if(n.bed)return typeof n.bed=='function'?n.bed(S,k):n.bed;
-  if(n.art=='black')return k;
+  if(n.bed&&(typeof n.bed=='string'||typeof n.bed=='function'))return typeof n.bed=='function'?n.bed(S,k):n.bed;
+  if(n.art=='black')return BEDX[k]||['start','wait','door'].includes(k)?k:'dark';
   if(n.art=='fire')return'fire'+(S.lit?1:0);
   if(n.art=='inside')return'inside'+(S.stove?1:0)+(S.lamp?1:0);
   if(n.art=='range')return'range'+(n.stag?1:0);
   if(n.art=='ditch')return'ditch'+(k=='gateup'?1:0);
   return n.art;
 }
+/* what every place gets under its own bed: open air moves, houses settle, cellars breathe, small worlds have a chord */
+function air(b,sp,S,n,key,K){
+  if(K.noAir)return;const sea=seasonOf(S),nt=K.nt,wint=sea=='winter';
+  const gust=(v,lp)=>every(b,[14,34],()=>{const t=now()+.05,d=R(5,9),s=ctx.createBufferSource();s.buffer=noise('pink');const f=filt('bandpass',R(250,400),.8);const fp=R(600,1100);
+    f.frequency.setValueAtTime(f.frequency.value,t);f.frequency.linearRampToValueAtTime(fp,t+d*.45);f.frequency.linearRampToValueAtTime(R(250,400),t+d);let h=f;if(lp){h=filt('lowpass',lp);f.connect(h)}
+    const p0=R(-.9,.9),g=out(p0,.15,b.g);if(g.pan){g.pan.setValueAtTime(p0,t);g.pan.linearRampToValueAtTime(-p0*.7,t+d)}const vv=v*R(.6,1.2);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vv,t+d*.45);g.gain.linearRampToValueAtTime(.0001,t+d);s.connect(f);h.connect(g);s.start(t,R(0,7));s.stop(t+d+.1)},R(4,12));
+  const rustle=(v,lo,hi)=>every(b,[8,22],()=>{const t=now()+.05,d=R(.8,2.2),s=ctx.createBufferSource();s.buffer=noise('white');const hp=filt('highpass',lo*.8),bp=filt('bandpass',R(lo,hi),.7);
+    const am=ctx.createGain();am.gain.value=.5;lfo(am.gain,R(9,19),.45).stop(t+d+.2);const g=out(R(-.9,.9),.25,b.g);env(g,t,d*.35,v*R(.5,1.1),d*.65);s.connect(hp);hp.connect(bp);bp.connect(am);am.connect(g);s.start(t,R(0,7));s.stop(t+d+.1)});
+  if(sp=='out'){
+    noiseL(b,'brown',{f:170,v:.014,lfo:[.05,.5],pan:R(-.2,.2)});
+    if(!K.still)gust(.022*(1-.45*nt)*(wint?1.3:1));
+    if(!wint)rustle(.007*(1-.4*nt),2600,6000);else rustle(.004,1400,3200);
+  }else if(sp=='room'){
+    noiseL(b,'pink',{f:260,v:.006,lfo:[.04,.6]});gust(.012,420);
+    every(b,[25,70],()=>play(P(CREAKS),{v:R(.012,.026),rate:R(.42,.7),lp:1400,pan:R(-.8,.8),w:.5,dest:b.g}),R(8,25));
+  }else if(sp=='barn'){
+    gust(.014,700);
+    every(b,[12,30],()=>play(STEPS.soft,{v:R(.012,.025),rate:R(.5,.7),lp:1800,pan:R(-.8,.8),w:.35,dest:b.g}));
+    every(b,[30,80],()=>play(P(CREAKS),{v:R(.012,.022),rate:R(.45,.6),lp:1200,pan:R(-.8,.8),w:.5,dest:b.g}),R(10,30));
+  }else if(sp=='cellar'){
+    noiseL(b,'brown',{f:70,v:.02,lfo:[.04,.5]});
+    every(b,[6,16],()=>{const t=now()+.02,f0=R(1100,2100),o=ctx.createOscillator();o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f0*1.5,t+.04);const g=out(R(-.9,.9),.95,b.g);env(g,t,.002,R(.004,.009),.09);o.connect(g);o.start(t);o.stop(t+.15)});
+  }else if(sp=='micro'){
+    const h=[...(n.art||key)].reduce((a,c)=>a+c.charCodeAt(0),0);pad(b,note(h%5,0),.0045);
+  }
+}
 function build(key,S,n){
-  const b=Bed(),nt=Math.min(1,(S.visits||0)/4),dusk=1-nt;
+  const b=Bed(key),nt=Math.min(1,(S.visits||0)/4),dusk=1-nt,sea=seasonOf(S),CR={summer:1.1,fall:.45,winter:0}[sea]??1,FR={fall:.3,winter:0}[sea]??1,BR={fall:.6,winter:.2}[sea]??1;
   const wind=(v,f=500)=>{noiseL(b,'pink',{t:'bandpass',f,q:.6,v,lfo:[R(.04,.09),.55],flfo:[R(.03,.07),f*.45],pan:R(-.3,.3)});noiseL(b,'brown',{f:260,v:v*.8,lfo:[R(.05,.11),.5],pan:R(-.4,.4)});loopS(b,'loop_wind_1',v*1.3,{rate:R(.88,1),lfo:.06,pan:R(-.2,.2)})};
-  const crick=v=>{if(v<=.005)return;loopS(b,'loop_crickets_1',v,{pan:-.45,lfo:.09});loopS(b,'loop_crickets_1',v*.75,{pan:.5,rate:.93});for(let i=0;i<3;i++)crk(b,R(3900,5200),R(1.3,2.6),v*.06,R(-.85,.85))};
-  const birds=p=>{if(p>.05)every(b,[2.5,8],()=>{if(Math.random()<p)play(BIRDS,{v:R(.08,.22)*p+.04,pan:R(-.9,.9),w:.45,jit:.1,dest:b.g})})};
-  const frogs=(v,pan=0,span=[1.2,6])=>every(b,span,()=>{const pp=pan+R(-.5,.5);frog(v*R(.5,1),pp,b.g);if(Math.random()<.4)setTimeout(()=>{if(b.alive&&on)frog(v*R(.3,.7),pp+R(-.2,.2),b.g)},R(300,900))});
+  const crick=v=>{v*=CR*.7;if(v<=.005)return;loopS(b,'loop_crickets_1',v,{pan:-.45,lfo:.09});loopS(b,'loop_crickets_1',v*.75,{pan:.5,rate:.93});for(let i=0;i<3;i++)crk(b,R(3900,5200),R(1.3,2.6),v*.06,R(-.85,.85))};
+  const birds=p=>{p*=BR;if(p>.05)every(b,[2.5,8],()=>{if(Math.random()<p)play(BIRDS,{v:R(.08,.22)*p+.04,pan:R(-.9,.9),w:.45,jit:.1,dest:b.g})})};
+  const frogs=(v,pan=0,span=[1.2,6])=>{v*=FR;if(v<=.004)return;every(b,span,()=>{const pp=pan+R(-.5,.5);frog(v*R(.5,1),pp,b.g);if(Math.random()<.4)setTimeout(()=>{if(b.alive&&on)frog(v*R(.3,.7),pp+R(-.2,.2),b.g)},R(300,900))})};
   const owls=(v=.05)=>every(b,[16,38],()=>owl(v*R(.6,1),R(-.9,.9),b.g));
   const stagCall=()=>{if(!S.stag)every(b,[35,80],()=>bugle(.018,R(.5,.9),b.g),R(12,30))};
   const goatFar=(pan,v=.05)=>every(b,[18,45],()=>play(GOATS,{v,pan,lp:1400,w:.6,dest:b.g}));
+  const K={b,S,n,nt,dusk,season:sea,R,P,now,ctx,BIRDS,GOATS,wind,crick,birds,frogs,owls,stagCall,goatFar,
+      loop:(nm,v,o)=>loopS(b,nm,v,o),noise:(t,o)=>noiseL(b,t,o),crackle:(rate,v,pan,lp)=>crackle(b,rate,v,pan,lp),every:(span,fn,first)=>every(b,span,fn,first),
+      hum:(fq,v,pan)=>hum(b,fq,v,pan),hush:(v,fq)=>hush(b,v,fq),crk:(fq,rate,v,pan)=>crk(b,fq,rate,v,pan),play:(nm,o={})=>play(nm,{...o,dest:b.g}),pad:(root,v)=>pad(b,root,v),
+      bub:(v,pan)=>bub(v,pan,b.g),chime:(v,pan,lo)=>chime(v,pan,b.g,lo),frog:(v,pan)=>frog(v,pan,b.g),owl:(v,pan)=>owl(v,pan,b.g),bugle:(v,pan)=>bugle(v,pan,b.g),
+      breath:(v,pan,at)=>breath(v,pan,b.g,at),pop:(v,pan)=>pop(now()+.02,v,b.g,pan),pulse,noAir:false,still:false};
   let fade=2.6;
   switch(key){
-    case'start':every(b,[1.05,1.25],()=>pulse(.05),2.5);fade=1;break;
-    case'wait':wind(.04,320);crackle(b,3,.006,.3,1200);fade=7;break;
+    case'start':every(b,[1.05,1.25],()=>pulse(.05),2.5);K.noAir=1;fade=1;break;
+    case'dark':noiseL(b,'brown',{f:140,v:.025,lfo:[.05,.5]});every(b,[1.1,1.3],()=>pulse(.03),2);K.noAir=1;fade=3;break;
+    case'wait':wind(.04,320);crackle(b,3,.006,.3,1200);fade=7;K.noAir=1;break;
     case'door':wind(.1,420);crick(.05);owls(.03);fade=3;break;
     case'road':wind(.13);crick(.12);owls(.04);stagCall();break;
     case'gate':wind(.11);birds(.85);crick(.05);every(b,[7,16],()=>play(['creak_1','hinge_1'],{v:.05,rate:R(.6,.8),pan:-.3,w:.6,dest:b.g}));break;
-    case'yard':wind(.08);birds(dusk*.9);crick(.05+.2*nt);frogs(.035,-.5);goatFar(.6);if(S.lit)crackle(b,5,.012,.1,2500);if(nt>.4)owls(.04);if(nt>.4)stagCall();break;
+    case'yard':wind(.08);birds(dusk*.9);crick(.05+.14*nt);frogs(.035,-.5);goatFar(.6);if(S.lit)crackle(b,5,.012,.1,2500);if(nt>.4)owls(.04);if(nt>.4)stagCall();break;
     case'fire1':noiseL(b,'brown',{f:320,v:.11,lfo:[.27,.35]});noiseL(b,'pink',{f:900,v:.02,lfo:[.5,.5]});loopS(b,'loop_fire_1',.28,{pan:-.15});loopS(b,'loop_fire_1',.2,{pan:.2,rate:.9});crackle(b,16,.03,0);crick(.04+.1*nt);owls(.03);break;
     case'fire0':wind(.1);birds(dusk*.6);crick(.06+.15*nt);frogs(.02,-.7,[3,9]);break;
     case'barn':loopS(b,'loop_barn_1',.32,{lfo:.05});noiseL(b,'brown',{f:170,v:.05});noiseL(b,'pink',{t:'bandpass',f:240,q:2,v:.01});
       every(b,[12,30],()=>play(GOATS,{v:R(.08,.16),pan:R(-.4,0),w:.25,dest:b.g}),R(4,9));
       every(b,[5,13],()=>play(['wood_knock_1','wood_knock_2','soft_1'],{v:R(.04,.09),rate:R(.5,.7),lp:900,pan:R(-.5,-.1),w:.3,dest:b.g}));
-      every(b,[25,60],()=>play('swallow_1',{v:.05,pan:R(.3,.8),w:.6,dest:b.g}));loopS(b,'loop_crickets_1',.04,{lp:1800,pan:.7});break;
+      every(b,[25,60],()=>play('swallow_1',{v:.05,pan:R(.3,.8),w:.6,dest:b.g}));loopS(b,'loop_crickets_1',.04*CR,{lp:1800,pan:.7});break;
     case'water':loopS(b,'loop_trickle_1',.1,{lp:1500,pan:-.5,lfo:.07});noiseL(b,'pink',{t:'bandpass',f:700,q:1.2,v:.03,lfo:[.13,.6],flfo:[.09,200]});wind(.05);
       frogs(.05,-.2,[.8,4]);every(b,[7,18],()=>play(['plop_1','plop_2','plop_3'],{v:R(.05,.11),pan:R(-.7,.7),w:.5,rate:R(.7,1),dest:b.g}));
       every(b,[30,70],()=>play(['duck_1','heron_1'],{v:.05,pan:R(.4,.9),lp:2500,w:.7,dest:b.g}));crick(.06+.15*nt);birds(dusk*.35);if(nt>.4)owls(.035);break;
     case'ditch0':case'ditch1':loopS(b,'loop_trickle_1',key=='ditch1'?.3:.2,{lfo:.06});loopS(b,'loop_creek_1',key=='ditch1'?.18:.07,{pan:.3});wind(.05);frogs(.03,0,[2,8]);crick(.06+.1*nt);break;
-    case'creek':loopS(b,'loop_river_1',.34,{pan:-.2,lfo:.05});loopS(b,'loop_creek_1',.2,{pan:.35});noiseL(b,'pink',{t:'highpass',f:1800,v:.03,lfo:[.2,.4]});wind(.05,700);owls(.03);break;
+    case'creek':loopS(b,'loop_river_1',.34,{pan:-.2,lfo:.05});loopS(b,'loop_creek_1',.2,{pan:.35});noiseL(b,'pink',{t:'highpass',f:1800,v:.03,lfo:[.2,.4]});wind(.05,700);owls(.03);
+      every(b,[9,24],()=>play(['plop_1','plop_2'],{v:R(.02,.04),rate:R(.8,1.1),pan:R(-.8,.8),w:.5,dest:b.g}));break;
     case'house':wind(.09);crick(.05+.15*nt);birds(dusk*.6);if(S.stove)crackle(b,2,.006,-.3,900);if(nt>.4)owls(.035);break;
-    case'inside000':case'inside001':case'inside010':case'inside011':{
+    case'inside00':case'inside01':case'inside10':case'inside11':{
       const st=key[6]=='1',lp=key[7]=='1';
-      noiseL(b,'brown',{f:120,v:.05});noiseL(b,'pink',{t:'bandpass',f:420,q:.8,v:.012,lfo:[.05,.6]});loopS(b,'loop_crickets_1',.025,{lp:1200,pan:.6});
+      noiseL(b,'brown',{f:120,v:.05});noiseL(b,'pink',{t:'bandpass',f:420,q:.8,v:.012,lfo:[.05,.6]});loopS(b,'loop_crickets_1',.025*CR,{lp:1200,pan:.6});
       if(st){noiseL(b,'brown',{f:220,v:.06,lfo:[.2,.3],pan:-.5});loopS(b,'loop_fire_1',.12,{lp:900,pan:-.55});crackle(b,6,.012,-.5,1800);every(b,[3,9],()=>play('tick_1',{v:R(.02,.05),rate:R(.5,1.3),pan:-.5,lp:2500,dest:b.g}))}
-      if(lp){const o=ctx.createOscillator();o.frequency.value=R(118,122);const g=out(.2,0,b.g);g.gain.value=.003;o.connect(g);o.start();b.src.push(o)}
+      if(lp){const o=ctx.createOscillator();o.frequency.value=R(118,122);const g=out(.2,0,b.g);g.gain.value=.003;o.connect(g);o.start();b.src.push(o);
+        const s=ctx.createBufferSource();s.buffer=noise('pink');const f=filt('bandpass',R(900,1300),1.2);const g2=out(.25,.1,b.g);g2.gain.value=.004;drift(b,g2.gain,.004,.7,[1,4],0,1);s.connect(f);f.connect(g2);s.loop=true;s.start(now(),R(0,7));b.src.push(s)}
       break}
     case'garden':wind(.09);crick(.1+.18*nt);birds(dusk*.25);owls(.04);break;
     case'cellar':loopS(b,'loop_drips_1',.25,{w:.5});noiseL(b,'brown',{f:90,v:.06});every(b,[4,11],()=>play(['plop_1','plop_2'],{v:.03,rate:R(1.2,1.7),pan:R(-.8,.8),w:.9,dest:b.g}));fade=3;break;
     case'range0':case'range1':wind(.17,560);noiseL(b,'pink',{t:'highpass',f:2400,v:.02,lfo:[.11,.8]});crick(.08+.12*nt);stagCall();
       if(key=='range1')every(b,[4.2,5.2],()=>breath(.035,.45,b.g),1);break;
-    case'butch':noiseL(b,'brown',{f:140,v:.05});noiseL(b,'pink',{t:'bandpass',f:1100,q:.7,v:.02,lfo:[.07,.7],pan:.5});loopS(b,'loop_crickets_1',.05,{lp:2400,pan:.5});
+    case'butch':noiseL(b,'brown',{f:140,v:.05});noiseL(b,'pink',{t:'bandpass',f:1100,q:.7,v:.02,lfo:[.07,.7],pan:.5});loopS(b,'loop_crickets_1',.05*CR,{lp:2400,pan:.5});
       every(b,[14,32],()=>play('chain_1',{v:.03,rate:R(.6,.8),lp:2000,w:.5,dest:b.g}));break;
     case'end':crick(.2);wind(.05);crackle(b,4,.012,.3,2000);owls(.04);every(b,[40,90],()=>bugle(.014,-.8,b.g),R(15,25));break;
-    case'chapter':wind(.025,300);fade=4;break;
-    case'hush':fade=4.5;break;
+    case'chapter':wind(.025,300);K.noAir=1;fade=4;break;
+    case'hush':noiseL(b,'brown',{f:160,v:.012,lfo:[.05,.5]});K.noAir=1;fade=4.5;break;
     case'mstarter':hush(b,.06,420);hum(b,R(96,104),.012);crackle(b,10,.006,0,4000);every(b,[.6,2.2],()=>bub(R(.01,.03),R(-.7,.7),b.g));fade=3;break;
     case'msoil':hush(b,.07,200);hum(b,55,.012);crackle(b,4,.008,.2,6000);every(b,[3,8],()=>{const t0=now(),p=R(-.8,.8);for(let i=0;i<4;i++)pop(t0+i*R(.05,.13),R(.006,.014),b.g,p)});fade=3;break;
     case'mbrine':hush(b,.08,520);hum(b,R(130,140),.008);every(b,[1.5,4],()=>bub(R(.008,.018),R(-.7,.7),b.g));every(b,[3,8],()=>chime(R(.006,.014),R(-.8,.8),b.g));fade=3;break;
     case'mmilk':hush(b,.07,260);hum(b,R(70,74),.014);every(b,[4,10],()=>bub(R(.005,.011),R(-.6,.6),b.g));every(b,[9,20],()=>chime(.008,R(-.6,.6),b.g,1));fade=3;break;
     case'mcompost':hush(b,.06,300);noiseL(b,'brown',{f:120,v:.06,lfo:[.15,.4]});crackle(b,8,.01,0,3000);hum(b,62,.01);fade=3;break;
-    default:if(BEDX[key]){const K={b,S,n,nt,dusk,R,P,now,ctx,BIRDS,GOATS,wind,crick,birds,frogs,owls,stagCall,goatFar,
-      loop:(nm,v,o)=>loopS(b,nm,v,o),noise:(t,o)=>noiseL(b,t,o),crackle:(rate,v,pan,lp)=>crackle(b,rate,v,pan,lp),every:(span,fn,first)=>every(b,span,fn,first),
-      hum:(fq,v,pan)=>hum(b,fq,v,pan),hush:(v,fq)=>hush(b,v,fq),crk:(fq,rate,v,pan)=>crk(b,fq,rate,v,pan),play:(nm,o={})=>play(nm,{...o,dest:b.g}),
-      bub:(v,pan)=>bub(v,pan,b.g),chime:(v,pan,lo)=>chime(v,pan,b.g,lo),frog:(v,pan)=>frog(v,pan,b.g),owl:(v,pan)=>owl(v,pan,b.g),bugle:(v,pan)=>bugle(v,pan,b.g),
-      breath:(v,pan,at)=>breath(v,pan,b.g,at),pop:(v,pan)=>pop(now()+.02,v,b.g,pan),pulse};
-      try{const r=BEDX[key](K);if(typeof r=='number')fade=r}catch(e){console.warn('bed',key,e)}}
+    default:if(BEDX[key]){try{const r=BEDX[key](K);if(typeof r=='number')fade=r}catch(e){console.warn('bed',key,e)}}
   }
+  if(/storm|still/.test(key))K.still=1;
+  try{const sp=VOID.includes(n.art)?'':spaceOf(n.art);if(sp&&key!='hush')air(b,sp,S,n,key,K)}catch(e){}
+  /* the whole bed breathes a little, slower than any of its parts */
+  drift(b,b.g.gain,1,.18,[12,30],.5,1.5,fade);
   return{b,fade};
 }
 function setPlace(key,S,n){
   if(key==bedKey&&bed&&bed.alive)return;
+  const sp=spaceOf(n.art);if(sp)space(sp,MA(n.art)?3.5:2.5);
   const old=bed;const {b,fade}=build(key,S,n);
   endBed(old,Math.max(2.2,fade*.8));
-  try{const t=now(),lvl=key=='hush'?0:1;b.g.gain.setValueAtTime(0,t);b.g.gain.linearRampToValueAtTime(lvl,t+fade)}catch(e){}
+  try{const tr=TRIM[key],lvl=key=='hush'?.6:Math.pow(10,((typeof tr=='function'?tr(S):tr)||0)/20);b.x.gain.setValueAtTime(0,now());ramp(b.x.gain,lvl,fade)}catch(e){}
   bed=b;bedKey=key;
 }
 /* ---------- what your hands do ---------- */
@@ -424,7 +596,7 @@ const ACT={
   gateleave:()=>play('plop_1',{v:.1,at:1.2,w:.4}),
   stagpond:()=>play('splash_2',{v:.06,rate:.7,at:2,pan:.4,w:.7}),
   knock:()=>{[0,.34,.66].forEach(a=>play('wood_knock_1',{v:.22,at:a,rate:.8,w:.3}));play('creak_2',{v:.13,rate:.5,at:1.9,w:.7})},
-  housein:()=>play('door_open_1',{v:.18,rate:.72,w:.4}),
+  housein:()=>{play('door_open_1',{v:.18,rate:.72,w:.4});steps('wood',3,.5,.07,{at:1.1,lp:3000,w:.3})},
   stove:()=>play('iron_open_1',{v:.18,w:.2}),
   stovesmoke:()=>{whoosh();play('door_open_1',{v:.12,at:2.8,rate:.8})},
   stovelit:()=>{play('match_2',{v:.22});play('fire_catch_1',{v:.16,at:1,lp:1600});play('tick_1',{v:.05,at:4,rate:.7,pan:-.4});play('tick_1',{v:.04,at:6.3,rate:.9,pan:-.4})},
@@ -455,37 +627,54 @@ const ACT={
   cure:()=>{play('crumble_1',{v:.12});play('cloth_1',{v:.1,at:1.2})},
   practice:()=>{bow('soft_1');setTimeout(()=>{if(on)bow('soft_1')},1600)},
   bcircle:()=>breath(.025,.3,null,.5),
-  endmarks:()=>play('crumble_1',{v:.06,rate:.6,w:.5})
+  endmarks:()=>play('crumble_1',{v:.06,rate:.6,w:.5}),
+  /* put it down: the bowl rings once; when you go, a lower one sends you off */
+  pause:()=>bowl(.032),
+  away:()=>bowl(.026,true)
 };
-function moved(k,n,prevArt,prevK){
-  const ma=MA(n.art),pm=MA(prevArt);if(ma!=pm&&prevArt)swoop(!ma);
+/* footsteps and doors between places, chosen by the kind of space on each side */
+function moved(k,n,prevArt,prevK,S){
+  const ma=MA(n.art),pm=MA(prevArt);
+  if(ma!=pm&&prevArt)portal(ma,ma?n.art:prevArt);
   if(ACT[k]&&!pm)ACT[k]();
+  if(ma||pm||k=='pause'||k=='away')return;
   if(k=='yard'&&(prevK=='gate'||prevK=='gatewait')){play('latch_1',{v:.12,w:.3});play('creak_1',{v:.1,rate:.72,w:.4,at:.5})}
-  if(prevArt=='inside'&&n.art!='inside'&&!ma)play('door_close_1',{v:.14,rate:.85,w:.3});
-  if(n.art=='barn'&&prevArt!='barn'&&!pm)play('creak_2',{v:.1,rate:.8,w:.4});
-  if(n.art=='butch'&&prevArt!='butch')play('door_open_1',{v:.12,rate:.9,w:.3});
-  if(n.art!=prevArt&&OUT.includes(n.art)&&(OUT.includes(prevArt)||prevArt=='barn'||prevArt=='butch'||prevArt=='cellar')&&!['road','gate','cellar'].includes(k))
-    steps(SOFT.includes(n.art)?'grass':'dirt',5,.5,.12);
+  if(!prevArt||n.art==prevArt||ACT[k]||['road','gate','cellar'].includes(k))return;
+  let a=spaceOf(prevArt),z=spaceOf(n.art);if(!a||!z)return;
+  /* open air counts for doors and steps only where a story file declared it outdoor: two arts of one place make no footsteps */
+  if(a=='out'&&!OUT.includes(prevArt))a='near';if(z=='out'&&!OUT.includes(n.art))z='near';
+  const snow=seasonOf(S)=='winter',outStep=snow?'snow':SOFT.includes(n.art)?'grass':'dirt';
+  if(a=='room'&&z=='out'){play(['door_close_1','door_close_5'],{v:.13,rate:R(.8,.9),w:.3});steps(outStep,4,.5,.095,{at:.8})}
+  else if(a=='out'&&z=='room'){play('door_open_1',{v:.12,rate:.78,w:.35});steps('wood',3,.5,.07,{at:1,lp:3200,w:.3})}
+  else if(a=='room'&&z=='room')steps('wood',3,.52,.06,{lp:3000,w:.3,fade:1});
+  else if(z=='barn'&&a!='barn'){play(n.art=='barn'?'creak_2':['creak_2','creak_3'],{v:.1,rate:.8,w:.4});steps('soft',3,.5,.08,{at:.7,lp:2500,w:.3})}
+  else if(a=='barn'&&z=='out')steps(outStep,4,.5,.095,{at:.4});
+  else if(z=='cellar'&&a!='cellar'){play('hinge_1',{v:.08,rate:.8,w:.5});steps('stone',3,.6,.1,{at:.6})}
+  else if(a=='cellar'&&z!='cellar')steps('stone',3,.5,.09);
+  else if(a=='out'&&z=='out')steps(outStep,5,.5,.1);
 }
 function apply(k,n,S,fresh){
   if(!on||!ctx)return;
-  try{setPlace(placeKey(k,n,S),S,n);if(fresh)moved(k,n,lastArt,lastK)}catch(e){}
+  try{setPlace(placeKey(k,n,S),S,n);if(fresh)moved(k,n,lastArt,lastK,S)}catch(e){}
 }
+function unlock(){try{const s=ctx.createBufferSource();s.buffer=ctx.createBuffer(1,1,22050);s.connect(ctx.destination);s.start(0)}catch(e){}
+  try{if(ctx.state!='running'&&ctx.resume)ctx.resume().catch(()=>{})}catch(e){}}
 function begin(){
   if(muted)return;
   if(!mk())return;
-  try{if(ctx.state=='suspended'&&ctx.resume)ctx.resume().catch(()=>{})}catch(e){}
+  unlock();
   if(on)return;on=true;
-  try{const t=now();master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(LEVEL,t+3)}catch(e){}
+  try{ramp(master.gain,LEVEL,3)}catch(e){}
+  ['step_dirt_1','step_grass_1','step_wood_1','door_open_1','door_close_1','creak_3','loop_wind_1','loop_crickets_1'].forEach(load);
   bedKey='';if(lastN)apply(lastK,lastN,lastS,false);
 }
 function stop(){
   on=false;if(!ctx)return;
-  try{const t=now();master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+.6)}catch(e){}
+  try{ramp(master.gain,0,.6)}catch(e){}
   endBed(bed,.6);bed=null;bedKey='';
 }
 /* what one-shot functions receive: HS.register({oneshots:{nodeId:k=>k.play('jar_1',{v:.12})}}) */
-const SFX={play,steps,breath,friction,bow,whoosh,surge,swoop,milk,bub,chime,owl,frog,bugle,pulse,tick,R,P,now,pop:(v,pan)=>pop(now()+.02,v,null,pan)};
+const SFX={play,steps,breath,friction,bow,whoosh,surge,swoop,portal,bowl,milk,bub,chime,owl,frog,bugle,pulse,tick,R,P,now,pop:(v,pan)=>pop(now()+.02,v,null,pan)};
 function ext(o){
   if(o.beds)Object.assign(BEDX,o.beds);
   if(o.oneshots)for(const[k,fn]of Object.entries(o.oneshots))ACT[k]=()=>{try{fn(SFX)}catch(e){console.warn('oneshot',k,e)}};
@@ -499,7 +688,7 @@ return{
   get started(){return on},get muted(){return muted},
   sfx(nm,o){if(!on||!ctx)return;try{const V={owl:()=>owl(.05,R(-.6,.6)),frog:()=>{frog(.06,R(-.5,.5));setTimeout(()=>{if(on)frog(.04,R(-.5,.5))},500)},breath:()=>breath(.035,.4),tick:()=>tick(),bugle:()=>bugle(.02,.7),bow:()=>bow('soft_1'),whoosh:()=>whoosh(),bub:()=>{bub(.04,R(-.5,.5));bub(.03,R(-.5,.5),null,.18)},chime:()=>chime(.03,R(-.5,.5)),click:()=>{const t0=now();for(let i=0;i<5;i++)pop(t0+i*R(.04,.12),.02,null,R(-.4,.4))},steps:()=>steps('grass',3,.5,.1)};if(SFXN[nm])SFXN[nm](SFX);else if(V[nm])V[nm]();else play(nm,o||{v:.14,w:.3})}catch(e){}},
   begin,ext,
-  gesture(){if(!on&&!muted)begin();else tick()},
+  gesture(){if(!on&&!muted)begin();else{if(ctx&&ctx.state!='running')unlock();tick()}},
   node(k,n,S){const fresh=k!==lastK;if(fresh)apply(k,n,S,true);lastS=S;lastN=n;if(fresh){lastK=k;lastArt=n.art}},
   toggle(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}if(muted)stop();else begin();return muted}
 };

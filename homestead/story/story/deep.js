@@ -10,20 +10,109 @@ const A=HS.art,f=A.f,rng=A.rng;
 const been=(s,k)=>(s.been||[]).includes(k);
 const learned=(s,p)=>been(s,p+'l1');
 
-/* ================= art: two simple small-world compositions from the shared kit ================= */
+/* ================= art: three small worlds, luminous and a little strange =================
+ Painted from the shared kit and the dream kit. Every world has at least three slow moving layers grown from what is
+ really there (water climbing a hall, grains falling at their own speeds, pores breathing), a pool of light whose colour
+ drifts (the same shape in three hues crossfading, opacity only), and on the BECOME paths the pattern underneath shows:
+ rings in rings, a turning seed head, threads of light. Counts are halved on narrow screens. Kit classes only, so reduced
+ motion and a hidden page stop everything. */
+const C={ember:'#ff9a3c',saffron:'#ffc15a',rose:'#e0526b',plum:'#5a2a6e',verd:'#2fa58a',lichen:'#bcd04a',aspen:'#f2c33a',glacier:'#8fd3ff',ultra:'#2b3aa8',teal:'#3fe0c5',violet:'#b48cff'};
+const cap=n=>{let k=1;try{k=innerWidth<500?.55:1}catch(e){}return Math.max(1,Math.round(n*k))};
+const rg=(id,c,o0=.9)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${o0}"/><stop offset=".35" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+/* one pool of light whose hue drifts: the same shape in each colour, crossfading slowly */
+const hue=(id,x,y,rx,ry,cols,op=.35,dur=36)=>`<g opacity="${op}">`+cols.map((c,i)=>rg(id+i,c)+`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id+i})" class="mpulse" style="animation-duration:${dur}s;animation-delay:-${f(i*dur/cols.length)}s"/>`).join('')+'</g>';
+/* a bead of light running along a path (the kit's dflow moves the dash) */
+const flow=(d,col,w,op,dur,delay,len=170)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${1700-len}" opacity="${op}" class="dflow" style="animation-duration:${f(dur)}s;animation-delay:-${f(delay)}s"/>`;
+/* small sharp points of light that come and go */
+const glints=(seed,x0,x1,y0,y1,n,cols,r0=1.4)=>{const r=rng(seed);let o='';n=cap(n);for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),c=cols[i%cols.length],R=f(r0+r()*r0);
+  o+=`<g class="mpulse" style="animation-delay:-${f(r()*9)}s;animation-duration:${f(5+r()*7)}s"><circle cx="${x}" cy="${y}" r="${f(R*5)}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${R}" fill="#fffaf0"/></g>`}return o};
+/* light falling from above: soft beams from one point, breathing */
+const beams=(id,x,y,n,len,spread,dir,col,op=.5,seed=1)=>{const r=rng(seed);let o=`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${len}"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset=".6" stop-color="${col}" stop-opacity=".14"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient><g opacity="${op}">`;
+  for(let i=0;i<n;i++){const a=(dir+(n>1?i/(n-1)-.5:0)*spread+(r()-.5)*5)*Math.PI/180,w=.03+r()*.04;
+   o+=`<path d="M${x} ${y}L${f(x+Math.cos(a-w)*len)} ${f(y+Math.sin(a-w)*len)}L${f(x+Math.cos(a+w)*len)} ${f(y+Math.sin(a+w)*len)}Z" fill="url(#${id})" class="ray" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(9+r()*8)}s"/>`}
+  return o+'</g>'};
+/* things that fall, each at its own speed (the kit's snow fall, from the top of the frame) */
+const fall=(seed,n,x0,x1,dur,shape)=>{const r=rng(seed);let o='';n=cap(n);for(let i=0;i<n;i++){const x=x0+r()*(x1-x0),y=r()*100-40;
+  o+=`<g class="snow" style="animation-delay:-${f(r()*dur)}s;animation-duration:${f(dur*(.8+r()*.4))}s">${shape(x,y,r,i)}</g>`}return o};
+
 const ART={
- /* the long water-halls of a log, seen from inside the grain; rings drift past; water leaves as beads */
- deep_mgrain:(s,n)=>{const d=n.d||0,r=rng(911);let o=A.mdefs(['#6a4428','#2e1c12','#0c0806'],'#ffd49a')+A.mbase([[800,420,660,.35],[260,760,300,.25],[1340,200,280,.22]]);
-  for(let i=0;i<15;i++){const x=40+i*110+(r()-.5)*20,w=56+r()*26;o+=`<rect x="${f(x)}" y="-40" width="${f(w)}" height="980" rx="${f(w/2)}" fill="#3a2214" fill-opacity=".55" stroke="#d8a468" stroke-opacity="${f(.18+r()*.2)}" stroke-width="2"/>`}
-  for(let i=0;i<7;i++){const y=60+i*130;o+=`<path class="mdr" style="animation-duration:${f(14+i*2)}s" d="M0 ${y}Q400 ${y-26} 800 ${y}T1600 ${y}" stroke="#f0c890" stroke-width="${i%2?1.5:3}" fill="none" opacity="${i%2?.25:.4}"/>`}
-  o+=A.bubs(912,d==1?30:18,[60,80,1540,880],5,16,'#ffe6c0');
-  if(d==2)o+=A.hyph(913,9,[100,620,1500,880],'#e8c080',2);
+ /* the long water-halls of a log, seen from inside the grain: water climbs them as light, rings seam the years,
+    and down at the roots the threads between trees carry their slow gold messages */
+ deep_mgrain:(s,n)=>{const d=n.d||0,k=n.k||'',r=rng(911),become=/grb/.test(k);
+  let o=A.mdefs(['#83502a','#33190e','#0a0504'],'#ffcf7a')+A.mbase([[800,420,660,.38],[260,760,300,.28],[1340,200,280,.25]]);
+  /* the years, seen end-on: rings in rings, pale quick spring and dark close summer, breathing */
+  o+=`<g opacity="${become?.55:.22}"><g class="mbreathe" style="animation-duration:11s">`;for(let i=0;i<9;i++)o+=`<circle cx="800" cy="450" r="${60+i*62}" fill="none" stroke="${i%2?'#3a1e0e':'#f4cf8a'}" stroke-width="${i%2?22:9}" opacity="${i%2?.5:.35}"/>`;o+='</g></g>';
+  o+=hue('dgh',800,450,760,420,[C.saffron,C.rose,C.lichen],.42,34);
+  const xs=[];
+  for(let i=0;i<15;i++){const x=40+i*110+(r()-.5)*20,w=56+r()*26;xs.push(x+w/2);o+=`<rect x="${f(x)}" y="-40" width="${f(w)}" height="980" rx="${f(w/2)}" fill="#3a1d0f" fill-opacity=".58" stroke="#f0b870" stroke-opacity="${f(.2+r()*.22)}" stroke-width="2"/><rect x="${f(x+w*.18)}" y="-40" width="${f(w*.16)}" height="980" fill="#ffe2a8" opacity=".07"/>`}
+  /* water climbing the halls, as light: green where it still remembers leaves, gold where it remembers sun */
+  const fc=[C.lichen,C.saffron,C.teal,C.aspen];for(let i=0;i<cap(9);i++){const x=xs[(i*5+2)%xs.length];o+=flow(`M${f(x)} 960V-60`,fc[i%4],i%3?3:5,.55,9+i*1.7,i*2.3,120)}
+  for(let i=0;i<7;i++){const y=60+i*130;o+=`<path class="mdr" style="animation-duration:${f(14+i*2)}s" d="M0 ${y}Q400 ${y-26} 800 ${y}T1600 ${y}" stroke="${i%2?'#f0c890':'#ffe0a0'}" stroke-width="${i%2?1.5:3}" fill="none" opacity="${i%2?.25:.42}"/>`}
+  o+=A.bubs(912,cap(d==1?28:18),[60,80,1540,880],5,16,'#fff0d0');
+  o+=glints(914,40,1560,40,860,14,[C.saffron,C.lichen,C.rose]);
+  if(d==2){
+   /* down at the roots: roots meeting roots, and threads of light passing from one to the next */
+   o+=A.hyph(913,9,[100,620,1500,880],'#f0c070',2);
+   [[260,2],[800,3],[1340,4]].forEach(([x,sd])=>{o+=A.fractal(915+sd,x,560,110,90,6,C.saffron,2.6,.42,34)});
+   o+=A.lightLines(916,4,700,880,[C.saffron,C.teal,C.lichen,C.aspen],.5,2.4);
+   /* a child's drawing, remembered: white trees with eyes, one long line joining their feet */
+   o+='<g opacity=".3">';[220,520,800,1080,1380].forEach((x,i)=>{o+=`<path d="M${x-14} 470V150Q${x} 128 ${x+14} 150V470" fill="#f4efe4"/><path d="M${x-9} ${330+i*9}q9 -7 18 0q-9 7 -18 0Z" fill="#1a120c"/><g class="mpulse" style="animation-duration:${13+i*3}s;animation-delay:-${i*2.6}s"><path d="M${x-8} ${222+i*18}q8 -6 16 0q-8 6 -16 0Z" fill="#1a120c"/><circle cx="${x}" cy="${222+i*18}" r="1.6" fill="#ffe0a0"/></g>`});
+   o+=`<path d="M180 478Q500 500 800 476T1420 480" stroke="#8a5a2a" stroke-width="7" fill="none" stroke-linecap="round"/></g>`+flow('M180 478Q500 500 800 476T1420 480',C.saffron,4,.8,12,0,220)}
   return o+A.mlens},
- /* a jar of shaken earth: grains of every size, falling at their own speeds */
- deep_mjar:(s,n)=>{const d=n.d||0;let o=A.mdefs(['#6a5440','#33281e','#0e0b08'],'#f2dcb0')+A.mbase([[800,380,700,.32],[1200,700,300,.2]]);
-  if(d>=1)o+=`<rect x="0" y="770" width="1600" height="130" fill="#8a7458" opacity=".55"/><rect x="0" y="720" width="1600" height="56" fill="#6a5846" opacity=".55"/><rect x="0" y="692" width="1600" height="30" fill="#4a3a30" opacity=".7"/>`;
-  o+=A.cells(921,d>=1?10:22,[80,60,1520,d>=1?660:840],10,26,'#e8d0a8',{nuc:0,cls:'mdr'});
-  o+=A.bubs(922,d==2?16:34,[40,40,1560,d>=1?650:860],2,7,'#f4e4c4','mdr');
+
+ /* a jar of shaken earth: sand dropping like hail, silt like snow, the clay a cloud that won't decide;
+    light from the sill comes down through it, and every grain is a small coloured stone */
+ deep_mjar:(s,n)=>{const d=n.d||0,k=n.k||'',become=/jrb/.test(k);
+  let o=A.mdefs(['#8a6640','#3c2a1a','#0e0b08'],'#ffd9a0')+A.mbase([[800,380,700,.34],[1200,700,300,.22]]);
+  o+=beams('djb',980,-120,6,1100,46,100,'#fff0c8',d>=1?.75:.55,924);
+  /* the clay cloud, glowing in earth colours that drift: ochre, rosehip, plum */
+  o+=hue('djh',800,d>=1?560:420,820,d>=1?220:380,['#d8954a',C.rose,'#8a4ab0'],d>=1?.3:.42,28);
+  if(d>=1){
+   const L=[[770,130,'#c8a878','#e8d2a8'],[720,56,'#7a6650','#a89276'],[692,30,'#4a3428','#6a4a3a']];
+   L.forEach(([y,h,c0,c1],i)=>{o+=`<linearGradient id="djl${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c0}"/></linearGradient><rect x="0" y="${y}" width="1600" height="${h}" fill="url(#djl${i})" opacity="${i==2?.8:.65}"/>`});
+   /* the clay skin catches the light like oil on a puddle */
+   o+=`<g opacity=".55"><path class="mpulse" style="animation-duration:14s" d="M0 692Q400 686 800 692T1600 690" stroke="${C.teal}" stroke-width="3" fill="none"/><path class="mpulse" style="animation-duration:14s;animation-delay:-7s" d="M0 694Q400 700 800 694T1600 694" stroke="${C.rose}" stroke-width="3" fill="none"/></g>`;
+   o+=glints(925,20,1580,780,890,12,['#fff4dc',C.saffron,'#ffd0e0']);
+   if(d==2||become)o+=A.breathe(800,700,180,C.saffron,3,.35)}
+  /* falling: sand fast and faceted (quartz, feldspar, mica, a dark green), silt slow, clay slowest of all */
+  const gem=['#f4efe4','#f0b8a0','#f2c33a','#4a8a6a','#e8d8c0'];
+  o+=fall(926,d>=1?4:12,60,1540,d>=1?10:7,(x,y,r,i)=>{const R=9+r()*14,c=gem[i%gem.length];return `<path d="M${f(x)} ${f(y-R)}L${f(x+R*.8)} ${f(y-R*.1)}L${f(x+R*.3)} ${f(y+R*.9)}L${f(x-R*.7)} ${f(y+R*.4)}Z" fill="${c}" opacity=".85"/><path d="M${f(x)} ${f(y-R)}L${f(x+R*.3)} ${f(y+R*.9)}" stroke="#fff" stroke-width="1.2" opacity=".55"/>`});
+  o+=fall(927,d>=1?6:16,40,1560,d>=1?30:22,(x,y,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(1.6+r()*2.2)}" fill="#f4e2c0" opacity=".75"/>`);
+  o+=fall(928,d==2?4:10,40,1560,60,(x,y,r)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(9+r()*10)}" fill="#e0a070" opacity=".12"/>`);
+  o+=A.cells(921,d>=1?8:18,[80,60,1520,d>=1?660:840],10,26,'#f0d8b0',{nuc:0,cls:'mdr'});
+  o+=A.bubs(922,cap(d==2?12:22),[40,40,1560,d>=1?650:860],2,7,'#fff0d4','mdr');
+  if(become)o+=A.phyllo(800,d==2?460:420,300,cap(150),[C.saffron,'#f4efe4',C.rose],.16);
+  return o+A.mlens},
+
+ /* inside the egg (lifted from the hen house's lantern view, then deepened): a curved sky of shell full of breathing
+    doors, the clear in its bands, two twisted cords, and the gold hung in the middle like a slow sun */
+ deep_vegg:(s,n)=>{const k=n.k||'',r=rng(931),wall=/egl/.test(k),seed=/egb2/.test(k),become=/egb/.test(k);
+  let o=A.mdefs(['#7e5a2e','#33221a','#0e0a0c'],'#ffe2a0')+A.mbase([[800,450,700,.42],[300,450,260,.35]]);
+  /* the shell, from inside: pearl light along its curve, drifting through pearl colours */
+  o+=`<ellipse cx="800" cy="450" rx="700" ry="520" fill="#f6eee0" opacity=".07"/>`+hue('deh',800,450,720,540,[C.glacier,'#ffd0e8',C.lichen],.28,40);
+  o+=`<ellipse cx="800" cy="450" rx="660" ry="490" fill="none" stroke="#fff4e0" stroke-width="3" opacity=".38"/><ellipse cx="800" cy="450" rx="600" ry="440" fill="none" stroke="#fff4e0" stroke-width="1.5" opacity=".2"/>`;
+  /* the doors: pores in the shell, breathing; on the wall path there are more of them, and the air comes through */
+  const np=cap(wall?44:26);for(let i=0;i<np;i++){const a=i/np*6.283+r()*.08,x=800+Math.cos(a)*660,y=450+Math.sin(a)*490;
+   o+=`<g class="mpulse" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(4.6+r()*2)}s"><circle cx="${f(x)}" cy="${f(y)}" r="${wall?9:6}" fill="${i%3?C.saffron:C.glacier}" opacity=".35"/><circle cx="${f(x)}" cy="${f(y)}" r="1.8" fill="#fffaf0"/></g>`;
+   if(wall&&i%4==0)o+=flow(`M${f(x)} ${f(y)}L${f(800+Math.cos(a)*540)} ${f(450+Math.sin(a)*400)}`,'#fff6e0',2,.6,6+r()*4,r()*8,26)}
+  /* the bloom: the coat over all the doors, thin as a breath on glass */
+  if(wall)o+=`<g opacity=".5"><ellipse cx="800" cy="450" rx="672" ry="500" fill="none" stroke="${C.teal}" stroke-width="6" class="mpulse" style="animation-duration:9s"/><ellipse cx="800" cy="450" rx="676" ry="504" fill="none" stroke="${C.rose}" stroke-width="4" class="mpulse" style="animation-duration:9s;animation-delay:-4.5s"/></g>`;
+  /* the held breath at the blunt end */
+  o+=`<ellipse cx="230" cy="450" rx="110" ry="300" fill="${C.glacier}" opacity=".14"/><path d="M300 170Q200 450 300 730" stroke="#e8f0ff" stroke-width="2" fill="none" opacity=".45"/>`+A.shimmer(932,170,300,220,680,cap(8),'#e8f4ff');
+  /* the clear, in bands, bending the light */
+  o+=A.lightLines(933,3,180,720,[C.glacier,C.teal,'#fff0d0'],.3,1.6);
+  /* two twisted cords, light winding along them */
+  const cord=(x0,x1)=>{let a='',b='';for(let j=0;j<=12;j++){const t=j/12,x=x0+(x1-x0)*t,w=Math.sin(t*Math.PI*4)*9;a+=`${j?'L':'M'}${f(x)} ${f(450+w)}`;b+=`${j?'L':'M'}${f(x)} ${f(450-w)}`}return [a,b]};
+  [cord(320,612),cord(988,1280)].forEach(([a,b],i)=>{o+=`<path d="${a}" stroke="#f8f0d8" stroke-width="4" fill="none" opacity=".45"/><path d="${b}" stroke="#f8f0d8" stroke-width="3" fill="none" opacity=".35"/>`+flow(a,C.saffron,3,.8,7+i*2,i*3,90)});
+  /* the gold: yolk in its rings (light and dark yolk, a day and a night each), a sheen that drifts rosehip to saffron */
+  o+=A.glowAt(800,450,380,.62)+`<g transform="translate(800 450)"><g class="mbreathe" style="animation-duration:${become?6:8}s">${rg('dey','#ffb040',1)}<circle r="190" fill="#f29a2c" opacity=".9"/><circle r="190" fill="url(#mcell)"/>`;
+  for(let i=0;i<6;i++)o+=`<circle r="${170-i*26}" fill="none" stroke="${i%2?'#ffe08a':'#e07a24'}" stroke-width="${i%2?2:5}" opacity="${i%2?.55:.35}"/>`;
+  o+=`<g opacity=".24"><circle r="190" fill="${C.rose}" class="mpulse" style="animation-duration:22s"/></g><circle r="120" fill="url(#dey)" class="mpulse" style="animation-duration:22s;animation-delay:-11s"/>`;
+  /* the pale spot, small as a seed */
+  o+=`<g transform="translate(-40 -120)"><circle r="18" fill="#fff8e8" opacity=".92"/><circle r="10" fill="none" stroke="#f2c070" stroke-width="2" opacity=".7"/><circle r="3" fill="#ffe0a0"/></g><ellipse cx="-70" cy="-60" rx="50" ry="20" fill="#fff" opacity=".22"/></g></g>`;
+  if(seed)o+=A.breathe(760,330,46,'#fff4d8',3,.6)+A.phyllo(760,330,110,cap(90),['#fff4d8',C.saffron,C.rose],.35);
+  o+=A.bubs(934,cap(14),[300,200,1300,900],4,14,'#fff8e8','mbob')+A.motes(935,200,1400,100,800,cap(14),'#fff4d8');
+  if(become)o+=A.ring(12,330,`<circle r="5" fill="#fff0c8" opacity=".75"/>`)+A.ring(18,400,`<circle r="3" fill="${C.glacier}" opacity=".7"/>`,'mspinr');
   return o+A.mlens}
 };
 
@@ -38,6 +127,14 @@ const HOTS={
   {id:'grain',label:'A falling grain',at:[620,300,80,80],t:"A grain of sand, sharp and glinting, falling past you at its own speed. It knows exactly how heavy it is.",snd:'chime'},
   {id:'cloud',label:'The fine cloud',at:[1100,240,200,110],t:"Clay, too fine to see as grains. It hangs and hangs. Patience, made of earth."},
   {id:'floor',label:'The floor',when:(s,n)=>n.d>=1,at:[800,800,500,80],t:"Sand, then silt, then a dark smooth skin of clay. Three answers, laid one on another, in the order they arrived."}
+ ],
+ /* the egg journey's own painting: the hen house's three touches, kept word for word, and two more */
+ deep_vegg:[
+  {id:'yolk',label:'The yolk',at:[800,450,190,190],t:"Gold, hung in clear water, held by two twisted cords so it never touches the walls. Everything it needs is already here.",snd:'chime'},
+  {id:'air',label:'The pocket of air',at:[230,450,100,260],t:"A small held breath at the blunt end. Saved for someone who isn't here yet, for their very first breath.",snd:'bub'},
+  {id:'shell',label:'The shell',at:[800,100,400,60],t:"From inside, the shell glows like a sky lit by a sun you can't see. Thin enough to let air through. Strong enough to sit on.",snd:'chime'},
+  {id:'doors',label:'The doors',at:[1400,450,70,240],t:"Pores finer than any needle, a whole ring of them, each one letting in a little light. Breathing in. Breathing out."},
+  {id:'cord',label:'The twisted cord',at:[1130,450,140,40],t:"A cord twisted like rope, from the gold to the end of the egg. Turn the egg and the gold turns back, slowly, the right way up.",snd:'bub'}
  ]
 };
 
@@ -67,7 +164,16 @@ const N={
  deep_jrone:{art:'deep_mjar',hid:1,bed:'msoil',d:1,t:s=>["You rise up through water gone clear as glass, and the glass is a jar on a sill, and you are crouched by a house wall with your nose nearly touching it.",learned(s,'deep_jr')?"Sand at the bottom, a band of silt, a dark skin of clay on top. The ground under this house, answering a question somebody asked it.":"Three bands, settled, still. For a moment your own chest feels like that: the heavy things low, the water clear above them.","You lay your palm on the wall. The same earth. Shaken once, trodden, laid a course at a time and left to dry. It holds."],c:[["Go on","@from"]]}
 };
 
-const MICRO=['deep_mgrain','deep_mjar'];
+/* ---- art metadata (kept apart from the node lines, which the writers own) ----
+ The egg journey gets its own deepened painting; the hen house's sound bed comes along with it.
+ Dream levels: entries luminous (2), BECOME paths visionary (3), LEARN paths with a card calmer (1), rising back (1). */
+['deep_egl1','deep_egl2','deep_egb1','deep_egb2','deep_egone'].forEach(k=>{const v=N[k];if(v&&v.art=='animals_vegg'){v.art='deep_vegg';if(!v.bed)v.bed='animals_vegg'}});
+const DREAM_AT={deep_egl1:2,deep_egl2:1,deep_egb1:3,deep_egb2:3,deep_egone:1,
+ deep_gr0:2,deep_grl1:1,deep_grl2:2,deep_grb1:3,deep_grb2:3,deep_grone:1,
+ deep_jr0:2,deep_jrl1:2,deep_jrl2:1,deep_jrb1:3,deep_jrb2:3,deep_jrone:1};
+for(const[k,v]of Object.entries(DREAM_AT))if(N[k]&&N[k].dream==null)N[k].dream=v;
+
+const MICRO=['deep_mgrain','deep_mjar','deep_vegg'];
 HS.register({id:'deep',nodes:N,art:ART,hotspots:HOTS,micro:MICRO,
  quiet:Object.keys(N),
  skilled:['deep_egl2','deep_grl2','deep_jrl2'],

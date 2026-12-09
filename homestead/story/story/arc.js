@@ -468,6 +468,210 @@ const LIVE={
  arc_card:()=>`<g class="drift" style="animation-duration:90s">${A.stars(70,530,900,.55)}</g>`+A.meteor(1180,150,6,23)
 };
 
+/* ================= immersion: deeper colour and layered moving light =================
+ Art only. Every scene carries at least three slow moving layers over the painting. When a moment runs deep
+ (A.DL, the dream level) the nature in it turns luminous: roots pass light, frost draws itself, the colours
+ on the wall breathe, the small worlds arrange in rings. Transform and opacity only, capped, still under reduced motion. */
+const EMB='#ff9a3c',SAF='#ffc15a',ROSE='#e0526b',PLUM='#5a2a6e',VERD='#2fa58a',LICH='#bcd04a',AGOLD='#f2c33a',GLAC='#8fd3ff',TEAL='#3fe0c5',ULTRA='#2b3aa8';
+const HUE=[EMB,ROSE,SAF];
+const DLv=()=>A.DL||0;
+/* living specks share one budget with the engine's dream layer (about 36 a scene) */
+const BIO=k=>Math.max(3,Math.min(k,36-[0,10,20,32][DLv()]));
+const gk=c=>'aim'+c.slice(1);
+const gdef=cs=>`<defs>${cs.map(c=>`<radialGradient id="${gk(c)}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset=".4" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const wash=(x,y,rx,ry,c,o)=>gdef([c])+`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${rx}" ry="${ry}" fill="url(#${gk(c)})" opacity="${o}"/>`;
+const hue=(x,y,rx,ry,o=.3,cs=HUE)=>gdef(cs)+cs.map((c,i)=>`<g opacity="${o}"><ellipse cx="${f(x)}" cy="${f(y)}" rx="${rx}" ry="${ry}" fill="url(#${gk(c)})" class="dbl" style="animation-delay:-${i*6}s;animation-duration:${13+i*4}s"/></g>`).join('');
+const flow=(d,c,w,o,dur,delay=0)=>`<g opacity="${o}" fill="none" stroke-linecap="round"><path d="${d}" stroke="${c}" stroke-width="${f(w*5)}" stroke-opacity=".12"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="150 1550" class="dflow" style="animation-duration:${dur}s;animation-delay:-${delay}s"/></g>`;
+const wg=(sd,y0,y1,n,col,h0,h1,w,dur)=>`<g class="wind" style="animation-duration:${dur}s;animation-delay:-${f(sd%7)}s">${A.grass(sd,y0,y1,n,col,h0,h1,w)}</g>`;
+/* far birds crossing slowly */
+const flock=(y,dur,col='#1a1418')=>`<g class="drift" style="animation-duration:${dur}s"><g class="abird" style="animation-duration:${dur*1.4}s"><path d="M-40 ${y}l10 6l10 -6M20 ${y+20}l8 5l8 -5M-70 ${y+30}l8 5l8 -5" stroke="${col}" stroke-width="2.5" fill="none"/></g></g>`;
+/* glints on snow: a few points that catch and let go of the light */
+const glints=(sd,n,x0,x1,y0,y1,col='#ffffff')=>{const r=rng(sd);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*(y1-y0))}" r="${f(1.2+r()*1.6)}" fill="${col}" class="tw" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(2.5+r()*4)}s"/>`;return o};
+const SEAC={spring:[SAF,ROSE,LICH],summer:[SAF,EMB,LICH],fall:[AGOLD,EMB,ROSE],winter:[GLAC,TEAL,'#b48cff'],pre:[GLAC,'#b48cff',TEAL]};
+const sc=s=>SEAC[SEA(s)];
+
+const MORE={
+ arc_dawn:(s,n)=>{const L=DLv(),p=pal(s,n),t=n.eve?0:Math.min(s.arc_t||0,3),sy=n.eve?640:n.pre?700:600-t*70;
+  return (n.pre?A.lightLines(7001,1+L,140,420,[GLAC,'#b48cff',TEAL],.18+L*.08,1.4)+A.motes(7002,0,1600,500,860,8,'#c8d0f0')
+     :hue(n.eve?1100:820,sy,320,170,.3)+A.clouds(p,820,sy,3)+flock(300,70))
+   +A.rips(7003,[[380,790,70],[520,800,50]],p.lite)
+   +wg(7004,840,900,60,'#0f120e',26,64,2,6)
+   +(n.eve?A.biolum(7005,BIO(6+L*3),200,1400,620,860,[SAF,'#9dff9a',ROSE],.8):'')},
+ arc_wall:(s,n)=>{const L=DLv(),full=n.full,ch=HS.chapterOf(s),lit=full?6:({arc_ch2:1,arc_ch3:3,arc_ch4:5,arc_ch5:6,arc_ch6:6})[ch]||1;
+  const cols=['#9fbf7f','#c4cf6f','#e0b85a','#d49a4c','#c0713c','#b9cbe0'];let b='';
+  for(let i=0;i<lit;i++)b+=A.bloom(f(302+i*193),370,f(110+L*20),cols[i],.16+L*.07);
+  return b+hue(1490,350,180,260,.24,[SAF,ROSE,AGOLD])
+   +A.lightLines(7011,full?4:1,180,580,cols.slice(0,lit+1),.14+L*.1,1.6)
+   +(full?A.breathe(780,370,260,SAF,3,.3):'')},
+ arc_orchard:(s,n)=>{const L=DLv();
+  return hue(900,520,300,180,.28,[SAF,ROSE,'#ffd8e8'])
+   +A.bloom(300,520,130,'#ff8ad8',.12+L*.06)+A.bloom(1320,500,140,'#ff8ad8',.12+L*.06)
+   +(L>=1?A.biolum(7021,BIO(8+L*3),100,1500,380,760,[SAF,LICH,'#ff8ad8'],.7):A.motes(7022,200,1400,420,760,8,SAF))
+   +wg(7023,820,900,60,'#151c12',26,64,2,6.6)
+   +(L>=2?A.kaleido(`<ellipse cx="300" cy="380" rx="7" ry="16" fill="#ffe0ee" opacity=".3"/>`,5,300,470):'')},
+ arc_mseed:(s,n)=>{const d=n.d||0;
+  return A.breathe(800,450,200,d==2?'#6ff7d8':SAF,3,.28+d*.06)
+   +A.biolum(7031,BIO(10+d*5),140,1460,120,820,[SAF,'#9dff9a',LICH],1)
+   +A.lightLines(7032,2+d,260,660,[SAF,AGOLD,'#9dff9a'],.24+d*.08,1.6)
+   +(d==2?A.mandala(800,450,330,10,['#9dff9a',SAF,'#6ff7d8'],7033,.3):'')},
+ arc_north:(s,n)=>{const L=DLv(),sea=n.coat==2||n.newc?'spring':SEA(s),p=SP[sea],w=sea=='winter',cs=SEAC[sea];
+  const sx=n.stag?(n.stag==2?1320:1280):0;
+  return hue(1100,560,360,170,.26,cs)+A.clouds(p,1100,560,3)
+   +(w?A.snow(7041,20,0,1600)+glints(7042,12,0,1600,640,880):A.motes(7043,0,1600,420,820,10,cs[0]))
+   +(sx?A.bloom(sx,560,f(90+L*30),GLAC,.16+L*.08)+(L>=2?A.breathe(sx,540,120,GLAC,3,.26):''):'')
+   +(n.newc?A.biolum(7044,BIO(10),900,1500,420,760,[SAF,'#ff8ad8',LICH],.8):'')
+   +(n.coat&&!n.newc?wash(1330,560,120,200,SAF,.12):'')},
+ arc_summer:(s,n)=>{const L=DLv(),p=n.eve?A.PAL.late:SP.summer;
+  return hue(n.eve?1000:800,n.eve?620:380,340,200,.26,n.eve?[ROSE,EMB,'#b48cff']:[SAF,EMB,LICH])
+   +(n.eve?A.biolum(7051,BIO(8+L*3),100,1500,600,860,[SAF,'#9dff9a',ROSE],.8):A.clouds(p,800,380,3)+flock(260,80))
+   +wg(7052,800,900,60,'#2a2a16',30,80,2,5.6)
+   +A.shimmer(7053,1120,1600,780,880,10,'#fff0c8')},
+ arc_grass:(s,n)=>{const L=DLv();
+  return hue(900,460,320,200,.28,[SAF,AGOLD,LICH])+A.clouds(SP.summer,900,520,3)
+   +(L>=1?A.biolum(7061,BIO(8+L*3),200,1400,520,860,[SAF,LICH,'#9dff9a'],.7):'')
+   +flow('M0 880C300 850 560 890 800 860S1300 870 1600 850',AGOLD,1.8,.14+L*.12,18)
+   +(n.deer==2?A.breathAt(1060,672):'')},
+ arc_mroots:(s,n)=>{const d=n.d||0;
+  return A.fractal(7071,800,-10,150,90,7,AGOLD,2.4,.3+d*.1,24)+A.fractal(7072,380,-10,110,94,6,VERD,1.8,.26+d*.08)+A.fractal(7073,1260,-10,120,86,6,TEAL,1.8,.26+d*.08)
+   +flow('M380 520C520 440 660 560 800 480S1120 420 1260 500',AGOLD,2.2,.4+d*.12,9)
+   +flow('M360 700C560 640 700 760 800 700S1100 640 1240 640',TEAL,1.8,.3+d*.1,12,4)
+   +A.biolum(7074,BIO(10+d*5),80,1520,120,860,[AGOLD,TEAL,'#9dff9a'],.9)
+   +(d==2?A.breathe(800,450,220,AGOLD,3,.3):'')},
+ arc_river:(s,n)=>{const L=DLv();
+  return hue(700,600,380,120,.26,[SAF,ROSE,GLAC])
+   +A.lightLines(7081,2+L,650,800,[GLAC,VERD,'#fff4dc'],.16+L*.1,1.4)
+   +A.mist(600,.08,7082,'#e8f0f4')
+   +A.motes(7083,200,1500,560,820,8,'#f0f8ff')
+   +(L>=2?A.breathe(800,720,160,GLAC,3,.24):'')},
+ arc_screen:(s,n)=>{const L=DLv();
+  return hue(600,300,300,200,.26,[SAF,EMB,LICH])+A.clouds(SP.summer,500,300,2)
+   +`<g class="sway" style="animation-duration:7.5s">${[0,1,2,3].map(i=>`<path d="M${1070+i*40} 300Q${1066+i*40} 320 ${1072+i*40} 338" stroke="#a8b870" stroke-width="2" fill="none" opacity=".5"/>`).join('')}</g>`
+   +A.ffly(7091,300,900,480,640,2)
+   +(L>=1?A.lightLines(7092,1,560,640,[SAF,LICH],.16,1.2):'')},
+ arc_storm:(s,n)=>{const st=n.st||0,p=st==2?A.PAL.late:null;
+  if(st==2)return hue(900,420,420,220,.22,[SAF,ROSE,GLAC])+A.motes(7101,0,1600,500,860,10,'#f4ecff')+A.shimmer(7102,0,1600,640,880,14,'#e8e2f0')+`<g class="drift" style="animation-duration:20s">${A.mist(500,.12,7103,'#e8e2f0')}</g>`;
+  return A.glow(1300,260,520,200,st==1?.16:.08,'flick')+wg(7104,620,900,90,'#2a3020',30,70,1.8,st==1?2.6:4.2)
+   +A.leaves(7105,st==1?10:4,0,1600,300,['#3a4a2a','#5a6a3a','#2a3420'])
+   +(st==1?A.rips(7106,[[620,840,40],[980,860,50],[1300,820,36]],'#c8c8dc'):A.mist(560,.1,7107,'#a89ab8'))},
+ arc_fall:(s,n)=>{const L=DLv(),p=n.eve?A.PAL.dusk:SP.fall;
+  return hue(n.eve?1100:900,n.eve?640:520,360,190,.3,[AGOLD,EMB,ROSE])+A.clouds(p,900,520,3)+flock(220,64,'#2a2030')
+   +wg(7111,820,900,60,'#1a1410',28,66,2,5.8)
+   +(n.eve&&L>=1?A.biolum(7112,BIO(6+L*3),200,1400,620,860,[AGOLD,ROSE,'#9dff9a'],.8):'')},
+ arc_apples:(s,n)=>{const L=DLv(),r=rng(7121);let ap='';
+  for(let i=0;i<7;i++){const x=800+(r()-.5)*560,y=760-(160+r()*300)*1.1;ap+=A.bloom(f(x),f(y),f(18+L*8),i%2?ROSE:AGOLD,.24+L*.1)}
+  return ap+hue(1100,500,320,180,.26,[AGOLD,EMB,ROSE])
+   +A.leaves(7122,8,300,1500,240,[AGOLD,EMB,ROSE])
+   +A.ffly(7123,900,1100,780,860,3)
+   +(L>=2?A.breathe(800,420,240,AGOLD,3,.26):'')},
+ arc_mapple:(s,n)=>{const d=n.d||0;
+  const seed=`<path d="M800 330Q822 380 800 420Q778 380 800 330Z" fill="#3a1a10" stroke="#ffb070" stroke-width="2" opacity=".55"/>`;
+  return A.kaleido(seed,5,800,450,false)+A.breathe(800,450,180,'#ffb070',3,.26+d*.06)
+   +A.biolum(7131,BIO(10+d*5),100,1500,100,820,[EMB,'#ff8ad8',SAF],1)
+   +A.lightLines(7132,2+d,200,700,[SAF,'#ff8ad8',EMB],.22+d*.08,1.6)
+   +(d==2?A.mandala(800,450,340,10,[EMB,'#ff8ad8',SAF,LICH],7133,.32):'')},
+ arc_kite:(s,n)=>{const L=DLv(),kf=n.kf||0;
+  return hue(600,420,320,200,.26,[AGOLD,SAF,ROSE])+A.clouds(SP.fall,700,520,4)
+   +wg(7141,800,900,50,'#1a1410',30,70,2,3.6)
+   +(kf==2?A.bloom(1300,140,40,SAF,.4)+(L>=2?A.lightLines(7142,2,120,420,[SAF,'#ff8ad8',GLAC],.3,1.4):''):kf==1?A.bloom(1100,250,60,ROSE,.22):'')
+   +flock(240,58,'#2a2030')},
+ arc_wood:(s,n)=>{const L=DLv();
+  return hue(600,560,340,180,.28,[AGOLD,EMB,ROSE])
+   +A.leaves(7151,8,300,1600,220,[AGOLD,EMB,'#d8a040'])
+   +A.motes(7152,900,1100,560,760,6,'#f0c890')
+   +(L>=1?A.breathe(1000,730,70,AGOLD,3,.2+L*.06)+A.lightLines(7153,1,560,640,[AGOLD,EMB],.18,1.2):'')},
+ arc_winter:(s,n)=>{const L=DLv();
+  return hue(110+104*1.05,360+130*1.05,180,130,.3)
+   +glints(7161,16,0,1600,580,880)
+   +A.mist(560,.1,7162,n.eve?'#8a90c8':'#e8ecf8')
+   +(n.eve?A.biolum(7163,BIO(6+L*3),0,1600,140,480,[GLAC,TEAL,'#b48cff'],.6):flock(240,90,'#3a4058'))},
+ arc_window:(s,n)=>{const L=DLv();
+  /* frost drawn on the glass from the corners, holding still once drawn, breathing faintly */
+  return A.fractal(7171,644,576,60,-50,5,GLAC,1.4,.28+L*.08,32)+A.fractal(7172,1176,576,60,-130,5,GLAC,1.4,.28+L*.08,32)+A.fractal(7173,644,124,50,40,4,'#e8f4ff',1.2,.22,30)
+   +hue(250,540,260,180,.3)
+   +A.motes(7174,100,500,360,700,8,'#ffd8a0')
+   +(L>=2?A.breathe(800,640,140,SAF,3,.22):'')},
+ arc_msnow:(s,n)=>{const d=n.d||0;
+  return (d>=1?A.kaleido(A.fractal(7181,800,450,90,-90,5,GLAC,1.6,.5,34),6,800,450,false):'')
+   +A.biolum(7182,BIO(10+d*5),60,1540,60,860,[GLAC,TEAL,'#b48cff'],1)
+   +A.lightLines(7183,2+d,160,760,[TEAL,GLAC,'#b48cff'],.2+d*.08,1.4)
+   +A.breathe(800,450,260,TEAL,3,.2+d*.06)},
+ arc_table:(s,n)=>{const L=DLv();
+  return hue(800,300,420,260,.28)
+   +A.steam(420,604,3,26,7191)+A.steam(700,584,2,24,7192)+A.steam(980,604,3,26,7193)
+   +(n.four?A.bloom(1260,600,f(70+L*20),SAF,.22+L*.08):'')
+   +(s.arc_wrote&&n.k!='arc_write'?A.bloom(560,600,60,SAF,.26):'')
+   +(L>=2?A.lightLines(7194,2,520,640,[SAF,ROSE],.2,1.2):'')},
+ arc_bins:(s,n)=>{const L=DLv(),op=n.door==2;
+  return hue(600,190,220,200,.32)
+   +A.rips(7201,[[300,662,40]],'#c8bedc')
+   +(op?A.rays(1150,420,7,900,140,90,7202,.5)+A.breathe(1150,520,200,SAF,3,.34)+A.lightLines(7203,3,360,700,[SAF,AGOLD,'#ff8ad8'],.3,1.6)
+     :n.door?A.bloom(1150,560,120,GLAC,.12+L*.06):'')
+   +(n.coat&&!op?A.bloom(1000,420,140,TEAL,.08+L*.05)+A.biolum(7204,BIO(4+L*2),880,1120,300,620,[TEAL,GLAC],.7):'')},
+ arc_under:(s,n)=>{const L=DLv(),ms=[[500,780],[650,820],[950,820],[1100,780]];let h='';
+  if(n.hol)ms.forEach(([x,y],i)=>h+=A.bloom(x,y-2,f(50+L*12),[SAF,GLAC,'#9dff9a','#b48cff'][i],.3+(n.hol==2?.15:0)));
+  return h+hue(800,420,520,320,.22)
+   +flow('M0 60C300 120 520 30 800 90S1300 40 1600 110',AGOLD,2,.24+L*.1,16)+flow('M0 150C340 110 600 200 900 140S1340 180 1600 130',VERD,1.5,.18+L*.08,21,8)
+   +(n.hol==2?A.breathe(800,850,90,SAF,3,.4):A.motes(7211,300,1300,600,860,8,'#fff0c8'))},
+ arc_mvoid:(s,n)=>{const d=n.d||0;
+  return A.biolum(7221,BIO(10+d*6),100,1500,80,820,['#b48cff',GLAC,SAF],.9)
+   +A.breathe(800,450,240,d==2?SAF:'#b48cff',3,.26+d*.08)
+   +A.lightLines(7222,1+d,200,700,[SAF,GLAC,'#b48cff'],.18+d*.08,1.3)
+   +(d==2?A.mandala(800,450,300,12,[SAF,'#ff8ad8',GLAC,'#9dff9a'],7223,.34):'')},
+ arc_road:(s,n)=>{const L=DLv();
+  return hue(800,620,360,120,.2,[ULTRA,'#b48cff',GLAC])
+   +A.biolum(7231,BIO(5+L*3),640,960,620,880,[GLAC,TEAL,SAF],.7)
+   +A.mist(600,.12,7232,'#9aa0d0')
+   +A.meteor(1180,120,7,24)
+   +(L>=2?A.lightLines(7233,2,600,820,[SAF,GLAC],.22,1.3):'')},
+ arc_card:(s,n)=>{const L=DLv();
+  return A.bloom(800,420,f(150+L*30),SAF,.18+L*.05)
+   +A.breathe(800,420,160,'#b48cff',3,.18+L*.05)
+   +A.biolum(7241,BIO(6+L*3),200,1400,500,860,[GLAC,'#b48cff',SAF],.7)}
+};
+Object.keys(MORE).forEach(k=>{const b=LIVE[k],m=MORE[k];LIVE[k]=(s,n)=>(b?b(s,n):LDEF)+m(s,n)});
+
+/* still colour laid into the painting: warmer bands at the horizon, deeper shadow, seasons in full colour */
+const PAINT={
+ arc_dawn:(s,n)=>n.pre?wash(800,640,900,120,ULTRA,.24):wash(820,560,900,120,ROSE,.22)+wash(430,790,300,62,SAF,.14)+wash(1300,820,400,120,PLUM,.22),
+ arc_wall:(s,n)=>wash(1490,350,160,240,SAF,.18)+wash(800,800,900,120,PLUM,.2),
+ arc_orchard:(s,n)=>wash(900,520,900,120,ROSE,.2)+wash(800,820,900,100,VERD,.14),
+ arc_north:(s,n)=>{const sea=n.coat==2||n.newc?'spring':SEA(s);return wash(1100,560,900,110,SEAC[sea][1],.18)+wash(300,800,500,140,sea=='winter'?ULTRA:PLUM,.16)},
+ arc_summer:(s,n)=>wash(800,520,900,100,n.eve?ROSE:SAF,.2)+wash(1300,820,420,90,VERD,.16),
+ arc_grass:(s,n)=>wash(900,560,900,120,SAF,.18)+wash(800,880,900,90,LICH,.1),
+ arc_river:(s,n)=>wash(800,720,900,100,VERD,.2)+wash(700,500,600,90,ROSE,.14),
+ arc_screen:(s,n)=>wash(500,380,600,160,SAF,.14),
+ arc_storm:(s,n)=>(n.st||0)==2?wash(900,480,900,140,ROSE,.16):wash(800,260,900,200,PLUM,.24),
+ arc_fall:(s,n)=>wash(900,540,900,120,EMB,.2)+wash(260,480,320,200,AGOLD,.14),
+ arc_apples:(s,n)=>wash(1100,520,800,140,EMB,.18)+wash(800,880,900,80,PLUM,.18),
+ arc_kite:(s,n)=>wash(600,460,800,160,AGOLD,.16),
+ arc_wood:(s,n)=>wash(600,580,800,140,EMB,.18)+wash(1300,820,400,100,PLUM,.2),
+ arc_winter:(s,n)=>wash(900,560,900,120,n.eve?ULTRA:GLAC,n.eve?.26:.16)+wash(219,496,220,150,EMB,.16),
+ arc_window:(s,n)=>wash(910,350,300,240,GLAC,.16)+wash(250,560,300,200,EMB,.16),
+ arc_table:(s,n)=>wash(800,640,700,120,EMB,.14)+wash(100,300,260,400,PLUM,.2)+wash(1500,300,260,400,PLUM,.2),
+ arc_bins:(s,n)=>wash(1150,560,260,300,n.door==2?SAF:PLUM,n.door==2?.3:.2),
+ arc_under:(s,n)=>wash(800,760,600,130,EMB,.16)+wash(800,120,900,140,PLUM,.18),
+ arc_road:(s,n)=>wash(800,560,900,140,ULTRA,.2),
+ arc_card:(s,n)=>wash(800,760,900,120,ULTRA,.22)
+};
+Object.keys(PAINT).forEach(k=>{const b=ART[k],m=PAINT[k];ART[k]=(s,n)=>b(s,n)+m(s,n)});
+
+/* how deep each moment runs (art metadata only). The storm and the taking stay at 0; thresholds and the last pages go deepest */
+const DEPTH={
+ arc_wake:1,arc_wlisten:2,arc_eve2:2,arc_pencil:1,
+ arc_orch:1,arc_plantwatch:1,arc_seed:1,arc_bloom:2,arc_seedup:1,
+ arc_north:1,arc_wave:2,arc_nwatch:2,arc_coatpage:1,arc_stagdraw:0,arc_stagstay:2,arc_stagsoft:2,
+ arc_sum:1,arc_grass:1,arc_feet:2,arc_ear:2,arc_deer:1,arc_tree:2,arc_grassup:1,
+ arc_rmid:1,arc_rlisten:2,arc_somebody:1,arc_th7:1,
+ arc_storm0:0,arc_storm1:0,arc_storm2:0,arc_storm3:0,arc_storm4:1,arc_eve3:2,
+ arc_fall:1,arc_pickwatch:1,arc_bite:2,arc_appleup:1,arc_kfly:1,arc_khold:1,arc_klet:2,arc_askwood:1,arc_readwood:1,
+ arc_n4:1,arc_n4draw:0,arc_n4take:0,arc_n4soft:2,arc_n4rel:2,arc_eve4:2,
+ arc_win:1,arc_window:1,arc_nothing:2,arc_winup:1,arc_four:2,arc_write:1,arc_wrote:2,
+ arc_n5:1,arc_n5rel:2,arc_bins:1,arc_binsit:2,arc_twice:2,arc_eve5:2,
+ arc_thaw:2,arc_under0:3,arc_under1:2,arc_walls:1,arc_outline:1,arc_sit0:1,arc_sit1:2,arc_sit2:2,arc_hollows:3,arc_risen:2,
+ arc_last:3,arc_cairn:1,arc_carry:2,arc_coat:3,arc_waveback:2,arc_fin:3,arc_off:1
+};
+[ch2,ch3,ch4,ch5,ch6,loop].forEach(o=>Object.keys(DEPTH).forEach(k=>{if(o[k])o[k].dream=DEPTH[k]}));
+
 /* ================= things you can touch ================= */
 const C2=s=>HS.chapterOf(s)=='arc_ch2',C6=s=>HS.chapterOf(s)=='arc_ch6';
 const HOTS={

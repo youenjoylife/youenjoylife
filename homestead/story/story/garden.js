@@ -217,10 +217,10 @@ const ART={
 
  garden_orchard:(s,n)=>{const p=A.PAL[A.pk(s)=='dusk'?'late':A.pk(s)];const r=A.rng(391);
   let o=A.defs(p)+A.skyL(p,700,560)+A.stars(160,393,420)+`<circle cx="1360" cy="150" r="30" fill="#efe8d6" opacity=".9"/><circle cx="1360" cy="150" r="130" fill="url(#cool)"/>`+A.ridge(395,440,120,p.far)+A.mist(470,.13,397)+A.ridge(399,520,50,p.mid)+A.land(p,580)+A.grass(401,580,900,800,p.grass,6,26,1.2);
-  o+=apple(280,770,.9,403,0,p)+apple(1230,750,.85,405,0,p);
+  o+=bark(apple(280,770,.9,403,0,p),8.2)+bark(apple(1230,750,.85,405,0,p),9.1);
   /* the drawing tied to a low branch of the near tree */
   o+=`<path d="M350 520v26" stroke="#c87a3a" stroke-width="1.5"/><g transform="translate(350 566) rotate(6)"><rect x="-22" y="-20" width="44" height="40" fill="#efe6d2" opacity=".8"/><path d="M-14 8h28M-12 -6v14M0 -8v16M12 -6v14" stroke="#4a4a52" stroke-width="1.5"/></g>`;
-  o+=apple(780,810,1.15,407,1,p);
+  o+=bark(apple(780,810,1.15,407,1,p),7);
   /* ladder leaning into the oldest tree */
   o+=`<g stroke="#5a4630" stroke-width="7" stroke-linecap="round"><path d="M850 820L922 470"/><path d="M904 826L968 480"/>${[...Array(7)].map((_,i)=>`<path d="M${f(858+i*10.5)} ${f(780-i*50)}L${f(910+i*9.5)} ${f(786-i*50)}"/>`).join('')}</g>`;
   /* waxwings working the top apples */
@@ -305,6 +305,106 @@ const LIVE={
  garden_orchard:s=>A.LDEF+`<circle cx="1360" cy="150" r="220" fill="url(#lc)" class="pulse slow"/>`+A.motes(485,200,1500,300,800,14,'#f0e0c0')+A.leaves(486,8,200,1500,260,['#d8903a','#c8702a','#e8b04a']),
  garden_crocks:(s,n)=>A.LDEF+A.glow(480,462,150,120,.5)+A.motes(487,40,900,120,760,16,'#c8bedc')
 };
+
+/* ================= immersion: deeper colour and layered moving light =================
+ Art only. Each scene gets at least three slow moving layers on top of the painting, and at deep moments
+ (A.DL, the dream level) the nature in it turns luminous: roots that pass light, bark that breathes,
+ a bloom that arranges itself in rings. Transform and opacity only; capped counts; all still under reduced motion. */
+const EMB='#ff9a3c',SAF='#ffc15a',ROSE='#e0526b',PLUM='#5a2a6e',VERD='#2fa58a',LICH='#bcd04a',AGOLD='#f2c33a',GLAC='#8fd3ff',TEAL='#3fe0c5',ULTRA='#2b3aa8';
+const HUE=[EMB,ROSE,SAF];
+const DLv=()=>A.DL||0;
+/* living specks share one budget with the engine's dream layer (about 36 a scene) */
+const BIO=k=>Math.max(3,Math.min(k,36-[0,10,20,32][DLv()]));
+const gk=c=>'gim'+c.slice(1);
+const gdef=cs=>`<defs>${cs.map(c=>`<radialGradient id="${gk(c)}"><stop offset="0" stop-color="${c}" stop-opacity=".85"/><stop offset=".4" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+/* a still pool of coloured light */
+const wash=(x,y,rx,ry,c,o)=>gdef([c])+`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${gk(c)})" opacity="${o}"/>`;
+/* a warm light whose hue drifts: three glows trading places, ember to rosehip to saffron */
+const hue=(x,y,rx,ry,o=.3,cs=HUE)=>gdef(cs)+cs.map((c,i)=>`<g opacity="${o}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${gk(c)})" class="dbl" style="animation-delay:-${i*6}s;animation-duration:${13+i*4}s"/></g>`).join('');
+/* light travelling along a path, like a message passed root to root */
+const flow=(d,c,w,o,dur,delay=0)=>`<g opacity="${o}" fill="none" stroke-linecap="round"><path d="${d}" stroke="${c}" stroke-width="${f(w*5)}" stroke-opacity=".12"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="150 1550" class="dflow" style="animation-duration:${dur}s;animation-delay:-${delay}s"/></g>`;
+/* a band of near grass leaning in the wind */
+const wg=(sd,y0,y1,n,col,h0,h1,w,dur)=>`<g class="wind" style="animation-duration:${dur}s;animation-delay:-${f(sd%7)}s">${A.grass(sd,y0,y1,n,col,h0,h1,w)}</g>`;
+/* bark that breathes, only when the scene runs deep */
+const bark=(m,dur=7.5)=>DLv()>=2?`<g class="brth" style="animation-duration:${dur}s">${m}</g>`:m;
+/* the four glyphs' colours, softened */
+const IRID=[GLAC,'#ff8ad8',LICH];
+
+const MORE={
+ garden_beds:(s,n)=>{const L=DLv(),nt=s.visits>=4;
+  return hue(1270,690,170,80,.34)
+   +flow('M140 700C380 690 560 740 760 700S1080 690 1160 740',nt?AGOLD:SAF,2,.18+L*.12,16)
+   +flow('M200 812C420 790 640 840 860 806S1120 780 1300 820',VERD,1.6,.14+L*.1,19,7)
+   +wg(5101,850,900,70,'#10140e',30,72,2,6.4)
+   +A.motes(5102,120,1100,420,820,10,nt?'#e8f0ff':'#ffe2a8')
+   +(L>=1?A.biolum(5103,BIO(6+L*2),150,1000,640,860,[SAF,LICH,VERD],.8):'')},
+ garden_shed:(s,n)=>{const L=DLv(),r=A.rng(5111);let j='';
+  for(let i=0;i<5;i++){const x=110+i*190+r()*40,y=300+r()*20;j+=A.bloom(f(x),f(y),f(34+r()*14),[SAF,LICH,ROSE,VERD,AGOLD][i],.22+L*.08)}
+  return hue(910,150,110,100,.4)+j
+   +A.lightLines(5112,1+L,150,560,[SAF,AGOLD,LICH],.16+L*.1,1.4)
+   +`<g class="tsw" style="animation-duration:11s"><path d="M1180 110C1150 180 1170 260 1140 330" stroke="#e8dcc8" stroke-width="1" fill="none" opacity=".22"/></g>`
+   +(L>=2?A.breathe(910,150,120,SAF,3,.3):'')},
+ garden_bays:(s,n)=>{const L=DLv();
+  return hue(805,650,230,110,.32,[EMB,ROSE,AGOLD])
+   +flow('M240 760C420 800 600 740 800 770S1160 800 1380 760',AGOLD,2,.2+L*.12,15)
+   +flow('M300 820C520 860 720 800 900 840S1220 860 1460 820',VERD,1.5,.14+L*.1,21,9)
+   +A.leaves(5121,7,1180,1600,240,[AGOLD,ROSE,'#d8702a'])
+   +(L>=1?A.biolum(5122,BIO(8+L*3),660,960,480,700,[EMB,SAF,ROSE],.9):A.sparks(5123,805,600,160,5,'#ffcf8a'))},
+ garden_orchard:(s,n)=>{const L=DLv(),r=A.rng(5131);let ap='';
+  for(let i=0;i<9;i++){const t=[[280,770,.9],[780,810,1.15],[1230,750,.85]][i%3],x=t[0]+(r()-.5)*380*t[2],y=t[1]-(250+r()*180)*t[2];ap+=A.bloom(f(x),f(y),f(22+L*8),i%2?ROSE:SAF,.42+L*.12)}
+  return ap
+   +flow('M280 772C420 860 640 860 780 812S1100 840 1230 752',L>=1?AGOLD:SAF,2.6,.3+L*.14,17)
+   +flow('M780 812C980 880 1300 880 1478 822',VERD,1.4,.12+L*.1,22,6)
+   +wash(1360,150,260,240,GLAC,.16)
+   +A.ffly(5132,300,1400,700,880,s.visits>=4?6:3)
+   +(L>=2?A.breathe(780,520,220,ROSE,3,.26):'')},
+ garden_crocks:(s,n)=>{const L=DLv(),dk=!!n.dark;
+  return hue(480,462,160,140,.36)
+   +A.motes(5141,606,674,660,770,7,'#fff2c8')
+   +A.rips(5142,[[880,790,40],[1110,808,34]],'#c8bedc')
+   +(dk?A.breathe(1385,560,150,L>=3?'#b48cff':TEAL,3,.22+L*.08)+A.biolum(5143,BIO(6+L*3),1260,1510,330,760,[TEAL,'#b48cff',GLAC],.8)
+     +(L>=3?A.fractal(5144,1385,770,90,-90,6,TEAL,1.8,.32,30):''):wash(1385,560,140,220,ULTRA,.12))},
+ /* small worlds: alien and luminous */
+ garden_mseed:(s,n)=>{const d=n.d||0;
+  return A.breathe(800,470,170,d==2?'#6ff7d8':SAF,3,.3+d*.06)
+   +A.biolum(5151,BIO(10+d*5),150,1450,120,820,[SAF,'#9dff9a','#6ff7d8'],1)
+   +(n.wet||d==2?A.lightLines(5152,2+d,220,700,[GLAC,'#6ff7d8',TEAL],.28+d*.08,1.8):A.lightLines(5153,2,260,680,[SAF,AGOLD],.22,1.4))
+   +(d==2?A.kaleido(`<path d="M800 300C760 360 770 430 800 470" stroke="#fff4d8" stroke-width="2" fill="none" opacity=".35"/>`,8,800,470):'')},
+ garden_mbloom:(s,n)=>{const d=n.d||0;
+  return A.biolum(5161,BIO(10+d*5),180,1420,120,800,[SAF,'#ff8ad8',LICH],1)
+   +A.breathe(800,450,190,'#ff8ad8',3,.24+d*.08)
+   +(d>=1?A.kaleido(`<ellipse cx="800" cy="230" rx="9" ry="22" fill="#ffe0f0" opacity=".14"/>`,d==2?16:8,800,450):'')
+   +(d==2?A.mandala(800,450,360,8,['#ff8ad8',SAF,LICH,'#b48cff'],5162,.34):A.lightLines(5163,2,200,700,[SAF,'#ff8ad8'],.2,1.4))},
+ garden_mvinegar:(s,n)=>{const d=n.d||0;
+  /* the oil-sheen of the raft, its colours sliding past each other */
+  const sheen=IRID.map((c,i)=>`<g opacity="${.16+d*.05}"><path d="M0 ${150+i*8}Q400 ${196+i*6} 800 ${172+i*5}T1600 ${146+i*6}" stroke="${c}" stroke-width="${10-i*2}" fill="none" class="dbl" style="animation-delay:-${i*5}s;animation-duration:${12+i*3}s"/></g>`).join('');
+  return sheen
+   +A.lightLines(5171,2+d,120,190,[AGOLD,'#fff4dc',SAF],.3+d*.1,1.6)
+   +A.biolum(5172,BIO(8+d*5),100,1500,260,860,[SAF,AGOLD,'#9dff9a'],.9)
+   +(d==2?A.kaleido(`<ellipse cx="800" cy="300" rx="40" ry="16" fill="none" stroke="#ffe0a0" stroke-width="1.6" opacity=".3"/>`,9,800,450):A.breathe(800,450,160,SAF,2,.22))}
+};
+Object.keys(MORE).forEach(k=>{const b=LIVE[k],m=MORE[k];LIVE[k]=(s,n)=>(b?b(s,n):A.LDEF)+m(s,n)});
+
+/* still colour laid into the painting itself: warmer bands, deeper shadow, the earned saturation */
+const PAINT={
+ garden_beds:(s,n)=>wash(760,520,900,110,ROSE,.26)+wash(1320,470,260,140,SAF,.22)+wash(200,820,420,140,PLUM,.3)+wash(560,700,520,60,VERD,.1),
+ garden_shed:(s,n)=>wash(1320,250,260,220,SAF,.22)+wash(700,760,640,140,EMB,.12)+wash(120,420,260,420,PLUM,.24),
+ garden_bays:(s,n)=>wash(805,680,240,90,EMB,.3)+wash(840,520,900,100,ROSE,.2)+wash(140,720,220,90,AGOLD,.16)+wash(1500,800,260,120,PLUM,.26),
+ garden_orchard:(s,n)=>wash(780,420,520,260,ROSE,.12)+wash(780,860,760,70,VERD,.12)+wash(1360,150,160,150,GLAC,.12),
+ garden_crocks:(s,n)=>wash(480,470,300,240,SAF,.18)+wash(1385,560,220,320,n.dark?TEAL:PLUM,n.dark?.08:.18)+wash(900,820,700,90,PLUM,.22)
+};
+Object.keys(PAINT).forEach(k=>{const b=ART[k],m=PAINT[k];ART[k]=(s,n)=>b(s,n)+m(s,n)});
+
+/* how deep each moment runs (art metadata only): ordinary work stays at 0 so the strange ones land */
+const DEPTH={
+ garden_bedrest:2,garden_garlicfeel:1,garden_garlicdeep:1,garden_garlicbe:2,garden_pods:1,
+ garden_shedsit:2,garden_jar0:1,garden_msback:1,
+ garden_turnfelt:1,garden_baysit:2,garden_baybe:2,
+ garden_orcall:1,garden_eat:1,garden_orcsit:2,garden_orcsit2:2,garden_plum:1,garden_mbback:1,
+ garden_letgo:2,garden_dark:2,garden_darkgo:3,garden_darklook:2,garden_darksit:3,garden_darkup:1,garden_darkout:1,garden_mvback:1,
+ garden_hailtale:0,garden_sniff:0
+};
+Object.keys(DEPTH).forEach(k=>{if(NODES[k])NODES[k].dream=DEPTH[k]});
 
 /* ---- things you can touch ---- */
 const HOTS={

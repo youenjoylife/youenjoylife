@@ -296,3 +296,179 @@ HS.register({id:'ch1',hotspots:{
   {id:'drift',label:'The slow turning',when:(s,n)=>n.k=='chapter',at:[1250,500,200,140],t:"If you watch long enough, the whole sky turns, slowly, around one still point. Everything moving. Something not."}
  ]
 }});
+
+/* ================= art and movement: colour, living layers, and the dream =================
+ Painted over the engine's pictures of ch1's places (and shared with micro.js as HS.ch1Vivid).
+ Each place gets a soft wash of vivid colour (static), and at least three slow living layers on top:
+ light that drifts through warm hues, drifting cloud and mist, rising pollen or embers, fireflies that,
+ if you stay still a while, fall into one shared slow pulse. At thresholds, at night and in awe, nature
+ turns quietly visionary (n.dream below). Transform, opacity and one dash only; no filters animated.
+ Particles are halved under 500px wide; everything goes still under reduced motion and pauses when hidden.
+ Art only: node text, choices and ids are untouched. */
+(()=>{
+const A=HS.art,W=1600,H=900,f=A.f,rng=A.rng;
+const ph=()=>{try{return innerWidth<500}catch(e){return false}};
+const cap=n=>ph()?Math.max(1,Math.ceil(n*.5)):n;
+const C={ember:'#ff9a3c',saffron:'#ffc15a',rose:'#e0526b',plum:'#5a2a6e',verd:'#2fa58a',lichen:'#bcd04a',aspen:'#f2c33a',glacier:'#8fd3ff',ultra:'#2b3aa8',teal:'#3fe0c5',pearl:'#fff4e0'};
+const CSS=`.c1x{animation:c1x 42s ease-in-out infinite;opacity:0}
+@keyframes c1x{0%{opacity:0}33%{opacity:1}66%{opacity:0}100%{opacity:0}}
+.c1brb{transform-box:fill-box;transform-origin:50% 100%;animation:c1brb 7s ease-in-out infinite alternate}
+@keyframes c1brb{from{transform:scale(1,1)}to{transform:scale(1.014,1.02)}}
+.c1wv{animation:c1wv 34s ease-in-out infinite alternate}
+@keyframes c1wv{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+.c1bob{transform-box:fill-box;transform-origin:50% 50%;animation:c1bob 3.2s ease-in-out infinite alternate}
+@keyframes c1bob{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(6px) rotate(6deg)}}
+.c1rise{animation:c1rise 15s linear infinite;opacity:0}
+@keyframes c1rise{0%{transform:translate(0,0);opacity:0}15%{opacity:.95}80%{opacity:.55}100%{transform:translate(34px,-180px);opacity:0}}
+.c1pl{animation:c1pl 5.6s ease-in-out infinite}
+@keyframes c1pl{0%,100%{opacity:.12}50%{opacity:1}}
+.c1early{animation:c1fo 9s ease 16s both}
+@keyframes c1fo{to{opacity:0}}
+.c1late{animation:c1fi 9s ease 16s both}
+@keyframes c1fi{from{opacity:0}to{opacity:1}}
+.c1orb{animation:c1orb 240s linear infinite}
+.c1orbr{animation:c1orb 300s linear infinite reverse}
+@keyframes c1orb{to{transform:rotate(360deg)}}
+.c1flow{animation:c1flow 9s linear infinite}
+@keyframes c1flow{to{stroke-dashoffset:-600}}
+.c1flit{animation:c1flit 17s ease-in-out infinite}
+@keyframes c1flit{0%,100%{transform:translate(0,0)}25%{transform:translate(140px,-34px)}50%{transform:translate(300px,12px)}75%{transform:translate(130px,44px)}}
+.c1hb{transform-box:fill-box;transform-origin:50% 50%;animation:c1hb 5.6s ease-in-out infinite}
+@keyframes c1hb{0%,100%{transform:scale(.94);opacity:.5}50%{transform:scale(1.07);opacity:1}}
+@media(prefers-reduced-motion:reduce){.c1x,.c1brb,.c1wv,.c1bob,.c1rise,.c1pl,.c1early,.c1late,.c1orb,.c1orbr,.c1flow,.c1flit,.c1hb{animation:none}.c1x{opacity:.4}.c1rise{opacity:.6}.c1early{opacity:.5}.c1late{opacity:.6}}`;
+try{if(!document.getElementById('c1css')){const st=document.createElement('style');st.id='c1css';st.textContent=CSS;document.head.appendChild(st)}}catch(e){}
+const rad=(id,c,a=.85)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset=".35" stop-color="${c}" stop-opacity="${f(a*.34)}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+const DEF=`<defs>${Object.entries(C).map(([k,c])=>rad('c1'+k,c)).join('')}</defs>`;
+const u=k=>`url(#c1${k})`;
+/* a soft glow */
+const glo=(x,y,rx,ry,k,o=.5,cls='',st='')=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="${u(k)}" opacity="${f(o)}"${cls?` class="${cls}"`:''}${st?` style="${st}"`:''}/>`;
+/* light that drifts through hues: a few glows crossfading, opacity only */
+const hueL=(x,y,rx,ry,ks=['ember','rose','saffron'],o=.45,T=42)=>ks.map((k,i)=>glo(x,y,rx,ry,k,o,'c1x',`animation-duration:${T}s;animation-delay:-${f(i*T/ks.length)}s`)).join('');
+/* soft cloud and mist bodies that drift (gradients, no filters) */
+const drift=(seed,n,y0,y1,k,o=.3,w0=260,w1=520)=>{const r=rng(seed);let s='';n=cap(n);for(let i=0;i<n;i++)s+=`<g class="c1wv" style="animation-delay:-${f(r()*34)}s;animation-duration:${f(28+r()*24)}s">${glo(r()*W,y0+r()*(y1-y0),w0+r()*(w1-w0),18+r()*26,Array.isArray(k)?k[i%k.length]:k,o*(.6+r()*.4))}</g>`;return s};
+/* rising specks: pollen, spores, embers, bubbles */
+const rise=(seed,n,x0,x1,y0,y1,cols,R=2,o=.6)=>{const r=rng(seed);let s='';n=cap(n);for(let i=0;i<n;i++){const c=cols[i%cols.length],x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),rr=R*(.6+r()*.8);s+=`<g class="c1rise" style="animation-delay:-${f(r()*18)}s;animation-duration:${f(11+r()*10)}s"><circle cx="${x}" cy="${y}" r="${f(rr*5)}" fill="${u(c)}" opacity="${o}"/><circle cx="${x}" cy="${y}" r="${f(rr)}" fill="${C[c]}"/></g>`}return s};
+/* coloured twinkles: stars, glints, wet light */
+const twk=(seed,n,x0,x1,y0,y1,cols,R=1.6)=>{const r=rng(seed);let s='';n=cap(n);for(let i=0;i<n;i++){const c=cols[i%cols.length],x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),rr=R*(.6+r()*.9);s+=`<g class="c1pl" style="animation-delay:-${f(r()*9)}s;animation-duration:${f(3.5+r()*6)}s"><circle cx="${x}" cy="${y}" r="${f(rr*6)}" fill="${u(c)}" opacity=".55"/><circle cx="${x}" cy="${y}" r="${f(rr)}" fill="#fffdf4"/></g>`}return s};
+/* fireflies: they wander; stay still a while and they fade, and another group fades in, pulsing together at a breath's pace */
+const flies=(seed,n,x0,x1,y0,y1,cols=['lichen','saffron'])=>{const r=rng(seed);n=cap(n);let a='',b='';for(let i=0;i<n;i++){const c=cols[i%cols.length],x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0));
+  a+=`<g class="ffly" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(7+r()*7)}s"><circle cx="${x}" cy="${y}" r="15" fill="${u(c)}" opacity=".7"/><circle cx="${x}" cy="${y}" r="2.5" fill="#fbf8d0"/></g>`;
+  const x2=f(x0+r()*(x1-x0)),y2=f(y0+r()*(y1-y0));b+=`<circle cx="${x2}" cy="${y2}" r="17" fill="${u(c)}" opacity=".75"/><circle cx="${x2}" cy="${y2}" r="2.6" fill="#fffbe0"/>`}
+  return `<g class="c1early">${a}</g><g class="c1late"><g class="c1pl" style="animation-duration:5.6s">${b}</g></g>`};
+/* a thread of light running along a path */
+const flow=(d,col,w=2,o=.6,T=9,dash='70 530',delay=0)=>`<path d="${d}" fill="none" stroke="${C[col]||col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${dash}" opacity="${o}" class="c1flow" style="animation-duration:${T}s;animation-delay:-${f(delay)}s"/>`;
+/* a static wash of vivid colour laid softly over the whole picture */
+let TID=0;
+const tint=(stops,o=.5,mode='soft-light',dir='v')=>{const id='c1t'+(TID++%997);return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="${dir=='h'?1:0}" y2="${dir=='h'?0:1}">${stops.map(([of,c,a])=>`<stop offset="${of}" stop-color="${C[c]||c}" stop-opacity="${a==null?1:a}"/>`).join('')}</linearGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})" opacity="${o}" style="mix-blend-mode:${mode}" pointer-events="none"/>`};
+const SKY={dusk:[[0,'plum'],[.38,'rose'],[.58,'saffron'],[.7,'verd'],[1,'plum']],late:[[0,'ultra'],[.36,'plum'],[.56,'ember'],[.68,'verd'],[1,'#1a1030']],night:[[0,'ultra'],[.45,'#3a2a8a'],[.6,'teal',.7],[.72,'verd'],[1,'plum']]};
+const sky=(s,o=.55,k)=>tint(SKY[k||A.pk(s)],o);
+/* a band of vivid light along the horizon, screen-blended so the low sky glows */
+const horizon=(y,k1,k2,o=.35)=>`<g style="mix-blend-mode:screen" pointer-events="none">${glo(800,y,1100,120,k1,o)}${glo(420,y+20,600,70,k2,o*.8)}${glo(1240,y+10,520,60,k2,o*.7)}</g>`;
+/* the river of stars given colour */
+const milkyC=(o=.5)=>`<g transform="rotate(-18 800 300)" style="mix-blend-mode:screen" pointer-events="none">${glo(700,262,760,60,'rose',o*.45)}${glo(900,270,700,40,'teal',o*.4)}${glo(800,256,900,90,'ultra',o*.6)}</g>`;
+/* rings of light that open outward like breath */
+const rings=(x,y,r,col,o=.4,n=3)=>A.breathe(x,y,r,C[col]||col,n,o);
+HS.ch1Vivid={C,DEF,glo,hueL,drift,rise,twk,flies,flow,tint,horizon,rings,cap,ph,u};
+
+/* where the stag's body is (matches the kit's stag drawing), for a breath of pale light around it */
+const stagAt=(x,y,s)=>[x-10*s,y-120*s];
+const lit=s=>!!s.lit;
+const DL=()=>A.DL|0;
+const scr=m=>`<g style="mix-blend-mode:screen" pointer-events="none">${m}</g>`;
+
+/* ---------- static colour, painted over the engine's picture ---------- */
+const PAINT={
+ black:(s,n)=>n.k=='door'?scr(glo(800,470,220,330,'glacier',.22)+glo(800,470,140,260,'ultra',.35)):'',
+ road:s=>sky(s,.5,'night')+milkyC(.7)+horizon(600,'ultra','teal',.25),
+ gate:s=>sky(s,.55,'dusk')+horizon(520,'rose','saffron',.32)+scr(glo(800,418,520,46,'saffron',.28)),
+ yard:s=>{const nt=A.pk(s)=='night';return sky(s,.62)+horizon(480,nt?'ultra':'rose',nt?'teal':'saffron',.4)+scr(glo(430,790,320,70,'teal',.45)+glo(1230,330,260,180,'ember',.3)+(nt?milkyC(.6):''))},
+ fire:s=>sky(s,.5,lit(s)?'night':A.pk(s))+(lit(s)?scr(glo(800,740,700,220,'ember',.45)+glo(800,700,360,160,'rose',.3)):horizon(560,'rose','saffron',.3)),
+ barn:()=>tint([[0,'plum'],[.35,'#7a2a3a'],[.6,'ember'],[1,'saffron']],.42),
+ water:s=>sky(s,.5)+horizon(540,'rose','saffron',.25)+scr(glo(800,720,820,200,'teal',.22)+glo(800,600,600,40,'rose',.25)),
+ ditch:s=>sky(s,.5,A.pk(s)>'d'?A.pk(s):'late')+scr(glo(800,780,260,200,'glacier',.25)),
+ creek:()=>tint(SKY.late,.5)+scr(glo(780,760,380,200,'glacier',.3)+glo(780,600,200,80,'teal',.25)),
+ house:s=>sky(s,.5)+horizon(420,'rose','saffron',.22)+(s.lamp||s.doorOpen?scr(glo(1070,560,380,240,'ember',.35)):''),
+ inside:s=>tint([[0,'plum'],[.4,'#6a2a38'],[.75,'ember'],[1,'saffron']],s.lamp||s.stove?.42:.22)+(!s.lamp&&!s.stove?scr(glo(1100,380,260,240,'ultra',.35)):''),
+ garden:s=>sky(s,.5,A.pk(s)=='dusk'?'late':A.pk(s))+scr(glo(470,760,520,160,'verd',.22)+glo(1300,170,200,200,'glacier',.25)),
+ cellar:()=>tint([[0,'ultra'],[.4,'plum'],[1,'#1a0c20']],.45)+scr([[60,200,'rose'],[60,420,'lichen'],[1180,200,'saffron'],[1180,420,'rose']].map(([x,y,k])=>glo(x+180,y+80,200,60,k,.3)).join('')),
+ range:s=>sky(s,.5,A.pk(s)=='dusk'?'late':A.pk(s))+horizon(520,'plum','teal',.25)+scr(glo(1340,170,240,240,'glacier',.2)),
+ butch:()=>tint([[0,'ultra'],[.5,'#1f4a6a'],[1,'#0a1420']],.35),
+ end:s=>sky(s,.55,'night')+milkyC(.8)+scr(glo(1000,720,320,110,'ember',.35)),
+ chapter:()=>scr(milkyC(1)+glo(1180,742,520,120,'teal',.18)+glo(400,500,500,260,'plum',.35)+glo(1200,300,460,240,'ultra',.4))
+};
+
+/* ---------- the living layers, drawn over the engine's own motion ---------- */
+const moth=(cx,cy,R,T)=>`<g class="c1orb" style="transform-origin:${cx}px ${cy}px;animation-duration:${T}s"><g transform="translate(${cx+R} ${cy})"><g class="c1bob"><path d="M0 0q-9 -10 -14 -2q6 6 14 2q9 -10 14 -2q-6 6 -14 2" fill="#f4e6c8" opacity=".85"/></g></g></g>`;
+const LIFE={
+ black:(s,n)=>{const k=n.k;
+  if(k=='start')return DEF+`<g class="c1hb" style="animation-duration:1.15s">${glo(800,470,90,90,'rose',.22)}</g>`+drift(11,3,300,640,'plum',.35,300,500)+rise(12,6,560,1040,380,700,['plum','ultra'],1.2,.35);
+  if(k=='wait')return DEF+hueL(800,520,260,170,['ember','saffron','rose'],.35)+rise(13,10,700,900,520,620,['ember','saffron'],1.6)+drift(14,3,400,640,'plum',.3);
+  return DEF+twk(15,10,746,854,260,660,['glacier','teal','pearl'],1.4)+hueL(800,560,180,300,['glacier','ultra','teal'],.3)+drift(16,3,500,800,'ultra',.25)},
+ road:(s,n)=>DEF+twk(21,14,0,1600,20,520,['glacier','rose','saffron','teal'])+drift(22,4,380,540,['ultra','teal'],.28)+flies(23,8,500,1100,640,880,['lichen','teal'])+hueL(1240,600,90,60,['saffron','ember','rose'],.6,30)
+  +[[880,860,1.4],[840,740,.95],[822,680,.66]].map(([x,y,k],i)=>`<g class="c1pl" style="animation-delay:-${i*1.8}s;animation-duration:7s">${glo(x,y-40*k,60*k,50*k,'saffron',.35)}</g>`).join('')
+  +(n.k=='lookdown'?A.mandala(800,250,260,12,[C.glacier,C.rose,C.teal],7,.22):''),
+ gate:(s,n)=>DEF+hueL(800,418,560,70,['saffron','ember','rose'],.3,36)+drift(31,4,140,330,['rose','saffron'],.3)+rise(32,12,340,1260,620,880,['saffron','lichen'],1.6)+flies(33,9,340,1260,600,860)
+  +(n.k=='gatewait'?rings(800,418,150,'saffron',.35):''),
+ yard:(s,n)=>{const nt=A.pk(s)=='night';return DEF+hueL(430,790,300,62,['glacier','teal','rose'],.35,40)+drift(41,4,120,380,nt?['ultra','teal']:['rose','saffron'],.26)+flies(42,10,140,1500,640,870,nt?['teal','lichen']:['lichen','saffron'])
+  +(nt?twk(43,12,0,1600,10,420,['glacier','rose','teal']):rise(44,8,200,1500,600,880,['saffron','lichen'],1.5))+(s.lit?hueL(860,700,180,70,['ember','rose','saffron'],.5,20):'')},
+ fire:(s,n)=>{let o=DEF;
+  if(lit(s)){o+=hueL(800,760,520,170,['ember','rose','saffron'],.5,24)+rise(51,14,700,900,600,720,['ember','saffron','rose'],1.8,.7)+drift(52,3,380,560,'plum',.3)+twk(53,8,0,1600,20,440,['glacier','rose']);
+   if(DL()>=2)o+=`<g transform="translate(800 770) scale(1 .32) translate(-800 -770)">${A.mandala(800,770,300,12,[C.ember,C.rose,C.saffron],5,.35)}</g>`+rings(800,700,120,'ember',.3)}
+  else o+=drift(54,4,140,420,['rose','saffron'],.3)+rise(55,10,100,1500,640,880,['saffron','lichen'],1.6)+flies(56,8,100,1500,640,860);
+  return o},
+ barn:(s,n)=>{let o=DEF+A.LDEF+hueL(1180,260,460,340,['ember','saffron','rose'],.3,30)+rise(61,14,800,1480,160,640,['saffron','pearl'],1.3,.5)+moth(1180,250,70,7.5)
+   +[0,1].map(i=>`<g class="c1flit" style="animation-delay:-${i*8}s;animation-duration:${17+i*5}s"><path d="M${380+i*260} ${120+i*30}q10 -10 18 0q8 -10 18 0" stroke="#1a120c" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('');
+  if(n.k=='goateye'||DL()>=2)o+=glo(854,500,120,120,'saffron',.5,'c1hb')+rings(854,500,70,'aspen',.45)+A.mandala(854,500,150,8,[C.saffron,C.aspen,C.ember],9,.28);
+  return o},
+ water:(s,n)=>{let o=DEF+hueL(800,640,720,70,['glacier','teal','rose'],.35,44)+drift(71,4,540,640,['glacier','pearl'],.22,300,520)+flies(72,10,0,1600,560,860,['lichen','teal'])
+   +(s.visits>=2?twk(73,12,100,1500,600,860,['glacier','pearl','rose'],1.3):rise(74,8,0,1600,600,880,['saffron','lichen'],1.4));
+  if(n.stag){const [x,y]=stagAt(1120,574,.55);o+=glo(x,y,150,110,'glacier',.35,'c1hb')}
+  if(DL()>=2)o+=`<g transform="translate(800 720) scale(1 .3) translate(-800 -720)">${A.mandala(800,720,340,16,[C.glacier,C.teal,C.rose],3,.35)}</g>`+rings(800,720,110,'teal',.35);
+  return o},
+ ditch:()=>DEF+['M800 600C780 680 700 780 640 900','M800 610C820 700 900 800 960 900','M796 620C790 720 780 800 800 900'].map((d,i)=>flow(d,i%2?'teal':'glacier',3,.55,6+i*1.5,'60 420',i*2)).join('')
+  +A.leaves(81,cap(7),300,1300,420,['#bcd04a','#f2c33a','#2fa58a'])+drift(82,3,560,680,'glacier',.2)+rise(83,8,300,1300,620,880,['lichen','saffron'],1.4),
+ creek:(s,n)=>DEF+['M780 560C740 650 600 720 520 900','M800 570C820 680 960 760 1040 900','M790 580C770 700 760 800 780 900'].map((d,i)=>flow(d,i==1?'teal':'glacier',3,.6,5+i,'50 350',i*1.7)).join('')
+  +rise(91,12,520,1080,620,880,['glacier','pearl'],1.4,.5)+drift(92,4,480,620,['glacier','teal'],.22)+twk(93,10,0,1600,20,380,['glacier','teal','rose'])+(DL()>=2?A.fractal(94,800,560,90,-90,6,C.glacier,1.6,.3,30):''),
+ house:(s,n)=>{const on=s.lamp||s.doorOpen;return DEF+(on?hueL(1070,560,300,200,['ember','saffron','rose'],.35,30)+moth(1070,470,70,9):glo(560,482,140,140,'glacier',.3,'c1hb'))
+  +drift(101,4,100,360,['rose','saffron'],.25)+flies(102,9,100,1500,690,880)+rise(103,8,100,1500,640,880,['lichen','saffron'],1.4)},
+ inside:(s,n)=>{const on=s.lamp||s.stove;let o=DEF+(on?hueL(860,560,420,300,['ember','saffron','rose'],.3,34)+rise(111,14,500,1200,300,660,['saffron','pearl'],1.2,.45)
+   :rise(112,10,980,1240,260,700,['glacier','pearl'],1.2,.45)+hueL(1100,380,240,220,['glacier','ultra','teal'],.3,40))+twk(113,8,975,1225,225,505,['glacier','rose','teal'],1.3);
+  if(n.k=='housewindow'||DL()>=2)o+=`<defs><clipPath id="c1win"><path d="M960 520V300Q960 210 1100 210Q1240 210 1240 300V520Z"/></clipPath></defs><g clip-path="url(#c1win)"><g transform="translate(960 190) scale(.175)">${A.aurora(5,420,.9,[C.teal,C.glacier,C.ultra])}</g>${rings(1100,370,60,'teal',.4)}</g>`;
+  return o},
+ garden:(s,n)=>DEF+rise(121,12,60,880,620,880,['verd','lichen','teal'],1.4,.55)+['M0 860C300 820 520 880 900 840','M60 900C320 860 600 800 900 880'].map((d,i)=>flow(d,i?'aspen':'teal',2,.4,12+i*4,'40 260',i*3)).join('')
+  +glo(1200,560,120,140,'saffron',.3,'c1hb')+drift(122,3,440,560,['glacier','pearl'],.2)+(DL()>=1?flies(123,6,60,860,600,840,['teal','lichen']):''),
+ cellar:(s,n)=>{let o=DEF+hueL(800,300,420,360,['glacier','plum','teal'],.3,40)+[[60,200],[60,420],[1180,200],[1180,420]].map(([x,y],i)=>rise(131+i,4,x+10,x+350,y+40,y+120,[['rose','lichen','saffron','teal'][i],'pearl'],1,.6)).join('')
+   +twk(136,10,40,1560,100,560,['rose','lichen','saffron'],1.2);
+  if(DL()>=2)o+=rings(800,146,70,'#b48cff',.45)+glo(800,146,90,60,'plum',.5,'c1hb');
+  return o},
+ range:(s,n)=>{let o=DEF+drift(141,4,120,260,['glacier','pearl'],.22)+flies(142,8,200,1500,600,820,['lichen','teal'])+rise(143,8,100,1500,620,880,['pearl','lichen'],1.3,.45);
+  if(n.stag){const [x,y]=stagAt(1220,590,.62);o+=glo(x,y,170,130,'glacier',n.k=='stagdraw'?.2:.38,'c1hb')+(n.k=='stagstay'||DL()>=2?rings(x,y,90,'glacier',.35):'')}
+  if(n.k=='stagdraw')o+=`<defs><radialGradient id="c1vig"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05040a" stop-opacity=".55"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#c1vig)" class="c1pl" style="animation-duration:1.3s"/>`;
+  if(n.k=='worn'&&DL()>=2)o+=rings(800,860,140,'saffron',.3);
+  return o},
+ butch:()=>DEF+rise(151,8,980,1440,200,700,['glacier','pearl'],1,.35)+`<defs><clipPath id="c1mesh"><rect x="980" y="160" width="460" height="360"/></clipPath></defs><g clip-path="url(#c1mesh)">${drift(152,3,200,480,'ultra',.35,180,300)}</g>`
+  +glo(650,660,460,40,'glacier',.18,'c1x','animation-duration:30s'),
+ end:(s,n)=>{const [x,y]=stagAt(1440,560,.32);let o=DEF+twk(161,14,0,1600,10,480,['glacier','rose','teal','saffron'])+flies(162,10,200,1500,620,870,['teal','lichen'])+glo(x,y,90,70,'glacier',.4,'c1hb')+hueL(1000,720,200,70,['ember','rose','saffron'],.5,22);
+  if(n.k=='endmarks')o+=twk(163,10,330,530,400,580,['saffron','aspen'],1.6)+rings(430,490,90,'saffron',.4);
+  return o},
+ chapter:()=>DEF+`<g class="c1orb" style="transform-origin:800px 300px">${[160,250,340,430,520].map((r,i)=>`<circle cx="800" cy="300" r="${r}" fill="none" stroke="${[C.glacier,C.teal,C.rose,C.saffron,C.glacier][i]}" stroke-width="1.2" stroke-dasharray="${f(r*.5)} ${f(r*1.4)}" opacity=".22"/>`).join('')}</g>`
+  +drift(171,4,300,700,['plum','ultra','teal'],.3,300,600)+twk(172,12,0,1600,0,720,['glacier','rose','teal'])
+};
+
+const art={},live={};
+for(const k of Object.keys(PAINT)){const a0=HS.ART[k];if(a0)art[k]=(s,n)=>{let o=a0(s,n);try{o+=PAINT[k](s,n)}catch(e){console.warn('ch1 paint',k,e)}return o}}
+for(const k of Object.keys(LIFE)){const l0=HS.LIVE[k];live[k]=(s,n)=>{let o='';try{o=l0?l0(s,n):''}catch(e){console.warn('ch1 live',k,e)}try{o+=LIFE[k](s,n)}catch(e){console.warn('ch1 life',k,e)}return o}}
+HS.register({id:'ch1',art,live});
+
+/* ---------- how deep the dream goes, node by node (art metadata only) ---------- */
+const DEEP={wait:1,door:2,look:2,lookdown:3,gate:1,gatewait:3,
+ drillaway:1,firesit:2,firestars:2,firegaze:2,firefelt:1,
+ milkask:1,milkfeel:1,barnstay:2,goateye:2,
+ listen:1,stagpond:2,pondsky:2,ditchread:1,gateleave:1,creekfelt:1,creekup:2,
+ houserest:1,letteropen:1,housewindow:2,
+ soil:1,cellar:2,cellarfelt:1,
+ rangestag:1,stagnotready:1,stagstay:2,worn:2,practice:1,stagdraw:0,stagtake:0,
+ butch:0,butchways:0,bwatch:0,bfeel:0,bask:0,bcool:0,bfelt:0,bcircle:0,
+ end:1,end2:2,endmarks:3};
+for(const[k,l]of Object.entries(DEEP))if(HS.N[k]&&HS.N[k].dream==null)HS.N[k].dream=l;
+})();

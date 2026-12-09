@@ -127,3 +127,42 @@ function microLine(s){
   return p.length?"Under all of it, small lives keep going: "+p.join("; ")+".":"";
 }
 HS.register({id:'micro',hooks:{nightfall:microLine}});
+
+/* ================= art and movement inside the small worlds =================
+ Painted into the engine's five small worlds, under the lens: a vivid wash, iridescent skins that drift
+ through hues, branching light (roots, hyphae, salt), and at the becoming depth (d:2) a slow mandala
+ grown from the world's own shapes. Over the lens: rising specks, threads of light passing messages,
+ glints. Uses the colour kit from ch1.js (HS.ch1Vivid). Art only: text, choices and ids untouched. */
+(()=>{
+const V=HS.ch1Vivid,A=HS.art;if(!V)return;
+const {C,DEF,glo,hueL,rise,twk,flow,tint,drift,rings,cap}=V,f=A.f,rng=A.rng;
+/* a skin that drifts through hues: a ring stroked three times, crossfading */
+const skin=(x,y,rx,ry,ks=['rose','teal','saffron'],w=4,T=24)=>ks.map((k,i)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="none" stroke="${C[k]}" stroke-width="${w}" class="c1x" style="animation-duration:${T}s;animation-delay:-${f(i*T/ks.length)}s"/>`).join('');
+/* wandering curves for messages of light */
+const curve=(seed,n,a)=>{const r=rng(seed),o=[];for(let i=0;i<n;i++){let x=a[0]+r()*(a[2]-a[0]),y=a[1]+r()*(a[3]-a[1]),d=`M${f(x)} ${f(y)}`;for(let k=0;k<4;k++){const nx=x+(r()-.4)*360,ny=y+(r()-.5)*240;d+=`Q${f((x+nx)/2+(r()-.5)*160)} ${f((y+ny)/2+(r()-.5)*160)} ${f(nx)} ${f(ny)}`;x=nx;y=ny}o.push(d)}return o};
+const deep=n=>(n.d|0)>=2;
+const PAINT={
+ mstarter:(s,n)=>tint([[0,'rose'],[.45,'saffron'],[1,'teal']],.42)+skin(560,420,126,102)+skin(1010,610,78,78,['teal','saffron','rose'],3,30)+skin(678,356,48,48,['saffron','rose','teal'],2.5,18)
+  +(deep(n)?A.mandala(800,450,330,12,[C.saffron,C.rose,C.teal,C.lichen],4,.3)+A.kaleido(`<ellipse cx="800" cy="210" rx="16" ry="12" fill="none" stroke="${C.saffron}" stroke-width="2" opacity=".6"/><circle cx="812" cy="200" r="6" fill="${C.rose}" opacity=".5"/>`,6):''),
+ msoil:(s,n)=>tint([[0,'plum'],[.5,'ultra'],[1,'verd']],.45)+A.fractal(301,1120,900,150,-96,6,C.aspen,2,.35,28)+A.fractal(302,520,-10,120,84,5,C.teal,1.6,.3,30)
+  +(deep(n)?A.kaleido(A.fractal(303,800,450,120,-90,4,C.aspen,1.4,.4,34).replace(/ class="dfr"[^>]*>/,'>'),8)+A.mandala(800,450,360,8,[C.aspen,C.teal,C.lichen],6,.24):''),
+ mbrine:(s,n)=>tint([[0,'teal'],[.5,'verd'],[1,'ultra']],.42)+hueL(800,92,820,26,['rose','teal','saffron'],.7,20)+[[1100,250],[1210,330],[1160,380]].map(([x,y],i)=>A.fractal(310+i,x,y,34,-90+i*40,4,C.glacier,1.4,.55,90)).join('')
+  +(deep(n)?A.mandala(800,450,340,8,[C.glacier,C.teal,C.lichen],8,.3):''),
+ mmilk:(s,n)=>tint([[0,'ultra'],[.5,'rose'],[1,'pearl']],.32)+skin(520,330,112,112,['rose','glacier','saffron'],4,26)+skin(330,560,48,48,['glacier','saffron','rose'],3,22)+skin(760,210,38,38,['saffron','rose','glacier'],2.5,20)
+  +(deep(n)?A.mandala(800,450,340,9,[C.pearl,C.rose,C.glacier],10,.3):''),
+ mcompost:(s,n)=>tint([[0,'rose'],[.5,'ember'],[1,'plum']],.45)+A.fractal(320,1220,470,80,-70,6,C.pearl,1.6,.45,30)+A.fractal(321,1080,300,60,-120,5,C.saffron,1.4,.4,32)
+  +(deep(n)?A.mandala(800,450,340,14,[C.ember,C.rose,C.saffron],12,.3):'')
+};
+const rootPath=(()=>{const rx=t=>800-110*t+55*Math.sin(t*6.5)-30;let d=`M${f(rx(0))} -20`;for(let i=1;i<=40;i++){const t=i/40;d+=`L${f(rx(t))} ${f(t*940-20)}`}return d})();
+const LIFE={
+ mstarter:(s,n)=>DEF+rise(401,16,260,1340,420,820,['saffron','pearl','rose'],2.2,.55)+[0,1,2].map(i=>flow('M0 230C400 150 600 280 800 200S1300 120 1600 210',['pearl','saffron','rose'][i],3,.7,8+i*2,'40 560',i*3)).join('')+twk(402,10,300,1300,180,720,['saffron','teal','rose']),
+ msoil:(s,n)=>DEF+[0,1].map(i=>flow(rootPath,i?'teal':'aspen',4,.75,7+i*3,'30 260',i*4)).join('')+curve(410,cap(4),[300,200,1300,760]).map((d,i)=>flow(d,i%2?'teal':'aspen',2,.6,10+i*2,'50 650',i*2.5)).join('')+rise(411,14,260,1340,300,820,['teal','lichen','glacier'],1.6,.5),
+ mbrine:(s,n)=>DEF+rise(421,16,260,1340,360,840,['glacier','pearl','teal'],1.8,.5)+twk(422,10,1060,1260,220,390,['pearl','glacier','rose'],1.6)+drift(423,3,300,700,['teal','lichen'],.25,260,420),
+ mmilk:(s,n)=>DEF+rise(431,14,260,1340,380,840,['pearl','glacier','rose'],2.4,.5)+curve(432,cap(3),[300,300,1200,700]).map((d,i)=>flow(d,['pearl','glacier','rose'][i%3],2,.55,12+i*2,'60 700',i*3)).join('')+twk(433,8,300,1300,200,720,['pearl','rose']),
+ mcompost:(s,n)=>DEF+rise(441,16,260,1340,420,840,['ember','saffron','rose'],1.8,.6)+[0,1].map(i=>flow('M80 830C500 700 1000 520 1520 300',i?'saffron':'ember',4,.65,7+i*3,'60 500',i*3)).join('')+drift(442,3,300,700,['rose','ember'],.25,220,380)
+};
+const art={},live={};
+for(const k of Object.keys(PAINT)){const a0=HS.ART[k];if(a0)art[k]=(s,n)=>{let o=a0(s,n);try{const add=PAINT[k](s,n),i=o.lastIndexOf(A.mlens);o=i>=0?o.slice(0,i)+add+o.slice(i):o+add}catch(e){console.warn('micro paint',k,e)}return o}}
+for(const k of Object.keys(LIFE)){const l0=HS.LIVE[k];live[k]=(s,n)=>{let o='';try{o=l0?l0(s,n):''}catch(e){}try{o+=LIFE[k](s,n)}catch(e){console.warn('micro life',k,e)}return o}}
+HS.register({id:'micro',art,live});
+})();

@@ -16,15 +16,18 @@ window.STORY_FILES=[
 ];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE hushed, patient, a little mysterious
    IDEA a storybook seen through your own eyes: one painted view, a few lines, one to three choices
    PICTURE quiet painterly SVG: layered ridges, atmospheric light, seeded strokes, silhouettes, gentle motion
    COLOUR dusk violet ground, ember gold for the voice and choices, sage for the land
-   TYPE Alegreya for everything
+   TYPE Caveat (a calm hand) for the journal, Alegreya for the present moment: choices, place names, buttons
    LAYOUT scene on top, story and choices below in one column */
-:root{color-scheme:dark;--bg:#15121d;--ink:#efe7d8;--dim:#ada392;--gold:#f0b458;--card:#1f1a29;--edge:#372f45}
+:root{color-scheme:dark;--bg:#15121d;--ink:#efe7d8;--dim:#ada392;--gold:#f0b458;--card:#1f1a29;--edge:#372f45;
+  --ink2:#f1e6d0;--gold2:#ffc56e;--pencil:#b9b2cc;--wet:#ffe0a6;--wetg:rgba(255,196,110,.4);--paper:#1c1725;--paper2:#16121d;--rule:rgba(255,120,150,.13);--tint:#4d3658}
+html[data-dream="2"]{--wet:#b4ffe9;--wetg:rgba(110,250,215,.42)}
+html[data-dream="3"]{--wet:#e2c4ff;--wetg:rgba(200,140,255,.5)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Georgia,serif;overflow-x:clip}
@@ -34,13 +37,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 .scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
 .scene::before{content:"";position:absolute;inset:auto 0 0 0;height:18%;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
 .story{padding:18px max(5vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));flex:1}
-.text p{margin:0 0 12px}
-.voice{font-style:italic;color:var(--gold)}
-.letter{font-style:italic;border-left:2px solid var(--edge);padding-left:14px;color:#e4dccb}
+.voice{color:var(--gold2)}
+.letter{border-left:2px solid var(--edge);padding-left:14px;color:#e4dccb}
 .choices{display:grid;gap:10px;margin-top:18px}
-.choices button{font:inherit;font-size:18px;text-align:left;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:12px 16px;min-height:52px;cursor:pointer;display:flex;gap:12px;align-items:center}
-.choices button:hover,.choices button:focus-visible{border-color:var(--gold);outline:none;background:#282136}
-.choices button b{color:var(--gold);font-weight:600;min-width:1.2em}
+.choices button{font:inherit;font-size:18px;text-align:left;color:var(--ink);background:linear-gradient(100deg,rgba(40,33,54,.92),rgba(31,26,41,.86));border:1px solid var(--edge);border-radius:12px;padding:12px 16px;min-height:52px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .3s,box-shadow .3s,background .3s}
+.choices button:hover,.choices button:focus-visible{border-color:var(--gold);outline:none;background:#2a2238;box-shadow:0 0 22px -6px rgba(255,180,90,.45)}
+.choices button b{color:var(--gold);font-weight:600;min-width:1.6em;height:1.6em;display:inline-grid;place-items:center;border:1px solid rgba(240,180,88,.35);border-radius:50%;font-size:14px}
 .foot{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px;margin-top:22px}
 .foot button{font:inherit;color:var(--dim);background:none;border:0;cursor:pointer;text-decoration:underline;padding:8px 0}
 .fade{animation:fade .8s ease}
@@ -69,7 +71,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 .kb{position:absolute;inset:0;transform-origin:50% 60%;animation:kb 48s cubic-bezier(.3,.45,.4,1) both}
 @keyframes kb{from{transform:scale(1.025)}to{transform:scale(1.09)}}
 .cam{position:absolute;inset:0;animation:cam 60s ease-in-out infinite alternate;will-change:transform}
-@keyframes cam{from{transform:translate3d(.7%,.25%,0)}to{transform:translate3d(-.8%,-.4%,0)}}
+@keyframes cam{0%{transform:translate3d(.7%,.25%,0) rotate(-.12deg)}35%{transform:translate3d(.1%,-.1%,0) rotate(.04deg) scale(1.004)}65%{transform:translate3d(-.3%,.1%,0) rotate(-.03deg) scale(1.009)}100%{transform:translate3d(-.8%,-.4%,0) rotate(.13deg) scale(1.003)}}
 .cam svg{position:absolute;inset:0;width:100%;height:100%}
 .pxs{animation:pxs 60s ease-in-out infinite alternate}
 @keyframes pxs{from{transform:translate(-9px,-3px)}to{transform:translate(11px,5px)}}
@@ -105,11 +107,97 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 /* nothing moves while the page is hidden */
 html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.cam,.pxs,.pxn,.xin,.abird,.aflap,.agust,.aswell,.aflk,.ashd,.brth,.etw,.tsw{animation:none}.abird,.agust,.ripl{display:none}}
-/* text that writes itself out, a paragraph at a time, with a soft caret */
-.t-wait{visibility:hidden}
-.text.typing,.disc.typing{cursor:pointer}
-.typing p.t-cur::after{content:"\258D";color:var(--gold);opacity:.5;margin-left:2px;font-style:normal;animation:tcaret 1.1s ease-in-out infinite}
-@keyframes tcaret{0%,100%{opacity:.5}50%{opacity:.08}}
+/* ---------- the journal: the story is someone's diary, written in ink while you read it ----------
+   Every glyph is its own small stroke (.c): it wipes on left to right, lands a little off the line, a little
+   heavier or lighter, wet and bright for a moment, then dries. A pen nib (.nib) rides the line. Struck words are
+   written and then crossed out, {fast} runs hurried and slanted, {slow} presses hard, {note:..} sits in the margin,
+   {drift} lets the letters come loose (small worlds). The choices are not in the journal: they are now. */
+.page{position:relative;margin:2px -6px 0;padding:14px 14px 6px 26px;border-radius:3px 3px 10px 10px;
+  background:
+   linear-gradient(90deg,transparent 15px,var(--rule) 15px,var(--rule) 16px,transparent 16px),
+   radial-gradient(120% 70% at 18% 0%,color-mix(in srgb,var(--tint) 22%,transparent),transparent 70%),
+   radial-gradient(90% 60% at 100% 100%,rgba(255,170,90,.05),transparent 70%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .045' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),
+   linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 0 0 1px rgba(255,236,200,.035) inset,0 18px 40px -24px rgba(0,0,0,.8),0 -12px 30px -18px color-mix(in srgb,var(--tint) 50%,transparent)}
+.page::before{content:"";position:absolute;inset:-6px 0 auto;height:12px;pointer-events:none;
+  background:radial-gradient(8px 6px at 10px 6px,var(--bg) 60%,transparent 62%) 0 0/23px 12px repeat-x;opacity:.55}
+.hand,.text,.disc{font-family:Caveat,"Segoe Print","Bradley Hand","Noteworthy",cursive}
+.text{position:relative;font-size:25px;line-height:1.34;color:var(--ink2);letter-spacing:.005em}
+.text p{margin:0 0 10px}
+.text p:not(.ess):not(.letter){text-indent:.9em}
+.text .voice{font-style:normal;color:var(--gold2);text-shadow:0 0 14px rgba(255,190,90,.18)}
+.text .letter{font-style:normal;color:#e6dcf2;border-left:2px solid rgba(200,170,255,.22);padding-left:12px;text-indent:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{white-space:nowrap}
+.c,.hw .w{text-indent:0}
+.c{display:inline-block;position:relative;transform:translateY(var(--y,0)) rotate(var(--r,0deg));will-change:auto}
+.writing .c:not(.on),.writing .ess:not(.on),.writing .hx-note:not(.on){opacity:0}
+.writing > button:not(.on){visibility:hidden}
+.writing .hx-st:not(.x) .hx-sx{transform:scaleX(0)}
+.inked .c.on{animation:ink var(--d,.22s) ease-out both,dry 2.6s ease-out both}
+.inked .ess.on{animation:fade .8s ease both}
+@keyframes ink{from{clip-path:inset(-60% 100% -60% -30%);opacity:.35}to{clip-path:inset(-60% -90% -60% -30%);opacity:1}}
+@keyframes dry{from{color:var(--wet);text-shadow:0 0 9px var(--wetg)}to{color:inherit;text-shadow:none}}
+/* a blot where the pen rested at the end of a word */
+.c.bl::after{content:"";position:absolute;right:-.16em;bottom:.2em;width:.3em;height:.3em;border-radius:50%;background:radial-gradient(circle,currentColor 0,transparent 68%);opacity:.14;pointer-events:none}
+.inked .c.bl.on::after{animation:blot 1.8s ease-out .08s both}
+@keyframes blot{from{transform:scale(.2);opacity:.55}to{transform:scale(1);opacity:.14}}
+/* struck words: written, then a quick unsteady line through them */
+.hx-st{position:relative;color:color-mix(in srgb,currentColor 72%,transparent)}
+.hx-sx{position:absolute;left:-.12em;right:-.12em;top:48%;height:.42em;margin-top:-.21em;pointer-events:none;transform-origin:0 50%;transition:transform .34s cubic-bezier(.4,.1,.3,1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C18 4.2 30 6.8 48 4.6S82 3.4 99 4.2' stroke='%23e9dcc4' stroke-width='1.6' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:.85}
+.hx-fast{letter-spacing:-.01em}
+.hx-fast .c{font-weight:400}
+.hx-slow .c{font-weight:650}
+.hx-slow{letter-spacing:.03em}
+/* a margin note: smaller, a pencil-grey ink, leaning */
+.hx-note{float:right;clear:right;max-width:42%;margin:.1em -4px .2em .7em;padding:0 0 0 .5em;font-size:.72em;line-height:1.18;color:var(--pencil);text-indent:0;transform:rotate(-3.5deg);border-left:1px solid color-mix(in srgb,var(--pencil) 40%,transparent)}
+/* letters that come loose and drift, then gather again */
+.inked .hx-drift .c.on{animation:ink var(--d,.22s) ease-out both,dry 2.6s ease-out both,drf var(--dd,9s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes drf{0%{transform:translateY(var(--y,0)) rotate(var(--r,0deg))}100%{transform:translate(var(--dx,0),calc(var(--y,0) + var(--dy,0))) rotate(calc(var(--r,0deg) + var(--dr,0deg)));opacity:.62}}
+/* the pen */
+.nib{position:absolute;left:0;top:0;width:44px;height:44px;margin:-42px 0 0 -2px;pointer-events:none;z-index:3;opacity:0;transition:transform .09s linear,opacity .6s ease;filter:drop-shadow(0 0 6px var(--wetg))}
+.nib.on{opacity:.85}
+.nib svg{width:100%;height:100%;overflow:visible}
+.text.writing,.disc.writing{cursor:pointer}
+.disc{font-size:23px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.inked .c.on,.inked .ess.on,.inked .c.bl.on::after,.inked .hx-drift .c.on{animation:none}.nib{display:none}.hx-sx{transition:none}}
+/* the present moment: printed, clear, breathing a little. A thin line of light marks where the journal stops and you begin */
+.choices{position:relative;padding-top:16px}
+.choices::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 55%,transparent),transparent);animation:nowb 6s ease-in-out infinite alternate}
+.choices::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px rgba(255,190,100,.45);animation:nowb 6s ease-in-out infinite alternate}
+@keyframes nowb{from{opacity:.35}to{opacity:1}}
+.choices.wait::before,.choices.wait::after{opacity:0;animation:none}
+@media(prefers-reduced-motion:reduce){.choices::before,.choices::after{animation:none}}
+/* light that moves across the whole picture, slow as weather */
+.lsh{position:absolute;inset:-25%;pointer-events:none;z-index:1;background:radial-gradient(32% 40% at 30% 42%,rgba(255,196,130,.11),transparent 70%),radial-gradient(28% 36% at 72% 58%,rgba(160,120,255,.09),transparent 70%),radial-gradient(24% 30% at 52% 20%,rgba(110,240,210,.06),transparent 70%);animation:lsh 74s ease-in-out infinite alternate}
+@keyframes lsh{0%{transform:translate3d(-6%,2%,0) rotate(0)}50%{transform:translate3d(4%,-3%,0) rotate(4deg)}100%{transform:translate3d(7%,3%,0) rotate(-3deg)}}
+/* colour: deeper saturation everywhere; the dream knob (data-dream 0..3) lets hue breathe and glow rise */
+.scene{filter:saturate(1.16) contrast(1.04)}
+.scene[data-dream="1"]{animation:hue1 34s ease-in-out infinite alternate;will-change:filter}
+.scene[data-dream="2"]{animation:hue2 30s ease-in-out infinite alternate;will-change:filter}
+.scene[data-dream="3"]{animation:hue3 26s ease-in-out infinite alternate;will-change:filter}
+@keyframes hue1{from{filter:saturate(1.18) contrast(1.04) hue-rotate(-4deg)}to{filter:saturate(1.3) contrast(1.05) hue-rotate(6deg)}}
+@keyframes hue2{from{filter:saturate(1.25) contrast(1.05) hue-rotate(-12deg) brightness(1.02)}to{filter:saturate(1.45) contrast(1.06) hue-rotate(16deg) brightness(1.05)}}
+@keyframes hue3{0%{filter:saturate(1.35) contrast(1.06) hue-rotate(-24deg) brightness(1.03)}50%{filter:saturate(1.6) contrast(1.07) hue-rotate(10deg) brightness(1.07)}100%{filter:saturate(1.45) contrast(1.06) hue-rotate(32deg) brightness(1.04)}}
+.dbl{transform-box:fill-box;transform-origin:50% 50%;animation:dbl 11s ease-in-out infinite alternate}
+@keyframes dbl{from{transform:scale(.9);opacity:.6}to{transform:scale(1.1);opacity:1}}
+.dbio{animation:dbio 12s ease-in-out infinite;opacity:0}
+@keyframes dbio{0%{transform:translate(0,0);opacity:0}18%{opacity:1}45%{opacity:.3;transform:translate(9px,-14px)}70%{opacity:.95}100%{transform:translate(-7px,-30px);opacity:0}}
+.daur{transform-box:fill-box;transform-origin:50% 100%;animation:daur 32s ease-in-out infinite alternate}
+@keyframes daur{0%{transform:translateX(-40px) skewX(-4deg) scaleY(.92);opacity:.55}50%{opacity:1}100%{transform:translateX(46px) skewX(5deg) scaleY(1.08);opacity:.7}}
+.dflow{animation:dflow 14s linear infinite}
+@keyframes dflow{from{stroke-dashoffset:1700}to{stroke-dashoffset:0}}
+.dspin{animation:mspin 200s linear infinite}
+.dspinr{animation:mspin 260s linear infinite reverse}
+.dbrm{animation:dbrm 9s ease-in-out infinite alternate}
+@keyframes dbrm{from{transform:scale(.94);opacity:.7}to{transform:scale(1.05);opacity:1}}
+.dring{animation:dring 12s ease-out infinite;opacity:0}
+@keyframes dring{0%{transform:scale(.35);opacity:0}20%{opacity:.8}100%{transform:scale(1.35);opacity:0}}
+.dfr{animation:dfr 8s ease-in-out infinite alternate}
+@keyframes dfr{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lsh,.scene[data-dream],.dbl,.dbio,.daur,.dflow,.dspin,.dspinr,.dbrm,.dring,.dfr{animation:none}.dbio{opacity:.7}.dring{opacity:.25}}
 .choices{transition:opacity .2s ease}
 .choices.wait{opacity:0;pointer-events:none}
 .choices.cin button{animation:cin .7s ease both}
@@ -171,9 +259,10 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 .hots.first .hg{animation:hsfirst 2.6s ease-in-out 2}
 @keyframes hsfirst{0%,100%{opacity:0}50%{opacity:.42}}
 @media(prefers-reduced-motion:reduce){.hots.first .hg,.hs.tap .hg{animation:none}}
-.disc:not(:empty){margin:6px 0 4px;padding:12px 16px 2px;border:1px solid #2e2738;border-radius:12px;background:linear-gradient(180deg,rgba(240,180,88,.07),rgba(240,180,88,.02));color:#e8e0cf}
+.disc:not(:empty){position:relative;margin:4px 0 6px;padding:10px 6px 2px;border-top:1px dashed rgba(240,180,88,.3);background:linear-gradient(180deg,rgba(240,180,88,.07),transparent 80%);color:#f0e4cc}
+.text .ess,.disc .ess{font-family:Alegreya,Georgia,serif;line-height:1.55}
 .disc p{margin:0 0 10px}
-.disc .dgo{font:inherit;font-size:16px;font-style:italic;color:var(--gold);background:none;border:0;border-bottom:1px dashed #6a5a3a;padding:4px 0 2px;margin:0 0 12px;cursor:pointer}
+.disc .dgo{font:inherit;font-family:Alegreya,Georgia,serif;font-size:16px;font-style:italic;color:var(--gold);background:none;border:0;border-bottom:1px dashed #6a5a3a;padding:4px 0 2px;margin:0 0 12px;cursor:pointer}
 .disc .dgo::before{content:"\2192  "}
 .disc .dgo:hover,.disc .dgo:focus-visible{border-bottom-color:var(--gold);outline:none}
 .disc .ess{font-size:16px;color:var(--dim)}
@@ -206,8 +295,8 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 <div class="wrap">
   <div class="scene" id="scene"></div>
   <div class="story">
-    <div id="text" class="text" aria-live="polite"></div>
-    <div id="disc" class="disc" aria-live="polite"></div>
+    <div class="page"><div id="text" class="text" aria-live="polite"></div>
+    <div id="disc" class="disc" aria-live="polite"></div></div>
     <div id="choices" class="choices"></div>
     <div class="foot"><span id="where"></span><span class="fb"><button id="snd" type="button" aria-pressed="false">Sound on</button><button id="restart" type="button">Start over</button></span></div>
   </div>
@@ -736,6 +825,11 @@ return{
   get started(){return on},get muted(){return muted},
   sfx(nm,o){if(!on||!ctx)return;try{const V={owl:()=>owl(.05,R(-.6,.6)),frog:()=>{frog(.06,R(-.5,.5));setTimeout(()=>{if(on)frog(.04,R(-.5,.5))},500)},breath:()=>breath(.035,.4),tick:()=>tick(),bugle:()=>bugle(.02,.7),bow:()=>bow('soft_1'),whoosh:()=>whoosh(),bub:()=>{bub(.04,R(-.5,.5));bub(.03,R(-.5,.5),null,.18)},chime:()=>chime(.03,R(-.5,.5)),click:()=>{const t0=now();for(let i=0;i<5;i++)pop(t0+i*R(.04,.12),.02,null,R(-.4,.4))},steps:()=>steps('grass',3,.5,.1)};if(SFXN[nm])SFXN[nm](SFX);else if(V[nm])V[nm]();else play(nm,o||{v:.14,w:.3})}catch(e){}},
   begin,ext,spaceOf,seasonOf,
+  /* a pen on paper: a very quiet scratch of filtered noise, broken into little strokes. n is about the number of letters */
+  scratch(n=4,v=1){if(!on||!ctx||muted)return;try{const t=now()+.01,d=Math.min(.42,.05+n*.03),s=ctx.createBufferSource();s.buffer=noise('white');
+    const bp=filt('bandpass',R(3000,4800),1.2),hp=filt('highpass',1800,.7),g=out(R(-.12,.12),.04),L=14,c=new Float32Array(L);
+    for(let i=0;i<L;i++)c[i]=i==0||i==L-1?.0001:.0038*v*R(.2,1);g.gain.value=.0001;g.gain.setValueCurveAtTime(c,t,d);
+    s.connect(bp);bp.connect(hp);hp.connect(g);s.start(t,R(0,7));s.stop(t+d+.05)}catch(e){}},
   gesture(){if(!on&&!muted)begin();else{if(ctx&&ctx.state!='running')unlock();tick()}},
   node(k,n,S){const fresh=k!==lastK;if(fresh)apply(k,n,S,true);lastS=S;lastN=n;if(fresh){lastK=k;lastArt=n.art}},
   toggle(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}if(muted)stop();else begin();return muted}
@@ -750,10 +844,11 @@ const hx=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16));
 const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const f=n=>Math.round(n*10)/10;
 const PAL={
- dusk:{sky:['#1c1932','#4d3658','#d07f5c'],sun:'#f3a766',far:'#5d4a66',mid:'#3a3047',hill:'#262433',ground:'#1b1f1b',grass:'#2f3a2a',lite:'#e9a370'},
- late:{sky:['#100f23','#2b2448','#7a4d5e'],sun:'#c8785c',far:'#3e3553',mid:'#2b2639',hill:'#1d1c27',ground:'#141714',grass:'#232b22',lite:'#c88b6a'},
- night:{sky:['#05060e','#0d1027','#1f2142'],sun:'#4b4f86',far:'#20233b',mid:'#171a2b',hill:'#11131c',ground:'#0b0d0c',grass:'#18201a',lite:'#8f9cc8'}
+ dusk:{sky:['#1b1638','#5a3168','#e67a50'],sun:'#ffaa5c',far:'#634873',mid:'#3c2f50',hill:'#26223a',ground:'#18201a',grass:'#2d4128',lite:'#ffa96c'},
+ late:{sky:['#0f0c2b','#2f2258','#8f4466'],sun:'#e07a5a',far:'#41356c',mid:'#2c2647',hill:'#1c1a2e',ground:'#121813',grass:'#203024',lite:'#e88f6c'},
+ night:{sky:['#04051a','#0c1238','#1e2558'],sun:'#5460b0',far:'#1f2648',mid:'#161b36',hill:'#10131f',ground:'#0a0e0c',grass:'#152419',lite:'#98aaea'}
 };
+let DL=0; /* the dream level of the scene being painted (0..3), readable by painters as HS.art.DL */
 let CUR=PAL.dusk; /* the palette being painted: defs() sets it so ridges, land and trees catch the same light */
 const defs=(p,extra='')=>{CUR=p;return `<defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset=".58" stop-color="${p.sky[1]}"/><stop offset="1" stop-color="${p.sky[2]}"/></linearGradient>
@@ -848,6 +943,84 @@ function steam(x,y,n=4,w=40,seed=1){const r=rng(seed);let o='';for(let i=0;i<n;i
 function sparks(seed,x,y,w,n,col='#ffd38a'){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x+(r()-.5)*w)}" cy="${f(y-r()*20)}" r="${f(1+r()*1.8)}" fill="${col}" class="spark" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(2.6+r()*2.8)}s"/>`;return o}
 function leaves(seed,n,x0,x1,y0,cols){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*60)}" rx="${f(5+r()*4)}" ry="${f(2.5+r()*2)}" fill="${cols[i%cols.length]}" class="leaf" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(11+r()*9)}s"/>`;return o}
 const pk=s=>s.visits>=4?'night':s.visits>=2?'late':'dusk';
+/* ================= dream layer: nature that turns quietly strange =================
+ A library of slow, glowing, living patterns. Each helper returns SVG markup in the 1600 by 900 viewBox and is safe
+ to call from any painter (the engine puts DDEFS in every scene). Motion is transform and opacity (one stroke-dashoffset
+ for flowing light), capped counts, all off under reduced motion. The engine also lays A.dream(level) over a scene when its
+ dream level is above 0 (n.dream, register({dream:{art:level}}), small worlds 2, or HS.lift). See PLUGIN.md. */
+const DCOL=['#6ff7d8','#9dff9a','#b48cff','#ff8ad8','#ffd27a','#7ac8ff'];
+const DNIGHT=['#6ff7d8','#7ac8ff','#b48cff'],DWARM=['#ffd27a','#ff8ad8','#9dff9a'];
+const okc=c=>/^#[0-9a-f]{6}$/i.test(c)?c.toLowerCase():DCOL[0];
+const gid=c=>'dg'+okc(c).slice(1);
+const dgr=c=>{c=okc(c);return `<radialGradient id="${gid(c)}"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".28" stop-color="${c}" stop-opacity=".32"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`};
+const DDEFS=`<defs>${DCOL.map(dgr).join('')}</defs>`;
+/* a gradient for any colour: built-in for DCOL, else carried with the markup */
+const dfill=c=>{c=okc(c);return[`url(#${gid(c)})`,DCOL.includes(c)?'':`<defs>${dgr(c)}</defs>`]};
+const dlv=(L)=>Math.max(0,Math.min(3,+L||0));
+/* soft bloom of light that swells and settles */
+function bloom(x,y,r,col='#ffd27a',o=.5){const[u,d]=dfill(col);return `${d}<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="${u}" class="dbl" style="animation-delay:-${f(((x*7+y)%11))}s"/></g>`}
+/* bioluminescent specks: a bright core in a coloured glow, rising and fading (max 40) */
+function biolum(seed,n,x0=0,x1=W,y0=300,y1=H,cols=DCOL.slice(0,3),size=1){const r=rng(seed);n=Math.min(40,n|0);let o='',d='';cols.forEach(c=>{d+=dfill(c)[1]});
+ for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),R=f((1.1+r()*2.3)*size),c=cols[i%cols.length];
+  o+=`<g class="dbio" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(9+r()*9)}s"><circle cx="${x}" cy="${y}" r="${f(R*7)}" fill="${dfill(c)[0]}"/><circle cx="${x}" cy="${y}" r="${R}" fill="#f6fff9"/></g>`}
+ return d+o}
+/* aurora: curtains of light that lean and breathe across the sky */
+function aurora(seed,y=170,op=.5,cols=DNIGHT){const r=rng(seed);let o=`<g opacity="${op}">`;
+ cols.slice(0,3).forEach((c,i)=>{c=okc(c);const id=`dau${seed|0}_${i}`,p=[r()*6.3,r()*6.3,r()*6.3],k=[.002+r()*.002,.006+r()*.004,.004+r()*.003],yb=y+i*38+r()*30;
+  let top='',bot='';const pts=[];for(let x=-120;x<=W+120;x+=40){const b=yb+Math.sin(x*k[0]+p[0])*60+Math.sin(x*k[1]+p[1])*18,h=120+Math.sin(x*k[2]+p[2])*70+i*20;pts.push([x,b,h])}
+  bot=pts.map(([x,b],j)=>`${j?'L':'M'}${f(x)} ${f(b)}`).join('');top=pts.reverse().map(([x,b,h])=>`L${f(x)} ${f(b-h)}`).join('');
+  o+=`<linearGradient id="${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c}" stop-opacity="0"/><stop offset=".1" stop-color="${c}" stop-opacity=".8"/><stop offset=".45" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient>`+
+   `<g class="daur" style="animation-delay:-${f(r()*30)}s;animation-duration:${f(26+r()*14)}s"><path d="${bot}${top}Z" fill="url(#${id})"/></g>`});
+ return o+'</g>'}
+/* flowing light lines: threads of light that travel along a slow curve (max 6) */
+function lightLines(seed,n=3,y0=320,y1=820,cols=DCOL,op=.6,w=2){const r=rng(seed);n=Math.min(6,n|0);let o=`<g opacity="${op}" fill="none" stroke-linecap="round">`;
+ for(let i=0;i<n;i++){const c=okc(cols[i%cols.length]);let y=y0+r()*(y1-y0),d=`M-120 ${f(y)}Q${f(-20)} ${f(y+(r()-.5)*160)} ${f(100)} ${f(y)}`;
+  for(let x=320;x<=W+240;x+=220){y=Math.max(y0-60,Math.min(y1+60,y+(r()-.5)*170));d+=`T${x} ${f(y)}`}
+  const st=`animation-delay:-${f(r()*14)}s;animation-duration:${f(11+r()*9)}s`;
+  o+=`<path d="${d}" stroke="${c}" stroke-width="${f(w*7)}" stroke-opacity=".1" stroke-dasharray="260 1440" class="dflow" style="${st}"/><path d="${d}" stroke="${c}" stroke-width="${w}" stroke-dasharray="170 1530" class="dflow" style="${st}"/>`}
+ return o+'</g>'}
+/* repeat any markup around a centre: n copies, every other one mirrored (no ids inside the markup) */
+function kaleido(markup,n,cx=800,cy=450,mirror=true){n=Math.max(2,Math.min(24,n|0));let o='<g>';
+ for(let i=0;i<n;i++)o+=`<g transform="translate(${cx} ${cy}) rotate(${f(i*360/n)})${mirror&&i%2?' scale(-1 1)':''} translate(${-cx} ${-cy})">${markup}</g>`;return o+'</g>'}
+/* a mandala made of nature: petals, seeds and veins in rings, turning very slowly and breathing */
+function mandala(cx,cy,R,n=12,cols=DCOL,seed=1,op=.4){const r=rng(seed);n=Math.max(4,Math.min(24,n|0));let w='';const L=3+Math.floor(r()*3);
+ for(let k=0;k<L;k++){const rr=R*(.25+.75*(k+1)/L),c=okc(cols[k%cols.length]),t=r();
+  if(t<.38)w+=`<ellipse cx="0" cy="${f(-rr*.68)}" rx="${f(rr*.09+3)}" ry="${f(rr*.27)}" fill="none" stroke="${c}" stroke-width="1.6"/>`;
+  else if(t<.72)w+=`<path d="M0 ${f(-rr*.42)}Q${f(rr*.19)} ${f(-rr*.74)} 0 ${f(-rr)}Q${f(-rr*.19)} ${f(-rr*.74)} 0 ${f(-rr*.42)}Z" fill="${c}" fill-opacity=".13" stroke="${c}" stroke-width="1.2"/><path d="M0 ${f(-rr*.45)}L0 ${f(-rr*.95)}" stroke="${c}" stroke-width=".8" opacity=".6"/>`;
+  else w+=`<circle cx="0" cy="${f(-rr)}" r="${f(2.4+rr*.025)}" fill="${c}"/><path d="M0 ${f(-rr*.3)}Q${f(rr*.08)} ${f(-rr*.62)} 0 ${f(-rr*.9)}" stroke="${c}" stroke-width="1" fill="none" opacity=".55"/>`}
+ let o=`<g opacity="${op}" transform="translate(${cx} ${cy})"><g class="${r()<.5?'dspin':'dspinr'}"><g class="dbrm" style="animation-delay:-${f(r()*9)}s">`;
+ for(let i=0;i<n;i++)o+=`<g transform="rotate(${f(i*360/n)})">${w}</g>`;
+ o+=`<circle r="${f(R*.2)}" fill="none" stroke="${okc(cols[0])}" stroke-width="1" opacity=".5"/><circle r="${f(R*.06)}" fill="${dfill(cols[1]||cols[0])[0]}"/>`;
+ return dfill(cols[1]||cols[0])[1]+o+'</g></g></g>'}
+/* a seed head: dots on the golden angle, like a sunflower's face, turning and breathing (max 260) */
+function phyllo(cx,cy,R,n=140,cols=DCOL,op=.35){n=Math.min(260,n|0);let o=`<g opacity="${op}" transform="translate(${cx} ${cy})"><g class="dspin"><g class="dbrm">`;
+ for(let i=1;i<=n;i++){const a=i*2.39996,rr=R*Math.sqrt(i/n);o+=`<circle cx="${f(Math.cos(a)*rr)}" cy="${f(Math.sin(a)*rr)}" r="${f(1+2.6*i/n)}" fill="${okc(cols[i%cols.length])}"/>`}
+ return o+'</g></g></g>'}
+/* fractal branching: a tree, a root, a vein of frost or lightning in the leaf. Thick to thin, breathing (max 360 strokes) */
+function fractal(seed,x,y,len,ang=-90,depth=6,col='#9dff9a',w=2,op=.5,spread=26){const r=rng(seed),P=Array.from({length:depth+1},()=>'');let cnt=0;
+ const br=(x,y,l,a,d)=>{if(d>depth||l<2||cnt>360)return;cnt++;const rad=a*Math.PI/180,x2=x+Math.cos(rad)*l,y2=y+Math.sin(rad)*l;
+  P[d]+=`M${f(x)} ${f(y)}Q${f((x+x2)/2+(r()-.5)*l*.22)} ${f((y+y2)/2+(r()-.5)*l*.22)} ${f(x2)} ${f(y2)}`;
+  const k=r()<.28?3:2;for(let i=0;i<k;i++)br(x2,y2,l*(.64+r()*.14),a+(i-(k-1)/2)*spread*(.6+r()*.8)+(r()-.5)*10,d+1)};
+ br(x,y,len,ang,0);col=okc(col);
+ return `<g opacity="${op}" fill="none" stroke="${col}" stroke-linecap="round" class="dfr" style="animation-delay:-${f(r()*8)}s">`+P.map((d,i)=>d?`<path d="${d}" stroke-width="${f(w*(1-i/(depth+1))+.3)}"/>`:'').join('')+(P[0]?`<path d="${P[0]}${P[1]}" stroke-width="${f(w*6)}" stroke-opacity=".12"/>`:'')+'</g>'}
+/* breathing rings: slow circles that open outward like a breath let go */
+function breathe(cx,cy,r,col='#b48cff',n=3,op=.5){col=okc(col);let o=`<g opacity="${op}" fill="none" stroke="${col}">`;
+ for(let i=0;i<n;i++)o+=`<circle cx="${cx}" cy="${cy}" r="${r}" stroke-width="${f(2.4-i*.5)}" class="dring" style="transform-origin:${cx}px ${cy}px;animation-delay:-${f(i*12/n)}s"/>`;return o+'</g>'}
+/* the whole layer at a level: 1 a glow and a few specks, 2 aurora or a seed head and threads of light, 3 a slow mandala and branching light.
+   o: {seed, space:'out'|'room'|'micro'|..., night, sx, sy (where the light is), cols} */
+function dream(L,o={}){L=dlv(L);if(!L)return '';
+ const seed=(o.seed|0)||7,r=rng(seed*31+L),sp=o.space||'out',out=sp=='out',mic=sp=='micro',night=!!o.night,cols=o.cols||(night||mic?DNIGHT:DWARM);
+ const sx=o.sx!=null?+o.sx:800,sy=o.sy!=null?+o.sy:(out?520:450);
+ let s='<g class="dream" pointer-events="none">';
+ s+=bloom(sx,sy,240+L*70,cols[0],.1+L*.07);
+ if(L>=2&&out&&!mic)s+=aurora(seed,110+r()*70,.16+L*.1,night?DNIGHT:['#ff8ad8','#ffd27a','#9dff9a']);
+ if(L>=2&&mic)s+=phyllo(800,450,380,150,cols,.12+L*.03);
+ if(L>=3)s+=mandala(800,out?250:450,out?270:400,12,cols,seed,.2);
+ s+=lightLines(seed+3,L+(mic?1:0),mic?160:out?420:260,H-70,cols,.22+L*.12);
+ if(L>=2)s+=breathe(sx,sy,200,cols[2]||cols[0],3,.14+.06*L);
+ if(L>=3)s+=fractal(seed,-30,H+10,140,-58,6,cols[1],2.2,.32)+fractal(seed+1,W+30,H+10,140,-122,6,cols[0],2.2,.32);
+ s+=biolum(seed+5,[0,10,20,32][L],0,W,mic?60:out?400:180,H-30,cols);
+ return s+'</g>'}
 
 /* ================= scenes ================= */
 const ART={
@@ -1098,12 +1271,21 @@ function air(a,m,s,n){
 /* ================= story kit: shared by every chapter ================= */
 const N={},HOT={},QUIET=[],PLACES=[],SKILLED=[];
 const HOOKS={yard:[],yardText:[],nightfall:[],choices:{}},CHAPTERS=[],REG={};
+/* dream levels: by art (register({dream:{art:level}})), by node (n.dream: number or s=>number), small worlds 2 by default,
+   and a short lift that a choice or hotspot can give (HS.lift(level,nodes)) which fades one step per node */
+const DREAM={chapter:2};
+const outAt=a=>{try{return HS.spaceOf(a)=='out'}catch(e){return false}};
+const dreamOf=(n,s)=>{let l=n.dream!=null?(typeof n.dream=='function'?n.dream(s):n.dream):DREAM[n.art]!=null?(typeof DREAM[n.art]=='function'?DREAM[n.art](s,n):DREAM[n.art])
+    :MIC.has(n.art)?(n.d>=2?3:2):s&&pk(s)=='night'&&outAt(n.art)?1:0;
+  if(s&&s.dl&&s.dl.n>0)l=Math.max(+l||0,s.dl.l);return dlv(l)};
+const lift=(l=2,count=3)=>s=>{s.dl={l:dlv(l),n:count|0||1}};
 /* The registry. Every story file calls HS.register({...}) once (or a few times). See story/PLUGIN.md. */
 function register(m){
   const id=m.id||'anon';REG[id]=REG[id]||{nodes:[]};
   if(m.nodes)for(const[k,v]of Object.entries(m.nodes)){if(N[k]&&!m.replace)console.warn(`[${id}] node "${k}" already exists; overriding`);N[k]=v;REG[id].nodes.push(k)}
   if(m.art)Object.assign(ART,m.art);
   if(m.live)Object.assign(LIVE,m.live);
+  if(m.dream)Object.assign(DREAM,m.dream);
   if(m.hotspots)for(const[a,list]of Object.entries(m.hotspots))HOT[a]=(HOT[a]||[]).concat(list);
   (m.micro||[]).forEach(a=>MIC.add(a));
   (m.quiet||[]).forEach(k=>{if(!QUIET.includes(k))QUIET.push(k)});
@@ -1131,10 +1313,11 @@ const back=(label="Go back to the yard",g)=>[label,"yard",both(g,s=>s.visits++)]
 const WAYS={watch:"You keep looking before you touch. The land seems to like being looked at.",try:"Your hands have failed at something already today. They seem none the worse for it.",ask:"You keep asking. Strange, how often something answers.",sit:"You keep sitting down. Things come closer when you do.",feel:"You keep feeling your way. Your hands know more than you thought."};
 const topWay=s=>{let b='',m=0;for(const k in s.ways)if(s.ways[k]>m){m=s.ways[k];b=k}return b};
 Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,both,back,topWay,WAYS,
-  chapterOf,nextChapter,enterChapter,nightLines,yardExtra,hookLines,
+  chapterOf,nextChapter,enterChapter,nightLines,yardExtra,hookLines,DREAM,dreamOf,lift,
   art:{W,H,PAL,pk,rng,mix,f,defs,skyL,land,cob,stars,milky,ridge,mist,grass,trees,spruces,cattails,shimmer,cairn,glyph,stag,goat,fire,house,barn,
    LDEF,glow,ffly,motes,rips,breathAt,point,IRIS,mdefs,mbase,mlens,anim,cells,bubs,rods,hyph,ring,glowAt,
-   clouds,halo,moon,rays,haze,snow,steam,sparks,leaves,meteor,get CUR(){return CUR}}});
+   clouds,halo,moon,rays,haze,snow,steam,sparks,leaves,meteor,get CUR(){return CUR},
+   DCOL,DNIGHT,DWARM,DDEFS,dream,bloom,biolum,aurora,lightLines,kaleido,mandala,phyllo,fractal,breathe,get DL(){return DL}}});
 </script>
 <script>
 /* load STORY_FILES in order (async=false keeps order); the engine starts once all have run. A file that fails to load is skipped. */
@@ -1151,6 +1334,7 @@ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let PK=[];
 function go(k,fn){
   if(k=='@from')k=S.from||'yard';
+  if(S.dl){S.dl.n--;if(!(S.dl.n>0))delete S.dl}
   if(fn)fn(S);
   const n=N[k];if(!n)return;
   if(n.hid&&!(N[S.node]||{}).hid)S.from=S.node;
@@ -1172,14 +1356,23 @@ function paintScene(n,hs,first){
   const sc=el('scene'),pa=lastArtR;lastArtR=n.art;
   const zin=MIC.has(n.art)&&!MIC.has(pa),zout=!!pa&&MIC.has(pa)&&!MIC.has(n.art);
   const zo=S.zo||[800,450],org=`${f(zo[0]/W*100)}% ${f(zo[1]/H*100)}%`;
+  DL=dreamOf(n,S);
   const art=ART[n.art](S,n),live=LIVE[n.art]?LIVE[n.art](S,n):'';let ai='';try{ai=air(n.art,art+live,S,n)}catch(e){console.warn('air',e)}
+  /* the dream layer: glow, specks and threads of light at 1, aurora or a seed head at 2, a slow mandala and branching light at 3 */
+  let dl='';const night=lum(CUR.sky[2])<.2;
+  if(DL&&n.dreamLayer!==false)try{let sp='';try{sp=HS.spaceOf(n.art)}catch(e){}if(MIC.has(n.art))sp='micro';
+    const sm=art.match(/<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="820" ry="280" fill="url\(#sun\)"/);
+    dl=dream(DL,{seed:hash(n.art)%9973+1,space:sp||'out',night,sx:sm?+sm[1]:undefined,sy:sm?+sm[2]:undefined})}catch(e){console.warn('dream',e)}
+  sc.dataset.dream=DL;document.documentElement.dataset.dream=DL;
+  try{document.documentElement.style.setProperty('--tint',MIC.has(n.art)?okc(MG):CUR.sky[1])}catch(e){}
   /* phones: past a cap, extra twinkles, glints and drifting specks stay still (they keep their place and light) */
-  const cnt={},body=(art+live+ai).replace(/class="(tw|shim|mote|mdr)"/g,(m,c)=>(cnt[c]=(cnt[c]||0)+1)>(c=='mdr'?90:64)?'':m);
+  const cnt={},body=(DDEFS+art+dl+live+ai).replace(/class="(tw|shim|mote|mdr)"/g,(m,c)=>(cnt[c]=(cnt[c]||0)+1)>(c=='mdr'?90:64)?'':m);
   sc.querySelectorAll('.out').forEach(x=>x.remove());
   const old=sc.querySelector('.kb'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
   const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';
   const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${zin&&!still()?IRIS:''}</g>${hotsSvg(hs,first)}</svg>`;
-  if(calm){sc.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div>`;return}
+  if(calm){sc.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div><div class="lsh" aria-hidden="true"></div>`;return}
+  if(!sc.querySelector('.lsh'))sc.insertAdjacentHTML('beforeend','<div class="lsh" aria-hidden="true"></div>');
   const cam=old.querySelector('.cam');
   if(same){
     /* the same place: the camera keeps moving, only the picture crossfades */
@@ -1199,42 +1392,103 @@ function paintScene(n,hs,first){
     old.animate([{opacity:1},{opacity:0}],{duration:dur,easing:zin?'cubic-bezier(.6,0,.8,.6)':'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()}catch(e){old.remove()}
   setTimeout(()=>old.remove(),dur+400);
 }
-/* ---------- text that writes itself out (ported from the first game): a paragraph at a time, a breath at each stop.
-   Tap the text, the choices or press any key to show it all. Choices fade in when it is done. Off for reduced motion. ---------- */
+/* ---------- the journal hand: the story is written out in ink while you read it ----------
+   Each letter is a small stroke that wipes on, sits a little off the line and dries. A pen rides the line, pauses at
+   commas and stops, lifts between some words and leaves a blot now and then. Markup in node text (see PLUGIN.md):
+   ~~struck~~, {fast}..{/fast}, {slow}..{/slow}, {note:margin note}, {drift}..{/drift}, {pause}.
+   Tap the text, the choices or press any key to finish the page at once; the first key never picks a choice.
+   Choices appear when the writing is done. Reduced motion shows the page at once. ---------- */
 const TY={job:null,raf:0,last:'',skipAt:0};
+const MARK=x=>{let h=String(x)
+  .replace(/~~(.+?)~~/g,'<span class="hx-st">$1<i class="hx-sx" aria-hidden="true"></i></span>')
+  .replace(/\{note:([^}]*)\}/g,'<span class="hx-note">$1</span>')
+  .replace(/\{(fast|slow|drift)\}/g,'<span class="hx-$1">').replace(/\{\/(fast|slow|drift)\}/g,'</span>')
+  .replace(/\{pause\}/g,'<span class="hx-pause"></span>');
+  const open=(h.match(/<span/g)||[]).length,shut=(h.match(/<\/span>/g)||[]).length;
+  if(shut>open){let k=shut-open;h=h.replace(/<\/span>(?![\s\S]*<span)/g,m=>k-->0?'':m)}
+  return h+'</span>'.repeat(Math.max(0,open-shut))};
+/* the same line with the markup taken out: struck words are gone, a margin note reads in brackets */
+const plain=x=>String(x).replace(/~~(.+?)~~/g,'').replace(/\{note:([^}]*)\}/g,' ($1) ').replace(/\{\/?(fast|slow|drift|pause)\}/g,'').replace(/\s{2,}/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim();
+const NIB=`<svg viewBox="0 0 44 44"><path d="M2 42L7 33C14 22 26 10 42 2C36 14 24 28 11 37Z" fill="#efe3cb" fill-opacity=".72"/><path d="M7 33C14 22 26 10 42 2" stroke="#fff7e4" stroke-width=".7" fill="none" opacity=".7"/><path d="M2 42L9 34" stroke="#2a2030" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.4" cy="41.6" r="1.7" style="fill:var(--wet)"/></svg>`;
+function moveNib(job,c){const n=job.nib;if(!n)return;try{const a=c.getBoundingClientRect(),b=job.el.getBoundingClientRect();
+  n.style.transform=`translate(${f(a.right-b.left)}px,${f(a.bottom-b.top-a.height*.24+(Math.random()-.5)*3)}px)`;n.classList.add('on')}catch(e){}}
 function typeFinish(skipped){
   const j=TY.job;if(!j)return;TY.job=null;cancelAnimationFrame(TY.raf);
-  for(const x of j.nodes)x.node.nodeValue=x.full;
-  j.el.classList.remove('typing');j.el.removeAttribute('aria-busy');
-  j.el.querySelectorAll('.t-wait,.t-cur').forEach(x=>x.classList.remove('t-wait','t-cur'));
+  for(const u of j.U){if(u.k=='c'||u.k=='note'||u.k=='blk')u.el.classList.add('on');else if(u.k=='strike')u.el.classList.add('x')}
+  j.el.classList.remove('writing');j.el.removeAttribute('aria-busy');
+  if(j.nib){const n=j.nib;n.classList.remove('on');setTimeout(()=>n.remove(),700)}
   if(j.done)j.done(!!skipped);
+}
+/* split a page into strokes: letters (with their own lean, lift and weight), gaps, stops, struck words, notes, blocks */
+function inkSplit(e){
+  const U=[],rnd=Math.random;
+  e.querySelectorAll(':scope > p').forEach((p,pi)=>{
+    if(pi)U.push({k:'para'});
+    if(p.classList.contains('ess')){U.push({k:'blk',el:p});return}
+    const ph=rnd()*6.3;let idx=0;
+    const split=t=>{
+      const par=t.parentNode,pace=par.closest('.hx-fast')?'fast':par.closest('.hx-slow')?'slow':'',drift=!!par.closest('.hx-drift'),fr=document.createDocumentFragment();
+      for(const w of t.nodeValue.split(/(\s+)/)){if(!w)continue;
+        if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));U.push({k:'gap'});continue}
+        const ws=document.createElement('span');ws.className='w';const chars=[...w];
+        chars.forEach((c,ci)=>{const g=document.createElement('span');g.className='c';g.textContent=c;idx++;
+          const amp=pace=='fast'?1.9:pace=='slow'?.6:1,y=(Math.sin(idx*.37+ph)*.035+(rnd()-.5)*.03)*amp,r=((rnd()-.5)*2.6+(pace=='fast'?-3:0))*amp;
+          let st=`--y:${y.toFixed(3)}em;--r:${r.toFixed(2)}deg;font-weight:${Math.round((pace=='slow'?610:pace=='fast'?410:470)+(rnd()-.5)*90)}`;
+          if(pace)st+=`;--d:${pace=='fast'?.12:.42}s`;
+          if(drift)st+=`;--dx:${((rnd()-.5)*7).toFixed(1)}px;--dy:${((rnd()-.5)*6).toFixed(1)}px;--dr:${((rnd()-.5)*14).toFixed(0)}deg;--dd:${(7+rnd()*6).toFixed(1)}s;--dl:${(-rnd()*6).toFixed(1)}s`;
+          g.style.cssText=st;
+          if(ci==chars.length-1&&/[a-z]/i.test(c)&&rnd()<.13)g.classList.add('bl');
+          ws.appendChild(g);U.push({k:'c',el:g,c,pace,w:ci?0:chars.length})});
+        fr.appendChild(ws)}
+      par.replaceChild(fr,t)};
+    const walk=node=>{for(const ch of [...node.childNodes]){
+      if(ch.nodeType==3){if(ch.nodeValue)split(ch)}
+      else if(ch.nodeType==1){
+        if(ch.classList.contains('hx-pause')){U.push({k:'hold',ms:700});continue}
+        if(ch.classList.contains('hx-sx')||ch.classList.contains('sr'))continue;
+        if(ch.classList.contains('hx-note'))U.push({k:'note',el:ch});
+        walk(ch);
+        if(ch.classList.contains('hx-st'))U.push({k:'strike',el:ch})}}};
+    walk(p);
+  });
+  e.querySelectorAll(':scope > button').forEach(b=>U.push({k:'blk',el:b}));
+  return U;
 }
 function typeOut(e,done){
   typeFinish();
+  e.classList.remove('writing','inked');
   if(still()||(window.__story&&window.__story.instant)){if(done)done(true);return}
-  const nodes=[];
-  e.querySelectorAll(':scope > p').forEach(p=>{p.classList.add('t-wait');const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let t;
-    while((t=w.nextNode())){if(t.nodeValue.length){nodes.push({node:t,full:t.nodeValue,p});t.nodeValue=''}}});
-  e.querySelectorAll(':scope > button').forEach(b=>b.classList.add('t-wait'));
-  const job={el:e,nodes,done};TY.job=job;
-  if(!nodes.length){typeFinish();return}
-  e.classList.add('typing');e.setAttribute('aria-busy','true');
-  /* calm and readable: about 30 letters a second, a little quicker for long passages */
-  const total=nodes.reduce((a,x)=>a+x.full.length,0),cps=Math.min(48,30*Math.sqrt(Math.max(1,total/400)));
-  let i=0,pos=0,budget=0,last=performance.now(),hold=0;
+  const U=inkSplit(e),job={el:e,U,done,nib:null};TY.job=job;
+  if(!U.some(u=>u.k=='c'||u.k=='blk')){typeFinish();return}
+  e.classList.add('writing','inked');e.setAttribute('aria-busy','true');
+  const nib=document.createElement('span');nib.className='nib';nib.setAttribute('aria-hidden','true');nib.innerHTML=NIB;e.appendChild(nib);job.nib=nib;
+  /* calm and readable: about 29 letters a second, a little quicker for long pages; {fast} costs less, {slow} more */
+  const total=U.filter(u=>u.k=='c').length,cps=Math.min(46,29*Math.sqrt(Math.max(1,total/400)));
+  let i=0,budget=0,last=performance.now(),hold=0,lastScr=0;
   const step=now=>{
     if(TY.job!==job)return;
     if(now<hold){last=now;TY.raf=requestAnimationFrame(step);return}
     budget+=Math.min(.1,(now-last)/1000)*cps;last=now;
-    while(budget>=1&&i<nodes.length){
-      const cur=nodes[i];if(cur.p.classList.contains('t-wait')){e.querySelectorAll('.t-cur').forEach(x=>x.classList.remove('t-cur'));cur.p.classList.remove('t-wait');cur.p.classList.add('t-cur')}
-      const c=cur.full[pos++];cur.node.nodeValue=cur.full.slice(0,pos);budget-=1;
-      if(pos>=cur.full.length){i++;pos=0;if(i<nodes.length&&nodes[i].p!==cur.p){hold=now+480;budget=0;break}}
-      const nx=cur.full[pos]||' ';
-      if('.!?'.includes(c)&&nx==' '){hold=now+340;budget=0;break}
-      if(',;:'.includes(c)&&nx==' '){hold=now+130;budget=0;break}
+    let lastC=null;
+    while(i<U.length){
+      const u=U[i];
+      if(u.k=='c'){const cost=u.pace=='fast'?.45:u.pace=='slow'?2.1:1;if(budget<cost)break;budget-=cost;
+        u.el.classList.add('on');lastC=u.el;i++;
+        if(u.w&&now-lastScr>130){lastScr=now;try{window.HS&&HS.scratch&&HS.scratch(u.w,u.pace=='slow'?1.3:u.pace=='fast'?.7:1)}catch(_){}}
+        const nx=U[i],end=!nx||nx.k!='c';
+        if(end&&'.!?'.includes(u.c)){hold=now+(u.pace=='fast'?160:360);budget=0;break}
+        if(end&&',;:'.includes(u.c)){hold=now+(u.pace=='fast'?60:140);budget=0;break}
+        continue}
+      i++;
+      if(u.k=='gap'){if(Math.random()<.16){hold=now+40+Math.random()*90;budget=0;break}continue}
+      if(u.k=='para'){hold=now+520;budget=0;break}
+      if(u.k=='hold'){hold=now+u.ms;budget=0;break}
+      if(u.k=='strike'){u.el.classList.add('x');hold=now+560;budget=0;try{window.HS&&HS.scratch&&HS.scratch(7,1.5)}catch(_){}break}
+      if(u.k=='note'){u.el.classList.add('on');hold=now+320;budget=0;break}
+      if(u.k=='blk'){u.el.classList.add('on');hold=now+(u.el.tagName=='P'?700:200);budget=0;break}
     }
-    if(i<nodes.length)TY.raf=requestAnimationFrame(step);else typeFinish();
+    if(lastC)moveNib(job,lastC);
+    if(i<U.length)TY.raf=requestAnimationFrame(step);else typeFinish();
   };
   TY.raf=requestAnimationFrame(step);
 }
@@ -1276,7 +1530,9 @@ function ripple(x,y){
   ['ripl','ripl r2'].forEach(c=>{const d=document.createElement('div');d.className=c;d.style.left=f(x-r.left)+'px';d.style.top=f(y-r.top)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1700)});
 }
 /* ---------- the picture is touchable ---------- */
-const fmt=x=>typeof x=='string'?`<p>${esc(x)}</p>`:x.l?`<p class="letter">${esc(x.l)}</p>`:x.e?`<p class="ess"><b>The essentials.</b> ${esc(x.e)}</p>`:`<p class="voice">${esc(x.v)}</p>`;
+/* a journal line: a hidden plain copy for screen readers, the written copy (with its markup) for the eye */
+const hwp=(x,cls)=>`<p${cls?` class="${cls}"`:''}><span class="sr">${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`;
+const fmt=x=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:hwp(x.v,'voice');
 function hotsFor(n){return (HOT[n.art]||[]).filter(h=>{h.k=n.art+'.'+h.id;return !h.when||h.when(S,n)})}
 function hotsSvg(hs,first){
   if(!hs.length)return'';
@@ -1308,7 +1564,8 @@ document.addEventListener('visibilitychange',()=>document.documentElement.classL
 el('restart').onclick=()=>{reset();render()};
 function sndLabel(){const b=el('snd');if(!b||!window.HS)return;const off=HS.muted;b.textContent=off?'Sound off':'Sound on';b.setAttribute('aria-pressed',off?'true':'false')}
 el('snd').onclick=()=>{try{HS.toggle()}catch(e){}render()};
-window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,typeFinish,get typing(){return !!TY.job},get S(){return S},set S(v){S=v},reset};
+HS.plain=plain;HS.mark=MARK;
+window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,typeFinish,plain,MARK,get dream(){return DL},get typing(){return !!TY.job},get S(){return S},set S(v){S=v},reset};
 function start(d){S=d&&d.node&&N[d.node]?d:null;if(!S)reset();else{for(const[k,v]of Object.entries({found:{},marks:[],seenArt:[],been:[]}))if(!S[k])S[k]=v}render()}
 HS_READY.then(()=>{
   PK=PLACES.map(x=>x[1]);window.__story.ready=true;

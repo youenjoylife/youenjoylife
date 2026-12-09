@@ -300,7 +300,7 @@ const ART={
 /* ---- living light: one focal motion per scene ---- */
 const LIVE={
  garden_beds:s=>A.LDEF+A.glow(1314,480,70,50,.4)+(s.visits>=4?'':A.ffly(481,100,1000,640,860,s.visits>=2?4:7)),
- garden_shed:s=>A.LDEF+A.motes(483,760,1440,300,820,24,'#ffe6b8')+`<ellipse cx="910" cy="150" rx="70" ry="64" fill="url(#lw)" class="pulse" opacity=".3"/>`,
+ garden_shed:s=>A.LDEF+A.rays(1320,240,4,820,18,128,484,.38)+A.motes(483,760,1440,300,820,24,'#ffe6b8')+`<ellipse cx="910" cy="150" rx="70" ry="64" fill="url(#lw)" class="pulse" opacity=".3"/>`,
  garden_bays:s=>A.LDEF+[0,1,2,3,4].map(i=>`<ellipse cx="${780+i*22}" cy="${600-i*6}" rx="${46+i*6}" ry="${30+i*4}" fill="#c8c0d8" opacity=".34" filter="url(#soft)" class="smk" style="animation-delay:-${f(i*2.1)}s;animation-duration:${9+i}s"/>`).join('')+A.glow(805,660,170,60,.22,'pulse'),
  garden_orchard:s=>A.LDEF+`<circle cx="1360" cy="150" r="220" fill="url(#lc)" class="pulse slow"/>`+A.motes(485,200,1500,300,800,14,'#f0e0c0')+A.leaves(486,8,200,1500,260,['#d8903a','#c8702a','#e8b04a']),
  garden_crocks:(s,n)=>A.LDEF+A.glow(480,462,150,120,.5)+A.motes(487,40,900,120,760,16,'#c8bedc')

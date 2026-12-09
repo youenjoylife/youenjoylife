@@ -397,7 +397,7 @@ const ART={
  arc_window:(s,n)=>{let o=A.defs(SP.winter,`<linearGradient id="arcwl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a1e"/><stop offset="1" stop-color="#5c4532"/></linearGradient>`)+`<rect width="${W}" height="${H}" fill="url(#arcwl)"/>`;
   o+=`<path d="M640 120H1180V580H640Z" fill="#c8d0e4"/><path d="M640 400Q900 360 1180 410V580H640Z" fill="#eef0f8"/>`+A.spruces(461,640,1180,420,6,'#6a7290',.8)+`<path d="M910 120V580M640 350H1180" stroke="#2a1d12" stroke-width="12"/><rect x="620" y="580" width="580" height="30" fill="#2a1d12"/><rect x="560" y="610" width="700" height="110" fill="#4a3a2e"/><path d="M580 640q330 -30 660 0" stroke="#7a6a8a" stroke-width="30" fill="none" opacity=".6"/>`;
   o+=`<g transform="translate(250 520)"><rect x="-90" y="-60" width="180" height="200" rx="10" fill="#151213"/><rect x="-60" y="-10" width="120" height="70" rx="6" fill="#ff9a4a" opacity=".55"/><rect x="-14" y="-400" width="28" height="340" fill="#121010"/></g><ellipse cx="250" cy="560" rx="300" ry="200" fill="url(#warm)" class="pulse"/>`;
-  if(n.cat)o+=n.cat==2?`<g transform="translate(760 630)"><ellipse cx="0" cy="0" rx="60" ry="24" fill="#6a6672"/><circle cx="50" cy="-10" r="18" fill="#6a6672"/><path d="M42 -24l-2 -12l10 8M58 -24l4 -12l-10 6" fill="#6a6672"/></g>`:cat(800,640,1);
+  if(n.cat)o+=n.cat==2?`<g transform="translate(760 630)"><ellipse cx="0" cy="0" rx="60" ry="24" fill="#6a6672"/><circle cx="50" cy="-10" r="18" fill="#6a6672"/><path d="M42 -24l-2 -12l10 8M58 -24l4 -12l-10 6" fill="#6a6672"/></g>`:`<g class="brth" style="animation-duration:3.6s">${cat(800,640,1)}</g>`;
   o+=`<rect x="580" y="650" width="44" height="12" fill="#efe6cf" transform="rotate(-6 600 656)"/><rect y="720" width="${W}" height="180" fill="#20160e"/>`;
   return o},
  arc_msnow:(s,n)=>{const d=n.d||0;let o=A.mdefs(['#3a4a70','#18203a','#060812'],'#e8f0ff')+A.mbase([[800,450,600,.35],[400,250,260,.3],[1250,700,300,.25]]);
@@ -425,7 +425,7 @@ const ART={
  arc_under:(s,n)=>{let o=A.defs(A.PAL.dusk,`<radialGradient id="arcuh" cx=".5" cy=".46" r=".62"><stop offset="0" stop-color="#f8e8c0"/><stop offset=".6" stop-color="#c89a60"/><stop offset="1" stop-color="#3a2210"/></radialGradient>`)+`<rect width="${W}" height="${H}" fill="url(#arcuh)"/>`;
   const r=rng(490);
   for(let i=0;i<9;i++)o+=`<path d="M${f(r()*W)} -10C${f(r()*W)} ${f(60+r()*60)} ${f(r()*W)} ${f(40+r()*80)} ${f(r()*W)} ${f(100+r()*60)}" stroke="#7a5030" stroke-width="${f(4+r()*8)}" fill="none" opacity=".6"/>`;
-  [[220,300],[420,260],[620,320],[980,280],[1300,300]].forEach(([x,y],i)=>{o+=`<g transform="translate(${x} ${y}) rotate(${(i%2?3:-3)})"><rect x="-70" y="-50" width="140" height="100" fill="#fbf6e8" opacity=".85"/><path d="M-50 20q20 -30 40 0t40 0" stroke="${['#3a3a8a','#8a3a2a','#3a7a4a','#c8902a','#5a3a6a'][i]}" stroke-width="4" fill="none"/><circle cx="${-20+i*8}" cy="-16" r="10" fill="none" stroke="#5a4a3a" stroke-width="3"/></g>`});
+  [[220,300],[420,260],[620,320],[980,280],[1300,300]].forEach(([x,y],i)=>{o+=`<g transform="translate(${x} ${y}) rotate(${(i%2?3:-3)})"><g class="tsw" style="transform-origin:50% 0%;animation-duration:${6+i}s;animation-delay:-${i*1.7}s"><rect x="-70" y="-50" width="140" height="100" fill="#fbf6e8" opacity=".85"/><path d="M-50 20q20 -30 40 0t40 0" stroke="${['#3a3a8a','#8a3a2a','#3a7a4a','#c8902a','#5a3a6a'][i]}" stroke-width="4" fill="none"/><circle cx="${-20+i*8}" cy="-16" r="10" fill="none" stroke="#5a4a3a" stroke-width="3"/></g></g>`});
   o+=`<path d="M1150 330v120M1150 360l-30 40M1150 360l30 30M1150 450l-24 60M1150 450l24 60" stroke="#6a9ad8" stroke-width="5" stroke-dasharray="6 6" fill="none"/><circle cx="1150" cy="310" r="22" fill="none" stroke="#6a9ad8" stroke-width="5" stroke-dasharray="6 6"/>`+(s.arc_who&&s.arc_who<3?`<circle cx="1150" cy="310" r="20" fill="#6a9ad8" opacity=".45"/><path d="M1150 330v120" stroke="#6a9ad8" stroke-width="14" opacity=".4"/>`:'')+`<g transform="translate(1210 470)"><path d="M0 -40v40M0 -30l-20 -10M0 0l-12 30M0 0l12 30" stroke="#c8402e" stroke-width="4"/><circle cx="0" cy="-52" r="12" fill="none" stroke="#c8402e" stroke-width="4"/></g>`;
   o+=`<ellipse cx="800" cy="760" rx="520" ry="110" fill="#a87a48" opacity=".55"/><ellipse cx="800" cy="740" rx="300" ry="50" fill="#e8c890" opacity=".35"/>`;
   const ms=['hand','ring','circle','eye'];[[500,780],[650,820],[950,820],[1100,780]].forEach(([x,y],i)=>{o+=`<ellipse cx="${x}" cy="${y}" rx="44" ry="18" fill="#6a4a2a"/>`+(n.hol?mark(ms[i],x,y-2,.7,'#fff0c8',n.hol==2?1:.7):'')});
@@ -449,23 +449,23 @@ const LIVE={
  arc_dawn:(s,n)=>LDEF+(n.pre?A.glow(1250,590,60,40,.7):n.eve?A.ffly(600,140,760,700,860,8):A.glow(820,600-Math.min(s.arc_t||0,3)*70,360,200,.25,'pulse')+`<g class="drift" style="animation-duration:30s"><path d="M1200 330l10 6l10 -6M1260 350l8 5l8 -5M1170 360l8 5l8 -5" stroke="#1a1418" stroke-width="2.5" fill="none"/></g>`),
  arc_wall:()=>LDEF+A.motes(601,1000,1560,160,760,18,'#ffe8c0')+`<path d="M1420 160L1000 900H1300L1560 540Z" fill="url(#lw)" opacity=".12" class="pulse slow"/>`,
  arc_orchard:()=>LDEF+A.motes(602,100,1500,300,700,26,'#ffe9a0')+A.leaves(603,12,100,1500,300,['#fbe8ee','#f4c8d8','#ffffff']),
- arc_north:(s,n)=>LDEF+(n.stag?A.breathAt(n.stag==2?1376:1352,520):'')+(n.coat?'':''),
+ arc_north:(s,n)=>LDEF+(n.stag?A.breathAt(n.stag==2?1376:1352,520):'')+A.mist(640,.1,623)+`<g class="wind" style="animation-duration:6.2s">${A.grass(624,800,900,150,'#121612',24,60,1.8)}</g>`,
  arc_summer:(s,n)=>LDEF+(n.eve?A.ffly(604,100,900,640,860,12):A.motes(605,0,1600,400,800,20,'#fff0b0')),
  arc_grass:()=>LDEF+A.rays(900,380,6,700,70,96,619,.8)+A.motes(606,0,1600,300,800,24,'#fff4c0'),
- arc_river:()=>LDEF+A.rips(607,[[400,720,90],[800,680,120],[1100,760,140],[1400,700,80]]),
+ arc_river:()=>LDEF+A.rips(607,[[400,720,90],[800,680,120],[1100,760,140],[1400,700,80]])+A.shimmer(625,300,1300,630,700,18,'#f4e4c8'),
  arc_screen:()=>LDEF+A.motes(608,200,1000,400,700,14,'#fff0c0'),
  arc_storm:(s,n)=>LDEF+(n.st==1?A.glow(1220,500,200,140,.35):n.st==2?A.rips(609,[[600,800,100],[1000,840,120],[300,860,90]]):''),
  arc_fall:(s,n)=>LDEF+(n.eve?A.ffly(610,200,800,700,860,4):'')+A.leaves(611,14,0,1600,160,['#e8a040','#d8702a','#f0c060','#b8502a']),
  arc_apples:()=>LDEF+A.motes(612,700,1200,700,880,12,'#f0d070'),
  arc_kite:()=>LDEF+A.motes(613,0,1600,300,700,12,'#e8a040')+A.leaves(620,8,200,1600,200,['#e8a040','#d8702a','#f0c060']),
- arc_wood:()=>LDEF+A.motes(614,0,1600,300,800,10,'#e8a040'),
+ arc_wood:()=>LDEF+A.motes(614,0,1600,300,800,10,'#e8a040')+A.steam(197,286,3,26,626)+`<g class="wind" style="animation-duration:5.8s">${A.grass(627,820,900,140,'#14110c',22,56,1.8)}</g>`,
  arc_winter:(s,n)=>LDEF+A.glow(110+104*1.05,360+130*1.05,140,100,.55)+A.snow(621,n.eve?22:34,0,1600),
  arc_window:()=>LDEF+A.glow(250,540,220,160,.4)+flakes(615,40,120,580).replace(/<circle cx="([\d.]+)"/g,(m,x)=>`<circle cx="${f(650+(+x)/W*520)}"`),
  arc_table:()=>LDEF+A.motes(616,500,1100,260,560,16),
- arc_bins:(s,n)=>LDEF+A.motes(617,500,1300,200,800,18,'#c8bedc')+(n.door==2?A.glow(1150,560,200,160,.6):''),
+ arc_bins:(s,n)=>LDEF+A.rips(622,[[640,860,46]],'#c8bedc')+A.motes(617,500,1300,200,800,18,'#c8bedc')+(n.door==2?A.glow(1150,560,200,160,.6):''),
  arc_under:()=>LDEF+A.motes(618,0,1600,0,900,30,'#fff4d0')+A.glow(800,450,600,380,.25,'pulse'),
  arc_road:()=>LDEF+`<g class="flick"><circle cx="806" cy="596" r="60" fill="url(#lw)" opacity=".7"/></g>`,
- arc_card:()=>`<g class="drift" style="animation-duration:90s">${A.stars(70,530,900,.55)}</g>`
+ arc_card:()=>`<g class="drift" style="animation-duration:90s">${A.stars(70,530,900,.55)}</g>`+A.meteor(1180,150,6,23)
 };
 
 /* ================= things you can touch ================= */

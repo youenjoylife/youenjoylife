@@ -202,14 +202,14 @@ const ART={
 const LIVE={
  hearth_ring:(s,n)=>{const md=ringMode(s,n);return A.LDEF+(md=='lit'?A.glow(800,640,260,200,.35)+A.sparks(149,800,500,110,12)+A.motes(148,700,900,480,700,12,'#ffc070'):md=='coal'?A.glow(800,740,240,80,.3,'pulse'):'')},
  hearth_wood:()=>A.LDEF+A.glow(1560,720,300,220,.35),
- hearth_burn:(s,n)=>A.LDEF+A.glow(800,620,320,160,n.ash?.2:.45),
- hearth_kitchen:s=>A.LDEF+(s.stove?A.glow(355,505,260,160,.4)+A.steam(560,356,3,34,190)+A.motes(191,300,700,300,600,10):A.motes(192,1250,1410,200,420,8,'#dfe6f4')),
- hearth_bench:s=>A.LDEF+(s.stove?A.glow(800,620,700,90,.3,'pulse'):''),
+ hearth_burn:(s,n)=>A.LDEF+A.glow(800,620,320,160,n.ash?.2:.45)+(n.ash?A.motes(262,300,1300,500,860,10,'#c8c0c8'):A.sparks(262,800,800,700,10)),
+ hearth_kitchen:s=>A.LDEF+(s.stove?A.glow(355,505,260,160,.4)+A.steam(560,356,3,34,190)+A.motes(191,300,700,300,600,10):A.motes(192,1250,1410,200,420,8,'#dfe6f4')+A.rays(1330,300,4,760,24,128,207,.3)),
+ hearth_bench:s=>A.LDEF+(s.stove?A.glow(800,620,700,90,.3,'pulse'):'')+A.glow(760,374,120,110,.45,'flick')+`<path class="flk" style="animation-duration:1.7s" d="M760 387c-6 -6 -5 -15 0 -24c5 9 6 18 0 24Z" fill="#ffd690"/>`+A.motes(233,620,920,240,560,8),
  hearth_table:()=>A.LDEF+A.glow(800,470,300,220,.45)+A.steam(692,600,2,26,189)+A.steam(980,606,2,24,188)+A.motes(193,560,1040,300,560,10),
  hearth_oven:(s,n)=>A.LDEF+(n.lit?A.glow(920,650,200,140,.5)+A.motes(194,860,980,380,600,10,'#ffc070'):n.morn?'':A.ffly(195,100,1500,700,880,6)),
  hearth_lamp:(s,n)=>A.LDEF+A.glow(640,470,n.low?120:300,n.low?100:240,n.low?.4:.5)+(n.low?'':A.motes(196,400,900,200,600,12)),
- hearth_desk:()=>A.LDEF+A.motes(197,200,1400,100,800,14),
- hearth_bed:s=>A.LDEF+(s.stove?A.glow(0,620,300,260,.25):'')+A.motes(198,1050,1210,180,440,8,'#dfe6f4'),
+ hearth_desk:()=>A.LDEF+A.glow(200,160,320,240,.3)+A.motes(197,200,1400,100,800,14)+`<g class="mdr" style="animation-duration:11s">${moth(380,250)}</g>`,
+ hearth_bed:s=>A.LDEF+(s.stove?A.glow(0,620,300,260,.25):'')+A.rays(1130,300,4,660,22,118,208,.3)+A.motes(198,1050,1210,180,440,8,'#dfe6f4'),
  hearth_dream:()=>A.LDEF+A.motes(199,0,1600,100,850,24,'#f0d8a8')
 };
 

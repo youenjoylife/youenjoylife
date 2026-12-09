@@ -64,8 +64,58 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 .sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
 @keyframes sway{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
 @media(prefers-reduced-motion:reduce){.fade,.sfade,.flk,.pulse,.emb,.smk,.tw,.shim,.drift,.sway{animation:none}.emb,.smk{opacity:0}}
-.kb{position:absolute;inset:0;animation:kb 70s ease-in-out infinite alternate;will-change:transform}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.075) translate(-1.1%,-.5%)}}
+/* the camera: each new place starts a slow push-in (.kb), and the view pans a little side to side (.cam).
+   The sky (.pxs) drifts against the pan and the near air (.pxn) with it, so depth layers separate as it moves */
+.kb{position:absolute;inset:0;transform-origin:50% 60%;animation:kb 48s cubic-bezier(.3,.45,.4,1) both}
+@keyframes kb{from{transform:scale(1.025)}to{transform:scale(1.09)}}
+.cam{position:absolute;inset:0;animation:cam 60s ease-in-out infinite alternate;will-change:transform}
+@keyframes cam{from{transform:translate3d(.7%,.25%,0)}to{transform:translate3d(-.8%,-.4%,0)}}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.pxs{animation:pxs 60s ease-in-out infinite alternate}
+@keyframes pxs{from{transform:translate(-9px,-3px)}to{transform:translate(11px,5px)}}
+.pxn{animation:pxn 60s ease-in-out infinite alternate}
+@keyframes pxn{from{transform:translate(14px,4px)}to{transform:translate(-18px,-7px)}}
+.xin{transform-origin:50% 55%;animation:xin 1.8s cubic-bezier(.25,.6,.3,1) both}
+@keyframes xin{from{transform:scale(1.04)}to{transform:none}}
+/* air: far birds, wind running over the grass, light that slowly swells, firelight living on the walls */
+.abird{animation:abird 56s linear infinite;opacity:0}
+@keyframes abird{0%{transform:translate(0,0);opacity:0}3%{opacity:.8}33%{opacity:.8}36%{transform:translate(1840px,-80px);opacity:0}100%{transform:translate(1840px,-80px);opacity:0}}
+.aflap{transform-box:fill-box;transform-origin:50% 70%;animation:aflap .5s ease-in-out infinite alternate}
+@keyframes aflap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}
+.agust{animation:agust 21s ease-in-out infinite;opacity:0}
+@keyframes agust{0%{transform:translateX(-600px);opacity:0}8%{opacity:1}48%{opacity:1}58%{transform:translateX(2200px);opacity:0}100%{transform:translateX(2200px);opacity:0}}
+.aswell{animation:aswell 26s ease-in-out infinite alternate;opacity:0}
+@keyframes aswell{from{opacity:0}to{opacity:.42}}
+.aflk{animation:aflk 4.3s linear infinite}
+@keyframes aflk{0%{opacity:.03}11%{opacity:.075}19%{opacity:.045}33%{opacity:.09}41%{opacity:.05}57%{opacity:.08}66%{opacity:.035}82%{opacity:.07}100%{opacity:.03}}
+.ashd{animation:ashd 9s ease-in-out infinite alternate}
+@keyframes ashd{0%{transform:translate(-20px,5px)}30%{transform:translate(9px,-4px)}65%{transform:translate(-8px,7px)}100%{transform:translate(18px,0)}}
+.brth{transform-box:fill-box;transform-origin:50% 100%;animation:brth 4.8s ease-in-out infinite alternate}
+@keyframes brth{from{transform:none}to{transform:scale(1.012,1.024)}}
+.etw{animation:etw 7.5s ease-in-out infinite}
+@keyframes etw{0%,86%,100%{transform:none}89%{transform:rotate(-16deg)}92%{transform:rotate(7deg)}95%{transform:rotate(-9deg)}}
+.tsw{transform-box:fill-box;transform-origin:50% 100%;animation:tsw 9s ease-in-out infinite alternate}
+@keyframes tsw{0%{transform:skewX(-.8deg)}50%{transform:skewX(.5deg)}100%{transform:skewX(1.1deg)}}
+/* a touch on the picture: a ring of light where the finger landed */
+.ripl{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(255,231,189,.38) 0,rgba(240,180,88,.16) 34%,rgba(240,180,88,0) 62%);box-shadow:0 0 0 1.5px rgba(255,226,170,.42) inset;
+  animation:ripl 1.25s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes ripl{from{transform:scale(.18);opacity:1}to{transform:scale(1.6);opacity:0}}
+.ripl.r2{animation-delay:.18s;opacity:0;background:none;box-shadow:0 0 0 1px rgba(255,226,170,.3) inset}
+/* nothing moves while the page is hidden */
+html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.cam,.pxs,.pxn,.xin,.abird,.aflap,.agust,.aswell,.aflk,.ashd,.brth,.etw,.tsw{animation:none}.abird,.agust,.ripl{display:none}}
+/* text that writes itself out, a paragraph at a time, with a soft caret */
+.t-wait{visibility:hidden}
+.text.typing,.disc.typing{cursor:pointer}
+.typing p.t-cur::after{content:"\258D";color:var(--gold);opacity:.5;margin-left:2px;font-style:normal;animation:tcaret 1.1s ease-in-out infinite}
+@keyframes tcaret{0%,100%{opacity:.5}50%{opacity:.08}}
+.choices{transition:opacity .2s ease}
+.choices.wait{opacity:0;pointer-events:none}
+.choices.cin button{animation:cin .7s ease both}
+.choices.cin button:nth-child(2){animation-delay:.12s}.choices.cin button:nth-child(3){animation-delay:.24s}.choices.cin button:nth-child(4){animation-delay:.36s}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.choices.cin button{animation:none}}
 .lsway{transform-origin:1180px 70px;animation:lsw 5.6s ease-in-out infinite alternate}
 @keyframes lsw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
 .mote{animation:mote 16s linear infinite}
@@ -149,11 +199,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Geor
 @keyframes zin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .zout{animation:zout 1.5s cubic-bezier(.25,.7,.3,1) both}
 @keyframes zout{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
-.kb.zold{animation:zold 1.3s ease-in forwards;pointer-events:none}
-@keyframes zold{to{transform:scale(5);opacity:0}}
-.kb.zoldo{animation:zoldo 1.3s ease-in forwards;pointer-events:none}
-@keyframes zoldo{to{transform:scale(.25);opacity:0}}
-@media(prefers-reduced-motion:reduce){.mbob,.mbreathe,.mrise,.mdr,.mpulse,.mspin,.mspinr,.iris,.zin,.zout{animation:none}.mpulse{opacity:.5}.mrise{opacity:.6}.iris,.kb.zold,.kb.zoldo{display:none}}
+.kb.out{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.mbob,.mbreathe,.mrise,.mdr,.mpulse,.mspin,.mspinr,.iris,.zin,.zout{animation:none}.mpulse{opacity:.5}.mrise{opacity:.6}.iris{display:none}}
 </style>
 
 <div class="wrap">
@@ -688,7 +735,7 @@ document.addEventListener('visibilitychange',()=>{try{if(!ctx)return;if(document
 return{
   get started(){return on},get muted(){return muted},
   sfx(nm,o){if(!on||!ctx)return;try{const V={owl:()=>owl(.05,R(-.6,.6)),frog:()=>{frog(.06,R(-.5,.5));setTimeout(()=>{if(on)frog(.04,R(-.5,.5))},500)},breath:()=>breath(.035,.4),tick:()=>tick(),bugle:()=>bugle(.02,.7),bow:()=>bow('soft_1'),whoosh:()=>whoosh(),bub:()=>{bub(.04,R(-.5,.5));bub(.03,R(-.5,.5),null,.18)},chime:()=>chime(.03,R(-.5,.5)),click:()=>{const t0=now();for(let i=0;i<5;i++)pop(t0+i*R(.04,.12),.02,null,R(-.4,.4))},steps:()=>steps('grass',3,.5,.1)};if(SFXN[nm])SFXN[nm](SFX);else if(V[nm])V[nm]();else play(nm,o||{v:.14,w:.3})}catch(e){}},
-  begin,ext,
+  begin,ext,spaceOf,seasonOf,
   gesture(){if(!on&&!muted)begin();else{if(ctx&&ctx.state!='running')unlock();tick()}},
   node(k,n,S){const fresh=k!==lastK;if(fresh)apply(k,n,S,true);lastS=S;lastN=n;if(fresh){lastK=k;lastArt=n.art}},
   toggle(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}if(muted)stop();else begin();return muted}
@@ -728,15 +775,15 @@ const defs=(p,extra='')=>{CUR=p;return `<defs>
 <linearGradient id="flm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffb050"/><stop offset=".55" stop-color="#ee7f34" stop-opacity=".85"/><stop offset="1" stop-color="#e06a2c" stop-opacity="0"/></linearGradient>
 <linearGradient id="fli" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d0"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb050" stop-opacity="0"/></linearGradient>
 ${extra}</defs>`};
-const skyL=(p,sx=800,sy=600)=>`<rect width="${W}" height="${H}" fill="url(#sky)"/><ellipse cx="${sx}" cy="${sy}" rx="820" ry="280" fill="url(#sun)" class="lbr"/><ellipse cx="${sx}" cy="${sy-10}" rx="1150" ry="80" fill="url(#hzg)" opacity="${p===PAL.night?.3:.6}"/>`+clouds(p,sx,sy);
+const skyL=(p,sx=800,sy=600)=>`<rect width="${W}" height="${H}" fill="url(#sky)"/><g class="pxs"><ellipse cx="${sx}" cy="${sy}" rx="820" ry="280" fill="url(#sun)" class="lbr"/><ellipse cx="${sx}" cy="${sy-10}" rx="1150" ry="80" fill="url(#hzg)" opacity="${p===PAL.night?.3:.6}"/>`+clouds(p,sx,sy)+'</g>';
 /* thin evening cloud: soft bodies with light caught underneath. Gradients, not filters, so phones stay smooth */
 function clouds(p,sx,sy,n=4){const r=rng(Math.round(sx*7+sy*3)),nt=p===PAL.night;let o=`<g class="cld" opacity="${nt?.4:.85}">`;
  for(let i=0;i<n;i++){const y=sy-130-r()*250,x=sx+(r()-.5)*1500,w=220+r()*360,h=10+r()*14;
   for(let k=0;k<3;k++)o+=`<ellipse cx="${f(x+(k-1)*w*.45+(r()-.5)*60)}" cy="${f(y+(r()-.5)*h)}" rx="${f(w*(.45+r()*.3))}" ry="${f(h*(1+r()))}" fill="url(#cldb)"/>`;
   o+=`<ellipse cx="${f(x)}" cy="${f(y+h*1.3)}" rx="${f(w*.8)}" ry="${f(h*.7)}" fill="url(#cldl)" opacity="${f(.3+.45*(1-Math.min(1,Math.abs(x-sx)/900)))}"/>`}
  return o+'</g>'}
-function stars(n,seed,maxY=520,op=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=f(r()*W),y=f(Math.pow(r(),1.5)*maxY),rad=f(.5+r()*r()*1.9),a=f((.25+r()*.75)*op),tw=r()<.22;if(rad>1.8&&a>.55)o+=`<circle cx="${x}" cy="${y}" r="${f(rad*6)}" fill="url(#mhalo)" opacity="${a}"/>`;o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#f4efe6" opacity="${a}"${tw?` class="tw" style="animation-delay:-${f(r()*4)}s"`:''}/>`}return o}
-function milky(seed){const r=rng(seed);let o=`<g transform="rotate(-18 800 300)"><ellipse cx="800" cy="260" rx="900" ry="70" fill="#a8a6d8" opacity=".13" filter="url(#blur)"/><ellipse cx="760" cy="270" rx="600" ry="28" fill="#d6d2f0" opacity=".1" filter="url(#blur)"/>`;for(let i=0;i<260;i++){o+=`<circle cx="${f(r()*1800-100)}" cy="${f(260+(r()+r()+r()-1.5)*70)}" r="${f(.3+r()*.8)}" fill="#fff" opacity="${f(.2+r()*.6)}"/>`}return o+'</g>'}
+function stars(n,seed,maxY=520,op=1){const r=rng(seed);let o='<g class="pxs">';for(let i=0;i<n;i++){const x=f(r()*W),y=f(Math.pow(r(),1.5)*maxY),rad=f(.5+r()*r()*1.9),a=f((.25+r()*.75)*op),tw=r()<.22;if(rad>1.8&&a>.55)o+=`<circle cx="${x}" cy="${y}" r="${f(rad*6)}" fill="url(#mhalo)" opacity="${a}"/>`;o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#f4efe6" opacity="${a}"${tw?` class="tw" style="animation-delay:-${f(r()*4)}s"`:''}/>`}return o+'</g>'}
+function milky(seed){const r=rng(seed);let o=`<g class="pxs"><g transform="rotate(-18 800 300)"><ellipse cx="800" cy="260" rx="900" ry="70" fill="#a8a6d8" opacity=".13" filter="url(#blur)"/><ellipse cx="760" cy="270" rx="600" ry="28" fill="#d6d2f0" opacity=".1" filter="url(#blur)"/>`;for(let i=0;i<260;i++){o+=`<circle cx="${f(r()*1800-100)}" cy="${f(260+(r()+r()+r()-1.5)*70)}" r="${f(.3+r()*.8)}" fill="#fff" opacity="${f(.2+r()*.6)}"/>`}return o+'</g></g>'}
 /* a ridge: valley haze pooling at the foot of the far layers, a hairline of light along the crest */
 function ridge(seed,base,amp,col,step=14){const r=rng(seed),p=[r()*6.3,r()*6.3,r()*6.3],q=[.0025+r()*.002,.009+r()*.005,.03+r()*.02];let d=`M0 ${H} L`,c='';for(let x=0;x<=W;x+=step){const y=base-amp*(Math.sin(x*q[0]+p[0])*.6+Math.sin(x*q[1]+p[1])*.3+Math.sin(x*q[2]+p[2])*.1)-r()*amp*.05;d+=`${x} ${f(y)} L`;c+=(c?'L':'M')+`${x} ${f(y)}`}
  const hex=/^#[0-9a-f]{6}$/i.test(col),far=hex&&base<660,id=`rdg${seed}_${base}`;
@@ -746,23 +793,23 @@ const mist=(y,op,seed,col='#c9c2d8')=>{const r=rng(seed);let o=`<g class="drift"
 function grass(seed,y0,y1,n,col,h0,h1,w=1.3){const r=rng(seed);let d='';for(let i=0;i<n;i++){const x=r()*W,t=r(),y=y0+(y1-y0)*t,h=(h0+(h1-h0)*r())*(.35+t),l=(r()-.5)*h*.7;d+=`M${f(x)} ${f(y)}q${f(l*.2)} ${f(-h*.6)} ${f(l)} ${f(-h)}`}return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`}
 function cattails(seed,x0,x1,yb,n,col='#1a1814',head='#3a2a1c',sc=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(110+r()*170)*sc,b=(r()-.5)*40*sc,y=yb+r()*30*sc;o+=`<g class="sway" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(5+r()*4)}s"><path d="M${f(x)} ${f(y)}q${f(b*.3)} ${f(-h*.5)} ${f(b)} ${f(-h)}" stroke="${col}" stroke-width="${f(2.2*sc)}" fill="none"/><path d="M${f(x)} ${f(y)}q${f(-b*.8-10)} ${f(-h*.4)} ${f(-b-26*sc)} ${f(-h*.75)}" stroke="${col}" stroke-width="${f(3*sc)}" fill="none" opacity=".8"/>${r()<.75?`<rect x="${f(x+b-5*sc)}" y="${f(y-h+14*sc)}" width="${f(10*sc)}" height="${f(34*sc)}" rx="${f(5*sc)}" fill="${head}"/>`:''}</g>`}return o}
 /* broadleaf trees: same placement as ever (first rng), plus limbs, a ragged leafy edge and light caught on top (second rng) */
-function trees(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+7919),hex=/^#[0-9a-f]{6}$/i.test(col),lit=hex?mix(col,CUR.lite,.2):col;let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),s=sz*(.7+r()*.6),h=170*s;o+=`<path d="M${f(x-5*s)} ${yb} q${f(4*s)} ${f(-h*.4)} ${f(-2*s)} ${f(-h*.6)} h${f(12*s)} q${f(-4*s)} ${f(h*.2)} ${f(2*s)} ${f(h*.6)}Z" fill="${col}"/><path d="M${f(x)} ${f(yb-h*.42)}q${f(-22*s)} ${f(-24*s)} ${f(-50*s)} ${f(-36*s)}M${f(x+3*s)} ${f(yb-h*.5)}q${f(20*s)} ${f(-22*s)} ${f(46*s)} ${f(-34*s)}" stroke="${col}" stroke-width="${f(4.5*s)}" fill="none" stroke-linecap="round"/>`;let hl='';
+function trees(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+7919),hex=/^#[0-9a-f]{6}$/i.test(col),lit=hex?mix(col,CUR.lite,.2):col;let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),s=sz*(.7+r()*.6),h=170*s;o+=`<g class="tsw" style="animation-delay:-${f(x*13%90/10)}s;animation-duration:${f(8+x%5)}s"><path d="M${f(x-5*s)} ${yb} q${f(4*s)} ${f(-h*.4)} ${f(-2*s)} ${f(-h*.6)} h${f(12*s)} q${f(-4*s)} ${f(h*.2)} ${f(2*s)} ${f(h*.6)}Z" fill="${col}"/><path d="M${f(x)} ${f(yb-h*.42)}q${f(-22*s)} ${f(-24*s)} ${f(-50*s)} ${f(-36*s)}M${f(x+3*s)} ${f(yb-h*.5)}q${f(20*s)} ${f(-22*s)} ${f(46*s)} ${f(-34*s)}" stroke="${col}" stroke-width="${f(4.5*s)}" fill="none" stroke-linecap="round"/>`;let hl='';
  for(let k=0;k<9;k++){const cx=x+(r()-.5)*110*s,cy=yb-h*.6-r()*h*.55,rx=(30+r()*34)*s,ry=(24+r()*24)*s;o+=`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${col}"/>`;if(hex&&r2()<.45)hl+=`<ellipse cx="${f(cx-rx*.15)}" cy="${f(cy-ry*.55)}" rx="${f(rx*.55)}" ry="${f(ry*.28)}" fill="${lit}"/>`}
  for(let k=0;k<8;k++){const a=r2()*6.28,cx=x+Math.cos(a)*(62+r2()*16)*s,cy=yb-h*.88+Math.sin(a)*(44+r2()*12)*s;o+=`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f((9+r2()*12)*s)}" ry="${f((7+r2()*8)*s)}" fill="${col}"/>`}
- if(hl)o+=`<g opacity=".55">${hl}</g>`}return o}
+ if(hl)o+=`<g opacity=".55">${hl}</g>`;o+='</g>'}return o}
 /* spruces: tiered, drooping boughs instead of plain triangles, same footprint and placement */
 function spruces(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+4241);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(60+r()*90)*sz,y=yb+r()*40*sz,w=h*.24,top=y-h,T=5+Math.floor(r2()*3);
   const side=sg=>{let d='';for(let t=1;t<=T;t++){const ty=top+h*.94*t/T,re=w*(.22+.78*t/T)*(.85+r2()*.3);d+=`L${f(x+sg*re)} ${f(ty+h*.02)}L${f(x+sg*re*.42)} ${f(ty-h*.03)}`}return d};
   const R=side(1),L=side(-1).split('L').filter(Boolean).reverse().map(q=>'L'+q).join('');
-  o+=`<path d="M${f(x)} ${f(top-h*.03)}${R}L${f(x+w*.07)} ${f(y-h*.02)}L${f(x+w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y-h*.02)}${L}Z" fill="${col}"/>`}return o}
+  o+=`<path class="tsw" style="animation-delay:-${f(x*7%110/10)}s;animation-duration:${f(10+x%4)}s" d="M${f(x)} ${f(top-h*.03)}${R}L${f(x+w*.07)} ${f(y-h*.02)}L${f(x+w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y-h*.02)}${L}Z" fill="${col}"/>`}return o}
 const cairn=(x,y,s,col,rim)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[0,0,34,13],[-2,-21,27,11],[3,-38,21,9],[-1,-52,15,7],[1,-63,9,6]].map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="${col}"/><path d="M${a-c*.8} ${b-d*.4} q${c*.8} ${-d*1.1} ${c*1.6} 0" stroke="${rim}" stroke-width="1.6" fill="none" opacity=".6"/>`).join('')}</g>`;
 const glyph=(x,y,k=1,o=.5,col='#d9c7a4')=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round"><path d="M-9 0q9 -5 18 0q-9 5 -18 0M-6 -7q6 -4 12 0q-6 4 -12 0M-3.5 -13q3.5 -3 7 0q-3.5 3 -7 0"/></g>`;
 function shimmer(seed,x0,x1,y0,y1,n,col){const r=rng(seed);let o='';for(let i=0;i<n;i++){const y=y0+(y1-y0)*r(),w=10+r()*70*(.4+(y-y0)/(y1-y0+1));o+=`<path d="M${f(x0+(x1-x0)*r())} ${f(y)}h${f(w)}" stroke="${col}" stroke-width="${f(1+r()*1.5)}" stroke-linecap="round" class="shim" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(4+r()*4)}s"/>`}return o}
 const STAG='M60 105C70 88 110 84 150 86C175 87 192 82 205 70C218 56 228 36 240 22L246 14C252 12 258 16 262 20L286 38C290 42 286 48 280 47L262 44C252 50 244 62 236 78C228 96 226 112 222 124L224 170L230 228L222 230L214 176L208 136L202 180L206 228L198 230L190 182L186 140C160 146 130 146 108 140L100 180L96 228L88 230L86 184L80 150L72 186L76 228L68 230L62 186C56 160 54 140 56 128C50 124 46 116 50 108C52 104 56 104 60 105Z';
 const ANTL='M247 16C238 -8 226 -30 214 -60M240 -2L252 -28M231 -22L244 -50M221 -42L226 -72M253 14C252 -12 249 -34 243 -64M252 -8L266 -30M249 -30L260 -56M244 20L226 12L240 30';
-const stag=(x,y,s,o=1,col='#ece6d8',flip=0)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-160 -230)" opacity="${o}"><ellipse cx="170" cy="110" rx="230" ry="170" fill="url(#cool)" opacity=".55"/><path d="${STAG}" fill="${col}"/><path d="${ANTL}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const stag=(x,y,s,o=1,col='#ece6d8',flip=0)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-160 -230)" opacity="${o}"><ellipse cx="170" cy="110" rx="230" ry="170" fill="url(#cool)" opacity=".55"/><g class="brth" style="animation-delay:-${f(x%47/10)}s;animation-duration:5.6s"><path d="${STAG}" fill="${col}"/><path d="${ANTL}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>`;
 const GOAT='M40 92C58 72 140 66 186 72C194 58 200 44 206 32C210 22 220 16 230 18L262 40C266 46 262 52 254 50L236 46C232 60 224 78 214 92C212 110 206 124 200 130L204 190L196 192L190 140L184 192L176 192L176 136C150 140 110 140 84 134L84 192L76 192L72 140L66 192L58 192L58 134C46 128 36 116 36 104C30 100 28 92 32 88C34 86 38 88 40 92Z';
-const goat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-150 -192)"><ellipse cx="150" cy="194" rx="120" ry="10" fill="#000" opacity=".35"/><path d="${GOAT}" fill="url(#goatg)"/><path d="M220 20C214 4 200 -6 188 -4M226 26L208 38L224 36M252 50L248 66" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="138" rx="15" ry="10" fill="#7a5a44"/><path d="M186 72C200 60 214 36 226 24" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".7"/><path d="M60 92C100 74 150 70 186 74" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".55"/></g>`;
+const goat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-150 -192)"><ellipse cx="150" cy="194" rx="120" ry="10" fill="#000" opacity=".35"/><g class="brth" style="animation-delay:-${f(x%43/10)}s"><path d="${GOAT}" fill="url(#goatg)"/><path d="M220 20C214 4 200 -6 188 -4M252 50L248 66" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><path class="etw" style="transform-origin:226px 28px;animation-delay:-${f(x%71/10)}s" d="M226 26L208 38L224 36" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="138" rx="15" ry="10" fill="#7a5a44"/><path d="M186 72C200 60 214 36 226 24" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".7"/><path d="M60 92C100 74 150 70 186 74" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".55"/></g></g>`;
 function fire(x,y,s,lit,seed=3){const r=rng(seed);let back='',front='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,sx=Math.cos(a)*120,sy=Math.sin(a)*34,st=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(24+r()*8)}" ry="${f(14+r()*5)}" fill="#26232a"/><path d="M${f(sx-18)} ${f(sy-6)} q18 -12 36 0" stroke="${lit?'#f0a35e':'#6c6678'}" stroke-width="2.5" fill="none" opacity="${lit?f(.4+.5*Math.max(0,-Math.sin(a))+.2):.35}"/>`;if(Math.sin(a)<0)back+=st;else front+=st}
  let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
  if(lit)o+=`<ellipse cx="0" cy="-70" rx="520" ry="360" fill="url(#warm)" class="pulse"/><ellipse cx="0" cy="12" rx="300" ry="70" fill="#f0964a" opacity=".22"/>`;
@@ -790,7 +837,7 @@ const cob=`<linearGradient id="cob" x1="0" y1="0" x2="1" y2="0"><stop offset="0"
 const land=(p,y,seed)=>`<path d="M0 ${y} Q400 ${y-30} 800 ${y-10} T${W} ${y-20} V${H} H0Z" fill="${p===CUR?'url(#gnd)':p.ground}"/><path d="M0 ${y} Q400 ${y-30} 800 ${y-10} T${W} ${y-20}" stroke="${p.lite}" stroke-opacity=".14" stroke-width="2" fill="none"/>`;
 /* ---- atmosphere kit: light, weather and small living things ---- */
 const halo=(x,y,r,o=.6,g='halo')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" opacity="${o}"/>`;
-const moon=(x,y,R=30,o=.95)=>halo(x,y,R*7,.6,'mhalo')+`<circle cx="${x}" cy="${y}" r="${R}" fill="#efe9da" opacity="${o}"/><circle cx="${f(x-R*.3)}" cy="${f(y-R*.12)}" r="${f(R*.28)}" fill="#cfc8ba" opacity=".45"/><circle cx="${f(x+R*.28)}" cy="${f(y+R*.32)}" r="${f(R*.18)}" fill="#cfc8ba" opacity=".4"/><circle cx="${f(x+R*.36)}" cy="${f(y-R*.36)}" r="${f(R*.11)}" fill="#cfc8ba" opacity=".35"/>`;
+const moon=(x,y,R=30,o=.95)=>'<g class="pxs">'+halo(x,y,R*7,.6,'mhalo')+`<circle cx="${x}" cy="${y}" r="${R}" fill="#efe9da" opacity="${o}"/><circle cx="${f(x-R*.3)}" cy="${f(y-R*.12)}" r="${f(R*.28)}" fill="#cfc8ba" opacity=".45"/><circle cx="${f(x+R*.28)}" cy="${f(y+R*.32)}" r="${f(R*.18)}" fill="#cfc8ba" opacity=".4"/><circle cx="${f(x+R*.36)}" cy="${f(y-R*.36)}" r="${f(R*.11)}" fill="#cfc8ba" opacity=".35"/></g>`;
 /* shafts of light from (x,y), fanning around dir degrees (90 is straight down) */
 function rays(x,y,n,len,spread,dir=90,seed=1,op=1){const r=rng(seed);let o=`<g opacity="${op}">`;for(let i=0;i<n;i++){const a=(dir+(n>1?i/(n-1)-.5:0)*spread+(r()-.5)*6)*Math.PI/180,w=.02+r()*.035,L=len*(.7+r()*.4);
   o+=`<path d="M${x} ${y}L${f(x+Math.cos(a-w)*L)} ${f(y+Math.sin(a-w)*L)}L${f(x+Math.cos(a+w)*L)} ${f(y+Math.sin(a+w)*L)}Z" fill="url(#rayg)" class="ray" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(9+r()*8)}s"/>`}return o+'</g>'}
@@ -1009,14 +1056,44 @@ const LIVE={
  ditch:()=>LDEF+rips(75,[[800,700,60],[740,800,80],[880,860,90]])+ffly(89,300,1300,560,820,7),
  creek:()=>LDEF+rips(76,[[640,700,70],[900,780,90],[760,860,110],[980,640,50]],'#f0ecf6')+steam(700,640,3,90,90)+steam(900,760,3,120,91),
  house:(s)=>LDEF+(s.lamp||s.doorOpen?`<ellipse cx="560" cy="480" rx="240" ry="200" fill="url(#lw)" class="flick" opacity=".5"/>`:`<ellipse cx="560" cy="482" rx="110" ry="110" fill="url(#lc)" class="pulse slow"/>`)+ffly(77,100,1500,700,880,6),
- inside:(s)=>LDEF+(s.lamp?`<ellipse cx="860" cy="590" rx="380" ry="300" fill="url(#lw)" class="flick" opacity=".45"/>`:'')+(s.stove?`<ellipse cx="270" cy="580" rx="300" ry="190" fill="url(#lw)" class="flick" style="animation-delay:-1.3s" opacity=".4"/>`:'')+(s.lamp||s.stove?motes(78,500,1200,260,640,16):motes(79,980,1240,260,700,14,'#dfe6f4')),
+ inside:(s)=>LDEF+(s.lamp?`<ellipse cx="860" cy="590" rx="380" ry="300" fill="url(#lw)" class="flick" opacity=".45"/>`:'')+(s.stove?`<ellipse cx="270" cy="580" rx="300" ry="190" fill="url(#lw)" class="flick" style="animation-delay:-1.3s" opacity=".4"/>`:'')+(s.lamp||s.stove?motes(78,500,1200,260,640,16):motes(79,980,1240,260,700,14,'#dfe6f4')+rays(1100,380,4,640,26,122,96,.3)),
  garden:()=>LDEF+`<circle cx="1300" cy="170" r="230" fill="url(#lc)" class="pulse slow"/>`+ffly(80,60,860,620,840,6),
- cellar:()=>LDEF+rays(800,110,7,820,34,90,92,.9)+motes(81,620,1000,140,820,22,'#c8bedc'),
+ cellar:()=>LDEF+rays(800,110,7,820,34,90,92,.9)+motes(81,620,1000,140,820,22,'#c8bedc')+rips(97,[[900,850,50]],'#c8bedc'),
  range:(s,n)=>LDEF+ffly(93,200,1500,600,800,6)+`<g class="wind">${grass(86,700,900,260,'#141812',24,70,1.8)}</g><g class="wind" style="animation-delay:-2.6s;animation-duration:6.4s">${grass(87,780,900,200,'#0a0c09',34,90,2.3)}</g>`+(n.stag?breathAt(1306,476):''),
  butch:()=>LDEF+`<ellipse cx="1210" cy="340" rx="300" ry="240" fill="url(#lc)" class="pulse slow"/>`+rays(1210,250,5,760,26,118,94,.8)+motes(82,980,1440,180,700,14,'#dfe6f4'),
  end:()=>LDEF+ffly(83,200,1500,640,860,7)+sparks(95,1000,620,40,6)+meteor(300,120,4,21),
  chapter:()=>`<g class="drift" style="animation-duration:90s">${stars(70,33,900,.55)}</g>`+meteor(420,140,2,15)+meteor(1000,80,10,22)
 };
+
+/* ================= air: quiet moving layers every scene gets, chosen by the kind of place =================
+ Outside: far birds now and then (not at night, not in snow or rain), wind running over the grass as soft light, the low sun slowly
+ swelling and settling. Inside: firelight alive on the walls where something burns, shadows that lean as the flame moves.
+ Everywhere but the small worlds: a near layer of out-of-focus motes that moves with the camera more than the scene does. */
+const lum=h=>{try{const [r,g,b]=hx(h);return (.2126*r+.7152*g+.0722*b)/255}catch(e){return .3}};
+const hash=t=>{let h=2166136261;for(const c of String(t))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+function flock(r,y,col,rev){let g='';const k=2+Math.floor(r()*3);for(let i=0;i<k;i++){const s=.8+r()*.5;g+=`<g transform="translate(${f(i*30+r()*14)} ${f((r()-.5)*30+(i%2)*10)}) scale(${f(s)})"><path class="aflap" style="animation-delay:-${f(r())}s;animation-duration:${f(.42+r()*.2)}s" d="M-11 -1Q-6 -7 0 0Q6 -7 11 -1" stroke="${col}" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>`}
+ const b=`<g class="abird" style="animation-delay:-${f(r()*56)}s;animation-duration:${f(50+r()*16)}s"><g transform="translate(-140 ${f(y)})">${g}</g></g>`;return rev?`<g transform="translate(${W} 0) scale(-1 1)">${b}</g>`:b}
+function air(a,m,s,n){
+  if(a=='same'){const v=N[s.resume||'yard'];if(v)a=v.art}
+  let sp='';try{sp=HS.spaceOf(a)}catch(e){}
+  if(!sp||sp=='micro'||MIC.has(a))return '';
+  const r=rng(hash(a)+(s.visits|0)),p=CUR,night=lum(p.sky[2])<.2,k=(n&&n.k)||'';
+  let season='';try{season=HS.seasonOf(s)}catch(e){}
+  const wet=/storm|rain|snow|winter|msnow/.test(a+' '+k)||season=='winter'||m.includes('class="snow"');
+  const mc=night?'#dfe6f4':'#ffe6b8';
+  let o=`<defs><radialGradient id="abk"><stop offset="0" stop-color="${mc}" stop-opacity=".55"/><stop offset=".45" stop-color="${mc}" stop-opacity=".15"/><stop offset="1" stop-color="${mc}" stop-opacity="0"/></radialGradient><radialGradient id="ashg" cx=".5" cy=".5" r=".62"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient></defs>`;
+  if(sp=='out'){
+    const sm=m.match(/<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="820" ry="280" fill="url\(#sun\)"/);
+    if(sm)o+=`<g class="pxs"><ellipse cx="${sm[1]}" cy="${sm[2]}" rx="760" ry="330" fill="url(#sun)" class="aswell" style="animation-delay:-${f(r()*26)}s"/></g>`;
+    if(m.includes('id="hzg"'))for(let i=0;i<2;i++)o+=`<g opacity="${night?.35:.3}"><ellipse cx="0" cy="${f(690+r()*170)}" rx="${f(240+r()*160)}" ry="${f(16+r()*14)}" fill="url(#hzg)" class="agust" style="animation-delay:-${f(i*11+r()*5)}s;animation-duration:${f(19+r()*7)}s"/></g>`;
+    if(sm&&!night&&!wet)o+=flock(r,130+r()*160,mix(p.sky[0],'#000000',.3),r()<.4);
+  }else{
+    if(/url\(#(warm|lw)\)/.test(m))o+=`<rect width="${W}" height="${H}" fill="#ff9a48" class="aflk" style="animation-delay:-${f(r()*4)}s"/>`;
+    o+=`<rect x="-120" y="-90" width="${W+240}" height="${H+180}" fill="url(#ashg)" class="ashd" style="animation-delay:-${f(r()*9)}s"/>`;
+  }
+  let nb='';for(let i=0;i<4;i++){const x=f(r()*W),y=f(sp=='out'?520+r()*340:160+r()*680),R=f(12+r()*18);nb+=`<circle cx="${x}" cy="${y}" r="${R}" fill="url(#abk)" class="bokeh" style="animation-delay:-${f(r()*22)}s;animation-duration:${f(18+r()*10)}s"/>`}
+  return o+`<g class="pxn" opacity="${night?.45:.6}">${nb}</g>`;
+}
 
 /* ================= story kit: shared by every chapter ================= */
 const N={},HOT={},QUIET=[],PLACES=[],SKILLED=[];
@@ -1088,29 +1165,115 @@ function go(k,fn){
 }
 const view=k=>{const n=N[k];return{...n,k}};
 let lastArtR='';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const still=()=>RM.matches;
+/* ---------- the picture: a crossfade with a slight zoom between places, a deep zoom into a small world and a pull back out ---------- */
+function paintScene(n,hs,first){
+  const sc=el('scene'),pa=lastArtR;lastArtR=n.art;
+  const zin=MIC.has(n.art)&&!MIC.has(pa),zout=!!pa&&MIC.has(pa)&&!MIC.has(n.art);
+  const zo=S.zo||[800,450],org=`${f(zo[0]/W*100)}% ${f(zo[1]/H*100)}%`;
+  const art=ART[n.art](S,n),live=LIVE[n.art]?LIVE[n.art](S,n):'';let ai='';try{ai=air(n.art,art+live,S,n)}catch(e){console.warn('air',e)}
+  /* phones: past a cap, extra twinkles, glints and drifting specks stay still (they keep their place and light) */
+  const cnt={},body=(art+live+ai).replace(/class="(tw|shim|mote|mdr)"/g,(m,c)=>(cnt[c]=(cnt[c]||0)+1)>(c=='mdr'?90:64)?'':m);
+  sc.querySelectorAll('.out').forEach(x=>x.remove());
+  const old=sc.querySelector('.kb'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
+  const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';
+  const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${zin&&!still()?IRIS:''}</g>${hotsSvg(hs,first)}</svg>`;
+  if(calm){sc.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div>`;return}
+  const cam=old.querySelector('.cam');
+  if(same){
+    /* the same place: the camera keeps moving, only the picture crossfades */
+    const os=[...cam.children];cam.insertAdjacentHTML('afterbegin',svg);
+    os.forEach(x=>{x.classList.add('out');x.setAttribute('aria-hidden','true');x.style.pointerEvents='none';
+      try{x.animate([{opacity:1},{opacity:0}],{duration:900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>x.remove()}catch(e){x.remove()}
+      setTimeout(()=>x.remove(),1300)});
+    return}
+  /* a new place: freeze the old camera where it is, then let it drift forward (or dive in, or fall away) as it fades */
+  const kt=getComputedStyle(old).transform,ct=getComputedStyle(cam).transform;
+  old.style.animation='none';old.style.transform=kt=='none'?'':kt;cam.style.animation='none';cam.style.transform=ct=='none'?'':ct;
+  old.classList.add('out');old.setAttribute('aria-hidden','true');
+  const nk=document.createElement('div');nk.className='kb';nk.innerHTML=`<div class="cam">${svg}</div>`;sc.insertBefore(nk,old);
+  const c0=ct=='none'?'':ct+' ';cam.style.transformOrigin=zin||zout?org:'50% 55%';
+  const dur=zin||zout?1400:1300;
+  try{cam.animate([{transform:c0||'none'},{transform:c0+(zin?'scale(5)':zout?'scale(.25)':'scale(1.06)')}],{duration:dur,easing:zin||zout?'cubic-bezier(.5,0,.75,.4)':'ease-in-out',fill:'forwards'});
+    old.animate([{opacity:1},{opacity:0}],{duration:dur,easing:zin?'cubic-bezier(.6,0,.8,.6)':'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()}catch(e){old.remove()}
+  setTimeout(()=>old.remove(),dur+400);
+}
+/* ---------- text that writes itself out (ported from the first game): a paragraph at a time, a breath at each stop.
+   Tap the text, the choices or press any key to show it all. Choices fade in when it is done. Off for reduced motion. ---------- */
+const TY={job:null,raf:0,last:'',skipAt:0};
+function typeFinish(skipped){
+  const j=TY.job;if(!j)return;TY.job=null;cancelAnimationFrame(TY.raf);
+  for(const x of j.nodes)x.node.nodeValue=x.full;
+  j.el.classList.remove('typing');j.el.removeAttribute('aria-busy');
+  j.el.querySelectorAll('.t-wait,.t-cur').forEach(x=>x.classList.remove('t-wait','t-cur'));
+  if(j.done)j.done(!!skipped);
+}
+function typeOut(e,done){
+  typeFinish();
+  if(still()||(window.__story&&window.__story.instant)){if(done)done(true);return}
+  const nodes=[];
+  e.querySelectorAll(':scope > p').forEach(p=>{p.classList.add('t-wait');const w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let t;
+    while((t=w.nextNode())){if(t.nodeValue.length){nodes.push({node:t,full:t.nodeValue,p});t.nodeValue=''}}});
+  e.querySelectorAll(':scope > button').forEach(b=>b.classList.add('t-wait'));
+  const job={el:e,nodes,done};TY.job=job;
+  if(!nodes.length){typeFinish();return}
+  e.classList.add('typing');e.setAttribute('aria-busy','true');
+  /* calm and readable: about 30 letters a second, a little quicker for long passages */
+  const total=nodes.reduce((a,x)=>a+x.full.length,0),cps=Math.min(48,30*Math.sqrt(Math.max(1,total/400)));
+  let i=0,pos=0,budget=0,last=performance.now(),hold=0;
+  const step=now=>{
+    if(TY.job!==job)return;
+    if(now<hold){last=now;TY.raf=requestAnimationFrame(step);return}
+    budget+=Math.min(.1,(now-last)/1000)*cps;last=now;
+    while(budget>=1&&i<nodes.length){
+      const cur=nodes[i];if(cur.p.classList.contains('t-wait')){e.querySelectorAll('.t-cur').forEach(x=>x.classList.remove('t-cur'));cur.p.classList.remove('t-wait');cur.p.classList.add('t-cur')}
+      const c=cur.full[pos++];cur.node.nodeValue=cur.full.slice(0,pos);budget-=1;
+      if(pos>=cur.full.length){i++;pos=0;if(i<nodes.length&&nodes[i].p!==cur.p){hold=now+480;budget=0;break}}
+      const nx=cur.full[pos]||' ';
+      if('.!?'.includes(c)&&nx==' '){hold=now+340;budget=0;break}
+      if(',;:'.includes(c)&&nx==' '){hold=now+130;budget=0;break}
+    }
+    if(i<nodes.length)TY.raf=requestAnimationFrame(step);else typeFinish();
+  };
+  TY.raf=requestAnimationFrame(step);
+}
 function render(){
   if(window.__story&&window.__story.quiet)return;
   const n=view(S.node);
-  const pa=lastArtR;lastArtR=n.art;const zin=MIC.has(n.art)&&!MIC.has(pa),zout=!!pa&&MIC.has(pa)&&!MIC.has(n.art);
-  const zo=S.zo||[800,450],org=`${f(zo[0]/W*100)}% ${f(zo[1]/H*100)}%`,old=(zin||zout)?el('scene').querySelector('.kb'):null;
   const hs=hotsFor(n);S.seenArt=S.seenArt||[];const first=hs.length&&!S.seenArt.includes(n.art);if(first)S.seenArt.push(n.art);
-  el('scene').innerHTML=`<div class="kb"><svg class="${zin?'zin':zout?'zout':'sfade'}" style="transform-origin:${org}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${ART[n.art](S,n)}${LIVE[n.art]?LIVE[n.art](S,n):''}${zin?IRIS:''}</g>${hotsSvg(hs,first)}</svg></div>`;
-  if(old){old.classList.add(zin?'zold':'zoldo');old.style.transformOrigin=org;old.setAttribute('aria-hidden','true');el('scene').appendChild(old);setTimeout(()=>old.remove(),1500)}
-  el('scene').onclick=e=>{const g=e.target.closest('.hs');if(g)touch(g)};
-  el('scene').onkeydown=e=>{const g=e.target.closest&&e.target.closest('.hs');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();touch(g)}};
+  typeFinish();
+  paintScene(n,hs,first);
+  el('scene').onclick=e=>{const g=e.target.closest('.hs');if(g){touch(g);ripple(e.clientX,e.clientY)}};
+  el('scene').onkeydown=e=>{const g=e.target.closest&&e.target.closest('.hs');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();touch(g);const b=(g.querySelector('.hg')||g).getBoundingClientRect();ripple(b.left+b.width/2,b.top+b.height/2)}};
   if(S.discNode!==S.node){S.disc='';S.discNode=S.node}
   el('disc').innerHTML=S.disc||'';
   const t=typeof n.t=='function'?n.t(S):n.t;
-  el('text').innerHTML=t.map(fmt).join('');
-  el('text').className='text fade';void el('text').offsetWidth;
+  const html=t.map(fmt).join(''),key=S.node+'\n'+html,again=key==TY.last;TY.last=key;
+  el('text').innerHTML=html;
   const c=choicesFor(n);
   const beg=S.node=='start'&&window.HS&&!HS.started&&!HS.muted;
-  el('choices').innerHTML=(beg?'<button type="button" class="begin" data-b="1">Begin (sound on)</button>':'')+c.map((x,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b>${esc(x[0])}</button>`).join('');
-  el('choices').onclick=e=>{const b=e.target.closest('button');if(!b)return;try{window.HS&&HS.gesture()}catch(_){}if(b.dataset.b){render();return}const x=c[+b.dataset.i];go(x[1],x[2])};
+  const ch=el('choices');
+  ch.innerHTML=(beg?'<button type="button" class="begin" data-b="1">Begin (sound on)</button>':'')+c.map((x,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b>${esc(x[0])}</button>`).join('');
+  ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(TY.job){typeFinish(true);TY.skipAt=performance.now();return}if(performance.now()-TY.skipAt<420)return;
+    try{window.HS&&HS.gesture()}catch(_){}if(b.dataset.b){render();return}const x=c[+b.dataset.i];go(x[1],x[2])};
+  ch.className='choices';
+  if(again){el('text').className='text'}
+  else{
+    ch.classList.add('wait');el('text').className='text';
+    typeOut(el('text'),skipped=>{ch.classList.remove('wait');
+      if(skipped){if(still()||window.__story&&window.__story.instant){el('text').classList.add('fade')}}
+      else{ch.classList.add('cin');try{const r=ch.getBoundingClientRect();if(r.bottom>innerHeight)ch.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}});
+  }
   if(n.where!==undefined)S.where=n.where;
   el('where').textContent=S.where||'';
   try{window.HS&&HS.node(S.node,n,S)}catch(e){}
   sndLabel();
+}
+/* a ring of light where the picture was touched */
+function ripple(x,y){
+  if(still())return;const sc=el('scene'),r=sc.getBoundingClientRect();
+  ['ripl','ripl r2'].forEach(c=>{const d=document.createElement('div');d.className=c;d.style.left=f(x-r.left)+'px';d.style.top=f(y-r.top)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1700)});
 }
 /* ---------- the picture is touchable ---------- */
 const fmt=x=>typeof x=='string'?`<p>${esc(x)}</p>`:x.l?`<p class="letter">${esc(x.l)}</p>`:x.e?`<p class="ess"><b>The essentials.</b> ${esc(x.e)}</p>`:`<p class="voice">${esc(x.v)}</p>`;
@@ -1131,16 +1294,21 @@ function touch(g){
   S.disc=t.map(fmt).join('');S.discNode=S.node;
   if(h.opens&&N[h.opens[1]]&&!(S.been||[]).includes(h.opens[1]))S.disc+=`<button type="button" class="dgo" data-go="${esc(h.opens[1])}">${esc(h.opens[0])}</button>`;
   if(h.snd)try{const [nm,o]=Array.isArray(h.snd)?h.snd:[h.snd];window.HS&&HS.sfx(nm,o)}catch(_){}
-  const d=el('disc');d.innerHTML=S.disc;d.className='disc fade';void d.offsetWidth;
+  const d=el('disc');d.innerHTML=S.disc;d.className='disc';typeOut(d,sk=>{if(sk&&(still()||window.__story&&window.__story.instant)){d.className='disc fade'}});
   g.classList.remove('tap');void g.getBBox();g.classList.add('tap','got');
 }
 function choicesFor(n){let c=typeof n.c=='function'?n.c(S):n.c;const x=HOOKS.choices[n.k];if(x)c=c.concat(...x.map(fn=>{try{return fn(S,c)||[]}catch(e){console.warn(e);return[]}}));return c}
 el('disc').onclick=e=>{const b=e.target.closest('.dgo');if(b)go(b.dataset.go)};
-document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const b=el('choices').querySelectorAll('button:not(.begin)')[+e.key-1];if(b)b.click()});
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(TY.job){if(['Shift','Tab','CapsLock','Control','Alt','Meta'].includes(e.key))return;if(/^[0-9]$/.test(e.key)||e.key==' '||e.key=='Enter')e.preventDefault();typeFinish(true);TY.keyAt=performance.now();return}
+  if(e.repeat||!/^[1-9]$/.test(e.key)||performance.now()-(TY.keyAt||0)<120)return;const b=el('choices').querySelectorAll('button:not(.begin)')[+e.key-1];if(b)b.click()});
+/* tapping the story text, the essentials or where the choices will be shows the whole passage at once */
+document.addEventListener('pointerdown',e=>{if(!TY.job)return;const t=e.target;if(!t.closest||t.closest('.foot')||!t.closest('.story'))return;typeFinish(true);TY.skipAt=performance.now()},true);
+document.addEventListener('visibilitychange',()=>document.documentElement.classList.toggle('hid',document.hidden));
 el('restart').onclick=()=>{reset();render()};
 function sndLabel(){const b=el('snd');if(!b||!window.HS)return;const off=HS.muted;b.textContent=off?'Sound off':'Sound on';b.setAttribute('aria-pressed',off?'true':'false')}
 el('snd').onclick=()=>{try{HS.toggle()}catch(e){}render()};
-window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,get S(){return S},set S(v){S=v},reset};
+window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,typeFinish,get typing(){return !!TY.job},get S(){return S},set S(v){S=v},reset};
 function start(d){S=d&&d.node&&N[d.node]?d:null;if(!S)reset();else{for(const[k,v]of Object.entries({found:{},marks:[],seenArt:[],been:[]}))if(!S[k])S[k]=v}render()}
 HS_READY.then(()=>{
   PK=PLACES.map(x=>x[1]);window.__story.ready=true;

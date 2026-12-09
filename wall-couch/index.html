@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fold-Down Wall Couch Plans</title>
+<meta name="claude:search" content="Illustrated DIY build plans for a three-seat couch that folds up flat against the wall, using a 3-inch queen floor mattress as the cushion. An animated side view switches between couch, open floor and bed modes, followed by a front elevation, a hinge and leg detail, an underside framing plan, a cut list, a hardware list and build steps. Looks like a carpenter's shop drawing: plywood tones, red dimension lines and hand-lettered labels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;600&family=Architects+Daughter&display=swap">
+<style>
+/* VOICE: practical, warm, a friend who builds furniture explaining it clearly.
+   IDEA: a carpenter's shop drawing: wood-toned parts, red dimension lines, hand-lettered labels.
+   PICTURE: an animated side section that folds the couch away into the wall.
+   COLOUR and TYPE: white paper, plywood tan, indigo mattress fabric, drafting red; Archivo + Inter + Architects Daughter.
+   LAYOUT: title and mode switch over a large drawing, then drawings in order of building, then lists. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#15171a);--ink:light-dark(#1c1d20,#ebe9e4);--mute:light-dark(#5d6066,#a6a6a1);--rule:light-dark(#e3dfd6,#2c2f34);
+--panel:light-dark(#f2efe8,#1d2024);--wood:light-dark(#dcb47a,#b48a52);--wood2:light-dark(#efd7ad,#7f6038);--wl:light-dark(#8a6435,#e4c48f);
+--fab:light-dark(#4f5fa8,#7d8cd8);--fab2:light-dark(#9aa5dc,#46528f);--dim:light-dark(#c8392b,#ff7a66);--steel:light-dark(#5f646c,#c1c5cb);--wall:light-dark(#ebe7df,#23262a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800;max-width:18ch}h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:600}
+p{max-width:68ch;margin:.4em 0 1em}.lede{font-size:17px;color:var(--mute)}
+.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;background:var(--panel);padding:5px;border-radius:12px}
+.modes button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--ink);cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--dim);outline-offset:2px}
+figure{margin:0}figcaption{color:var(--mute);font-size:15px;margin-top:8px;max-width:72ch}
+svg{display:block;width:100%;height:auto;font-family:'Architects Daughter',cursive}
+svg *{vector-effect:non-scaling-stroke}
+.hero svg{max-height:68vh}
+.w{fill:var(--wood);stroke:var(--wl);stroke-width:1}.w2{fill:var(--wood2);stroke:var(--wl);stroke-width:1}
+.f{fill:var(--fab);stroke:var(--fab);stroke-width:1}.f2{fill:var(--fab2);stroke:var(--fab);stroke-width:1}
+.st{stroke:var(--steel);stroke-width:2;fill:none}.stf{fill:var(--steel)}
+.dm{stroke:var(--dim);stroke-width:1.2;fill:none}.dt{fill:var(--dim)}.t{fill:var(--ink)}.tm{fill:var(--mute)}
+.ld{stroke:var(--mute);stroke-width:.8;fill:none}.flr{stroke:var(--ink);stroke-width:2}
+.hz{fill:url(#hatch)}.hatchl{stroke:var(--mute);stroke-width:.6}.wallbg{fill:var(--wall)}
+.stud{fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 4}
+.sw{transition:opacity .45s}#hero .sw{opacity:0}
+#hero[data-mode=couch] .m-couch,#hero[data-mode=floor] .m-floor,#hero[data-mode=bed] .m-bed,#hero[data-mode=floor] .m-up,#hero[data-mode=bed] .m-up{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:20px}
+.stats div{background:var(--bg);padding:14px 16px}.stats b{display:block;font:800 clamp(24px,3vw,30px) Archivo,sans-serif;white-space:nowrap}.stats span{color:var(--mute);font-size:14px}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-block:1px solid var(--rule);background:var(--panel)}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:8px;white-space:nowrap}nav a:hover{background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.alt{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}.wide svg{min-width:600px}
+ul.k,ol.k{padding-left:1.2em;margin:.3em 0}ul.k li,ol.k li{margin:.35em 0;max-width:68ch}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 4px}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.sz{white-space:nowrap}
+.warn{border-left:4px solid var(--dim);padding:4px 0 4px 16px;margin:16px 0}
+.small{font-size:14px;color:var(--mute)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.sw{transition:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1.2" class="hatchl"/></pattern>
+</defs></svg>
+
+<header class="band hero">
+<div class="wrap">
+<div class="top">
+<div>
+<h1>A three-seat couch that folds into the wall</h1>
+<p class="lede">An 80″ platform drops down at seat height and holds your 3″ queen floor mattress as the cushion. When you need the floor, it folds up flat against the wall.</p>
+</div>
+<div class="modes" role="group" aria-label="Show the couch in mode">
+<button data-m="couch" aria-pressed="true">Couch</button>
+<button data-m="floor" aria-pressed="false">Floor cleared</button>
+<button data-m="bed" aria-pressed="false">Bed</button>
+</div>
+</div>
+<figure id="hero" data-mode="couch">
+<svg viewBox="-9 4 86 64.5" role="img" aria-label="Side view: a platform hinged to a wall ledger at 14.5 inches high, on a folding leg, holding a 3 inch mattress whose back half bends up the wall. It folds up to stick out about 7 inches.">
+<rect x="-9" y="4" width="5" height="56" class="wallbg"/>
+<rect x="-4" y="4" width="4" height="56" class="hz"/><line x1="0" y1="4" x2="0" y2="60" class="ld"/>
+<text x="-2" y="62.8" font-size="1.9" text-anchor="middle" class="tm">wall</text>
+<line x1="-9" y1="60" x2="77" y2="60" class="flr"/>
+<!-- fixed parts -->
+<rect x="0" y="47" width="1.5" height="5.5" class="w"/>
+<rect x="0" y="45.5" width="3.5" height="1.5" class="w"/>
+<polyline points="1.6,50.6 1.6,47.1 3.3,47.1" class="st"/>
+<line x1="0.2" y1="48.6" x2="-3.4" y2="48.6" class="st"/><line x1="0.2" y1="51" x2="-3.4" y2="51" class="st"/>
+<!-- bed mattress -->
+<g class="sw m-bed"><rect x="12" y="57" width="60" height="3" rx=".8" class="f"/>
+<text x="42" y="54" font-size="2.3" text-anchor="middle" class="t">queen mattress on the floor: your bed</text></g>
+<!-- moving platform -->
+<g id="plat">
+<rect x="3.5" y="46.25" width="24" height="2.5" class="w2"/>
+<rect x="3.5" y="45.5" width="24" height=".75" class="w"/>
+<rect x="26.75" y="44" width=".75" height="1.5" class="w"/>
+<line id="brace" x1="24" y1="50.6" x2="19.6" y2="46.3" class="st"/>
+<g id="leg"><rect x="24" y="46.25" width="1.5" height="13.75" class="w"/></g>
+</g>
+<circle cx="3.5" cy="45.3" r=".45" class="stf"/>
+<!-- couch mattress -->
+<g class="sw m-couch">
+<path d="M27.5 42.5H6.5Q3 42.5 3 39V10H0V45.5H27.5Z" class="f"/>
+<circle cx="7.6" cy="38.1" r="4.4" class="f2"/>
+<text x="8" y="20" font-size="2.3" class="t">3″ queen mattress,</text>
+<text x="8" y="23" font-size="2.3" class="t">back half bent up the wall</text>
+<text x="13.5" y="38.5" font-size="2.3" class="t">bolster</text>
+<text x="13" y="53" font-size="2.3" text-anchor="middle" class="t">platform, 24″ deep</text>
+<text x="22.8" y="57.5" font-size="2.3" text-anchor="end" class="t">folding leg</text>
+<line x1="31" y1="42.5" x2="31" y2="60" class="dm"/><line x1="30.4" y1="43.1" x2="31.6" y2="41.9" class="dm"/><line x1="30.4" y1="60.6" x2="31.6" y2="59.4" class="dm"/>
+<line x1="28" y1="42.5" x2="31.8" y2="42.5" class="dm"/>
+<text x="32.3" y="52" font-size="2.3" class="dt">seat 17½″</text>
+<line x1="-6.5" y1="10" x2="-6.5" y2="60" class="dm"/><line x1="-7.1" y1="10.6" x2="-5.9" y2="9.4" class="dm"/><line x1="-6.5" y1="10" x2="0" y2="10" class="dm"/>
+<text x="-6.5" y="8.6" font-size="2.2" text-anchor="middle" class="dt">50″</text>
+<line x1="0" y1="64" x2="27.5" y2="64" class="dm"/><line x1="-.6" y1="64.6" x2=".6" y2="63.4" class="dm"/><line x1="26.9" y1="64.6" x2="28.1" y2="63.4" class="dm"/><line x1="27.5" y1="60.5" x2="27.5" y2="64.6" class="dm"/>
+<text x="13.75" y="67.4" font-size="2.2" text-anchor="middle" class="dt">27½″ out from the wall</text>
+</g>
+<!-- folded labels -->
+<g class="sw m-up">
+<line x1="0" y1="17" x2="6.75" y2="17" class="dm"/><line x1="-.6" y1="17.6" x2=".6" y2="16.4" class="dm"/><line x1="6.15" y1="17.6" x2="7.35" y2="16.4" class="dm"/><line x1="6.75" y1="17" x2="6.75" y2="21" class="dm"/>
+<text x="8.5" y="17.8" font-size="2.3" class="dt">sticks out ≈ 7″</text>
+<text x="9" y="29" font-size="2.3" class="t">platform folded up,</text>
+<text x="9" y="32" font-size="2.3" class="t">legs tucked flat,</text>
+<text x="9" y="35" font-size="2.3" class="t">bolted at the top</text>
+</g>
+<g class="sw m-floor"><text x="44" y="50" font-size="2.3" text-anchor="middle" class="t">open floor for meals, play</text>
+<text x="44" y="53" font-size="2.3" text-anchor="middle" class="t">and song circle</text>
+<text x="44" y="57" font-size="1.9" text-anchor="middle" class="tm">(mattress stored in a closet or strapped to the panel)</text></g>
+</svg>
+<figcaption id="cap">Couch: the platform sits on three folding legs. About 24″ of mattress makes the seat and the rest bends up the wall as the back. A bolster in front of it brings the seat depth to a comfortable 20″.</figcaption>
+</figure>
+<div class="stats">
+<div><b>17½″</b><span>seat height, a normal couch</span></div>
+<div><b>80″ · 3 seats</b><span>about 26½″ per person</span></div>
+<div><b>≈ 7″</b><span>off the wall when folded</span></div>
+<div><b>$220–320</b><span>materials, rough US prices</span></div>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#front">Front view</a><a href="#detail">Hinge &amp; leg</a><a href="#frame">Platform frame</a><a href="#cut">Cut list</a><a href="#hardware">Hardware</a><a href="#steps">Build steps</a><a href="#safety">Safety</a>
+</nav>
+
+<section class="band" id="front"><div class="wrap two">
+<figure class="wide">
+<svg viewBox="-10 0 102 66" role="img" aria-label="Front view: an 80 inch wide couch with three 26.5 inch seats, a ledger lagged into studs at 16 inch spacing, and three folding legs.">
+<rect x="-10" y="0" width="102" height="60" class="wallbg"/>
+<g id="studs"></g>
+<line x1="-10" y1="60" x2="92" y2="60" class="flr"/>
+<rect x="0" y="47" width="80" height="5.5" class="w"/>
+<g id="lags"></g>
+<rect x="0" y="10" width="80" height="32.5" rx="1" class="f2"/>
+<rect x="0" y="42.5" width="80" height="3" class="f"/>
+<rect x="1.3" y="34" width="24.4" height="8.5" rx="3.5" class="f"/><rect x="27.8" y="34" width="24.4" height="8.5" rx="3.5" class="f"/><rect x="54.3" y="34" width="24.4" height="8.5" rx="3.5" class="f"/>
+<line x1="26.67" y1="12" x2="26.67" y2="33" class="ld" stroke-dasharray="3 3"/><line x1="53.33" y1="12" x2="53.33" y2="33" class="ld" stroke-dasharray="3 3"/>
+<text x="13.3" y="23" font-size="2.6" text-anchor="middle" class="t">seat 1</text><text x="40" y="23" font-size="2.6" text-anchor="middle" class="t">seat 2</text><text x="66.7" y="23" font-size="2.6" text-anchor="middle" class="t">seat 3</text>
+<text x="13.3" y="26.5" font-size="2.1" text-anchor="middle" class="tm">26½″</text><text x="40" y="26.5" font-size="2.1" text-anchor="middle" class="tm">26½″</text><text x="66.7" y="26.5" font-size="2.1" text-anchor="middle" class="tm">26½″</text>
+<rect x="0" y="44" width="80" height="1.5" class="w"/>
+<rect x="0" y="45.5" width="80" height=".75" class="w"/><rect x="0" y="46.25" width="80" height="2.5" class="w2"/>
+<rect x="3" y="48.75" width="3.5" height="11.25" class="w"/><rect x="38.25" y="48.75" width="3.5" height="11.25" class="w"/><rect x="73.5" y="48.75" width="3.5" height="11.25" class="w"/>
+<text x="22.4" y="56" font-size="2.2" text-anchor="middle" class="t">ledger · 2 lags per stud</text>
+<text x="57.6" y="56" font-size="2.2" text-anchor="middle" class="t">3 folding legs</text>
+<line x1="0" y1="5.5" x2="80" y2="5.5" class="dm"/><line x1="-.6" y1="6.1" x2=".6" y2="4.9" class="dm"/><line x1="79.4" y1="6.1" x2="80.6" y2="4.9" class="dm"/>
+<text x="40" y="4.3" font-size="2.3" text-anchor="middle" class="dt">80″, the length of the mattress</text>
+<line x1="83" y1="10" x2="83" y2="60" class="dm"/>
+<line x1="81" y1="10" x2="85" y2="10" class="dm"/><line x1="81" y1="42.5" x2="85" y2="42.5" class="dm"/><line x1="81" y1="45.5" x2="85" y2="45.5" class="dm"/>
+<text x="85.5" y="10.8" font-size="2.1" class="dt">50″</text><text x="85.5" y="41.9" font-size="2.1" class="dt">17½″</text><text x="85.5" y="47.6" font-size="2.1" class="dt">14½″</text>
+<text x="40" y="64.2" font-size="2" text-anchor="middle" class="tm">dashed lines = wall studs, usually 16″ apart; find yours before you start</text>
+</svg>
+<figcaption>Front view in couch mode. The platform and mattress are both 80″, so three adults get about 26½″ each, a standard full-size couch.</figcaption>
+</figure>
+<div>
+<h2>How it fits your wall</h2>
+<ul class="k">
+<li>You need about <b>84″ of clear wall</b>: 80″ of couch plus a little room at each end.</li>
+<li>All the weight goes into the <b>studs</b> through a 2×6 ledger. Every stud behind it gets two lag screws.</li>
+<li>Three legs carry the front edge, so people bouncing on it pushes down into the floor, not out on the wall.</li>
+<li>Platform top at <b>14½″</b>, plus 3″ of mattress, gives a <b>17½″ seat</b>.</li>
+<li>The mattress back reaches about <b>50″</b>. A shelf just above it is a handy spot for mugs and books.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band alt" id="detail"><div class="wrap two">
+<figure class="wide">
+<svg viewBox="-7 35 52 27" role="img" aria-label="Close-up section of the hinge and leg: wall stud, 2x6 ledger with lag screws, 2x4 hinge rail with steel bracket, piano hinge with barrel up, plywood and 1x3 frame, front lip, locking brace and folding 2x4 leg.">
+<rect x="-7" y="35" width="3" height="25" class="wallbg"/><rect x="-4" y="35" width="3.5" height="25" class="hz"/><rect x="-.5" y="35" width=".5" height="25" class="wallbg"/>
+<line x1="0" y1="35" x2="0" y2="60" class="ld"/><line x1="-4" y1="35" x2="-4" y2="60" class="ld"/>
+<text x="-2.25" y="37.2" font-size="1.1" text-anchor="middle" class="t">stud</text>
+<line x1="-7" y1="60" x2="45" y2="60" class="flr"/>
+<path d="M27.5 42.5H6.5Q3 42.5 3 39V35H0V45.5H27.5Z" fill="none" stroke="var(--fab)" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="0" y="47" width="1.5" height="5.5" class="w"/>
+<rect x="0" y="45.5" width="3.5" height="1.5" class="w"/>
+<polyline points="1.6,50.6 1.6,47.1 3.3,47.1" class="st"/>
+<line x1="1.3" y1="48.6" x2="-3.6" y2="48.6" class="st"/><line x1="1.3" y1="51" x2="-3.6" y2="51" class="st"/>
+<rect x="3.5" y="46.25" width="24" height="2.5" class="w2"/><rect x="3.5" y="45.5" width="24" height=".75" class="w"/><rect x="26.75" y="44" width=".75" height="1.5" class="w"/>
+<rect x="24" y="46.25" width="1.5" height="13.75" class="w"/>
+<line x1="24" y1="50.6" x2="19.6" y2="46.3" class="st"/>
+<circle cx="3.5" cy="45.2" r=".45" class="stf"/>
+<g font-size="1.15" class="t">
+<line x1="3.6" y1="44.8" x2="6" y2="39.2" class="ld"/><text x="6.3" y="39">piano hinge, barrel on top</text>
+<line x1="20" y1="43.5" x2="30.6" y2="40" class="ld"/><text x="31" y="40.4">3″ mattress (dashed)</text>
+<line x1="27.4" y1="44.6" x2="30.6" y2="43.2" class="ld"/><text x="31" y="43.6">1×2 front lip</text>
+<line x1="27.2" y1="45.9" x2="30.6" y2="46.2" class="ld"/><text x="31" y="46.6">¾″ plywood top</text>
+<line x1="27.2" y1="48" x2="30.6" y2="49.2" class="ld"/><text x="31" y="49.6">1×3 frame, 2½″ deep</text>
+<line x1="21.4" y1="48.3" x2="30.6" y2="52.2" class="ld"/><text x="31" y="52.6">locking leg brace</text>
+<line x1="25.6" y1="55.5" x2="30.6" y2="55.5" class="ld"/><text x="31" y="55.9">2×4 leg, about 13¾″</text>
+<line x1="2.6" y1="46.4" x2="5.2" y2="50.4" class="ld"/><text x="5.5" y="50.8">2×4 hinge rail + steel L-bracket</text>
+<line x1="1.2" y1="52" x2="5.2" y2="53.6" class="ld"/><text x="5.5" y="54">2×6 ledger, top at 13″</text>
+<line x1="-2.6" y1="51.2" x2="5.2" y2="56.6" class="ld"/><text x="5.5" y="57">⅜″×5″ lag screws into stud</text>
+</g>
+</svg>
+<figcaption>Close-up of the hinge and front leg (side view). The ledger and hinge rail form a fixed L along the wall. The platform hinges off the front edge of that L.</figcaption>
+</figure>
+<div>
+<h2>Why the hinge sits on top</h2>
+<p>With the hinge barrel on the top surface, the platform swings <b>up and away</b> from the wall as it folds, so the frame never jams against the ledger. When it's down, the mattress covers the hinge.</p>
+<p>The 2×4 hinge rail sits about 3½″ out from the wall. That gap lets the back of the mattress lean back slightly and gives the folded panel room to stand clear of the baseboard.</p>
+<p>Each leg folds back flat inside the 2½″-deep frame. When the platform is folded up, the legs lie flat against its underside and add nothing to the depth.</p>
+</div>
+</div></section>
+
+<section class="band" id="frame"><div class="wrap">
+<h2>Platform frame, seen from above</h2>
+<figure class="wide">
+<svg viewBox="-4 -6 92 38.5" role="img" aria-label="Plan of the 80 by 24 inch platform: a 1x3 perimeter frame with two ribs at thirds, a grid of 1 inch vent holes, and three legs folding back inside the frame.">
+<rect x="0" y="0" width="80" height="24" class="w2"/>
+<g id="holes"></g>
+<rect x="0" y="0" width="80" height=".75" class="w"/><rect x="0" y="23.25" width="80" height=".75" class="w"/>
+<rect x="0" y=".75" width=".75" height="22.5" class="w"/><rect x="79.25" y=".75" width=".75" height="22.5" class="w"/>
+<rect x="26.29" y=".75" width=".75" height="22.5" class="w"/><rect x="52.96" y=".75" width=".75" height="22.5" class="w"/>
+<g><rect x="3" y="8" width="3.5" height="13.75" class="w"/><rect x="38.25" y="8" width="3.5" height="13.75" class="w"/><rect x="73.5" y="8" width="3.5" height="13.75" class="w"/></g>
+<line x1="4" y1="-1.2" x2="76" y2="-1.2" class="st" stroke-dasharray="5 3"/>
+<text x="40" y="-2.6" font-size="1.8" text-anchor="middle" class="t">back edge: 72″ piano hinge to the wall rail</text>
+<text x="13.3" y="3.2" font-size="1.6" text-anchor="middle" class="t">1″ vent holes, 4″ grid</text>
+<text x="40" y="3.2" font-size="1.6" text-anchor="middle" class="t">1×3 frame + 2 ribs</text>
+<text x="66.7" y="3.2" font-size="1.6" text-anchor="middle" class="t">¾″ plywood top</text>
+<text x="40" y="27" font-size="1.8" text-anchor="middle" class="t">front edge · the 3 legs fold back flat inside the frame</text>
+<line x1="83" y1="0" x2="83" y2="24" class="dm"/><line x1="82.4" y1=".6" x2="83.6" y2="-.6" class="dm"/><line x1="82.4" y1="24.6" x2="83.6" y2="23.4" class="dm"/>
+<text x="84" y="12.6" font-size="1.8" class="dt">24″</text>
+<line x1="0" y1="29" x2="80" y2="29" class="dm"/><line x1="-.6" y1="29.6" x2=".6" y2="28.4" class="dm"/><line x1="79.4" y1="29.6" x2="80.6" y2="28.4" class="dm"/>
+<text x="40" y="31.8" font-size="1.8" text-anchor="middle" class="dt">80″</text>
+</svg>
+<figcaption>The ribs split the platform into three bays, one per seat, so it stays stiff under three people. The vent holes let the foam breathe; foam on solid wood can trap moisture and go moldy.</figcaption>
+</figure>
+</div></section>
+
+<section class="band alt" id="cut"><div class="wrap">
+<h2>Cut list</h2>
+<table class="stack">
+<thead><tr><th>Part</th><th>Material</th><th>Size</th><th>Qty</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Platform top</td><td>¾″ plywood (birch or sanded pine)</td><td class="sz">24″ × 80″</td><td class="n">1</td><td>Rip one 4×8 sheet in half lengthwise (most stores will cut it for you). The other half makes the shelf.</td></tr>
+<tr><td>Front &amp; back frame rails</td><td>1×3</td><td class="sz">80″</td><td class="n">2</td><td>Set on edge under the plywood.</td></tr>
+<tr><td>End rails &amp; ribs</td><td>1×3</td><td class="sz">22½″</td><td class="n">4</td><td>Two ends, plus ribs at 26⅔″ and 53⅓″.</td></tr>
+<tr><td>Front lip</td><td>1×2</td><td class="sz">80″</td><td class="n">1</td><td>On top of the front edge, so the mattress can't slide off.</td></tr>
+<tr><td>Wall ledger</td><td>2×6</td><td class="sz">80″</td><td class="n">1</td><td>Mounted with its top at 13″ above the floor.</td></tr>
+<tr><td>Hinge rail</td><td>2×4</td><td class="sz">80″</td><td class="n">1</td><td>Laid flat on top of the ledger, flush at the wall. Its top is at 14½″.</td></tr>
+<tr><td>Legs</td><td>2×4</td><td class="sz">≈ 13¾″</td><td class="n">3</td><td>Cut to fit after hanging: floor to the underside of the plywood, minus the felt pads.</td></tr>
+<tr><td>Shelf (optional)</td><td>¾″ plywood offcut</td><td class="sz">5½″ × 80″</td><td class="n">1</td><td>Mount at about 53″, just above the mattress back.</td></tr>
+</tbody></table>
+<p class="small">Lumber to buy: 1 sheet ¾″ plywood, three 8′ 1×3, one 8′ 1×2, one 8′ 2×6, two 8′ 2×4.</p>
+</div></section>
+
+<section class="band" id="hardware"><div class="wrap two">
+<div>
+<h2>Hardware &amp; supplies</h2>
+<table class="stack">
+<thead><tr><th>Item</th><th>Qty</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Heavy-duty piano hinge, 72″</td><td class="n">1</td><td>Steel, about 0.06″ thick. Two 36″ hinges also work.</td></tr>
+<tr><td>Locking folding-leg brackets</td><td class="n">3</td><td>The self-locking kind sold for fold-down workbenches and tables, rated 200 lb+ each.</td></tr>
+<tr><td>⅜″ × 5″ lag screws + washers</td><td class="n">10–12</td><td>Two per stud through the ledger.</td></tr>
+<tr><td>4″ steel L-brackets</td><td class="n">5–6</td><td>One per stud, tying the hinge rail to the ledger.</td></tr>
+<tr><td>3″ structural wood screws</td><td class="n">1 box</td><td>Hinge rail to ledger, with glue.</td></tr>
+<tr><td>1¼″ wood screws + wood glue</td><td class="n">1 box</td><td>Plywood to frame, every 8″.</td></tr>
+<tr><td>Heavy barrel bolts, 3″</td><td class="n">2</td><td>Lock the panel up, into a 2×4 block screwed to the studs at about 39″.</td></tr>
+<tr><td>Felt or rubber feet</td><td class="n">3</td><td>Under the legs to protect the floor.</td></tr>
+<tr><td>Non-slip rug pad, 24″ × 80″</td><td class="n">1</td><td>Stops the mattress creeping forward.</td></tr>
+<tr><td>Bolster or lumbar pillows</td><td class="n">2–3</td><td>Bring the seat depth to about 20″.</td></tr>
+<tr><td>Paint or water-based finish</td><td class="n">1 qt</td><td>Seal the plywood before mounting.</td></tr>
+</tbody></table>
+</div>
+<div>
+<h3>Tools</h3>
+<ul class="k">
+<li>Stud finder, ideally one that also detects live wires</li>
+<li>Drill/driver, plus an impact driver or socket wrench for the lags</li>
+<li>Circular saw, or have the store make the cuts</li>
+<li>4′ level, tape measure, clamps</li>
+<li>1″ spade or Forstner bit for the vent holes</li>
+<li>Sandpaper (round over every edge people will touch)</li>
+</ul>
+<h3>If your mattress is a tri-fold</h3>
+<p class="small">A tri-fold queen folds across its length into three 60″ × 26½″ panels, so the folds run the wrong way for an 80″ couch. If yours is a tri-fold, either shrink the build to a 60″ loveseat (one panel as the seat, two stacked up the wall), or buy a 24″ × 80″ seat cushion and leave the tri-fold as just the bed.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="steps"><div class="wrap two">
+<div>
+<h2>Build steps</h2>
+<ol class="k">
+<li><b>Mark the wall.</b> Find and mark every stud across 84″. Draw a level line at 13″ (top of the ledger). Check for outlets and wires: they often run sideways at exactly this height.</li>
+<li><b>Make the wall rail.</b> Glue and screw the 2×4 flat on top of the 2×6, flush at the back, with 3″ screws every 8″. Together they form an L.</li>
+<li><b>Hang it.</b> Pre-drill, then drive two ⅜″ lags per stud with washers. Check it's level, then add an L-bracket under the 2×4 overhang at each stud.</li>
+<li><b>Build the platform.</b> Assemble the 1×3 frame on edge, then glue and screw the plywood on top. Add the 1×2 front lip and drill the vent holes. Round every edge and sand.</li>
+<li><b>Finish it.</b> Paint or seal the platform now, before it goes on the wall. The underside shows when it's folded up, so make it pretty.</li>
+<li><b>Attach the legs.</b> Screw the leg brackets inside the frame near the front, at each end and in the middle. Check that each leg folds flat and locks firmly.</li>
+<li><b>Hinge it.</b> Prop the platform level on blocks, butt it against the hinge rail, and screw the piano hinge across the seam, barrel up, through every hole.</li>
+<li><b>Fit the legs.</b> Lower the legs, measure, and cut each so the platform sits dead level. Add felt pads.</li>
+<li><b>Add the lock.</b> Fold the platform up and fit two barrel bolts into a 2×4 block screwed into the studs above it.</li>
+<li><b>Test it.</b> Load it with three adults, bounce, and check nothing moves. Re-tighten the lags after the first week.</li>
+<li><b>Dress it.</b> Lay the rug pad, then the mattress. Bend the back half up the wall and add bolsters.</li>
+</ol>
+</div>
+<div id="safety">
+<h2>Safety</h2>
+<div class="warn"><b>Never hang this from drywall anchors.</b> Every lag goes into a solid stud. If your wall is plaster, concrete or brick, or the studs are metal, the fastening method changes. Ask me and I'll redo this part.</div>
+<ul class="k">
+<li>Always lock the panel when it's up. A 40 lb panel falling on a child is serious.</li>
+<li>Fold the legs only when nobody is on the platform. Only put weight on it once all three legs are locked.</li>
+<li>Keep fingers out of the hinge seam while folding. Lift from the front edge.</li>
+<li>Keep the mattress off the floor-level heater or radiator if there's one on this wall.</li>
+<li>If you rent, check about lag holes first. They patch easily, but ask.</li>
+</ul>
+<h3>Comfort tips</h3>
+<ul class="k">
+<li>3″ of foam on plywood is firm. A thin topper or cushion on just the seat makes long sits nicer.</li>
+<li>Foam left bent in the same place can crease. Flip the mattress end-for-end every few weeks.</li>
+<li>A fitted cover in a sturdy fabric makes it look like a couch and protects the bed.</li>
+</ul>
+</div>
+</div>
+<p class="small wrap" style="margin-top:24px">These dimensions assume a standard wood-stud wall with studs 16″ apart and a 3″ × 60″ × 80″ solid-foam queen mattress. Measure your own wall, floor and mattress before cutting.</p>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const studs=[-4,12,28,44,60,76];
+document.getElementById('studs').innerHTML=studs.map(c=>`<rect x="${c-.75}" y="0" width="1.5" height="60" class="stud"/>`).join('');
+document.getElementById('lags').innerHTML=studs.filter(c=>c>0&&c<80).map(c=>`<circle cx="${c}" cy="49.8" r=".55" class="stf"/><circle cx="${c}" cy="51.6" r=".55" class="stf"/>`).join('');
+const legs=[[3,6.5],[38.25,41.75],[73.5,77]],ribs=[26.67,53.33];let h='';
+for(let x=4;x<=76;x+=4)for(let y=6;y<=18;y+=4){
+  if(ribs.some(r=>Math.abs(x-r)<1.6))continue;
+  if(y>=8&&legs.some(([a,b])=>x>a-.6&&x<b+.6))continue;
+  h+=`<circle cx="${x}" cy="${y}" r=".5" fill="var(--bg)" stroke="var(--wl)"/>`;
+}
+document.getElementById('holes').innerHTML=h;
+
+const fig=document.getElementById('hero'),plat=document.getElementById('plat'),leg=document.getElementById('leg'),brace=document.getElementById('brace'),cap=document.getElementById('cap');
+const btns=[...document.querySelectorAll('.modes button')];
+const T={couch:[0,0],floor:[-90,90],bed:[-90,90]};
+const C={couch:cap.textContent,
+floor:'Floor cleared: fold the legs, lift the front edge and bolt the platform up. It sticks out only about 7″, so the whole floor is free for eating, lying around or a song circle.',
+bed:'Bed: the platform stays folded and the mattress goes back on the floor as your queen bed, the same as today.'};
+let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+let A=0,L=0;
+const draw=()=>{plat.setAttribute('transform',`rotate(${A} 3.5 45.5)`);leg.setAttribute('transform',`rotate(${L} 24 46.25)`);brace.style.opacity=String(Math.max(0,1-L/40))};
+const tween=(k,to,ms)=>new Promise(res=>{
+  if(rm){if(k==='A')A=to;else L=to;draw();return res()}
+  const from=k==='A'?A:L,t0=performance.now();
+  const step=t=>{let p=Math.min(1,(t-t0)/ms);p=p<.5?2*p*p:1-((2-2*p)**2)/2;const v=from+(to-from)*p;if(k==='A')A=v;else L=v;draw();if(p<1)requestAnimationFrame(step);else res()};
+  requestAnimationFrame(step)});
+let q=Promise.resolve();
+const go=m=>{
+  fig.dataset.mode=m;cap.textContent=C[m];
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));
+  const [a,l]=T[m];
+  q=q.then(async()=>{
+    if(a<A-1){await tween('L',l,420);await tween('A',a,850)}
+    else if(a>A+1){await tween('A',a,850);await tween('L',l,420)}
+  });
+};
+btns.forEach(b=>b.addEventListener('click',()=>go(b.dataset.m)));
+draw();
+}
+</script>
+</body>
+</html>

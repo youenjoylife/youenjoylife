@@ -27,6 +27,7 @@ Adding a file takes one line. Files run in order once the engine kit exists, and
 | `garden.js` | soil, seeds, compost, fruit, cellar | `garden_` |
 | `arc.js` | chapters, days, seasons, how it chains | `arc_` |
 | `deep.js` | small-world journeys added later: inside an egg, the grain of a log, a jar of settling earth | `deep_` |
+| `secrets.js` | the hidden layer: pressed pages, stillness, the breathing night, inside the ink, inside the stag's breath, the little door, the cairn of your own | `sec_` |
 
 Prefix every new node id, art key, bed key, sfx name and top-level state field (`s.hearth_bread`, not `s.bread`). Wrap the whole file in `(()=>{ ... })();` so your helpers never collide with another file (a duplicate top-level `const` breaks the whole page). Do not edit `ch1.js`, `micro.js` or another builder's file. Reach into them only through hooks.
 
@@ -155,6 +156,22 @@ The engine does the rest, so beds stay short: every loop is played as overlappin
 
 ## Rules that the engine cannot enforce
 1 to 3 choices. No em dashes or en dashes. Journal markup only as listed above. Owner quotes verbatim from `homestead/content/skills.json` only. Numbers from the books or none. The stag is taken only after the butchery (`s.butch`). Test at 400px wide.
+
+## Secrets (secrets.js)
+Nothing in this layer is announced; the hotspots are invisible until touched. Keep it that way: do not add hints that name them.
+
+| secret | how it is found |
+|---|---|
+| The pressed pages (6) | gate: the far gatepost, low, while standing a while (`gatewait`) or after stillness at the gate; pond: in the cattails, once the frogs have started again; spring orchard: a crack in the middle tree; summer river: a flat stone on the far bank; fall: a gold leaf in the grass between house and barn; winter window seat: a corner of the cushion. Each page tells where the next is. With 3 or more, `arc_wrote` offers "Take out the loose pages": you write them. |
+| Stillness answers | touch nothing for about 20 s on the gate, pond, yard (late), fire (lit), barn, range or north field (stag), window seat, orchard, river: one margin note writes itself, once per place (`s.sec_still`). |
+| The night everything breathes | first night's yard, late: stillness, or having sat twice; opens `sec_nb0`. |
+| Inside the stag's breath | touch the breath above the stag (pond, range, north field). Become verb by season: stay, soften, release. |
+| Inside the ink | on any found page, the blot of ink. |
+| A cairn of your own | `endmarks` with all four pieces: scratch a fifth cairn and a mark (`s.sec_cairn`). |
+| The little door | next morning (`arc_dawn`, chapter two), low in the house wall where you scratched it. Through it, last night. |
+| The top stone | `arc_cairn`, if you scratched a cairn: turn the top stone over. |
+| A page in a different hand | second round (`s.arc_round>0`), a stone at the road's edge. |
+| The homestead answers | ch1 yard, visits 2 and 4: one line about how you treated things (asked the goat, stayed with the stag, knocked, walked away from the drill, hurried). |
 
 ## Checking
 `window.__story` exposes `N ART HOT HOOKS CHAPTERS PLACES QUIET view go render choicesFor hotsFor reset S typeFinish typing plain MARK dream`, and `ready` once all files have loaded. Set `__story.instant=true` to skip the writing in tests. Sound: `HS.scratch(letters, level?)` is the pen.

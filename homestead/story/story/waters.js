@@ -15,11 +15,12 @@ const P=s=>A.PAL[A.pk(s)];
 const ZO=(x,y)=>s=>{s.zo=[x,y]};
 
 /* ================= small painting helpers ================= */
+let WEYES=null; /* while the woods are painted: where the near trunks' eyes are, so the moving layer can let them breathe */
 /* an aspen trunk: pale, tapering, with dark eyes where old branches fell */
 function trunk(x,w,yb,top,seed,col,eye,op=1,eyes=6){const r=A.rng(seed),m=(yb+top)/2;
   let o=`<g opacity="${op}"><path d="M${f(x-w/2)} ${yb}C${f(x-w*.42)} ${f(m)} ${f(x-w*.36)} ${f(top+60)} ${f(x-w*.32)} ${top}H${f(x+w*.32)}C${f(x+w*.36)} ${f(top+60)} ${f(x+w*.42)} ${f(m)} ${f(x+w/2)} ${yb}Z" fill="${col}"/>`+
    `<path d="M${f(x+w*.2)} ${yb}C${f(x+w*.22)} ${f(m)} ${f(x+w*.18)} ${f(top+40)} ${f(x+w*.15)} ${top}" stroke="#000" stroke-opacity=".2" stroke-width="${f(w*.3)}" fill="none"/>`;
-  for(let i=0;i<eyes;i++){const ey=top+80+r()*(yb-top-160),ex=x+(r()-.5)*w*.3,ew=w*(.14+r()*.14);o+=`<path d="M${f(ex-ew)} ${f(ey)}q${f(ew)} ${f(-ew*.6)} ${f(ew*2)} 0q${f(-ew)} ${f(ew*.6)} ${f(-ew*2)} 0Z" fill="${eye}"/>`}
+  for(let i=0;i<eyes;i++){const ey=top+80+r()*(yb-top-160),ex=x+(r()-.5)*w*.3,ew=w*(.14+r()*.14);if(WEYES&&op>=1)WEYES.push([ex,ey,ew]);o+=`<path d="M${f(ex-ew)} ${f(ey)}q${f(ew)} ${f(-ew*.6)} ${f(ew*2)} 0q${f(-ew)} ${f(ew*.6)} ${f(-ew*2)} 0Z" fill="${eye}"/>`}
   return o+'</g>'}
 function aspens(seed,x0,x1,yb,n,sz,col,eye,op){const r=A.rng(seed);let o='';for(let i=0;i<n;i++)o+=trunk(x0+r()*(x1-x0),(14+r()*12)*sz,yb+r()*30*sz,-20,seed*7+i,col,eye,op,4);return o}
 /* leaves: a soft crown of small ellipses */
@@ -585,9 +586,92 @@ const ONE={
  waters_night0:k=>k.steps('grass',5,.6,.1)
 };
 
+/* ================= art and movement: vivid colour, layered motion, the dream =================
+ A second pass painted over the scenes above. ADD lays static colour and light into the picture; MOV adds moving
+ layers to LIVE: water that carries light, eyes in the bark that slowly widen, fireflies that fall into one pulse,
+ frost that grows six ways at once. Only transform and opacity animate (plus one travelling dash for flowing water),
+ through the engine's classes, so reduced motion and a hidden tab stop all of it. Particle counts halve on narrow
+ screens. The storm itself stays real (calm level); after it, and at night, and in the small worlds, nature goes
+ quietly strange. The words never name what the pictures do. */
+const V={ember:'#ff9a3c',saffron:'#ffc15a',rosehip:'#e0526b',plum:'#5a2a6e',verd:'#2fa58a',lichen:'#bcd04a',aspen:'#f2c33a',glacier:'#8fd3ff',ultra:'#2b3aa8',teal:'#3fe0c5'};
+const PN=k=>typeof innerWidth=='number'&&innerWidth<500?Math.max(1,Math.ceil(k/2)):k;
+const DLv=()=>A.DL||0;
+const rg=(id,col,o=.8)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${col}" stop-opacity="${o}"/><stop offset=".45" stop-color="${col}" stop-opacity="${f(o*.35)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
+const lg=(id,stops,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+const pool=(id,x,y,rx,ry,col,op,cls='')=>`<defs>${rg(id,col)}</defs><g opacity="${op}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})"${cls?` class="${cls}"`:''}/></g>`;
+const band=(id,y0,y1,col,op)=>`<defs>${lg(id,[[0,col,0],[.5,col,1],[1,col,0]])}</defs><rect x="0" y="${y0}" width="${A.W}" height="${y1-y0}" fill="url(#${id})" opacity="${op}"/>`;
+const shaft=(id,x0,w0,x1,w1,y0,y1,col,op,cls='ray')=>`<defs>${lg(id,[[0,col,.9],[.5,col,.32],[1,col,0]])}</defs><g opacity="${op}"><path d="M${f(x0-w0/2)} ${y0}H${f(x0+w0/2)}L${f(x1+w1/2)} ${y1}H${f(x1-w1/2)}Z" fill="url(#${id})" class="${cls}"/></g>`;
+const syncF=(seed,x0,x1,y0,y1,n,dur=5.6)=>{const r=A.rng(seed);n=PN(n);let o='';for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),d=i%3?f(r()*.6):f(r()*dur);
+  o+=`<g class="mpulse" style="animation-duration:${dur}s;animation-delay:-${d}s"><circle cx="${x}" cy="${y}" r="13" fill="url(#lw)" opacity=".55"/><circle cx="${x}" cy="${y}" r="2.4" fill="#f7eab0"/></g>`}return o};
+const cloudBand=(seed,y,n,col,op)=>{const r=A.rng(seed);let o=`<g class="cld" style="animation-delay:-${f(r()*90)}s">`;for(let i=0;i<n;i++)o+=`<ellipse cx="${f(r()*A.W)}" cy="${f(y+(r()-.5)*60)}" rx="${f(160+r()*220)}" ry="${f(14+r()*16)}" fill="${col}" opacity="${op}" filter="url(#soft)"/>`;return o+'</g>'};
+const fly=(x,y,k,col,d)=>`<g class="drift" style="animation-duration:${d}s;animation-delay:-${f(d*.37)}s"><g transform="translate(${x} ${y}) scale(${k})"><g class="mbob" style="animation-duration:${f(d/7)}s"><path d="M0 0C-14 -18 -28 -10 -18 2C-26 10 -12 17 0 4C12 17 26 10 18 2C28 -10 14 -18 0 0Z" fill="${col}" opacity=".9"/><path d="M0 -6V8" stroke="#1a120c" stroke-width="2"/></g></g></g>`;
+const iri=(id,cx,cy,rx,ry,op,w=3)=>`<defs>${lg(id,[[0,V.teal,1],[.25,V.glacier,1],[.5,'#b48cff',1],[.75,V.rosehip,1],[1,V.saffron,1]],1,1)}</defs><g opacity="${op}"><g class="mbreathe" style="animation-duration:9s"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#${id})" stroke-width="${w}"/></g></g>`;
+/* water carrying light: a bright dash travelling the length of a path */
+const flow=(d,col,w,op,dur=12,dash='140 1560')=>`<g opacity="${op}"><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-dasharray="${dash}" class="dflow" style="animation-duration:${dur}s"/></g>`;
+let WOODEYES=[];
+const eyeLive=(list,col,max)=>list.slice(0,PN(max)).map(([x,y,w],i)=>`<g transform="translate(${f(x)} ${f(y)})"><g class="${DLv()>=1?'dbl':'pulse'}" style="animation-delay:-${f(i*1.9)}s;animation-duration:${f(7+i%3*1.3)}s"><ellipse rx="${f(w*2.4)}" ry="${f(w*1.2)}" fill="${col}" opacity=".14"/><ellipse rx="${f(w*1.1)}" ry="${f(w*.36)}" fill="${col}" opacity=".4"/></g></g>`).join('');
+const RIVER='M180 540C260 580 360 600 470 640S620 700 700 740C760 770 860 790 1000 800S1300 840 1600 860';
+const THREADS=['M120 600C220 660 300 700 520 760S760 820 820 840','M420 590C500 650 620 690 700 760S800 820 820 840','M820 600C840 680 800 760 820 840','M1300 600C1200 680 1040 760 940 820S860 840 820 846'];
+const rainbow=(cx,cy,R,op)=>`<g opacity="${op}" fill="none">${[V.rosehip,V.ember,V.saffron,V.lichen,V.verd,V.glacier,V.ultra].map((c,i)=>`<path d="M${cx-R+i*9} ${cy}A${R-i*9} ${R-i*9} 0 0 1 ${cx+R-i*9} ${cy}" stroke="${c}" stroke-width="9"/>`).join('')}</g>`;
+
+const ADD={
+ waters_woods:(s,n)=>band('waters_xb1',0,330,V.ultra,.22)+band('waters_xb2',380,560,V.rosehip,.16)+pool('waters_xp1',860,330,320,300,V.saffron,.26)+pool('waters_xp2',230,900,260,90,V.verd,.4)+pool('waters_xp3',1320,910,260,90,V.verd,.4)+pool('waters_xp4',820,760,260,120,V.lichen,.14),
+ waters_forage:(s,n)=>pool('waters_xp5',760,480,760,180,V.saffron,.32)+band('waters_xb3',0,300,V.ultra,.2)+`<defs>${lg('waters_xg1',[[0,V.lichen,.6],[1,V.verd,.2]])}</defs><path d="M0 520Q500 470 1000 520T1600 560V900H0Z" fill="url(#waters_xg1)" opacity=".2"/>`+pool('waters_xp6',382,740,60,60,V.saffron,.5)+pool('waters_xp7',1350,812,240,50,V.glacier,.25),
+ waters_bend:(s,n)=>band('waters_xb4',400,560,V.rosehip,.24)+pool('waters_xp8',840,750,820,70,V.saffron,.22)+pool('waters_xp9',560,640,320,180,V.plum,.3)+pool('waters_xp10',150,800,300,90,V.verd,.3),
+ waters_ridge:(s,n)=>{const se=n.season||0;return band('waters_xb5',-40,300,V.ultra,.26)+band('waters_xb6',360,520,se==4?V.glacier:se==1?V.lichen:V.rosehip,.26)+`<defs>${lg('waters_xg2',[[0,V.plum,0],[1,V.plum,.55]])}</defs><rect y="620" width="${A.W}" height="280" fill="url(#waters_xg2)" opacity=".5"/>`+(se==3?pool('waters_xp11',800,620,800,120,V.aspen,.22):se==1?pool('waters_xp11',800,640,800,140,V.lichen,.2):'')+`<path d="${RIVER}" stroke="${V.glacier}" stroke-width="10" fill="none" opacity=".12"/>`},
+ waters_storm:(s,n)=>pool('waters_xp12',1100,300,520,240,V.ember,.18)+band('waters_xb7',420,520,V.rosehip,.2)+`<defs>${lg('waters_xg3',[[0,V.plum,0],[1,V.plum,.6]])}</defs><rect y="380" width="${A.W}" height="120" fill="url(#waters_xg3)" opacity=".45"/>`,
+ waters_rain:(s,n)=>(n.k=='waters_rain0'?'':rainbow(560,600,520,.12))+pool('waters_xp13',800,700,820,200,V.verd,.16)+band('waters_xb8',380,540,V.saffron,.18),
+ waters_spring:(s,n)=>pool('waters_xp14',810,560,260,90,n.k=='waters_slid'?V.glacier:V.verd,n.k=='waters_slid'?.4:.24)+pool('waters_xp15',420,700,360,140,V.verd,.3)+pool('waters_xp16',1200,680,300,120,V.verd,.26)+band('waters_xb9',0,260,V.ultra,.22),
+ waters_low:(s,n)=>band('waters_xb10',420,560,V.rosehip,.24)+pool('waters_xp17',800,712,820,70,V.saffron,.2)+pool('waters_xp18',1350,860,300,90,V.verd,.3),
+ waters_pool:(s,n)=>pool('waters_xp19',800,560,220,140,V.glacier,.3)+pool('waters_xp20',800,660,360,90,V.verd,.3)+band('waters_xb11',0,300,V.ultra,.26),
+ waters_night:(s,n)=>band('waters_xb12',0,380,V.ultra,.3)+band('waters_xb13',640,820,V.plum,.35),
+ waters_mdrop:(s,n)=>{const d=n.d||0;let o=A.lightLines(611,3,200,820,d==2?[V.saffron,V.rosehip,V.lichen]:[V.glacier,V.teal,'#b48cff'],.45,1.8)+iri('waters_xi1',800,450,700,400,.3,2.4)+pool('waters_xp23',800,120,700,160,d==2?V.saffron:V.teal,.22);
+  if(d==2)o+=A.phyllo(800,450,260,120,[V.saffron,V.rosehip,'#fff4dc'],.2);return o},
+ waters_mcloud:()=>A.kaleido(`<circle cx="800" cy="250" r="9" fill="none" stroke="#fff6e8" stroke-width="2"/><circle cx="800" cy="170" r="5" fill="#ffe2b0"/><path d="M800 300V200" stroke="#ffe2b0" stroke-width="1.2" opacity=".6"/>`,8,800,450)+A.lightLines(612,2,300,800,[V.saffron,'#b48cff'],.25,1.4),
+ waters_msnow:(s,n)=>n.melt?A.fractal(613,800,60,140,90,6,V.glacier,2.4,.35,24)+A.lightLines(614,2,400,860,[V.glacier,V.teal],.3,1.6)
+   :A.kaleido(A.fractal(615,800,420,110,-90,5,'#e8f6ff',2,.5,34),6,800,420,false)+iri('waters_xi2',800,420,300,300,.3,2),
+ waters_mroot:(s,n)=>{const d=n.d||0;let o=[[390,692,1.6],[1140,632,1.1],[810,584,.7]].map(([x,y,k],i)=>A.fractal(616+i,x,y,f(70*k),90,5,i%2?V.teal:V.saffron,2,.4,30)).join('');
+  if(d>=1)o+=A.fractal(619,1180,700,60,90,5,V.lichen,2,.45,28);return o+pool('waters_xp21',800,700,700,180,V.verd,.18)},
+ waters_mbody:(s,n)=>A.fractal(620,430,170,110,90,6,'#b8d8a0',2.4,.35,22)+A.fractal(621,1170,170,110,90,6,'#b8d8a0',2.4,.35,22)+A.lightLines(622,3,160,860,[V.glacier,V.teal,V.saffron],.28,1.6)
+};
+
+const MOV={
+ waters_woods:(s,n)=>shaft('waters_xs1',710,100,910,180,0,720,V.saffron,.16)+eyeLive(WOODEYES,DLv()>=1?V.glacier:'#f0e8e0',7)+(DLv()>=1?A.lightLines(623,2,740,890,[V.saffron,V.teal],.32,1.6):'')+(n.k=='waters_mush'?A.fractal(624,1150,800,70,90,5,V.saffron,2,.5,30)+A.breathe(1150,776,80,V.saffron,2,.3):'')+(n.k=='waters_wfeet'?A.breathe(820,860,120,V.lichen,2,.24):''),
+ waters_forage:(s,n)=>`<g class="wind">${A.grass(625,820,900,PN(200),'#1a2414',26,70,2)}</g>`+fly(700,620,1,V.saffron,40)+fly(1200,660,.8,V.glacier,46)+fly(420,700,.9,V.rosehip,52)+motes(626,500,620,560,700,PN(8),'#ffffff'),
+ waters_bend:(s,n)=>A.leaves(627,PN(10),300,1400,420,[V.aspen,V.rosehip,V.ember])+A.shimmer(628,0,1600,710,790,PN(14),V.saffron)+cloudBand(629,330,3,'#e0b8c8',.14)+(DLv()>=1?A.biolum(630,PN(8),400,1400,380,560,[V.rosehip,V.saffron],.9):''),
+ waters_ridge:(s,n)=>{const se=n.season||0;let o=flow(RIVER,'#f4fbff',3,.7,16)+cloudBand(631,280,4,se==4?'#e8eef8':'#e8c8d0',.14)+`<g class="drift" style="animation-duration:70s">${bird(700,220,1.6,'#15121d')}</g>`;
+  if(se==4)o+=A.snow(632,PN(20),0,1600);if(se==3)o+=A.leaves(633,PN(10),0,1600,500,[V.aspen,V.ember,V.rosehip]);if(DLv()>=2)o+=A.breathe(910,770,160,V.glacier,3,.25);return o},
+ waters_storm:(s,n)=>cloudBand(634,500,5,'#3a3048',.35)+`<g opacity=".5">${pool('waters_xp22',1150,460,360,180,'#fff2dc',1,'mpulse')}</g>`+(n.k=='waters_sfear'?A.breathe(800,700,160,V.glacier,2,.2):''),
+ waters_rain:(s,n)=>`<g>${THREADS.map((d,i)=>flow(d,'#f4fbff',3,.75,9+i*2)).join('')}</g>`+(n.k=='waters_rain0'?'':`<g class="lbr">${rainbow(560,600,520,.1)}</g>`)+A.shimmer(635,100,1320,600,840,PN(10),V.glacier)+(DLv()>=2?A.bloom(820,852,220,V.glacier,.3):''),
+ waters_spring:(s,n)=>A.mist(500,.08,636,'#d8f0e0')+syncF(637,200,1500,560,860,6,6)+(n.k=='waters_slid'?A.rips(638,[[740,568,30],[820,574,40],[900,566,30]],'#e8f6ff')+(DLv()>=2?A.breathe(815,566,140,V.glacier,3,.3):''):''),
+ waters_low:(s,n)=>A.mist(660,.1,639,'#d8d0e8')+`<g class="wind">${sedge(640,600,1200,830,PN(80),'#141812',60)}</g>`+A.shimmer(641,0,1600,660,790,PN(12),V.saffron)+(DLv()>=2?A.breathe(930,722,120,V.teal,2,.25):''),
+ waters_pool:(s,n)=>motes(642,700,900,480,620,PN(12),'#f0f6ff')+A.mist(560,.1,643,'#e0e8f4')+flow('M800 520V650',V.glacier,10,.3,4,'40 160')+(DLv()>=2?A.lightLines(644,2,600,880,[V.glacier,V.teal],.3,1.6):''),
+ waters_night:(s,n)=>syncF(645,100,1500,640,860,10,5.6)+`<g class="wind">${A.grass(646,860,900,PN(120),'#05070a',60,170,2.4)}</g>`+(n.k=='waters_nbig'?A.meteor(1200,120,9,21):'')+(DLv()>=2?A.breathe(1040,230,120,V.glacier,3,.25):''),
+ waters_mdrop:(s,n)=>A.breathe(800,450,220,(n.d||0)==2?V.saffron:V.glacier,3,.22)+A.biolum(647,PN(12),100,1500,200,860,(n.d||0)==2?[V.saffron,V.rosehip,V.lichen]:[V.teal,V.glacier,'#b48cff'],1),
+ waters_mcloud:()=>A.breathe(1250,170,160,V.saffron,2,.25)+`<g class="mspin" style="animation-duration:240s">${A.kaleido('<circle cx="800" cy="120" r="3" fill="#fff6e8"/>',12,800,450)}</g>`,
+ waters_msnow:(s,n)=>n.melt?A.biolum(648,PN(10),300,1300,500,880,[V.glacier,V.teal],1):A.breathe(800,420,200,V.glacier,3,.3),
+ waters_mroot:(s,n)=>A.lightLines(649,(n.d||0)>=1?3:2,320,860,[V.saffron,V.teal,V.lichen],.35,1.8)+A.biolum(650,PN(12),200,1400,300,880,[V.saffron,V.teal,V.lichen],1),
+ waters_mbody:(s,n)=>A.breathe(430,430,200,V.lichen,2,.2)+A.breathe(1170,430,200,V.lichen,2,.2)+flow('M800 -20C760 150 860 300 800 450S740 750 800 920',V.saffron,4,.6,10)
+};
+for(const k in ADD){const b=ART[k],x=ADD[k];ART[k]=(s,n)=>{WEYES=[];let o;try{o=b(s,n)}finally{if(k=='waters_woods')WOODEYES=WEYES;WEYES=null}return o+x(s,n)}}
+for(const k in MOV){const b=LIVE[k],x=MOV[k];LIVE[k]=(s,n)=>(b?b(s,n):A.LDEF)+x(s,n)}
+function motes(seed,x0,x1,y0,y1,n,col){return A.motes(seed,x0,x1,y0,y1,n,col)}
+
+/* dream levels per node: art metadata only. The storm stays real; stillness, night and thresholds go luminous;
+   the still point under the stars and the small worlds go furthest. Never two level 3 pages in a row outside a small world. */
+const DREAMS={waters_woods0:1,waters_wlook:1,waters_wants:0,waters_wfeet:2,waters_wask:1,waters_wear:2,waters_mush:2,
+ waters_clear:1,waters_fone:1,waters_fseed:1,waters_fask:1,waters_bend:1,waters_leave:1,
+ waters_ridge0:1,waters_rwind:1,waters_rsit:2,waters_ridge1:1,waters_y1:1,waters_y2:0,waters_y3:1,waters_y4:1,waters_y5:2,
+ waters_storm0:0,waters_shail:0,waters_swatch:0,waters_sfear:1,waters_rain0:1,waters_safter:2,
+ waters_spring0:1,waters_slid:2,waters_sclear:1,waters_sdrink:1,waters_hgate:1,waters_hgfeel:2,
+ waters_low0:1,waters_lup:1,waters_lstay:2,waters_pool0:1,waters_psit:2,waters_pondd:2,
+ waters_night0:2,waters_ncount:1,waters_nstill:3,waters_nbig:2,waters_nmeteor:2};
+for(const k in DREAMS)if(N[k])N[k].dream=DREAMS[k];
+
 /* ================= ways in, and the night summary ================= */
 const once=(id,label,node,fx)=>s=>been(s,node)?[]:[[label,node,fx]];
 HS.register({id:'waters',nodes:N,art:ART,live:LIVE,hotspots:HOTS,beds:BEDS,oneshots:ONE,
+  dream:{waters_storm:0},
   micro:['waters_mdrop','waters_mcloud','waters_msnow','waters_mroot','waters_mbody'],
   quiet:['waters_mroot0','waters_mroot1','waters_mroot2','waters_mbody0','waters_mbody1','waters_mbody2','waters_mdrop0','waters_mdrop1','waters_mdrop2','waters_mdrop3','waters_mdrop4','waters_y1','waters_y2','waters_y3','waters_y4','waters_mush'],
   skilled:['waters_fone','waters_sclose','waters_pford','waters_shail','waters_hgfeel','waters_lstay'],

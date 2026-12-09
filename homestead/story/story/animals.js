@@ -25,7 +25,7 @@ const GG=`<linearGradient id="goatg" x1="1" y1="0" x2="0" y2="0"><stop offset="0
 const goatW=(x,y,s)=>goat(x,y,s);
 const goatT=(x,y,s,flip)=>{const g=goat(x,y,s).replace('url(#goatg)','url(#animals_gt)');return flip?`<g transform="translate(${2*x} 0) scale(-1 1)">${g}</g>`:g};
 const kid=(x,y,s,col='#e8dccb',cls='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}"><ellipse cx="0" cy="0" rx="44" ry="22" fill="${col}"/><path d="M30 -10q14 -26 30 -24q12 2 8 16l-14 8Z" fill="${col}"/><path d="M46 -30q-12 -6 -18 6M58 -32q6 -10 0 -16" stroke="${mix(col,'#000000',.4)}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="56" cy="-24" r="2.4" fill="#1a120c"/><path d="M-30 14l-4 40M-14 16l-2 40M16 16l2 40M30 14l4 40" stroke="${mix(col,'#000000',.25)}" stroke-width="6" stroke-linecap="round"/><path d="M-44 -6q-12 -10 -6 -18" stroke="${col}" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M-20 -14q30 -12 52 2" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/></g></g>`;
-const hen=(x,y,s,col='#a85a2a',flip=0,legs=1,o=1)=>{const dk=col[0]=='#'?mix(col,'#000000',.35):'#3a3836',dk2=col[0]=='#'?mix(col,'#000000',.3):'#2a2826';return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})" opacity="${o}"><ellipse cx="0" cy="0" rx="34" ry="24" fill="${col}"/><path d="M-28 -4Q-58 -28 -50 -48Q-36 -32 -20 -18Z" fill="${dk}"/><path d="M16 -10Q22 -38 32 -42Q46 -44 45 -28Q42 -12 30 -4Z" fill="${col}"/><path d="M34 -44q3 -9 7 -3q3 -8 7 0q4 -5 5 3Z" fill="#b8352a"/><path d="M45 -33l10 3l-10 3Z" fill="#e0b050"/><circle cx="38" cy="-34" r="2.2" fill="#120c08"/><path d="M42 -27q3 6 -1 9" stroke="#a83028" stroke-width="3" fill="none"/>${legs?'<path d="M-6 22v16M8 22v16" stroke="#d0a040" stroke-width="3"/>':''}<path d="M-20 -4q20 -16 40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".25"/><path d="M-16 4q14 8 30 0" stroke="${dk2}" stroke-width="3" fill="none" opacity=".6"/></g>`};
+const hen=(x,y,s,col='#a85a2a',flip=0,legs=1,o=1)=>{const dk=col[0]=='#'?mix(col,'#000000',.35):'#3a3836',dk2=col[0]=='#'?mix(col,'#000000',.3):'#2a2826';return `<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})" opacity="${o}"><g class="brth" style="animation-delay:-${f(x%53/10)}s;animation-duration:${f(4+x%7*.3)}s"><ellipse cx="0" cy="0" rx="34" ry="24" fill="${col}"/><path d="M-28 -4Q-58 -28 -50 -48Q-36 -32 -20 -18Z" fill="${dk}"/><path d="M16 -10Q22 -38 32 -42Q46 -44 45 -28Q42 -12 30 -4Z" fill="${col}"/><path d="M34 -44q3 -9 7 -3q3 -8 7 0q4 -5 5 3Z" fill="#b8352a"/><path d="M45 -33l10 3l-10 3Z" fill="#e0b050"/><circle cx="38" cy="-34" r="2.2" fill="#120c08"/><path d="M42 -27q3 6 -1 9" stroke="#a83028" stroke-width="3" fill="none"/>${legs?'<path d="M-6 22v16M8 22v16" stroke="#d0a040" stroke-width="3"/>':''}<path d="M-20 -4q20 -16 40 0" stroke="#fff" stroke-width="2" fill="none" opacity=".25"/><path d="M-16 4q14 8 30 0" stroke="${dk2}" stroke-width="3" fill="none" opacity=".6"/></g></g>`};
 const barred=`<pattern id="animals_bar" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#d8d4cc"/><path d="M0 2h8M0 6h8" stroke="#3a3836" stroke-width="2"/></pattern>`;
 const egg=(x,y,s=1,col='#eadcc2')=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse rx="13" ry="17" fill="${col}"/><ellipse cx="-4" cy="-6" rx="4" ry="6" fill="#fff" opacity=".45"/></g>`;
 const hawk=(x,y,s,o=.8)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><path d="M0 0C-30 -14 -70 -12 -110 4C-70 0 -40 8 -14 12L0 26L14 12C40 8 70 0 110 4C70 -12 30 -14 0 0Z" fill="#141220"/></g>`;
@@ -33,7 +33,8 @@ const planks=(seed,y0,y1,c0,c1,w=46)=>{const r=rng(seed);let o='';for(let x=0;x<
 const straw=(seed,y0,y1,n,col)=>grass(seed,y0,y1,n,col,6,18,1.2);
 const lantern=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 -150V-30" stroke="#0c0806" stroke-width="4"/><g class="flk" style="animation-duration:2.6s"><rect x="-20" y="-30" width="40" height="58" rx="9" fill="#ffd690" opacity=".9"/><ellipse cx="0" cy="0" rx="7" ry="14" fill="#fff4d0"/></g><path d="M-26 -30h52M-26 30h52" stroke="#1a120c" stroke-width="6"/></g>`;
 const snowFall=(seed,x0,x1,y0,y1,n)=>`<g transform="translate(0 ${y0+y1}) scale(1 -1)">${motes(seed,x0,x1,y0,y1,n,'#f2f4fa')}</g>`;
-const aspens=(seed,x0,x1,yb,n,sz=1,eye=1)=>{const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),w=(10+r()*12)*sz,h=(380+r()*260)*sz,y=yb+r()*30*sz;o+=`<rect x="${f(x-w/2)}" y="${f(y-h)}" width="${f(w)}" height="${f(h)}" fill="url(#animals_asp)"/>`;if(eye)for(let k=0;k<3;k++){const ey=y-h*(.2+r()*.6);o+=`<path d="M${f(x-w*.4)} ${f(ey)}q${f(w*.4)} ${f(-5*sz)} ${f(w*.8)} 0q${f(-w*.4)} ${f(5*sz)} ${f(-w*.8)} 0Z" fill="#1a1814" opacity=".75"/>`}}return o};
+let EYES=null; /* while a painter collects them: where the aspen eyes fell, so the moving layer can let them breathe */
+const aspens=(seed,x0,x1,yb,n,sz=1,eye=1)=>{const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),w=(10+r()*12)*sz,h=(380+r()*260)*sz,y=yb+r()*30*sz;o+=`<rect x="${f(x-w/2)}" y="${f(y-h)}" width="${f(w)}" height="${f(h)}" fill="url(#animals_asp)"/>`;if(eye)for(let k=0;k<3;k++){const ey=y-h*(.2+r()*.6);if(EYES)EYES.push([x,ey,w*.4,sz]);o+=`<path d="M${f(x-w*.4)} ${f(ey)}q${f(w*.4)} ${f(-5*sz)} ${f(w*.8)} 0q${f(-w*.4)} ${f(5*sz)} ${f(-w*.8)} 0Z" fill="#1a1814" opacity=".75"/>`}}return o};
 const ASP=`<linearGradient id="animals_asp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8e4dc"/><stop offset=".6" stop-color="#b8b4bc"/><stop offset="1" stop-color="#5a566a"/></linearGradient>`;
 const tracks=(pts)=>pts.map(([x,y,k])=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#16141c" opacity=".7"><path d="M-7 0q-3 -14 2 -20q4 6 3 20Z"/><path d="M7 0q3 -14 -2 -20q-4 6 -3 20Z"/></g>`).join('');
 const fence=(x0,x1,y,col='#2a2018',lite)=>{let o=`<path d="M${x0} ${y-60}H${x1}M${x0} ${y-30}H${x1}" stroke="${col}" stroke-width="6"/>`;for(let x=x0;x<=x1;x+=110)o+=`<rect x="${x-6}" y="${y-80}" width="12" height="86" fill="${col}"/>`;if(lite)o+=`<path d="M${x0} ${y-62}H${x1}" stroke="${lite}" stroke-width="1.5" opacity=".4"/>`;return o};
@@ -499,8 +500,112 @@ const nightfall=s=>{
   return null;
 };
 
+/* ================= art and movement: vivid colour, layered motion, the dream =================
+ A second pass painted over the scenes above. ADD lays static colour and light into the picture (deeper ember, rosehip,
+ plum, verdigris, glacier; nothing here moves). MOV adds moving layers to LIVE: light that leans, specks that drift,
+ breath that syncs. Only transform and opacity animate, through the engine's own classes, so reduced motion and a
+ hidden tab stop all of it. Particle counts halve on narrow screens. Dream levels per node sit in DREAMS at the end:
+ calm for chores and the butchery, luminous at night and in stillness, visionary only inside the stag, the goat,
+ the egg and the hen, and at the stag's release. The words never name what the pictures do. */
+const V={ember:'#ff9a3c',saffron:'#ffc15a',rosehip:'#e0526b',plum:'#5a2a6e',verd:'#2fa58a',lichen:'#bcd04a',aspen:'#f2c33a',glacier:'#8fd3ff',ultra:'#2b3aa8',teal:'#3fe0c5'};
+const PN=k=>typeof innerWidth=='number'&&innerWidth<500?Math.max(1,Math.ceil(k/2)):k;
+const DLv=()=>A.DL||0;
+const rg=(id,col,o=.8)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${col}" stop-opacity="${o}"/><stop offset=".45" stop-color="${col}" stop-opacity="${f(o*.35)}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`;
+const lg=(id,stops,x2=0,y2=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
+/* a pool of coloured light; cls moves it (the opacity lives on a wrapper so a moving class never overrides it) */
+const pool=(id,x,y,rx,ry,col,op,cls='')=>`<defs>${rg(id,col)}</defs><g opacity="${op}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})"${cls?` class="${cls}"`:''}/></g>`;
+/* a band of colour across the picture, soft at both edges */
+const band=(id,y0,y1,col,op)=>`<defs>${lg(id,[[0,col,0],[.5,col,1],[1,col,0]])}</defs><rect x="0" y="${y0}" width="${W}" height="${y1-y0}" fill="url(#${id})" opacity="${op}"/>`;
+/* the edges of a room going plum */
+const vig=(id,col,op)=>`<defs><radialGradient id="${id}" cx="50%" cy="48%" r="72%"><stop offset=".5" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity="1"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#${id})" opacity="${op}"/>`;
+/* a shaft of light from a lamp or a door, fading as it falls */
+const shaft=(id,x0,w0,x1,w1,y0,y1,col,op,cls='ray')=>`<defs>${lg(id,[[0,col,.9],[.5,col,.32],[1,col,0]])}</defs><g opacity="${op}"><path d="M${f(x0-w0/2)} ${y0}H${f(x0+w0/2)}L${f(x1+w1/2)} ${y1}H${f(x1-w1/2)}Z" fill="url(#${id})" class="${cls}"/></g>`;
+/* fireflies that mostly agree: two in three keep one slow shared pulse, the rest wander */
+const syncF=(seed,x0,x1,y0,y1,n,dur=5.6)=>{const r=rng(seed);n=PN(n);let o='';for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),d=i%3?f(r()*.6):f(r()*dur);
+  o+=`<g class="mpulse" style="animation-duration:${dur}s;animation-delay:-${d}s"><circle cx="${x}" cy="${y}" r="13" fill="url(#lw)" opacity=".55"/><circle cx="${x}" cy="${y}" r="2.4" fill="#f7eab0"/></g>`}return o};
+/* the aspen eyes, slowly widening and narrowing */
+let TRAILEYES=[];
+const eyeLive=(list,col,max)=>list.filter(e=>e[3]>=1).slice(0,PN(max)).map(([x,y,w],i)=>`<g transform="translate(${f(x)} ${f(y)})"><g class="${DLv()>=1?'dbl':'pulse'}" style="animation-delay:-${f(i*1.7)}s;animation-duration:${f(7+i%3*1.4)}s"><ellipse rx="${f(w*2.6)}" ry="${f(w*1.1)}" fill="${col}" opacity=".16"/><ellipse rx="${f(w*1.2)}" ry="${f(w*.32)}" fill="${col}" opacity=".42"/></g></g>`).join('');
+/* a butterfly wandering over the grass */
+const fly=(x,y,k,col,d)=>`<g class="drift" style="animation-duration:${d}s;animation-delay:-${f(d*.37)}s"><g transform="translate(${x} ${y}) scale(${k})"><g class="mbob" style="animation-duration:${f(d/7)}s"><path d="M0 0C-14 -18 -28 -10 -18 2C-26 10 -12 17 0 4C12 17 26 10 18 2C28 -10 14 -18 0 0Z" fill="${col}" opacity=".9"/><path d="M0 -6V8" stroke="#1a120c" stroke-width="2"/></g></g></g>`;
+/* slow cloud banks crossing */
+const cloudBand=(seed,y,n,col,op)=>{const r=rng(seed);let o=`<g class="cld" style="animation-delay:-${f(r()*90)}s">`;for(let i=0;i<n;i++)o+=`<ellipse cx="${f(r()*W)}" cy="${f(y+(r()-.5)*60)}" rx="${f(160+r()*220)}" ry="${f(14+r()*16)}" fill="${col}" opacity="${op}" filter="url(#soft)"/>`;return o+'</g>'};
+/* an iridescent rim: hue walking around an edge */
+const iri=(id,cx,cy,rx,ry,op,w=3)=>`<defs>${lg(id,[[0,V.teal,1],[.25,V.glacier,1],[.5,'#b48cff',1],[.75,V.rosehip,1],[1,V.saffron,1]],1,1)}</defs><g opacity="${op}"><g class="mbreathe" style="animation-duration:9s"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="url(#${id})" stroke-width="${w}"/></g></g>`;
+/* where the stag stands in this scene */
+const stagAt=n=>{const x=n.near?1080:1200,y=n.near?740:700,k=n.near?.62:.45;return [x,f(y-150*k),k]};
+
+const ADD={
+ animals_pen:()=>pool('animals_xp1',760,770,640,170,V.ember,.42)+pool('animals_xp2',1460,430,320,250,V.rosehip,.24)+pool('animals_xp3',200,760,300,160,V.plum,.4)+vig('animals_xv1',V.plum,.5),
+ animals_loft:()=>`<g clip-path="url(#animals_lw)">${band('animals_xb1',330,470,V.rosehip,.32)}${band('animals_xb2',120,300,V.ultra,.3)}</g>`+pool('animals_xp4',300,820,640,220,V.ember,.3)+pool('animals_xp5',1420,700,320,180,V.saffron,.14)+vig('animals_xv2',V.plum,.45),
+ animals_kid:(s,n)=>`<defs>${lg('animals_xg1',[[0,V.glacier,.5],[1,V.glacier,0]])}</defs><path d="M1080 640H1420L1560 900H900Z" fill="url(#animals_xg1)" opacity=".28"/>`+pool('animals_xp6',600,780,420,140,V.ember,.3)+vig('animals_xv3',V.ultra,.35)+(n.born?pool('animals_xp7',850,770,260,120,V.saffron,.22):''),
+ animals_pasture:(s,n)=>{const aut=n.season=='autumn';let o=pool('animals_xp8',1000,560,720,190,aut?V.rosehip:V.saffron,.34)+band('animals_xb3',0,320,aut?V.plum:V.ultra,.22)+`<defs>${lg('animals_xg2',[[0,aut?V.aspen:V.lichen,.7],[1,aut?V.ember:V.verd,.15]])}</defs><rect y="580" width="${W}" height="320" fill="url(#animals_xg2)" opacity=".2"/>`;
+  if(!aut){const r=rng(461);for(let i=0;i<PN(30);i++)o+=`<circle cx="${f(r()*W)}" cy="${f(640+r()*240)}" r="${f(2.5+r()*3.5)}" fill="${[V.rosehip,V.saffron,'#b48cff',V.glacier][i%4]}" opacity=".8"/>`}
+  return o},
+ animals_coop:()=>pool('animals_xp9',300,640,560,260,V.ember,.45)+pool('animals_xp10',1060,300,620,160,V.rosehip,.26)+pool('animals_xp20',1000,760,300,120,V.saffron,.2)+vig('animals_xv4',V.plum,.5),
+ animals_coopyard:(s,n)=>band('animals_xb4',360,560,n.k=='animals_latch'?V.ultra:V.rosehip,.34)+band('animals_xb5',0,260,V.ultra,.26)+(n.k=='animals_latch'?'':pool('animals_xp11',330,700,260,90,V.ember,.4)),
+ animals_trail:()=>band('animals_xb6',0,340,V.ultra,.3)+band('animals_xb7',420,580,V.rosehip,.16)+pool('animals_xp12',800,720,340,150,V.lichen,.12)+pool('animals_xp13',200,880,420,120,V.verd,.22)+pool('animals_xp14',1400,880,420,120,V.verd,.22),
+ animals_ridge:(s,n)=>band('animals_xb8',360,540,n.dawn?V.saffron:V.rosehip,n.dawn?.38:.26)+band('animals_xb9',-60,280,n.dawn?V.glacier:V.ultra,.3)+`<defs>${lg('animals_xg3',[[0,V.plum,0],[1,V.plum,.6]])}</defs><rect y="600" width="${W}" height="300" fill="url(#animals_xg3)" opacity=".5"/>`+(n.dawn?pool('animals_xp15',1300,560,520,220,V.saffron,.4):''),
+ animals_bx:(s,n)=>pool('animals_xp16',1250,400,520,320,V.glacier,n.cold?.16:.1),
+ animals_hide:()=>band('animals_xb10',0,300,V.ultra,.28)+pool('animals_xp17',780,480,340,300,V.ember,.18)+pool('animals_xp18',330,700,300,140,V.rosehip,.12),
+ animals_vgoat:(s,n)=>{const d=n.d||0;let o=A.lightLines(462,2,330,470,[V.saffron,V.lichen],.3,1.6);
+  if(d>=1)o+=A.biolum(463,PN(14),200,1400,720,880,[V.lichen,V.verd,V.saffron],1.1);
+  if(d>=2)o+=A.phyllo(800,400,200,90,[V.saffron,V.rosehip,V.lichen],.2);
+  return o+iri('animals_xi1',800,400,760,d==2?300:220,.35,2)},
+ animals_vegg:(s,n)=>{let o=A.phyllo(800,450,170,150,[V.saffron,V.ember,'#fff4d8'],.38);
+  [[0,970,450],[180,630,450],[-35,940,350],[215,660,550],[35,940,550],[145,660,350]].forEach(([a,x,y],i)=>{o+=A.fractal(464+i,x,y,i<2?110:80,a,5,V.rosehip,2.2,.32,22)});
+  return o+iri('animals_xi2',800,450,660,490,.4,3)},
+ animals_vhen:(s,n)=>{const d=n.d||0;let o=band('animals_xb11',140,420,V.rosehip,.18)+iri('animals_xi3',800,520,120,160,.45,3);
+  if(d>=1)o+=A.biolum(465,PN(12),100,1500,780,880,[V.saffron,V.ember,V.lichen],1);
+  return o},
+ animals_vstag:(s,n)=>{const d=n.d||0;const ant=A.fractal(466,780,470,95,-112,6,V.teal,2.4,.42,24);let o=ant+`<g transform="translate(1600 0) scale(-1 1)">${ant}</g>`;
+  if(d>=1)o+=A.lightLines(468,3,260,860,[V.teal,V.lichen,V.glacier],.3,1.6);
+  return o}
+};
+
+const MOV={
+ animals_pen:(s,n)=>shaft('animals_xs1',760,70,760,640,240,900,V.saffron,.2)+motes(469,560,960,260,860,PN(14),'#ffd690')+A.shimmer(470,420,1200,830,890,PN(10),V.saffron)+(DLv()>=1?A.breathe(610,520,130,V.saffron,2,.22):''),
+ animals_loft:(s,n)=>shaft('animals_xs2',830,520,830,800,560,900,V.glacier,.14)+`<g clip-path="url(#animals_lw)">${syncF(471,580,1080,380,540,8)}</g>`+cloudBand(472,880,3,'#a89cc0',.12)+(DLv()>=2?A.bloom(330,700,220,V.saffron,.3):''),
+ animals_kid:(s,n)=>`<defs><clipPath id="animals_xkw"><rect x="1080" y="120" width="340" height="520"/></clipPath></defs><g clip-path="url(#animals_xkw)">${A.snow(473,PN(18),1090,1410)}</g>`+motes(474,360,700,160,520,PN(10),'#ffd690')+shaft('animals_xs3',1250,340,1230,640,640,900,V.glacier,.1)+(n.born?A.breathe(850,770,110,V.saffron,2,.24):''),
+ animals_pasture:(s,n)=>{const aut=n.season=='autumn';let o=cloudBand(475,300,4,aut?'#f0c0a0':'#f6e0e8',.18)+`<g class="wind">${grass(476,800,900,PN(220),aut?'#3a2e16':'#26401e',26,70,2)}</g>`;
+  o+=aut?A.leaves(477,PN(12),100,1500,380,[V.aspen,V.ember,V.rosehip]):fly(600,640,1,V.saffron,38)+fly(1100,620,.8,V.glacier,44)+fly(300,700,.9,V.rosehip,50)+motes(478,0,1600,560,860,PN(12),V.saffron);
+  return o},
+ animals_coop:(s,n)=>shaft('animals_xs4',300,60,300,520,240,900,V.saffron,.18)+motes(479,500,1500,200,640,PN(8),'#fff4e6')+A.shimmer(480,600,1500,860,890,PN(8),V.saffron)+(DLv()>=1?A.breathe(380,590,110,V.saffron,2,.22):'')+(DLv()>=2?A.bloom(380,590,200,V.saffron,.3):''),
+ animals_coopyard:(s,n)=>cloudBand(481,330,4,'#e8b8c0',.16)+`<g class="wind">${grass(482,820,900,PN(240),'#141410',28,80,2.2)}</g>`+(n.k=='animals_latch'?syncF(483,700,1500,600,860,6,6.2):ffly(484,600,1500,600,860,PN(5))),
+ animals_trail:(s,n)=>A.mist(640,.08,485,'#c8d8f0')+eyeLive(TRAILEYES,DLv()>=1?V.glacier:'#e8e4f0',8)+(DLv()>=1?A.lightLines(486,2,640,880,[V.lichen,V.teal],.3,1.6):'')+(n.bed?A.breathe(1060,780,120,V.teal,2,.2):''),
+ animals_ridge:(s,n)=>{let o=`<g class="drift" style="animation-duration:140s">${stars(PN(40),487,420,.55)}</g>`+cloudBand(488,470,3,'#c8b8d8',.12);
+  if(!n.dawn&&!n.down)o+=A.meteor(380,140,6,23);
+  if(n.stag&&!n.down){const [x,y,k]=stagAt(n);o+=pool('animals_xp19',x,y,f(260*k/.45),f(220*k/.45),n.dawn?V.saffron:V.glacier,.3,'lbr');
+   if(DLv()>=2)o+=A.breathe(x,y,f(170*k/.45),n.dawn?V.saffron:V.glacier,3,.3)}
+  if(n.dawn)o+=A.shimmer(489,700,1600,700,880,PN(14),'#f4f8ff');
+  if(n.k=='animals_release')o+=A.bloom(1200,600,260,V.glacier,.35);
+  return o},
+ animals_bx:(s,n)=>shaft('animals_xs5',1250,420,960,560,520,900,V.glacier,.07)+A.mist(760,.05,490,'#c8d8e8'),
+ animals_hide:(s,n)=>`<g class="drift" style="animation-duration:160s">${stars(PN(30),491,300,.5)}</g>`+A.mist(700,.07,492,'#b8b0d0')+(DLv()>=1?A.breathe(780,480,150,V.rosehip,2,.2):''),
+ animals_vgoat:(s,n)=>A.breathe(800,400,240,V.saffron,2,.2)+`<g class="mdr">${A.lightLines(493,1,380,420,[V.saffron],.25,1.2)}</g>`,
+ animals_vegg:()=>A.breathe(800,450,200,V.saffron,3,.25),
+ animals_vhen:()=>A.breathe(800,520,170,V.saffron,2,.25)+A.biolum(494,PN(8),200,1400,120,400,[V.saffron,V.rosehip],1),
+ animals_vstag:()=>A.breathe(800,320,200,V.teal,3,.25)+A.biolum(495,PN(10),200,1400,200,860,[V.teal,V.glacier,V.lichen],1)
+};
+for(const k in ADD){const b=ART[k],x=ADD[k];ART[k]=(s,n)=>{EYES=[];let o;try{o=b(s,n)}finally{if(k=='animals_trail')TRAILEYES=EYES;EYES=null}return o+x(s,n)}}
+for(const k in MOV){const b=LIVE[k],x=MOV[k];LIVE[k]=(s,n)=>(b?b(s,n):(LDEF))+x(s,n)}
+
+/* dream levels per node: art metadata only. Calm for work, death and the storm; luminous for stillness and night;
+   visionary only at the stag's release and in the small worlds (which the engine already lifts). */
+const DREAMS={animals_one:1,animals_herdwatch:1,animals_burr:1,animals_vgoatback:2,
+ animals_haysit:1,animals_hayback:2,animals_haylet:1,animals_year0:1,animals_yearend:1,
+ animals_kidsit:1,animals_kids:2,animals_bump:1,animals_leap:1,animals_buckstay:1,
+ animals_candle:1,animals_broodask:1,animals_hatch:2,animals_roost:1,animals_vhenback:2,animals_coopwatch:1,
+ animals_dusk:1,animals_coysit:1,
+ animals_trail0:1,animals_track:1,animals_bed:2,animals_hunt0:0,animals_hunt1:0,animals_hunt2:0,
+ animals_ridge:1,animals_ask:1,animals_walk:0,animals_draw:0,animals_drawwait:0,animals_take:0,animals_grat:0,
+ animals_stay:2,animals_soft:2,animals_release:3,animals_vstagback:2,animals_dawn:2,
+ animals_hidefeel:1,animals_soft2:1,animals_hideend:1};
+for(const k in DREAMS)if(nodes[k])nodes[k].dream=DREAMS[k];
+
 HS.register({id:'animals',
   nodes,art:ART,live:LIVE,hotspots,beds,oneshots,
+  dream:{animals_bx:0,animals_pen:0,animals_coop:0},
   micro:['animals_vgoat','animals_vegg','animals_vhen','animals_vstag'],
   quiet:['animals_vgoat0','animals_vgoat1','animals_vgoat2','animals_megg','animals_vhen0','animals_vhen1','animals_vhen2','animals_vstag0','animals_vstag1','animals_vstag2'],
   skilled:['animals_burr','animals_kidwatch','animals_kidsit','animals_bump','animals_broodask','animals_latch','animals_gives','animals_scrape'],

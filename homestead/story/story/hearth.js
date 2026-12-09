@@ -602,6 +602,177 @@ const ONE={
  hearth_wake:k=>{k.swoop(true);k.play('cloth_1',{v:.06,at:1.4})}
 };
 
+/* ================= deeper light: colour that breathes, layered motion, the dream at the edges =================
+ Laid over the painters and live layers above, which stay as they are. Every scene gets a colour grade (static, one
+ soft-light layer), a pool of light whose hue drifts (the same shape in three colours crossfading, opacity only), and
+ two or three more slow moving layers grown from what is really in the picture: heat over the fire, embers, the coal
+ breathing at a calm breath's pace, the dough breathing under its cloth, the starter's small bubbles, a light on the
+ far hill that only shows when the lamp is low. Counts shrink on narrow screens. Kit classes only, so reduced motion
+ and a hidden page stop all of it. Nothing here moves a thing you can touch, so the hotspots stay where they were. */
+const C={ember:'#ff9a3c',saffron:'#ffc15a',rose:'#e0526b',plum:'#5a2a6e',verd:'#2fa58a',lichen:'#bcd04a',aspen:'#f2c33a',glacier:'#8fd3ff',ultra:'#2b3aa8',teal:'#3fe0c5',violet:'#b48cff'};
+const cap=n=>{let k=1;try{k=innerWidth<500?.55:1}catch(e){}return Math.max(1,Math.round(n*k))};
+const rg=(id,c,o0=.9)=>`<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${o0}"/><stop offset=".35" stop-color="${c}" stop-opacity=".3"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+/* a colour grade over the whole picture: top, middle and ground tones, soft-light, never animated */
+const grade=(id,top,mid,bot,op=.42)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset=".55" stop-color="${mid}"/><stop offset="1" stop-color="${bot}"/></linearGradient><rect width="${W}" height="${H}" fill="url(#${id})" opacity="${op}" style="mix-blend-mode:soft-light" pointer-events="none"/>`;
+/* one pool of light whose hue drifts: the same shape in each colour, crossfading slowly */
+const hue=(id,x,y,rx,ry,cols,op=.35,dur=36)=>`<g opacity="${op}">`+cols.map((c,i)=>rg(id+i,c)+`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id+i})" class="mpulse" style="animation-duration:${dur}s;animation-delay:-${f(i*dur/cols.length)}s"/>`).join('')+'</g>';
+/* a bead of light running along a path */
+const flow=(d,col,w,op,dur,delay,len=170)=>`<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${len} ${1700-len}" opacity="${op}" class="dflow" style="animation-duration:${f(dur)}s;animation-delay:-${f(delay)}s"/>`;
+/* small sharp points of light that come and go */
+const glints=(seed,x0,x1,y0,y1,n,cols,r0=1.4)=>{const r=rng(seed);let o='';n=cap(n);for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),c=cols[i%cols.length],R=f(r0+r()*r0);
+  o+=`<g class="mpulse" style="animation-delay:-${f(r()*9)}s;animation-duration:${f(5+r()*7)}s"><circle cx="${x}" cy="${y}" r="${f(R*5)}" fill="${c}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${R}" fill="#fffaf0"/></g>`}return o};
+/* soft beams from one point, breathing */
+const beams=(id,x,y,n,len,spread,dir,col,op=.5,seed=1)=>{const r=rng(seed);let o=`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${len}"><stop offset="0" stop-color="${col}" stop-opacity=".55"/><stop offset=".6" stop-color="${col}" stop-opacity=".14"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient><g opacity="${op}">`;
+  for(let i=0;i<n;i++){const a=(dir+(n>1?i/(n-1)-.5:0)*spread+(r()-.5)*5)*Math.PI/180,w=.03+r()*.04;
+   o+=`<path d="M${x} ${y}L${f(x+Math.cos(a-w)*len)} ${f(y+Math.sin(a-w)*len)}L${f(x+Math.cos(a+w)*len)} ${f(y+Math.sin(a+w)*len)}Z" fill="url(#${id})" class="ray" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(9+r()*8)}s"/>`}
+  return o+'</g>'};
+/* a soft glow that breathes at a calm breath's pace (about five and a half seconds) */
+const breath=(id,x,y,rx,ry,col,op=.5,dur=5.6)=>rg(id,col)+`<g opacity="${op}"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#${id})" class="mbreathe" style="animation-duration:${dur}s"/></g>`;
+/* two pale points in the dark past the firelight, there and gone */
+const eyes=(x,y,k,dur,delay=0)=>`<g class="mpulse" style="animation-duration:${dur}s;animation-delay:-${delay}s"><circle cx="${x}" cy="${y}" r="${f(9*k)}" fill="#cfe8c0" opacity=".18"/><circle cx="${x}" cy="${y}" r="${f(2.6*k)}" fill="#eef8e0"/><circle cx="${f(x+15*k)}" cy="${f(y+1)}" r="${f(9*k)}" fill="#cfe8c0" opacity=".18"/><circle cx="${f(x+15*k)}" cy="${f(y+1)}" r="${f(2.6*k)}" fill="#eef8e0"/></g>`;
+/* little curls of handwriting lifting off a burning page like sparks */
+const curls=(seed,x,y,w,n,col)=>{const r=rng(seed);let o='';n=cap(n);for(let i=0;i<n;i++){const cx=f(x+(r()-.5)*w),cy=f(y-r()*30);
+  o+=`<path d="M${cx} ${cy}q4 -7 8 0t8 0t8 0" stroke="${col}" stroke-width="1.6" fill="none" stroke-linecap="round" class="spark" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(4+r()*3)}s"/>`}return o};
+/* cool shadow at the edges of a warm room, so the firelight has something to glow against */
+const edge=(id,col,op=.4)=>`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="800" cy="470" r="980"><stop offset=".42" stop-color="${col}" stop-opacity="0"/><stop offset="1" stop-color="${col}" stop-opacity=".9"/></radialGradient><rect width="${W}" height="${H}" fill="url(#${id})" opacity="${op}" pointer-events="none"/>`;
+const winClip=(id,x,y,w,h)=>`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`;
+
+const MORE={
+ hearth_ring:(s,n)=>{const md=ringMode(s,n),lit=md=='lit',lv=A.DL;
+  let o=grade('hgr_ring',C.ultra,C.plum,lit?C.ember:C.rose,.4);
+  if(lit){o+=hue('hdr_ring',800,720,560,190,[C.ember,C.rose,C.saffron],.5,30)
+   +`<g opacity=".42">${A.shimmer(1491,700,900,440,620,cap(8),'#ffe4bc')}</g>`
+   +A.sparks(1492,800,640,150,cap(7),C.rose)+A.sparks(1493,800,640,110,cap(6),C.saffron)
+   +`<g opacity=".55">${A.steam(800,470,3,90,1494)}</g>`}
+  else if(md=='coal'||md=='bank'){o+=hue('hdr_ring',800,760,420,150,[C.rose,C.ember,C.plum],.55,24)
+   +breath('hbr_coal',800,760,240,70,C.ember,.75)
+   +glints(1495,700,900,730,790,10,[C.ember,C.saffron,C.rose],1.2)
+   +`<g opacity=".4">${A.steam(800,700,2,70,1496)}</g>`}
+  else{o+=hue('hdr_ring',800,760,520,170,[C.teal,C.ultra,C.glacier],.28,40)
+   +breath('hbr_warm',800,770,200,46,C.rose,.4,6.2)
+   +A.ffly(1497,120,1480,560,860,cap(8))
+   +A.lightLines(1498,2,740,880,[C.teal,C.glacier],.3,1.5)}
+  /* past the reach of the light: something looking back, unhurried */
+  o+=eyes(186,556,lit?.8:1.1,lit?23:17,4)+(lv>=2?eyes(1490,520,.7,29,13):'');
+  return o},
+
+ hearth_wood:s=>grade('hgr_wood',C.plum,C.rose,C.ember,.36)
+  +hue('hdr_wood',1560,720,440,320,[C.ember,C.saffron,C.rose],.42,34)
+  +glints(1501,560,830,400,740,14,[C.saffron,C.aspen,'#fff0c0'],1.1)
+  +A.ffly(1502,100,1500,640,860,cap(6))
+  +A.leaves(1503,cap(6),120,1480,60,[C.aspen,C.rose,C.lichen]),
+
+ /* inside one coal: the years glowing as ridges, cracks of light like veins, warm specks rising; on the BECOME path a
+    flame tongue repeated round the centre, turning very slowly */
+ hearth_mflame:(s,n)=>{const d=n.d||0,r=rng(1510);
+  let o=hue('hdr_mf',800,520,780,400,[C.ember,C.rose,C.violet],.32,26)
+   +A.fractal(1511,800,920,150,-90,6,C.saffron,2.4,.36,30)+A.fractal(1512,180,920,110,-70,5,C.rose,2,.3,28)+A.fractal(1513,1420,920,110,-110,5,C.ember,2,.3,28);
+  const fc=[C.saffron,C.rose,C.ember,C.teal];
+  for(let i=0;i<cap(4);i++){const y=130+i*170;o+=flow(`M-50 ${y}C400 ${y-40} 800 ${y+50} 1200 ${y-10}S1600 ${y+30} 1700 ${y}`,fc[i%4],3,.6,11+i*2,i*3,200)}
+  o+=A.biolum(1514,cap(16),0,1600,260,880,[C.saffron,C.rose,C.ember]);
+  if(d==2){const tongue=`<path d="M800 430C770 360 780 250 800 150C820 250 830 360 800 430Z" fill="${C.saffron}" fill-opacity=".1" stroke="${C.saffron}" stroke-width="1.6"/><path d="M800 410C792 350 794 280 800 220" stroke="${C.rose}" stroke-width="1.2" fill="none"/>`;
+   o+=`<g opacity=".38" transform="translate(800 450)"><g class="dspin"><g transform="translate(-800 -450)">${A.kaleido(tongue,10)}</g></g></g>`}
+  if(n.smoke)o+=A.lightLines(1515,3,120,600,[C.glacier,C.violet,C.teal],.4,2);
+  if(n.sun)o+=beams('hbm_sun',800,160,9,760,150,90,'#fff2c0',.6,1516);
+  return o},
+
+ hearth_burn:(s,n)=>{let o=grade('hgr_burn',C.plum,C.rose,C.ember,.38)+hue('hdr_burn',800,640,520,240,[C.ember,C.rose,C.saffron],.4,26);
+  if(n.burn)o+=`<g opacity=".8"><path d="M540 736Q600 706 700 718Q860 740 1040 700" stroke="${C.ember}" stroke-width="5" fill="none" class="mpulse" style="animation-duration:3.2s"/></g>`+curls(1521,800,690,440,9,C.saffron);
+  else if(n.ash)o+=A.biolum(1522,cap(12),560,1040,480,760,[C.glacier,C.violet,C.teal],.9)+A.breathe(800,610,120,C.violet,3,.4);
+  else o+=A.ffly(1523,160,1440,600,860,cap(5));
+  return o+glints(1524,300,1300,780,890,8,[C.ember,C.saffron],1.1)},
+
+ hearth_kitchen:(s,n)=>{const lit=s.stove;
+  let o=grade('hgr_kit',C.plum,C.ember,'#3a1a0a',.36)+edge('hed_kit',C.plum,.42);
+  if(lit)o+=hue('hdr_kit',355,505,420,300,[C.ember,C.rose,C.saffron],.42,28);
+  o+=hue('hdr_kit2',1330,320,300,240,[C.glacier,C.ultra,C.teal],lit?.22:.35,40);
+  /* the window: a few stars that come and go */
+  o+=glints(1531,1262,1400,212,410,6,[C.glacier,'#fff'],1);
+  /* the starter on its shelf: small bubbles surfacing */
+  o+=glints(1532,992,1028,200,250,5,['#fff4d8',C.saffron],.9);
+  /* the dough, under its cloth, breathing */
+  if(s.hearth_dough||/hearth_kb(rest|knead|cover)/.test(n.k||''))o+=`<g transform="translate(1120 612)"><g class="mbreathe" style="animation-duration:6s"><path d="M-84 4Q-70 -40 0 -46Q70 -40 84 4Z" fill="#eadcbc" opacity=".9"/><path d="M-60 -14Q0 -30 60 -14" stroke="#c8b48c" stroke-width="2" fill="none"/></g></g>`;
+  if(lit)o+=A.motes(1533,180,640,260,620,cap(10),C.saffron)+`<g opacity=".38">${A.shimmer(1534,270,450,300,370,cap(5),'#ffe4bc')}</g>`;
+  return o},
+
+ hearth_bench:(s,n)=>{const k=n.k||'';
+  let o=grade('hgr_bench',C.plum,C.ember,'#3a1a0a',.34)+edge('hed_bench',C.plum,.45)+hue('hdr_bench',800,640,760,190,[C.ember,C.rose,C.saffron],.36,32);
+  /* the three hands keep a little of the warmth; the wide outline breathes */
+  o+=`<g opacity=".5">${breath('hbr_h1',1190,600,70,40,C.saffron,.6,7)}${breath('hbr_h2',1270,604,60,34,C.saffron,.5,6.4)}${breath('hbr_h3',1340,610,44,28,C.saffron,.5,5.8)}</g>`;
+  if(/hand/.test(k)||A.DL>=2)o+=A.breathe(1440,612,46,C.saffron,3,.5);
+  if(s.stove)o+=`<g opacity=".55">${A.shimmer(1535,240,1400,530,566,cap(8),'#ffd8a0')}</g>`;
+  return o+A.motes(1536,600,1100,280,560,cap(8),C.saffron)},
+
+ hearth_table:(s,n)=>{let o=grade('hgr_tab',C.plum,C.ember,'#2a140a',.34)+edge('hed_tab',C.plum,.4)+hue('hdr_tab',800,470,360,260,[C.saffron,C.ember,C.rose],.45,30);
+  o+=breath('hbr_ch4',1130,470,130,130,n.k=='hearth_chair4'?C.saffron:C.violet,n.k=='hearth_chair4'?.5:.22,7.4);
+  if(n.k=='hearth_chair4'||A.DL>=2)o+=A.breathe(1130,470,80,C.saffron,3,.4);
+  return o+glints(1541,360,1240,520,840,8,[C.saffron,'#fff0d0'],1)},
+
+ hearth_oven:(s,n)=>{let o='';
+  if(n.morn){o+=grade('hgr_ov',C.rose,C.saffron,C.verd,.4)+beams('hbm_ov',1500,-60,6,1200,40,128,'#ffe8c0',.5,1551)
+    +glints(1552,0,1600,820,896,12,[C.glacier,C.lichen,'#ffffff'],1.2)}
+  else o+=grade('hgr_ov',C.ultra,C.plum,C.ember,.38);
+  if(n.lit){o+=hue('hdr_ov',920,640,320,220,[C.ember,C.rose,C.saffron],.5,26)
+    +`<g opacity=".65">${A.shimmer(1553,780,1060,350,440,cap(10),'#ffe0b0')}</g>`+A.sparks(1554,920,640,60,cap(6),C.ember)+`<g opacity=".5">${A.steam(920,430,3,70,1555)}</g>`}
+  else o+=hue('hdr_ov',920,600,360,200,n.morn?[C.saffron,C.rose,C.lichen]:[C.rose,C.violet,C.ember],.3,38);
+  if(n.loaves)o+=`<g opacity=".7">${A.steam(470,790,3,40,1556)}</g>`;
+  if(n.k=='hearth_ovwait'||A.DL>=2)o+=A.breathe(920,600,150,C.saffron,3,.35);
+  if(!n.morn&&!n.lit)o+=A.leaves(1557,cap(5),200,1500,60,[C.aspen,C.rose,C.lichen]);
+  return o},
+
+ /* the lamp: with it turned low, the night through the window comes all the way in, and on the far hill, a light
+    the lamp was outshining */
+ hearth_lamp:(s,n)=>{const low=n.low||n.k=='hearth_lalow';
+  let o=grade('hgr_lamp',low?C.ultra:C.plum,C.plum,C.ember,.36)+edge('hed_lamp',low?C.ultra:C.plum,.4)+hue('hdr_lamp',640,440,low?220:380,low?180:300,[C.saffron,C.ember,C.rose],low?.3:.42,30);
+  o+=winClip('hcl_lamp',950,140,500,460)+`<g clip-path="url(#hcl_lamp)">`;
+  if(low){o+=glints(1561,960,1440,150,440,12,[C.glacier,'#ffffff',C.violet],1.1)+A.meteor(1420,200,3,21)
+    +`<g transform="translate(950 110) scale(.32 .5)">${A.aurora(1562,200,.3,[C.teal,C.ultra,C.violet])}</g>`
+    +rg('hhill','#fff2c8')+`<g class="dbl" style="animation-duration:13s"><ellipse cx="1410" cy="452" rx="70" ry="26" fill="url(#hhill)"/><ellipse cx="1410" cy="455" rx="12" ry="4" fill="#fff8e0" opacity=".8"/></g>`}
+  else o+=glints(1563,960,1440,150,440,5,[C.glacier,'#ffffff'],.9);
+  o+='</g>';
+  return o},
+
+ hearth_desk:(s,n)=>{let o=grade('hgr_desk',C.plum,C.ember,'#2a1408',.34)+edge('hed_desk',C.plum,.36)+hue('hdr_desk',600,360,640,420,[C.saffron,C.ember,C.rose],.36,34);
+  /* the pressed lines of the letter catch the light, as if the pencil were still going */
+  const lv=A.DL;for(let i=0;i<cap(5);i++){const y=300+i*80;o+=flow(`M500 ${y}Q640 ${y-6} 780 ${y}T1040 ${y-4}`,i%2?C.saffron:'#fff0c8',2,lv>=1?.55:.25,9+i*1.6,i*2.2,140)}
+  return o+glints(1571,1100,1220,600,660,3,[C.saffron,'#fff'],1)},
+
+ hearth_bed:(s,n)=>{const wake=n.k=='hearth_wake';
+  let o=grade('hgr_bed',C.ultra,C.plum,s.stove?C.ember:C.plum,.38)+edge('hed_bed',C.ultra,.32);
+  o+=hue('hdr_bed',1130,320,240,220,wake?[C.rose,C.saffron,C.lichen]:[C.glacier,C.ultra,C.violet],.38,38);
+  if(s.stove)o+=hue('hdr_bed2',0,620,420,320,[C.ember,C.rose,C.saffron],.3,30);
+  o+=glints(1581,1060,1200,200,430,7,[C.glacier,'#ffffff'],1);
+  /* the blanket rises and falls a little, like someone under it */
+  o+=breath('hbr_bed',900,680,420,80,wake?C.saffron:C.violet,.35,6);
+  return o},
+
+ /* dreams: the house remembering, and colour coming loose from things */
+ hearth_dream:(s,n)=>{const v=n.dv||'';
+  let o=hue('hdr_dr',800,450,800,460,[C.violet,C.teal,C.rose],.3,32)+A.lightLines(1591,3,180,820,[C.teal,C.violet,C.saffron],.32,1.8);
+  if(!v){const win=`<path d="M780 250V214Q780 196 800 196Q820 196 820 214V250Z" fill="${C.saffron}" fill-opacity=".25" stroke="${C.saffron}" stroke-width="1.5"/>`;
+   o+=`<g opacity=".3" transform="translate(800 450)"><g class="dspin"><g transform="translate(-800 -450)">${A.kaleido(win,8)}</g></g></g>`}
+  if(v=='build')o+=A.biolum(1592,cap(14),200,1400,500,880,[C.saffron,C.lichen,C.rose]);
+  if(v=='table')[[640,500],[780,480],[920,500]].forEach(([x,y],i)=>{o+=breath('hbr_fig'+i,x,y,90,110,[C.saffron,C.rose,C.lichen][i],.4,5.4+i*.7)});
+  if(v=='table')o+=A.breathe(1180,560,50,C.saffron,3,.35);
+  if(v=='fire')o+=A.phyllo(800,620,230,cap(120),[C.ember,C.saffron,C.rose],.22)+A.sparks(1593,800,700,300,cap(8),C.saffron);
+  if(v=='earth')o+=[0,1,2].map(i=>`<path class="mdr" style="animation-duration:${16+i*5}s" d="M0 ${560+i*130}Q400 ${530+i*130} 800 ${560+i*130}T1600 ${560+i*130}" stroke="${[C.saffron,C.lichen,C.rose][i]}" stroke-width="2" fill="none" opacity=".45"/>`).join('')
+   +A.fractal(1594,1320,240,120,110,6,C.lichen,2,.4,30)+glints(1595,200,1400,560,860,10,[C.saffron,'#fff'],1);
+  if(v=='none')o+=A.phyllo(800,450,280,cap(160),[C.glacier,C.violet,C.saffron],.2)+A.breathe(800,450,200,'#f0d8a8',3,.4)+A.biolum(1596,cap(14),200,1400,200,800,[C.teal,C.violet,C.glacier]);
+  return o}
+};
+for(const[k,fn]of Object.entries(MORE)){const b=LIVE[k];LIVE[k]=(s,n)=>(b?b(s,n):'')+fn(s,n)}
+
+/* dream levels, as art metadata kept apart from the node lines (which the writers own). Ordinary work stays calm (0);
+   sitting, staying, letting go and night rise to 1 or 2; the deepest dream and the BECOME paths in the coal reach 3. */
+const DREAM_AT={hearth_f0:1,hearth_fwatch:1,hearth_fsit:2,hearth_fmake:1,hearth_fask:2,hearth_fair:1,hearth_fwoods:1,hearth_fapple:1,hearth_fpine:1,hearth_fgreen:1,
+ hearth_fheart:2,hearth_fbank:1,hearth_fpot:1,hearth_fout:2,hearth_fdark:2,hearth_mf0:2,hearth_mfb1:3,hearth_mfb2:3,hearth_mfb3:3,hearth_mfback:1,
+ hearth_bw0:1,hearth_bwfear:1,hearth_bwrule:2,hearth_bwwho:2,hearth_bwash:2,
+ hearth_k0:1,hearth_kbrest:1,hearth_kbask:1,hearth_kbeans:1,hearth_kbench:1,hearth_hands:1,hearth_hand4:2,hearth_kbench2:2,
+ hearth_keat:1,hearth_tabdraw:1,hearth_chair4:2,hearth_ovwait:2,hearth_ovfire:1,hearth_bk0:1,hearth_bk2:1,
+ hearth_la0:1,hearth_ladark:1,hearth_lamoth:1,hearth_lalow:2,hearth_lefeel:1,hearth_lewhoever:2,hearth_lew2:1,hearth_lew3:2,
+ hearth_bed0:1,hearth_bedlisten:2,hearth_wake:1,hearth_dr0:2,hearth_drbuild:2,hearth_drtable:2,hearth_drfire:2,hearth_drearth:2,hearth_drnone:3};
+for(const[k,v]of Object.entries(DREAM_AT))if(N[k]&&N[k].dream==null)N[k].dream=v;
+
 /* ================= register ================= */
 HS.register({id:'hearth',
   nodes:N,art:ART,live:LIVE,hotspots:HOTS,beds:BEDS,oneshots:ONE,

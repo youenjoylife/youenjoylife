@@ -151,7 +151,7 @@ const ART={
  waters_spring:(s,n)=>{const p=P(s),open=n.k=='waters_slid';
   let o=A.defs(p)+A.skyL(p,640,420)+A.stars(s.visits>=2?100:20,391,260)+A.ridge(392,330,90,p.far)+A.mist(360,.14,393)+A.spruces(394,0,1600,440,36,A.mix(p.mid,'#000000',.25),1.1);
   o+=`<path d="M0 420Q700 380 1600 460V900H0Z" fill="${A.mix(p.hill,p.grass,.5)}"/>`+A.grass(395,420,620,500,A.mix(p.grass,'#5a7a48',.3),6,26,1.2);
-  o+=`<path d="M1000 520C1040 500 1120 500 1180 520" stroke="${A.mix(p.sky[2],'#fff',.3)}" stroke-width="3" fill="none" opacity=".5"/>`;
+  o+=`<path d="M1000 520C1040 500 1120 500 1180 520" stroke="${A.mix(p.sky[2],'#ffffff',.3)}" stroke-width="3" fill="none" opacity=".5"/>`;
   o+=[[260,640],[420,720],[1180,700],[1330,640],[180,820],[1460,820]].map(([x,y],i)=>fern(x,y,1.2+(i%3)*.2,A.mix(p.grass,'#4a6a38',.45),396+i)).join('');
   o+=[[560,700,90],[1120,640,70],[680,820,120]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="#3a5a34" opacity=".7"/>`).join('');
   const r=A.rng(399);let st='';for(let row=0;row<4;row++)for(let i=0;i<7;i++){const x=650+i*44+(row%2)*20,y=560+row*34;st+=`<rect x="${f(x+r()*4)}" y="${y}" width="${f(40+r()*6)}" height="30" rx="9" fill="${A.mix('#4a4450','#6a6270',r())}"/>`}

@@ -14,10 +14,11 @@ window.STORY_FILES=[
  'story/deep.js',
  'story/arc.js',
  'story/secrets.js',
+ 'story/visitors.js',
 ];
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400..700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE hushed, patient, a little mysterious
    IDEA a storybook seen through your own eyes: one painted view, a few lines, one to three choices
@@ -126,7 +127,7 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 .hand,.text,.disc{font-family:Caveat,"Segoe Print","Bradley Hand","Noteworthy",cursive}
 .text{position:relative;font-size:25px;line-height:1.34;color:var(--ink2);letter-spacing:.005em}
 .text p{margin:0 0 10px}
-.text p:not(.ess):not(.letter){text-indent:.9em}
+.text p:not(.ess):not(.letter):not(.say){text-indent:.9em}
 .text .voice{font-style:normal;color:var(--gold2);text-shadow:0 0 14px rgba(255,190,90,.18)}
 .text .letter{font-style:normal;color:#e6dcf2;border-left:2px solid rgba(200,170,255,.22);padding-left:12px;text-indent:0}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -291,6 +292,84 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 @keyframes zout{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
 .kb.out{pointer-events:none}
 @media(prefers-reduced-motion:reduce){.mbob,.mbreathe,.mrise,.mdr,.mpulse,.mspin,.mspinr,.iris,.zin,.zout{animation:none}.mpulse{opacity:.5}.mrise{opacity:.6}.iris{display:none}}
+/* ---------- stillness and visitors: sit a while, and things come closer ----------
+   The sit mark lives low on the picture. Visitors are drawn into the picture with an arrival (mist, trees, water, a glow,
+   a flight), breathe while they stay, and leave the same way. Their words are not ink: they write themselves in light. */
+.sitb{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:10px;z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;font:21px/1 Caveat,"Segoe Print",cursive;color:#efe3cb;background:rgba(18,14,26,.3);border:1px solid rgba(255,236,200,.13);border-radius:999px;padding:4px 14px 6px 11px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.8s ease,background .5s,border-color .5s;-webkit-tap-highlight-color:transparent}
+.sitb.on{opacity:.46;pointer-events:auto}
+.sitb:hover,.sitb:focus-visible{opacity:.9;outline:none;border-color:rgba(240,180,88,.5)}
+.sitb i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;position:relative;flex:none}
+.sitb i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .8s}
+.sitb[aria-pressed="true"]{background:rgba(240,180,88,.07)}
+.sitb.on[aria-pressed="true"]{opacity:.6}
+.sitb[aria-pressed="true"] i::after{opacity:.85;animation:sitb 5.5s ease-in-out infinite alternate}
+@keyframes sitb{from{transform:scale(.35)}to{transform:scale(1.15)}}
+.sitv{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 58%,transparent 42%,rgba(6,4,12,.45) 100%);opacity:0;transition:opacity 5s ease}
+.scene.sitting .sitv{opacity:1}
+.vis .vsp{opacity:0;transition:opacity 1.4s ease}
+.scene.spk .vis .vsp{animation:vsp 1.9s ease-in-out infinite alternate}
+@keyframes vsp{from{opacity:.2}to{opacity:.8}}
+.va,.vl,.vland,.vflyb{transform-box:fill-box;transform-origin:50% 100%}
+.va-mist{animation:vaMist 4.4s cubic-bezier(.3,.5,.3,1) both}
+@keyframes vaMist{0%{opacity:0;transform:translateY(8px) scale(.97)}45%{opacity:.35}100%{opacity:1;transform:none}}
+.va-trees{animation:vaTrees 4.8s cubic-bezier(.3,.5,.3,1) both}
+@keyframes vaTrees{0%{opacity:0;transform:translateX(-150px)}35%{opacity:.55}100%{opacity:1;transform:none}}
+.va-walk{animation:vaWalk 5.6s cubic-bezier(.3,.5,.4,1) both}
+@keyframes vaWalk{0%{opacity:0;transform:translateX(-260px)}25%{opacity:1}100%{opacity:1;transform:none}}
+.va-water{animation:vaWater 4.2s cubic-bezier(.25,.6,.3,1) both}
+@keyframes vaWater{0%{opacity:0;transform:translateY(70px)}50%{opacity:.6}100%{opacity:1;transform:none}}
+.va-glow{animation:vaGlow 5.2s ease both}
+@keyframes vaGlow{0%,32%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:none}}
+.va-fly .vland{animation:vaLand 3.8s ease both}
+@keyframes vaLand{0%,72%{opacity:0}100%{opacity:1}}
+.va-fly .vflyb{animation:vaFly 3.8s cubic-bezier(.3,.4,.4,1) both}
+@keyframes vaFly{0%{opacity:0;transform:translate(-560px,-380px) scale(.7)}14%{opacity:1}76%{opacity:1;transform:translate(0,-26px) scale(1)}100%{opacity:0;transform:translate(0,-8px) scale(1)}}
+.vl-mist{animation:vlMist 3.6s ease-in both}
+@keyframes vlMist{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(1.02)}}
+.vl-trees,.vl-walk{animation:vlTrees 4.2s ease-in both}
+@keyframes vlTrees{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(180px)}}
+.vl-water{animation:vlWater 3.6s ease-in both}
+@keyframes vlWater{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+.vl-glow{animation:vlGlow 4.2s ease-in both}
+@keyframes vlGlow{0%{opacity:1;transform:none}60%{opacity:.5}100%{opacity:0;transform:scale(.5)}}
+.vl-fly .vland{animation:vlLand 1.2s ease-in both}
+@keyframes vlLand{to{opacity:0}}
+.vl-fly .vflyb{animation:vlFly 3.6s cubic-bezier(.5,0,.7,.6) both}
+@keyframes vlFly{0%{opacity:0;transform:translate(0,-8px)}12%{opacity:1}100%{opacity:0;transform:translate(560px,-420px) scale(.6)}}
+.vmist{transform-box:fill-box;transform-origin:50% 50%;animation:vmist 6.5s ease-out both}
+@keyframes vmist{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+.vglo{transform-box:fill-box;transform-origin:50% 50%;animation:vglo 5.4s ease-out both}
+@keyframes vglo{0%{opacity:0;transform:scale(.15)}32%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.vrip{transform-box:fill-box;transform-origin:50% 50%;animation:vrip 3.6s ease-out both;opacity:0}
+@keyframes vrip{0%{opacity:.7;transform:scale(.2)}100%{opacity:0;transform:scale(1.8)}}
+.vtilt{transform-box:fill-box;transform-origin:20% 85%;animation:vtilt 9s ease-in-out infinite}
+@keyframes vtilt{0%,28%,100%{transform:none}34%,56%{transform:rotate(-13deg)}62%,78%{transform:rotate(7deg)}84%{transform:none}}
+.vhov{animation:vhov 3.4s ease-in-out infinite alternate}
+@keyframes vhov{0%{transform:translate(-3px,-6px)}50%{transform:translate(4px,2px)}100%{transform:translate(-1px,5px)}}
+.vwing{transform-box:fill-box;transform-origin:50% 100%;animation:vwing .08s linear infinite alternate}
+@keyframes vwing{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
+.vmoth{transform-box:fill-box;transform-origin:50% 50%;animation:vmoth 5.5s ease-in-out infinite}
+@keyframes vmoth{0%,60%,100%{transform:none}70%{transform:scaleX(.22)}80%{transform:none}88%{transform:scaleX(.4)}}
+.vthroat{transform-box:fill-box;transform-origin:50% 0;animation:vthroat 1.7s ease-in-out infinite alternate}
+@keyframes vthroat{from{transform:scale(1,.55)}to{transform:scale(1.12,1.2)}}
+.vblink{transform-box:fill-box;transform-origin:50% 50%;animation:vblink 6.8s ease-in-out infinite}
+@keyframes vblink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+.vtail{transform-box:fill-box;transform-origin:100% 50%;animation:vtail 1.9s ease-in-out infinite alternate}
+@keyframes vtail{from{transform:skewY(-9deg)}to{transform:skewY(9deg)}}
+.vswim{animation:vswim 7s ease-in-out infinite alternate}
+@keyframes vswim{from{transform:translate(-10px,2px)}to{transform:translate(10px,-2px)}}
+.vsw{transform-box:fill-box;transform-origin:50% 100%;animation:vsw 15s ease-in-out infinite alternate}
+@keyframes vsw{from{transform:skewX(-1.1deg)}to{transform:skewX(1deg) scale(1.006)}}
+.vrimp{animation:vrimp 7.5s ease-in-out infinite alternate}
+@keyframes vrimp{from{opacity:.45}to{opacity:.95}}
+.jfl{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at var(--jx,50%) var(--jy,60%),rgba(232,255,246,.92),rgba(180,140,255,.38) 28%,rgba(20,10,40,0) 72%);opacity:0;animation:jfl 2.8s ease-in-out forwards}
+@keyframes jfl{0%{opacity:0}42%{opacity:.88}100%{opacity:0}}
+.text p.say{font-family:"Cormorant Garamond",Alegreya,Georgia,serif;font-style:italic;font-weight:500;font-size:23px;line-height:1.42;letter-spacing:.03em;color:var(--say,#dcecff);margin:4px 0 12px;padding-left:1.15em;position:relative;text-shadow:0 0 14px color-mix(in srgb,var(--say,#dcecff) 40%,transparent)}
+.text p.say::before{content:"";position:absolute;left:.15em;top:.6em;width:.36em;height:.36em;border-radius:50%;background:var(--say,#dcecff);box-shadow:0 0 10px 2px color-mix(in srgb,var(--say,#dcecff) 55%,transparent);opacity:.65}
+.inked .say .c.on{animation:sayin 1.4s ease-out both}
+@keyframes sayin{0%{opacity:0;transform:translateY(calc(var(--y,0) + .24em));text-shadow:0 0 18px var(--say,#dcecff)}45%{opacity:.95}100%{opacity:.94;transform:translateY(var(--y,0))}}
+@media(prefers-reduced-motion:reduce){.sitb i::after,.scene.spk .vis .vsp,.va,.vl,.vland,.vflyb,.vmist,.vglo,.vrip,.vtilt,.vhov,.vwing,.vmoth,.vthroat,.vblink,.vtail,.vswim,.vsw,.vrimp,.inked .say .c.on{animation:none!important}
+  .vflyb,.vmist,.vglo,.vrip,.jfl{display:none}.vl{opacity:0}.sitb,.sitv{transition:none}}
 </style>
 
 <div class="wrap">
@@ -831,6 +910,10 @@ return{
     const bp=filt('bandpass',R(3000,4800),1.2),hp=filt('highpass',1800,.7),g=out(R(-.12,.12),.04),L=14,c=new Float32Array(L);
     for(let i=0;i<L;i++)c[i]=i==0||i==L-1?.0001:.0038*v*R(.2,1);g.gain.value=.0001;g.gain.setValueCurveAtTime(c,t,d);
     s.connect(bp);bp.connect(hp);hp.connect(g);s.start(t,R(0,7));s.stop(t+d+.05)}catch(e){}},
+  /* someone else speaking: a soft low swell on the scale, no pen. v is the level */
+  voice(v=.014){if(!on||!ctx||muted)return;try{const t=now()+.03,f0=note(Math.floor(R(0,5)),0),g=out(R(-.25,.25),.8),lp=filt('lowpass',900,.4);lp.connect(g);
+    [[1,1],[1.5,.32],[2,.18]].forEach(([m,a])=>{const o=ctx.createOscillator(),k=ctx.createGain();o.type='sine';o.frequency.value=f0*m;o.detune.value=R(-7,7);k.gain.value=a;o.connect(k);k.connect(lp);o.start(t);o.stop(t+4.2)});
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+4)}catch(e){}},
   gesture(){if(!on&&!muted)begin();else{if(ctx&&ctx.state!='running')unlock();tick()}},
   node(k,n,S){const fresh=k!==lastK;if(fresh)apply(k,n,S,true);lastS=S;lastN=n;if(fresh){lastK=k;lastArt=n.art}},
   toggle(){muted=!muted;try{localStorage.setItem(KEY,muted?'off':'on')}catch(e){}if(muted)stop();else begin();return muted}
@@ -1269,16 +1352,132 @@ function air(a,m,s,n){
   return o+`<g class="pxn" opacity="${night?.45:.6}">${nb}</g>`;
 }
 
+/* ================= creatures: figures for visitors (and for any painter) =================
+ Each returns a <g> standing with its feet at x,y (things that swim or fly: their middle), facing right, about the right size
+ for a middle-distance figure at s=1. o: {flip, op, col, rim, pose, white, seed}. Bodies are soft silhouettes that sit in the
+ scene's light (CUR), with a rim of light from above; idle motion is transform and opacity only, off under reduced motion. */
+const CREATURES=(()=>{
+const cdim=(c,k=.3)=>{try{return mix(c,mix(CUR.sky[0],'#000000',.55),k)}catch(e){return c}};
+const crimc=o=>okc(o.rim||(CUR&&CUR.lite)||'#ffd9a0');
+const crim=c=>`<defs><linearGradient id="crg${c.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".9"/><stop offset=".45" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>`;
+const crp=(d,fill,rim,w=1.8,extra='')=>`<path d="${d}" fill="${fill}"${extra}/><path d="${d}" fill="none" stroke="url(#crg${rim.slice(1)})" stroke-width="${w}" stroke-linejoin="round"/>`;
+const cwrap=(x,y,s,o,inner)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"${o.op!=null?` opacity="${o.op}"`:''}>${inner}</g>`;
+const cshadow=(rx,o=.32)=>`<ellipse cx="0" cy="1" rx="${rx}" ry="${f(rx*.16)}" fill="#000" opacity="${o}"/>`;
+const csty=(org='50% 100%',dur,delay)=>` style="transform-box:fill-box;transform-origin:${org}${dur?`;animation-duration:${dur}s`:''}${delay?`;animation-delay:-${delay}s`:''}"`;
+/* a crow; white-feathered unless o.white===false. o.pose:'fly' gives a bird on the wing (centred) */
+function crow(x=0,y=0,s=1,o={}){
+  const w=o.white!==false,body=o.col||(w?'#e8e6ef':cdim('#1b1822',.2)),shade=w?'#9aa1c2':'#000000',bk=w?'#3b3644':'#0c0a10',rim=crimc(w?{rim:o.rim||'#ffffff'}:o);
+  if(o.pose=='fly')return cwrap(x,y,s,o,crim(rim)+`<g class="aflap" style="animation-duration:.62s">${crp('M-4 -2Q-30 -36 -66 -24Q-42 -16 -10 5ZM4 -2Q30 -36 66 -24Q42 -16 10 5Z',body,rim,1.6)}</g>`
+    +crp('M-34 2L-22 -4C-8 -9 10 -9 20 -6C26 -10 32 -9 34 -5L44 -2L34 1C28 5 14 6 2 5L-22 5Z',body,rim,1.4)+`<path d="M-34 2L-46 -3L-44 3L-46 9Z" fill="${body}"/><path d="M34 -5L44 -2L34 1Z" fill="${bk}"/>`);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(28)+`<path d="M-2 -15L-4 0M6 -15L8 0M-9 0H1M4 0H13" stroke="${bk}" stroke-width="2.2" stroke-linecap="round"/>`
+    +`<g class="brth">${crp('M-42 -20L-22 -30C-12 -42 4 -46 16 -46C22 -40 21 -32 18 -27C12 -18 2 -14 -10 -14L-24 -15L-42 -15Z',body,rim)}`
+    +`<path d="M-30 -24C-16 -36 4 -40 14 -36C8 -28 -6 -22 -22 -20Z" fill="${shade}" opacity="${w?.28:.4}"/><path d="M-40 -18L-22 -22M-38 -16L-20 -19" stroke="${shade}" stroke-width="1.2" opacity=".45"/></g>`
+    +`<g class="vtilt"${csty('15% 90%',o.slow?14:9,(o.seed||0)%9)}>${crp('M12 -44C13 -57 28 -61 34 -55L46 -50.5L34 -47C31 -42 21 -40 13 -41Z',body,rim,1.5)}<path d="M34 -55L46 -50.5L34 -47Z" fill="${bk}"/><circle cx="28" cy="-52" r="1.9" fill="#15121c"/><circle cx="28.6" cy="-52.6" r=".6" fill="#fff" opacity=".8"/></g>`);
+}
+/* a hare, sitting up, ears high */
+function hare(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#7a6450'),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(34)+`<g class="brth">${crp('M-32 0C-38 -16 -32 -36 -12 -40C0 -42 12 -36 16 -28C20 -20 22 -10 20 0Z',b,rim)}<circle cx="-31" cy="-12" r="5.5" fill="${mix(b,'#f0e8dc',.55)}"/><path d="M12 -6L16 0H24L20 -9Z" fill="${cdim(b,.25)}"/></g>`
+    +`<g class="etw"${csty('50% 100%',8.5,(o.seed||0)%7)}>${crp('M19 -45C14 -62 13 -77 18 -84C23 -79 25 -62 25 -47Z',b,rim,1.2)}${crp('M26 -46C26 -64 30 -77 35 -81C37 -74 33 -60 31 -45Z',cdim(b,.15),rim,1.2)}</g>`
+    +crp('M9 -30C7 -43 18 -51 28 -49C36 -47 41 -41 39 -34C37 -28 27 -26 18 -26Z',b,rim,1.4)+`<circle cx="30" cy="-41" r="2.2" fill="#140f0b"/><circle cx="30.7" cy="-41.7" r=".7" fill="#fff" opacity=".7"/>`);
+}
+/* a fox, standing, brush low */
+function fox(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#94512c'),d=cdim('#2b1b12',.1),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(52)+`<g class="tsw"${csty('100% 30%',7)}>${crp('M-30 -26C-48 -30 -66 -20 -74 -5C-62 -11 -46 -13 -28 -18Z',b,rim)}<path d="M-74 -5C-70 -12 -64 -15 -59 -15C-63 -10 -66 -7 -74 -5Z" fill="#ece2d2"/></g>`
+    +`<path d="M-26 -18L-28 0M-20 -16L-19 0M20 -18L22 0M26 -20L29 0" stroke="${d}" stroke-width="5" stroke-linecap="round"/>`
+    +`<g class="brth">${crp('M-32 -28C-20 -40 10 -40 26 -34C32 -32 34 -26 32 -20C20 -14 -10 -13 -26 -16C-32 -19 -34 -24 -32 -28Z',b,rim)}<path d="M8 -18C16 -16 24 -18 30 -22" stroke="#efe4d4" stroke-width="3" opacity=".5" fill="none"/></g>`
+    +`<g class="etw"${csty('30% 100%',9,(o.seed||0)%5)}>${crp('M26 -34L31 -50L36 -40L41 -51L44 -36C52 -34 58 -30 60 -27L47 -22C40 -21 32 -22 26 -26Z',b,rim,1.4)}<path d="M50 -24L60 -27L52 -21Z" fill="#efe4d4" opacity=".7"/><circle cx="44" cy="-31" r="1.7" fill="#120b07"/></g>`);
+}
+/* an owl, perched, eyes that blink */
+function owl(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#6d5947'),fc=mix(b,'#e8dcc4',.35),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(20,.25)+`<path d="M-8 0V-6M8 0V-6" stroke="#2a2018" stroke-width="3" stroke-linecap="round"/><g class="brth">${crp('M0 -64C14 -64 23 -52 23 -36C23 -15 14 -3 0 -3C-14 -3 -23 -15 -23 -36C-23 -52 -14 -64 0 -64Z',b,rim)}`
+    +`<path d="M-15 -57L-19 -70L-8 -61ZM15 -57L19 -70L8 -61Z" fill="${b}"/><path d="M-12 -30C-8 -20 8 -20 12 -30M-10 -22C-6 -14 6 -14 10 -22" stroke="${fc}" stroke-width="1.4" fill="none" opacity=".5"/>`
+    +`<circle cx="-8" cy="-47" r="9.5" fill="${fc}" opacity=".55"/><circle cx="8" cy="-47" r="9.5" fill="${fc}" opacity=".55"/>`
+    +`<g class="vblink"${csty('50% 50%',6.8,(o.seed||0)%6)}><circle cx="-8" cy="-47" r="4.6" fill="#ffcc55"/><circle cx="8" cy="-47" r="4.6" fill="#ffcc55"/><circle cx="-8" cy="-47" r="2.3" fill="#120d08"/><circle cx="8" cy="-47" r="2.3" fill="#120d08"/></g><path d="M0 -44L-2.4 -39L0 -36L2.4 -39Z" fill="#3a2e22"/></g>`);
+}
+/* a heron, standing in the shallows, neck folded */
+function heron(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#8d97a8'),d=cdim('#2c2f38',.1),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(30,.28)+`<path d="M-2 0L0 -64M7 0L5 -64M-8 0H4M2 0H14" stroke="${d}" stroke-width="2.6" stroke-linecap="round"/>`
+    +`<g class="brth">${crp('M-34 -70C-22 -94 10 -98 22 -86C27 -79 20 -66 6 -62C-8 -58 -26 -60 -34 -70Z',b,rim)}<path d="M-34 -70L-46 -64L-32 -66Z" fill="${b}"/><path d="M-20 -80C-8 -88 6 -88 14 -82" stroke="${d}" stroke-width="2" opacity=".35" fill="none"/></g>`
+    +`<path d="M16 -86C30 -100 12 -112 22 -126C26 -133 33 -134 37 -131" stroke="${b}" stroke-width="7" fill="none" stroke-linecap="round"/>`
+    +`<g class="vtilt"${csty('10% 80%',17,(o.seed||0)%9)}>${crp('M33 -134C39 -139 46 -136 45 -129L70 -128L45 -125C40 -123 33 -126 33 -134Z',b,rim,1.3)}<path d="M45 -129L70 -128L45 -125Z" fill="#c8a24a" opacity=".85"/><path d="M36 -136L20 -132" stroke="${d}" stroke-width="1.6"/><circle cx="41" cy="-131" r="1.4" fill="#f2e2a0"/></g>`);
+}
+/* a bee, hovering (centred). Draw it near the camera, s about 3 */
+function bee(x=0,y=0,s=1,o={}){
+  return cwrap(x,y,s,o,`<g class="vhov"${csty('50% 50%',2.6,(o.seed||0)%3)}><circle r="16" fill="#ffd27a" opacity=".1"/><g class="vwing"><ellipse cx="-2" cy="-7" rx="6" ry="9" fill="#eef4ff" opacity=".55" transform="rotate(-24 -2 -7)"/><ellipse cx="4" cy="-7" rx="5" ry="8" fill="#eef4ff" opacity=".45" transform="rotate(18 4 -7)"/></g>`
+    +`<ellipse rx="8" ry="5" fill="${o.col||'#e3a52e'}"/><path d="M-3 -4.6V4.6M1.6 -5V5M-6.6 -3V3" stroke="#2a1c0a" stroke-width="2"/><circle cx="8.6" cy="-.6" r="3.4" fill="#2a1c0a"/><path d="M10 -3Q13 -8 15 -8M9 -3Q11 -8 12 -9" stroke="#2a1c0a" stroke-width=".8" fill="none"/></g>`);
+}
+/* a trout holding in the current (centred), seen from the side through the water */
+function trout(x=0,y=0,s=1,o={}){
+  const id='ctr'+((o.seed||1)%97),bk=o.col||'#4d5c3a';
+  return cwrap(x,y,s,o,`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bk}"/><stop offset=".45" stop-color="${mix(bk,'#c9b48a',.5)}"/><stop offset=".55" stop-color="#d98a96"/><stop offset="1" stop-color="#e2d6b6"/></linearGradient></defs>`
+    +`<g class="vswim"${csty('50% 50%',6+(o.seed||0)%3)}><g class="vtail"><path d="M-40 0L-62 -15C-60 -6 -59 6 -62 15Z" fill="${bk}"/></g>`
+    +`<path d="M-44 0C-30 -14 10 -18 34 -9C41 -6 46 -2 47 0C46 2 41 6 34 9C10 18 -30 14 -44 0Z" fill="url(#${id})"/>`
+    +`<path d="M-6 -14L4 -24L12 -15ZM-4 12L4 19L8 12Z" fill="${bk}" opacity=".85"/><circle cx="34" cy="-2" r="2.4" fill="#120e08"/><circle cx="34.6" cy="-2.6" r=".8" fill="#fff" opacity=".7"/>`
+    +[[-20,-6],[-8,-9],[4,-8],[16,-7],[-14,2],[8,1],[22,-3],[-28,-2]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="1.3" fill="#1d2414" opacity=".7"/>`).join('')+`</g>`);
+}
+/* a deer (a doe), standing, ears turning */
+function deer(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#82614a'),l=mix(b,'#e6d8c2',.4),d=cdim('#2c2018',.1),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(50)+`<path d="M-30 -42L-33 0M-22 -40L-20 0M18 -40L20 0M26 -42L29 0" stroke="${d}" stroke-width="5.5" stroke-linecap="round"/>`
+    +`<g class="brth">${crp('M-42 -62C-32 -74 18 -74 32 -64C38 -60 39 -52 36 -46C30 -38 18 -36 4 -36C-12 -36 -28 -37 -36 -42C-44 -46 -46 -56 -42 -62Z',b,rim)}<path d="M-30 -42C-14 -38 14 -38 30 -44" stroke="${l}" stroke-width="4" opacity=".4" fill="none"/><path d="M-42 -62C-46 -58 -47 -52 -44 -48C-42 -54 -42 -58 -42 -62Z" fill="#efe6d6"/></g>`
+    +crp('M24 -60C28 -78 33 -90 40 -98C46 -102 54 -100 58 -94L64 -88C62 -84 56 -84 52 -86C47 -80 40 -66 37 -54Z',b,rim,1.5)
+    +`<g class="etw"${csty('30% 100%',8,(o.seed||0)%8)}><path d="M43 -99C39 -108 34 -113 32 -114C36 -108 39 -103 41 -97ZM49 -100C51 -109 55 -113 58 -114C56 -108 53 -103 51 -98Z" fill="${b}"/></g><circle cx="51" cy="-93" r="2" fill="#120c08"/><circle cx="63" cy="-88" r="1.6" fill="#120c08"/>`);
+}
+/* a moth (centred), wings opening and closing now and then */
+function moth(x=0,y=0,s=1,o={}){
+  const w=o.col||'#ddd3c2',e=mix(w,'#5a4a3a',.5);
+  return cwrap(x,y,s,o,`<g class="vhov"${csty('50% 50%',4.4,(o.seed||0)%4)}><circle r="30" fill="#f4ecd8" opacity=".08"/><g class="vmoth"><path d="M0 0C-8 -14 -26 -20 -24 -5C-26 6 -13 13 0 2ZM0 0C8 -14 26 -20 24 -5C26 6 13 13 0 2Z" fill="${w}" opacity=".92"/>`
+    +`<circle cx="-13" cy="-6" r="3.6" fill="${e}" opacity=".5"/><circle cx="13" cy="-6" r="3.6" fill="${e}" opacity=".5"/><path d="M-4 -2C-10 -6 -16 -8 -20 -6M4 -2C10 -6 16 -8 20 -6" stroke="${e}" stroke-width=".8" fill="none" opacity=".5"/></g>`
+    +`<ellipse cy="1" rx="2.6" ry="8" fill="${e}"/><path d="M-1 -7Q-5 -15 -9 -17M1 -7Q5 -15 9 -17" stroke="${e}" stroke-width="1" fill="none"/></g>`);
+}
+/* a toad, sitting, throat going */
+function toad(x=0,y=0,s=1,o={}){
+  const b=o.col||cdim('#615737'),l=mix(b,'#c8b888',.35),rim=crimc(o);
+  return cwrap(x,y,s,o,crim(rim)+cshadow(26)+`<ellipse class="vthroat" cx="14" cy="-9" rx="8" ry="5" fill="${l}"/><g class="brth">${crp('M-25 0C-29 -10 -23 -22 -7 -26C5 -30 17 -27 22 -19C26 -13 26 -5 24 0Z',b,rim,1.5)}`
+    +`<path d="M12 -26C14 -31 21 -31 22 -25Z" fill="${b}"/><circle cx="17" cy="-26" r="2.6" fill="#d9a838"/><path d="M15.2 -26H18.8" stroke="#120e06" stroke-width="1.4"/>`
+    +[[-14,-16],[-6,-20],[2,-22],[-18,-8],[-8,-12],[6,-16]].map(([a,c])=>`<circle cx="${a}" cy="${c}" r="1.5" fill="${l}" opacity=".5"/>`).join('')+`<path d="M18 -2L26 0M-20 -2L-26 1" stroke="${b}" stroke-width="3.5" stroke-linecap="round"/></g>`);
+}
+/* someone of the land: a nameless human shape, soft, light at the edges, going to mist at the feet. No face, never a costume.
+   About two metres tall at s=1. o.rim the edge light, o.col the body, o.seed varies the specks of light inside */
+function landFigure(x=0,y=0,s=1,o={}){
+  const sd=(o.seed||7)%997,r=rng(sd),rim=okc(o.rim||'#ffe2b0'),col=okc(o.col||'#1d1826'),id='clf'+sd;
+  const d='M2 -186C-9 -186 -15 -178 -15 -168C-15 -158 -11 -151 -6 -148L-7 -142C-22 -139 -33 -133 -37 -121C-41 -104 -40 -80 -42 -58C-44 -36 -48 -14 -52 4L50 4C46 -14 43 -38 42 -60C41 -84 41 -106 39 -121C35 -133 23 -139 9 -142L8 -148C13 -151 17 -158 17 -168C17 -178 12 -186 2 -186Z';
+  let sp='';for(let i=0;i<7;i++)sp+=`<circle cx="${f((r()-.5)*44)}" cy="${f(-30-r()*120)}" r="${f(1+r()*1.6)}" fill="${rim}" class="dbio" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(10+r()*6)}s"/>`;
+  let gr='';for(let i=0;i<16;i++){const gx=(r()-.5)*130,h=14+r()*26;gr+=`M${f(gx)} 6q${f((r()-.5)*8)} ${f(-h*.6)} ${f((r()-.5)*10)} ${f(-h)}`}
+  return cwrap(x,y,s,o,`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".94"/><stop offset=".62" stop-color="${col}" stop-opacity=".78"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient>`
+    +`<linearGradient id="${id}r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${rim}" stop-opacity=".95"/><stop offset=".55" stop-color="${rim}" stop-opacity=".35"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/></linearGradient>`
+    +`<filter id="${id}b" x="-40%" y="-20%" width="180%" height="140%"><feGaussianBlur stdDeviation="4"/></filter><radialGradient id="${id}m"><stop offset="0" stop-color="${rim}" stop-opacity=".22"/><stop offset="1" stop-color="${rim}" stop-opacity="0"/></radialGradient></defs>`
+    +`<ellipse cx="0" cy="-2" rx="110" ry="22" fill="url(#${id}m)"/><g class="vsw"><g transform="rotate(-2 0 -160)">`
+    +`<path d="${d}" fill="none" stroke="${rim}" stroke-width="7" opacity=".5" filter="url(#${id}b)" class="vrimp"/><path d="${d}" fill="url(#${id})"/><path d="${d}" fill="none" stroke="url(#${id}r)" stroke-width="1.4"/>`
+    +`<path d="M-33 -118C-36 -92 -34 -70 -29 -52M34 -116C37 -92 36 -72 31 -54" stroke="url(#${id}r)" stroke-width="1" fill="none" opacity=".5"/>`
+    +`<circle cx="0" cy="-118" r="26" fill="url(#${id}m)" class="dbl"/>${sp}</g></g>`
+    +`<path d="${gr}" stroke="${cdim(col,.1)}" stroke-width="2" fill="none" opacity=".8" stroke-linecap="round"/>`);
+}
+return{crow,hare,fox,owl,heron,bee,trout,deer,moth,toad,landFigure,person:landFigure};
+})();
 /* ================= story kit: shared by every chapter ================= */
 const N={},HOT={},QUIET=[],PLACES=[],SKILLED=[];
-const HOOKS={yard:[],yardText:[],nightfall:[],choices:{}},CHAPTERS=[],REG={};
+const HOOKS={yard:[],yardText:[],nightfall:[],still:[],choices:{}},CHAPTERS=[],REG={};
+/* visitors: who may come to sit with you when you stay a while (see "Stillness and visitors" in PLUGIN.md) */
+const VIS=[],VISM={};
+function visitor(d){
+  if(!d||!d.id){console.warn('HS.visitor needs an id');return d}
+  if(VISM[d.id]){console.warn(`visitor "${d.id}" already exists; overriding`);VIS.splice(VIS.indexOf(VISM[d.id]),1)}
+  if(typeof d.figure!='function')console.warn(`visitor "${d.id}" has no figure(s,o) painter`);
+  VIS.push(d);VISM[d.id]=d;return d}
 /* dream levels: by art (register({dream:{art:level}})), by node (n.dream: number or s=>number), small worlds 2 by default,
    and a short lift that a choice or hotspot can give (HS.lift(level,nodes)) which fades one step per node */
 const DREAM={chapter:2};
 const outAt=a=>{try{return HS.spaceOf(a)=='out'}catch(e){return false}};
 const dreamOf=(n,s)=>{let l=n.dream!=null?(typeof n.dream=='function'?n.dream(s):n.dream):DREAM[n.art]!=null?(typeof DREAM[n.art]=='function'?DREAM[n.art](s,n):DREAM[n.art])
     :MIC.has(n.art)?(n.d>=2?3:2):s&&pk(s)=='night'&&outAt(n.art)?1:0;
-  if(s&&s.dl&&s.dl.n>0)l=Math.max(+l||0,s.dl.l);return dlv(l)};
+  if(s&&s.dl&&s.dl.n>0)l=Math.max(+l||0,s.dl.l);
+  /* a journey with a visitor: the first page is level 2, every page after it 3 (a node may ask for more, never less) */
+  if(s&&s.jr&&s.jr.step>0)l=Math.max(+l||0,s.jr.step<=1?2:3);return dlv(l)};
 const lift=(l=2,count=3)=>s=>{s.dl={l:dlv(l),n:count|0||1}};
 /* The registry. Every story file calls HS.register({...}) once (or a few times). See story/PLUGIN.md. */
 function register(m){
@@ -1293,7 +1492,8 @@ function register(m){
   (m.skilled||[]).forEach(k=>{if(!SKILLED.includes(k))SKILLED.push(k)});
   (m.places||[]).forEach(p=>PLACES.push(Array.isArray(p)?p:[p.label,p.node,p.when]));
   const h=m.hooks||{};
-  ['yard','yardText','nightfall'].forEach(k=>{if(h[k])HOOKS[k].push(h[k])});
+  ['yard','yardText','nightfall','still'].forEach(k=>{if(h[k])HOOKS[k].push(h[k])});
+  [].concat(m.visitors||[]).forEach(visitor);
   if(h.choices)for(const[k,fn]of Object.entries(h.choices))(HOOKS.choices[k]=HOOKS.choices[k]||[]).push(fn);
   [].concat(m.chapter||[],m.chapters||[]).forEach(c=>{CHAPTERS.push(c);CHAPTERS.sort((a,b)=>(a.order||0)-(b.order||0))});
   try{HS.ext({beds:m.beds,oneshots:m.oneshots,sfx:m.sfx,micro:m.micro,outdoor:m.outdoor,soft:m.soft})}catch(e){}
@@ -1313,12 +1513,13 @@ const both=(...a)=>s=>a.forEach(g=>g&&g(s));
 const back=(label="Go back to the yard",g)=>[label,"yard",both(g,s=>s.visits++)];
 const WAYS={watch:"You keep looking before you touch. The land seems to like being looked at.",try:"Your hands have failed at something already today. They seem none the worse for it.",ask:"You keep asking. Strange, how often something answers.",sit:"You keep sitting down. Things come closer when you do.",feel:"You keep feeling your way. Your hands know more than you thought."};
 const topWay=s=>{let b='',m=0;for(const k in s.ways)if(s.ways[k]>m){m=s.ways[k];b=k}return b};
-Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,both,back,topWay,WAYS,
+Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,both,back,topWay,WAYS,visitor,VIS,VISM,
   chapterOf,nextChapter,enterChapter,nightLines,yardExtra,hookLines,DREAM,dreamOf,lift,
   art:{W,H,PAL,pk,rng,mix,f,defs,skyL,land,cob,stars,milky,ridge,mist,grass,trees,spruces,cattails,shimmer,cairn,glyph,stag,goat,fire,house,barn,
    LDEF,glow,ffly,motes,rips,breathAt,point,IRIS,mdefs,mbase,mlens,anim,cells,bubs,rods,hyph,ring,glowAt,
    clouds,halo,moon,rays,haze,snow,steam,sparks,leaves,meteor,get CUR(){return CUR},
-   DCOL,DNIGHT,DWARM,DDEFS,dream,bloom,biolum,aurora,lightLines,kaleido,mandala,phyllo,fractal,breathe,get DL(){return DL}}});
+   DCOL,DNIGHT,DWARM,DDEFS,dream,bloom,biolum,aurora,lightLines,kaleido,mandala,phyllo,fractal,breathe,get DL(){return DL},
+   ...CREATURES}});
 </script>
 <script>
 /* load STORY_FILES in order (async=false keeps order); the engine starts once all have run. A file that fails to load is skipped. */
@@ -1336,27 +1537,32 @@ let PK=[];
 function go(k,fn){
   if(k=='@from')k=S.from||'yard';
   if(S.dl){S.dl.n--;if(!(S.dl.n>0))delete S.dl}
+  const sat=(S.ways||{}).sit||0;
   if(fn)fn(S);
+  if(k=='@part'){partBegin();k='parting'}
   const n=N[k];if(!n)return;
+  if(((S.ways||{}).sit||0)>sat)STL.sitNext=true;
+  visitStep(k,n);
   /* remember where a small world was entered from, but never a way-back page itself, or its "go on" would lead to itself */
   if(n.hid&&!(N[S.node]||{}).hid){let back=false;try{back=choicesFor(view(S.node)).some(x=>x[1]=='@from')}catch(e){}if(!back)S.from=S.node}
   S.been=S.been||[];if(!S.been.includes(k))S.been.push(k);
-  if(!QUIET.includes(S.node)){S.cc=(S.cc||0)+1;
+  if(!QUIET.includes(S.node)&&!VNODE(S.node)&&!S.jr){S.cc=(S.cc||0)+1;
     const since=S.cc-(S.lp||0);
-    if((S.pauses||0)<3&&!QUIET.includes(k)&&((k=='yard'&&S.skilled&&since>=4)||since>=11)){S.lp=S.cc;S.skilled=0;S.pauses=(S.pauses||0)+1;S.resume=k;S.node='pause';render();return}}
+    if((S.pauses||0)<3&&!QUIET.includes(k)&&!VNODE(k)&&((k=='yard'&&S.skilled&&since>=4)||since>=11)){S.lp=S.cc;S.skilled=0;S.pauses=(S.pauses||0)+1;S.resume=k;S.node='pause';render();return}}
   if(PK.includes(k)&&!S.done.includes(k))S.done.push(k);
   if(n.fx)n.fx(S);
   if(SKILLED.includes(k))S.skilled=1;
   S.node=k;render();
 }
-const view=k=>{const n=N[k];return{...n,k}};
+const view=k=>{const n=N[k],v={...n,k};if(v.art=='@here')v.art=(S&&((S.vis&&S.vis.art)||(S.jr&&S.jr.art)||S.hereArt))||'yard';return v};
 let lastArtR='';
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
 const still=()=>RM.matches;
 /* ---------- the picture: a crossfade with a slight zoom between places, a deep zoom into a small world and a pull back out ---------- */
 function paintScene(n,hs,first){
   const sc=el('scene'),pa=lastArtR;lastArtR=n.art;
-  const zin=MIC.has(n.art)&&!MIC.has(pa),zout=!!pa&&MIC.has(pa)&&!MIC.has(n.art);
+  const jin=!!(S.jr&&S.jr.fresh),jout=!!(S.vis&&S.vis.ret&&S.node=='parting');if(jin)S.jr.fresh=0;if(jout)S.vis.ret=0;
+  const iris=MIC.has(n.art)&&!MIC.has(pa),zin=iris||jin,zout=jout||!!pa&&MIC.has(pa)&&!MIC.has(n.art)&&!jin;
   const zo=S.zo||[800,450],org=`${f(zo[0]/W*100)}% ${f(zo[1]/H*100)}%`;
   DL=dreamOf(n,S);
   const art=ART[n.art](S,n),live=LIVE[n.art]?LIVE[n.art](S,n):'';let ai='';try{ai=air(n.art,art+live,S,n)}catch(e){console.warn('air',e)}
@@ -1370,7 +1576,8 @@ function paintScene(n,hs,first){
   /* phones: past a cap, extra twinkles, glints and drifting specks stay still (they keep their place and light) */
   /* and one shared budget for all the small moving specks, so the layered scenes stay smooth on a phone */
   const cnt={},cap=innerWidth<500?130:220,SPK=/class="(tw|shim|mote|mdr|mrise|ffly|spark|emb|etw|dbio|snow|leaf|mpulse|aflk|steam|bokeh|flick)"/g;
-  let body=(DDEFS+art+dl+live+ai).replace(/class="(tw|shim|mote|mdr)"/g,(m,c)=>(cnt[c]=(cnt[c]||0)+1)>(c=='mdr'?90:64)?'':m);
+  let vf='';try{vf=visLayer(n)}catch(e){console.warn('visitor',e)}
+  let body=(DDEFS+art+dl+live+vf+ai).replace(/class="(tw|shim|mote|mdr)"/g,(m,c)=>(cnt[c]=(cnt[c]||0)+1)>(c=='mdr'?90:64)?'':m);
   const nsp=(body.match(SPK)||[]).length;
   if(nsp>cap){let i=0,kept=0;body=body.replace(SPK,m=>{i++;if(kept<cap*i/nsp){kept++;return m}return''})}
   /* flowing dashes repaint every frame: keep at most a dozen moving on a phone, spread through the picture */
@@ -1379,7 +1586,8 @@ function paintScene(n,hs,first){
   sc.querySelectorAll('.out').forEach(x=>x.remove());
   const old=sc.querySelector('.kb'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
   const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';
-  const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${zin&&!still()?IRIS:''}</g>${hotsSvg(hs,first)}</svg>`;
+  const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${iris&&!still()?IRIS:''}</g>${hotsSvg(hs,first)}${visHit(n)}</svg>`;
+  if((jin||jout)&&!still()){const fl=document.createElement('div');fl.className='jfl';fl.setAttribute('aria-hidden','true');fl.style.setProperty('--jx',org.split(' ')[0]);fl.style.setProperty('--jy',org.split(' ')[1]);sc.appendChild(fl);setTimeout(()=>fl.remove(),3000)}
   if(calm){sc.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div><div class="lsh" aria-hidden="true"></div>`;return}
   if(!sc.querySelector('.lsh'))sc.insertAdjacentHTML('beforeend','<div class="lsh" aria-hidden="true"></div>');
   const cam=old.querySelector('.cam');
@@ -1426,6 +1634,7 @@ function typeFinish(skipped){
   for(const u of j.U){if(u.k=='c'||u.k=='note'||u.k=='blk')u.el.classList.add('on');else if(u.k=='strike')u.el.classList.add('x')}
   j.el.classList.remove('writing');j.el.removeAttribute('aria-busy');
   if(j.nib){const n=j.nib;n.classList.remove('on');setTimeout(()=>n.remove(),700)}
+  if(j.spk)el('scene').classList.remove('spk');
   if(j.done)j.done(!!skipped);
 }
 /* split a page into strokes: letters (with their own lean, lift and weight), gaps, stops, struck words, notes, blocks */
@@ -1434,20 +1643,20 @@ function inkSplit(e){
   e.querySelectorAll(':scope > p').forEach((p,pi)=>{
     if(pi)U.push({k:'para'});
     if(p.classList.contains('ess')){U.push({k:'blk',el:p});return}
-    const ph=rnd()*6.3;let idx=0;
+    const ph=rnd()*6.3,say=p.classList.contains('say');let idx=0,first=say;
     const split=t=>{
-      const par=t.parentNode,pace=par.closest('.hx-fast')?'fast':par.closest('.hx-slow')?'slow':'',drift=!!par.closest('.hx-drift'),fr=document.createDocumentFragment();
+      const par=t.parentNode,pace=say?'say':par.closest('.hx-fast')?'fast':par.closest('.hx-slow')?'slow':'',drift=!!par.closest('.hx-drift'),fr=document.createDocumentFragment();
       for(const w of t.nodeValue.split(/(\s+)/)){if(!w)continue;
         if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));U.push({k:'gap'});continue}
         const ws=document.createElement('span');ws.className='w';const chars=[...w];
         chars.forEach((c,ci)=>{const g=document.createElement('span');g.className='c';g.textContent=c;idx++;
-          const amp=pace=='fast'?1.9:pace=='slow'?.6:1,y=(Math.sin(idx*.37+ph)*.035+(rnd()-.5)*.03)*amp,r=((rnd()-.5)*2.6+(pace=='fast'?-3:0))*amp;
-          let st=`--y:${y.toFixed(3)}em;--r:${r.toFixed(2)}deg;font-weight:${Math.round((pace=='slow'?610:pace=='fast'?410:470)+(rnd()-.5)*90)}`;
-          if(pace)st+=`;--d:${pace=='fast'?.12:.42}s`;
+          const amp=pace=='fast'?1.9:pace=='slow'?.6:pace=='say'?.5:1,y=(Math.sin(idx*.37+ph)*.035+(rnd()-.5)*.03)*amp,r=pace=='say'?0:((rnd()-.5)*2.6+(pace=='fast'?-3:0))*amp;
+          let st=`--y:${y.toFixed(3)}em;--r:${r.toFixed(2)}deg`+(pace=='say'?'':`;font-weight:${Math.round((pace=='slow'?610:pace=='fast'?410:470)+(rnd()-.5)*90)}`);
+          if(pace&&pace!='say')st+=`;--d:${pace=='fast'?.12:.42}s`;
           if(drift)st+=`;--dx:${((rnd()-.5)*7).toFixed(1)}px;--dy:${((rnd()-.5)*6).toFixed(1)}px;--dr:${((rnd()-.5)*14).toFixed(0)}deg;--dd:${(7+rnd()*6).toFixed(1)}s;--dl:${(-rnd()*6).toFixed(1)}s`;
           g.style.cssText=st;
-          if(ci==chars.length-1&&/[a-z]/i.test(c)&&rnd()<.13)g.classList.add('bl');
-          ws.appendChild(g);U.push({k:'c',el:g,c,pace,w:ci?0:chars.length})});
+          if(!say&&ci==chars.length-1&&/[a-z]/i.test(c)&&rnd()<.13)g.classList.add('bl');
+          ws.appendChild(g);U.push({k:'c',el:g,c,pace,w:ci?0:chars.length,first});first=false});
         fr.appendChild(ws)}
       par.replaceChild(fr,t)};
     const walk=node=>{for(const ch of [...node.childNodes]){
@@ -1481,9 +1690,10 @@ function typeOut(e,done){
     let lastC=null;
     while(i<U.length){
       const u=U[i];
-      if(u.k=='c'){const cost=u.pace=='fast'?.45:u.pace=='slow'?2.1:1;if(budget<cost)break;budget-=cost;
+      if(u.k=='c'){const cost=u.pace=='fast'?.45:u.pace=='slow'?2.1:u.pace=='say'?1.7:1;if(budget<cost)break;budget-=cost;
         u.el.classList.add('on');lastC=u.el;i++;
-        if(u.w&&now-lastScr>130){lastScr=now;try{window.HS&&HS.scratch&&HS.scratch(u.w,u.pace=='slow'?1.3:u.pace=='fast'?.7:1)}catch(_){}}
+        if(u.first){try{window.HS&&HS.voice&&HS.voice()}catch(_){}}
+        if(u.w&&u.pace!='say'&&now-lastScr>130){lastScr=now;try{window.HS&&HS.scratch&&HS.scratch(u.w,u.pace=='slow'?1.3:u.pace=='fast'?.7:1)}catch(_){}}
         const nx=U[i],end=!nx||nx.k!='c';
         if(end&&'.!?'.includes(u.c)){hold=now+(u.pace=='fast'?160:360);budget=0;break}
         if(end&&',;:'.includes(u.c)){hold=now+(u.pace=='fast'?60:140);budget=0;break}
@@ -1496,19 +1706,201 @@ function typeOut(e,done){
       if(u.k=='note'){u.el.classList.add('on');hold=now+320;budget=0;break}
       if(u.k=='blk'){u.el.classList.add('on');hold=now+(u.el.tagName=='P'?700:200);budget=0;break}
     }
-    if(lastC)moveNib(job,lastC);
+    if(lastC){const sp=lastC.parentNode.closest('.say');if(sp){if(job.nib)job.nib.classList.remove('on')}else moveNib(job,lastC);
+      if(!!sp!==!!job.spk){job.spk=!!sp;el('scene').classList.toggle('spk',job.spk)}}
     if(i<U.length)TY.raf=requestAnimationFrame(step);else typeFinish();
   };
   TY.raf=requestAnimationFrame(step);
 }
+/* ================= stillness and visitors =================
+ Stillness is real time spent on a finished page without touching anything (the page must be done writing, the tab must
+ be showing), or time after choosing to sit (the sit mark on the picture, or any choice that counts as sitting: way('sit')).
+ It is kept per place (art) and across the game in S.stl. On a page, the first stillness moment comes after ST_FIRST seconds
+ (ST_SIT_FIRST once you sit), then one every ST_GAP (ST_SIT_GAP sitting), at most ST_MAX a page. Each moment brings the next
+ thing in order: the small life of the place notices you (story hooks first, secrets.js, then a quiet line of the engine's
+ own, once a place), and then, once a place's stillness is deep enough, one visitor (HS.visitor) comes and stays. */
+const ST_FIRST=18,ST_GAP=40,ST_SIT_FIRST=6,ST_SIT_GAP=26,ST_MAX=3,ST_SIT=20;
+const STL={idle:0,next:ST_FIRST,m:0,page:'',sitting:false,sitNext:false};
+const stl=()=>{const t=S.stl=S.stl||{};t.p=t.p||{};t.t=t.t||0;t.sm=t.sm||[];t.gl=t.gl||[];t.sits=t.sits||0;return t};
+/* how still you have been, for a place: seconds there across the game, plus a quarter of all your stillness anywhere */
+const stillOf=(s,a)=>{const t=(s&&s.stl)||{};return Math.round(((t.p||{})[a]||0)+(t.t||0)/4)};
+const VNODE=k=>{const x=N[k];return !!x&&(!!x.speaker||k=='parting')};
+function canSit(n){
+  if(!n||!S||S.jr||VNODE(S.node))return false;
+  if(n.sit===false)return false;if(n.sit===true)return true;
+  if(n.hid||['start','wait','pause','chapter'].includes(S.node))return false;
+  let sp='';try{sp=HS.spaceOf(n.art)}catch(e){}
+  return !!sp&&sp!='micro'&&!MIC.has(n.art);
+}
+/* the quiet lines the engine writes when nothing else has (first person, the journal hand), by kind of place */
+const LIFE={
+  out:["An ant climbs my boot, crosses the laces and goes down the other side. I am a hill now, apparently.",
+    "The grass by my hand starts up its small sounds again. They had stopped for me. Now they don't bother.",
+    "A beetle walks the length of a stem, stops at the top, and opens its back into wings.",
+    "A spider has started a thread from my knee to the nearest stalk. I try not to need my knee."],
+  night:["Something small moves in the grass and stops. Moves. Stops. It is checking whether I am a stone. I am doing my best.",
+    "A moth lands on the back of my hand, soft as ash, and stays.",
+    "Close by, a cricket I had not heard starts up again, as if I had been let in on something."],
+  room:["A spider lets herself down from the beam on one thread and hangs at the height of my eyes, considering.",
+    "In the quiet the house starts its own small talk: a tick in the wall, a mouse somewhere, a board settling.",
+    "A fly walks a slow circle on the table, washing its face. Neither of us is in a hurry."],
+  barn:["A mouse comes out from under the manger, looks at me, and decides I am furniture.",
+    "Over my head the swallows start coming and going again, in and out of the dark."],
+  cellar:["Somewhere two jars away a cricket starts up, and the dark gets a little bigger and a little kinder."]
+};
+const SITL=["I sit down where I am, and stay.","I sit. Nothing needs me for a while.","I stay where I am and let my breath slow down."];
+function lifeLine(n){
+  let sp='out';try{sp=HS.spaceOf(n.art)||'out'}catch(e){}
+  const night=lum(CUR.sky[2])<.2,key=sp=='out'?(night?'night':'out'):LIFE[sp]?sp:'room',L=LIFE[key],t=stl();
+  for(let i=0;i<L.length;i++){const j=(i+(t.sits|0)+t.sm.length)%L.length,id=key+j;if(!t.gl.includes(id)){t.gl.push(id);return L[j]}}
+  return null;
+}
+/* the svg group of the picture now showing, to draw into without repainting */
+const curG=()=>el('scene').querySelector('.kb:not(.out) .cam > svg:not(.out) > g[aria-hidden]');
+/* write lines into the margin page under the journal (like a touched thing), with an optional link [label,nodeId] */
+function note(t,btn){
+  t=[].concat(t||[]);S.disc=t.map(fmt).join('')+(btn&&N[btn[1]]?`<button type="button" class="dgo" data-go="${esc(btn[1])}">${esc(btn[0])}</button>`:'');
+  S.discNode=S.node;const d=el('disc');d.innerHTML=S.disc;d.className='disc';
+  typeOut(d,sk=>{if(sk&&(still()||window.__story&&window.__story.instant))d.className='disc fade'});
+}
+function smallLife(n){
+  const t=stl();
+  for(const fn of HOOKS.still){try{if(fn(S,n)){if(!t.sm.includes(n.art))t.sm.push(n.art);return true}}catch(e){console.warn('still',e)}}
+if(t.sm.includes(n.art))return false;t.sm.push(n.art);
+  const L=lifeLine(n);if(!L)return false;
+  note([L]);
+  const g=curG(),r=rng(hash(n.art)+t.sm.length);
+  if(g&&!still())g.insertAdjacentHTML('beforeend',`<g opacity=".7">${LDEF}${ffly(hash(n.art)%997,500,1100,700,860,3)}${motes((r()*999)|0,560,1040,640,860,5)}</g>`);
+  return true;
+}
+const vWhere=(v,n)=>{const w=v.where;if(typeof w=='function')return !!w(S,n);return [].concat(w||[]).some(x=>x==n.art||x==n.k)};
+function pickVisitor(n){
+  const sc=stillOf(S,n.art),met=S.met||{},seen=S.vseen||{};
+  const L=VIS.filter(v=>{try{return vWhere(v,n)&&(v.again||!met[v.id])&&(seen[v.id]||0)<(v.tries||3)&&sc>=(v.stillness!=null?v.stillness:45)&&(!v.when||v.when(S,n))}catch(e){console.warn('visitor',v.id,e);return false}});
+  if(!L.length)return null;
+  let tot=L.reduce((a,v)=>a+Math.max(0,v.weight!=null?v.weight:1),0),x=Math.random()*tot;
+  for(const v of L){x-=Math.max(0,v.weight!=null?v.weight:1);if(x<=0)return v}return L[L.length-1];
+}
+const atOf=(v,n)=>{let a=v&&v.at;if(typeof a=='function')a=a(S,n);else if(a&&!Array.isArray(a)&&a.x==null)a=a[n.art]||a[n.k]||a.default;
+  a=a||[1150,770,1];return Array.isArray(a)?{x:a[0],y:a[1],s:a[2]||1,flip:!!a[3],pose:a[4]}:{s:1,...a}};
+/* one visitor drawn into the picture: phase 'arrive' (with its arrival), 'here' (breathing, idle) or 'leave' */
+function figMarkup(v,at,phase,n){
+  const a=typeof at=='object'&&!Array.isArray(at)?at:atOf({at},n),ink=okc(v.ink||'#dcecff'),gl=v.glow||[0,-40,70];
+  let fig='';try{fig=v.figure(S,{pose:a.pose,phase,art:n.art,k:n.k})||''}catch(e){console.warn('visitor figure',v.id,e)}
+  const gd=`<defs><radialGradient id="vg${ink.slice(1)}"><stop offset="0" stop-color="${ink}" stop-opacity=".55"/><stop offset=".4" stop-color="${ink}" stop-opacity=".16"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/></radialGradient></defs>`;
+  const glow=`<circle class="vsp" cx="${gl[0]}" cy="${gl[1]}" r="${gl[2]}" fill="url(#vg${ink.slice(1)})"/>`;
+  const style=phase=='leave'?(v.leave||v.arrive||'mist'):(v.arrive||'mist');
+  let inner=glow+fig,pre='';
+  if(phase!='here'&&typeof style=='function'){try{return `<g class="vis" data-v="${esc(v.id)}">${style(phase,`<g transform="translate(${f(a.x)} ${f(a.y)}) scale(${f(a.flip?-a.s:a.s)} ${f(a.s)})">${gd}${inner}</g>`,a,S)}</g>`}catch(e){console.warn(e)}}
+  if(phase!='here'){
+    if(style=='mist')pre=`<ellipse class="vmist" cx="${gl[0]}" cy="-8" rx="${f(gl[2]*1.7)}" ry="${f(gl[2]*.5)}" fill="url(#vg${ink.slice(1)})"/>`;
+    if(style=='glow')pre=`<circle class="vglo" cx="${gl[0]}" cy="${gl[1]}" r="${f(gl[2]*1.3)}" fill="url(#vg${ink.slice(1)})"/>`;
+    if(style=='water')pre=[0,.8,1.6].map(d=>`<ellipse class="vrip" cx="0" cy="0" rx="${f(gl[2])}" ry="${f(gl[2]*.18)}" fill="none" stroke="${ink}" stroke-width="2" style="animation-delay:${d}s"/>`).join('');
+    if(style=='fly'){let fl='';try{fl=v.figure(S,{pose:'fly',phase,art:n.art,k:n.k})||''}catch(e){}inner=`<g class="vland">${inner}</g><g class="vflyb">${fl}</g>`}
+  }
+  const wc=phase=='here'?'':` class="${phase=='leave'?'vl vl-':'va va-'}${style}"`;
+  return `<g class="vis" data-v="${esc(v.id)}" transform="translate(${f(a.x)} ${f(a.y)}) scale(${f(a.flip?-a.s:a.s)} ${f(a.s)})">${gd}${pre}<g${wc}>${inner}</g></g>`;
+}
+/* the visitor in this picture, if any: where you sat (S.vis.art), or wherever a node asks with n.figure:[x,y,s,flip,pose] */
+function visLayer(n){
+  const v=S.vis&&VISM[S.vis.id];if(!v)return '';
+  if(n.figure)return figMarkup(v,atOf({at:n.figure},n),'here',n);
+  if(S.jr||n.art!==S.vis.art)return '';
+  return figMarkup(v,atOf(v,n),S.vis.ph=='leave'?'leave':'here',n);
+}
+/* tapping the visitor in the picture is the same as the invitation in the margin */
+function visHit(n){
+  const v=S.vis&&VISM[S.vis.id];if(!v||!v.talk||!N[v.talk]||S.jr||VNODE(S.node)||n.art!==S.vis.art||S.vis.ph=='leave')return '';
+  const a=atOf(v,n),gl=v.glow||[0,-40,70];
+  return `<g class="hs vhs" tabindex="0" role="button" aria-label="${esc(v.invite||'Stay with them')}"><ellipse class="hit" cx="${f(a.x+gl[0]*a.s)}" cy="${f(a.y+gl[1]*a.s)}" rx="${f(Math.max(80,gl[2]*a.s))}" ry="${f(Math.max(80,gl[2]*a.s*1.1))}"/></g>`;
+}
+function arrive(v,n){
+  S.vis={id:v.id,art:n.art,node:S.node,ph:'arrive'};S.hereArt=n.art;S.vseen=S.vseen||{};S.vseen[v.id]=(S.vseen[v.id]||0)+1;
+  const g=curG();if(g){g.insertAdjacentHTML('beforeend',figMarkup(v,atOf(v,n),'arrive',n));const h=visHit(n);if(h)g.ownerSVGElement.insertAdjacentHTML('beforeend',h)}
+  S.vis.ph='here';
+  try{if(v.sound)HS.sfx(v.sound);setTimeout(()=>{try{HS.voice(.01)}catch(e){}},1600)}catch(e){}
+  let t=v.notice;try{t=typeof t=='function'?t(S,n):t}catch(e){t=null}
+  note(t||"Someone has come, and is staying a while.",v.talk?[v.invite||'Stay with them',v.talk]:null);
+  try{if(v.onArrive)v.onArrive(S,n)}catch(e){console.warn(e)}
+}
+function moment(n){
+  if(!n||S.vis)return false;
+  if(smallLife(n))return 'small';
+  const v=pickVisitor(n);if(v){arrive(v,n);return v.id}
+  return false;
+}
+function stillTick(dt=1){
+  if(!S||!window.__story||!window.__story.ready||document.hidden)return;
+  if(TY.job){STL.idle=0;return}
+  const n=view(S.node);STL.idle+=dt;
+  if(!canSit(n)||(STL.idle<4&&!STL.sitting))return;
+  const t=stl(),k=STL.sitting?2:1;t.p[n.art]=(t.p[n.art]||0)+dt*k;t.t+=dt*k;
+  if(STL.m<ST_MAX&&STL.idle>=STL.next){STL.m++;STL.idle=0;STL.next=STL.sitting?ST_SIT_GAP:ST_GAP;moment(n)}
+}
+/* sitting: the mark low on the picture. It counts as the 'sit' way, so the land notices the habit */
+const SITB=document.createElement('button');SITB.type='button';SITB.className='sitb';SITB.setAttribute('aria-pressed','false');
+SITB.innerHTML='<i aria-hidden="true"></i><span>sit a while</span>';
+const SITV=document.createElement('div');SITV.className='sitv';SITV.setAttribute('aria-hidden','true');
+function sitUI(show){
+  const ok=!!S&&canSit(view(S.node));if(show!=null)SITB.classList.toggle('on',!!show&&ok);else if(!ok)SITB.classList.remove('on');
+  SITB.setAttribute('aria-pressed',STL.sitting?'true':'false');SITB.lastChild.textContent=STL.sitting?'sitting':'sit a while';
+  el('scene').classList.toggle('sitting',STL.sitting&&ok);
+}
+function sit(on=!STL.sitting){
+  const n=view(S.node);if(on&&!canSit(n))return false;
+  if(!on){STL.sitting=false;STL.next=Math.max(STL.next,ST_FIRST);sitUI();return false}
+  STL.sitting=true;STL.idle=0;STL.next=ST_SIT_FIRST;const t=stl();t.p[n.art]=(t.p[n.art]||0)+ST_SIT;t.t+=ST_SIT;t.sits++;
+  S.ways.sit=(S.ways.sit||0)+1;
+  if(!S.vis)note([SITL[(t.sits-1)%SITL.length]]);
+  try{HS.sfx('breath')}catch(e){}
+  sitUI();return true;
+}
+SITB.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}sit()};
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{STL.idle=0},{passive:true,capture:true}));
+setInterval(()=>{try{stillTick(1)}catch(e){console.warn('stillness',e)}},1000);
+/* a new page: the stillness clock starts again (sitting carries over only onto a page you chose by sitting) */
+function stillPage(n){
+  if(STL.page===S.node)return;STL.page=S.node;STL.idle=0;STL.m=0;
+  STL.sitting=STL.sitNext&&canSit(n);STL.sitNext=false;STL.next=STL.sitting?ST_SIT_FIRST:ST_FIRST;
+  if(STL.sitting){const t=stl();t.p[n.art]=(t.p[n.art]||0)+ST_SIT;t.t+=ST_SIT;t.sits++}
+}
+/* ---------- going with a visitor, and coming back ---------- */
+/* n.journey={guide,into,label?} adds the choice; the fx remembers where you sat and dives into the visitor */
+const journeyFx=j=>s=>{
+  const n0=view(s.node),base=s.vis&&s.vis.id==j.guide?s.vis:{id:j.guide,art:n0.art,node:s.node};
+  const v=VISM[j.guide],a=v?atOf(v,{art:base.art,k:base.node}):{x:800,y:600,s:1},gl=(v&&v.glow)||[0,-40,70];
+  s.vis=Object.assign(base,{ph:'here'});s.hereArt=base.art;
+  s.jr={guide:j.guide,art:base.art,node:base.node,step:0,fresh:1,zo:[f(a.x+gl[0]*a.s*(a.flip?-1:1)),f(a.y+gl[1]*a.s)]};s.zo=s.jr.zo;
+  try{HS.sfx('whoosh');HS.voice(.012)}catch(e){}
+};
+/* '@part' as a choice target: the visitor leaves; you are back where you sat, and the page offers what that place offered */
+function partBegin(){
+  if(S.jr){S.vis=S.vis||{id:S.jr.guide,art:S.jr.art,node:S.jr.node};S.vis.ret=1;S.zo=S.jr.zo;S.jr=null;S.dl={l:1,n:1};try{HS.sfx('chime')}catch(e){}}
+  if(S.vis){S.vis.ph='leave';S.met=S.met||{};if(!S.met[S.vis.id])S.met[S.vis.id]=1}
+}
+/* every move: a visit lasts while you stay with them (their speaker pages, the journey, the parting) */
+function visitStep(k,n){
+  if(k=='parting'||!S.vis)return;
+  if(S.jr){S.jr.step++;return}
+  if(n.speaker&&n.speaker==S.vis.id){if(!S.vis.talked){S.vis.talked=1;S.met=S.met||{};S.met[S.vis.id]=(S.met[S.vis.id]||0)+1}return}
+  S.vis=null;
+}
+N.parting={art:'@here',
+  t:s=>{const v=s.vis&&VISM[s.vis.id];let t=v&&v.parting;try{t=typeof t=='function'?t(s):t}catch(e){t=null}
+    return t&&[].concat(t).length?[].concat(t):["When I look up again there is only the place, and me in it."]},
+  c:s=>{const k=s.vis&&s.vis.node;if(!k||!N[k]||k=='parting')return [back()];let c=[];try{c=choicesFor(view(k))}catch(e){}return c.length?c.slice(0,3):[back()]}};
+QUIET.push('parting');
 function render(){
   if(window.__story&&window.__story.quiet)return;
-  const n=view(S.node);
+  const n=view(S.node);SPK=n.speaker||'';
+  stillPage(n);
   const hs=hotsFor(n);S.seenArt=S.seenArt||[];const first=hs.length&&!S.seenArt.includes(n.art);if(first)S.seenArt.push(n.art);
   typeFinish();
   paintScene(n,hs,first);
-  el('scene').onclick=e=>{const g=e.target.closest('.hs');if(g){touch(g);ripple(e.clientX,e.clientY)}};
-  el('scene').onkeydown=e=>{const g=e.target.closest&&e.target.closest('.hs');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();touch(g);const b=(g.querySelector('.hg')||g).getBoundingClientRect();ripple(b.left+b.width/2,b.top+b.height/2)}};
+  {const sc=el('scene');sc.appendChild(SITV);sc.appendChild(SITB);SITB.classList.remove('on');sitUI()}
+  const visGo=()=>{const v=S.vis&&VISM[S.vis.id];if(v&&v.talk&&N[v.talk])go(v.talk)};
+  el('scene').onclick=e=>{if(e.target.closest('.vhs')){ripple(e.clientX,e.clientY);try{HS.gesture()}catch(_){}visGo();return}const g=e.target.closest('.hs');if(g){touch(g);ripple(e.clientX,e.clientY)}};
+  el('scene').onkeydown=e=>{if(e.target.closest&&e.target.closest('.vhs')&&(e.key=='Enter'||e.key==' ')){e.preventDefault();visGo();return}const g=e.target.closest&&e.target.closest('.hs');if(g&&(e.key=='Enter'||e.key==' ')){e.preventDefault();touch(g);const b=(g.querySelector('.hg')||g).getBoundingClientRect();ripple(b.left+b.width/2,b.top+b.height/2)}};
   if(S.discNode!==S.node){S.disc='';S.discNode=S.node}
   el('disc').innerHTML=S.disc||'';
   const t=typeof n.t=='function'?n.t(S):n.t;
@@ -1521,10 +1913,10 @@ function render(){
   ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(TY.job){typeFinish(true);TY.skipAt=performance.now();return}if(performance.now()-TY.skipAt<420)return;
     try{window.HS&&HS.gesture()}catch(_){}if(b.dataset.b){render();return}const x=c[+b.dataset.i];go(x[1],x[2])};
   ch.className='choices';
-  if(again){el('text').className='text'}
+  if(again){el('text').className='text';sitUI(true)}
   else{
     ch.classList.add('wait');el('text').className='text';
-    typeOut(el('text'),skipped=>{ch.classList.remove('wait');
+    typeOut(el('text'),skipped=>{ch.classList.remove('wait');sitUI(true);
       if(skipped){if(still()||window.__story&&window.__story.instant){el('text').classList.add('fade')}}
       else{ch.classList.add('cin');try{const r=ch.getBoundingClientRect();if(r.bottom>innerHeight)ch.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}}});
   }
@@ -1541,8 +1933,11 @@ function ripple(x,y){
 /* ---------- the picture is touchable ---------- */
 /* a journal line: a hidden plain copy for screen readers, the written copy (with its markup) for the eye */
 const hwp=(x,cls)=>`<p${cls?` class="${cls}"`:''}><span class="sr">${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`;
-const fmt=x=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:hwp(x.v,'voice');
-function hotsFor(n){return (HOT[n.art]||[]).filter(h=>{h.k=n.art+'.'+h.id;return !h.when||h.when(S,n)})}
+/* {say:"..."}: someone else speaking (the node's speaker, or {say,who}). Not ink: the words write themselves in light */
+let SPK='';
+const sayp=(x,who)=>{const v=VISM[who]||{},ink=okc(v.ink||'#dcecff');return `<p class="say" style="--say:${ink}"><span class="sr">${esc(v.name?v.name+': ':'A voice: ')}${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`};
+const fmt=x=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x):x.say!=null?sayp(x.say,x.who||SPK):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:hwp(x.v,'voice');
+function hotsFor(n){if(n.speaker||S.node=='parting')return [];return (HOT[n.art]||[]).filter(h=>{h.k=n.art+'.'+h.id;return !h.when||h.when(S,n)})}
 function hotsSvg(hs,first){
   if(!hs.length)return'';
   return `<defs><radialGradient id="hg"><stop offset="0" stop-color="#ffe7bd" stop-opacity=".55"/><stop offset=".45" stop-color="#f0b458" stop-opacity=".22"/><stop offset="1" stop-color="#f0b458" stop-opacity="0"/></radialGradient></defs><g class="hots${first?' first':''}">`+hs.map((h,i)=>{const [x,y,rx,ry]=h.at,hx=Math.max(rx,80),hy=Math.max(ry,80),got=S.found[h.k];
@@ -1562,7 +1957,8 @@ function touch(g){
   const d=el('disc');d.innerHTML=S.disc;d.className='disc';typeOut(d,sk=>{if(sk&&(still()||window.__story&&window.__story.instant)){d.className='disc fade'}});
   g.classList.remove('tap');void g.getBBox();g.classList.add('tap','got');
 }
-function choicesFor(n){let c=typeof n.c=='function'?n.c(S):n.c;const x=HOOKS.choices[n.k];if(x)c=c.concat(...x.map(fn=>{try{return fn(S,c)||[]}catch(e){console.warn(e);return[]}}));return c}
+function choicesFor(n){let c=(typeof n.c=='function'?n.c(S):n.c)||[];
+  if(n.journey&&N[n.journey.into]){const g=VISM[n.journey.guide]||{};c=c.concat([[n.journey.label||g.go||'Go with them',n.journey.into,journeyFx(n.journey)]])}const x=HOOKS.choices[n.k];if(x)c=c.concat(...x.map(fn=>{try{return fn(S,c)||[]}catch(e){console.warn(e);return[]}}));return c}
 el('disc').onclick=e=>{const b=e.target.closest('.dgo');if(b)go(b.dataset.go)};
 document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
   if(TY.job){if(['Shift','Tab','CapsLock','Control','Alt','Meta'].includes(e.key))return;if(/^[0-9]$/.test(e.key)||e.key==' '||e.key=='Enter')e.preventDefault();typeFinish(true);TY.keyAt=performance.now();return}
@@ -1574,7 +1970,10 @@ el('restart').onclick=()=>{reset();render()};
 function sndLabel(){const b=el('snd');if(!b||!window.HS)return;const off=HS.muted;b.textContent=off?'Sound off':'Sound on';b.setAttribute('aria-pressed',off?'true':'false')}
 el('snd').onclick=()=>{try{HS.toggle()}catch(e){}render()};
 HS.plain=plain;HS.mark=MARK;
-window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,typeFinish,plain,MARK,get dream(){return DL},get typing(){return !!TY.job},get S(){return S},set S(v){S=v},reset};
+Object.defineProperty(HS,'sitting',{get:()=>STL.sitting,configurable:true});
+Object.assign(HS,{stillOf,note,sit,canSit:()=>!!S&&canSit(view(S.node)),met:(s,id)=>((s||S).met||{})[id]||0,journey:journeyFx});
+window.__story={N,ART,HOT,HOOKS,CHAPTERS,PLACES,QUIET,hotsFor,touch,choicesFor,view,go,render,typeFinish,plain,MARK,get dream(){return DL},get typing(){return !!TY.job},get S(){return S},set S(v){S=v},reset,VIS,VISM,
+  still:{tick:stillTick,wait(sec=1){for(let i=0;i<sec;i++)stillTick(1)},moment:()=>moment(view(S.node)),sit,get STL(){return STL},score:a=>stillOf(S,a||view(S.node).art)}};
 function start(d){S=d&&d.node&&N[d.node]?d:null;if(!S)reset();else{for(const[k,v]of Object.entries({found:{},marks:[],seenArt:[],been:[]}))if(!S[k])S[k]=v}render()}
 HS_READY.then(()=>{
   PK=PLACES.map(x=>x[1]);window.__story.ready=true;

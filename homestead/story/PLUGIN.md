@@ -27,6 +27,7 @@ Adding a file takes one line. Files run in order once the engine kit exists, and
 | `garden.js` | soil, seeds, compost, fruit, cellar | `garden_` |
 | `arc.js` | chapters, days, seasons, how it chains | `arc_` |
 | `deep.js` | small-world journeys added later: inside an egg, the grain of a log, a jar of settling earth | `deep_` |
+| `visitors.js` | who comes when you sit a while: the visitor cast, their talk, journeys with them | `vis_` |
 | `secrets.js` | the hidden layer: pressed pages, stillness, the breathing night, inside the ink, inside the stag's breath, the little door, the cairn of your own | `sec_` |
 
 Prefix every new node id, art key, bed key, sfx name and top-level state field (`s.hearth_bread`, not `s.bread`). Wrap the whole file in `(()=>{ ... })();` so your helpers never collide with another file (a duplicate top-level `const` breaks the whole page). Do not edit `ch1.js`, `micro.js` or another builder's file. Reach into them only through hooks.
@@ -163,7 +164,7 @@ Nothing in this layer is announced; the hotspots are invisible until touched. Ke
 | secret | how it is found |
 |---|---|
 | The pressed pages (6) | gate: the far gatepost, low, while standing a while (`gatewait`) or after stillness at the gate; pond: in the cattails, once the frogs have started again; spring orchard: a crack in the middle tree; summer river: a flat stone on the far bank; fall: a gold leaf in the grass between house and barn; winter window seat: a corner of the cushion. Each page tells where the next is. With 3 or more, `arc_wrote` offers "Take out the loose pages": you write them. |
-| Stillness answers | touch nothing for about 20 s on the gate, pond, yard (late), fire (lit), barn, range or north field (stag), window seat, orchard, river: one margin note writes itself, once per place (`s.sec_still`). |
+| Stillness answers | (via the engine's stillness moments, `hooks.still`) touch nothing for about 18 s on the gate, pond, yard (late), fire (lit), barn, range or north field (stag), window seat, orchard, river: one margin note writes itself, once per place (`s.sec_still`). |
 | The night everything breathes | first night's yard, late: stillness, or having sat twice; opens `sec_nb0`. |
 | Inside the stag's breath | touch the breath above the stag (pond, range, north field). Become verb by season: stay, soften, release. |
 | Inside the ink | on any found page, the blot of ink. |
@@ -172,6 +173,49 @@ Nothing in this layer is announced; the hotspots are invisible until touched. Ke
 | The top stone | `arc_cairn`, if you scratched a cairn: turn the top stone over. |
 | A page in a different hand | second round (`s.arc_round>0`), a stone at the road's edge. |
 | The homestead answers | ch1 yard, visits 2 and 4: one line about how you treated things (asked the goat, stayed with the stag, knocked, walked away from the drill, hurried). |
+
+## Stillness and visitors
+
+### Stillness
+The engine keeps a stillness clock. A second counts when the page has finished writing, the tab is showing, nothing has been touched for 4 s, and the page allows sitting (outdoor, room, barn or cellar arts; not small worlds, `hid` nodes, `start`, `wait`, `pause`, `chapter`, visitor pages; force with `n.sit:true|false`). While sitting it counts double.
+
+- **Sitting**: a faint "sit a while" mark low on the picture (it appears when the page is written; not a choice, so the 3 choice limit holds). Tapping it writes one quiet line, adds 20 at once, counts `way('sit')`, dims the edges of the picture. Any choice whose fx raises `s.ways.sit` (e.g. `["Just stay","x",HS.way('sit')]`) makes the next page a sitting page too.
+- **State**: `s.stl={p:{art:seconds},t:total,sm:[arts whose small life has spoken],gl:[],sits}`. `HS.stillOf(s,art)` = seconds at that art + a quarter of all stillness anywhere. This is the number visitor thresholds compare against.
+- **Moments**: first after 18 s still (6 s sitting), then every 40 s (26 s sitting) of fresh stillness, at most 3 per page. Each moment, in order:
+  1. `hooks.still(s,n)` functions (secrets.js lives here: its once-per-place margin notes). Return true if you wrote something.
+  2. Otherwise, once per place, an engine line about the place's small life (ants, a moth, a spider, a mouse; by kind of space and night).
+  3. Otherwise one visitor, if any is eligible (weighted random). Nothing comes while a visitor is already here.
+- Suggested thresholds: small creatures 25 to 60, larger animals 60 to 120, a person of the land 150 or more and a `when` that needs earlier meetings (`HS.met(s,'vis_hare')`).
+
+### Visitors
+```js
+HS.visitor({            // or register({visitors:[...]})
+  id:'vis_crow', name:'The white crow',        // name: screen readers only
+  where:['fire'],                               // arts or node ids, or (s,n)=>bool
+  when:s=>!!s.lit, stillness:30, weight:1,
+  tries:3, again:false,                         // arrivals allowed before you talk; come back after a talk?
+  at:{fire:[1032,742,1.9,1]},                   // [x,y,scale,flip,pose] per art (or .default, or (s,n)=>[...])
+  arrive:'fly', leave:'fly',                    // 'mist' 'trees' 'walk' 'water' 'glow' 'fly', or (phase,markup,at,s)=>markup
+  ink:'#d8e6ff', glow:[6,-34,62],               // their words' colour; the light on the figure [cx,cy,r] (local units)
+  figure:(s,o)=>HS.art.crow(0,0,1,{pose:o.pose}),// feet at 0,0, facing right; o.pose is 'fly' during a fly arrival
+  sound:'vis_caw',                              // a register({sfx}) name or a built-in (chime, owl, frog, breath)
+  notice:[...lines],                            // the journal noticing them (string, array or (s,n)=>...)
+  invite:'Stay still and let her look', talk:'vis_crow0',  // margin link (and tapping the figure) opens the talk
+  go:'Go with her',                             // default label for a journey choice
+  parting:s=>[...lines], onArrive:(s,n)=>{}
+});
+```
+A visitor arrives into the picture without a repaint, breathes and idles while you stay, and leaves with its leave style. `s.vis={id,art,node,ph}` while it is here; `s.met[id]` counts talks; `s.vseen[id]` arrivals.
+
+**Talk pages** are normal nodes with `art:'@here'` (the place where you sat) and `speaker:'vis_crow'`. Hotspots and the pause counter stay quiet on them. Speech is a text item: `{say:"You stayed."}` (or `{say,who}`). It is not ink: a rounder, lit italic in the visitor's `ink`, written with no pen, while the figure glows. Plain strings stay the journal hand. Choices: 1 to 3 as always. End a visit with a choice to `'@part'`: the engine's `parting` page shows the place where you sat, the visitor leaving, its `parting` lines, and the choices that place offered. Any other choice simply ends the visit.
+
+**Journeys**: on a talk page, `journey:{guide:'vis_crow',into:'vis_crowj0',label?}` adds one choice (count it in the 3). Taking it dives into the visitor with a flash of light; journey pages are any nodes (paint your own art) and the dream level is at least 2 on the first page, 3 after. `figure:[x,y,s,flip,pose]` on any page draws the guide there. Return with `'@part'`: it zooms back out to where you sat, with the visitor leaving.
+
+**Figures** (`HS.art`, each `(x,y,s,o)`, feet at x,y facing right; o: flip, op, col, rim, pose, seed): `crow` (white unless `white:false`; `pose:'fly'`), `hare`, `fox`, `owl`, `heron`, `bee` (centred, draw at s about 3), `trout` (centred), `deer`, `moth` (centred), `toad`, `landFigure` (alias `person`: a nameless soft human shape, light at the edges, going to mist at the feet; `rim`, `col`, `seed`).
+
+Other helpers: `HS.note(lines,[label,nodeId]?)` writes into the margin page, `HS.sit(on?)`, `HS.sitting`, `HS.met(s,id)`. Tests: `__story.still.wait(sec)`, `.moment()`, `.score(art)`, `.STL`.
+
+The full example is `story/visitors.js` (the white crow at the fire circle: arrival, four talk pages, one copied teaching, a two-page journey, parting, a nightfall line).
 
 ## Checking
 `window.__story` exposes `N ART HOT HOOKS CHAPTERS PLACES QUIET view go render choicesFor hotsFor reset S typeFinish typing plain MARK dream`, and `ready` once all files have loaded. Set `__story.instant=true` to skip the writing in tests. Sound: `HS.scratch(letters, level?)` is the pen.

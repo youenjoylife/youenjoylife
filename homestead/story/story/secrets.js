@@ -325,12 +325,12 @@ HS.register({id:'secrets',nodes:N,art:ART,hotspots:HOTS,
 });
 
 /* ================= stillness: when nothing is touched for a while, something comes closer =================
- About 20 seconds after the last touch or key, on a place listed in STILL (once per place), the yard writes one more
- note in the margin. Never while the page is still being written, never while the tab is hidden. */
-const IDLE_MS=20000;let tm=0;
+ The engine keeps the stillness clock (see "Stillness and visitors" in PLUGIN.md). At each stillness moment it asks the
+ still hooks first: on a place listed in STILL (once per place), one more note writes itself in the margin. Never while the
+ page is still being written, never while the tab is hidden (the engine waits for both). */
 function still(){
  const st=window.__story;if(!st||!st.ready)return false;
- if(document.hidden||st.typing){arm();return false}
+ if(document.hidden||st.typing)return false;
  const S=st.S;if(!S||!S.node)return false;const n=st.view(S.node),c=STILL[n.art];
  S.sec_still=S.sec_still||[];
  if(!c||S.sec_still.includes(n.art)||!c.when(S,n))return false;
@@ -339,9 +339,6 @@ function still(){
  const g=document.querySelector('#scene svg:not(.out) .hs[data-h="sec_still"]');if(!g)return false;
  try{st.touch(g)}catch(e){return false}
  return true}
-function arm(){clearTimeout(tm);tm=setTimeout(still,IDLE_MS)}
-['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,arm,{passive:true,capture:true}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});
-arm();
+HS.register({id:'secrets_still',hooks:{still:()=>still()}});
 window.__sec={still,STILL};
 })();

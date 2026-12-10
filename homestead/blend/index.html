@@ -146,6 +146,8 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 .hx-note{float:right;clear:right;max-width:42%;margin:.1em -4px .2em .7em;padding:0 0 0 .5em;font-size:.72em;line-height:1.18;color:var(--pencil);text-indent:0;transform:rotate(-3.5deg);border-left:1px solid color-mix(in srgb,var(--pencil) 40%,transparent)}
 /* letters that come loose and drift, then gather again */
 .inked .hx-drift .c.on{animation:ink var(--d,.22s) ease-out both,dry 2.6s ease-out both,drf var(--dd,9s) ease-in-out var(--dl,0s) infinite alternate}
+.inked p.dried .c.on,.inked p.dried .ess.on,.inked p.dried .c.bl.on::after{animation:none}
+.inked p.dried .hx-drift .c.on{animation:drf var(--dd,9s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes drf{0%{transform:translateY(var(--y,0)) rotate(var(--r,0deg))}100%{transform:translate(var(--dx,0),calc(var(--y,0) + var(--dy,0))) rotate(calc(var(--r,0deg) + var(--dr,0deg)));opacity:.62}}
 /* the pen */
 .nib{position:absolute;left:0;top:0;width:44px;height:44px;margin:-42px 0 0 -2px;pointer-events:none;z-index:3;opacity:0;transition:transform .09s linear,opacity .6s ease;filter:drop-shadow(0 0 6px var(--wetg))}

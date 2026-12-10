@@ -77,7 +77,7 @@ const IC={
  seeds:`${[[-14,0],[0,-8],[12,4],[-4,10],[14,-12]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) rotate(${i*40})"><ellipse rx="6" ry="4" fill="#5a3a20"/><path d="M5 0Q14 -4 18 0Q14 4 5 0Z" fill="#c8a878" opacity=".8"/></g>`).join('')}`,
  scrap:`<g transform="rotate(-8)"><rect x="-24" y="-16" width="48" height="32" fill="#e8dcc4"/><path d="M-16 -6h30M-16 4h22" stroke="#6a5a48" stroke-width="2" opacity=".6"/></g><path d="M18 14L36 -6" stroke="#5a5050" stroke-width="4" stroke-linecap="round"/>`
 };
-const ic=k=>s=>typeof IC[k]=='function'?IC[k](s):IC[k];
+const ic=k=>(_s,st)=>typeof IC[k]=="function"?IC[k](st):IC[k];
 
 /* ---------------- the state of the fire ring: flame, heart (coals), bank (coals under ash) ---------------- */
 const fs=s=>lit(s)?(s.a_fs||'flame'):'out';
@@ -471,7 +471,7 @@ BL.region({
  },
  items:{
   a_stone:{name:'the loose stone',mat:'stone',states:['round','flat'],icon:ic('stone'),
-   look:st=>st=='flat'?"Flat side down now. It sits in my palm like it belongs there.":"Round on one side, flat on the other.",
+   look:(_s,st)=>st=='flat'?"Flat side down now. It sits in my palm like it belongs there.":"Round on one side, flat on the other.",
    turn:{if:s=>st('a_stone')=='round',state:{item:'a_stone',to:'flat'},say:"I turn the stone over in my palm. One face is flat, as if it had sat a hundred years in the same place."}},
   a_bucket:{name:'the rusty bucket',mat:'metal',icon:ic('bucket'),look:s=>BL.S.a_silt?"Empty now, and light, the way it should have been.":"Heavy, for empty. Something packed in the bottom."},
   a_key:{name:'the old key',mat:'metal',icon:ic('key'),look:"An old iron key, still gritty with silt."},
@@ -482,7 +482,7 @@ BL.region({
   a_wood:{name:'the split wood',mat:'wood',icon:ic('wood'),look:"Split wood, dry and grey on the outside, pale inside."},
   a_green:{name:'the green branch',mat:'alive',icon:ic('green'),look:"A green branch. It bends instead of breaking. Wet under the bark."},
   a_matches:{name:'the box of matches',mat:'wood',icon:ic('matches'),look:s=>{const n=BL.S.a_matchN==null?3:BL.S.a_matchN;return n>=3?"A small box of matches, its corners gone soft from pockets. It rattles thin.":n==2?"The box is lighter.":"It barely rattles."}},
-  a_spindle:{name:'the spindle',mat:'wood',states:['raw','glazed'],icon:ic('spindle'),look:st=>st=='glazed'?"The tip is shiny, like it was varnished. My thumbnail slides off it.":"A straight dry stalk, grey and light as bone. My thumbnail dents it."},
+  a_spindle:{name:'the spindle',mat:'wood',states:['raw','glazed'],icon:ic('spindle'),look:(_s,st)=>st=='glazed'?"The tip is shiny, like it was varnished. My thumbnail slides off it.":"A straight dry stalk, grey and light as bone. My thumbnail dents it."},
   a_pine:{name:'the pine stick',mat:'wood',states:['raw','glazed'],icon:ic('pine'),look:"A straight pine stick from the woodpile. Sticky where the bark is broken."},
   a_coal:{name:'the coal',mat:'ash',icon:ic('coal'),look:"A coal on a curl of bark, breathing red. It won't wait long."},
   a_flame:{name:'the burning nest',mat:'fibre',icon:ic('flame'),look:"The bundle, burning in my hands. It wants somewhere to go."},
@@ -495,14 +495,14 @@ BL.region({
   a_water:{name:'a cup of water',mat:'water',icon:ic('water'),look:"Rainwater from the crock. Soft, and a little cold."},
   a_salt:{name:'a pinch of salt',mat:'stone',icon:ic('salt'),look:"Coarse grey salt, a pinch in a twist of paper."},
   a_jar:{name:'the starter jar',mat:'glass',icon:s=>IC.jar(BL.S.a_st||'hooch'),look:s=>stLook[BL.S.a_st||'hooch']},
-  a_dough:{name:'the dough',mat:'seed',states:['young','risen'],icon:ic('dough'),look:st=>st=='risen'?"Risen in the night. Soft and full of breath. It sighs when I touch it.":"Shaped, and pale, and not much bigger than it was."},
-  a_loaf:{name:'the loaf',mat:'seed',states:['good','dense','burnt'],icon:ic('loaf'),look:st=>st=='good'?"Dark gold, split along the top where it rose. I knock on the bottom. Hollow, like a drum.":st=='burnt'?"Black on the outside. Raw in the middle. Still bread, more or less.":"Pale and heavy. Close-crumbed. Honest."},
+  a_dough:{name:'the dough',mat:'seed',states:['young','risen'],icon:ic('dough'),look:(_s,st)=>st=='risen'?"Risen in the night. Soft and full of breath. It sighs when I touch it.":"Shaped, and pale, and not much bigger than it was."},
+  a_loaf:{name:'the loaf',mat:'seed',states:['good','dense','burnt'],icon:ic('loaf'),look:(_s,st)=>st=='good'?"Dark gold, split along the top where it rose. I knock on the bottom. Hollow, like a drum.":st=='burnt'?"Black on the outside. Raw in the middle. Still bread, more or less.":"Pale and heavy. Close-crumbed. Honest."},
   a_apple:{name:'a split of apple',mat:'wood',icon:ic('apple'),look:"Apple, the cut end pale, almost pink. It smells faintly of the orchard."},
   a_pinew:{name:'a split of pine',mat:'wood',icon:ic('pinew'),look:"Pine, yellow, beaded with resin. My fingers come away sticky."},
   a_juniper:{name:'a split of juniper',mat:'wood',icon:ic('juniper'),look:"Juniper, red at the heart. The smell is so strong I can taste it."},
   a_greenr:{name:'a green round',mat:'alive',icon:ic('greenr'),look:"A round of green wood, heavy and cold, its ends wet. It thuds when I knock it."},
   a_round:{name:'a round to split',mat:'wood',icon:ic('round'),look:"A round of dry wood, grey on the cut ends. A check runs out from the heart to the bark, like a spoke."},
-  a_split:{name:'a split half',mat:'wood',states:['down','up'],icon:ic('split'),look:st=>st=='up'?"Bark up, the way the rain would want it.":"Bark down, pale face up.",
+  a_split:{name:'a split half',mat:'wood',states:['down','up'],icon:ic('split'),look:(_s,st)=>st=='up'?"Bark up, the way the rain would want it.":"Bark down, pale face up.",
    turn:{say:s=>{const u=st('a_split')=='up';BL.S.items.a_split.st=u?'down':'up';return u?"I turn it bark down.":"I turn it over in my hands, bark up."}}},
   a_ash:{name:'a handful of ash',mat:'ash',icon:ic('ash'),look:"Grey ash, finer than flour. The part of the wood that came up out of the ground."},
   a_peel:{name:'the kitchen scraps',mat:'alive',icon:ic('peel'),look:"Peelings and ends in a twist of cloth. Nothing here is wasted, only moved."},

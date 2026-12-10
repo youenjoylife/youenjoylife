@@ -192,10 +192,10 @@ function lookOf(t){
   let L=L2.length?L2:textOf(t.look,t);
   return L}
 function petalsFor(t){
-  const decl=Object.keys(t.verbs||{});let vs=decl.filter(v=>{const g=gripOf(v);return g!='hidden'&&g!='gone'});
+  const decl=Object.keys(t.verbs||{}).filter(v=>v!='go');let vs=decl.filter(v=>{const g=gripOf(v);return g!='hidden'&&g!='gone'});
   const score=v=>{const r=pick(t.verbs[v],{thing:t,verb:v});return (r&&!S.vr[t.id+':'+v]?0:1)*100+(BEING.includes(v)&&points()>=3?0:10)+decl.indexOf(v)};
   vs.sort((a,b)=>score(a)-score(b));
-  if(goOf(t))vs.unshift('go');
+  if(goOf(t)||(t.verbs&&t.verbs.go&&pick(t.verbs.go,{thing:t,verb:'go'})))vs.unshift('go');
   vs=vs.slice(0,3);
   const h=held().concat(carried()).filter(i=>(t.accepts||[]).includes(i));
   if(h.length&&!vs.includes('give')){if(vs.length>=3)vs[2]='give';else vs.push('give')}
@@ -222,6 +222,8 @@ function typeFinish(skipped){
   j.el.classList.remove('writing');j.el.removeAttribute('aria-busy');
   if(j.nib){const n=j.nib;n.classList.remove('on');setTimeout(()=>n.remove(),700)}
   if(j.spk)$('scene').classList.remove('spk');
+  /* once the ink has dried, drop the per-letter animations: hundreds of finished clip-path fills keep the journal repainting */
+  clearTimeout(TY.dryT);TY.dryT=setTimeout(()=>{if(TY.job)return;document.querySelectorAll('#journal p:not(.dried),#pmtext p:not(.dried)').forEach(p=>p.classList.add('dried'))},3200);
   if(j.done)j.done(!!skipped);
 }
 function inkSplit(e){
@@ -497,9 +499,9 @@ function verb(id,v){const t=THINGS[id];if(!t)return;
     S.acts++;closeFan();save();if(g=='@rise'){rise();return}go(g);return}
   if(v=='give'){const it=held().concat(carried()).find(i=>(t.accepts||[]).includes(i));if(it){useItem(it,id);return}}
   doAct((t.verbs||{})[v],{thing:t,verb:v},v)}
-function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);
+function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);S.nUse=(S.nUse||0)+1;
   const u=t.use||{};doAct(u[item]!=null?u[item]:u['*'],{thing:t,item,verb:'use'},'use')}
-function combine(a,b){if(a==b)return;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
+function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
   const r=c?{...c,take:c.keep?c.take:[].concat(c.take||[],c.a,c.b).filter((x,i,A)=>A.indexOf(x)==i&&x!=c.keepA&&!(arr(c.keepItems).includes(x)))}:null;
   if(r&&c.make){const sl=at(a);const fx=r.fx;r.fx=(s,ctx)=>{give(c.make);if(sl&&(sl=='L'||sl=='R')&&S.items[c.make]){const cur=at(c.make);if(cur!=sl&&!inSlot(sl))S.items[c.make].at=sl}if(fx)fx(s,ctx)};delete r.make}
   doAct(r,{item:a,with:b,verb:'combine'},'combine')}
@@ -687,7 +689,7 @@ function stillTick(dt=1){
 }
 function sitUI(){const b=$('sitb');if(!b)return;b.setAttribute('aria-pressed',STL.sitting?'true':'false');b.lastChild.textContent=STL.sitting?'sitting':'sit';
   $('scene').classList.toggle('sitting',STL.sitting);let v=$('scene').querySelector('.sitv');if(!v){v=document.createElement('div');v.className='sitv';v.setAttribute('aria-hidden','true');$('scene').appendChild(v)}}
-function sitDown(){if(!S||PM.on)return false;if(P().sit===false&&!S.mwv){write(["Not here."],{kind:'notice'});return false}
+function sitDown(){if(!S||PM.on)return false;S.nSat=(S.nSat||0)+1;if(P().sit===false&&!S.mwv){write(["Not here."],{kind:'notice'});return false}
   STL.sitting=true;STL.idle=0;STL.next=ST_SIT_FIRST;const t=stl(),k=stillKey();t.p[k]=(t.p[k]||0)+ST_SIT;t.t+=ST_SIT;t.sits++;
   S.ways.sit=(S.ways.sit||0)+1;
   const r=pick(P().onSit,{});
@@ -789,7 +791,7 @@ const RISEB=["I come back up into my own size.","Back in the air. My hands feel 
 BL.rise=rise;BL.enterWorld=enterWorld;
 /* ================= the lens: material worlds, and the tiny homestead at depth 3 ================= */
 function lean(t){
-  closeFan();sitStop();S.acts++;
+  closeFan();sitStop();S.acts++;S.nLean=(S.nLean||0)+1;
   if(t.world&&PLACES[call(t.world,S)]){const w=call(t.world,S);if(!S.grip.pts.lens)S.grip.pts.lens=S.ticks+1;enterWorld(w,t.at);return}
   const mat=call(t.mat,S);
   if(!mat){write(["I lean in close. Only more of the same, closer."],{kind:'notice'});return}
@@ -887,8 +889,27 @@ function init(){
   document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('hid',document.hidden);if(document.hidden&&S){S.savedAt=now();try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}});
   addEventListener('resize',()=>{layoutPan(true);if(RHY.on)rhyPos()});
   boot();
+  whispers();
   BL.ready=true;
 }
+/* ================= whispers: the only teaching. One faint line in the picture, once each, only when a player seems
+   not to have found a gesture yet. Never during a page, a fan, sitting or typing. ================= */
+const WH=[
+  {id:'tap',if:s=>!Object.keys(s.seen).length&&s.place!=null,idle:24,t:"Touch what you find in the picture."},
+  {id:'fan',if:s=>Object.keys(s.seen).length>=2&&!s.acts,idle:9,t:"Touch a thing, then one of the words that rise from it."},
+  {id:'hand',if:s=>!s.nUse&&held().length>0&&(s.acts||0)>=3,idle:8,t:"Drag from a hand onto something to use it. Or tap the hand, then the thing."},
+  {id:'lean',if:s=>!s.nLean&&Object.keys(s.seen).length>=12,idle:6,t:"Hold a thing to lean in close."},
+  {id:'sit',if:s=>!s.nSat&&(s.acts||0)>=30,idle:6,t:"Hold empty ground to sit a while."}];
+const WHS={last:now(),el:null,tm:0};
+function whispers(){
+  const el=document.createElement('div');el.className='whisper';el.id='whisper';el.setAttribute('aria-live','polite');$('scene').appendChild(el);WHS.el=el;
+  const poke=()=>{WHS.last=now();if(el.classList.contains('on'))el.classList.remove('on')};
+  document.addEventListener('pointerdown',poke,true);document.addEventListener('keydown',poke,true);
+  setInterval(()=>{if(!S||document.hidden||BL.instant||PM.on||FAN.t||STL.sitting||TY.job||S.mwv||el.classList.contains('on'))return;
+    S.wh=S.wh||{};const idle=(now()-WHS.last)/1000;
+    for(const w of WH){if(S.wh[w.id]||idle<w.idle||!call(w.if,S))continue;
+      S.wh[w.id]=1;save();el.textContent=w.t;el.classList.add('on');clearTimeout(WHS.tm);WHS.tm=setTimeout(()=>el.classList.remove('on'),9000);break}},1000)}
+BL.whisperList=()=>WH.map(w=>w.t);
 /* compatibility for story code that runs inside a page (visitor talk, journeys) */
 Object.assign(HS,{plain,mark:MARK,stillOf,note:l=>BL.note(l),sit:on=>on===false?sitStop():sitDown(),met:(s,id)=>((s||S).met||{})[id]||0,journey:journeyFx,canSit:()=>canSit()});
 Object.defineProperty(HS,'sitting',{get:()=>STL.sitting,configurable:true});

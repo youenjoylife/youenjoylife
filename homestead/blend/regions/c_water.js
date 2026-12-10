@@ -287,7 +287,7 @@ BL.region({
    enter:(s,first)=>first?[q('deep_jr0',0),q('deep_jr0',1),q('deep_jr0',2),q('deep_jr0',3),q('deep_jr0',4)]:["Brown water, full, everything falling at its own speed."],
    things:{
     'c_jar.big':{at:[560,640,200,160],label:'What lands first',look:"Big grains, sharp, glinting, dropping past like hail.",
-     verbs:{listen:[{if:s=>!s.c_jarL1,set:'c_jarL1',say:[q('deep_jrl1',0),q('deep_jrl1',1),q('deep_jrl1',2)]},{say:[q('deep_jrl2',0),q('deep_jrl2',1)],essentials:"Shake soil and water hard in a jar and let it settle for hours: sand, then silt, then clay on top. Good cob soil shows visible clay. Squeeze test: holds its shape, has clay; crumbles, too sandy; sticky and never crumbles, add sand. Test before you decide."}],
+     verbs:{listen:[{if:s=>!s.c_jarL1,set:'c_jarL1',say:[q('deep_jrl1',0),q('deep_jrl1',1),q('deep_jrl1',2)]},{say:[q('deep_jrl2',0),q('deep_jrl2',1)],essentials:"Shake soil and water hard in a jar and let it settle for hours: sand, then silt, then clay on top. Good cob soil shows visible clay."}],
       ask:{say:[q('deep_jrl1',0),q('deep_jrl1',1),q('deep_jrl1',2)],set:'c_jarL1'}}},
     'c_jar.fall':{at:[1040,380,220,200],label:'Falling with them',look:"Everything falling. Slowly. Each at its own speed.",
      verbs:{stay:[{if:s=>!s.c_jarB1,set:'c_jarB1',say:[q('deep_jrb1',0),q('deep_jrb1',1),q('deep_jrb1',2)],dream:3},{say:[q('deep_jrb2',0),q('deep_jrb2',1),q('deep_jrb2',2)],dream:3,letgo:'layer'}],
@@ -326,7 +326,7 @@ BL.region({
   /* ================= the pond ================= */
   'c_pond.water':{at:[820,770,230,60],label:'The water at my feet',mat:'water',world:'c_drop',
    look:s=>winter(s)?"Ice at the edge, a hand thick, with grass frozen into it.":gate(s)===0?"The water has drawn back off the mud, leaving a dark rim and the prints of everything that came to drink.":"Still water at my feet, clear at the edge, the sky laid flat on it.",
-   verbs:{take:[{if:s=>!s.c_drank,set:'c_drank',say:[q('drink',0),q('drink',1),q('drinksmell',0)],essentials:"Water from an untreated source isn't drinking water just because it came up clean. For drinking, filter first, then boil."},
+   verbs:{take:[{if:s=>!s.c_drank,set:'c_drank',say:[q('drink',0),q('drink',1),q('drinksmell',0)],essentials:"Keep the spring covered and the ground above it clear. Rain barrels are for seedlings. Doubtful water is filtered, then boiled."},
      {say:[q('drinksmell',2),q('drinksmell',3)]}],
     listen:{say:"Only a lap at the edge, and under it the small clicks of things living in the mud."}},
    use:{a_bucket:FILL('pond'),'*':{say:"I hold it over the water and think better of it."}},accepts:['a_bucket'],
@@ -427,7 +427,7 @@ BL.region({
     make:{if:s=>!s.c_cleared,set:'c_cleared',say:[q('waters_sclear',1),q('waters_sclear',2)]},
     soften:{say:"I step off the soft ground and go around. Whatever happens up here happens, a few days later, in the house's cup."}}},
   'c_spring.pipe':{at:[1100,760,100,60],label:'The pipe',mat:'metal',look:hT('waters_spring','pipe'),
-   verbs:{take:[{if:s=>!s.c_sdrank,set:'c_sdrank',say:[q('waters_sdrink',0),q('waters_sdrink',1),q('waters_sdrink',3)],essentials:"Water from an untreated source isn't drinking water just because it came up clean. Doubtful water: filter first, then a rolling boil for one minute (three, above 6,500 feet)."},
+   verbs:{take:[{if:s=>!s.c_sdrank,set:'c_sdrank',say:[q('waters_sdrink',0),q('waters_sdrink',1),q('waters_sdrink',3)],essentials:"Doubtful water: filter first, then a rolling boil for one minute (three, above 6,500 feet)."},
      {say:s=>[s.c_fouled?"It runs a little brown, and tastes of leaves.":"Cold over my wrists. Later, boiled, it will be tea."]}],listen:{say:"A trickle at the mouth of the pipe, going down to the house."}},
    use:{a_bucket:[{if:s=>!!s.c_fouled,say:"It comes out tasting of leaves. Something's got into the box."},...FILL('spring')]},accepts:['a_bucket']},
   'c_spring.stone':{at:[1010,698,50,24],label:'A loose stone at the corner',mat:'stone',look:hT('waters_spring','stone'),
@@ -452,7 +452,7 @@ BL.region({
     stay:{say:[q('waters_lup',0),q('waters_lup',1),q('waters_lup',2)],set:'c_lookedUp'}}},
   'c_low.fish':{at:[930,722,100,30],label:'A shadow in the water',mat:'alive',look:hT('waters_low','fish'),
    verbs:{take:{say:[q('waters_lgrab',0),q('waters_lgrab',1),q('waters_lgrab',2)],grasp:true,trace:'mud'},
-    listen:{say:[q('waters_lfish',0),q('waters_lfish',1)],essentials:"Big old female fish produce far more eggs, and bigger, healthier ones, than small fish do. Leave the old ones and the small ones. Take what you'll eat from a pool, and stop before it goes quiet."},
+    listen:{say:[q('waters_lfish',0),q('waters_lfish',1)],essentials:"Leave the old ones and the small ones. Take what you'll eat from a pool, and stop before it goes quiet."},
     stay:{say:[q('waters_lstay',0),q('waters_lstay',1),q('waters_lstay',2)],set:'c_lstay',letgo:'fish'}}},
   'c_low.sedge':{at:[900,800,200,40],label:'Sedges',mat:'alive',look:hT('waters_low','sedge')},
   'c_low.sky':{at:[600,690,160,40],label:'The sky in the slow water',mat:'water',world:'c_drop',look:hT('waters_low','sky'),use:{a_bucket:FILL('low')},accepts:['a_bucket']},
@@ -531,7 +531,7 @@ BL.region({
   'c_house.wall':{at:[400,600,150,90],label:'The cob wall',mat:'earth',look:hT('house','wall'),
    verbs:{listen:{say:"I lay my palm flat on it. It's warmer than the air, still giving back the afternoon."}}},
   'c_house.around':{at:[1300,600,90,120],label:'The corner of the house',look:"The wall goes on round the corner, soft-cornered, the colour of the ground.",go:'c_house',
-   verbs:{go:[{if:s=>!s.c_walked,set:'c_walked',say:[q('housewalk',0),q('housewalk',2)],essentials:"Cob: about 1 part clay soil to 3-4 parts sharp sand, straw at 15-20%, until a twisted rope of it holds. Layers no more than 12 inches high, each drying 1-3 days. Foundation at least 6 inches above grade."},{say:"Around again. Each layer set, left to dry, and the next one on it."}]}},
+   verbs:{go:[{if:s=>!s.c_walked,set:'c_walked',say:[q('housewalk',0),q('housewalk',2)],essentials:"About 1 part clay soil to 3-4 parts sharp sand, straw at 15-20%, until a twisted rope of it holds. Screen the soil through 1/2-inch mesh."},{say:"Around again. Each layer set, left to dry, and the next one on it."}]}},
   'c_house.roof':{at:[780,240,300,90],label:'The grass roof',mat:'alive',look:hT('house','roof')},
   'c_house.chimney':{at:[1127,237,60,80],label:'The chimney',look:s=>s.stove?"Smoke rising from the chimney: my fire, inside, telling the whole valley someone is home.":"A cold chimney. The first smoke from it will be mine."},
   'c_house.window':{at:[560,480,90,90],label:'The house window',mat:'glass',look:s=>s.lamp?"The window glows. I lit that. It looks different from out here.":"Dark glass, and in it the last of the sky."},
@@ -629,7 +629,6 @@ BL.region({
    verbs:{stay:{say:"I stand in the dark yard and look at it until I can't tell if it's far or near.",letgo:'hill'},listen:{say:"Nothing comes from it. Not a sound. Only the light."},ask:{say:"I ask whose it is. It keeps shining, which might be an answer."}}}
  },
  links:[
-  {at:'a_yard',if:hillOn,line:"Across the dark, on the far hill, a small light I haven't seen before."},
   {at:'d_beds',if:s=>!!s.water,line:"The side ditch is running. The bed edges are dark with water."},
   {at:'c_cellar',if:s=>winter(s)&&!!s.c_stripped,line:"Claw marks on the cellar's back door, deep, and the frame torn."}
  ],
@@ -639,7 +638,7 @@ BL.region({
    if(s.c_floodT!=null&&s.ticks>s.c_floodT&&gate(s)>=4)s.c_flooded=1;
    /* the jar settles while you're away */
    if((s.c_jarSt=='cloudy'||s.c_jarSt=='settling')&&s.ticks-(s.c_jarT||0)>=3){s.c_jarSt='settled';if(pid=='c_front')L.push("On the sill, the jar has settled: three bands, the water clear above them.")}
-   if(s.c_bare&&WATERS.includes(pid)){try{HS.sfx('c_bare')}catch(e){}}
+   if(s.c_bare&&WATERS.includes(pid)){s.stepKind='soft';try{HS.sfx('c_bare')}catch(e){}}else if(s.stepKind=='soft')delete s.stepKind;
    /* ghost pencil, from chapter two: lines that point into other regions */
    if(chapN(s)>=2&&!s.ghost){
     if(pid=='c_ditch'&&!s.c_gh1){s.c_gh1=1;setTimeout(()=>BL.ghost('the water knows the way down',s2=>s2.place=='d_beds'),40)}

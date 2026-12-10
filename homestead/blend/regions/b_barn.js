@@ -50,7 +50,7 @@ const IC={
  feather:`<path d="M-30 30C-10 0 10 -24 32 -36" stroke="#e8e4dc" stroke-width="2" fill="none"/>${[...Array(9)].map((_,i)=>`<path d="M${-24+i*6} ${22-i*6.6}l${i%2?14:-6} ${i%2?6:-14}" stroke="${i%2?'#2a2a2e':'#e8e4dc'}" stroke-width="5" stroke-linecap="round"/>`).join('')}`,
  clock:`<path d="M0 40V0" stroke="#8aa070" stroke-width="3"/><circle cx="0" cy="-14" r="22" fill="#f4f2ea" opacity=".55"/>${[...Array(16)].map((_,i)=>{const a=i/16*6.28;return `<path d="M0 -14L${(Math.cos(a)*22).toFixed(1)} ${(-14+Math.sin(a)*22).toFixed(1)}" stroke="#fff" stroke-width="1" opacity=".8"/>`}).join('')}`
 };
-const ic=k=>s=>typeof IC[k]=='function'?IC[k](s):IC[k];
+const ic=k=>(_s,st)=>typeof IC[k]=="function"?IC[k](st):IC[k];
 
 /* ================= art: the story's painters, wrapped so B's state shows in them ================= */
 const ART={
@@ -355,23 +355,23 @@ BL.region({
  },
  items:{
   b_grain:{name:'the scoop of grain',mat:'seed',icon:ic('grain'),look:"A scoop of grain from the bin. Oats and barley, cool and dusty, rattling."},
-  b_cloth:{name:'the cloth',mat:'fibre',states:['dry','warm'],icon:ic('cloth'),look:st=>st=='warm'?"The cloth, wrung out warm. It steams a little in the barn air.":"A square of clean cloth, dry and soft from washing."},
+  b_cloth:{name:'the cloth',mat:'fibre',states:['dry','warm'],icon:ic('cloth'),look:(_s,st)=>st=='warm'?"The cloth, wrung out warm. It steams a little in the barn air.":"A square of clean cloth, dry and soft from washing."},
   b_jar:{name:'the clean jar',mat:'glass',icon:ic('jar'),look:"A clean glass jar, a square of cheesecloth folded over its mouth."},
   b_milk:{name:'the jar of milk',mat:'water',states:['fresh','warm1','clabber'],icon:ic('milk'),
-   look:st=>st=='warm1'?"It smells a little sharp at the lid. It's turning.":st=='clabber'?"Set like custard. It smells sharp and clean.":BL.S.items.b_milk&&BL.S.items.b_milk.chilled?"Cold through the glass. Sweet, when I lift the lid.":"Warm as a hand through the glass. It won't stay sweet like this."},
+   look:(_s,st)=>st=='warm1'?"It smells a little sharp at the lid. It's turning.":st=='clabber'?"Set like custard. It smells sharp and clean.":BL.S.items.b_milk&&BL.S.items.b_milk.chilled?"Cold through the glass. Sweet, when I lift the lid.":"Warm as a hand through the glass. It won't stay sweet like this."},
   b_clabber:{name:'the jar of clabber',mat:'water',icon:ic('clabber'),look:"Set like custard. It smells sharp and clean. Clabber: the start of butter, and of cheese."},
   b_egg:{name:'the eggs',mat:'alive',icon:ic('eggs'),look:"Warm eggs in the front of my shirt. One still damp. I carry them the way I'd carry something that might wake."},
   b_stillegg:{name:'the cold egg',mat:'alive',icon:ic('stillegg'),look:"An egg the colour of a field mouse, cold. One that was never going to hatch. She gave me this one.",
    turn:{say:[q('animals_candle',0),q('animals_candle',1)],hint:true,set:'b_candled'}},
-  b_dish:{name:'the water dish',mat:'metal',states:['empty','full'],icon:ic('dish'),look:st=>st=='full'?"The dish, full to the brim. I carry it level.":"A shallow dish, bone dry, a little chaff in the bottom."},
+  b_dish:{name:'the water dish',mat:'metal',states:['empty','full'],icon:ic('dish'),look:(_s,st)=>st=='full'?"The dish, full to the brim. I carry it level.":"A shallow dish, bone dry, a little chaff in the bottom."},
   b_wire:{name:'the wire',mat:'metal',states:['straight','loop'],icon:ic('wire'),
-   look:st=>st=='loop'?"The wire, twisted into a running loop.":"A length of spare wire from the coop wall. It could be bent into anything.",
+   look:(_s,st)=>st=='loop'?"The wire, twisted into a running loop.":"A length of spare wire from the coop wall. It could be bent into anything.",
    turn:[{if:s=>st('b_wire')=='straight',state:{item:'b_wire',to:'loop'},say:"I twist the end of the wire back on itself and run the other end through it. A loop that closes when it's pulled."},
      {state:{item:'b_wire',to:'straight'},say:"I untwist the loop and straighten the wire against my knee."}]},
   b_burr:{name:'the burr',mat:'seed',icon:ic('burr'),look:"The burr, the size of a knuckle, hooked all over. It was in her for a long time. It only wanted a ride somewhere."},
   b_hay:{name:'the armful of hay',mat:'fibre',icon:ic('hay'),look:"An armful of hay. Summer, dried and folded. It prickles through my sleeves."},
   b_bow:{name:'the bow',mat:'wood',states:['unstrung','strung'],icon:ic('bow'),
-   look:st=>st=='strung'?"Strung. Light, and quiet, and honest.":hotT('range','bow'),
+   look:(_s,st)=>st=='strung'?"Strung. Light, and quiet, and honest.":hotT('range','bow'),
    turn:[{if:s=>st('b_bow')!='strung',state:{item:'b_bow',to:'strung'},say:"I step through the bow, bend it against my boot, and slip the loop into the notch. My hands seem to know how."},
      {state:{item:'b_bow',to:'unstrung'},say:"I unstring it. It goes back to being a curved stick, and lighter for it."}]},
   b_curved:{name:'the small curved knife',mat:'metal',icon:ic('curved'),look:"The small curved knife. For opening, edge up, without cutting the gut."},

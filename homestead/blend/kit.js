@@ -476,7 +476,7 @@ function moved(k,n,prevArt,prevK,S){
   let a=spaceOf(prevArt),z=spaceOf(n.art);if(!a||!z)return;
   /* open air counts for doors and steps only where a story file declared it outdoor: two arts of one place make no footsteps */
   if(a=='out'&&!OUT.includes(prevArt))a='near';if(z=='out'&&!OUT.includes(n.art))z='near';
-  const snow=seasonOf(S)=='winter',outStep=snow?'snow':SOFT.includes(n.art)?'grass':'dirt';
+  const snow=seasonOf(S)=='winter',outStep=(S&&typeof S.stepKind=='string'&&STEPS[S.stepKind])?S.stepKind:snow?'snow':SOFT.includes(n.art)?'grass':'dirt';
   if(a=='room'&&z=='out'){play(['door_close_1','door_close_5'],{v:.13,rate:R(.8,.9),w:.3});steps(outStep,4,.5,.095,{at:.8})}
   else if(a=='out'&&z=='room'){play('door_open_1',{v:.12,rate:.78,w:.35});steps('wood',3,.5,.07,{at:1,lp:3200,w:.3})}
   else if(a=='room'&&z=='room')steps('wood',3,.52,.06,{lp:3000,w:.3,fade:1});

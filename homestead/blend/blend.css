@@ -1,0 +1,145 @@
+/* ================= blend layout: picture on top, the journal sheet, the dock with two hands and a pack =================
+   Phone portrait: picture 52svh, full bleed, drag to pan; journal sheet overlaps it by 20px; dock 84px + safe area.
+   Only transform and opacity animate. Everything here sits on top of the story CSS carried over in index.html. */
+:root{--dock:84px;--jfs:21px;--sheetbg:#1a1522}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;background:var(--bg)}
+.app{position:fixed;inset:0;display:grid;grid-template-rows:52svh minmax(0,1fr) calc(var(--dock) + env(safe-area-inset-bottom,0px));grid-template-columns:100%;overflow:hidden}
+.scene{grid-row:1;aspect-ratio:auto;max-height:none;height:100%;width:100%;touch-action:none;cursor:default}
+.scene::before{height:14%}
+.pan{position:absolute;left:0;top:0;height:100%;will-change:transform}
+.pan .kb{position:absolute;inset:0}
+.pan.muted{filter:saturate(.55)}
+.pan.bloom{animation:bloomc 2.5s ease both}
+@keyframes bloomc{from{filter:saturate(.55)}to{filter:saturate(1)}}
+.scene svg{touch-action:none}
+/* things in the picture: unlabeled, a soft light only when touched or new */
+.th{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.th .hit{fill:#000;fill-opacity:0;pointer-events:all}
+.th .hg{opacity:0;transition:opacity .45s ease;pointer-events:none}
+@media(hover:hover){.th:hover .hg{opacity:.4}}
+.th:focus-visible .hg{opacity:.75}
+.th.tap .hg{animation:hstap 1.3s ease-out}
+.things.first .hg{animation:hsfirst 2.6s ease-in-out 2}
+.th.ring .hg{animation:hsfirst 5.5s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.th.tap .hg,.things.first .hg,.th.ring .hg{animation:none}.th.ring .hg{opacity:.35}}
+.where{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));z-index:4;font:italic 15px/1.2 Alegreya,Georgia,serif;color:#efe3cb;opacity:0;transition:opacity 1.2s ease;padding:8px 6px;min-height:44px;display:flex;align-items:center;text-shadow:0 1px 6px rgba(0,0,0,.7);cursor:pointer}
+.where.on{opacity:.85}
+/* glints at the picture edges: something off screen has something new to say */
+.glints{position:absolute;inset:0;pointer-events:none;z-index:3}
+.glint{position:absolute;top:50%;width:26px;height:120px;margin-top:-60px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,170,.55),rgba(255,226,170,0));opacity:.4;animation:glint 3.2s ease-in-out infinite alternate}
+.glint.l{left:-8px}.glint.r{right:-8px}
+@keyframes glint{from{opacity:.15}to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.glint{animation:none}}
+/* petals: at most three verbs on an arc above the thumb */
+.petals{position:absolute;inset:0;pointer-events:none;z-index:6}
+.petal{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);font:600 17px/1 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(24,18,32,.78);border:1px solid rgba(255,214,150,.45);border-radius:999px;padding:0 16px;min-width:64px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;animation:petal .16s ease-out forwards;box-shadow:0 6px 18px -8px rgba(0,0,0,.8),0 0 16px -6px rgba(255,190,100,.5);-webkit-tap-highlight-color:transparent;letter-spacing:.02em}
+.petal.ghost{background:rgba(24,18,32,.35);border-style:dashed;border-color:rgba(220,210,240,.5);color:#d8d0e6;font-weight:400}
+.petal.give{border-color:rgba(160,240,210,.6)}
+.petal:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@keyframes petal{from{opacity:0;transform:translate(-50%,-30%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media(prefers-reduced-motion:reduce){.petal{animation:none;opacity:1}}
+/* the hold ring */
+.hring{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;pointer-events:none;z-index:5;opacity:0;transition:opacity .2s}
+.hring.on{opacity:1}
+.hring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hring circle{fill:none;stroke:#ffe2aa;stroke-width:3;stroke-linecap:round;stroke-dasharray:214;stroke-dashoffset:214;opacity:.8}
+.hring.fill circle{animation:hfill .8s linear forwards}
+@keyframes hfill{to{stroke-dashoffset:0}}
+.hring.ground circle{stroke:#cfc6ef}
+/* the steady breath glow for rhythm work (the drill, the bow, milking) */
+.rglow{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(closest-side,rgba(255,200,120,.65),rgba(255,140,60,.18) 60%,rgba(255,140,60,0));opacity:.15;transform:scale(.7)}
+.rglow.beat{animation:rbeat var(--per,5.5s) ease-in-out infinite}
+@keyframes rbeat{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.85;transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.rglow.beat{animation-duration:var(--per,5.5s)}}
+/* the journal sheet */
+.sheet{grid-row:2;position:relative;z-index:5;margin-top:-20px;pointer-events:none;display:flex;flex-direction:column;min-height:0;padding:0 10px}
+.sheet>*{pointer-events:auto}
+.grab{display:flex;justify-content:center;align-items:center;height:24px;min-height:24px;border:0;background:none;cursor:pointer;padding:0;margin:0 6px 0 auto;width:64px}
+.grab i{width:44px;height:4px;border-radius:2px;background:rgba(239,227,203,.28);display:block}
+.jpage{flex:1;min-height:0;margin:0 -4px;padding:10px 64px 8px 26px;overflow:hidden;position:relative;border-radius:10px 10px 4px 4px}
+.journal{height:100%;overflow-y:auto;overflow-x:hidden;font-size:var(--jfs);line-height:1.45;scrollbar-width:none;padding-bottom:10px;-webkit-mask-image:linear-gradient(transparent 0,#000 34px,#000 100%);mask-image:linear-gradient(transparent 0,#000 34px,#000 100%);padding-top:26px}
+.journal::-webkit-scrollbar{display:none}
+.journal .chunk p{margin:0 0 6px}
+.journal p.cont{text-indent:0!important;margin-top:-2px}
+.journal p.head{text-indent:0!important;font-weight:650;color:#f6e6c8;margin:14px 0 4px;letter-spacing:.01em}
+.journal p.pencil{color:var(--pencil);font-weight:400}
+.journal p.pencil .c{font-weight:420!important}
+.journal p.ghostp{color:rgba(185,178,204,.42);font-weight:400;font-size:.92em}
+.journal p.ghostp.inked{color:var(--ink2)}
+.journal p.ghostp.inked::after{content:"";display:inline-block;width:.9em;height:.55em;margin-left:.4em;border:1.5px solid var(--pencil);border-radius:50%/60%;vertical-align:.1em;opacity:.7}
+.journal p.pulse{animation:jpulse 1.1s ease}
+@keyframes jpulse{0%{opacity:1}35%{opacity:.45}100%{opacity:1}}
+.journal .ess{font-family:Alegreya,Georgia,serif;font-size:15px;line-height:1.5;color:var(--dim);margin:6px 0 10px;padding:8px 10px;border:1px solid rgba(240,180,88,.18);border-radius:4px;background:rgba(240,180,88,.04)}
+.journal .ess b{color:#cdbb98}
+.journal .slip{font-family:Alegreya,Georgia,serif;font-style:italic;font-size:16px;line-height:1.5;color:#e8dcc4;margin:6px 0 10px;padding-left:10px;border-left:2px solid rgba(255,214,150,.3)}
+.journal .dgo{font:italic 16px Alegreya,Georgia,serif;color:var(--gold);background:none;border:0;border-bottom:1px dashed #6a5a3a;padding:10px 0 4px;margin:0 0 10px;cursor:pointer;min-height:44px}
+.journal .dgo::before{content:"\2192  "}
+.journal .letter{text-indent:0}
+.journal .say{text-indent:0}
+/* the pen waits: a small ink dot breathing at the end of the last line */
+.pdot{display:inline-block;width:.32em;height:.32em;margin-left:.3em;border-radius:50%;background:var(--wet);box-shadow:0 0 8px var(--wetg);vertical-align:.12em;animation:pdot 2.8s ease-in-out infinite alternate}
+@keyframes pdot{from{opacity:.25;transform:scale(.7)}to{opacity:.9;transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.pdot{animation:none;opacity:.7}.journal p.pulse{animation:none}}
+.traces{position:absolute;right:6px;top:14px;bottom:10px;width:46px;pointer-events:none}
+.traces i{display:block;width:34px;height:34px;margin:0 auto 10px;opacity:.6;background-size:contain;background-repeat:no-repeat}
+/* the dock */
+.dock{grid-row:3;position:relative;z-index:6;display:flex;align-items:center;justify-content:center;gap:8px;padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(14,11,20,.6),rgba(10,8,14,.96));border-top:1px solid rgba(255,236,200,.06)}
+.hand,.slot{position:relative;flex:none;border:1px solid rgba(255,236,200,.16);background:radial-gradient(circle at 50% 40%,rgba(60,48,74,.55),rgba(24,19,32,.85));cursor:pointer;padding:0;color:#efe3cb;touch-action:none;-webkit-tap-highlight-color:transparent}
+.hand{width:56px;height:56px;border-radius:50%}
+.slot{width:44px;height:44px;border-radius:10px;opacity:.9}
+.pack{display:flex;gap:6px}
+.hand svg,.slot svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);pointer-events:none}
+.hand.empty::after{content:"";position:absolute;inset:16px;border-radius:50%;border:1.5px dashed rgba(239,227,203,.22)}
+.hand[data-slot="L"].empty::before,.hand[data-slot="R"].empty::before{content:"";position:absolute;inset:0;background:no-repeat center/26px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 13V6.5a1.2 1.2 0 0 1 2.4 0V11M9.4 11V4.6a1.2 1.2 0 0 1 2.4 0V11M11.8 11V5.2a1.2 1.2 0 0 1 2.4 0V11.5M14.2 11.5V7.4a1.2 1.2 0 0 1 2.4 0V14c0 3.6-2.4 6-5.4 6S6 18 5.2 15.6L4 12.2a1.2 1.2 0 0 1 2.2-1L7 13' fill='none' stroke='%23efe3cb' stroke-width='1.2' stroke-linecap='round' stroke-linejoin='round' opacity='.35'/%3E%3C/svg%3E")}
+.hand[data-slot="R"].empty::before{transform:scaleX(-1)}
+.hand.sel,.slot.sel{border-color:var(--gold);box-shadow:0 0 18px -2px rgba(255,190,100,.6);transform:translateY(-3px)}
+.hand.glow{animation:hglow 1.6s ease 1}
+@keyframes hglow{0%,100%{box-shadow:none}40%{box-shadow:0 0 22px 2px rgba(255,210,140,.7)}}
+.slot.drop,.hand.drop{border-color:rgba(160,240,210,.7)}
+.sit{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:52px;min-height:44px;font:20px/1 Caveat,"Segoe Print",cursive;color:#efe3cb;background:none;border:0;opacity:.5;cursor:pointer;padding:0 4px}
+.sit i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;position:relative}
+.sit[aria-pressed="true"]{opacity:.85}
+.sit[aria-pressed="true"] i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor;animation:sitb 5.5s ease-in-out infinite alternate}
+.dock .sit{margin-left:4px}
+.dragghost{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;z-index:50;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.25),rgba(255,226,170,0) 70%);will-change:transform}
+.dragghost svg{width:100%;height:100%}
+/* page mode: the sheet rises to 60%, printed choices in place of the dock */
+.pm{position:fixed;left:0;right:0;bottom:0;height:62svh;z-index:20;display:none;flex-direction:column;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(21,18,29,0),var(--bg) 26px);overflow-y:auto}
+.pm.on{display:flex;animation:pmup .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes pmup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.pm .pmpage{margin-top:22px;flex:none}
+.pm .text{font-size:22px;line-height:1.36}
+.pm .choices{margin-top:12px;flex:none}
+.pm .choices button{min-height:48px}
+@media(prefers-reduced-motion:reduce){.pm.on{animation:none}}
+.app.paging .dock,.app.paging .sheet{opacity:.15;pointer-events:none}
+/* put it down */
+.pd{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:32px;background:radial-gradient(ellipse at 50% 40%,rgba(10,8,14,.55),rgba(6,4,10,.94));cursor:pointer}
+.pd.on{display:flex;animation:fade 1.6s ease both}
+.pd div{max-width:30ch;text-align:center;font:19px/1.6 Alegreya,Georgia,serif;color:#efe3cb}
+.pd svg{display:block;margin:0 auto 18px;width:120px;height:40px;opacity:.7}
+/* the full journal: earlier pages, found pages, slips, and the back cover */
+.book{position:fixed;inset:0;z-index:30;display:none;overflow-y:auto;padding:20px 18px calc(30px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.book.on{display:block}
+.book h2{font:600 18px Alegreya,Georgia,serif;color:var(--gold);margin:18px 0 8px}
+.book .bl{font:20px/1.4 Caveat,cursive;color:var(--ink2);margin:0 0 6px}
+.book .bl.h{font-weight:650;margin-top:12px}
+.book .bl.n{color:var(--pencil)}
+.book .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.book button{font:16px Alegreya,Georgia,serif;color:var(--ink);background:#231d2e;border:1px solid var(--edge);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+.book .close{position:sticky;top:0;float:right}
+.places button{display:block;width:100%;text-align:left;margin:6px 0}
+/* wide windows: the picture at 16:9, the journal beside it past 1100px */
+@media (min-aspect-ratio:1/1){
+  .app{grid-template-rows:auto minmax(0,1fr) calc(var(--dock) + env(safe-area-inset-bottom,0px))}
+  .scene{height:auto;aspect-ratio:16/9;max-height:62svh}
+}
+@media (min-aspect-ratio:1/1) and (min-width:1100px){
+  .app{grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:minmax(0,1fr) calc(var(--dock) + env(safe-area-inset-bottom,0px))}
+  .scene{grid-column:1;grid-row:1;max-height:none;height:100%;aspect-ratio:auto}
+  .sheet{grid-column:2;grid-row:1/3;margin-top:0;padding-top:12px}
+  .dock{grid-column:1;grid-row:2}
+  .pm{left:auto;width:420px;height:100svh}
+}
+@media(prefers-reduced-motion:reduce){.pan.bloom{animation:none}}

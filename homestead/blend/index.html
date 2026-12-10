@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Homestead: The Hand Remembers</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,600;1,400&family=Caveat:wght@400..700&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* ---------- carried over from story/index.html: palette, journal hand, camera, air, dream layer, visitors ---------- */
+/* VOICE hushed, patient, a little mysterious
+   IDEA a storybook seen through your own eyes: one painted view, a few lines, one to three choices
+   PICTURE quiet painterly SVG: layered ridges, atmospheric light, seeded strokes, silhouettes, gentle motion
+   COLOUR dusk violet ground, ember gold for the voice and choices, sage for the land
+   TYPE Caveat (a calm hand) for the journal, Alegreya for the present moment: choices, place names, buttons
+   LAYOUT scene on top, story and choices below in one column */
+:root{color-scheme:dark;--bg:#15121d;--ink:#efe7d8;--dim:#ada392;--gold:#f0b458;--card:#1f1a29;--edge:#372f45;
+  --ink2:#f1e6d0;--gold2:#ffc56e;--pencil:#b9b2cc;--wet:#ffe0a6;--wetg:rgba(255,196,110,.4);--paper:#1c1725;--paper2:#16121d;--rule:rgba(255,120,150,.13);--tint:#4d3658}
+html[data-dream="2"]{--wet:#b4ffe9;--wetg:rgba(110,250,215,.42)}
+html[data-dream="3"]{--wet:#e2c4ff;--wetg:rgba(200,140,255,.5)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Alegreya,Georgia,serif;overflow-x:clip}
+.wrap{max-width:900px;margin:0 auto;min-height:100%;display:flex;flex-direction:column}
+.scene{position:relative;width:100%;aspect-ratio:16/9;max-height:60svh;overflow:hidden;background:#000}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.5}
+.scene::before{content:"";position:absolute;inset:auto 0 0 0;height:18%;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
+.story{padding:18px max(5vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));flex:1}
+.voice{color:var(--gold2)}
+.letter{border-left:2px solid var(--edge);padding-left:14px;color:#e4dccb}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choices button{font:inherit;font-size:18px;text-align:left;color:var(--ink);background:linear-gradient(100deg,rgba(40,33,54,.92),rgba(31,26,41,.86));border:1px solid var(--edge);border-radius:12px;padding:12px 16px;min-height:52px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:border-color .3s,box-shadow .3s,background .3s}
+.choices button:hover,.choices button:focus-visible{border-color:var(--gold);outline:none;background:#2a2238;box-shadow:0 0 22px -6px rgba(255,180,90,.45)}
+.choices button b{color:var(--gold);font-weight:600;min-width:1.6em;height:1.6em;display:inline-grid;place-items:center;border:1px solid rgba(240,180,88,.35);border-radius:50%;font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:14px;margin-top:22px}
+.foot button{font:inherit;color:var(--dim);background:none;border:0;cursor:pointer;text-decoration:underline;padding:8px 0}
+.fade{animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sfade{animation:sf 1.1s ease}
+@keyframes sf{from{opacity:.15}to{opacity:1}}
+.flk{transform-box:fill-box;transform-origin:50% 100%;animation:flk 1.4s ease-in-out infinite alternate}
+@keyframes flk{0%{transform:scale(1,1) skewX(0)}40%{transform:scale(.93,1.07) skewX(2deg)}100%{transform:scale(1.05,.94) skewX(-2.5deg)}}
+.pulse{animation:pulse 2.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.78}to{opacity:1}}
+.emb{animation:emb 4.5s linear infinite}
+@keyframes emb{0%{transform:translate(0,0);opacity:0}12%{opacity:1}100%{transform:translate(30px,-300px);opacity:0}}
+.smk{transform-box:fill-box;transform-origin:50% 50%;animation:smk 10s linear infinite}
+@keyframes smk{0%{transform:translate(0,0) scale(.6);opacity:0}20%{opacity:.5}100%{transform:translate(60px,-320px) scale(1.8);opacity:0}}
+.tw{animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.shim{animation:shim 5s ease-in-out infinite alternate}
+@keyframes shim{from{transform:translateX(-14px);opacity:.15}to{transform:translateX(14px);opacity:.7}}
+.drift{animation:drift 46s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-70px)}to{transform:translateX(70px)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-2.5deg)}to{transform:skewX(2.5deg)}}
+@media(prefers-reduced-motion:reduce){.fade,.sfade,.flk,.pulse,.emb,.smk,.tw,.shim,.drift,.sway{animation:none}.emb,.smk{opacity:0}}
+/* the camera: each new place starts a slow push-in (.kb), and the view pans a little side to side (.cam).
+   The sky (.pxs) drifts against the pan and the near air (.pxn) with it, so depth layers separate as it moves */
+.kb{position:absolute;inset:0;transform-origin:50% 60%;animation:kb 48s cubic-bezier(.3,.45,.4,1) both}
+@keyframes kb{from{transform:scale(1.025)}to{transform:scale(1.09)}}
+.cam{position:absolute;inset:0;animation:cam 60s ease-in-out infinite alternate;will-change:transform}
+@keyframes cam{0%{transform:translate3d(.7%,.25%,0) rotate(-.12deg)}35%{transform:translate3d(.1%,-.1%,0) rotate(.04deg) scale(1.004)}65%{transform:translate3d(-.3%,.1%,0) rotate(-.03deg) scale(1.009)}100%{transform:translate3d(-.8%,-.4%,0) rotate(.13deg) scale(1.003)}}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.pxs{animation:pxs 60s ease-in-out infinite alternate}
+@keyframes pxs{from{transform:translate(-9px,-3px)}to{transform:translate(11px,5px)}}
+.pxn{animation:pxn 60s ease-in-out infinite alternate}
+@keyframes pxn{from{transform:translate(14px,4px)}to{transform:translate(-18px,-7px)}}
+.xin{transform-origin:50% 55%;animation:xin 1.8s cubic-bezier(.25,.6,.3,1) both}
+@keyframes xin{from{transform:scale(1.04)}to{transform:none}}
+/* air: far birds, wind running over the grass, light that slowly swells, firelight living on the walls */
+.abird{animation:abird 56s linear infinite;opacity:0}
+@keyframes abird{0%{transform:translate(0,0);opacity:0}3%{opacity:.8}33%{opacity:.8}36%{transform:translate(1840px,-80px);opacity:0}100%{transform:translate(1840px,-80px);opacity:0}}
+.aflap{transform-box:fill-box;transform-origin:50% 70%;animation:aflap .5s ease-in-out infinite alternate}
+@keyframes aflap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}
+.agust{animation:agust 21s ease-in-out infinite;opacity:0}
+@keyframes agust{0%{transform:translateX(-600px);opacity:0}8%{opacity:1}48%{opacity:1}58%{transform:translateX(2200px);opacity:0}100%{transform:translateX(2200px);opacity:0}}
+.aswell{animation:aswell 26s ease-in-out infinite alternate;opacity:0}
+@keyframes aswell{from{opacity:0}to{opacity:.42}}
+.aflk{animation:aflk 4.3s linear infinite}
+@keyframes aflk{0%{opacity:.03}11%{opacity:.075}19%{opacity:.045}33%{opacity:.09}41%{opacity:.05}57%{opacity:.08}66%{opacity:.035}82%{opacity:.07}100%{opacity:.03}}
+.ashd{animation:ashd 9s ease-in-out infinite alternate}
+@keyframes ashd{0%{transform:translate(-20px,5px)}30%{transform:translate(9px,-4px)}65%{transform:translate(-8px,7px)}100%{transform:translate(18px,0)}}
+.brth{transform-box:fill-box;transform-origin:50% 100%;animation:brth 4.8s ease-in-out infinite alternate}
+@keyframes brth{from{transform:none}to{transform:scale(1.012,1.024)}}
+.etw{animation:etw 7.5s ease-in-out infinite}
+@keyframes etw{0%,86%,100%{transform:none}89%{transform:rotate(-16deg)}92%{transform:rotate(7deg)}95%{transform:rotate(-9deg)}}
+.tsw{transform-box:fill-box;transform-origin:50% 100%;animation:tsw 9s ease-in-out infinite alternate}
+@keyframes tsw{0%{transform:skewX(-.8deg)}50%{transform:skewX(.5deg)}100%{transform:skewX(1.1deg)}}
+/* a touch on the picture: a ring of light where the finger landed */
+.ripl{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;pointer-events:none;z-index:2;
+  background:radial-gradient(circle,rgba(255,231,189,.38) 0,rgba(240,180,88,.16) 34%,rgba(240,180,88,0) 62%);box-shadow:0 0 0 1.5px rgba(255,226,170,.42) inset;
+  animation:ripl 1.25s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes ripl{from{transform:scale(.18);opacity:1}to{transform:scale(1.6);opacity:0}}
+.ripl.r2{animation-delay:.18s;opacity:0;background:none;box-shadow:0 0 0 1px rgba(255,226,170,.3) inset}
+/* nothing moves while the page is hidden */
+html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.cam,.pxs,.pxn,.xin,.abird,.aflap,.agust,.aswell,.aflk,.ashd,.brth,.etw,.tsw{animation:none}.abird,.agust,.ripl{display:none}}
+/* ---------- the journal: the story is someone's diary, written in ink while you read it ----------
+   Every glyph is its own small stroke (.c): it wipes on left to right, lands a little off the line, a little
+   heavier or lighter, wet and bright for a moment, then dries. A pen nib (.nib) rides the line. Struck words are
+   written and then crossed out, {fast} runs hurried and slanted, {slow} presses hard, {note:..} sits in the margin,
+   {drift} lets the letters come loose (small worlds). The choices are not in the journal: they are now. */
+.page{position:relative;margin:2px -6px 0;padding:14px 14px 6px 26px;border-radius:3px 3px 10px 10px;
+  background:
+   linear-gradient(90deg,transparent 15px,var(--rule) 15px,var(--rule) 16px,transparent 16px),
+   radial-gradient(120% 70% at 18% 0%,color-mix(in srgb,var(--tint) 22%,transparent),transparent 70%),
+   radial-gradient(90% 60% at 100% 100%,rgba(255,170,90,.05),transparent 70%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .045' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23p)'/%3E%3C/svg%3E"),
+   linear-gradient(180deg,var(--paper),var(--paper2));
+  box-shadow:0 0 0 1px rgba(255,236,200,.035) inset,0 18px 40px -24px rgba(0,0,0,.8),0 -12px 30px -18px color-mix(in srgb,var(--tint) 50%,transparent)}
+.page::before{content:"";position:absolute;inset:-6px 0 auto;height:12px;pointer-events:none;
+  background:radial-gradient(8px 6px at 10px 6px,var(--bg) 60%,transparent 62%) 0 0/23px 12px repeat-x;opacity:.55}
+.hand,.text,.disc{font-family:Caveat,"Segoe Print","Bradley Hand","Noteworthy",cursive}
+.text{position:relative;font-size:25px;line-height:1.34;color:var(--ink2);letter-spacing:.005em}
+.text p{margin:0 0 10px}
+.text p:not(.ess):not(.letter):not(.say){text-indent:.9em}
+.text .voice{font-style:normal;color:var(--gold2);text-shadow:0 0 14px rgba(255,190,90,.18)}
+.text .letter{font-style:normal;color:#e6dcf2;border-left:2px solid rgba(200,170,255,.22);padding-left:12px;text-indent:0}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.w{white-space:nowrap}
+.c,.hw .w{text-indent:0}
+.c{display:inline-block;position:relative;transform:translateY(var(--y,0)) rotate(var(--r,0deg));will-change:auto}
+.writing .c:not(.on),.writing .ess:not(.on),.writing .hx-note:not(.on){opacity:0}
+.writing > button:not(.on){visibility:hidden}
+.writing .hx-st:not(.x) .hx-sx{transform:scaleX(0)}
+.inked .c.on{animation:ink var(--d,.22s) ease-out both,dry 2.6s ease-out both}
+.inked .ess.on{animation:fade .8s ease both}
+@keyframes ink{from{clip-path:inset(-60% 100% -60% -30%);opacity:.35}to{clip-path:inset(-60% -90% -60% -30%);opacity:1}}
+@keyframes dry{from{color:var(--wet);text-shadow:0 0 9px var(--wetg)}to{color:inherit;text-shadow:none}}
+/* a blot where the pen rested at the end of a word */
+.c.bl::after{content:"";position:absolute;right:-.16em;bottom:.2em;width:.3em;height:.3em;border-radius:50%;background:radial-gradient(circle,currentColor 0,transparent 68%);opacity:.14;pointer-events:none}
+.inked .c.bl.on::after{animation:blot 1.8s ease-out .08s both}
+@keyframes blot{from{transform:scale(.2);opacity:.55}to{transform:scale(1);opacity:.14}}
+/* struck words: written, then a quick unsteady line through them */
+.hx-st{position:relative;color:color-mix(in srgb,currentColor 72%,transparent)}
+.hx-sx{position:absolute;left:-.12em;right:-.12em;top:48%;height:.42em;margin-top:-.21em;pointer-events:none;transform-origin:0 50%;transition:transform .34s cubic-bezier(.4,.1,.3,1);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6.5C18 4.2 30 6.8 48 4.6S82 3.4 99 4.2' stroke='%23e9dcc4' stroke-width='1.6' fill='none' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:.85}
+.hx-fast{letter-spacing:-.01em}
+.hx-fast .c{font-weight:400}
+.hx-slow .c{font-weight:650}
+.hx-slow{letter-spacing:.03em}
+/* a margin note: smaller, a pencil-grey ink, leaning */
+.hx-note{float:right;clear:right;max-width:42%;margin:.1em -4px .2em .7em;padding:0 0 0 .5em;font-size:.72em;line-height:1.18;color:var(--pencil);text-indent:0;transform:rotate(-3.5deg);border-left:1px solid color-mix(in srgb,var(--pencil) 40%,transparent)}
+/* letters that come loose and drift, then gather again */
+.inked .hx-drift .c.on{animation:ink var(--d,.22s) ease-out both,dry 2.6s ease-out both,drf var(--dd,9s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes drf{0%{transform:translateY(var(--y,0)) rotate(var(--r,0deg))}100%{transform:translate(var(--dx,0),calc(var(--y,0) + var(--dy,0))) rotate(calc(var(--r,0deg) + var(--dr,0deg)));opacity:.62}}
+/* the pen */
+.nib{position:absolute;left:0;top:0;width:44px;height:44px;margin:-42px 0 0 -2px;pointer-events:none;z-index:3;opacity:0;transition:transform .09s linear,opacity .6s ease;filter:drop-shadow(0 0 6px var(--wetg))}
+.nib.on{opacity:.85}
+.nib svg{width:100%;height:100%;overflow:visible}
+.text.writing,.disc.writing{cursor:pointer}
+.disc{font-size:23px;line-height:1.3}
+@media(prefers-reduced-motion:reduce){.inked .c.on,.inked .ess.on,.inked .c.bl.on::after,.inked .hx-drift .c.on{animation:none}.nib{display:none}.hx-sx{transition:none}}
+/* the present moment: printed, clear, breathing a little. A thin line of light marks where the journal stops and you begin */
+.choices{position:relative;padding-top:16px}
+.choices::before{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 55%,transparent),transparent);animation:nowb 6s ease-in-out infinite alternate}
+.choices::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px 3px rgba(255,190,100,.45);animation:nowb 6s ease-in-out infinite alternate}
+@keyframes nowb{from{opacity:.35}to{opacity:1}}
+.choices.wait::before,.choices.wait::after{opacity:0;animation:none}
+@media(prefers-reduced-motion:reduce){.choices::before,.choices::after{animation:none}}
+/* light that moves across the whole picture, slow as weather */
+.lsh{position:absolute;inset:-25%;pointer-events:none;z-index:1;background:radial-gradient(32% 40% at 30% 42%,rgba(255,196,130,.11),transparent 70%),radial-gradient(28% 36% at 72% 58%,rgba(160,120,255,.09),transparent 70%),radial-gradient(24% 30% at 52% 20%,rgba(110,240,210,.06),transparent 70%);animation:lsh 74s ease-in-out infinite alternate}
+@keyframes lsh{0%{transform:translate3d(-6%,2%,0) rotate(0)}50%{transform:translate3d(4%,-3%,0) rotate(4deg)}100%{transform:translate3d(7%,3%,0) rotate(-3deg)}}
+/* colour: deeper saturation everywhere; the dream knob (data-dream 0..3) lets hue breathe and glow rise */
+.scene{filter:saturate(1.16) contrast(1.04)}
+.scene[data-dream="1"]{animation:hue1 34s ease-in-out infinite alternate;will-change:filter}
+.scene[data-dream="2"]{animation:hue2 30s ease-in-out infinite alternate;will-change:filter}
+.scene[data-dream="3"]{animation:hue3 26s ease-in-out infinite alternate;will-change:filter}
+@keyframes hue1{from{filter:saturate(1.18) contrast(1.04) hue-rotate(-4deg)}to{filter:saturate(1.3) contrast(1.05) hue-rotate(6deg)}}
+@keyframes hue2{from{filter:saturate(1.25) contrast(1.05) hue-rotate(-12deg) brightness(1.02)}to{filter:saturate(1.45) contrast(1.06) hue-rotate(16deg) brightness(1.05)}}
+@keyframes hue3{0%{filter:saturate(1.35) contrast(1.06) hue-rotate(-24deg) brightness(1.03)}50%{filter:saturate(1.6) contrast(1.07) hue-rotate(10deg) brightness(1.07)}100%{filter:saturate(1.45) contrast(1.06) hue-rotate(32deg) brightness(1.04)}}
+.dbl{transform-box:fill-box;transform-origin:50% 50%;animation:dbl 11s ease-in-out infinite alternate}
+@keyframes dbl{from{transform:scale(.9);opacity:.6}to{transform:scale(1.1);opacity:1}}
+.dbio{animation:dbio 12s ease-in-out infinite;opacity:0}
+@keyframes dbio{0%{transform:translate(0,0);opacity:0}18%{opacity:1}45%{opacity:.3;transform:translate(9px,-14px)}70%{opacity:.95}100%{transform:translate(-7px,-30px);opacity:0}}
+.daur{transform-box:fill-box;transform-origin:50% 100%;animation:daur 32s ease-in-out infinite alternate}
+@keyframes daur{0%{transform:translateX(-40px) skewX(-4deg) scaleY(.92);opacity:.55}50%{opacity:1}100%{transform:translateX(46px) skewX(5deg) scaleY(1.08);opacity:.7}}
+.dflow{animation:dflow 14s linear infinite}
+@keyframes dflow{from{stroke-dashoffset:1700}to{stroke-dashoffset:0}}
+.dspin{animation:mspin 200s linear infinite}
+.dspinr{animation:mspin 260s linear infinite reverse}
+.dbrm{animation:dbrm 9s ease-in-out infinite alternate}
+@keyframes dbrm{from{transform:scale(.94);opacity:.7}to{transform:scale(1.05);opacity:1}}
+.dring{animation:dring 12s ease-out infinite;opacity:0}
+@keyframes dring{0%{transform:scale(.35);opacity:0}20%{opacity:.8}100%{transform:scale(1.35);opacity:0}}
+.dfr{animation:dfr 8s ease-in-out infinite alternate}
+@keyframes dfr{from{opacity:.45}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lsh,.scene[data-dream],.dbl,.dbio,.daur,.dflow,.dspin,.dspinr,.dbrm,.dring,.dfr{animation:none}.dbio{opacity:.7}.dring{opacity:.25}}
+.choices{transition:opacity .2s ease}
+.choices.wait{opacity:0;pointer-events:none}
+.choices.cin button{animation:cin .7s ease both}
+.choices.cin button:nth-child(2){animation-delay:.12s}.choices.cin button:nth-child(3){animation-delay:.24s}.choices.cin button:nth-child(4){animation-delay:.36s}
+@keyframes cin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.choices.cin button{animation:none}}
+.lsway{transform-origin:1180px 70px;animation:lsw 5.6s ease-in-out infinite alternate}
+@keyframes lsw{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.mote{animation:mote 16s linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.85}50%{transform:translate(26px,-40px)}85%{opacity:.6}100%{transform:translate(-12px,-90px);opacity:0}}
+.rip{animation:rip 6s ease-out infinite;opacity:0}
+@keyframes rip{0%{transform:scale(.2);opacity:.55}100%{transform:scale(1.8);opacity:0}}
+.ffly{animation:ffly 9s ease-in-out infinite}
+@keyframes ffly{0%{transform:translate(0,0);opacity:0}18%{opacity:.95}40%{opacity:.25}55%{transform:translate(22px,-16px);opacity:.85}80%{opacity:.1}100%{transform:translate(-14px,-34px);opacity:0}}
+.breath{animation:breath 4.7s ease-out infinite;opacity:0}
+@keyframes breath{0%{transform:translate(0,0) scale(.3);opacity:0}12%{opacity:.5}100%{transform:translate(70px,-26px) scale(1.7);opacity:0}}
+.grow{animation:grow 16s ease-out both,glow 3.4s ease-in-out 16s infinite alternate}
+@keyframes grow{from{transform:scale(.05);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes glow{from{opacity:.75}to{opacity:1}}
+.wind{transform-box:fill-box;transform-origin:50% 100%;animation:wind 5.2s ease-in-out infinite alternate}
+@keyframes wind{0%{transform:skewX(-1deg)}45%{transform:skewX(-5deg)}70%{transform:skewX(-2deg)}100%{transform:skewX(-6deg)}}
+.flick{animation:flick 2.9s steps(1,end) infinite}
+@keyframes flick{0%{opacity:.8}17%{opacity:.95}31%{opacity:.86}48%{opacity:1}63%{opacity:.82}79%{opacity:.93}}
+.slow{animation-duration:7s}
+@media(prefers-reduced-motion:reduce){.kb,.lsway,.mote,.rip,.ffly,.breath,.grow,.wind,.flick{animation:none}.rip,.breath{opacity:0}}
+/* atmosphere: slow light, weather and small particles (transform and opacity only) */
+.lbr{animation:lbr 9s ease-in-out infinite alternate}
+@keyframes lbr{from{opacity:.8}to{opacity:1}}
+.cld{animation:cld 150s ease-in-out infinite alternate}
+@keyframes cld{from{transform:translateX(-50px)}to{transform:translateX(60px)}}
+.snow{animation:snow 16s linear infinite;opacity:0}
+@keyframes snow{0%{transform:translate(0,-60px);opacity:0}8%{opacity:.9}35%{transform:translate(22px,260px)}65%{transform:translate(-14px,600px)}92%{opacity:.75}100%{transform:translate(12px,960px);opacity:0}}
+.steam{animation:steam 7s ease-out infinite;opacity:0}
+@keyframes steam{0%{transform:translate(0,0) scale(.5);opacity:0}25%{opacity:.42}100%{transform:translate(26px,-170px) scale(1.7);opacity:0}}
+.spark{animation:spark 3.6s ease-out infinite;opacity:0}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}55%{transform:translate(-14px,-150px);opacity:.8}100%{transform:translate(22px,-330px);opacity:0}}
+.ray{animation:ray 12s ease-in-out infinite alternate}
+@keyframes ray{0%{opacity:.35}50%{opacity:.85}100%{opacity:.5}}
+.bokeh{animation:bokeh 22s ease-in-out infinite alternate}
+@keyframes bokeh{from{transform:translate(-18px,10px);opacity:.55}to{transform:translate(20px,-16px);opacity:1}}
+.caus{animation:caus 10s ease-in-out infinite alternate}
+@keyframes caus{from{transform:translate(-12px,0);opacity:.25}to{transform:translate(12px,-8px);opacity:.75}}
+.leaf{transform-box:fill-box;transform-origin:50% 50%;animation:leaf 14s linear infinite;opacity:0}
+@keyframes leaf{0%{transform:translate(0,-40px) rotate(0);opacity:0}10%{opacity:.9}50%{transform:translate(-60px,330px) rotate(200deg)}90%{opacity:.8}100%{transform:translate(30px,700px) rotate(400deg);opacity:0}}
+.shoot{animation:shoot 17s linear infinite;opacity:0}
+@keyframes shoot{0%{transform:translate(0,0);opacity:0}1%{opacity:1}5%{transform:translate(300px,188px);opacity:0}100%{transform:translate(300px,188px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.shoot{animation:none;opacity:0}.lbr,.cld,.ray,.bokeh,.caus{animation:none}.snow,.leaf{animation:none;opacity:.6}.steam,.spark{animation:none;opacity:0}}
+.choices button.begin{background:transparent;border-style:dashed;color:var(--dim);font-size:16px;padding-top:10px;padding-bottom:10px}
+.foot .fb{display:flex;gap:18px}
+/* things you can touch in the picture: no labels, only light */
+.hs{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.hs .hit{fill:#000;fill-opacity:0;pointer-events:all}
+.hs .hg{opacity:0;transition:opacity .45s ease;pointer-events:none}
+@media(hover:hover){.hs:hover .hg{opacity:.5}}
+.hs:focus-visible .hg{opacity:.75}
+.hs.got .hg{transition-duration:.9s}
+.hs.tap .hg{animation:hstap 1.3s ease-out}
+@keyframes hstap{0%{opacity:.8}100%{opacity:0}}
+.hots.first .hg{animation:hsfirst 2.6s ease-in-out 2}
+@keyframes hsfirst{0%,100%{opacity:0}50%{opacity:.42}}
+@media(prefers-reduced-motion:reduce){.hots.first .hg,.hs.tap .hg{animation:none}}
+.disc:not(:empty){position:relative;margin:4px 0 6px;padding:10px 6px 2px;border-top:1px dashed rgba(240,180,88,.3);background:linear-gradient(180deg,rgba(240,180,88,.07),transparent 80%);color:#f0e4cc}
+.text .ess,.disc .ess{font-family:Alegreya,Georgia,serif;line-height:1.55}
+.disc p{margin:0 0 10px}
+.disc .dgo{font:inherit;font-family:Alegreya,Georgia,serif;font-size:16px;font-style:italic;color:var(--gold);background:none;border:0;border-bottom:1px dashed #6a5a3a;padding:4px 0 2px;margin:0 0 12px;cursor:pointer}
+.disc .dgo::before{content:"\2192  "}
+.disc .dgo:hover,.disc .dgo:focus-visible{border-bottom-color:var(--gold);outline:none}
+.disc .ess{font-size:16px;color:var(--dim)}
+.disc .ess b{color:#cdbb98;font-weight:600;letter-spacing:.02em}
+.text .ess{font-size:16px;color:var(--dim)}
+/* going inside: lens, zoom, slow living motion (transforms and opacity only) */
+.mbob{transform-box:fill-box;transform-origin:50% 50%;animation:mbob 12s ease-in-out infinite alternate}
+@keyframes mbob{from{transform:translate(-8px,6px) rotate(-4deg)}to{transform:translate(8px,-8px) rotate(4deg)}}
+.mbreathe{transform-box:fill-box;transform-origin:50% 50%;animation:mbr 5.5s ease-in-out infinite alternate}
+@keyframes mbr{from{transform:scale(.97)}to{transform:scale(1.035)}}
+.mrise{animation:mrise 20s linear infinite;opacity:0}
+@keyframes mrise{0%{transform:translate(0,140px);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate(24px,-560px);opacity:0}}
+.mdr{animation:mdr 14s ease-in-out infinite alternate}
+@keyframes mdr{from{transform:translate(-10px,4px)}to{transform:translate(12px,-10px)}}
+.mpulse{animation:mpulse 4s ease-in-out infinite;opacity:.1}
+@keyframes mpulse{0%,100%{opacity:.08}50%{opacity:.95}}
+.mspin{transform-origin:800px 450px;animation:mspin 140s linear infinite}
+.mspinr{transform-origin:800px 450px;animation:mspin 210s linear infinite reverse}
+@keyframes mspin{to{transform:rotate(360deg)}}
+.iris{transform-origin:800px 450px;animation:iris 2.6s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes iris{0%{transform:scale(.28);opacity:1}55%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.zin{animation:zin 1.5s cubic-bezier(.25,.7,.3,1) both}
+@keyframes zin{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.zout{animation:zout 1.5s cubic-bezier(.25,.7,.3,1) both}
+@keyframes zout{from{transform:scale(2.6);opacity:0}to{transform:none;opacity:1}}
+.kb.out{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.mbob,.mbreathe,.mrise,.mdr,.mpulse,.mspin,.mspinr,.iris,.zin,.zout{animation:none}.mpulse{opacity:.5}.mrise{opacity:.6}.iris{display:none}}
+/* ---------- stillness and visitors: sit a while, and things come closer ----------
+   The sit mark lives low on the picture. Visitors are drawn into the picture with an arrival (mist, trees, water, a glow,
+   a flight), breathe while they stay, and leave the same way. Their words are not ink: they write themselves in light. */
+.sitb{position:absolute;left:max(10px,env(safe-area-inset-left,0px));bottom:10px;z-index:3;display:flex;align-items:center;gap:8px;min-height:40px;font:21px/1 Caveat,"Segoe Print",cursive;color:#efe3cb;background:rgba(18,14,26,.3);border:1px solid rgba(255,236,200,.13);border-radius:999px;padding:4px 14px 6px 11px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.8s ease,background .5s,border-color .5s;-webkit-tap-highlight-color:transparent}
+.sitb.on{opacity:.46;pointer-events:auto}
+.sitb:hover,.sitb:focus-visible{opacity:.9;outline:none;border-color:rgba(240,180,88,.5)}
+.sitb i{width:11px;height:11px;border-radius:50%;border:1.5px solid currentColor;display:inline-block;position:relative;flex:none}
+.sitb i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .8s}
+.sitb[aria-pressed="true"]{background:rgba(240,180,88,.07)}
+.sitb.on[aria-pressed="true"]{opacity:.6}
+.sitb[aria-pressed="true"] i::after{opacity:.85;animation:sitb 5.5s ease-in-out infinite alternate}
+@keyframes sitb{from{transform:scale(.35)}to{transform:scale(1.15)}}
+.sitv{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 58%,transparent 42%,rgba(6,4,12,.45) 100%);opacity:0;transition:opacity 5s ease}
+.scene.sitting .sitv{opacity:1}
+.vis .vsp{opacity:0;transition:opacity 1.4s ease}
+.scene.spk .vis .vsp{animation:vsp 1.9s ease-in-out infinite alternate}
+@keyframes vsp{from{opacity:.2}to{opacity:.8}}
+.va,.vl,.vland,.vflyb{transform-box:fill-box;transform-origin:50% 100%}
+.va-mist{animation:vaMist 4.4s cubic-bezier(.3,.5,.3,1) both}
+@keyframes vaMist{0%{opacity:0;transform:translateY(8px) scale(.97)}45%{opacity:.35}100%{opacity:1;transform:none}}
+.va-trees{animation:vaTrees 4.8s cubic-bezier(.3,.5,.3,1) both}
+@keyframes vaTrees{0%{opacity:0;transform:translateX(-150px)}35%{opacity:.55}100%{opacity:1;transform:none}}
+.va-walk{animation:vaWalk 5.6s cubic-bezier(.3,.5,.4,1) both}
+@keyframes vaWalk{0%{opacity:0;transform:translateX(-260px)}25%{opacity:1}100%{opacity:1;transform:none}}
+.va-water{animation:vaWater 4.2s cubic-bezier(.25,.6,.3,1) both}
+@keyframes vaWater{0%{opacity:0;transform:translateY(70px)}50%{opacity:.6}100%{opacity:1;transform:none}}
+.va-glow{animation:vaGlow 5.2s ease both}
+@keyframes vaGlow{0%,32%{opacity:0;transform:scale(.55)}100%{opacity:1;transform:none}}
+.va-fly .vland{animation:vaLand 3.8s ease both}
+@keyframes vaLand{0%,72%{opacity:0}100%{opacity:1}}
+.va-fly .vflyb{animation:vaFly 3.8s cubic-bezier(.3,.4,.4,1) both}
+@keyframes vaFly{0%{opacity:0;transform:translate(-560px,-380px) scale(.7)}14%{opacity:1}76%{opacity:1;transform:translate(0,-26px) scale(1)}100%{opacity:0;transform:translate(0,-8px) scale(1)}}
+.vl-mist{animation:vlMist 3.6s ease-in both}
+@keyframes vlMist{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px) scale(1.02)}}
+.vl-trees,.vl-walk{animation:vlTrees 4.2s ease-in both}
+@keyframes vlTrees{0%{opacity:1;transform:none}100%{opacity:0;transform:translateX(180px)}}
+.vl-water{animation:vlWater 3.6s ease-in both}
+@keyframes vlWater{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(60px)}}
+.vl-glow{animation:vlGlow 4.2s ease-in both}
+@keyframes vlGlow{0%{opacity:1;transform:none}60%{opacity:.5}100%{opacity:0;transform:scale(.5)}}
+.vl-fly .vland{animation:vlLand 1.2s ease-in both}
+@keyframes vlLand{to{opacity:0}}
+.vl-fly .vflyb{animation:vlFly 3.6s cubic-bezier(.5,0,.7,.6) both}
+@keyframes vlFly{0%{opacity:0;transform:translate(0,-8px)}12%{opacity:1}100%{opacity:0;transform:translate(560px,-420px) scale(.6)}}
+.vmist{transform-box:fill-box;transform-origin:50% 50%;animation:vmist 6.5s ease-out both}
+@keyframes vmist{0%{opacity:.85;transform:scale(.7)}100%{opacity:0;transform:scale(1.6)}}
+.vglo{transform-box:fill-box;transform-origin:50% 50%;animation:vglo 5.4s ease-out both}
+@keyframes vglo{0%{opacity:0;transform:scale(.15)}32%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.vrip{transform-box:fill-box;transform-origin:50% 50%;animation:vrip 3.6s ease-out both;opacity:0}
+@keyframes vrip{0%{opacity:.7;transform:scale(.2)}100%{opacity:0;transform:scale(1.8)}}
+.vtilt{transform-box:fill-box;transform-origin:20% 85%;animation:vtilt 9s ease-in-out infinite}
+@keyframes vtilt{0%,28%,100%{transform:none}34%,56%{transform:rotate(-13deg)}62%,78%{transform:rotate(7deg)}84%{transform:none}}
+.vhov{animation:vhov 3.4s ease-in-out infinite alternate}
+@keyframes vhov{0%{transform:translate(-3px,-6px)}50%{transform:translate(4px,2px)}100%{transform:translate(-1px,5px)}}
+.vwing{transform-box:fill-box;transform-origin:50% 100%;animation:vwing .08s linear infinite alternate}
+@keyframes vwing{from{transform:scaleY(1)}to{transform:scaleY(.3)}}
+.vmoth{transform-box:fill-box;transform-origin:50% 50%;animation:vmoth 5.5s ease-in-out infinite}
+@keyframes vmoth{0%,60%,100%{transform:none}70%{transform:scaleX(.22)}80%{transform:none}88%{transform:scaleX(.4)}}
+.vthroat{transform-box:fill-box;transform-origin:50% 0;animation:vthroat 1.7s ease-in-out infinite alternate}
+@keyframes vthroat{from{transform:scale(1,.55)}to{transform:scale(1.12,1.2)}}
+.vblink{transform-box:fill-box;transform-origin:50% 50%;animation:vblink 6.8s ease-in-out infinite}
+@keyframes vblink{0%,93%,100%{transform:none}96%{transform:scaleY(.08)}}
+.vtail{transform-box:fill-box;transform-origin:100% 50%;animation:vtail 1.9s ease-in-out infinite alternate}
+@keyframes vtail{from{transform:skewY(-9deg)}to{transform:skewY(9deg)}}
+.vswim{animation:vswim 7s ease-in-out infinite alternate}
+@keyframes vswim{from{transform:translate(-10px,2px)}to{transform:translate(10px,-2px)}}
+.vsw{transform-box:fill-box;transform-origin:50% 100%;animation:vsw 15s ease-in-out infinite alternate}
+@keyframes vsw{from{transform:skewX(-1.1deg)}to{transform:skewX(1deg) scale(1.006)}}
+.vrimp{animation:vrimp 7.5s ease-in-out infinite alternate}
+@keyframes vrimp{from{opacity:.45}to{opacity:.95}}
+.jfl{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(circle at var(--jx,50%) var(--jy,60%),rgba(232,255,246,.92),rgba(180,140,255,.38) 28%,rgba(20,10,40,0) 72%);opacity:0;animation:jfl 2.8s ease-in-out forwards}
+@keyframes jfl{0%{opacity:0}42%{opacity:.88}100%{opacity:0}}
+.text p.say{font-family:"Cormorant Garamond",Alegreya,Georgia,serif;font-style:italic;font-weight:500;font-size:23px;line-height:1.42;letter-spacing:.03em;color:var(--say,#dcecff);margin:4px 0 12px;padding-left:1.15em;position:relative;text-shadow:0 0 14px color-mix(in srgb,var(--say,#dcecff) 40%,transparent)}
+.text p.say::before{content:"";position:absolute;left:.15em;top:.6em;width:.36em;height:.36em;border-radius:50%;background:var(--say,#dcecff);box-shadow:0 0 10px 2px color-mix(in srgb,var(--say,#dcecff) 55%,transparent);opacity:.65}
+.inked .say .c.on{animation:sayin 1.4s ease-out both}
+@keyframes sayin{0%{opacity:0;transform:translateY(calc(var(--y,0) + .24em));text-shadow:0 0 18px var(--say,#dcecff)}45%{opacity:.95}100%{opacity:.94;transform:translateY(var(--y,0))}}
+@media(prefers-reduced-motion:reduce){.sitb i::after,.scene.spk .vis .vsp,.va,.vl,.vland,.vflyb,.vmist,.vglo,.vrip,.vtilt,.vhov,.vwing,.vmoth,.vthroat,.vblink,.vtail,.vswim,.vsw,.vrimp,.inked .say .c.on{animation:none!important}
+  .vflyb,.vmist,.vglo,.vrip,.jfl{display:none}.vl{opacity:0}.sitb,.sitv{transition:none}}
+</style>
+<link rel="stylesheet" href="blend.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="scene" id="scene" aria-label="The picture: tap things, hold to lean in, hold empty ground to sit">
+    <div class="pan" id="pan"></div>
+    <div class="glints" id="glints" aria-hidden="true"></div>
+    <div class="petals" id="petals"></div>
+    <div class="where" id="where" role="button" tabindex="0"></div>
+  </div>
+  <div class="sheet" id="sheet">
+    <button class="grab" id="grab" type="button" aria-label="Open the journal"><i></i></button>
+    <div class="page jpage"><div class="traces" id="traces" aria-hidden="true"></div><div id="journal" class="text journal" aria-live="polite"></div></div>
+  </div>
+  <div class="dock" id="dock" aria-label="Your hands and pack">
+    <button class="hand" data-slot="L" type="button" aria-label="Left hand"></button>
+    <div class="pack" id="pack"><button class="slot" data-slot="P0" type="button"></button><button class="slot" data-slot="P1" type="button"></button><button class="slot" data-slot="P2" type="button"></button><button class="slot" data-slot="P3" type="button"></button></div>
+    <button class="hand" data-slot="R" type="button" aria-label="Right hand"></button>
+    <button class="sit" id="sitb" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>sit</span></button>
+  </div>
+  <div class="pm" id="pm" aria-live="polite"><div class="page pmpage"><div id="pmtext" class="text"></div></div><div id="choices" class="choices"></div></div>
+  <div class="pd" id="pd" role="button" tabindex="0"></div>
+  <div class="book" id="book" aria-label="The journal"></div>
+</div>
+<script>
+/* Load order: the kit, the ten story files (harvested read-only for their art, sound and words), the engine, the
+   material worlds, then the regions. A file that fails to load is skipped with a warning. Adding a region file is one line. */
+window.BL_FILES=[
+ 'kit.js',
+ 'story/ch1.js','story/micro.js','story/hearth.js','story/animals.js','story/waters.js',
+ 'story/garden.js','story/deep.js','story/arc.js','story/secrets.js','story/visitors.js',
+ 'harvest.js','engine.js','worlds.js',
+ 'regions/a_opening.js',
+ 'regions/b_barn.js',
+ 'regions/c_water.js',
+ 'regions/d_garden.js',
+];
+window.BL_LOADED=new Promise(res=>{const L=window.BL_FILES;let left=L.length;const done=()=>{if(--left<=0)res()};
+  L.forEach(src=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=done;e.onerror=()=>{console.warn('file failed to load:',src);done()};document.body.appendChild(e)})});
+</script>
+</body>
+</html>

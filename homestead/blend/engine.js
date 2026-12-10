@@ -1,0 +1,927 @@
+/* engine.js: the blended interaction core. The story's surface (painted picture, journal hand, dream layer, sound,
+   stillness and visitors) over the old game's world (things you touch, carry and combine, puzzles across places,
+   verbs that loosen). Read PLUGIN.md. Regions call BL.region({...}). The engine owns gestures, petals, hands and pack,
+   rules, the journal writer, the lens, stillness and visitors, page mode, time, put-it-down and save. */
+(()=>{
+const BL=window.BL;
+const $=id=>document.getElementById(id);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const still=()=>RM.matches||document.documentElement.classList.contains('rm');
+const now=()=>Date.now();
+const arr=x=>x==null||x===false?[]:Array.isArray(x)?x:[x];
+const call=(f,...a)=>{try{return typeof f=='function'?f(...a):f}catch(e){console.warn('[blend]',e);return null}};
+const SAVE='homestead_blend_v1';
+
+/* ================= the registry ================= */
+const PLACES={},THINGS={},ITEMS={},COMBOS=[],PAGES={},LINKS=[],TIMERS={},MINI={},REGIONS={},SEASON={};
+const HOOKS={still:[],nightfall:[],enter:[],leave:[],away:[],act:[],night:[]};
+const TEXTS=[];           /* static strings the regions registered, for the lint */
+const DOING=['take','open','make'],BEING=['ask','listen','stay','soften','release'];
+const VERBS=[...DOING,...BEING,'go','give'];
+const KIND_TEMP={out:'cold',room:'warm',barn:'dry',cellar:'cold',micro:'dry'};
+function collect(o,depth=0){if(depth>7||o==null)return;
+  if(typeof o=='string'){TEXTS.push(o);return}
+  if(Array.isArray(o)){o.forEach(x=>collect(x,depth+1));return}
+  if(typeof o=='object')for(const[k,v]of Object.entries(o)){
+    if(['at','art','live','beds','sfx','oneshots','id','icon','draw','mat','world','glyph','go','set','unset','inc','give','take','swap','setDown','page','trace','pen','state','accepts','roam','places','bed','kind','temp','letgo','skilled','a','b','make','item','to','from','fork','rise','micro','mini','if','when','fx','view','ink','glow','arrive','leave','talk','sound','figure','where','stillness','dream','sit','speaker','journey','teach','flag','after','each','step','region','key','who'].includes(k)&&k!='where')continue;
+    if(k=='where'&&typeof v=='string'){TEXTS.push(v);continue}
+    if(k=='where')continue;
+    collect(v,depth+1)}}
+BL.region=function(m){
+  const id=m.id||'anon';REGIONS[id]=m;const pre=id+'_';
+  const chk=(k,what)=>{if(!k.startsWith(pre)&&!(m.public||[]).includes(k))console.warn(`[${id}] ${what} "${k}" should start with ${pre}`)};
+  for(const[k,p]of Object.entries(m.places||{})){chk(k,'place');PLACES[k]={sit:true,...p,id:k,region:id}}
+  for(const[k,w]of Object.entries(m.worlds||{})){chk(k,'world');PLACES[k]={kind:'micro',sit:true,dream:2,...w,id:k,region:id,world:true};
+    if(w.art&&!MIC.has(w.art)){MIC.add(w.art);try{HS.ext({micro:[w.art]})}catch(e){}}
+    for(const[tk,t]of Object.entries(w.things||{}))THINGS[tk]={...t,id:tk,place:tk.split('.')[0]};
+    if(w.rise){const [label,to]=w.rise;THINGS[k+'.rise']={id:k+'.rise',place:k,at:w.riseAt||[800,90,220,70],label,go:to,look:w.riseLook||null,rise:true}}}
+  for(const[k,t]of Object.entries(m.things||{})){chk(k,'thing');THINGS[k]={...t,id:k,place:k.split('.')[0]}}
+  for(const[k,it]of Object.entries(m.items||{})){chk(k,'item');ITEMS[k]={...it,id:k,region:id}}
+  (m.combos||[]).forEach(c=>COMBOS.push({...c,region:id}));
+  for(const[k,p]of Object.entries(m.pages||{})){chk(k,'page');PAGES[k]=p}
+  (m.links||[]).forEach((l,i)=>LINKS.push({...l,id:id+'_link'+i,region:id}));
+  if((m.links||[]).length>6)console.warn(`[${id}] more than 6 links`);
+  Object.assign(TIMERS,m.timers||{});
+  for(const[k,f]of Object.entries(m.mini||{}))MINI[k]=f;
+  if(m.season)SEASON[id]=m.season;
+  const h=m.hooks||{};for(const k of Object.keys(HOOKS))if(h[k])HOOKS[k].push(h[k]);
+  (m.visitors||[]).forEach(v=>HS.visitor(v));
+  if(m.art)Object.assign(ART,m.art);
+  if(m.live)Object.assign(LIVE,m.live);
+  if(m.dream)Object.assign(HS.DREAM,m.dream);
+  (m.micro||[]).forEach(a=>MIC.add(a));
+  try{HS.ext({beds:m.beds,oneshots:m.oneshots,sfx:m.sfx,micro:m.micro,outdoor:m.outdoor,soft:m.soft})}catch(e){}
+  if(m.start)BL.START=m.start;
+  collect({places:m.places,worlds:m.worlds,things:m.things,items:m.items,combos:m.combos,pages:m.pages,links:m.links,timers:m.timers});
+  return m;
+};
+
+/* ================= state ================= */
+let S;
+function fresh(){return{place:null,from:null,items:{},seen:{},vr:{},acts:0,pg:0,ticks:0,visits:0,day:1,chap:'ch1',season:'spring',
+  stl:{},met:{},vseen:{},marks:[],pages:[],been:[],ways:{},found:{},log:[],traces:[],grip:{pts:{},grasp:0,ghostUse:0},mw:0,mw3:0,
+  colored:{},pd:{n:0,last:0,at:0},nudged:{},stuck:{},ess:[],seenPlace:[],lastW:{place:null,t:0},ghost:null,lamp:0,lit:0}}
+BL.reset=()=>{S=fresh();BL.S=S;try{localStorage.removeItem(SAVE)}catch(e){}};
+Object.defineProperty(BL,'S',{get:()=>S,set:v=>{S=v},configurable:true});
+let saveT=0;
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}},250)}
+function load(){try{const x=JSON.parse(localStorage.getItem(SAVE)||'null');if(x&&x.place&&PLACES[x.place]){S=Object.assign(fresh(),x);BL.S=S;return true}}catch(e){}return false}
+
+/* ================= hands and pack ================= */
+const SLOTS=['L','R','P0','P1','P2','P3'];
+const at=id=>S.items[id]&&S.items[id].at;
+const inSlot=sl=>Object.keys(S.items).find(k=>S.items[k].at===sl)||null;
+const held=()=>['L','R'].map(inSlot).filter(Boolean);
+const carried=()=>SLOTS.map(inSlot).filter(Boolean);
+const has=id=>SLOTS.includes(at(id));
+const free=(list)=>list.find(sl=>!inSlot(sl));
+BL.has=has;BL.held=held;BL.carried=carried;BL.inSlot=inSlot;
+BL.st=id=>S.items[id]?S.items[id].st:null;
+function give(id,st){
+  if(!ITEMS[id])console.warn('give: unknown item',id);
+  if(has(id)){if(st!=null)S.items[id].st=st;return true}
+  const sl=free(['R','L'])||free(['P0','P1','P2','P3']);if(!sl)return false;
+  const it=ITEMS[id]||{};S.items[id]={st:st!=null?st:(it.states?it.states[0]:(it.st||null)),at:sl,t:S.ticks};
+  setTimeout(()=>{const b=document.querySelector(`[data-slot="${sl}"]`);if(b){b.classList.remove('glow');void b.offsetWidth;b.classList.add('glow')}},30);
+  return true}
+function drop(id){delete S.items[id]}
+function toHand(id){const a=at(id);if(a=='L'||a=='R')return a;const sl=free(['R','L']);if(sl){S.items[id].at=sl;return sl}
+  /* both hands full: swap with the right hand */
+  const r=inSlot('R');if(r){S.items[r].at=a}S.items[id].at='R';return 'R'}
+function setDown(id,place,x,y){if(!S.items[id])return;S.items[id].at=[place,Math.round(x),Math.round(y)];S.items[id].temp=placeTemp(place)}
+const placeTemp=p=>{const P=PLACES[p]||{};return P.temp||KIND_TEMP[P.kind||'out']||'dry'};
+const itemsHere=p=>Object.entries(S.items).filter(([k,v])=>Array.isArray(v.at)&&v.at[0]==p).map(([k])=>k);
+BL.give=give;BL.drop=drop;BL.setDown=setDown;BL.itemsHere=p=>itemsHere(p||S.place);
+
+/* ================= the grip: verbs that fade ================= */
+const CHI={ch1:1,arc_ch2:2,arc_ch3:3,arc_ch4:4,arc_ch5:5,arc_ch6:6};
+const chapN=()=>CHI[S.chap]||(+String(S.chap||'').replace(/\D/g,'')||1);
+const points=()=>Object.keys(S.grip.pts).length-Math.min(3,S.grip.grasp||0);
+function gripOf(v){const p=points(),c=chapN();
+  switch(v){
+    case'take':return c>=4?'gone':p>=5&&c>=2?'ghost':'held';
+    case'make':return c>=5?'gone':c>=3?'ghost':'held';
+    case'open':return c>=5?'ghost':'held';
+    case'ask':case'listen':return 'shown';
+    case'stay':return p>=3||c>=2?'shown':'hidden';
+    case'soften':return p>=5&&c>=2?'shown':'hidden';
+    case'release':return c>=4?'shown':'hidden';
+    default:return 'held'}}
+BL.grip=gripOf;BL.points=()=>points();
+
+/* ================= rules ================= */
+const passes=(r,ctx)=>!r||!r.if||!!call(r.if,S,ctx);
+function pick(rule,ctx){if(rule==null)return null;if(Array.isArray(rule)){for(const r of rule)if(r&&passes(r,ctx))return r;return null}return passes(rule,ctx)?rule:null}
+const rules=(...a)=>a;
+BL.R={rules,once:(flag,r)=>({...r,if:s=>!s[flag]&&(!r.if||r.if(s)),set:[].concat(r.set||[],flag)}),
+  has:id=>s=>has(id),not:f=>s=>!s[f],flag:f=>s=>!!s[f],all:(...fs)=>s=>fs.every(f=>f(s)),any:(...fs)=>s=>fs.some(f=>f(s))};
+const POOL={take:["I try to take it. It isn't the kind of thing that comes away in a hand.","My hand closes on it and opens again. It stays."],
+  open:["I try to open it. It isn't that kind of thing.","There's nothing here to open. I try anyway."],
+  make:["My hands look for something to make of it, and don't find it.","Not now. Nothing in it wants making."],
+  ask:["I ask, quietly. Nothing answers I can hear.","I ask. The question stays in the air a moment, then goes wherever questions go."],
+  listen:["I listen. Wind, mostly. My own breath.","I hold still and listen. A small sound, then not."],
+  stay:["I stay with it a while.","I stay. It doesn't mind."],soften:["I let my hands go soft.","Something in my shoulders lets go."],
+  release:["I let it be.","I open my hand, though there was nothing in it."],give:["I hold it out. Nothing takes it."],
+  use:["Nothing. It doesn't want that.","I try it. No.","They don't go together, not like this."],combine:["They don't go together. Not like this.","I hold the two together. Nothing happens between them."],
+  go:["There's no way through there."]};
+const pool=k=>{const L=POOL[k]||POOL.use;S.pi=(S.pi||0)+1;return L[S.pi%L.length]};
+/* apply one rule; returns lines written */
+function apply(r,ctx){
+  const lines=[];let progress=!!r.hint;
+  for(const f of arr(r.set)){S[f]=S[f]&&typeof S[f]=='number'?S[f]:1;progress=true}
+  for(const f of arr(r.unset)){delete S[f];progress=true}
+  for(const f of arr(r.inc)){S[f]=(S[f]||0)+1;progress=true}
+  if(r.take)for(const i of arr(r.take)){drop(i);progress=true}
+  if(r.swap){const [a,b]=r.swap;const sl=at(a);drop(a);if(sl&&!Array.isArray(sl)){S.items[b]={st:ITEMS[b]&&ITEMS[b].states?ITEMS[b].states[0]:null,at:sl}}else give(b);progress=true}
+  if(r.give)for(const i of arr(r.give)){if(!give(i)){lines.push("My hands are full.");}progress=true}
+  if(r.setDown){const id=r.setDown,P=ctx&&ctx.thing&&ctx.thing.at||[800,800];setDown(id,S.place,P[0]+30,P[1]+20);progress=true}
+  if(r.state){for(const x of arr(r.state)){if(S.items[x.item])S.items[x.item].st=x.to}progress=true}
+  if(r.clock)tick(r.clock);
+  if(r.letgo&&!S.grip.pts[r.letgo]){S.grip.pts[r.letgo]=S.ticks+1}
+  if(r.grasp){S.grip.grasp=Math.min(3,(S.grip.grasp||0)+1);if(DOING.some(v=>gripOf(v)=='ghost')&&!S.grip.gl){S.grip.gl=1;lines.push("My hand closed before I decided to.")}}
+  if(r.trace&&!S.traces.includes(r.trace)){S.traces.push(r.trace);traces()}
+  if(r.dream){const l=r.dream;S.dl={l,n:2}}
+  if(r.skilled){S.skilledPending=r.skilled;S.skills=S.skills||[];if(!S.skills.includes(r.skilled))S.skills.push(r.skilled)}
+  let say=r.say;if(typeof say=='function')say=call(say,S,ctx);
+  lines.unshift(...arr(say));
+  if(r.essentials){const e=r.essentials;lines.push({e});if(!S.ess.includes(e))S.ess.push(e)}
+  if(r.sfx){const [nm,o]=Array.isArray(r.sfx)?r.sfx:[r.sfx];try{HS.sfx(nm,o)}catch(e){}}
+  if(r.act)BL.act(r.act);
+  if(r.ghost)ghostLine(r.ghost);
+  if(r.fx)call(r.fx,S,ctx);
+  return{lines,progress};
+}
+/* the one entry point for every act: a petal, a drag, a combine, a rhythm beat that resolves */
+function doAct(rule,ctx,kind){
+  S.acts++;closeFan();sitStop();STL.idle=0;
+  const r=pick(rule,ctx);let lines,progress=false;
+  if(!r){lines=[pool(kind||'use')]}
+  else{const o=apply(r,ctx);lines=o.lines;progress=o.progress;
+    if(ctx&&ctx.verb&&DOING.includes(ctx.verb)&&gripOf(ctx.verb)=='ghost'){S.grip.ghostUse=(S.grip.ghostUse||0)+1;if(S.grip.ghostUse%3==1)lines.push("Old habit. It still works, lightly.")}}
+  if(ctx&&ctx.thing&&ctx.verb)S.vr[ctx.thing.id+':'+ctx.verb]=(S.vr[ctx.thing.id+':'+ctx.verb]||0)+1;
+  if(progress){S.stuck[S.place]=0}else{S.stuck[S.place]=(S.stuck[S.place]||0)+1;if(S.stuck[S.place]%8==0)S.nudgeDue=1}
+  if(lines.length)write(lines,{pen:r&&r.pen});
+  for(const fn of HOOKS.act)call(fn,S,{...ctx,rule:r,kind});
+  checkGhost();
+  save();
+  /* moves come after the words */
+  if(r){
+    if(r.page)setTimeout(()=>openPage(r.page),still()||BL.instant?0:Math.min(2600,400+lines.length*700));
+    else if(r.world)enterWorld(r.world,ctx&&ctx.thing&&ctx.thing.at);
+    else if(r.go)go(r.go);
+    else paint();
+  }else paint();
+  return r;
+}
+BL.act=name=>{try{HS.node(name,soundN(),S)}catch(e){}};
+
+/* ================= places and things ================= */
+const P=()=>PLACES[S.place]||{};
+const goOf=t=>{const g=call(t.go,S);return g&&(PLACES[g]||g=='@rise'||PAGES[g])?g:null};
+function thingsIn(pid){
+  return Object.values(THINGS).filter(t=>{
+    const here=t.roam?arr(call(t.roam.places,S)).includes(pid)&&(!t.roam.when||call(t.roam.when,S,pid)):t.place==pid;
+    if(!here)return false;if(t.when&&!call(t.when,S))return false;
+    if(t.go!=null&&!t.verbs&&!goOf(t))return false;  /* an exit to a place nobody has built yet stays hidden */
+    return true})}
+BL.thingsIn=p=>thingsIn(p||S.place).map(t=>t.id);
+const textOf=(x,ctx)=>{const v=call(x,S,ctx);return v==null||v===''?[]:arr(v)};
+function lookOf(t){
+  const n=S.seen[t.id]||0;let L2=n?textOf(t.look2,t):[];
+  let L=L2.length?L2:textOf(t.look,t);
+  return L}
+function petalsFor(t){
+  const decl=Object.keys(t.verbs||{});let vs=decl.filter(v=>{const g=gripOf(v);return g!='hidden'&&g!='gone'});
+  const score=v=>{const r=pick(t.verbs[v],{thing:t,verb:v});return (r&&!S.vr[t.id+':'+v]?0:1)*100+(BEING.includes(v)&&points()>=3?0:10)+decl.indexOf(v)};
+  vs.sort((a,b)=>score(a)-score(b));
+  if(goOf(t))vs.unshift('go');
+  vs=vs.slice(0,3);
+  const h=held().concat(carried()).filter(i=>(t.accepts||[]).includes(i));
+  if(h.length&&!vs.includes('give')){if(vs.length>=3)vs[2]='give';else vs.push('give')}
+  return vs}
+BL.petals=id=>{const t=THINGS[id];return t?petalsFor(t):[]};
+
+/* ================= the journal hand (ported from story/index.html) ================= */
+const TY={job:null,raf:0,skipAt:0};
+const MARK=x=>{let h=String(x)
+  .replace(/~~(.+?)~~/g,'<span class="hx-st">$1<i class="hx-sx" aria-hidden="true"></i></span>')
+  .replace(/\{note:([^}]*)\}/g,'<span class="hx-note">$1</span>')
+  .replace(/\{(fast|slow|drift)\}/g,'<span class="hx-$1">').replace(/\{\/(fast|slow|drift)\}/g,'</span>')
+  .replace(/\{pause\}/g,'<span class="hx-pause"></span>');
+  const open=(h.match(/<span/g)||[]).length,shut=(h.match(/<\/span>/g)||[]).length;
+  if(shut>open){let k=shut-open;h=h.replace(/<\/span>(?![\s\S]*<span)/g,m=>k-->0?'':m)}
+  return h+'</span>'.repeat(Math.max(0,open-shut))};
+const plain=x=>String(x).replace(/~~(.+?)~~/g,'').replace(/\{note:([^}]*)\}/g,' ($1) ').replace(/\{\/?(fast|slow|drift|pause)\}/g,'').replace(/\s{2,}/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim();
+const NIB=`<svg viewBox="0 0 44 44"><path d="M2 42L7 33C14 22 26 10 42 2C36 14 24 28 11 37Z" fill="#efe3cb" fill-opacity=".72"/><path d="M7 33C14 22 26 10 42 2" stroke="#fff7e4" stroke-width=".7" fill="none" opacity=".7"/><path d="M2 42L9 34" stroke="#2a2030" stroke-width="2.2" stroke-linecap="round"/><circle cx="2.4" cy="41.6" r="1.7" style="fill:var(--wet)"/></svg>`;
+function moveNib(job,c){const n=job.nib;if(!n)return;try{const a=c.getBoundingClientRect(),b=job.el.getBoundingClientRect();
+  n.style.transform=`translate(${f(a.right-b.left)}px,${f(a.bottom-b.top-a.height*.24+(Math.random()-.5)*3)}px)`;n.classList.add('on')}catch(e){}}
+function typeFinish(skipped){
+  const j=TY.job;if(!j)return;TY.job=null;cancelAnimationFrame(TY.raf);
+  for(const u of j.U){if(u.k=='c'||u.k=='note'||u.k=='blk')u.el.classList.add('on');else if(u.k=='strike')u.el.classList.add('x')}
+  j.el.classList.remove('writing');j.el.removeAttribute('aria-busy');
+  if(j.nib){const n=j.nib;n.classList.remove('on');setTimeout(()=>n.remove(),700)}
+  if(j.spk)$('scene').classList.remove('spk');
+  if(j.done)j.done(!!skipped);
+}
+function inkSplit(e){
+  const U=[],rnd=Math.random;
+  e.querySelectorAll(':scope > p').forEach((p,pi)=>{
+    if(pi)U.push({k:'para'});
+    if(p.classList.contains('ess')||p.classList.contains('slip')){U.push({k:'blk',el:p});return}
+    const ph=rnd()*6.3,say=p.classList.contains('say'),shake=p.classList.contains('shake');let idx=0,first=say;
+    const split=t=>{
+      const par=t.parentNode,pace=say?'say':par.closest('.hx-fast')?'fast':par.closest('.hx-slow')?'slow':'',drift=!!par.closest('.hx-drift'),fr=document.createDocumentFragment();
+      for(const w of t.nodeValue.split(/(\s+)/)){if(!w)continue;
+        if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(w));U.push({k:'gap'});continue}
+        const ws=document.createElement('span');ws.className='w';const chars=[...w];
+        chars.forEach((c,ci)=>{const g=document.createElement('span');g.className='c';g.textContent=c;idx++;
+          const amp=(pace=='fast'?1.9:pace=='slow'?.6:pace=='say'?.5:1)*(shake?2.2:1),y=(Math.sin(idx*.37+ph)*.035+(rnd()-.5)*.03)*amp,r=pace=='say'?0:((rnd()-.5)*2.6+(pace=='fast'?-3:0))*amp;
+          let st=`--y:${y.toFixed(3)}em;--r:${r.toFixed(2)}deg`+(pace=='say'?'':`;font-weight:${Math.round((pace=='slow'?610:pace=='fast'?410:470)+(rnd()-.5)*90)}`);
+          if(pace&&pace!='say')st+=`;--d:${pace=='fast'?.12:.42}s`;
+          if(drift)st+=`;--dx:${((rnd()-.5)*7).toFixed(1)}px;--dy:${((rnd()-.5)*6).toFixed(1)}px;--dr:${((rnd()-.5)*14).toFixed(0)}deg;--dd:${(7+rnd()*6).toFixed(1)}s;--dl:${(-rnd()*6).toFixed(1)}s`;
+          g.style.cssText=st;
+          if(!say&&ci==chars.length-1&&/[a-z]/i.test(c)&&rnd()<.13)g.classList.add('bl');
+          ws.appendChild(g);U.push({k:'c',el:g,c,pace,w:ci?0:chars.length,first});first=false});
+        fr.appendChild(ws)}
+      par.replaceChild(fr,t)};
+    const walk=node=>{for(const ch of [...node.childNodes]){
+      if(ch.nodeType==3){if(ch.nodeValue)split(ch)}
+      else if(ch.nodeType==1){
+        if(ch.classList.contains('hx-pause')){U.push({k:'hold',ms:700});continue}
+        if(ch.classList.contains('hx-sx')||ch.classList.contains('sr'))continue;
+        if(ch.classList.contains('hx-note'))U.push({k:'note',el:ch});
+        walk(ch);
+        if(ch.classList.contains('hx-st'))U.push({k:'strike',el:ch})}}};
+    walk(p);
+  });
+  e.querySelectorAll(':scope > button').forEach(b=>U.push({k:'blk',el:b}));
+  return U;
+}
+function typeOut(e,done){
+  typeFinish();
+  e.classList.remove('writing','inked');
+  if(still()||BL.instant){if(done)done(true);return}
+  const U=inkSplit(e),job={el:e,U,done,nib:null};TY.job=job;
+  if(!U.some(u=>u.k=='c'||u.k=='blk')){typeFinish();return}
+  e.classList.add('writing','inked');e.setAttribute('aria-busy','true');
+  const nib=document.createElement('span');nib.className='nib';nib.setAttribute('aria-hidden','true');nib.innerHTML=NIB;e.appendChild(nib);job.nib=nib;
+  const total=U.filter(u=>u.k=='c').length,cps=Math.min(46,29*Math.sqrt(Math.max(1,total/400)));
+  let i=0,budget=0,last=performance.now(),hold=0,lastScr=0;
+  const step=nw=>{
+    if(TY.job!==job)return;
+    if(nw<hold){last=nw;TY.raf=requestAnimationFrame(step);return}
+    budget+=Math.min(.1,(nw-last)/1000)*cps;last=nw;
+    let lastC=null;
+    while(i<U.length){
+      const u=U[i];
+      if(u.k=='c'){const cost=u.pace=='fast'?.45:u.pace=='slow'?2.1:u.pace=='say'?1.7:1;if(budget<cost)break;budget-=cost;
+        u.el.classList.add('on');lastC=u.el;i++;
+        if(u.first){try{HS.voice()}catch(_){}}
+        if(u.w&&u.pace!='say'&&nw-lastScr>130){lastScr=nw;try{HS.scratch(u.w,u.pace=='slow'?1.3:u.pace=='fast'?.7:1)}catch(_){}}
+        const nx=U[i],end=!nx||nx.k!='c';
+        if(end&&'.!?'.includes(u.c)){hold=nw+(u.pace=='fast'?160:360);budget=0;break}
+        if(end&&',;:'.includes(u.c)){hold=nw+(u.pace=='fast'?60:140);budget=0;break}
+        continue}
+      i++;
+      if(u.k=='gap'){if(Math.random()<.16){hold=nw+40+Math.random()*90;budget=0;break}continue}
+      if(u.k=='para'){hold=nw+420;budget=0;break}
+      if(u.k=='hold'){hold=nw+u.ms;budget=0;break}
+      if(u.k=='strike'){u.el.classList.add('x');hold=nw+560;budget=0;try{HS.scratch(7,1.5)}catch(_){}break}
+      if(u.k=='note'){u.el.classList.add('on');hold=nw+320;budget=0;break}
+      if(u.k=='blk'){u.el.classList.add('on');hold=nw+(u.el.tagName=='P'?700:200);budget=0;break}
+    }
+    if(lastC){const sp=lastC.parentNode.closest('.say');if(sp){if(job.nib)job.nib.classList.remove('on')}else moveNib(job,lastC);
+      if(!!sp!==!!job.spk){job.spk=!!sp;$('scene').classList.toggle('spk',job.spk)}
+      scrollJ()}
+    if(i<U.length)TY.raf=requestAnimationFrame(step);else typeFinish();
+  };
+  TY.raf=requestAnimationFrame(step);
+}
+const hwp=(x,cls)=>`<p${cls?` class="${cls}"`:''}><span class="sr">${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`;
+let SPK='';
+const sayp=(x,who)=>{const v=HS.VISM[who]||{},ink=okc(v.ink||'#dcecff');return `<p class="say" style="--say:${ink}"><span class="sr">${esc(v.name?v.name+': ':'A voice: ')}${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`};
+/* a line: string (the hand), {v} margin voice, {l} a found page or carving, {e} essentials slip, {say} a visitor, {slip} a print slip, {h} an entry head */
+const fmt=(x,cls='')=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x,cls):x.say!=null?sayp(x.say,x.who||SPK):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:x.slip?`<p class="slip">${esc(plain(x.slip))}</p>`:x.h?hwp(x.h,'head'):x.v?hwp(x.v,'voice'):'';
+const plainOf=x=>typeof x=='string'?plain(x):x&&(x.say||x.l||x.e||x.slip||x.h||x.v)?plain(x.say||x.l||x.e||x.slip||x.h||x.v):'';
+const WRITTEN=[];
+function scrollJ(){const j=$('journal');if(j)j.scrollTop=j.scrollHeight}
+function dotOff(){document.querySelectorAll('#journal .pdot').forEach(d=>d.remove())}
+function dotOn(){dotOff();const j=$('journal');const ps=j.querySelectorAll('p:not(.ess):not(.slip):not(.ghostp)');const p=ps[ps.length-1];if(p){const d=document.createElement('span');d.className='pdot';d.setAttribute('aria-hidden','true');(p.querySelector('.hw')||p).appendChild(d)}}
+/* write lines into the journal. o.kind: 'act' (ink) | 'notice' (pencil) | 'head'; o.join forces a new paragraph off */
+function write(lines,o={}){
+  lines=arr(lines).filter(x=>x!=null&&x!==''&&x!==false);if(!lines.length&&!o.head)return null;
+  const j=$('journal');dotOff();
+  const t=now(),same=S.lastW.place==S.place&&t-S.lastW.t<40000&&!o.head;
+  const cls=o.kind=='notice'?'pencil':o.pen=='shake'?'shake':'';
+  let html='';
+  if(o.head)html+=fmt({h:o.head});
+  lines.forEach((x,i)=>{const c2=i==0&&same&&typeof x=='string'?(cls+' cont').trim():cls;
+    html+=fmt(typeof x=='string'&&o.pen=='fast'?'{fast}'+x+'{/fast}':typeof x=='string'&&o.pen=='slow'?'{slow}'+x+'{/slow}':x,c2)});
+  const ch=document.createElement('div');ch.className='chunk';ch.innerHTML=html;j.appendChild(ch);
+  /* keep the page light: older chunks go to the book only */
+  while(j.children.length>40)j.firstChild.remove();
+  const day=S.day;
+  if(o.head)S.log.push({d:day,h:o.head});
+  lines.forEach(x=>{const p=plainOf(x);if(p){S.log.push({d:day,t:p,k:o.kind=='notice'?'n':''});WRITTEN.push(typeof x=='string'?x:(x.say||x.l||x.e||x.slip||x.h||x.v))}});
+  if(S.log.length>500)S.log.splice(0,S.log.length-500);
+  S.lastW={place:S.place,t};
+  scrollJ();
+  typeOut(ch,()=>{dotOn();scrollJ();if(o.done)o.done()});
+  return ch;
+}
+BL.write=(l,o)=>write(l,o);
+BL.note=l=>write(arr(l).map(x=>typeof x=='string'?'{note:'+x+'}':x),{kind:'notice'});
+function pulseLine(txt){const ps=[...document.querySelectorAll('#journal p')].reverse();const p=ps.find(x=>(x.querySelector('.sr')||{}).textContent==plain(txt));
+  if(p){p.classList.remove('pulse');void p.offsetWidth;p.classList.add('pulse');p.scrollIntoView({block:'nearest'})}return !!p}
+/* the ghost pencil: a faint line already on the page before the act it names */
+function ghostLine(g){const line=typeof g=='string'?g:g.line;S.ghost={place:S.place,line,day:S.day,when:typeof g=='object'?g.when:null,inked:0};
+  const ch=document.createElement('div');ch.className='chunk';ch.innerHTML=hwp(line,'ghostp');ch.firstChild.dataset.ghost='1';$('journal').appendChild(ch);scrollJ()}
+const GHOSTW=[];
+function checkGhost(){const g=S.ghost;if(!g||g.inked)return;let hit=false;
+  if(typeof g.when=='function')hit=!!call(g.when,S);else if(g.whenFlag)hit=!!S[g.whenFlag];
+  if(hit){g.inked=1;document.querySelectorAll('#journal p[data-ghost]').forEach(p=>p.classList.add('inked'))}}
+BL.ghost=(line,when)=>{ghostLine({line});if(when)S.ghost.when=when};
+const TRACE={soot:'#1b1714',mud:'#5a4632',flour:'#efe6d4',water:'#8fb8d8',milk:'#f4efe4',leaf:'#c9902c',snow:'#e8f0ff',hoof:'#3a2a20'};
+function traces(){const el=$('traces');if(!el)return;el.innerHTML=(S.traces||[]).map(t=>{const c=TRACE[t]||'#888';
+  return `<i style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='${c}'><ellipse cx='20' cy='21' rx='${t=='hoof'?7:12}' ry='${t=='hoof'?9:10}' opacity='.55'/><circle cx='12' cy='12' r='2.5' opacity='.4'/><circle cx='30' cy='28' r='1.8' opacity='.35'/></g>${t=='water'?`<circle cx='20' cy='20' r='13' fill='none' stroke='${c}' stroke-width='2' opacity='.6'/>`:''}</svg>`)}&quot;)" title="${esc(t)}"></i>`}).join('')}
+
+/* ================= the picture ================= */
+const PAN={x:0,w:0,min:0,v:0,raf:0};
+let lastArt='',lastView=null,DLV=0;
+const panEl=()=>$('pan');
+const curSvg=()=>panEl().querySelector('.kb:not(.out) .cam > svg:not(.out)');
+const curG=()=>{const s=curSvg();return s&&s.querySelector('g[aria-hidden]')};
+function layoutPan(keep){
+  const sc=$('scene'),W0=sc.clientWidth,H0=sc.clientHeight,pw=Math.max(W0,Math.round(H0*16/9));
+  const cx=PAN.w?(-PAN.x+W0/2)/PAN.w:null;
+  PAN.w=pw;PAN.W0=W0;PAN.H0=H0;PAN.min=Math.min(0,W0-pw);panEl().style.width=pw+'px';
+  if(keep&&cx!=null)setPan(W0/2-cx*pw);else setPan(PAN.x)}
+function setPan(x,ease){PAN.x=Math.max(PAN.min,Math.min(0,x));const p=panEl();
+  p.style.transition=ease&&!still()?'transform .55s cubic-bezier(.3,.6,.3,1)':'none';p.style.transform=`translate3d(${f(PAN.x)}px,0,0)`;
+  clearTimeout(PAN.gt);PAN.gt=setTimeout(glints,ease?600:60)}
+const artX=x=>x*PAN.w/1600;
+function centerOn(x,ease){setPan(PAN.W0/2-artX(x),ease)}
+function easeToThing(t){const sx=artX(t.at[0])+PAN.x;if(sx<PAN.W0/3||sx>PAN.W0*2/3)centerOn(t.at[0],true)}
+function toArt(cx,cy){const s=curSvg();if(!s)return[800,450];try{const pt=s.createSVGPoint();pt.x=cx;pt.y=cy;const m=s.getScreenCTM().inverse();const q=pt.matrixTransform(m);return[q.x,q.y]}catch(e){return[800,450]}}
+function toScreen(x,y){const s=curSvg();if(!s)return[0,0];try{const pt=s.createSVGPoint();pt.x=x;pt.y=y;const q=pt.matrixTransform(s.getScreenCTM());const r=$('scene').getBoundingClientRect();return[q.x-r.left,q.y-r.top]}catch(e){return[0,0]}}
+function glints(){const g=$('glints');if(!g||!S)return;if(S.mwv||PM.on){g.innerHTML='';return}
+  const l0=-PAN.x/PAN.w*1600,l1=(-PAN.x+PAN.W0)/PAN.w*1600;let L=0,Rr=0;
+  for(const t of thingsIn(S.place)){if(S.seen[t.id])continue;if(t.at[0]<l0-10)L=1;else if(t.at[0]>l1+10)Rr=1}
+  g.innerHTML=(L?'<i class="glint l"></i>':'')+(Rr?'<i class="glint r"></i>':'')}
+/* the node the painters see: a place, a world, a page, or a material world */
+function viewNode(){
+  if(PM.on&&PM.n){const n=PM.n;const art=n.art&&n.art!='@here'&&ART[n.art]?n.art:placeArt();return{...n,art,k:PM.id,place:!(n.art&&n.art!='@here')}}
+  if(S.mwv)return{art:S.mwv.depth>=3?'bl_tiny':'bl_mat',k:'bl_mat'+S.mwv.depth,dream:S.mwv.depth>=3?3:S.mwv.depth,dreamLayer:S.mwv.depth<3,mat:S.mwv.mat,depth:S.mwv.depth};
+  const p=P();return{art:placeArt(),k:S.place,dream:p.dream,dreamLayer:p.dreamLayer,place:true,kind:p.kind,where:p.where}}
+const placeArt=()=>{const a=call(P().art,S);return a&&ART[a]?a:'black'};
+/* sound: what the kit's beds see */
+function soundN(){const v=viewNode();const p=P();const n={art:v.art};if(!PM.on&&!S.mwv&&p.bed)n.bed=p.bed;return n}
+let soundSeq=0;
+function sound(fresh){try{HS.node(fresh?((PM.on?PM.id:S.mwv?'bl_mat':S.place)):'bl_refresh'+(++soundSeq),soundN(),S)}catch(e){}}
+function pcap(body){
+  /* particles: at most 20 moving specks on a phone, 40 on a wide screen; twinkles and flickers share a larger budget */
+  const cap=innerWidth<500?20:40,P=/class="(mote|ffly|spark|emb|snow|leaf|dbio|mrise|steam|bokeh|mdr|abird|smk|breath)"/g;
+  const n=(body.match(P)||[]).length;if(n>cap){let i=0,kept=0;body=body.replace(P,m=>{i++;if(kept<cap*i/n){kept++;return m}return'class="still"'})}
+  const T=/class="(tw|shim|mpulse|etw|flick|aflk|pulse)"/g,tc=innerWidth<500?90:160,m=(body.match(T)||[]).length;
+  if(m>tc){let i=0,kept=0;body=body.replace(T,x=>{i++;if(kept<tc*i/m){kept++;return x}return'class="still"'})}
+  const FL=/class="dflow"/g,nfl=(body.match(FL)||[]).length,fcap=innerWidth<500?12:24;
+  if(nfl>fcap){let i=0,kept=0;body=body.replace(FL,x=>{i++;if(kept<fcap*i/nfl){kept++;return x}return''})}
+  return body}
+function thingsSvg(list,first){
+  if(PM.on)return'';
+  const hs=list.map((t,i)=>{const [x,y,rx,ry]=t.at,hx=Math.max(rx,50),hy=Math.max(ry,50);
+    return `<g class="th${t.ringed&&call(t.ringed,S)?' ring':''}" tabindex="0" role="button" aria-label="${esc(t.label||'Something')}" data-t="${esc(t.id)}"><ellipse class="hg" cx="${x}" cy="${y}" rx="${f(rx*1.35)}" ry="${f(ry*1.35)}" fill="url(#hg)" style="animation-delay:${f(i*.35)}s"/><ellipse class="hit" cx="${x}" cy="${y}" rx="${hx}" ry="${hy}"/></g>`}).join('');
+  const sd=S.mwv?'':itemsHere(S.place).map(id=>{const v=S.items[id].at;const it=ITEMS[id]||{};
+    return `<g class="th setd" tabindex="0" role="button" aria-label="${esc(it.name||id)}" data-i="${esc(id)}"><g transform="translate(${v[1]} ${v[2]}) scale(.85)">${iconOf(id)}</g><ellipse class="hit" cx="${v[1]}" cy="${v[2]}" rx="70" ry="70"/></g>`}).join('');
+  return `<defs><radialGradient id="hg"><stop offset="0" stop-color="#ffe7bd" stop-opacity=".55"/><stop offset=".45" stop-color="#f0b458" stop-opacity=".22"/><stop offset="1" stop-color="#f0b458" stop-opacity="0"/></radialGradient></defs><g class="things${first?' first':''}">${hs}${sd}</g>`}
+function drawsOf(list){return list.map(t=>t.draw?(call(t.draw,S,t)||''):'').join('')}
+function paint(){
+  if(!S)return;const n=viewNode();const pan=panEl();
+  const pa=lastArt;lastArt=n.art;
+  const list=S.mwv||PM.on?[]:thingsIn(S.place);
+  const first=!S.mwv&&!PM.on&&list.length&&!S.seenPlace.includes(S.place);if(first)S.seenPlace.push(S.place);
+  const jin=!!(S.jr&&S.jr.fresh),jout=!!(S.vis&&S.vis.ret);if(jin)S.jr.fresh=0;if(jout)S.vis.ret=0;
+  const iris=MIC.has(n.art)&&!MIC.has(pa),zin=iris||jin,zout=jout||!!pa&&MIC.has(pa)&&!MIC.has(n.art)&&!jin;
+  const zo=S.zo||[800,450],org=`${f(zo[0]/W*100)}% ${f(zo[1]/H*100)}%`;
+  DL=HS.dreamOf(n,S);DLV=DL;
+  let art='';try{art=ART[n.art](S,n)}catch(e){console.warn('art',n.art,e);art=ART.black(S,{k:''})}
+  let live='';try{live=LIVE[n.art]?LIVE[n.art](S,n):''}catch(e){console.warn('live',e)}
+  let ai='';try{ai=air(n.art,art+live,S,n)}catch(e){}
+  let dl='';const night=lum(CUR.sky[2])<.2;
+  if(DL&&n.dreamLayer!==false)try{let sp='';try{sp=HS.spaceOf(n.art)}catch(e){}if(MIC.has(n.art))sp='micro';
+    const sm=art.match(/<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="820" ry="280" fill="url\(#sun\)"/);
+    dl=dream(DL,{seed:hash(n.art)%9973+1,space:sp||'out',night,sx:sm?+sm[1]:undefined,sy:sm?+sm[2]:undefined})}catch(e){console.warn('dream',e)}
+  const sc=$('scene');sc.dataset.dream=DL;document.documentElement.dataset.dream=DL;
+  try{document.documentElement.style.setProperty('--tint',MIC.has(n.art)?okc(MG):CUR.sky[1])}catch(e){}
+  let vf='';try{vf=visLayer(n)}catch(e){console.warn('visitor',e)}
+  const dr=n.place?drawsOf(list):'';
+  let body=pcap(DDEFS+art+dr+dl+live+vf+ai);
+  pan.querySelectorAll('.out').forEach(x=>x.remove());
+  const old=pan.querySelector('.kb'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
+  const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';
+  const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${iris&&!still()?IRIS:''}</g>${thingsSvg(list,first)}${visHit(n)}</svg>`;
+  if((jin||jout)&&!still()){const fl=document.createElement('div');fl.className='jfl';fl.setAttribute('aria-hidden','true');fl.style.setProperty('--jx',org.split(' ')[0]);fl.style.setProperty('--jy',org.split(' ')[1]);sc.appendChild(fl);setTimeout(()=>fl.remove(),3000)}
+  if(!sc.querySelector('.lsh'))sc.insertAdjacentHTML('beforeend','<div class="lsh" aria-hidden="true"></div>');
+  colour();
+  if(calm){pan.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div>`;after();return}
+  const cam=old.querySelector('.cam');
+  if(same){const os=[...cam.children];cam.insertAdjacentHTML('afterbegin',svg);
+    os.forEach(x=>{x.classList.add('out');x.setAttribute('aria-hidden','true');x.style.pointerEvents='none';
+      try{x.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>x.remove()}catch(e){x.remove()}
+      setTimeout(()=>x.remove(),1100)});after();return}
+  const kt=getComputedStyle(old).transform,ct=getComputedStyle(cam).transform;
+  old.style.animation='none';old.style.transform=kt=='none'?'':kt;cam.style.animation='none';cam.style.transform=ct=='none'?'':ct;
+  old.classList.add('out');old.setAttribute('aria-hidden','true');
+  const nk=document.createElement('div');nk.className='kb';nk.innerHTML=`<div class="cam">${svg}</div>`;pan.insertBefore(nk,old);
+  const c0=ct=='none'?'':ct+' ';cam.style.transformOrigin=zin||zout?org:'50% 55%';
+  const dur=zin||zout?1400:1300;
+  try{cam.animate([{transform:c0||'none'},{transform:c0+(zin?'scale(5)':zout?'scale(.25)':'scale(1.06)')}],{duration:dur,easing:zin||zout?'cubic-bezier(.5,0,.75,.4)':'ease-in-out',fill:'forwards'});
+    old.animate([{opacity:1},{opacity:0}],{duration:dur,easing:zin?'cubic-bezier(.6,0,.8,.6)':'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()}catch(e){old.remove()}
+  setTimeout(()=>old.remove(),dur+400);after();
+}
+function after(){glints();dockUI();sitUI();whereUI();if(RHY.on)rhyPos()}
+/* earned colour: a place that declares colored stays muted until it is true, then blooms once and stays */
+function colour(){const pan=panEl(),p=P();if(PM.on&&PM.n&&PM.n.art&&PM.n.art!='@here'||S.mwv||p.colored==null){pan.classList.remove('muted','bloom');return}
+  const ok=!!call(p.colored,S);
+  if(!ok){pan.classList.add('muted');pan.classList.remove('bloom');return}
+  pan.classList.remove('muted');if(!S.colored[S.place]){S.colored[S.place]=1;if(!still()){pan.classList.remove('bloom');void pan.offsetWidth;pan.classList.add('bloom');setTimeout(()=>pan.classList.remove('bloom'),2600)}}}
+function whereUI(){const w=$('where');const t=PM.on||S.mwv?'':(P().where||'');if(w.textContent!==t){w.textContent=t;w.classList.add('on');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('on'),3000)}}
+function ripple(x,y){if(still())return;const sc=$('scene'),r=sc.getBoundingClientRect();
+  ['ripl','ripl r2'].forEach(c=>{const d=document.createElement('div');d.className=c;d.style.left=f(x-r.left)+'px';d.style.top=f(y-r.top)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1700)})}
+
+/* ================= items: icons ================= */
+const MATC={wood:['#8a6a48','#c9a57a'],stone:['#6f6c7a','#b8b4c8'],water:['#4a7aa8','#a8d0f0'],earth:['#5a4430','#9a7a58'],metal:['#7a5a40','#c08a5a'],fibre:['#c8bc98','#f0e8d0'],seed:['#6a5a30','#c0a860'],ash:['#6a6a6a','#c8c8c8'],alive:['#4a7a3a','#a0d080'],glass:['#5a8a9a','#c0e8f0']};
+function iconOf(id){const it=ITEMS[id]||{};const v=it.icon?call(it.icon,S,S.items[id]&&S.items[id].st):null;if(v)return v;
+  const [a,b]=MATC[it.mat]||MATC.stone;return `<ellipse cx="0" cy="6" rx="26" ry="18" fill="${a}"/><ellipse cx="-6" cy="0" rx="14" ry="8" fill="${b}" opacity=".5"/>`}
+BL.iconOf=iconOf;
+function dockUI(){
+  document.querySelectorAll('#dock [data-slot]').forEach(b=>{const sl=b.dataset.slot,id=inSlot(sl);
+    const key=(id||'')+':'+(id&&S.items[id].st||'')+(SEL.id&&SEL.id==id?':s':'');if(b._k===key)return;b._k=key;
+    b.classList.toggle('empty',!id);b.classList.toggle('sel',!!id&&SEL.id==id);
+    b.innerHTML=id?`<svg viewBox="-50 -50 100 100" aria-hidden="true">${iconOf(id)}</svg>`:'';
+    b.setAttribute('aria-label',(sl=='L'?'Left hand':sl=='R'?'Right hand':'Pack')+(id?': '+((ITEMS[id]||{}).name||id):', empty'))})}
+
+/* ================= gestures ================= */
+const SEL={id:null};
+const FAN={t:null,timer:0};
+const G={d:null};
+function closeFan(){FAN.t=null;clearTimeout(FAN.timer);const p=$('petals');p.querySelectorAll('.petal').forEach(x=>x.remove())}
+function openFan(t,sx,sy){
+  closeFan();const vs=petalsFor(t);if(!vs.length)return;FAN.t=t;
+  const p=$('petals'),W0=$('scene').clientWidth,H0=$('scene').clientHeight;
+  const n=vs.length,R=74,cy=Math.max(48,sy-64);
+  vs.forEach((v,i)=>{const a=n==1?0:(i/(n-1)-.5)*1.5;let x=sx+Math.sin(a)*R*1.15,y=cy-Math.cos(a)*R*.45+18;
+    x=Math.max(46,Math.min(W0-46,x));y=Math.max(28,Math.min(H0-28,y));
+    const b=document.createElement('button');b.type='button';b.className='petal'+(gripOf(v)=='ghost'?' ghost':'')+(v=='give'?' give':'');b.textContent=v;b.dataset.v=v;
+    b.style.left=x+'px';b.style.top=y+'px';b.style.animationDelay=(i*40)+'ms';
+    b.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}verb(t.id,v)};p.appendChild(b)});
+  FAN.timer=setTimeout(closeFan,6000)}
+/* tap on a thing: notice it, and open the fan */
+function notice(t,sx,sy){
+  const L=lookOf(t);S.seen[t.id]=(S.seen[t.id]||0)+1;
+  if(t.mark!=null&&!S.marks.includes(t.mark))S.marks.push(t.mark);
+  if(t.onLook){const r=pick(t.onLook,{thing:t});if(r)apply(r,{thing:t})}
+  if(t.snd)try{const [nm,o]=Array.isArray(t.snd)?t.snd:[t.snd];HS.sfx(nm,o)}catch(_){}
+  const key=L.map(plainOf).join('|');
+  const extra=[];if(S.nudgeDue&&!STL.sitting){S.nudgeDue=0;const nd=nudge();if(nd)extra.push(nd)}
+  if(L.length&&S.lastLook&&S.lastLook[t.id]===key&&!extra.length){pulseLine(L[L.length-1])}
+  else if(L.length||extra.length){S.lastLook=S.lastLook||{};S.lastLook[t.id]=key;write(L.concat(extra),{kind:'notice'})}
+  easeToThing(t);
+  if(sx!=null)openFan(t,sx,sy);
+  save()}
+function nudge(){const list=[];thingsIn(S.place).forEach(t=>{const n=call(t.nudge,S);arr(n).forEach(x=>list.push(x))});
+  const i=S.nudged[S.place]||0;if(i>=list.length)return null;S.nudged[S.place]=i+1;return list[i]}
+function verb(id,v){const t=THINGS[id];if(!t)return;
+  if(v=='go'){const g=goOf(t);const r=t.verbs&&t.verbs.go;if(r){doAct(r,{thing:t,verb:'go'},'go');return}
+    S.acts++;closeFan();save();if(g=='@rise'){rise();return}go(g);return}
+  if(v=='give'){const it=held().concat(carried()).find(i=>(t.accepts||[]).includes(i));if(it){useItem(it,id);return}}
+  doAct((t.verbs||{})[v],{thing:t,verb:v},v)}
+function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);
+  const u=t.use||{};doAct(u[item]!=null?u[item]:u['*'],{thing:t,item,verb:'use'},'use')}
+function combine(a,b){if(a==b)return;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
+  const r=c?{...c,take:c.keep?c.take:[].concat(c.take||[],c.a,c.b).filter((x,i,A)=>A.indexOf(x)==i&&x!=c.keepA&&!(arr(c.keepItems).includes(x)))}:null;
+  if(r&&c.make){const sl=at(a);const fx=r.fx;r.fx=(s,ctx)=>{give(c.make);if(sl&&(sl=='L'||sl=='R')&&S.items[c.make]){const cur=at(c.make);if(cur!=sl&&!inSlot(sl))S.items[c.make].at=sl}if(fx)fx(s,ctx)};delete r.make}
+  doAct(r,{item:a,with:b,verb:'combine'},'combine')}
+BL.combine=combine;
+function lookItem(id){const it=ITEMS[id]||{};S.acts++;
+  const r=pick(it.turn,{item:id});if(r){doAct(r,{item:id,verb:'turn'},'use');return}
+  const L=textOf(it.look,S.items[id]&&S.items[id].st);write(L.length?L:["I turn "+(it.name||'it')+" over in my hand."],{kind:'notice'});save()}
+function stow(id,sl){const cur=inSlot(sl);const from=at(id);if(cur)S.items[cur].at=from;S.items[id].at=sl;dockUI();save()}
+function setDownHere(id,x,y){if(S.mwv)return;setDown(id,S.place,x,Math.max(560,y));const it=ITEMS[id]||{};S.acts++;
+  write([P().kind=='room'?`I set ${it.name||'it'} down.`:`I set ${it.name||'it'} down on the ground.`],{});
+  for(const fn of HOOKS.act)call(fn,S,{item:id,verb:'setdown',kind:'setdown'});
+  paint();save()}
+function pickUp(id){if(!give(id)){write(["My hands are full."]);return}S.acts++;write([`I pick up ${(ITEMS[id]||{}).name||'it'} again.`],{kind:'notice'});paint();save()}
+function thingAt(cx,cy){const el=document.elementFromPoint(cx,cy);if(!el)return null;
+  const v=el.closest&&el.closest('.vhs');if(v)return{vis:1};
+  const g=el.closest&&el.closest('.th');if(!g)return null;if(g.dataset.i)return{item:g.dataset.i};return{t:THINGS[g.dataset.t]}}
+function tapAt(cx,cy){
+  const h=thingAt(cx,cy);const r=$('scene').getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top;
+  ripple(cx,cy);
+  if(S.mwv){rise();return}
+  if(FAN.t&&(!h||!h.t||h.t!==FAN.t)){closeFan();if(!h)return}
+  if(h&&h.vis){openTalk();return}
+  if(SEL.id){const id=SEL.id;SEL.id=null;dockUI();
+    if(h&&h.t){useItem(id,h.t.id);return}
+    if(!h){const [x,y]=toArt(cx,cy);setDownHere(id,x,y);return}}
+  if(h&&h.item){const id=h.item;const it=ITEMS[id]||{};write(textOf(it.look,S.items[id].st).slice(0,1).concat([]),{kind:'notice'});pickUp(id);return}
+  if(h&&h.t){notice(h.t,sx,sy);return}
+  /* empty ground */
+  const g=P().ground;if(g){const rr=pick(g,{});if(rr){const o=apply(rr,{});write(o.lines,{kind:'notice'});save()}}
+}
+function holdDone(h,cx,cy){
+  if(S.mwv){if(S.mwv.depth<3)deeper();else rise();return}
+  if(h&&h.t){lean(h.t);return}
+  if(P().world&&!h){rise();return}
+  sitDown();
+}
+const scene=()=>$('scene');
+function ringAt(x,y,ground){let r=$('scene').querySelector('.hring');if(!r){r=document.createElement('div');r.className='hring';r.innerHTML='<svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/></svg>';$('scene').appendChild(r)}
+  r.style.left=x+'px';r.style.top=y+'px';r.classList.toggle('ground',!!ground);r.classList.remove('fill');void r.offsetWidth;r.classList.add('on','fill');return r}
+function ringOff(){const r=$('scene').querySelector('.hring');if(r)r.classList.remove('on','fill')}
+function bindScene(){
+  const sc=scene();
+  sc.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.petal')||e.target.closest('.where'))return;
+    if(PM.on||PD.on)return;
+    try{HS.gesture()}catch(_){}
+    if(STL.sitting&&!RHY.on)sitStop();
+    if(RHY.on){e.preventDefault();rhyBeat(e);return}
+    const h=thingAt(e.clientX,e.clientY);const r=sc.getBoundingClientRect();
+    G.d={x:e.clientX,y:e.clientY,t:performance.now(),h,moved:false,pan:false,px:PAN.x,held:false,vx:0,lx:e.clientX,lt:performance.now(),pid:e.pointerId};
+    try{sc.setPointerCapture(e.pointerId)}catch(_){}
+    G.d.ht=setTimeout(()=>{if(!G.d||G.d.moved)return;G.d.held=true;closeFan();ringAt(G.d.x-r.left,G.d.y-r.top,!(h&&h.t));
+      G.d.ft=setTimeout(()=>{if(!G.d||!G.d.held)return;const d=G.d;G.d=null;ringOff();holdDone(d.h,d.x,d.y)},800)},500)});
+  sc.addEventListener('pointermove',e=>{const d=G.d;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
+    if(!d.moved&&Math.hypot(dx,dy)>10){d.moved=true;clearTimeout(d.ht);if(d.held){clearTimeout(d.ft);d.held=false;ringOff()}if(Math.abs(dx)>Math.abs(dy))d.pan=true}
+    if(d.pan){const t=performance.now();d.vx=(e.clientX-d.lx)/Math.max(1,t-d.lt);d.lx=e.clientX;d.lt=t;setPan(d.px+dx);closeFan()}});
+  const up=e=>{const d=G.d;if(!d)return;G.d=null;clearTimeout(d.ht);clearTimeout(d.ft);
+    if(d.held){ringOff();return}
+    if(d.pan){let v=d.vx*16;const stepI=()=>{v*=.9;if(Math.abs(v)<.5)return;setPan(PAN.x+v);PAN.raf=requestAnimationFrame(stepI)};if(!still())stepI();return}
+    if(!d.moved&&e.type=='pointerup')tapAt(d.x,d.y)};
+  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+  sc.addEventListener('keydown',e=>{if(e.key!='Enter'&&e.key!=' ')return;const g=e.target.closest&&e.target.closest('.th');if(!g)return;e.preventDefault();
+    const b=(g.querySelector('.hit')||g).getBoundingClientRect();tapAt(b.left+b.width/2,b.top+b.height/2)});
+  $('where').onclick=e=>{e.stopPropagation();openBook('places')};
+}
+/* the dock: drag from a hand to use, combine, stow or set down; or tap to lift (the tap-only path) */
+function bindDock(){
+  const dock=$('dock');let D=null,ghost=null;
+  dock.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-slot]');if(!b)return;try{HS.gesture()}catch(_){}if(STL.sitting)sitStop();
+    const id=inSlot(b.dataset.slot);D={b,sl:b.dataset.slot,id,x:e.clientX,y:e.clientY,moved:false};try{b.setPointerCapture(e.pointerId)}catch(_){}});
+  dock.addEventListener('pointermove',e=>{if(!D||!D.id)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;
+    if(!D.moved&&Math.hypot(dx,dy)>8){D.moved=true;closeFan();ghost=document.createElement('div');ghost.className='dragghost';ghost.innerHTML=`<svg viewBox="-50 -50 100 100">${iconOf(D.id)}</svg>`;document.body.appendChild(ghost);DRAG.on=true}
+    if(D.moved&&ghost){ghost.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;
+      document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));const el=document.elementFromPoint(e.clientX,e.clientY);const s=el&&el.closest&&el.closest('[data-slot]');if(s&&s!==D.b)s.classList.add('drop')}});
+  const end=e=>{if(!D)return;const d=D;D=null;DRAG.on=false;if(ghost){ghost.remove();ghost=null}document.querySelectorAll('.drop').forEach(x=>x.classList.remove('drop'));
+    if(e.type=='pointercancel')return;
+    if(!d.moved){slotTap(d.sl);return}
+    const el=document.elementFromPoint(e.clientX,e.clientY);if(!el)return;
+    const s=el.closest&&el.closest('[data-slot]');
+    if(s){const sl=s.dataset.slot;if(sl==d.sl)return;const other=inSlot(sl);
+      if(other&&(sl=='L'||sl=='R')&&(d.sl=='L'||d.sl=='R')){combine(d.id,other);return}
+      if(other&&(sl=='L'||sl=='R')){toHand(d.id);combine(d.id,other);return}
+      stow(d.id,sl);return}
+    if(el.closest&&el.closest('#scene')&&!PM.on){if(S.mwv)return;const h=thingAt(e.clientX,e.clientY);
+      if(h&&h.t){useItem(d.id,h.t.id);return}
+      if(!h){const [x,y]=toArt(e.clientX,e.clientY);setDownHere(d.id,x,y)}}};
+  dock.addEventListener('pointerup',end);dock.addEventListener('pointercancel',end);
+  $('sitb').onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}if(STL.sitting)sitStop();else sitDown()};
+}
+const DRAG={on:false};
+function slotTap(sl){const id=inSlot(sl);
+  if(SEL.id){const s=SEL.id;SEL.id=null;
+    if(s==id){dockUI();lookItem(id);return}
+    const cmb=id&&COMBOS.some(x=>(x.a==s&&x.b==id)||(x.a==id&&x.b==s));
+    if(id&&(sl=='L'||sl=='R'||cmb)){dockUI();if(!['L','R'].includes(at(s)))toHand(s);if(!['L','R'].includes(at(id)))toHand(id);combine(s,id);return}
+    if(!id||sl.startsWith('P')){stow(s,sl);return}
+    dockUI();return}
+  if(id){SEL.id=id;closeFan();dockUI()}}
+
+/* ================= stillness, sitting and visitors (ported) ================= */
+const ST_FIRST=18,ST_GAP=40,ST_SIT_FIRST=6,ST_SIT_GAP=26,ST_MAX=3,ST_SIT=20;
+const STL={idle:0,next:ST_FIRST,m:0,page:'',sitting:false};
+const stl=()=>{const t=S.stl=S.stl||{};t.p=t.p||{};t.t=t.t||0;t.sm=t.sm||[];t.gl=t.gl||[];t.sits=t.sits||0;return t};
+const stillKey=()=>S.mwv?'bl_mat':S.place;
+const stillOf=(s,a)=>{const t=(s&&s.stl)||{};return Math.round(((t.p||{})[a]||0)+(t.t||0)/4)};
+BL.stillOf=a=>stillOf(S,a||stillKey());
+function canSit(){if(!S||PM.on||PD.on||FAN.t||DRAG.on||RHY.on||G.d)return false;if(S.mwv)return true;return P().sit!==false}
+const LIFE={
+  out:["An ant climbs my boot, crosses the laces and goes down the other side. I am a hill now, apparently.",
+    "The grass by my hand starts up its small sounds again. They had stopped for me. Now they don't bother.",
+    "A beetle walks the length of a stem, stops at the top, and opens its back into wings.",
+    "A spider has started a thread from my knee to the nearest stalk. I try not to need my knee."],
+  night:["Something small moves in the grass and stops. Moves. Stops. It is checking whether I am a stone. I am doing my best.",
+    "A moth lands on the back of my hand, soft as ash, and stays.",
+    "Close by, a cricket I had not heard starts up again, as if I had been let in on something."],
+  room:["A spider lets herself down from the beam on one thread and hangs at the height of my eyes, considering.",
+    "In the quiet the house starts its own small talk: a tick in the wall, a mouse somewhere, a board settling.",
+    "A fly walks a slow circle on the table, washing its face. Neither of us is in a hurry."],
+  barn:["A mouse comes out from under the manger, looks at me, and decides I am furniture.",
+    "Over my head the swallows start coming and going again, in and out of the dark."],
+  cellar:["Somewhere two jars away a cricket starts up, and the dark gets a little bigger and a little kinder."],
+  micro:["Nothing here hurries. I stop trying to.","Everything keeps moving, very slowly, around the place where I am not."]
+};
+const SITL=["I sit down where I am.","I sit. Nothing needs me for a while.","I stay where I am and let my breath slow down."];
+function lifeLine(){const p=P();const own=arr(call(p.life,S));const t=stl();
+  for(const x of own){const id=S.place+':'+plainOf(x);if(!t.gl.includes(id)){t.gl.push(id);return x}}
+  const sp=S.mwv?'micro':p.kind||'out';const night=lum(CUR.sky[2])<.2;const key=sp=='out'?(night?'night':'out'):LIFE[sp]?sp:'room',L=LIFE[key];
+  for(let i=0;i<L.length;i++){const j=(i+(t.sits|0)+t.sm.length)%L.length,id=key+j;if(!t.gl.includes(id)){t.gl.push(id);return L[j]}}return null}
+function smallLife(){const t=stl(),k=stillKey();
+  for(const fn of HOOKS.still){const r=call(fn,S,P());if(r){if(r!==true)write(arr(r),{kind:'notice'});return true}}
+  if(t.sm.includes(k))return false;t.sm.push(k);
+  const L=lifeLine();if(!L)return false;write([L],{kind:'notice'});
+  const g=curG();if(g&&!still())g.insertAdjacentHTML('beforeend',`<g opacity=".7">${LDEF}${ffly(hash(k)%997,500,1100,700,860,3)}</g>`);
+  return true}
+const vWhere=(v)=>{const w=v.where;const n={art:placeArt(),k:S.place};if(typeof w=='function')return !!call(w,S,n);return arr(w).some(x=>x==n.art||x==S.place)};
+function pickVisitor(){if(S.mwv||P().world)return null;const sc=stillOf(S,S.place)+stillOf(S,placeArt())-Math.round((S.stl.t||0)/4),met=S.met||{},seen=S.vseen||{};
+  const L=HS.VIS.filter(v=>{try{return vWhere(v)&&(v.again||!met[v.id])&&(seen[v.id]||0)<(v.tries||3)&&sc>=(v.stillness!=null?v.stillness:45)&&(!v.when||v.when(S,{art:placeArt(),k:S.place}))}catch(e){return false}});
+  if(!L.length)return null;let tot=L.reduce((a,v)=>a+Math.max(0,v.weight!=null?v.weight:1),0),x=Math.random()*tot;
+  for(const v of L){x-=Math.max(0,v.weight!=null?v.weight:1);if(x<=0)return v}return L[L.length-1]}
+const atOf=(v,n)=>{let a=v&&v.at;if(typeof a=='function')a=a(S,n);else if(a&&!Array.isArray(a)&&a.x==null)a=a[n.art]||a[n.k]||a[S.place]||a.default;
+  a=a||[1150,770,1];return Array.isArray(a)?{x:a[0],y:a[1],s:a[2]||1,flip:!!a[3],pose:a[4]}:{s:1,...a}};
+function figMarkup(v,a,phase,n){
+  const ink=okc(v.ink||'#dcecff'),gl=v.glow||[0,-40,70];
+  let fig='';try{fig=v.figure(S,{pose:a.pose,phase,art:n.art,k:n.k})||''}catch(e){console.warn('visitor figure',v.id,e)}
+  const gd=`<defs><radialGradient id="vg${ink.slice(1)}"><stop offset="0" stop-color="${ink}" stop-opacity=".55"/><stop offset=".4" stop-color="${ink}" stop-opacity=".16"/><stop offset="1" stop-color="${ink}" stop-opacity="0"/></radialGradient></defs>`;
+  const glow=`<circle class="vsp" cx="${gl[0]}" cy="${gl[1]}" r="${gl[2]}" fill="url(#vg${ink.slice(1)})"/>`;
+  const style=phase=='leave'?(v.leave||v.arrive||'mist'):(v.arrive||'mist');
+  let inner=glow+fig,pre='';
+  if(phase!='here'&&typeof style=='function'){try{return `<g class="vis" data-v="${esc(v.id)}">${style(phase,`<g transform="translate(${f(a.x)} ${f(a.y)}) scale(${f(a.flip?-a.s:a.s)} ${f(a.s)})">${gd}${inner}</g>`,a,S)}</g>`}catch(e){}}
+  if(phase!='here'){
+    if(style=='mist')pre=`<ellipse class="vmist" cx="${gl[0]}" cy="-8" rx="${f(gl[2]*1.7)}" ry="${f(gl[2]*.5)}" fill="url(#vg${ink.slice(1)})"/>`;
+    if(style=='glow')pre=`<circle class="vglo" cx="${gl[0]}" cy="${gl[1]}" r="${f(gl[2]*1.3)}" fill="url(#vg${ink.slice(1)})"/>`;
+    if(style=='water')pre=[0,.8,1.6].map(d=>`<ellipse class="vrip" cx="0" cy="0" rx="${f(gl[2])}" ry="${f(gl[2]*.18)}" fill="none" stroke="${ink}" stroke-width="2" style="animation-delay:${d}s"/>`).join('');
+    if(style=='fly'){let fl='';try{fl=v.figure(S,{pose:'fly',phase,art:n.art,k:n.k})||''}catch(e){}inner=`<g class="vland">${inner}</g><g class="vflyb">${fl}</g>`}}
+  const wc=phase=='here'?'':` class="${phase=='leave'?'vl vl-':'va va-'}${style}"`;
+  return `<g class="vis" data-v="${esc(v.id)}" transform="translate(${f(a.x)} ${f(a.y)}) scale(${f(a.flip?-a.s:a.s)} ${f(a.s)})">${gd}${pre}<g${wc}>${inner}</g></g>`}
+function visLayer(n){const v=S.vis&&HS.VISM[S.vis.id];if(!v)return '';
+  if(n.figure)return figMarkup(v,atOf({at:n.figure},n),'here',n);
+  if(S.jr||!n.place&&!(PM.on&&PM.n&&(PM.n.art=='@here'||!PM.n.art))||S.vis.place!==S.place||S.mwv)return '';
+  return figMarkup(v,atOf(v,n),S.vis.ph=='leave'?'leave':'here',n)}
+function visHit(n){const v=S.vis&&HS.VISM[S.vis.id];if(!v||!v.talk||PM.on||S.jr||S.mwv||S.vis.place!==S.place||S.vis.ph=='leave')return '';
+  const a=atOf(v,n),gl=v.glow||[0,-40,70];
+  return `<g class="hs vhs" tabindex="0" role="button" aria-label="${esc(v.invite||'Stay with them')}"><ellipse class="hit" cx="${f(a.x+gl[0]*a.s)}" cy="${f(a.y+gl[1]*a.s)}" rx="${f(Math.max(80,gl[2]*a.s))}" ry="${f(Math.max(80,gl[2]*a.s*1.1))}" fill="#000" fill-opacity="0" pointer-events="all"/></g>`}
+function arrive(v){const n={art:placeArt(),k:S.place,place:true};
+  S.vis={id:v.id,place:S.place,art:n.art,ph:'arrive'};S.hereArt=n.art;S.vseen[v.id]=(S.vseen[v.id]||0)+1;
+  const g=curG();if(g){g.insertAdjacentHTML('beforeend',figMarkup(v,atOf(v,n),'arrive',n));const h=visHit(n);if(h)g.ownerSVGElement.insertAdjacentHTML('beforeend',h)}
+  S.vis.ph='here';
+  try{if(v.sound)HS.sfx(v.sound);setTimeout(()=>{try{HS.voice(.01)}catch(e){}},1600)}catch(e){}
+  let t=v.notice;try{t=typeof t=='function'?t(S,n):t}catch(e){t=null}
+  const ch=write(arr(t||"Someone has come, and is staying a while."),{kind:'notice'});
+  if(ch&&v.talk&&(PAGES[v.talk]||HS.N[v.talk])){const b=document.createElement('button');b.type='button';b.className='dgo';b.textContent=v.invite||'Stay with them';b.onclick=()=>openTalk();ch.appendChild(b)}
+  try{if(v.onArrive)v.onArrive(S,n)}catch(e){}
+  save()}
+function openTalk(){const v=S.vis&&HS.VISM[S.vis.id];if(v&&v.talk)openPage(v.talk)}
+function moment(){if(S.vis)return false;if(smallLife())return 'small';const v=pickVisitor();if(v){arrive(v);return v.id}return false}
+function stillTick(dt=1){
+  if(!S||!BL.ready||document.hidden)return;
+  if(TY.job){STL.idle=0;return}
+  if(STL.page!==stillKey()){STL.page=stillKey();STL.idle=0;STL.m=0;STL.next=STL.sitting?ST_SIT_FIRST:(call(P().stillFirst,S)||ST_FIRST)}
+  STL.idle+=dt;
+  if(!canSit()||(STL.idle<4&&!STL.sitting))return;
+  const empty=!held().length,t=stl(),k=(STL.sitting?2:1)*(STL.sitting&&empty?1.5:1),key=stillKey();
+  t.p[key]=(t.p[key]||0)+dt*k;t.t+=dt*k;const a=placeArt();if(a!==key)t.p[a]=(t.p[a]||0)+dt*k;
+  if(STL.m<ST_MAX&&STL.idle>=STL.next){STL.m++;STL.idle=0;STL.next=STL.sitting?ST_SIT_GAP:ST_GAP;moment();save()}
+}
+function sitUI(){const b=$('sitb');if(!b)return;b.setAttribute('aria-pressed',STL.sitting?'true':'false');b.lastChild.textContent=STL.sitting?'sitting':'sit';
+  $('scene').classList.toggle('sitting',STL.sitting);let v=$('scene').querySelector('.sitv');if(!v){v=document.createElement('div');v.className='sitv';v.setAttribute('aria-hidden','true');$('scene').appendChild(v)}}
+function sitDown(){if(!S||PM.on)return false;if(P().sit===false&&!S.mwv){write(["Not here."],{kind:'notice'});return false}
+  STL.sitting=true;STL.idle=0;STL.next=ST_SIT_FIRST;const t=stl(),k=stillKey();t.p[k]=(t.p[k]||0)+ST_SIT;t.t+=ST_SIT;t.sits++;
+  S.ways.sit=(S.ways.sit||0)+1;
+  const r=pick(P().onSit,{});
+  if(r){const o=apply(r,{});write(o.lines.length?o.lines:[SITL[(t.sits-1)%SITL.length]],{kind:'notice'})}
+  else if(!S.vis)write([SITL[(t.sits-1)%SITL.length]],{kind:'notice'});
+  if(!held().length&&!S.grip.pts.sitEmpty)S.grip.pts.sitEmpty=S.ticks+1;
+  try{HS.sfx('breath')}catch(e){}
+  sitUI();save();return true}
+function sitStop(){if(!STL.sitting)return;STL.sitting=false;STL.next=Math.max(STL.next,ST_FIRST);sitUI()}
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{STL.idle=0},{passive:true,capture:true}));
+setInterval(()=>{try{stillTick(1)}catch(e){console.warn('stillness',e)}},1000);
+/* ---------- journeys and parting (ported) ---------- */
+const journeyFx=j=>s=>{
+  const base=s.vis&&s.vis.id==j.guide?s.vis:{id:j.guide,place:S.place,art:placeArt()};
+  const v=HS.VISM[j.guide],a=v?atOf(v,{art:base.art,k:S.place}):{x:800,y:600,s:1},gl=(v&&v.glow)||[0,-40,70];
+  s.vis=Object.assign(base,{ph:'here'});s.hereArt=base.art;
+  s.jr={guide:j.guide,art:base.art,step:0,fresh:1,zo:[f(a.x+gl[0]*a.s*(a.flip?-1:1)),f(a.y+gl[1]*a.s)]};s.zo=s.jr.zo;
+  try{HS.sfx('whoosh');HS.voice(.012)}catch(e){}};
+function partBegin(){
+  if(S.jr){S.vis=S.vis||{id:S.jr.guide,place:S.place,art:S.jr.art};S.vis.ret=1;S.zo=S.jr.zo;S.jr=null;S.dl={l:1,n:1};try{HS.sfx('chime')}catch(e){}}
+  if(S.vis){S.vis.ph='leave';if(!S.met[S.vis.id])S.met[S.vis.id]=1;teach(S.vis.id)}}
+function teach(id){const v=HS.VISM[id];const tc=v&&v.teach;if(tc&&tc.flag&&(!tc.after||S.been.includes(tc.after)))S[tc.flag]=1}
+function visitStep(k,n){if(k=='parting'||!S.vis)return;if(S.jr){S.jr.step++;return}
+  if(n.speaker&&n.speaker==S.vis.id){if(!S.vis.talked){S.vis.talked=1;S.met[S.vis.id]=(S.met[S.vis.id]||0)+1}}}
+const PARTING={art:'@here',t:s=>{const v=s.vis&&HS.VISM[s.vis.id];let t=v&&v.parting;try{t=typeof t=='function'?t(s):t}catch(e){t=null}
+  return t&&arr(t).length?arr(t):["When I look up again there is only the place, and me in it."]},c:[["Go on","@close"]]};
+
+/* ================= page mode: the rare printed choices ================= */
+const PM={on:false,id:null,n:null,c:[]};
+const pageNode=id=>id=='parting'?PARTING:PAGES[id]||HS.N[id]||null;
+const pageable=id=>id=='parting'||!!PAGES[id]||!!(HS.N[id]&&(HS.N[id].speaker||S.jr||HS.N[id].page));
+function openPage(id){
+  const n=pageNode(id);if(!n){console.warn('no page',id);return}
+  closeFan();sitStop();PM.on=true;PM.id=id;PM.n=n;S.pg++;
+  if(S.dl&&PM.id!==id){S.dl.n--;if(!(S.dl.n>0))delete S.dl}
+  visitStep(id,n);if(!S.been.includes(id))S.been.push(id);
+  if(n.fx)call(n.fx,S);
+  SPK=n.speaker||'';
+  $('app').classList.add('paging');
+  const pm=$('pm');pm.classList.add('on');
+  let t=call(n.t,S)||[];t=arr(t);
+  const tx=$('pmtext');tx.innerHTML=t.map(x=>fmt(x)).join('');
+  t.forEach(x=>{const p=plainOf(x);if(p){S.log.push({d:S.day,t:p,k:'p'});WRITTEN.push(typeof x=='string'?x:(x.say||x.l||x.e||x.slip||x.h||x.v))}});
+  let c=arr(call(n.c,S));if(n.journey&&pageNode(n.journey.into)){const g=HS.VISM[n.journey.guide]||{};c=c.concat([[n.journey.label||g.go||'Go with them',n.journey.into,journeyFx(n.journey)]])}
+  if(!c.length)c=[["Go on","@close"]];c=c.slice(0,3);PM.c=c;
+  const ch=$('choices');ch.innerHTML=c.map((x,i)=>`<button type="button" data-i="${i}"><b>${i+1}</b>${esc(x[0])}</button>`).join('');
+  ch.className='choices wait';
+  ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(TY.job){typeFinish(true);TY.skipAt=performance.now();return}if(performance.now()-TY.skipAt<300)return;try{HS.gesture()}catch(_){}choose(+b.dataset.i)};
+  paint();sound(true);
+  typeOut(tx,sk=>{ch.classList.remove('wait');if(!sk)ch.classList.add('cin')});
+  if(BL.instant||still())ch.classList.remove('wait');
+  save()}
+function choose(i){const x=PM.c[i];if(!x)return;const [label,target,fx]=x;
+  if(fx)call(fx,S);
+  if(target=='@part'){partBegin();openPage('parting');return}
+  if(target=='@close'||target=='@from'||target==null){closePage();return}
+  if(PLACES[target]){closePage(true);go(target);return}
+  if(pageNode(target)&&pageable(target)){openPage(target);return}
+  closePage()}
+function closePage(moving){PM.on=false;PM.id=null;PM.n=null;SPK='';$('pm').classList.remove('on');$('app').classList.remove('paging');
+  if(S.vis&&(S.vis.ph=='leave'||S.vis.talked)){teach(S.vis.id);const keep=S.vis;S.vis.ph='leave';setTimeout(()=>{if(S.vis===keep){S.vis=null;save()}},4200)}
+  S.jr=null;
+  if(!moving){paint();sound(true)}if(S.pendEnter)setTimeout(firstEnter,500);save()}
+BL.page=openPage;BL.closePage=()=>closePage();BL.doAct=(r,ctx)=>doAct(r,ctx||{},'use');BL.paint=()=>paint();BL.sound=()=>sound(false);BL.__places=PLACES;
+
+/* ================= moving between places ================= */
+function tick(n=1){S.ticks+=n;S.visits=S.ticks<6?0:S.ticks<12?2:4;
+  for(const[k,tm]of Object.entries(TIMERS))if(tm.each=='tick')stepTimer(k,tm)}
+function go(pid,o={}){
+  const p=PLACES[pid];if(!p){console.warn('go: no place',pid);return}
+  closeFan();sitStop();rhyStop('leave');SEL.id=null;
+  const from=S.place;
+  if(from&&from!==pid){for(const fn of HOOKS.leave)call(fn,S,from,pid);const lp=PLACES[from];if(lp&&lp.leave)call(lp.leave,S,pid)}
+  if(!o.free&&from&&!p.world&&!(PLACES[from]||{}).world)tick(1);
+  if(S.vis&&S.vis.place!==pid)S.vis=null;
+  if(S.mwv)S.mwv=null;
+  S.place=pid;if(p.world&&o.from)S.from=o.from;
+  if(o.zo)S.zo=o.zo;
+  /* put it down: after a real skill, the next walk to another place lays the pen across the page */
+  const pdNow=from&&from!==pid&&S.skilledPending&&!p.world&&!(PLACES[from]||{}).world&&S.pd.n<3&&now()-(S.pd.last||0)>600000;
+  const firstTime=!S.been.includes(pid);if(firstTime)S.been.push(pid);
+  const lines=[];
+  for(const l of LINKS){if(l.at==pid&&!S['lk_'+l.id]&&call(l.if,S)){S['lk_'+l.id]=1;if(l.do)call(l.do,S);if(l.line)lines.push(l.line)}}
+  for(const fn of HOOKS.enter)arr(call(fn,S,pid)).forEach(x=>lines.push(x));
+  const en=call(p.enter,S,firstTime);if(en)lines.unshift(...arr(en));
+  let head=null;const hv=p.head;if(typeof hv=='function')head=call(hv,S,firstTime);else if(firstTime&&hv)head=hv;
+  paint();sound(true);layoutPan();centerOn(call(p.view,S)||800,false);
+  if(lines.length||head)write(lines.length?lines:[],{head});
+  if(pdNow){S.skilledPending=null;setTimeout(putDown,BL.instant?0:400)}
+  save()}
+BL.go=go;
+function enterWorld(wid,from){const w=PLACES[wid];if(!w){console.warn('no world',wid);return}
+  S.zo=from?[from[0],from[1]]:[800,450];S.lens=S.lens||[];S.lens.push(S.place);go(wid,{from:S.place,zo:S.zo,free:true})}
+function rise(){
+  if(S.mwv){S.mwv.depth--;if(S.mwv.depth<=0){S.mwv=null;paint();sound(true);write([pick(RISEL,{})||"Back."],{kind:'notice'});return}paint();sound(true);return}
+  const back=(S.lens||[]).pop()||(P().rise&&P().rise[1])||S.from;if(back&&PLACES[back]){go(back,{free:true});write([RISEB[(S.mw+S.acts)%RISEB.length]],{kind:'notice'})}}
+const RISEL=[{if:s=>!s.risen1,set:'risen1',say:"Back. My handwriting looks like someone else's for a line or two."},{say:"Back."}];
+const RISEB=["I come back up into my own size.","Back in the air. My hands feel large.","I lift my head. Everything is where I left it."];
+BL.rise=rise;BL.enterWorld=enterWorld;
+/* ================= the lens: material worlds, and the tiny homestead at depth 3 ================= */
+function lean(t){
+  closeFan();sitStop();S.acts++;
+  if(t.world&&PLACES[call(t.world,S)]){const w=call(t.world,S);if(!S.grip.pts.lens)S.grip.pts.lens=S.ticks+1;enterWorld(w,t.at);return}
+  const mat=call(t.mat,S);
+  if(!mat){write(["I lean in close. Only more of the same, closer."],{kind:'notice'});return}
+  S.zo=[t.at[0],t.at[1]];S.mwv={mat,depth:1,from:S.place};S.mw=(S.mw||0)+1;
+  paint();sound(true);
+  write([BL.matLine?BL.matLine(mat,1,S):"Closer."],{kind:'notice'});save()}
+function deeper(){if(!S.mwv)return;S.mwv.depth=Math.min(3,S.mwv.depth+1);S.zo=[800,450];paint();sound(true);
+  if(S.mwv.depth==3){if(!S.mw3){S.mw3=1;write(["{drift}It's here too.{/drift}"],{kind:'notice'})}}
+  else write([BL.matLine?BL.matLine(S.mwv.mat,S.mwv.depth,S):"Closer."],{kind:'notice'});save()}
+BL.mini=()=>{const o={};for(const[k,f]of Object.entries(MINI))o[k]=call(f,S);return o};
+
+/* ================= rhythm: a steady breath under the thumb (the drill, the bow, milking) ================= */
+const RHY={on:false,o:null,t0:0,last:0,idleT:0};
+function rhythm(o){rhyStop('replace');RHY.on=true;RHY.o=o;RHY.t0=performance.now();RHY.last=0;RHY.n=0;closeFan();sitStop();
+  let g=$('pan').querySelector('.rglow');if(!g){g=document.createElement('div');g.className='rglow';$('pan').appendChild(g)}
+  g.style.setProperty('--per',(o.per||5.5)+'s');g.classList.remove('beat');void g.offsetWidth;g.classList.add('beat');rhyPos();rhyIdle()}
+function rhyPos(){const g=$('pan').querySelector('.rglow');if(!g||!RHY.o)return;const [x,y]=RHY.o.at||[800,700];g.style.left=(x/1600*PAN.w)+'px';g.style.top=(y/900*$('scene').clientHeight)+'px'}
+function rhyIdle(){clearTimeout(RHY.idleT);RHY.idleT=setTimeout(()=>rhyStop('idle'),(RHY.o&&RHY.o.idle||9)*1000)}
+function rhyBeat(e){const t=performance.now(),per=(RHY.o.per||5.5)*1000;const ph=((t-RHY.t0)%per)/per;const dt=RHY.last?(t-RHY.last)/1000:99;RHY.last=t;RHY.n++;
+  const info={dt,phase:ph,good:Math.abs(ph-.5)<.2&&dt>1.4,fast:dt<1.1,n:RHY.n};ripple(e.clientX,e.clientY);rhyIdle();
+  S.acts++;const r=call(RHY.o.beat,S,info);if(r=='end')rhyStop('done');save()}
+function rhyStop(why){if(!RHY.on)return;const o=RHY.o;RHY.on=false;RHY.o=null;clearTimeout(RHY.idleT);const g=$('pan').querySelector('.rglow');if(g)g.remove();if(o&&o.stop&&why!='done')call(o.stop,S,why)}
+BL.rhythm=rhythm;BL.rhythmStop=()=>rhyStop('done');Object.defineProperty(BL,'rhythmOn',{get:()=>RHY.on});
+
+/* ================= time, nights, timers ================= */
+function stepTimer(k,tm){const id=tm.item;const v=S.items[id];if(!v)return;const where=Array.isArray(v.at)?{temp:v.temp||placeTemp(v.at[0]),place:v.at[0]}:{temp:'carried',place:null};
+  const nx=call(tm.step,v.st,where,S);if(nx!=null&&nx!==v.st){v.st=nx;v.changed=S.day}}
+function night(){for(const[k,tm]of Object.entries(TIMERS))if(tm.each!='tick')stepTimer(k,tm);
+  for(const fn of HOOKS.night)call(fn,S);
+  const L=HOOKS.nightfall.flatMap(fn=>arr(call(fn,S))).filter(Boolean);
+  const two=L.length<=2?L:[L[S.day%L.length],L[(S.day+1)%L.length]];
+  S.day++;S.ticks=0;S.visits=0;S.traces=[];traces();
+  if(S.ghost&&!S.ghost.inked)S.ghost=null;
+  PAGES.bl_nightfall={art:'@here',t:["{slow}The day comes to its end on the page.{/slow}",...two,"The pen gets heavy. The last word trails off the line."],c:[["Sleep","@close"]]};
+  return two}
+BL.night=()=>{const l=night();openPage('bl_nightfall');return l};
+/* real time away: at most one line, and at most once a real day one night's wait skipped for one thing */
+BL.away=()=>{const t=S.savedAt||0;return t?(now()-t)/3600000:0};
+
+/* ================= put it down ================= */
+const PD={on:false};
+function putDown(){PD.on=true;S.pd.n++;S.pd.last=now();S.pd.at=now();
+  write(["I lay the pen across the page."],{kind:'notice'});BL.act('pause');
+  const d=$('pd');d.innerHTML=`<div><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M8 30L104 12" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round"/><path d="M104 12l10 -3l-6 7z" fill="#efe3cb"/></svg>The pen is down. Go and do one real thing. The page will wait.</div>`;
+  d.classList.add('on');let ht=0;
+  d.onpointerdown=()=>{ht=setTimeout(()=>putUp(),3000)};
+  d.onclick=()=>{clearTimeout(ht);putUp()};save()}
+function putUp(){if(!PD.on)return;PD.on=false;$('pd').classList.remove('on');BL.act('away');
+  const gone=now()-(S.pd.at||now());if(gone>=60000){const a=arr(call(P().away,S));const fromHooks=HOOKS.away.flatMap(fn=>arr(call(fn,S,S.place,gone)));const L=a.concat(fromHooks);if(L.length)write([L[S.pd.n%L.length]],{kind:'notice'})}
+  sound(true);save()}
+BL.putDown=putDown;BL.putUp=putUp;
+
+/* ================= the book: earlier pages, found pages, slips, and the back cover ================= */
+function openBook(sec){const b=$('book');let h=`<button type="button" class="close" data-x="1">Close</button>`;
+  if(sec=='places'){h+=`<h2>Places I know</h2><div class="places">`+S.seenPlace.filter(p=>PLACES[p]&&!PLACES[p].world&&p!=S.place).map(p=>`<button type="button" data-go="${esc(p)}">${esc(plainOf(PLACES[p].where||p))}</button>`).join('')+'</div>'}
+  else{const days={};S.log.forEach(x=>{(days[x.d]=days[x.d]||[]).push(x)});
+    Object.keys(days).forEach(d=>{h+=`<h2>Day ${d}</h2>`+days[d].map(x=>`<p class="bl${x.h?' h':''}${x.k=='n'?' n':''}">${esc(x.h||x.t)}</p>`).join('')});
+    if(S.ess.length)h+=`<h2>Slips copied in</h2>`+S.ess.map(e=>`<p class="slip" style="font:15px/1.5 Alegreya,serif;color:var(--dim)">${esc(e)}</p>`).join('');
+    h+=`<h2>The back cover</h2><div class="row"><button type="button" data-k="snd">${HS.muted?'Sound off':'Sound on'}</button><button type="button" data-k="size">Text size</button><button type="button" data-k="rm">${document.documentElement.classList.contains('rm')?'Motion: reduced':'Motion: full'}</button><button type="button" data-k="restart">Start over</button></div>`}
+  b.innerHTML=h;b.classList.add('on');b.scrollTop=sec=='places'?0:b.scrollHeight;
+  b.onclick=e=>{const x=e.target.closest('button');if(!x)return;
+    if(x.dataset.x){b.classList.remove('on');return}
+    if(x.dataset.go){b.classList.remove('on');go(x.dataset.go);return}
+    const k=x.dataset.k;
+    if(k=='snd'){try{HS.toggle()}catch(e){}x.textContent=HS.muted?'Sound off':'Sound on';if(!HS.muted)sound(true)}
+    if(k=='size'){const s=[19,21,24];const cur=+getComputedStyle(document.documentElement).getPropertyValue('--jfs').replace('px','')||21;const nx=s[(s.indexOf(cur)+1)%s.length];document.documentElement.style.setProperty('--jfs',nx+'px');try{localStorage.setItem('homestead_blend_size',nx)}catch(e){}}
+    if(k=='rm'){const on=!document.documentElement.classList.contains('rm');document.documentElement.classList.toggle('rm',on);try{localStorage.setItem('homestead_blend_rm',on?'1':'')}catch(e){}x.textContent=on?'Motion: reduced':'Motion: full'}
+    if(k=='restart'){if(x.dataset.sure){b.classList.remove('on');BL.reset();boot(true)}else{x.dataset.sure=1;x.textContent='Start over: tap again'}}}}
+BL.openBook=openBook;
+
+/* ================= boot ================= */
+function restoreJournal(){const j=$('journal');j.innerHTML='';const L=S.log.filter(x=>x.d==S.day).slice(-14);
+  const ch=document.createElement('div');ch.className='chunk';ch.innerHTML=L.map(x=>x.h?hwp(x.h,'head'):hwp(x.t,x.k=='n'?'pencil':'')).join('');j.appendChild(ch);dotOn();scrollJ();traces()}
+function boot(forceNew){
+  if(forceNew||!load()){S=fresh();BL.S=S;const st=BL.START||{place:Object.keys(PLACES)[0]};$('journal').innerHTML='';
+    S.place=st.place;S.been.push(st.place);layoutPan();paint();centerOn(call(P().view,S)||800);
+    S.pendEnter=st.place;if(st.page)openPage(st.page);else firstEnter()}
+  else{layoutPan();paint();centerOn(call(P().view,S)||800);restoreJournal();
+    if(S.pendEnter&&BL.START&&BL.START.page)openPage(BL.START.page)}
+  dockUI();sitUI();
+}
+/* the first place's own enter lines, written once the opening page is closed */
+function firstEnter(){if(!S.pendEnter||S.pendEnter!=S.place){delete S.pendEnter;return}delete S.pendEnter;
+  const L=arr(call(P().enter,S,true)).filter(Boolean);const h=call(P().head,S,true);if(L.length||h)write(L,{head:h||undefined});save()}
+function init(){
+  try{const sz=localStorage.getItem('homestead_blend_size');if(sz)document.documentElement.style.setProperty('--jfs',sz+'px');if(localStorage.getItem('homestead_blend_rm'))document.documentElement.classList.add('rm')}catch(e){}
+  bindScene();bindDock();
+  $('grab').onclick=()=>openBook();
+  let gy=null;$('sheet').addEventListener('pointerdown',e=>{if(e.target.closest('.grab'))gy=e.clientY});$('sheet').addEventListener('pointerup',e=>{if(gy!=null&&gy-e.clientY>40)openBook();gy=null});
+  $('journal').addEventListener('pointerdown',()=>{if(TY.job){typeFinish(true);TY.skipAt=performance.now()}});
+  $('pmtext').addEventListener('pointerdown',()=>{if(TY.job){typeFinish(true);TY.skipAt=performance.now()}});
+  document.addEventListener('keydown',e=>{if(TY.job&&!['Shift','Tab'].includes(e.key)){typeFinish(true);return}
+    if(PM.on&&/^[1-3]$/.test(e.key)){const b=$('choices').querySelectorAll('button')[+e.key-1];if(b)b.click()}
+    if(e.key=='Escape'){$('book').classList.remove('on');closeFan()}});
+  document.addEventListener('visibilitychange',()=>{document.documentElement.classList.toggle('hid',document.hidden);if(document.hidden&&S){S.savedAt=now();try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}});
+  addEventListener('resize',()=>{layoutPan(true);if(RHY.on)rhyPos()});
+  boot();
+  BL.ready=true;
+}
+/* compatibility for story code that runs inside a page (visitor talk, journeys) */
+Object.assign(HS,{plain,mark:MARK,stillOf,note:l=>BL.note(l),sit:on=>on===false?sitStop():sitDown(),met:(s,id)=>((s||S).met||{})[id]||0,journey:journeyFx,canSit:()=>canSit()});
+Object.defineProperty(HS,'sitting',{get:()=>STL.sitting,configurable:true});
+
+/* ================= the test API ================= */
+const allText=()=>{const out=TEXTS.slice();
+  for(const t of Object.values(THINGS)){for(const k of ['look','look2','nudge'])arr(call(t[k],S,t)).forEach(x=>out.push(x))}
+  for(const p of Object.values(PLACES)){for(const k of ['enter','head','away','life'])arr(call(p[k],S,true)).forEach(x=>out.push(x))}
+  for(const p of Object.values(PAGES)){arr(call(p.t,S)).forEach(x=>out.push(x));arr(call(p.c,S)).forEach(c=>out.push(c[0]))}
+  WRITTEN.forEach(x=>out.push(x));if(BL.matPool)out.push(...BL.matPool());
+  Object.values(POOL).forEach(L=>out.push(...L));Object.values(LIFE).forEach(L=>out.push(...L));out.push(...SITL,...RISEB);
+  return out.map(x=>typeof x=='string'?x:x&&(x.say||x.l||x.e||x.slip||x.h||x.v)||'').filter(Boolean)};
+window.__blend={
+  get ready(){return BL_LOADED.then(()=>new Promise(r=>{const w=()=>BL.ready?r(true):setTimeout(w,30);w()}))},
+  get S(){return S},reset(){BL.reset();boot(true)},go:p=>go(p),
+  tap(id){const t=THINGS[id];if(!t)throw new Error('no thing '+id);notice(t,PAN.W0/2,200)},
+  verb(id,v){verb(id,v)},
+  drag(item,id){if(item=='L'||item=='R')item=inSlot(item);useItem(item,id)},
+  combine(a,b){toHand(a);toHand(b);combine(a,b)},setDown:(i,x,y)=>setDownHere(i,x,y),
+  hold(id){const t=THINGS[id];if(t)lean(t);else if(S.mwv)deeper()},deeper,rise,sitDown,sitStop,
+  wait(sec=1){for(let i=0;i<sec;i++){STL.idle=Math.max(STL.idle,4);stillTick(1)}},
+  night:()=>BL.night(),ticks:n=>tick(n),beat:(info)=>{if(!RHY.on)return null;S.acts++;const r=call(RHY.o.beat,S,{dt:3,phase:.5,good:true,fast:false,n:++RHY.n,...info});if(r=='end')rhyStop('done');return r},
+  rhythmStop:why=>rhyStop(why||'idle'),get rhythm(){return RHY.on},
+  petals:id=>BL.petals(id),things:p=>BL.thingsIn(p),
+  lines:()=>[...document.querySelectorAll('#journal p .sr')].map(x=>x.textContent),
+  lastLine(){const L=this.lines();return L[L.length-1]||''},
+  get page(){return PM.on?PM.id:null},choose:i=>choose(i),pageText:()=>[...document.querySelectorAll('#pmtext p .sr, #pmtext .ess')].map(x=>x.textContent),
+  get acts(){return S.acts},get pages(){return S.pg},allText,
+  get instant(){return !!BL.instant},set instant(v){BL.instant=!!v},
+  hands:()=>({L:inSlot('L'),R:inSlot('R'),pack:['P0','P1','P2','P3'].map(inSlot)}),
+  give:(i,st)=>give(i,st),putUp:()=>putUp(),get putDownOn(){return PD.on},finish:()=>typeFinish(true),
+  PLACES,THINGS,ITEMS,PAGES,COMBOS,LINKS,REGIONS,grip:v=>gripOf(v),mini:()=>BL.mini(),
+  moment:()=>moment(),get sitting(){return STL.sitting},get view(){return viewNode()}
+};
+BL_LOADED.then(()=>{try{init()}catch(e){console.error('[blend] init',e)}});
+})();

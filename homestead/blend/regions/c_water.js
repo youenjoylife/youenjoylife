@@ -743,6 +743,9 @@ BL.region({
 /* light for the dark rooms, painted only while the player is in that place */
 liftArt('inside','c_front');liftArt('cellar','c_cellar');liftArt('house','c_house');
 {const L0=HS.LIVE.house;if(L0&&!L0.c_lift){const w=(s,n)=>{const o=L0(s,n);return s&&s.place=='c_house'?String(o).replace(/<ellipse cx="560" cy="48[02]" rx="1[14]0" ry="1[14]0" fill="url\(#(lc|c1glacier)\)"[^>]*\/>/g,''):o};w.c_lift=1;HS.LIVE.house=w}}
+/* the rain's rainbow stays a quiet one: the bright second copy goes, the first is drawn through half saturation */
+{const quiet=o=>String(o).replace(/<g class="lbr"><g opacity="[\d.]+" fill="none"><path d="M40 600A520[\s\S]*?<\/g><\/g>/,'').replace(/<g opacity="([\d.]+)" fill="none"><path d="M40 600A520/g,(m,op)=>`<g opacity="${(+op*.6).toFixed(3)}" fill="none" style="filter:saturate(.5)"><path d="M40 600A520`);
+ for(const T of [HS.ART,HS.LIVE]){const f0=T.waters_rain;if(f0&&!f0.c_lift){const w=(s,n)=>{const o=f0(s,n);return s&&s.place=='c_rain'?quiet(o):o};w.c_lift=1;T.waters_rain=w}}}
 /* the heron teaches the ford: after its talk the stone that holds is ringed at the pool (shown, never told) */
 if(HS.VISM.c_heron)HS.VISM.c_heron.teach={flag:'c_heronTaught',after:'c_heron1'};
 /* the hail: where you were when it came, and whether D's cloth was up */

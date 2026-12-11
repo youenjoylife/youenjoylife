@@ -264,9 +264,76 @@ const gardenNow=s=>({1:"The garden has gone to seed in the dusk: dead vines, hea
   5:"The garden under snow: humps where the beds are, the poles standing up out of it like the bones of a tent.",
   6:"The snow is going back into the ground. The beds come up dark and wet and smelling of everything."})[ch(s)];
 
+/* ---------------- the guide: the first loop in the garden ----------------
+   potatoes (notice, fork, hands), the cut starts, collars from card and tin at the shed bench, the collars on, and the
+   potatoes set under the bench, warm and dark, to cure. Hints notice first; hint2 names the act. */
+const seenT=(s,id)=>!!(s.seen&&s.seen[id]);
+const potsHeld=s=>has('d_potatoes')?'d_potatoes':has('d_potatoes2')?'d_potatoes2':null;
+function nextD(s){
+ if(!s.d_dug1){
+  if(!seenT(s,'d_garden.potatoes'))return ['d_garden',{t:'d_garden.potatoes',say:'Tap the dead vines along the ridge.',hint:'Dead vines lie flat along a ridge of soil.',hint2:'Tap the dead vines.'}];
+  if(!s.d_speared&&!has('d_fork')&&!s.d_forkOut)return ['d_garden',{t:'d_garden.fork',v:'take',hint:'A fork stands in the row, its handle worn to a palm.',hint2:'Take the fork.'}];
+  if(!s.d_speared&&has('d_fork'))return ['d_garden',{t:'d_garden.potatoes',item:'d_fork',hint:'Something waits under the dead vines.',hint2:'Use the fork on the dead vines.'}];
+  return ['d_garden',{t:'d_garden.potatoes',v:'open',hint:'The fork found one. Hands find the rest.',hint2:'Dig with your hands.'}]}
+ if(!s.d_collared){
+  if(!seenT(s,'d_beds.starts'))return ['d_beds',{t:'d_beds.starts',say:'Tap the young starts along the bottom bed.',hint:'Some of the young starts are lying down.',hint2:'Tap the young starts.'},'Down the steps, some of the young starts are lying down.','Go down to the beds.'];
+  if(has('d_collars'))return ['d_beds',{t:'d_beds.starts',item:'d_collars',hint:'A ring round each stem. A wall no cutworm gets round.',hint2:'Put the collars round the starts.'},'The starts are still out there, unguarded.','Take the collars down to the beds.'];
+  const why='Cut at the soil line, not eaten. The seed shed keeps cardboard.',go='Go to the seed shed.';
+  if(!has('d_card'))return ['d_shed',{t:'d_shed.card',v:'take',hint:'Flattened cardboard, stacked under the bench.',hint2:'Take a sheet of cardboard.'},why,go];
+  if(!has('d_tin')&&!s.d_tinOut)return ['d_shed',{t:'d_shed.tin',v:'take',hint:'A tin on the bench, open at both ends.',hint2:'Take the old tin.'},why,go];
+  return ['d_shed',{t:'d_shed.bench',item:'d_card',hint:'Card, and a tin the width of a stem.',hint2:'Wrap the card round the tin at the bench.'},why,go]}
+ const pt=potsHeld(s);
+ if(pt&&!s.d_curing)return ['d_shed',{t:'d_shed.under',item:pt,hint:'Under the bench it is warm, and dark.',hint2:'Set the potatoes under the bench to cure.'},'The potatoes want somewhere warm and dark for a while, before the cold.','Carry the potatoes to the seed shed.'];
+ return null}
+function guide(s,o){
+ if(o&&o.page)return null;
+ if(!/^d_/.test(s.place||'')||(window.__blend.PLACES[s.place]||{}).world)return null;
+ if(s.d_loop1||ch(s)>1)return null;
+ const n=nextD(s);if(!n)return null;
+ const [pl,st,why,go]=n;
+ if(s.place!=pl)return {to:pl,hint:why||'Back up to the garden, where the dead vines lie.',hint2:go||'Go back to the garden.'};
+ return st}
+
+/* ---------------- light: dusk in the orchard, and the closing image at the house wall ---------------- */
+const WASH=(cx,cy,rx,ry,o,id,c0='#ffd9a0',c1='#e8a868')=>`<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c0}" stop-opacity=".9"/><stop offset=".45" stop-color="${c1}" stop-opacity=".35"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})" opacity="${o}"/>`;
+const FLOOR=(o=.15,id='dflr')=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a868" stop-opacity="0"/><stop offset="1" stop-color="#e0a868" stop-opacity="1"/></linearGradient></defs><rect y="560" width="1600" height="340" fill="url(#${id})" opacity="${o}"/>`;
+const LIFT={
+ /* the end: the window lit, a small fire breathing, and the stag pale at the field edge */
+ d_end:s=>`<rect width="1600" height="900" fill="#8a84a8" opacity=".1"/>`+WASH(400,480,260,170,.45,'dewn')+WASH(1000,720,330,170,.6,'defr','#ffc890','#d8783a')
+   +(s.stag?'':`<g opacity=".55">${WASH(1440,520,120,100,.6,'destg','#e8e6f0','#a8b0c8')}</g>`)+FLOOR(.12,'deflr'),
+ /* the old trees at dusk: low sideways light through the trunks */
+ d_orchard:s=>`<rect width="1600" height="900" fill="#d8b890" opacity=".08"/>`+WASH(1500,560,700,320,.4,'dosn','#ffd8a8','#d89a68')+FLOOR(.14,'doflr'),
+ /* the crock cellar: a lantern on the shelf, and warm stone underfoot */
+ d_crocks:s=>`<rect width="1600" height="900" fill="#b89878" opacity=".1"/>`+WASH(640,420,420,300,.5,'dcln')+FLOOR(.15,'dcflr')
+};
+const liftArt=(key,place)=>{const f0=HS.ART[key];if(!f0)return;const w=(s,n)=>{const o=f0(s,n);return s&&s.place==place&&!s.mwv?o+LIFT[place](s):o};HS.ART[key]=w};
+/* hot spots back into the dusk: the garden moon is a quiet disc with a soft halo, not a flare */
+const quietMoon=o=>String(o).replace('<circle cx="1300" cy="170" r="34" fill="#efe8d6" opacity=".9"/>','<circle cx="1300" cy="170" r="70" fill="#efe6d2" opacity=".1"/><circle cx="1300" cy="170" r="34" fill="#efe6d2" opacity=".85"/>')
+  .replace(/<ellipse cx="1300" cy="170" rx="200" ry="200" fill="url\(#c1glacier\)"[^>]*\/>/,'').replace(/<circle cx="1300" cy="170" r="230" fill="url\(#lc\)"[^>]*\/>/,'');
+/* placeholder pictures redrawn: crayon drawings under the hill, a hand-ruled chart with pins, the table's chair and pencils */
+const CRAYON=[
+ /* a house */ c=>`<path d="M-40 34V-2L0 -34L40 -2V34Z" stroke="${c}" stroke-width="5" fill="none" stroke-linejoin="round"/><path d="M-8 34V12H10V34" stroke="${c}" stroke-width="4" fill="none"/><path d="M18 -6h12v12h-12z" stroke="#c8902a" stroke-width="4" fill="#e8c060" opacity=".8"/><path d="M24 -26v-14" stroke="${c}" stroke-width="5"/>`,
+ /* a sun */ c=>`<circle cx="0" cy="0" r="18" fill="#e8b040" opacity=".75" stroke="#c87a20" stroke-width="4"/>${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${f(Math.cos(a)*26)} ${f(Math.sin(a)*26)}L${f(Math.cos(a)*40)} ${f(Math.sin(a)*40)}" stroke="#c87a20" stroke-width="4" stroke-linecap="round"/>`}).join('')}`,
+ /* five hollows in a round floor */ c=>`<ellipse cx="0" cy="6" rx="56" ry="26" stroke="${c}" stroke-width="3" fill="none" opacity=".55"/>${[[-30,0],[-12,16],[12,16],[30,0],[0,-8]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="4.5" fill="${i==4?'#f4ecd8':c}" stroke="${c}" stroke-width="2.4" opacity=".85"/>`).join('')}`,
+ /* a fire with hands round it */ c=>`<path d="M-30 30h60" stroke="#5a4a3a" stroke-width="5"/><path d="M-12 28C-16 6 -4 -6 0 -24C6 -6 16 6 12 28Z" fill="#e07a3a" opacity=".8"/><path d="M-50 10q10 -12 22 -4M50 10q-10 -12 -22 -4" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ /* a goat with enormous ears */ c=>`<path d="M-30 10h50v-22h-50zM20 -12l14 -14M-24 10v18M-8 10v18M8 10v18M18 10v18" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M30 -24l-22 -6M30 -24l10 -18" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`];
+const crayons=o=>{let i=0;return String(o).replace(/<path d="M-50 20q20 -30 40 0t40 0" stroke="(#[0-9a-f]+)" stroke-width="4" fill="none"\/><circle cx="-?\d+" cy="-16" r="10" fill="none" stroke="#5a4a3a" stroke-width="3"\/>/g,(m,c)=>{const k=CRAYON[i++%CRAYON.length](c);return `<g stroke-linecap="round" opacity=".88">${k}</g>`})};
+const CHART=s=>{let o='';for(let i=0;i<6;i++){const x=210+i*193;
+  o+=`<path d="M${x+8} 586h168" stroke="#3a2a1c" stroke-width="1.6" opacity=".5"/>`+[0,1,2,3].map(j=>`<path d="M${x+8+j*56} 578v16" stroke="#3a2a1c" stroke-width="1.6" opacity=".45"/>`).join('')
+   +`<circle cx="${x+92}" cy="152" r="6" fill="${['#c03a2a','#b8a060','#3a5a8a'][i%3]}"/><circle cx="${x+90}" cy="150" r="2" fill="#fff" opacity=".6"/>`}
+  return o+`<path d="M200 132L1362 128" stroke="#3a2a1c" stroke-width="1.4" opacity=".35"/>`};
+const TABLE=s=>`<ellipse cx="800" cy="600" rx="420" ry="60" fill="#ffd9a0" opacity=".16"/>`
+  +`<g transform="translate(1060 592) rotate(-18)"><rect x="-40" y="-3" width="80" height="6" rx="2" fill="#c89a40"/><path d="M40 -3L52 0L40 3Z" fill="#e8d0a8"/><path d="M49 -1L52 0L49 1Z" fill="#2a2018"/></g>`
+  +`<g transform="translate(620 610) rotate(12)"><rect x="-30" y="-3" width="60" height="6" rx="2" fill="#6a8a5a"/><path d="M30 -3L40 0L30 3Z" fill="#e8d0a8"/></g>`
+  +`<g opacity=".9"><path d="M1300 700h110v-14h-110z" fill="#5a4028"/><path d="M1306 700v150M1404 700v150" stroke="#4a3220" stroke-width="12"/></g>`;
+/* the shed's capsule-shaped roll becomes rolled cloth with a tie and a spiral end */
+DR.cloth=g(520,800,`<rect x="-70" y="-17" width="140" height="34" rx="6" fill="#d8d0c0"/><path d="M-70 -17h140" stroke="#efe8dc" stroke-width="3" opacity=".7"/><path d="M-40 -17v34M44 -17v34" stroke="#8a6a48" stroke-width="5"/><ellipse cx="70" cy="0" rx="10" ry="17" fill="#c8c0b0"/><path d="M70 -10a7 10 0 1 1 -1 18a4 6 0 1 1 1 -10" stroke="#9a9080" stroke-width="2" fill="none"/>`);
+
 /* ================= the region ================= */
 BL.region({
  id:'d',
+ guide,
+ sleepAt:['d_garden.bench'],
  public:['c_salt','c_cellarkey'],
  art:{
   d_orch:(s,n)=>spring(s)?HS.ART.arc_orchard(s,n):HS.ART.garden_orchard(s,n)+(winter(s)?`<g opacity=".85">${[[260,420,200,120],[800,380,300,140],[1290,430,200,110]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#e8eef8"/>`).join('')}</g>`:'')+overlay(s),
@@ -304,7 +371,7 @@ BL.region({
   d_cairn1:{art:'sec_wall',fx:s=>{s.d_mine=1},t:s=>[q('sec_cairn1',0),q('sec_cairn1',1),q('sec_cairn1',2)],c:[["Go on","@close"]]},
   /* the coat in the north field, and beginning again */
   d_coat0:{art:'arc_north',t:s=>[q('arc_coat',0),q('arc_coat',1),q('arc_coat',2)],c:[["Wave back","d_coat1"]]},
-  d_coat1:{art:'arc_north',t:s=>q('arc_waveback'),c:[["Let go, and go in.","d_fin"]]},
+  d_coat1:{art:'arc_north',t:s=>q('arc_waveback'),c:[["Go in","d_fin"]]},
   d_fin:{art:'arc_card',t:s=>q('arc_fin'),c:[["Begin again","@close",s=>{const r=(s.arc_round||0)+1;setTimeout(()=>{try{window.__blend.reset();window.__blend.S.arc_round=r}catch(e){console.warn(e)}},60)}],["Put it down a while","d_off2"]]},
   d_off2:{art:'arc_card',t:s=>[q('arc_off',0),q('arc_off',1)],c:[["I'm back","d_fin"]]}
  },
@@ -312,7 +379,7 @@ BL.region({
   d_garden:{art:'garden',where:'The garden',view:700,kind:'out',dot:[1000,620],
    head:(s,first)=>first?'The garden, in the dusk.':null,
    colored:s=>!!(s.d_turned||s.d_garlic=='straw'||s.d_collared),
-   enter:(s,first)=>{init(s);if(first)return [qs('garden',0,1),"Into the hillside beyond, a low wooden door: the root cellar."];return null},
+   enter:(s,first)=>{init(s);if(first)return [qs('garden',0,1),"Into the hillside beyond, a low wooden door: the crock cellar."];return null},
    onSit:[{if:night,say:["I lie back between the rows. The soil is still a little warm from the day. The moon goes over without hurrying.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:900)}],
    life:s=>night(s)?["Something small and sure of itself moves along the edge of the beds, stopping, digging, moving on."]:["A worm comes up through the soil by my hand, tastes the air, and goes back down."],
    away:["The garden kept growing while I was gone. It didn't wait to be watched."]},
@@ -333,7 +400,7 @@ BL.region({
    onSit:[{if:s=>!s.d_shedsat,set:'d_shedsat',say:s=>[q('garden_shedsit',0),q('garden_shedsit',1),q('garden_shedsit',2)]}],
    life:["The jars don't do anything. Dust turns in the window light, and something in one of the jars settles with a tick."],
    away:["The seeds in the jars didn't notice I was gone. That is their gift."]},
-  d_bays:{art:'garden_bays',where:'The bays',view:700,kind:'out',dot:[1110,700],
+  d_bays:{art:'garden_bays',where:'The bays',view:700,camY:70,kind:'out',dot:[1110,700],
    head:(s,first)=>first?'The bays, steam in the cold.':null,
    colored:s=>!!(s.d_turned||s.d_hot),
    enter:(s,first)=>{init(s);const L=[];if(first)L.push(q('garden_bay0',0),q('garden_bay0',1));
@@ -343,8 +410,8 @@ BL.region({
    stillFirst:s=>s.d_hot?12:18,
    life:s=>s.d_hot?["The heap ticks and settles. Steam goes up from it slow, the way breath goes up from a sleeping animal in the cold."]:["A wren goes in and out of the slats of the last bay, busy with something only she can see."],
    away:["The heap went on working while I was gone. It doesn't need me to watch it, only to feed it."]},
-  d_crocks:{art:'d_crk',bed:'garden_crocks',where:'The root cellar',view:700,kind:'cellar',temp:'cold',dot:[1240,560],
-   head:(s,first)=>first?'Under the hill, the root cellar.':null,
+  d_crocks:{art:'d_crk',bed:'garden_crocks',where:'The crock cellar',view:700,kind:'cellar',temp:'cold',dot:[1240,560],
+   head:(s,first)=>first?'Under the hill, the crock cellar.':null,
    enter:(s,first)=>{const L=[];if(first)L.push(q('garden_crock0',1),q('garden_crock0',2));
      if(s.d_krautPacked&&!s.d_weighed&&s.day>s.d_krautPacked&&!s.d_fuzz){s.d_fuzz=1;L.push("The crock. Even from the steps I can see it: a grey bloom on the shreds that float above the brine.")}
      if(s.d_krautPacked&&s.d_weighed&&s.day>s.d_krautPacked&&!s.d_sour){s.d_sour=1;L.push("The crock smells sharp and green and clean from the foot of the steps. Under the stone, the brine has risen over everything.")}
@@ -412,7 +479,7 @@ BL.region({
     'd_soil.hollow':{at:[1050,770,90,60],label:'Where the grub was',when:s=>s.d_grub=='pinched',look:"A small dark hollow, and the soil filling it slowly, without comment."},
     'd_soil.glow':{at:[1050,760,90,80],label:'The grub, glowing',when:s=>s.d_grub=='followed',look:[q('sofollow',2)]}
    },
-   draw:null,rise:['Rise back up','d_beds']},
+   draw:null,rise:['Rise back up','d_beds'],riseAt:[1000,170,170,55]},
   d_compost:{art:'mcompost',where:'Inside the heap',dream:2,
    enter:(s,first)=>first?[q('co0',0),q('co0',1),q('co0',2)]:["Back into the warmth. The hum takes me back as if I'd never left."],
    things:{
@@ -537,7 +604,7 @@ BL.region({
  things:{
   /* ---------------- the garden ---------------- */
   'd_garden.moon':{at:[1300,170,80,80],label:'The moon',look:hT('garden','moon')},
-  'd_garden.door':{at:[1200,540,110,100],label:'The low door in the hillside',look:hT('garden','door'),go:'d_crocks',snd:['door_open_1',{v:.05}]},
+  'd_garden.door':{at:[1200,540,110,100],label:'The low door to the crock cellar',look:hT('garden','door'),go:'d_crocks',snd:['door_open_1',{v:.05}]},
   'd_garden.squash':{at:[400,760,150,60],label:'Squash in the rows',mat:'seed',look:s=>[qs('garden',0,1).replace(/^.*?:/,'')&&"Heavy squash in the rows, skins hard as wood."],
    verbs:{take:[{if:s=>!has('d_squash')&&s.d_squashDay!==s.day,say:"I lift one. It's heavy, and the stem snaps clean, dry as a twig.",give:'d_squash',set:'d_squashDay',fx:s=>{s.d_squashDay=s.day}},{say:"One is enough to carry for now."}]}},
   'd_garden.fork':{at:[740,720,60,110],label:'The fork',when:s=>!has('d_fork')&&!s.d_forkOut,look:hT('garden','fork'),
@@ -547,14 +614,14 @@ BL.region({
   'd_garden.soil':{at:[560,800,120,40],label:'The soil',mat:'earth',world:s=>'d_soil',look:s=>[q('soil',0)],look2:hT('garden','soil'),
    verbs:{listen:{say:s=>[q('soil',1)]}}},
   'd_garden.heap':{at:[1010,780,110,50],label:'The heap',look:hT('garden','heap'),go:'d_bays'},
-  'd_garden.potatoes':{at:[250,650,90,45],label:'The dead vines',when:s=>!s.d_potsDug,draw:s=>`<g stroke="#5a4a2a" stroke-width="3" fill="none" opacity=".9"><path d="M180 660q30 -30 60 -10t60 -16"/><path d="M200 672q40 -20 70 0t50 -8"/><path d="M170 650q20 -24 50 -20"/></g>`,
+  'd_garden.potatoes':{at:[250,650,90,45],label:'The dead vines',vname:{open:'Dig with your hands',take:'Pull a vine'},when:s=>!s.d_potsDug,draw:s=>`<g stroke="#5a4a2a" stroke-width="3" fill="none" opacity=".9"><path d="M180 660q30 -30 60 -10t60 -16"/><path d="M200 672q40 -20 70 0t50 -8"/><path d="M170 650q20 -24 50 -20"/></g>`,
    look:"Dead potato vines, flat and black along a low ridge of soil. Something under them, waiting.",
    nudge:s=>s.d_speared&&!s.d_dug1?["{note:the fork found one. hands find the rest}"]:null,
    use:{d_fork:[{if:s=>!s.d_speared,set:'d_speared',say:s=>[q('potatoes',0),q('potatoes',1)]},{say:"The fork goes in. I stop before I spear another one."}],'*':{say:"Not with that."}},
    verbs:{open:[{if:s=>!s.d_dug1,say:s=>["I put the fork down and go in with my hands, wide of the stems, slow.",q('potatoes2',0),q('potatoes2',1),{e:E.brush}],give:'d_potatoes',set:'d_dug1',trace:'mud'},
      {if:s=>!s.d_dug2,say:["Further along the ridge, more of them, cold and pale, coming up like eggs from a nest.","A second basket. My two hands are the measure of a load."],give:'d_potatoes2',set:['d_dug2','d_potsDug'],skilled:'d_garden'},{say:"The ridge is empty now. The soil lies loose and dark where they were."}],
     take:[{if:s=>!s.d_speared,say:"I pull at a vine. It comes away dry in my hand, and leaves everything under the ground where it was."},{say:"The vines come away. What's under them stays. {note:hands, not pulling}"}]}},
-  'd_garden.bench':{at:[1360,700,70,40],label:'The bench by the cellar door',when:night,look:"A bench against the hill, worn pale where people sat. The night is all the way down.",
+  'd_garden.bench':{at:[1360,700,70,40],label:'The bench by the crock cellar door',when:night,look:"A bench against the hill, worn pale where people sat. The night is all the way down.",
    verbs:{listen:{say:["I sit on the bench and listen to the night until it listens back.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:900)},
     stay:{say:["I stay on the bench until the stars are thick.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:900)}}},
   'd_garden.beds':{at:[1450,790,80,30],label:'The steps down to the beds',look:"Stone steps going down the terraces to the beds and the little shed.",go:'d_beds'},
@@ -639,6 +706,14 @@ BL.region({
    verbs:{take:{say:"I lift the box. It's light, and it smells sweet, faintly, like something remembered.",give:'d_hive'}}},
   'd_shed.page':{at:[1100,420,30,30],label:'A page pinned to the shelf',when:s=>!!s.d_keyFound,draw:DR.pinned,look:s=>["Pinned to the end of the shelf, where I'd see it coming in:",{l:"IT'LL COOK NOW. I LOST THE CELLAR KEY THE SPRING AMIYA WAS FOUR. TWO SUMMERS LATER IT CAME BACK UP IN A FORKFUL OF BLACK DIRT, CLEAN AS A SPOON. NOTHING IS LOST HERE. IT'S JUST BEING FINISHED."},"I read it twice."]},
   'd_shed.bucket':{at:[1290,780,50,60],label:'The upturned bucket',look:"An upturned bucket by the door, for sitting on.",verbs:{stay:{say:s=>[q('garden_shedsit',0),q('garden_shedsit',1),q('garden_shedsit',2)],letgo:'shed'},listen:{say:s=>[q('garden_shedsit',1)]}}},
+  'd_shed.bench':{at:[520,705,64,28],label:'The workbench',mat:'wood',accepts:['d_card'],
+   look:"The workbench, worn pale in the middle where hands have rested. String, a knife, curls of old cardboard.",
+   use:{d_card:[{if:s=>has('d_tin'),say:["I tear the cardboard into strips at the bench, wrap one round the tin, tuck the end in, and slide it off. A collar. Then another, and another.","Light as nothing. A wall a cutworm can't think its way round."],swap:['d_card','d_collars'],sfx:['tear_1',{v:.08}],hint:true},
+     {say:"Cardboard, and nothing to shape it round. Something the width of a stem would do."}],'*':{say:"I set it on the bench, and pick it up again."}}},
+  'd_shed.under':{at:[760,780,120,34],label:'The dark under the bench',mat:'earth',accepts:['d_potatoes','d_potatoes2'],
+   look:s=>s.d_curing?"Under the bench, in the dark, the potatoes lie on sacking, not touching, curing.":"Under the bench, out of the window light. Dry, and warm from the day.",
+   use:{d_potatoes:{say:["I lay the potatoes on a sack under the bench, in the dark, not touching. They'll firm their skins here, slowly.",{e:E.cure}],setDown:'d_potatoes',set:'d_curing',sfx:['cloth_1',{v:.08}],hint:true},
+    d_potatoes2:{say:"The second basket goes beside the first, in the dark.",setDown:'d_potatoes2',set:'d_curing',sfx:['cloth_1',{v:.08}],hint:true},'*':{say:"Nothing else wants the dark under there."}}},
   'd_shed.door':{at:[80,790,60,60],label:'The shed door',look:"The door, and the beds outside it.",go:'d_beds'},
   /* ---------------- the bays ---------------- */
   'd_bays.leaves':{at:[140,725,120,50],label:'A drift of dry leaves',mat:'alive',look:hT('garden_bays','leaves'),
@@ -647,8 +722,8 @@ BL.region({
    verbs:{take:[{if:s=>!has('d_straw'),say:"I pull an armful of straw from the open bale.",give:'d_straw'},{say:"I have straw already."}]}},
   'd_bays.pail':{at:[470,790,50,40],label:'The scrap pail',look:hT('garden_bays','pail'),
    verbs:{take:[{if:s=>!has('d_scraps'),say:"I take the scrap pail by its handle. Peelings shift inside.",give:'d_scraps'},{say:"I have it already."}]}},
-  'd_bays.board':{at:[260,600,50,40],label:'A board nailed inside the first bay',look:s=>[q('garden_buildask',0),{e:E.ratio},{e:E.browns},q('garden_buildask',2),q('garden_buildask',3)],
-   look2:["The board again. Two or three of the dry to one of the wet."]},
+  'd_bays.board':{at:[260,600,50,40],label:'A board nailed inside the first bay',look:s=>[q('garden_buildask',0),{e:E.ratio},q('garden_buildask',2),q('garden_buildask',3)],
+   look2:["The board again. Two or three of the dry to one of the wet.",{e:E.browns}]},
   'd_bays.new':{at:[330,760,150,50],label:'The new heap',draw:DR.heap,mat:'earth',world:s=>s.d_hot?'d_compost':null,
    look:s=>{const m=mixOf(s);if(!m.n)return [q('garden_build0',0)];if(s.d_hot&&!s.d_heatSaid){s.d_heatSaid=1;return s.d_landTaught?[q('co0',0),"The heat is in the middle, not the top. My hand knows it now."]:["Steam goes up from the new heap. I hold my hand near it and it's warm, like something sleeping."]}
      return [`The new heap: ${m.b} ${m.b==1?'layer':'layers'} of the dry, ${m.g} of the wet. `+(m.n<6?"Knee high.":"Waist high."),...(s.d_slump?["It has slumped flat and glossy on one side."]:[])]},
@@ -664,7 +739,7 @@ BL.region({
    accepts:['d_leaves','d_straw','d_scraps']},
   'd_bays.barrel':{at:[1000,780,40,50],label:'The rain barrel',draw:DR.barrel,mat:'water',look:"A rain barrel, full to the brim, a skin of sky on top.",
    verbs:{take:[{if:s=>mixOf(s).n>=3&&!s.d_wet,say:s=>[q('garden_buildwet',0)],set:'d_wet',hint:true},{if:s=>!!s.d_wet,say:"The heap's wet enough. Damp all through, not dripping."},{say:"I dip my hand. Cold. Nothing needs it yet."}]}},
-  'd_bays.hot':{at:[805,640,150,70],label:'The middle bay, steaming',world:s=>'d_compost',mat:'earth',look:hT('garden_bays','hot'),
+  'd_bays.hot':{at:[805,640,150,70],label:'The middle bay, steaming',vname:{make:'Turn the heap'},world:s=>'d_compost',mat:'earth',look:hT('garden_bays','hot'),
    verbs:{listen:{say:"It hisses, very faintly, like rain heard from inside."},make:[{if:s=>has('d_fork'),say:s=>[q('garden_turn0',0),{e:E.turn},"{note:with the breath, not against it}"],fx:turnHeap()},{say:"I'd need the fork."}]},
    use:{d_fork:[{if:s=>!!s.d_turned,say:"It's turned already, fluffed and steaming."},{say:s=>[q('garden_turn0',0),{e:E.turn},"{note:with the breath, not against it}"],fx:turnHeap()}],'*':{say:"It doesn't want that. It wants turning."}}},
   'd_bays.fork':{at:[900,540,40,90],label:'The fork in the hot heap',when:s=>!has('d_fork')&&!s.d_forkOut,look:s=>[hotT('garden_bays','fork')],
@@ -680,7 +755,7 @@ BL.region({
   'd_bays.up':{at:[100,560,60,50],label:'Back up to the garden',look:"The path back up to the garden.",go:'d_garden'},
   'd_bays.beds':{at:[1520,560,50,60],label:'Along to the beds',look:"Along the slope to the beds.",go:'d_beds'},
   /* ---------------- the orchard ---------------- */
-  'd_orchard.ladder':{at:[920,640,50,140],label:'The ladder in the oldest tree',when:s=>!spring(s)&&!winter(s),
+  'd_orchard.ladder':{at:[920,640,50,140],label:'The ladder in the oldest tree',vname:{open:'Lift one, cupped',take:'Pull one'},when:s=>!spring(s)&&!winter(s),
    look:s=>fall(s)?"A ladder leans in the oldest tree. Apples glow in the branches, red over gold.":"A ladder in the oldest tree. The apples are small and green and hard as knuckles.",
    nudge:s=>s.d_pulled&&!s.d_keepers?["{note:lift, don't pull}"]:null,
    verbs:{take:[{if:s=>!fall(s)&&!summer(s),say:"Nothing to pick."},{if:s=>summer(s),say:"I pull one. It doesn't want to come. Green, hard, sour as a stone. I leave the rest."},
@@ -750,7 +825,7 @@ BL.region({
     release:{if:s=>!!s.d_stuck,unset:'d_stuck',set:'d_pickled',letgo:'pickle',give:'d_pickle',say:s=>[q('garden_letgo',0),q('garden_letgo',1),q('garden_letgo',2)]}}},
   'd_crocks.board':{at:[200,640,60,30],label:'A board and a knife',draw:DR.board,look:"A board scored with a thousand cuts, and a knife lying across it, sharp.",
    use:{d_cabbage:{say:"I quarter the cabbage on the board and slice it thin, thinner, until the knife's shadow shows through.",swap:['d_cabbage','d_shreds'],hint:true},'*':{say:"Not on the board."}}},
-  'd_crocks.bowl':{at:[320,640,60,30],label:'A wide bowl',draw:DR.bowl,
+  'd_crocks.bowl':{at:[320,640,60,30],label:'A wide bowl',vname:{make:'Press the shreds',take:s=>s.d_bowl?'Lift them out':null},draw:DR.bowl,
    look:s=>s.d_bowl=='wet'?"The shreds in the bowl, limp and shining, sitting in their own brine.":s.d_bowl=='salted'?"The salted shreds in the bowl. Dry still.":"A wide clay bowl, empty.",
    nudge:s=>s.d_bowl=='salted'?["{note:press, and let go}"]:null,
    use:{d_salted:{say:"I tip the salted shreds into the bowl.",take:'d_salted',fx:s=>{s.d_bowl='salted'},hint:true},
@@ -765,7 +840,8 @@ BL.region({
     d_weight:[{if:s=>!s.d_krautPacked,say:"Nothing in it to weigh down."},{say:s=>["I set the flat stone on top and press. The brine rises over the last floating shreds and closes over them.",s.d_fuzz?"The fuzz is still there, on the leaf the stone didn't reach.":"Everything under the brine."],take:'d_weight',set:'d_weighed',fx:s=>{if(s.d_skimmed||!s.d_fuzz){delete s.d_fuzz}},skilled:'d_kraut',hint:true}],
     '*':{say:"That doesn't go in the crock."}},
    verbs:{take:[{if:s=>!!s.d_sour&&!s.d_fuzz,say:"I lift the crock. Heavy, and sloshing faintly, and it smells clean through the lid. Something to carry to the shelf in the house cellar.",give:'d_kraut',set:'d_krautTaken'},{say:"Not yet. It isn't ready to be carried."}],
-    listen:{if:s=>!!s.d_krautPacked,say:"A bubble rises through the brine and breaks. Then another."}},
+    listen:[{if:s=>!!s.d_krautPacked,say:"A bubble rises through the brine and breaks. Then another.",sfx:['plop_1',{v:.06,rate:.8}]},
+     {say:"I tap the empty crock with a knuckle. It answers low, a hollow note that goes round and round inside it.",sfx:['wood_knock_1',{v:.06,rate:.6}]}]},
    accepts:['d_weight']},
   'd_crocks.krautback':{at:[160,760,60,50],label:'Where the crock stood',when:s=>!!s.d_krautTaken,look:"A clean ring on the floor where the crock stood."},
   'd_crocks.stone':{at:[270,800,50,25],label:'A flat stone on the floor',when:s=>!has('d_weight')&&!s.d_weighed,draw:DR.stone,mat:'stone',look:"A flat river stone on the floor, washed clean. Heavy enough to mean it.",
@@ -782,9 +858,10 @@ BL.region({
    look:s=>{const n=(s.marks||[]).length;if(s.d_assembled)return [{l:"There is no me, there is no you, what are we to do, but see right through?"}];
      if(n>=4)return [q('endmarks',0).replace(' Some of them.',' All four.'),"Four little cairns round the door, each with its piece of the line."];return [q('endmarks',0),q('endmarks',1)]},
    verbs:{stay:{if:s=>(s.marks||[]).length>=4&&!s.d_assembled,say:s=>["I put my face to the wall and read them in order, the way they came to me.",{l:"There is no me,"},{l:"there is no you,"},{l:"what are we to do,"},{l:"but see right through?"},"{slow}Read together, they are one line.{/slow}",{l:"There is no me, there is no you, what are we to do, but see right through?"}],set:'d_assembled',dream:3,hint:true},
-    ask:{if:s=>(s.marks||[]).length>=4&&!s.d_assembled,say:s=>["I ask the wall what it says, all of it.",{l:"There is no me,"},{l:"there is no you,"},{l:"what are we to do,"},{l:"but see right through?"},{l:"There is no me, there is no you, what are we to do, but see right through?"}],set:'d_assembled',dream:3,hint:true},
-    listen:{say:"The wall is warm from the house. Inside it, very faintly, the fire ticking in the stove."}}},
-  'd_end.nail':{at:[420,580,30,30],label:'A bent nail in the doorframe',when:s=>!!s.d_assembled&&!s.d_mine,look:s=>[q('sec_cairn0',0)],verbs:{make:{say:"I take the nail.",page:'d_cairn'},take:{say:"I take the nail.",page:'d_cairn'}}},
+    ask:[{if:s=>(s.marks||[]).length>=4&&!s.d_assembled,say:s=>["I ask the wall what it says, all of it.",{l:"There is no me,"},{l:"there is no you,"},{l:"what are we to do,"},{l:"but see right through?"},{l:"There is no me, there is no you, what are we to do, but see right through?"}],set:'d_assembled',dream:3,hint:true},
+     {say:"I ask the wall. It has only part of an answer yet. The rest is out on the land."}],
+    listen:{say:"The wall is warm from the house. Inside it, very faintly, the fire ticking in the stove.",sfx:['tick_1',{v:.06}]}}},
+  'd_end.nail':{at:[420,580,30,30],label:'A bent nail in the doorframe',when:s=>!!s.d_assembled&&!s.d_mine,look:s=>[q('sec_cairn0',0)],verbs:{take:{say:"I take the nail.",page:'d_cairn'}}},
   'd_end.north':{at:[1440,640,90,50],label:'The north field, in the mist',when:s=>!!s.d_assembled&&(!!s.arc_wrote||!!s.d_risen),look:"Up the field, the mist, and the long coat from the cellar peg on my arm.",
    verbs:{stay:{say:"I put on the long coat and go up to the north field.",page:'d_coat0'},listen:{say:"I put on the long coat and go up to the north field.",page:'d_coat0'}}},
   'd_end.back':{at:[80,700,60,60],label:'Back to the garden',look:"Round the house wall, back to the garden.",go:'d_garden'},
@@ -805,7 +882,7 @@ BL.region({
   'd_window.cat':{at:[790,610,70,40],label:'The grey cat',look:s=>["The grey cat, asleep in the warm place, purring, utterly certain that this is the most important thing anyone could be doing."],verbs:{stay:{say:s=>[hotT('arc_window','sec_still')],letgo:'cat'}}},
   'd_window.frost':{at:[1100,200,60,60],label:'Frost on the glass',look:hT('arc_window','frost')},
   'd_window.cushion':{at:[1180,640,60,30],label:'A corner of the cushion',when:s=>winter(s)&&!(s.sec_pg||[]).includes(6),look:hT('arc_window','sec_pg'),
-   verbs:{take:{say:pressedPage(6,'sec_pg6',[0,1,2]),hint:true},open:{say:pressedPage(6,'sec_pg6',[0,1,2]),hint:true}}},
+   verbs:{take:{say:pressedPage(6,'sec_pg6',[0,1,2]),hint:true}}},
   'd_window.out':{at:[80,720,60,60],label:'Back to the little room',look:"Back through to the little room.",go:'d_wall'},
   'd_table.drawing':{at:[1000,574,60,36],label:'A drawing of the table',look:s=>[q('arc_four',0),q('arc_four',1)],verbs:{stay:{say:s=>[q('arc_four',2),q('arc_four',3)]}}},
   'd_table.chair':{at:[1350,520,60,130],label:'The chair that doesn\'t match',look:hT('arc_table','chair')},
@@ -820,8 +897,7 @@ BL.region({
   'd_kite.wind':{at:[800,400,200,90],label:'The wind over the hill',when:s=>!s.d_kiteUp&&!s.d_kiteGone,look:"The wind comes up the hill hard and steady, and keeps going.",
    use:{d_kite:{say:"I hold the kite up into the wind and let it take the weight.",fx:flyKite()},'*':{say:"The wind takes nothing but itself."}}},
   'd_kite.kite':{at:[1100,250,80,90],label:'The kite in the sky',when:s=>!!s.d_kiteUp&&!s.d_kiteGone,look:hT('arc_kite','kite'),
-   verbs:{take:{say:s=>[q('arc_khold',0),q('arc_khold',1)],fx:s=>{delete s.d_kiteUp}},release:{say:s=>[q('arc_klet',0),q('arc_klet',1)],set:'d_kiteGone',letgo:'kite',dream:2},
-    open:{say:s=>[q('arc_klet',0),q('arc_klet',1)],set:'d_kiteGone',letgo:'kite'}}},
+   verbs:{take:{say:s=>[q('arc_khold',0),q('arc_khold',1)],fx:s=>{delete s.d_kiteUp}},release:{say:s=>[q('arc_klet',0),q('arc_klet',1)],set:'d_kiteGone',letgo:'kite',dream:2}}},
   'd_kite.far':{at:[1300,140,40,40],label:'A red dot, very far',when:s=>!!s.d_kiteGone,look:hT('arc_kite','far')},
   'd_kite.valley':{at:[800,720,320,70],label:'The whole land below',mat:'earth',look:hT('arc_kite','valley')},
   'd_kite.down':{at:[80,780,60,50],label:'Down to the orchard',look:"Down through the orchard.",go:'d_orchard'},
@@ -871,6 +947,7 @@ BL.region({
    if(s.place=='d_orchard'&&summer(s)&&s.d_hiveSet&&s.d_swarm!='settled'&&s.d_swarmGone!==s.day){s.d_swarm='settled';if(!s.grip.pts.swarm)s.grip.pts.swarm=s.ticks+1;s.d_swarmDone=1;setTimeout(()=>BL.paint(),30);
      return ["The hum changes. The swarm loosens from the branch like a cloth sliding off a table and pours down, slow, into the slot of the box.","Not one bee looks at me. When it's over the branch is bare, and the box is humming, and I haven't moved."]}
    return false},
+  act:s=>{if(!s.d_loop1&&s.d_collared&&(s.d_curing||s.d_dug1&&!potsHeld(s)))s.d_loop1=1},
   enter:(s,place)=>{
    /* the first walk of a new day writes the day's head */
    if(s.day>1&&s.d_headDay!==s.day){s.d_headDay=s.day;const L=HEADS[sea(s)]||HEADS.fall;BL.write([],{head:L[s.day%L.length]})}
@@ -907,6 +984,13 @@ BL.region({
  }
 });
 
+/* ---------------- light and redrawn pictures, painted only while the player stands in that place ---------------- */
+liftArt('end','d_end');liftArt('d_orch','d_orchard');liftArt('d_crk','d_crocks');
+{const wrap=(obj,key,place,fn)=>{const f0=obj[key];if(!f0)return;obj[key]=(s,n)=>{const o=f0(s,n);return s&&s.place==place&&!s.mwv?fn(o,s,n):o}};
+ wrap(HS.ART,'garden','d_garden',quietMoon);wrap(HS.LIVE,'garden','d_garden',quietMoon);
+ wrap(HS.ART,'arc_under','d_under',crayons);
+ wrap(HS.ART,'arc_wall','d_wall',(o,s)=>o+CHART(s));
+ wrap(HS.ART,'arc_table','d_table',(o,s)=>o+TABLE(s))}
 /* ---------------- ghost pencil: from chapter two, a faint line already on the page; on the second round, already in ink ---------------- */
 function ghostOr(s,line,when){if((s.arc_round||0)>0){setTimeout(()=>BL.write([line]),0);return}setTimeout(()=>BL.ghost(line,when),0)}
 
@@ -933,4 +1017,10 @@ wrapArts();
       D intercepts that property with a setter to add the season's last drawing and send "Sleep" to d_card.
    3. Season palettes: the engine has none; D wraps every outdoor story painter (HS.spaceOf(art)=='out') with a light
       overlay for summer, fall and winter (one wash, plus capped leaves or snow).
-   4. A thing cannot show a fan on hold; the grub answers a tap with one petal, "pinch" (a custom verb). */
+   4. A thing cannot show a fan on hold; the grub answers a tap with one petal, "pinch" (a custom verb).
+   POLISH contracts used here (POLISH.md section 1; all optional, the engine tolerates them missing):
+   C1/C2 guide(s,o): the first loop in the garden (potatoes, fork, the cut starts, collars from card and tin, the
+         potatoes set somewhere warm and dark to cure), second person, hint then hint2; null off d_ places;
+         s.d_loop1 is set through hooks.act.  C4 sleepAt:['d_garden.bench'] (and sitting in the garden at night).
+   C5 the season stays D's SEAS (ch1 is fall).  C7 vname where a verb needs a plain name; doubled verbs dropped.
+   C14 camY on d_bays.  The closing image at d_end and the orchard get their own light. */

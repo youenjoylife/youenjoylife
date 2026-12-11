@@ -1062,6 +1062,18 @@ BL.region({
   fall:[{id:'a_fall',label:'Wood split and stacked',done:s=>!!s.a_stackDone}],
   winter:[{id:'a_winter',label:'The fire banked overnight',done:s=>!!s.a_bankKept}]}
 });
+/* every listen in A answers with a real sound (POLISH T2-15): a thing's own voice where it has one, else its material */
+const LISTEN={'a_dark.door':'creak_2','a_gate.bucket':['tin_1',{v:.12}],'a_gate.gate':'chain_1','a_yard.window':'tick_1','a_yard.barn':['goat_2',{v:.07}],
+ 'a_yard.hill':['soft_1',{v:.04}],'a_fire.ring':'fire_catch_2','a_fire.flame':'fire_catch_2','a_wood.apple':'wood_knock_1','a_wood.pine':'wood_knock_2',
+ 'a_wood.green':['wood_knock_1',{v:.08,rate:.7}],'a_wood.block':'wood_knock_2','a_kitchen.firebox':'tick_1','a_kitchen.damper':['blow_1',{v:.05}],
+ 'a_kitchen.jar':['plop_3',{v:.05}],'a_bench.pipe':['blow_1',{v:.05}],'a_coal.flame':['fire_catch_2',{v:.05}],'a_coal.grain':['fire_catch_1',{v:.04}],
+ 'a_starter.lacto':['plop_1',{v:.04}],'a_grain.bead':'waters_drip_1'};
+const MATS={wood:'wood_knock_1',metal:'tin_1',water:'waters_drip_1',stone:'arc_stone_1',fibre:'cloth_1',earth:'step_soft_1',glass:'glass_1',ash:'tick_1'};
+BL.listenSfx=BL.listenSfx||((pre,map)=>{const TH=window.__blend.THINGS;
+ for(const id in TH){if(!id.startsWith(pre))continue;const t=TH[id],d=Object.getOwnPropertyDescriptor(t,'verbs');if(!d||d.get||!t.verbs||!t.verbs.listen)continue;
+  const sf=map[id]||MATS[t.mat]||['soft_1',{v:.05}];const S0=Array.isArray(sf)?sf:[sf,{v:.07}];
+  for(const r of [].concat(t.verbs.listen))if(r&&typeof r=='object'&&r.sfx===undefined&&!r.act)r.sfx=S0}});
+BL.listenSfx('a_',LISTEN);
 /* the white crow (story visitors.js) comes to the lit fire as she did in the story; after her first talk she teaches the drill */
 if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after:'vis_crow0'};if(Array.isArray(v.where)&&!v.where.includes('a_fire'))v.where.push('a_fire','a_ring');
  /* POLISH C10: in the blend she lands on the near-left stone, big enough to see on a phone, facing the fire, with a cool

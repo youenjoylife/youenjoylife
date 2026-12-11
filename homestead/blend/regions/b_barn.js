@@ -922,7 +922,17 @@ function scrapeBeat(s,b){
 
 /* ---------- things whose petals change with state (the engine reads declared verbs; a getter keeps them live) ---------- */
 const T=window.__blend.THINGS;
-const JUN={ask:ASKJ,listen:{say:"Her breath, slow. The grain grinding. The lantern's hum. Under it all, the milk, waiting."},
+/* every listen in B answers with a real sound (POLISH T2-15); A defines BL.listenSfx (material fallbacks) */
+const LISTEN={'b_barn.pail':'pail_1','b_barn.bucket':'waters_drip_2','b_barn.trough':'waters_drip_1','b_barn.lantern':['creak_3',{v:.05}],
+ 'b_barn.nest':['swallow_1',{v:.06}],'b_pen.juniper':['goat_5',{v:.06}],'b_pen.bramble':['animals_goat_7',{v:.06}],'b_pen.kids':['goat_1',{v:.05,rate:1.3}],
+ 'b_coop.roost':['animals_hen_2',{v:.07}],'b_coop.speckle':['animals_hen_5',{v:.07}],'b_range.bale':['soft_1',{v:.05}],'b_range.post':['creak_4',{v:.05}],
+ 'b_range.wind':['step_grass_2',{v:.05}],'b_north.tracks':['step_stone_3',{v:.04}],'b_hide.hide':['animals_leather_1',{v:.07}],'b_butch.screen':['blow_1',{v:.05}],
+ 'b_woods.path':['step_soft_1',{v:.05}],'b_milkw.bact':['plop_1',{v:.04}],'b_eggw.yolk':['soft_1',{v:.04}],'b_eggw.doors':['soft_1',{v:.04}],
+ 'b_vgoat.belly':['animals_goat_4',{v:.03}],'b_vhen.egg':['animals_hen_8',{v:.03}],'b_vstag.map':'breath','b_root.thread':'waters_drip_2',
+ 'b_barn.hay':['cloth_1',{v:.05}],'b_pen.manger':['wood_knock_2',{v:.05}],'b_loft.bales':['cloth_1',{v:.05}],'b_coop.nests':['animals_hen_10',{v:.05}],
+ 'b_pasture.kids':['goat_1',{v:.05,rate:1.3}],'b_coopyard.hens':['animals_hen_11',{v:.06}]};
+if(BL.listenSfx)BL.listenSfx('b_',LISTEN);
+const JUN={ask:ASKJ,listen:{say:"Her breath, slow. The grain grinding. The lantern's hum. Under it all, the milk, waiting.",sfx:['animals_goat_6',{v:.05}]},
  stay:[{if:s=>!!s.b_flat&&!s.b_soft,say:["I stay still beside her and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."],set:'b_soft',letgo:'goatcalm'},{say:[q('barnstay',0),q('barnstay',1)],letgo:'barnstay'}],
 };
 Object.defineProperty(T['b_barn.juniper'],'verbs',{get(){const s=BL.S||{};const o={...JUN};if(s.b_flat&&!s.b_soft)delete o.ask;return o},configurable:true});

@@ -40,7 +40,7 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 /* names printed over the picture: the eye's tags, and the title above the petals */
 .rtag,.ptitle{position:absolute;transform:translate(-50%,-50%);z-index:6;pointer-events:none;font:600 15px/1.2 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.8);border:1px solid rgba(255,226,170,.3);border-radius:8px;padding:4px 9px;white-space:nowrap;max-width:min(300px,calc(100vw - 24px));overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.6)}
 .rtag{white-space:normal;max-width:170px;width:max-content;text-align:center;overflow:visible;text-overflow:clip}
-.redge{position:absolute;top:50%;z-index:7;transform:translateY(-50%);min-height:44px;padding:0 12px;font:italic 600 15px/1 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.82);border:1px solid rgba(255,226,170,.45);border-radius:22px;cursor:pointer;animation:fade .4s ease both;-webkit-tap-highlight-color:transparent}
+.redge{position:absolute;top:50%;z-index:7;min-height:44px;padding:0 12px;font:italic 600 15px/1 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.82);border:1px solid rgba(255,226,170,.45);border-radius:22px;cursor:pointer;animation:rtin .4s ease both;-webkit-tap-highlight-color:transparent}
 .redge.l{left:6px}.redge.r{right:6px}
 .redge:active{background:rgba(60,46,70,.9)}
 /* exits: the names of where the ways lead, printed on the screen and kept inside it */

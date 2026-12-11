@@ -866,6 +866,7 @@ function tick(n=1){S.ticks+=n;S.visits=S.ticks<6?0:S.ticks<12?2:4;
 function go(pid,o={}){
   const p=PLACES[pid];if(!p){console.warn('go: no place',pid);return}
   closeFan();sitStop();rhyStop('leave');SEL.id=null;
+  {const sc=$('scene');sc.classList.remove('reveal');sc.querySelectorAll('.rtag,.redge').forEach(x=>x.remove());CO.eye=0}
   const from=S.place;
   if(from&&from!==pid){for(const fn of HOOKS.leave)call(fn,S,from,pid);const lp=PLACES[from];if(lp&&lp.leave)call(lp.leave,S,pid)}
   if(!o.free&&from&&!p.world&&!(PLACES[from]||{}).world)tick(1);
@@ -1179,55 +1180,58 @@ function exitName(t){const g=goOf(t);if(!g)return '';return g=='@rise'?plainOf(t
 function zones(sr){const z=[];const add=el=>{if(!el)return;const b=el.getBoundingClientRect();if(b.width&&b.height)z.push({x:b.left-sr.left-4,y:b.top-sr.top-4,w:b.width+8,h:b.height+8})};
   const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));return z}
 const hitR=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+/* find a free spot for a w x h box near (x,y): the nearest free height in its column, then the columns beside it;
+   null when there is none */
+function freeSpot(placed,x,y,w,h,ymin,ymax,xs,far){const W0=PAN.W0||innerWidth;
+  for(const dx of xs||[0]){const xx=Math.max(4,Math.min(W0-4-w,x+dx));let best=null,bd=1e9;
+    for(let yy=ymin;yy<=ymax-h;yy+=3){const rc={x:xx,y:yy,w,h};if(placed.some(b=>hitR(b,rc)))continue;const d=Math.abs(yy-y);if(d<bd){bd=d;best=rc}}
+    if(best&&(far||bd<Math.max(90,h*3)))return best}
+  return null}
 function chips(){
   const L=$('xl');if(!L)return;
   if(!S||PM.on||S.mwv||!BL.ready){if(L.firstChild)L.innerHTML='';return}
   const sc=$('scene'),sr=sc.getBoundingClientRect(),W0=sr.width,H0=sr.height;
   const ex=thingsIn(S.place).filter(t=>goOf(t));
-  const keep=new Set();const placed=zones(sr);const edge={l:[],r:[]};
+  const keep=new Set();const placed=zones(sr);const edge={l:[],r:[]},mid=[];
   const ringT=CO.tgt&&CO.tgt.t&&CO.bub&&!CO.bub.classList.contains('none')&&$('coach').classList.contains('on')?CO.tgt.t:null;
   for(const t of ex){const name=exitName(t);if(!name)continue;keep.add(t.id);
     let el=L.querySelector(`[data-x="${CSS.escape(t.id)}"]`);
     if(!el){el=document.createElement('button');el.type='button';el.className='xchip';el.dataset.x=t.id;el.tabIndex=-1;el.setAttribute('aria-hidden','true');
       /* an edge chip turns the picture toward the way, and opens its words there */
-      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt)return;try{HS.gesture()}catch(_){}buzz(6);centerOn(tt.at[0],true);
-        setTimeout(()=>{if(!S||PM.on||!thingsIn(S.place).includes(tt))return;const p=toScreen(tt.at[0],tt.at[1]);notice(tt,Math.max(30,Math.min(W0-30,p[0])),p[1])},still()||BL.instant?0:620)};L.appendChild(el)}
+      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt)return;try{HS.gesture()}catch(_){}buzz(6);PAN.userT=0;centerOn(tt.at[0],true);
+        setTimeout(()=>{if(!S||PM.on||!thingsIn(S.place).includes(tt))return;const p=toScreen(tt.at[0],tt.at[1]);notice(tt,Math.max(30,Math.min(PAN.W0-30,p[0])),p[1])},still()||BL.instant?0:620)};L.appendChild(el)}
     const dir=exitDir(t),[x,y,rx,ry]=t.at,c=toScreen(x,y),top=toScreen(x,y-ry),hx=Math.max(rx,50),e0=toScreen(x-hx,y)[0],e1=toScreen(x+hx,y)[0];
     /* pinned to the edge only when none of it can be touched on screen */
     const out=e1<8?'l':e0>W0-8?'r':'';
     const txt=out=='l'?'‹ '+name:out=='r'?name+' ›':name;
     if(el._txt!==txt){el._txt=txt;el.innerHTML=(out?'':`<i class="xa xa-${dir}" aria-hidden="true"></i>`)+esc(txt)}
-    el.classList.toggle('edge',!!out);el.classList.toggle('seen',!!S.seen[t.id]);
-    el.classList.toggle('hid',ringT===t);
-    if(out){edge[out].push({el,y:c[1]});continue}
-    const w=el.offsetWidth,h=el.offsetHeight;
-    let cx=Math.max(12+w/2,Math.min(W0-12-w/2,dir=='l'?Math.max(c[0],top[0]):dir=='r'?Math.min(c[0],top[0]):top[0]));
-    let cy=dir=='d'?Math.min(H0-h/2-26,c[1]):top[1]-h/2-6;cy=Math.max(h/2+4,Math.min(H0-h/2-26,cy));
-    let rc={x:cx-w/2,y:cy-h/2,w,h};
-    for(let i=1;i<9&&placed.some(b=>hitR(b,rc));i++){const dy=(i%2?-1:1)*Math.ceil(i/2)*(h+4);const y2=Math.max(h/2+4,Math.min(H0-h/2-26,cy+dy));rc={x:cx-w/2,y:y2-h/2,w,h}}
-    placed.push(rc);el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}
-  /* edge chips: pinned, stacked with room for a finger */
-  for(const side of ['l','r']){const E=edge[side].sort((a,b)=>a.y-b.y);let lastB=56;
-    for(const o of E){const w=o.el.offsetWidth,h=Math.max(44,o.el.offsetHeight);let y=Math.max(lastB,Math.min(H0-h-30,o.y-h/2));lastB=y+h+4;
-      o.el.style.transform=`translate3d(${f(side=='l'?4:W0-4-w)}px,${f(y)}px,0)`}}
+    el.classList.toggle('edge',!!out);el.classList.toggle('seen',!!S.seen[t.id]);el.classList.toggle('hid',ringT===t);
+    if(out)edge[out].push({el,y:c[1]});else mid.push({el,dir,c,top})}
+  /* edge chips first: pinned, stacked with room for a finger, clear of the top band */
+  for(const side of ['l','r']){for(const o of edge[side].sort((a,b)=>a.y-b.y)){const w=o.el.offsetWidth,h=Math.max(44,o.el.offsetHeight),x=side=='l'?4:W0-4-w;
+    const rc=freeSpot(placed,x,o.y-h/2,w,h,56,H0-26)||freeSpot(placed,x,o.y-h/2,w,h,4,H0-4,null,1)||{x,y:Math.max(56,Math.min(H0-h-26,o.y-h/2)),w,h};placed.push(rc);o.el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}}
+  for(const o of mid){const {el,dir,c,top}=o;const w=el.offsetWidth,h=el.offsetHeight;
+    const cx=Math.max(12+w/2,Math.min(W0-12-w/2,dir=='l'?Math.max(c[0],top[0]):dir=='r'?Math.min(c[0],top[0]):top[0]));
+    const cy=dir=='d'?c[1]:top[1]-h/2-6;
+    const rc=freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6])||freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6,-w-8,w+8],1)||{x:cx-w/2,y:Math.max(4,Math.min(H0-h-26,cy-h/2)),w,h};placed.push(rc);el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}
   L.querySelectorAll('.xchip').forEach(el=>{if(!keep.has(el.dataset.x))el.remove()})}
 
 /* the eye: every touchable thing glows for a moment, with its name, kept on screen and apart from each other */
 function reveal(){if(!S||PM.on)return;const sc=$('scene');sc.classList.remove('reveal');void sc.offsetWidth;sc.classList.add('reveal');
-  CO.eye=now()+3400;coachHide();
+  CO.eye=now()+3400;coachHide();cancelAnimationFrame(XL.raf);XL.raf=0;try{chips()}catch(e){}
   sc.querySelectorAll('.rtag,.redge').forEach(x=>x.remove());const sr=sc.getBoundingClientRect(),W0=sr.width,H0=sr.height;
-  const placed=zones(sr);document.querySelectorAll('#xl .xchip:not(.edge)').forEach(el=>{const b=el.getBoundingClientRect();placed.push({x:b.left-sr.left-3,y:b.top-sr.top-3,w:b.width+6,h:b.height+6})});
-  let offL=0,offR=0;
+  const placed=zones(sr);document.querySelectorAll('#xl .xchip:not(.hid)').forEach(el=>{const b=el.getBoundingClientRect();placed.push({x:b.left-sr.left-3,y:b.top-sr.top-3,w:b.width+6,h:b.height+6})});
   const list=thingsIn(S.place).filter(t=>!goOf(t)).map(t=>({t,p:toScreen(t.at[0],t.at[1]-t.at[3]),c:toScreen(t.at[0],t.at[1])})).sort((a,b)=>a.p[1]-b.p[1]);
-  for(const {t,p,c} of list){if(c[0]<0){offL++;continue}if(c[0]>W0){offR++;continue}
-    const d=document.createElement('div');d.className='rtag';d.textContent=plainOf(t.label||'Something');sc.appendChild(d);
-    const w=d.offsetWidth,h=d.offsetHeight;const cx=Math.max(w/2+8,Math.min(W0-w/2-8,c[0]));const cl=y=>Math.max(h/2+4,Math.min(H0-h/2-24,y));
-    const cy0=cl(p[1]-h/2-2);let rc={x:cx-w/2,y:cy0-h/2,w,h};
-    for(let i=1;i<13&&placed.some(b=>hitR(b,rc));i++){const dy=(i%2?-1:1)*Math.ceil(i/2)*(h+3);rc={x:cx-w/2,y:cl(cy0+dy)-h/2,w,h}}
-    placed.push(rc);d.style.left=f(rc.x)+'px';d.style.top=f(rc.y)+'px'}
+  const offL=list.filter(o=>o.c[0]<0).length,offR=list.filter(o=>o.c[0]>W0).length;
   const edgeTag=(side,n)=>{const d=document.createElement('button');d.type='button';d.className='redge '+side;d.textContent=side=='l'?`‹ ${n} more`:`${n} more ›`;
-    d.onclick=e=>{e.stopPropagation();setPan(PAN.x+(side=='l'?1:-1)*W0*.8,true);setTimeout(reveal,650)};sc.appendChild(d)};
+    d.onclick=e=>{e.stopPropagation();PAN.userT=now();setPan(PAN.x+(side=='l'?1:-1)*W0*.8,true);setTimeout(reveal,650)};sc.appendChild(d);
+    const w=d.offsetWidth,h=d.offsetHeight,rc=freeSpot(placed,side=='l'?6:W0-6-w,H0/2-h/2,w,h,56,H0-26)||freeSpot(placed,side=='l'?6:W0-6-w,H0/2-h/2,w,h,4,H0-4);
+    if(!rc){d.remove();return}placed.push(rc);d.style.top=f(rc.y)+'px'};
   if(offL)edgeTag('l',offL);if(offR)edgeTag('r',offR);
+  for(const {t,p,c} of list){if(c[0]<0||c[0]>W0)continue;
+    const d=document.createElement('div');d.className='rtag';d.textContent=plainOf(t.label||'Something');sc.appendChild(d);
+    const w=d.offsetWidth,h=d.offsetHeight;const cx=Math.max(w/2+8,Math.min(W0-w/2-8,c[0]));
+    const rc=freeSpot(placed,cx-w/2,p[1]-h-4,w,h,4,H0-24,[0,-w/2-6,w/2+6]);if(!rc){d.remove();continue}placed.push(rc);d.style.left=f(rc.x)+'px';d.style.top=f(rc.y)+'px'}
   clearTimeout(CO.rt);CO.rt=setTimeout(()=>{sc.classList.remove('reveal');sc.querySelectorAll('.rtag,.redge').forEach(x=>x.remove())},3200);
   S.nEye=(S.nEye||0)+1}
 BL.reveal=reveal;

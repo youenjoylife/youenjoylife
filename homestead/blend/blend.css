@@ -43,7 +43,7 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 /* the tools at the top right: show what I can touch, and how to play */
 .tools{position:absolute;right:max(8px,env(safe-area-inset-right,0px));top:max(6px,env(safe-area-inset-top,0px));z-index:7;display:flex;gap:6px}
 .tbtn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,236,200,.28);background:rgba(18,13,26,.55);color:#f6ead2;font:600 20px/1 Alegreya,Georgia,serif;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
-.tbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.tbtn svg{position:static;inset:auto;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
 .tbtn:hover,.tbtn:focus-visible{border-color:var(--gold);outline:none}
 .app.paging .tools{opacity:.2;pointer-events:none}
 /* the guide: a soft ring on the next thing, and a few printed words */

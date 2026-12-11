@@ -45,6 +45,34 @@ console when it doesn't. Public flags with no prefix: `lit`, `stove`, `butch`, `
 - **Hold the ground**, or the sit button: sit. Stillness brings small life, and visitors.
 - **Rhythm**: some acts start a breath glow; tap with it (`BL.rhythm`).
 
+## The guide (new players always know what to touch)
+
+The engine draws a soft ring on the next thing to touch and prints a few words beside it (Alegreya, 16 px). Each gesture
+is taught once, the first time it is needed, and the words stay until it is done: tap a glowing thing, tap a word,
+take (it goes to a hand), use (tap it in the hand, then a thing), walk (exits), hold to look closer, sit. After that
+the guide is quiet; when nothing useful happens for 25 s the next step glows with a pencilled hint. Nothing is written
+in the journal. A region describes its next step:
+
+```js
+guide:(s,o)=>o.page?{choice:0}:            // on a printed page: ring a choice
+  {t:'a_gate.bucket', v:'take',            // a thing, and the word to ring once its words are up
+   item:'a_bucket',                        // or: use this held item on t (rings the hand, then the thing)
+   turn:1,                                 // with item and no t: turn it over in the hand (tap it twice)
+   to:'a_fire',                            // or: walk toward a place (the engine finds the exit)
+   say:'First-time words', hint:'Pencil hint after a quiet spell'}
+```
+
+Return `null` when the region has nothing to suggest. After the first fire the engine teaches hold and sit itself,
+then rings something untouched, then somewhere not yet been. `tests/cues.js` plays from the first page to the lit
+fire by tapping only what is ringed.
+
+Also on screen: the petals are printed verbs (`Take`, `Open`, `Use the key`, `Go to the gate`; a thing can rename a
+verb with `vname:{take:s=>'Turn it over'}`); a `Use` petal appears when a carried item has its own rule on the thing;
+exits carry an arrow and the destination's `where`; touchable things shimmer until first touched; the eye button rings
+every touchable thing with its name; `?` opens a six line card. Colour: everyday places use the storybook's first
+palette (`.pan` at `saturate(.66)`); the dream layer and hue breathing only show in small worlds, the material lens,
+pages with `dream`, and briefly after a rule with `dream`.
+
 ## Registering a region
 
 ```js

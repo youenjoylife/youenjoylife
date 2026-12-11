@@ -111,16 +111,37 @@ const ART={
    +`<path d="M600 900C700 760 760 660 800 600" stroke="#c8b48a" stroke-width="60" opacity=".12" fill="none"/>`+A.grass(7,800,900,260,'#151a14',30,80,2.2)},
  /* the fire circle at full night, or down to its heart: the story's hearth_ring with the pot only while it is there */
  a_ring:(s,n)=>{let o=ART0.hearth_ring(s,ringN(s,n));if(potAway(s))o=o.replace(/<g transform="translate\(520 860\)">[\s\S]*?<\/g>/,'');return o},
+ /* the road: the story's, quieter in colour, with a pale strip of gravel under the moon, a warm lavender band where the
+    sky meets the hills, and the cairn stones catching a little more light, so the first outdoor place is not the darkest */
+ a_road:(s,n)=>`<g style="filter:saturate(.55)">${ART0.road(s,n)}</g>`
+  +`<defs><linearGradient id="arhz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8a8c8" stop-opacity="0"/><stop offset=".55" stop-color="#d8b4c0" stop-opacity=".34"/><stop offset="1" stop-color="#c8a8c8" stop-opacity="0"/></linearGradient>
+   <linearGradient id="argr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a6480" stop-opacity=".2"/><stop offset="1" stop-color="#8a84a0" stop-opacity=".38"/></linearGradient>
+   <radialGradient id="arcn"><stop offset="0" stop-color="#e8e0f0" stop-opacity=".34"/><stop offset="1" stop-color="#e8e0f0" stop-opacity="0"/></radialGradient>
+   <radialGradient id="armn" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#b8b0d8" stop-opacity=".22"/><stop offset="1" stop-color="#b8b0d8" stop-opacity="0"/></radialGradient></defs>`
+  +`<rect x="0" y="0" width="1600" height="900" fill="url(#armn)"/><rect x="0" y="450" width="1600" height="260" fill="url(#arhz)"/>`
+  +`<path d="M630 900L792 592H812L912 900Z" fill="#4a4658" opacity=".5"/><path d="M630 900L792 592H812L912 900Z" fill="url(#argr)"/>`
+  +`<path d="M632 900L793 594" stroke="#c8c4e0" stroke-width="3" opacity=".4" fill="none"/><path d="M909 900L811 594" stroke="#c8c4e0" stroke-width="2" opacity=".22" fill="none"/>`
+  +[[836,820,90,70],[826,700,52,40],[812,640,34,26]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#arcn)"/>`).join(''),
  /* the fire circle: the story's, held unlit for the first beat of the catch (catchMoment) so the flame can stand up */
  a_fire0:(s,n)=>ART0.fire(catchHold(s)?{...s,lit:0}:s,n),
  /* the kitchen: the story's, with the dough under its cloth when it is shaped */
- a_kitchen:(s,n)=>ART0.hearth_kitchen({...s,hearth_dough:['shaped','risen','over'].includes(s.a_dough)},n),
+ a_kitchen:(s,n)=>ART0.hearth_kitchen({...s,hearth_dough:['shaped','risen','over'].includes(s.a_dough)},n)+kitchenLight(s),
  /* the oven: lit while it burns */
  a_oven:(s,n)=>ART0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})
 };
 const catchHold=s=>!!s.a_litAt&&Date.now()-s.a_litAt<1400;
-const LIVE={a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
+const LIVE={a_road:(s,n)=>LIVE0.road?LIVE0.road(s,n):'',a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
 
+/* the kitchen is lit from its window: a pale warm wash across the table and floor, a low warm key over the middle of
+   the room, and, once the stove is going, an ember glow at the firebox door */
+function kitchenLight(s){const on=!!s.stove;
+ return `<defs><linearGradient id="akww" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0e0c4" stop-opacity=".26"/><stop offset="1" stop-color="#f0e0c4" stop-opacity="0"/></linearGradient>
+  <radialGradient id="akkey"><stop offset="0" stop-color="#e8c898" stop-opacity="${on?.26:.24}"/><stop offset="1" stop-color="#e8c898" stop-opacity="0"/></radialGradient>
+  <radialGradient id="akemb"><stop offset="0" stop-color="#ffb060" stop-opacity=".55"/><stop offset=".5" stop-color="#e87830" stop-opacity=".18"/><stop offset="1" stop-color="#e87830" stop-opacity="0"/></radialGradient></defs>
+  <path d="M1252 420H1408L1330 860H900Z" fill="url(#akww)"/>
+  <ellipse cx="980" cy="600" rx="720" ry="330" fill="url(#akkey)"/>
+  <rect x="1252" y="204" width="156" height="214" fill="#f0e0c4" opacity=".1"/>
+  ${on?`<ellipse cx="355" cy="520" rx="190" ry="120" fill="url(#akemb)" class="pulse"/>`:''}`}
 function darkRoom(s){const op=!!s.a_doorOpen;
  const st=[[1120,180],[1170,232],[1236,198],[1262,268],[1148,300],[1214,330],[1290,214],[1104,250]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" fill="#e8ecff" class="tw" style="animation-delay:${i*.7}s" opacity=".8"/>`).join('');
  const boards=[0,1,2,3,4,5,6].map(i=>`<path d="M${800-(i-3)*40} 742L${800+(i-3)*260} 900" stroke="#0c0a14" stroke-width="3" opacity=".5"/>`).join('');
@@ -132,7 +153,7 @@ function darkRoom(s){const op=!!s.a_doorOpen;
   <linearGradient id="adkn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2050"/><stop offset=".7" stop-color="#3a4078"/><stop offset="1" stop-color="#6a6890"/></linearGradient></defs>
  <rect width="1600" height="900" fill="url(#adkw)"/>
  <path d="M0 742H1600V900H0Z" fill="#14111d"/>${boards}<path d="M0 742H1600" stroke="#2a2540" stroke-width="3"/>
- <g><rect x="1080" y="150" width="240" height="210" rx="6" fill="#0e1024"/>${st}<path d="M1200 150V360M1080 255H1320" stroke="#1d1a2c" stroke-width="10"/><rect x="1080" y="150" width="240" height="210" rx="6" fill="none" stroke="#2a2540" stroke-width="12"/><path d="M1070 368H1330" stroke="#2e2944" stroke-width="10" stroke-linecap="round"/></g>
+ <g transform="translate(-130 0)"><rect x="1080" y="150" width="240" height="210" rx="6" fill="#0e1024"/>${st}<path d="M1200 150V360M1080 255H1320" stroke="#1d1a2c" stroke-width="10"/><rect x="1080" y="150" width="240" height="210" rx="6" fill="none" stroke="#2a2540" stroke-width="12"/><path d="M1070 368H1330" stroke="#2e2944" stroke-width="10" stroke-linecap="round"/></g>
  <path d="M150 520H420V560H150Z" fill="#1c1828"/><path d="M175 560V742M395 560V742" stroke="#1c1828" stroke-width="14"/><path d="M220 520V470H300V520" fill="#1a1626"/>
  <ellipse cx="800" cy="520" rx="320" ry="330" fill="url(#adkh)" class="pulse"/>
  <rect x="690" y="282" width="220" height="472" fill="#0c0a14"/>
@@ -469,7 +490,7 @@ BL.region({
  sleepAt:['a_fire.bench','a_fire.logbed','a_bench.sheep'],
  art:ART,
  live:LIVE,
- outdoor:['a_gate','a_ring','a_oven','a_fire0'],
+ outdoor:['a_gate','a_ring','a_oven','a_fire0','a_road'],
  micro:[],
  pages:{
   a_start:{art:'@here',t:[q('start',0)],c:s=>[[HS.muted?'Begin':'Begin (sound on)','@close',()=>{try{HS.gesture()}catch(e){}}]]},
@@ -491,7 +512,7 @@ BL.region({
   a_dark:{art:'a_black',where:'',view:800,kind:'out',sit:true,stillFirst:20,bed:s=>s.a_waited?'wait':'dark',
    enter:(s,first)=>first?[q('start',1),"No hum, no screens. Only a thin line of moonlight round the edge of a door."]:null,
    ground:[{if:s=>(s.a_dk||0)%3==0,inc:'a_dk',say:"Nothing. Floor, maybe."},{if:s=>(s.a_dk||0)%3==1,inc:'a_dk',say:"My fingers find the edge of something, and lose it."},{inc:'a_dk',say:"The dark goes on in every direction I reach."}]},
-  a_road:{art:'road',where:'The road',view:860,kind:'out',dot:[700,860],
+  a_road:{art:'a_road',bed:'road',where:'The road',view:860,kind:'out',dot:[700,860],
    enter:(s,first)=>first?[q('road',0),q('road',1)]:null,
    onSit:[{if:s=>!s.a_lookedUp,set:'a_lookedUp',say:["I lie down in the road a moment.",q('look',0),q('look',1)]}],
    away:["The road is the same road. The light is not."]},
@@ -524,7 +545,7 @@ BL.region({
    enter:(s,first)=>first?[q('hearth_fwoods',0),q('hearth_fwoods',1)]:null,
    life:s=>["A mouse runs the top of the pile from one end to the other, stops at the last round, and looks out at the dark as if it owned it."],
    away:["The wood waited. That's all wood ever does, and it does it well."]},
-  a_kitchen:{art:'a_kitchen',where:'The kitchen',view:700,kind:'room',temp:'warm',dot:[300,520],bed:'hearth_kitchen',
+  a_kitchen:{art:'a_kitchen',where:'The kitchen',view:s=>s.stove?700:1060,kind:'room',temp:'warm',dot:[300,520],bed:'hearth_kitchen',
    colored:s=>!!s.stove,
    enter:(s,first)=>{const L=[];if(first)L.push("The kitchen. Cast iron, cold as a stone in a creek. A shelf of jars, a sack of flour, a wooden bowl worn pale inside, a woodbox. A grey cat on the woodbox opens one eye at me and closes it.");
      if(s.a_restPend&&s.a_dough=='shaggy'){s.a_restPend=0;s.a_dough='rested';L.push(...Q('hearth_kbrest',1,2))}
@@ -640,7 +661,7 @@ BL.region({
    look:"My hand finds a cold handle.",
    verbs:{open:{say:[q('door',0),q('door',1)],set:'a_doorOpen',act:'door',go:'a_road'},listen:{say:"Wind, on the other side. Not a hallway sound."}}},
   'a_dark.hands':{at:[470,760,150,100],label:'My hands',look:"I hold my hands up. In the light from the door I can just make out their edges. Warm. Mine. That is something to start from.",look2:"Still there."},
-  'a_dark.quiet':{at:[1200,255,120,105],label:'The window',look:["No streetlights. No windows lit across the way. Only stars, more than I knew were there.",...noE(hotT('black','quiet'))]},
+  'a_dark.quiet':{at:[1070,255,120,105],label:'The window',look:["No streetlights. No windows lit across the way. Only stars, more than I knew were there.",...noE(hotT('black','quiet'))]},
   /* ---- the road ---- */
   'a_road.cairn':{at:[880,790,110,120],label:'The nearest cairn',mark:0,mat:'stone',snd:['step_stone_1',{v:.12,rate:.7}],
    look:s=>s.a_cairnFixed?["Five stones and one more, smallest on top.",{l:"There is no me,"}]:hotT('road','cairn'),look2:s=>s.a_cairnFixed?null:hotT('road','cairn',1),

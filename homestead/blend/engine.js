@@ -1075,6 +1075,9 @@ function stepNow(){
   if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return PM.c&&PM.c.length?{choice:0,soft:1}:null}
   const vs=visStep();if(vs)return vs;
   if(isNight()){const sl=sleepStep();if(sl)return sl}
+  /* after the first fire, the two lessons that open the storybook's depth come before any region's tour: lean in, then sit */
+  if(S.lit&&!taught('hold')){const t=thingsIn(S.place).find(t=>t.world&&PLACES[call(t.world,S)]);if(t)return{t:t.id,hold:1}}
+  if(S.lit&&!taught('sit')&&taught('hold')&&P().sit!==false&&!STL.sitting)return{sit:1};
   let low=null;
   for(const g of GUIDES){const st=call(g,S,{page:null});if(!st||st.choice!=null)continue;
     if(st.to&&!st.t){const e=pathTo(st.to);if(!e)continue;st.t=e;st.v='go'}

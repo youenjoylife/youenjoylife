@@ -517,7 +517,13 @@ function setDownHere(id,x,y){if(S.mwv)return;setDown(id,S.place,x,Math.max(560,y
 function pickUp(id){if(!give(id)){write(["My hands are full."]);return}S.acts++;write([`I pick up ${(ITEMS[id]||{}).name||'it'} again.`],{kind:'notice'});paint();save()}
 function thingAt(cx,cy){const el=document.elementFromPoint(cx,cy);if(!el)return null;
   const v=el.closest&&el.closest('.vhs');if(v)return{vis:1};
-  const g=el.closest&&el.closest('.th');if(!g)return null;if(g.dataset.i)return{item:g.dataset.i};return{t:THINGS[g.dataset.t]}}
+  const g=el.closest&&el.closest('.th');if(!g)return null;if(g.dataset.i)return{item:g.dataset.i};
+  /* hit areas overlap where small things sit close (the bucket over the padlock): take the thing whose own shape is nearest the finger */
+  let best=THINGS[g.dataset.t],bd=Infinity;
+  try{const [ax,ay]=toArt(cx,cy);const seen=new Set();
+    for(const e of document.elementsFromPoint(cx,cy)){const h=e.closest&&e.closest('.th');if(!h||seen.has(h)||!h.dataset.t||h.closest('.out'))continue;seen.add(h);
+      const t=THINGS[h.dataset.t];if(!t)continue;const [x,y,rx,ry]=t.at;const d=((ax-x)/Math.max(rx,20))**2+((ay-y)/Math.max(ry,20))**2;if(d<bd){bd=d;best=t}}}catch(e){}
+  return{t:best}}
 function tapAt(cx,cy){
   const h=thingAt(cx,cy);const r=$('scene').getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top;
   ripple(cx,cy);
@@ -942,7 +948,7 @@ window.__blend={
   hands:()=>({L:inSlot('L'),R:inSlot('R'),pack:['P0','P1','P2','P3'].map(inSlot)}),
   give:(i,st)=>give(i,st),putUp:()=>putUp(),get putDownOn(){return PD.on},finish:()=>typeFinish(true),
   PLACES,THINGS,ITEMS,PAGES,COMBOS,LINKS,REGIONS,grip:v=>gripOf(v),mini:()=>BL.mini(),
-  moment:()=>moment(),get sitting(){return STL.sitting},get view(){return viewNode()}
+  moment:()=>moment(),get sitting(){return STL.sitting},get view(){return viewNode()},centerOn:x=>centerOn(x)
 };
 BL_LOADED.then(()=>{try{init()}catch(e){console.error('[blend] init',e)}});
 })();

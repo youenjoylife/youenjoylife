@@ -288,8 +288,24 @@ function nextD(s){
  const pt=potsHeld(s);
  if(pt&&!s.d_curing)return ['d_shed',{t:'d_shed.under',item:pt,hint:'Under the bench it is warm, and dark.',hint2:'Set the potatoes under the bench to cure.'},'The potatoes want somewhere warm and dark for a while, before the cold.','Carry the potatoes to the seed shed.'];
  return null}
+/* the end of the year (chapter six): the four marks, the low door, the hollows, the centre, the wall, the nail, the north field */
+const MARKAT=[['a_road','a_road.cairn'],['b_barn','b_barn.beam'],['c_creek','c_creek.stone'],['c_cellar','c_cellar.lintel']];
+function endStep(s){
+ if(ch(s)<6)return null;const pl=s.place||'';
+ if(s.d_mine)return pl=='d_end'?{t:'d_end.north',v:'stay',hint:'Up the field, the mist.',hint2:'Stay, and look up the north field.'}:{to:'d_end',hint:'The north field waits in the mist, past the doorframe.',hint2:'Go to the end of the garden.'};
+ if(!s.d_risen){
+  if(pl=='d_void')return {t:'d_void.centre',v:'stay',hint:'Everything here leans toward the centre.',hint2:'Stay at the centre.'};
+  if(pl=='d_under')return {t:'d_under.hollows',hold:1,hint:'Five hollows in the floor, worn by sitting.',hint2:'Hold your finger on the hollows.'};
+  return {to:'d_under',hint:'In the crock cellar, the low door stands open.',hint2:'Go through the low door in the crock cellar.'}}
+ const m=s.marks||[];
+ if(!s.d_assembled&&m.length<4){const k=[0,1,2,3].find(i=>!m.includes(i));const [mp,mt]=MARKAT[k];
+  if(k==2&&!s.c_bare)return pl=='c_creek'?{t:'c_creek.bank',v:'take',hint:'The stones out there are slick. Bare feet would feel them.',hint2:'Sit on the rock and take your boots off.'}:{to:'c_creek',hint:'Something is scratched on a stone in the creek.',hint2:'Go to the creek.'};
+  return pl==mp?{t:mt,hint:'Something small is scratched here.',hint2:'Look closely.'}:{to:mp,hint:'One mark is still missing from the wall.',hint2:'Go and find the last mark.'}}
+ if(!s.d_assembled)return pl=='d_end'?{t:'d_end.frame',v:'stay',hint:'The marks on the doorframe, all four.',hint2:'Stay at the doorframe and read them.'}:{to:'d_end',hint:'The marks belong together now, at the doorframe.',hint2:'Go to the doorframe.'};
+ return pl=='d_end'?{t:'d_end.nail',v:'take',hint:'A bent nail in the doorframe.',hint2:'Take the nail.'}:{to:'d_end',hint:'Back at the doorframe, something is loose.',hint2:'Go to the doorframe.'}}
 function guide(s,o){
  if(o&&o.page)return null;
+ {const e=endStep(s);if(e&&(!o||!o.world||s.place=='d_void'))return e}
  if(!/^d_/.test(s.place||'')||(window.__blend.PLACES[s.place]||{}).world)return null;
  if(s.d_loop1||ch(s)>1)return null;
  const n=nextD(s);if(!n)return null;

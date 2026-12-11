@@ -1067,10 +1067,16 @@ function sleepStep(){
   const w=SLEEPN.v;return w?{t:w.exit,v:'go',say:'Night. Find somewhere to lie down.',hint:'Night. Find somewhere to lie down.',sleep:1}:null}
 function visStep(){const v=S.vis&&HS.VISM[S.vis.id];
   if(!v||!v.talk||S.vis.place!==S.place||S.vis.ph!='here'||S.vis.talked||!(PAGES[v.talk]||HS.N[v.talk]))return null;return{vis:1}}
-function stepNow(){
+/* hands full and the next step is to take something: first, set one thing down (the oldest carried, never the one the step needs) */
+function stepNow(){const st=stepNow0();
+  if(!st||!st.t||st.v!='take'||SLOTS.some(sl=>!inSlot(sl)))return st;
+  const keep=[st.item].concat(arr(st.keep));const c=SLOTS.map(inSlot).filter(i=>i&&!keep.includes(i)).sort((a,b)=>(S.items[a].t||0)-(S.items[b].t||0));
+  return c.length?{down:c[0],t:st.t,v:st.v,hint:'Your hands are full. Set something down first.'}:st}
+function stepNow0(){
   if(!S)return null;
   if(S.mwv)return{mw:1,key:'mw'};
-  if(P().world){const r=THINGS[S.place+'.rise'];return r?{t:r.id,v:'go',rise:1,key:'rise'}:null}
+  if(P().world){for(const g of GUIDES){const st=call(g,S,{page:null,world:true});if(st&&st.t&&THINGS[st.t]&&thingsIn(S.place).includes(THINGS[st.t]))return st}
+    const r=THINGS[S.place+'.rise'];return r?{t:r.id,v:'go',rise:1,key:'rise'}:null}
   /* a printed page: a region may ring a choice; otherwise, after a quiet spell, the first one glows */
   if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return PM.c&&PM.c.length?{choice:0,soft:1}:null}
   const vs=visStep();if(vs)return vs;
@@ -1103,7 +1109,7 @@ function cue(){
   if(CO.flash&&now()<CO.flash.until)return{el:CO.flash.el,text:CO.flash.text,teach:1,key:'fl'+CO.flash.text,flow:'flash',scene:!CO.flash.el};
   if(RHY.on){const [x,y]=RHY.o.at||[800,700];return{t:{at:[x,y,95,95]},text:taught('rhythm')?null:'Tap with the glow. Slowly.',teach:1,key:'rhy',flow:'rhy'}}
   const st=stepNow();if(!st)return null;const k=cue0(st);
-  if(k){k.flow=[st.t,st.v,st.item,st.turn,st.sit,st.mw,st.hold,st.vis].join('|');k.hint2=st.hint2||null;if(st.big)CO.bigT=now()}
+  if(k){k.flow=[st.t,st.v,st.down,st.item,st.turn,st.sit,st.mw,st.hold,st.vis].join('|');k.hint2=st.hint2||null;if(st.big)CO.bigT=now()}
   return k}
 function cue0(st){
   if(PM.on){if(st.choice==null)return null;const b=$('choices').querySelectorAll('button')[st.choice];return b&&!$('choices').classList.contains('wait')?{el:b,text:null,teach:!st.soft,key:'pc'+PM.id+st.choice}:null}
@@ -1115,6 +1121,9 @@ function cue0(st){
   if(st.sit){const r=!!st.rest||!!st.sleep;return{el:$('sitb'),text:st.hint&&r?st.hint:'Tap Sit to stay a while. When you are still, things come close.',teach:st.sleep?!taught('sleep'):!r,key:st.sleep?'sleepsit':r?'rest':'sit',soft:st.soft}}
   /* sitting is its own quiet; after half a minute with nothing coming, the guide shows the next thing again */
   if(STL.sitting&&now()-(STL.sitT||0)<30000)return null;
+  if(st.down&&has(st.down)){const nm=shortName(st.down),sl=at(st.down),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
+    if(SEL.id!==st.down)return{el:slot,text:`Your hands are full. Tap the ${nm}, then the ground, to set it down.`,teach:1,key:'down'+st.down,dock:1};
+    const dt=$('dock').getBoundingClientRect().top;const [x,y]=toArt(innerWidth/2,dt-70);return{t:{at:[x,y,120,70]},text:'Now tap the ground here.',teach:1,key:'downg'+st.down}}
   const t=THINGS[st.t];
   if(st.item&&has(st.item)){const nm=shortName(st.item),sl=at(st.item),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
     if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn',dock:1};
@@ -1310,6 +1319,7 @@ function coachInit(){
   ['eyeb','helpb'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
   setInterval(()=>{if(!document.hidden)coachTick()},350);
   addEventListener('resize',()=>{coachPos();chipsSoon()})}
+BL.step=()=>{try{return stepNow()}catch(e){return {err:String(e)}}};
 BL.cue=()=>{const k=cue();return k?{key:k.key,text:k.text,teach:!!k.teach,t:k.t&&k.t.id}:null};
 /* compatibility for story code that runs inside a page (visitor talk, journeys) */
 Object.assign(HS,{plain,mark:MARK,stillOf,note:l=>BL.note(l),sit:on=>on===false?sitStop():sitDown(),met:(s,id)=>((s||S).met||{})[id]||0,journey:journeyFx,canSit:()=>canSit()});

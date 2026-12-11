@@ -62,6 +62,13 @@ guide:(s,o)=>o.page?{choice:0}:            // on a printed page: ring a choice
    say:'First-time words', hint:'Pencil hint after a quiet spell'}
 ```
 
+Also `hold:1` (with t: ring it and teach holding) and `prio:'low'` (only when the engine has nothing better). Inside a
+small world the engine asks the guides with `o.world` true and takes a step whose thing is in that world; otherwise it
+rings the way back up. When the step is a take and every hand and pack slot is full, the engine first rings the oldest
+carried thing and then the ground, to set it down (never `item`, nor anything in the step's `keep` list). D's guide
+also leads the end of the year in chapter six (the low door, the hollows, the centre, any missing mark, the doorframe,
+the nail, the north field). `tests/int_play.js` follows only the guide from the first page to Begin again.
+
 Return `null` when the region has nothing to suggest. After the first fire the engine teaches hold and sit itself,
 then rings something untouched, then somewhere not yet been. `tests/cues.js` plays from the first page to the lit
 fire by tapping only what is ringed.

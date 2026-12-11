@@ -171,7 +171,7 @@ function guide(s,o){
  const H=BL.has,g=gate(s);
  if(s.c_loop1){
   /* the water is on its way to the garden: follow it, once */
-  if(!s.d_loop1&&(s.place=='c_ditch'||s.place=='c_pond'))return {to:'d_garden',hint:'The side ditch runs off toward the garden.',hint2:'Follow the water to the garden.'};
+  if(!s.d_loop1&&(!s.chap||s.chap=='ch1')&&(s.place=='c_ditch'||s.place=='c_pond'))return {to:'d_garden',hint:'The side ditch runs off toward the garden.',hint2:'Follow the water to the garden.'};
   return null}
  if(s.place=='c_pond'){
   if(!seenT(s,'c_pond.water'))return {t:'c_pond.water',say:'Tap the still water at your feet.',hint:'Still water. Where does it come from?',hint2:'Tap the water at your feet.'};

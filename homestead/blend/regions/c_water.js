@@ -746,6 +746,11 @@ liftArt('inside','c_front');liftArt('cellar','c_cellar');liftArt('house','c_hous
 /* the rain's rainbow stays a quiet one: the bright second copy goes, the first is drawn through half saturation */
 {const quiet=o=>String(o).replace(/<g class="lbr"><g opacity="[\d.]+" fill="none"><path d="M40 600A520[\s\S]*?<\/g><\/g>/,'').replace(/<g opacity="([\d.]+)" fill="none"><path d="M40 600A520/g,(m,op)=>`<g opacity="${(+op*.6).toFixed(3)}" fill="none" style="filter:saturate(.5)"><path d="M40 600A520`);
  for(const T of [HS.ART,HS.LIVE]){const f0=T.waters_rain;if(f0&&!f0.c_lift){const w=(s,n)=>{const o=f0(s,n);return s&&s.place=='c_rain'?quiet(o):o};w.c_lift=1;T.waters_rain=w}}}
+/* every listen has a real sound: where a listen rule names none, it gets the voice of what it is made of (C8 order: rule sfx first) */
+{const VO={water:['waters_drip_2',{v:.07}],stone:['waters_stone_1',{v:.06}],wood:['creak_2',{v:.05,rate:.8}],metal:['tin_1',{v:.04,rate:.7}],glass:['glass_1',{v:.04}],fibre:['cloth_1',{v:.05}],earth:['crumble_1',{v:.05}],seed:['garden_rattle_1',{v:.05}],alive:['bird_small_2',{v:.04}]};
+ const byPlace=id=>/pond|ditch|creek|pool|low|spring|rain|brine|bays\.barrel/.test(id)?VO.water:/night|storm|end|kite/.test(id)?['loop_wind_1',{v:.05}]:/cellar|crocks|deep|under/.test(id)?['loop_drips_1',{v:.05}]:['soft_1',{v:.04}];
+ for(const t of Object.values(window.__blend.THINGS)){if(!t.id||!t.id.startsWith('c_')||!t.verbs||!t.verbs.listen)continue;
+  const v=VO[t.mat]||byPlace(t.id);for(const r of [].concat(t.verbs.listen))if(r&&typeof r=='object'&&!('sfx' in r)&&!r.act)r.sfx=v}}
 /* the heron teaches the ford: after its talk the stone that holds is ringed at the pool (shown, never told) */
 if(HS.VISM.c_heron)HS.VISM.c_heron.teach={flag:'c_heronTaught',after:'c_heron1'};
 /* the hail: where you were when it came, and whether D's cloth was up */

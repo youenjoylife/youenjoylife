@@ -231,9 +231,12 @@ const EVE={ch1:s=>[q('end',1)],arc_ch2:s=>[q('arc_eve2',1),q('arc_eve2',2),q('ar
   arc_ch4:s=>[q('arc_eve4',1),q('arc_eve4',2),q('arc_eve4',3)],arc_ch5:s=>[q('arc_eve5',1),q('arc_eve5',2),q('arc_eve5',3),q('arc_eve5',4)]};
 const CARD={ch1:s=>["Chapter One ends here.","The first night goes over the roof while I sleep. Something in the ground under the garden goes on working."],
   arc_ch2:s=>[q('arc_end2',0),q('arc_end2',1)],arc_ch3:s=>[q('arc_end3',0),q('arc_end3',1)],arc_ch4:s=>[q('arc_end4',0),q('arc_end4',1)],arc_ch5:s=>[q('arc_end5',0),q('arc_end5',1)]};
-const DAWN={arc_ch2:{h:'Grey light. Birds before the sun.',t:s=>[q('arc_wake',0),q('arc_wake',1)]},arc_ch3:{h:'High summer. Hot already.',t:s=>[q('arc_sum',0),q('arc_sum',1)]},
-  arc_ch4:{h:'Cold morning. Breath in the house.',t:s=>[q('arc_fall',0),q('arc_fall',1)]},arc_ch5:{h:'Snow. The quiet before it, and then it.',t:s=>[q('arc_win',0),q('arc_win',1)]},
-  arc_ch6:{h:'Before light. Water running everywhere.',t:s=>[q('arc_thaw',0),q('arc_thaw',1),q('arc_thaw',2)]}};
+/* each dawn head names one need per region, in plain words: the fire, the barn, the water, the garden */
+const DAWN={arc_ch2:{h:'Grey light. The stove is cold. The kids are due. The ditch is dry. The beds want starts.',t:s=>[q('arc_wake',0),q('arc_wake',1)]},
+  arc_ch3:{h:'High summer. The oven wants bread. The goats want slow hands. Thunderheads in the west. The hoops are bare.',t:s=>[q('arc_sum',0),q('arc_sum',1)]},
+  arc_ch4:{h:'Cold morning. The woodpile is low. The barn has its hard work waiting. The cellar bins are empty. The garlic wants the cold.',t:s=>[q('arc_fall',0),q('arc_fall',1)]},
+  arc_ch5:{h:'Snow. The fire wants banking. The goats want hay and open water. The ditch is under ice. The beds want their blanket.',t:s=>[q('arc_win',0),q('arc_win',1)]},
+  arc_ch6:{h:'Before light. The stove is cold again. The kids are due. The ditch wants setting. The beds want starts.',t:s=>[q('arc_thaw',0),q('arc_thaw',1),q('arc_thaw',2)]}};
 const HEADS={spring:['Grey morning. Mist on the pond.','Blossom loud with bees.','Rain in the night. Everything rinsed.','Cold first thing, then warm.','Wind from the ridge, smelling of snowmelt.','Swallows under the barn eaves again.'],
   summer:['Late summer, hot, the bees loud.','Long light. Dust on everything.','Thunderheads building in the west.','Still. The grass ticking in the heat.','Warm rain at dawn.','Grasshoppers going up like sparks.'],
   fall:['Gold light, sideways.','Frost on the pail.','Smoke in everything.','Leaves coming down all night.','Wind from the ridge.','Geese, very high.'],
@@ -383,7 +386,7 @@ BL.region({
    onSit:[{if:night,say:["I lie back between the rows. The soil is still a little warm from the day. The moon goes over without hurrying.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:900)}],
    life:s=>night(s)?["Something small and sure of itself moves along the edge of the beds, stopping, digging, moving on."]:["A worm comes up through the soil by my hand, tastes the air, and goes back down."],
    away:["The garden kept growing while I was gone. It didn't wait to be watched."]},
-  d_beds:{art:'garden_beds',where:'The beds',view:640,kind:'out',dot:[940,660],
+  d_beds:{art:'garden_beds',where:'The beds',view:470,kind:'out',dot:[940,660],
    head:(s,first)=>first?'Below the garden, the beds.':null,
    colored:s=>!!(s.d_collared||s.d_garlic=='straw'||s.d_bedded),
    enter:(s,first)=>{init(s);const L=[];if(first)L.push(q('garden_bed0',0),"Along the bottom bed, under the hoops, a row of young starts. Some of them are lying down.");
@@ -643,8 +646,8 @@ BL.region({
     '*':{say:"I set it down by the starts, and pick it up again."}},
    verbs:{listen:{say:"Nothing. Then, very close to the soil, a small dry sound, like someone chewing in the next room."}}},
   'd_beds.holes':{at:[560,800,60,25],label:'Small holes in the soil',when:s=>(s.d_holes||0)>0,draw:DR.holes,
-   look:s=>["Small cone-shaped holes in the soil along the bed, as if someone pushed a thumb in and twisted. "+((s.d_holes||0)>2?"More of them than yesterday.":""),{e:E.skunk}],
-   look2:s=>s.d_skunkSeen?["The holes again. I know who now. I don't fill them in."]:null},
+   look:s=>["Small cone-shaped holes in the soil along the bed, as if someone pushed a thumb in and twisted. "+((s.d_holes||0)>2?"More of them than yesterday.":"")],
+   look2:s=>s.d_skunkSeen?["The holes again. I know who now. I don't fill them in.",{e:E.skunk}]:["The little holes again, neat as stitches.",{e:E.skunk}]},
   'd_beds.cabbages':{at:[880,790,120,35],label:'The cabbages',draw:DR.cabbage,mat:'alive',
    look:s=>s.d_cabbageTaken==ch(s)?"A stump where the cabbage was, already sending up two new leaves.":"Cabbages, tight and cold, the outer leaves blue with frost.",
    verbs:{take:[{if:s=>s.d_cabbageTaken!==ch(s),say:"I cut one through at the stem. It squeaks in my hands, heavy as a stone.",give:'d_cabbage',fx:s=>{s.d_cabbageTaken=ch(s)}},{say:"One is enough. The rest can stay in the cold."}]}},
@@ -673,7 +676,7 @@ BL.region({
    verbs:{open:[{if:s=>!!s.d_shredded&&!s.d_hailPage,set:'d_hailPage',say:s=>[q('garden_hailtale',0),q('garden_hailtale',1),q('garden_hailtale',2),{e:E.hail}]},{say:"Nothing else in the fold."}]}},
   'd_beds.frame':{at:[1270,690,110,50],label:'The cold frame',look:hT('garden_beds','frame')},
   'd_beds.stake':{at:[1011,640,45,70],label:'The stake and its board',look:hT('garden_beds','stake')},
-  'd_beds.crows':{at:[1474,500,80,40],label:'Two crows on the fence',look:s=>["Two crows on the fence rail, watching me with their heads tilted, first one eye, then the other.",{e:E.crows}],look2:hT('garden_beds','crows',true)},
+  'd_beds.crows':{at:[1474,500,80,40],label:'Two crows on the fence',look:s=>["Two crows on the fence rail, watching me with their heads tilted, first one eye, then the other."],look2:s=>[].concat(hotT('garden_beds','crows',true)||[],[{e:E.crows}])},
   'd_beds.braid':{at:[1212,505,30,50],label:'The garlic braid',look:hT('garden_beds','braid'),
    verbs:{take:[{if:s=>!s.d_garlicTaken,say:"I take down the braid and break off the best heads. Three left on the braid. I leave those.",give:'d_garlic',set:'d_garlicTaken'},{say:"Three heads left on the braid. I leave them. Plant some, save some."}]}},
   'd_beds.shed':{at:[1290,560,40,40],label:'The shed door',look:"The little shed's door, ajar. Light inside, from the window.",go:'d_shed'},
@@ -722,8 +725,8 @@ BL.region({
    verbs:{take:[{if:s=>!has('d_straw'),say:"I pull an armful of straw from the open bale.",give:'d_straw'},{say:"I have straw already."}]}},
   'd_bays.pail':{at:[470,790,50,40],label:'The scrap pail',look:hT('garden_bays','pail'),
    verbs:{take:[{if:s=>!has('d_scraps'),say:"I take the scrap pail by its handle. Peelings shift inside.",give:'d_scraps'},{say:"I have it already."}]}},
-  'd_bays.board':{at:[260,600,50,40],label:'A board nailed inside the first bay',look:s=>[q('garden_buildask',0),{e:E.ratio},q('garden_buildask',2),q('garden_buildask',3)],
-   look2:["The board again. Two or three of the dry to one of the wet.",{e:E.browns}]},
+  'd_bays.board':{at:[260,600,50,40],label:'A board nailed inside the first bay',look:s=>[q('garden_buildask',0),q('garden_buildask',2),q('garden_buildask',3)],
+   look2:s=>["The board again. Two or three of the dry to one of the wet.",{e:(s.d_boardN=(s.d_boardN||0)+1)%2?E.ratio:E.browns}]},
   'd_bays.new':{at:[330,760,150,50],label:'The new heap',draw:DR.heap,mat:'earth',world:s=>s.d_hot?'d_compost':null,
    look:s=>{const m=mixOf(s);if(!m.n)return [q('garden_build0',0)];if(s.d_hot&&!s.d_heatSaid){s.d_heatSaid=1;return s.d_landTaught?[q('co0',0),"The heat is in the middle, not the top. My hand knows it now."]:["Steam goes up from the new heap. I hold my hand near it and it's warm, like something sleeping."]}
      return [`The new heap: ${m.b} ${m.b==1?'layer':'layers'} of the dry, ${m.g} of the wet. `+(m.n<6?"Knee high.":"Waist high."),...(s.d_slump?["It has slumped flat and glossy on one side."]:[])]},
@@ -745,7 +748,7 @@ BL.region({
   'd_bays.fork':{at:[900,540,40,90],label:'The fork in the hot heap',when:s=>!has('d_fork')&&!s.d_forkOut,look:s=>[hotT('garden_bays','fork')],
    verbs:{take:{say:"I pull the fork out. Steam rolls up after it into the cold.",give:'d_fork',set:'d_forkOut'}}},
   'd_bays.drawing':{at:[1092,592,30,30],label:'A child\'s drawing in the slats',look:hT('garden_bays','drawing'),look2:hT('garden_bays','drawing',true)},
-  'd_bays.aged':{at:[1270,705,110,40],label:'The last bay, low and dark',mat:'earth',look:s=>[hotT('garden_bays','aged')[0]||"The last bay, low and dark.",{e:E.done}],
+  'd_bays.aged':{at:[1270,705,110,40],label:'The last bay, low and dark',mat:'earth',look:s=>[hotT('garden_bays','aged')[0]||"The last bay, low and dark."],look2:s=>[hotT('garden_bays','aged')[0]||"The last bay, low and dark.",{e:E.done}],
    verbs:{take:[{if:s=>!has('d_compost'),say:"I fill a basket with the dark crumbs. A worm pours itself back between my fingers.",give:'d_compost'},{say:"I have a basket of it already."}],
     stay:{say:s=>[q('garden_baysit',0),q('garden_baysit',1),q('garden_baysit',2),q('garden_baysit',3)],letgo:'bay'}},
    use:{d_fork:[{if:s=>!!s.d_keyFound,say:"I turn it again. Only crumbs, and a worm, and the smell of rain."},
@@ -991,6 +994,11 @@ liftArt('end','d_end');liftArt('d_orch','d_orchard');liftArt('d_crk','d_crocks')
  wrap(HS.ART,'arc_under','d_under',crayons);
  wrap(HS.ART,'arc_wall','d_wall',(o,s)=>o+CHART(s));
  wrap(HS.ART,'arc_table','d_table',(o,s)=>o+TABLE(s))}
+/* every listen has a real sound: where a listen rule names none, it gets the voice of what it is made of (C8 order: rule sfx first) */
+{const VO={water:['waters_drip_2',{v:.07}],stone:['waters_stone_1',{v:.06}],wood:['creak_2',{v:.05,rate:.8}],metal:['tin_1',{v:.04,rate:.7}],glass:['glass_1',{v:.04}],fibre:['cloth_1',{v:.05}],earth:['crumble_1',{v:.05}],seed:['garden_rattle_1',{v:.05}],alive:['bird_small_2',{v:.04}]};
+ const byPlace=id=>/pond|ditch|creek|pool|low|spring|rain|brine|bays\.barrel/.test(id)?VO.water:/night|storm|end|kite/.test(id)?['loop_wind_1',{v:.05}]:/cellar|crocks|deep|under/.test(id)?['loop_drips_1',{v:.05}]:['soft_1',{v:.04}];
+ for(const t of Object.values(window.__blend.THINGS)){if(!t.id||!t.id.startsWith('d_')||!t.verbs||!t.verbs.listen)continue;
+  const v=VO[t.mat]||byPlace(t.id);for(const r of [].concat(t.verbs.listen))if(r&&typeof r=='object'&&!('sfx' in r)&&!r.act)r.sfx=v}}
 /* ---------------- ghost pencil: from chapter two, a faint line already on the page; on the second round, already in ink ---------------- */
 function ghostOr(s,line,when){if((s.arc_round||0)>0){setTimeout(()=>BL.write([line]),0);return}setTimeout(()=>BL.ghost(line,when),0)}
 

@@ -22,7 +22,7 @@ const CHI={ch1:1,arc_ch2:2,arc_ch3:3,arc_ch4:4,arc_ch5:5,arc_ch6:6};
 const chap=s=>CHI[s.chap]||(+String(s.chap||'').replace(/\D/g,'')||1);
 const late=s=>s.ticks>=6;
 const winter=s=>s.season=='winter'||chap(s)==5;
-const sea=s=>s.season||'spring';
+const sea=s=>(BL.season?BL.season(s):(s.season||'fall'));
 /* the first sentence or two of a story line (trim, never rewrite) */
 const s1=(id,i,n)=>qs(id,i,n);
 
@@ -94,8 +94,13 @@ const MILKHAND=[
  {if:s=>!!s.b_flat&&!s.b_soft&&!!s.b_bump,say:["I bump her udder with the back of my hand, twice, short and firm, the way the buckling did.","She shifts her weight and sighs. Under my palm it goes from hard to heavy and warm."],set:'b_soft',fx:s=>{delete s.b_flat}},
  {if:s=>!!s.b_flat&&!s.b_soft,say:"Her ear is still flat. My hands are still loud."},
  {say:s=>[s.b_milkTries?"Again. My shoulder against her flank, my hand closing from the top down.":qs('milkfeel',1,2)+" Then my hand, closing around the teat from the top down.","{note:squeeze, don't pull. with the glow}"],
-  fx:s=>{s.b_good=0;BL.rhythm({at:[693,700],per:5.5,idle:10,beat:milkBeat,stop:(s,why)=>{if(why=='idle'&&!s.b_pailFull)BL.write(["My hands go still on her. She goes back to her grain."],{kind:'notice'})}})},inc:'b_milkTries'}
+  fx:s=>{delete s.b_milkAgain;milkOn(s)},inc:'b_milkTries'}
 ];
+function milkOn(s){s.b_good=0;BL.rhythm({at:[693,700],per:5.5,idle:10,beat:milkBeat,stop:milkStop})}
+/* an idle stop: once, she shifts and the hands start again, slower; after that the hands rest */
+function milkStop(s,why){if(why!='idle'||s.b_pailFull)return;
+ if(!s.b_milkAgain){s.b_milkAgain=1;BL.write(["She shifts. I start again, slower.","{note:squeeze, don't pull. with the glow}"],{kind:'notice'});setTimeout(()=>{if(!BL.rhythmOn&&!BL.S.b_pailFull&&BL.S.place=='b_barn')milkOn(BL.S)},BL.instant?0:900);return}
+ BL.write(["My hands go still on her. She goes back to her grain."],{kind:'notice'})}
 function milkBeat(s,b){
  if(b.fast){s.b_flat=1;delete s.b_soft;s.b_flatAt=Date.now();s.grip.grasp=Math.min(3,(s.grip.grasp||0)+1);
   BL.write(["{fast}I pull.{/fast} The stream stops. Her ear goes flat."]);BL.paint();return 'end'}
@@ -201,9 +206,39 @@ const AIR={
   {say:[q('animals_break',0),q('animals_break',1),"{note:and then the cold}"],fx:s=>{s.b_bx=4},hint:true,act:'animals_break'}]
 };
 
+/* ================= the guide (PLUGIN.md; POLISH C1, C2) =================
+   The first loop at the barn: grain into the tray, the cloth from its nail, warmed in the bucket, her udder washed,
+   asked, milked, the milk into a clean jar; then the eggs in the hen house. Hints observe first; hint2 names the act.
+   Only on b_ places; when the loop is done it sets s.b_loop1 (A's hub tour reads it, C3). */
+const B_LOOP=s=>!!s.b_jarred&&!!s.b_eggsDay;
+const AWAY={b_barn:["The lantern in the barn. She is waiting.","Go back to the barn."],b_coop:["Hens mutter past the pens.","Go to the hen house."]};
+const AT=(t,step)=>{const p=t.split('.')[0];if(BL.S&&BL.S.place==p)return {t,...step};const w=AWAY[p]||[step.hint,step.hint2];return {to:p,hint:w[0],hint2:w[1]}};
+function guide(s,o){
+ if(o&&o.page)return null;
+ if(!String(s.place||'').startsWith('b_'))return null;
+ if(s.b_loop1||B_LOOP(s)){s.b_loop1=1;return null}
+ if(!s.b_jarred){
+  if(s.b_spilt)return AT('b_barn.pail',{v:'take',hint:'The pail is on its side in the straw.',hint2:'Set the pail upright.'});
+  if(!s.b_grainOn&&!s.b_pailFull){
+   if(has('b_grain'))return AT('b_barn.tray',{item:'b_grain',hint:'She watches the empty tray more than you.',hint2:'Tip the grain into her tray.'});
+   return AT('b_barn.bin',{v:'take',hint:'A grain bin, a tin scoop on its side.',hint2:'Take a scoop of grain.'})}
+  if(!s.b_clean&&!s.b_pailFull){
+   if(!has('b_cloth'))return s.b_clothTaken?null:AT('b_barn.cloth',{v:'take',hint:'A clean cloth hangs on a nail by the door.',hint2:'Take the cloth.'});
+   if(st('b_cloth')!='warm')return AT('b_barn.bucket',{item:'b_cloth',hint:'A bucket of warm water, steaming.',hint2:'Dip the cloth in the warm water.'});
+   return AT('b_barn.udder',{item:'b_cloth',hint:'Her udder is full, and gritty with straw.',hint2:'Wash her with the warm cloth.'})}
+  if(!s.b_pailFull){
+   if(s.b_flat&&!s.b_soft)return AT('b_barn.juniper',{v:'stay',hint:'Her ear is flat to her head.',hint2:'Stay still beside her.'});
+   if(!s.b_askPage)return AT('b_barn.juniper',{v:'ask',hint:'She stands for you now, head in the grain.',hint2:'Ask her.'});
+   return AT('b_barn.udder',{v:'make',hint:'Her udder is full and warm.',hint2:'Milk her. Squeeze slowly, with the glow.'})}
+  if(!has('b_jar')&&!has('b_milk'))return AT('b_barn.shelf',{v:'take',hint:'The pail is full and warm. Clean jars on the shelf.',hint2:'Take a clean jar.'});
+  return AT('b_barn.pail',{item:has('b_jar')?'b_jar':'b_milk',hint:'Milk wants clean glass.',hint2:'Pour the milk into the jar.'})}
+ if(!s.b_eggsDay)return AT('b_coop.nests',{v:'take',hint:'Warm straw in the nest boxes.',hint2:'Look in the nest boxes.'});
+ return null}
+
 /* ================= the region ================= */
 BL.region({
  id:'b',
+ guide,
  public:['butch','bow','stag'],
  art:ART,
  live:{b_barn:HS.LIVE.barn,b_range:HS.LIVE.range},
@@ -395,7 +430,8 @@ BL.region({
    nudge:s=>!s.b_grainOn?["{note:she watches the tray more than me}"]:!s.b_clean?["{note:a warm cloth first}"]:null},
   'b_barn.udder':{at:[693,688,45,35],label:'Her udder',mat:'alive',
    look:s=>s.b_pailFull?"Soft now, and slack. She is lighter for it.":s.b_clean?"Clean, warm, full and tight.":"Full and tight. Straw stuck to it, and a little dust.",
-   verbs:{make:MILKHAND,take:MILKHAND},
+   vname:{make:'Milk her'},
+   verbs:{make:MILKHAND},
    use:{b_cloth:[{if:s=>st('b_cloth')!='warm',say:"The dry cloth only moves the straw around. She shivers her skin at it. {note:warm, and wet}"},
      {if:s=>!s.b_grainOn,say:"I reach under with the cloth. She steps away from it, toward the empty tray."},
      {say:"I wash her with the warm cloth, slowly, the way I'd wash a face. She leans her weight into it.",set:'b_clean',hint:true}],
@@ -408,8 +444,8 @@ BL.region({
    verbs:{take:[{if:s=>!!s.b_spilt,say:"I set the pail upright and wipe the rim with my sleeve.",unset:'b_spilt'},{if:s=>!!s.b_pailFull,say:"Heavy, and warm against my leg. I set it down again, carefully. {note:something to strain it into}"},{say:"I slide the pail under her, where it was. It gives back the lantern."}],
     listen:[{if:s=>!!s.b_pailFull,say:"I lean over it. A faint hiss as the foam settles."},{say:"I flick it with a finger. A clean ring."}]},
    use:{b_jar:[{if:s=>!s.b_pailFull,say:"There's nothing in the pail to pour."},
-     {if:s=>has('b_milk'),say:"I strain it into the jar with the rest. The jar is full to the neck now.",unset:'b_pailFull',hint:true},
-     {say:[q('milkcool',0)],swap:['b_jar','b_milk'],unset:'b_pailFull',hint:true,fx:s=>{const m=s.items.b_milk;if(m){m.st='fresh';delete m.chilled}}}],'*':{say:"Not in the pail."}}},
+     {if:s=>has('b_milk'),say:"I strain it into the jar with the rest. The jar is full to the neck now.",unset:'b_pailFull',set:'b_jarred',hint:true},
+     {say:[q('milkcool',0)],swap:['b_jar','b_milk'],unset:'b_pailFull',set:'b_jarred',hint:true,fx:s=>{const m=s.items.b_milk;if(m){m.st='fresh';delete m.chilled}}}],'*':{say:"Not in the pail."}}},
   'b_barn.tray':{at:[980,640,60,30],label:'The feed tray',draw:D.tray,mat:'wood',
    look:s=>s.b_milked&&!s.b_thread1?"The tray, licked clean. A flat stone sits in the corner of it.":s.b_grainOn?"She works through the grain, a little at a time. Her tail flicks.":"A wooden feed tray at her head, empty. She looks at it, and at me.",
    verbs:{take:[{if:s=>s.b_milked&&!s.b_thread1,set:'b_thread1',hint:true,say:["Under a stone in the empty feed tray, a scrap of paper.",{l:"JUNE 9. LEFT THE PAIL ON THE STEP THROUGH THE MORNING CHORES. BY NOON IT SMELLED SHARP. BY SUPPER, CLABBER."},"On the back, in crayon: a pail under a huge yellow sun, green stink lines rising off it, and a goat holding her nose."]},{say:"Nothing in it to take."}]},
@@ -841,7 +877,7 @@ BL.region({
    if(s.place=='b_range'&&!s.b_stagR&&s.stag!='taken'&&!s.b_released&&!BL.rhythmOn){s.b_stagR=1;setTimeout(()=>BL.paint(),40);return [q('rangestag',0)]}
    if(s.place=='b_pen'&&kidArt(s)&&!s.b_kids){s.b_kids=1;s.skilledPending='b_kids';setTimeout(()=>BL.paint(),40);return [q('animals_kidwatch',1),q('animals_kidwatch',2)]}
    return false},
-  act:(s,c)=>{if(has('b_bow'))s.bow=1;else delete s.bow},
+  act:(s,c)=>{if(has('b_bow'))s.bow=1;else delete s.bow;if(!s.b_loop1&&B_LOOP(s))s.b_loop1=1},
   night:s=>{
    /* the coop: a door left open at night, a hen gone in the morning; the snare does what it does */
    if(s.b_snare&&!s.b_foxDead){s.b_foxDead=1}
@@ -888,7 +924,7 @@ function scrapeBeat(s,b){
 const T=window.__blend.THINGS;
 const JUN={ask:ASKJ,listen:{say:"Her breath, slow. The grain grinding. The lantern's hum. Under it all, the milk, waiting."},
  stay:[{if:s=>!!s.b_flat&&!s.b_soft,say:["I stay still beside her and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."],set:'b_soft',letgo:'goatcalm'},{say:[q('barnstay',0),q('barnstay',1)],letgo:'barnstay'}],
- take:MILKHAND};
+};
 Object.defineProperty(T['b_barn.juniper'],'verbs',{get(){const s=BL.S||{};const o={...JUN};if(s.b_flat&&!s.b_soft)delete o.ask;return o},configurable:true});
 Object.defineProperty(T['b_north.stag'],'verbs',{get(){return stagVerbs(BL.S||{})},configurable:true});
 Object.defineProperty(T['b_north.stag'],'at',{get(){const s=BL.S||{};return STAGAT[s.place]||STAGAT.b_north},configurable:true});

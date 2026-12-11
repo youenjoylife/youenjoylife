@@ -361,10 +361,16 @@ const OPEN=[{if:s=>BL.has('a_bucket')&&!s.a_knocked&&!s.a_silt,set:'a_knocked',s
   {say:"Chained shut with a heavy padlock. Old. Still works."}];
 const KEY=[{if:s=>!!s.a_lockClear,take:'a_key',set:'a_gateOpen',hint:true,act:'gatewait',
    say:["The key slides all the way in, turns stiffly, then all at once, and the shackle springs.","I unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside.","The gate swings wide with a long, dry creak."],page:'a_beam'},
-  {if:s=>!!s.a_lockDown,inc:'a_keyTries',say:"It grates to a stop a finger's width in. The keyhole hangs downward now, still packed with dried mud."},
+  /* the hand keeps trying, and learns: a grate, a look, then it does the obvious thing (no player stalls here) */
+  {if:s=>!!s.a_lockDown&&(s.a_downTries||0)>=1,set:'a_lockClear',act:'knock',hint:true,say:["It grates again. I knock the padlock on the post instead, once, twice, three times.","Dry silt runs out of the keyhole in a thin stream, like an hourglass."]},
+  {if:s=>!!s.a_lockDown,inc:['a_keyTries','a_downTries'],say:"It grates to a stop a finger's width in. The keyhole hangs downward now, still packed with dried mud. {note:knock it clear}"},
   {if:s=>!s.a_keyTries,inc:'a_keyTries',say:"I fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. I stop before anything snaps."},
-  {inc:'a_keyTries',say:"A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it has been there a long time."}];
-const SLEEP=[{if:s=>!night(s),say:"Not yet. The night isn't here."},{say:s=>[s.place=='a_bench'?"I lie down along the bench. The warmth comes up into my back from below, steady as a held note.":"I lie down on the log bench by the ring with my coat over me. The stars turn.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:1800)}];
+  {if:s=>s.a_keyTries==1,inc:'a_keyTries',say:"A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it has been there a long time. {note:the keyhole points up}"},
+  {set:'a_lockDown',hint:true,say:["I lift the padlock to look. The keyhole faces the sky, rimmed with dried mud. Years of rain went in there.","I turn it over in my fingers, keyhole down."]}];
+/* with the key in hand, Open (on the gate or the lock) tries the key: what a hand would do */
+const WITHKEY=KEY.map(r=>({...r,if:s=>BL.has('a_key')&&(!r.if||r.if(s))}));
+OPEN.unshift(...WITHKEY);
+const SLEEP=[{if:s=>!night(s),say:"Not yet. The sky over the ridge is still pale."},{say:s=>[s.place=='a_bench'?"I lie down along the bench. The warmth comes up into my back from below, steady as a held note.":"I lie down on the log bench by the ring with my coat over me. The stars turn.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:1800)}];
 
 /* the homestead answers how it was treated (secrets.js, in the hand) */
 function answers(s){const L=[];
@@ -376,42 +382,57 @@ function answers(s){const L=[];
  return L}
 const hillOn=s=>late(s)&&!s.lamp&&!!s.a_lampSeen;
 
-/* ---------------- the guide: the next thing a new player could touch, through the first fire ----------------
-   The engine rings it and prints a few words; first-time lessons at once, the rest only after a quiet spell. */
+/* ---------------- the guide: the next thing a new player could touch ----------------
+   Shape (PLUGIN.md, POLISH C1): {t, v, item, turn, say, hint, hint2, to, prio}. `say` is a first-time lesson, `hint` an
+   observation after a quiet spell, `hint2` names the act on the second quiet spell. Second person, short (C2).
+   Before the fire: the dark, the road, the gate, the yard, the fire. After it (lit, and sitting taught), A owns the
+   hub tour (C3): the barn first, then the pond, then the garden, each while it is unvisited, then back to any hub whose
+   first loop (s.b_loop1, s.c_loop1, s.d_loop1) is not done. A answers only on a_ places, so B, C and D guide their own. */
 const A_OPEN=['a_dark','a_road','a_gate','a_yard','a_fire'];
+const HUBS=[['b_barn','b_loop1',"The barn, across the yard. Something in there is calling.","Go to the barn."],
+ ['c_pond','c_loop1',"The pond below the house. The ditch beside it has gone dry.","Go down to the pond."],
+ ['d_garden','d_loop1',"The garden gate, past the yard. The beds are waiting.","Go to the garden."]];
+function hubStep(s){
+ if(!(s.taught||{}).sit)return null;
+ const been=s.been||[],ok=p=>!!BL.pathTo&&!!BL.pathTo(p);
+ for(const [p,,h,h2] of HUBS)if(!been.includes(p)&&ok(p))return {to:p,hint:h,hint2:h2};
+ for(const [p,f,,h2] of HUBS)if(!s[f]&&ok(p))return {to:p,hint:h2.replace(/^Go( down)? to /,'Back to ').replace(/\.$/,'. Something there is not finished.'),prio:'low'};
+ return null}
 function guide(s,o){
  if(o&&o.page)return o.page=='a_start'||o.page=='a_beam'||o.page=='a_gatewait'?{choice:0}:null;
- if(s.lit||s.chap!='ch1')return null;
+ if(!String(s.place||'').startsWith('a_'))return null;
+ if(s.lit||s.a_firstFire)return s.place=='a_dark'?null:hubStep(s);
+ if(s.chap&&s.chap!='ch1')return null;
  const H=BL.has,L=s.a_stack||[];
- if(!A_OPEN.includes(s.place))return {to:'a_fire',hint:'Back to the fire circle.'};
+ if(!A_OPEN.includes(s.place))return {to:'a_fire',hint:'The fire circle is still cold.',hint2:'Go back to the fire circle.'};
  switch(s.place){
-  case 'a_dark':return {t:'a_dark.door',v:'open',say:'Tap the glowing door.',hint:'The door, where the light comes in.'};
+  case 'a_dark':return {t:'a_dark.door',v:'open',say:'Tap the glowing door.',hint:'Light comes in round the door.',hint2:'Open the door.'};
   case 'a_road':
-   if(!s.a_stoneTaken)return {t:'a_road.stone',v:'take',say:'A stone has fallen off the cairn. Tap it.',hint:'A loose stone by the cairn.'};
-   if(!s.a_cairnFixed&&H('a_stone')){if((s.a_rock||0)>=1&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:'It rocks. A stone has two sides.'};
-     return {t:'a_road.cairn',item:'a_stone',hint:'The stone goes back on the cairn.'}}
-   return {t:'a_road.on',v:'go',say:'The cairns lead on. Tap the light at the end of them.',hint:'Follow the cairns to the light.'};
+   if(!s.a_stoneTaken)return {t:'a_road.stone',v:'take',say:'A stone has fallen off the cairn. Tap it.',hint:'A loose stone lies by the cairn.',hint2:'Pick up the stone.'};
+   if(!s.a_cairnFixed&&H('a_stone')){if((s.a_rock||0)>=1&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:'It rocks. A stone has two sides.',hint2:'Turn the stone over in your hand.'};
+     return {t:'a_road.cairn',item:'a_stone',hint:'There is a gap low in the cairn.',hint2:'Set the stone back on the cairn.'}}
+   return {t:'a_road.on',v:'go',say:'The cairns lead on. Tap the light at the end of them.',hint:'A light, where the cairns lead.',hint2:'Follow the cairns to the light.'};
   case 'a_gate':
-   if(s.a_gateOpen)return {t:'a_gate.in',v:'go',hint:'The gate is open. Go in.'};
-   if(!s.seen['a_gate.note'])return {t:'a_gate.note',say:'A note is nailed to the post. Tap it to read.',hint:'Read the note on the post.'};
-   if(!H('a_key')&&!s.a_silt){if(!H('a_bucket'))return {t:'a_gate.bucket',v:'take',hint:'The bucket once caught the rain.'};
-     return {t:'a_gate.post',item:'a_bucket',hint:'Heavy, for empty. Knock it on the post.'}}
-   if(!s.a_lockDown)return {t:'a_gate.lock',v:'take',hint:'The keyhole faces the sky. Rain went in there too.'};
-   if(!s.a_lockClear)return {t:'a_gate.lock',v:'take',hint:'Mud in the keyhole. Knock it out.'};
-   if(H('a_key'))return {t:'a_gate.lock',item:'a_key',hint:'Now the key.'};
+   if(s.a_gateOpen)return {t:'a_gate.in',v:'go',hint:'The gate stands open.',hint2:'Go in.'};
+   if(!s.seen['a_gate.note'])return {t:'a_gate.note',say:'A note is nailed to the post. Tap it to read.',hint:'A note on the near post.',hint2:'Read the note.'};
+   if(!H('a_key')&&!s.a_silt){if(!H('a_bucket'))return {t:'a_gate.bucket',v:'take',hint:'A rusty bucket hangs upside down on the far post.',hint2:'Take the bucket.'};
+     return {t:'a_gate.post',item:'a_bucket',hint:'Heavy, for an empty bucket.',hint2:'Knock it on the post.'}}
+   if(!s.a_lockDown)return {t:'a_gate.lock',v:'take',hint:'The keyhole faces the sky.',hint2:'Turn the lock down. Knock it clear.'};
+   if(!s.a_lockClear)return {t:'a_gate.lock',v:'take',hint:'Mud in the keyhole, facing down now.',hint2:'Knock the lock clear.'};
+   if(H('a_key'))return {t:'a_gate.lock',item:'a_key',hint:'The keyhole is clear.',hint2:'Now the key.'};
    return null;
-  case 'a_yard':return {t:'a_yard.ring',v:'go',say:'Tap the ring of stones. A fire would help.',hint:'The ring of stones. A fire would help.'};
+  case 'a_yard':return {t:'a_yard.ring',v:'go',say:'Tap the ring of stones. A fire would help.',hint:'A ring of stones, swept clean.',hint2:'Go to the fire circle.'};
   case 'a_fire':{
    const ti=L.findIndex(k=>TINDER.includes(k)),tw=L.indexOf('a_twigs'),wd=L.indexOf('a_wood');
-   if(s.a_choked||L.includes('a_green')||(L.length&&!TINDER.includes(L[0]))||(wd>=0&&tw<0))return {t:'a_fire.ring',v:'open',hint:'Too much, or the wrong way up. Pull it apart and start again.'};
+   if(s.a_choked||L.includes('a_green')||(L.length&&!TINDER.includes(L[0]))||(wd>=0&&tw<0))return {t:'a_fire.ring',v:'open',hint:'Too much, or the wrong way up.',hint2:'Pull it apart and start again.'};
    const hand=list=>list.find(k=>H(k));
-   const use=(k,hint)=>({t:'a_fire.ring',item:k,hint});
-   if(ti<0){const k=hand(['a_tinder','a_fluff','a_grass','a_shav']);return k?use(k,'Soft things go in the ring first.'):{t:'a_fire.basket',v:'take',hint:'Something soft, to catch the first flame.'}}
-   if(tw<0){return H('a_twigs')?use('a_twigs','Then twigs, over the soft things.'):{t:'a_fire.twigs',v:'take',hint:'Twigs next, thin as matches.'}}
-   if(wd<0){return H('a_wood')?use('a_wood','Then the split wood, on top.'):{t:'a_fire.wood',v:'take',hint:'Bigger wood on top. Split wood under the plank.'}}
-   if(H('a_matches'))return use('a_matches','Everything is laid. Now a match.');
-   if(!s.a_matchesTaken)return {t:'a_fire.matches',v:'take',hint:'A box of matches lies by the ring.'};
-   return {t:'a_fire.board',v:'make',hint:'No matches left. The stalk and the board make fire too, slowly.'}}
+   const use=(k,hint,hint2)=>({t:'a_fire.ring',item:k,hint,hint2});
+   if(ti<0){const k=hand(['a_tinder','a_fluff','a_grass','a_shav']);return k?use(k,'Soft things catch first.','Put it in the ring.'):{t:'a_fire.basket',v:'take',hint:'A basket of something soft.',hint2:'Take some tinder from the basket.'}}
+   if(tw<0){return H('a_twigs')?use('a_twigs','Twigs next, over the soft things.','Lay the twigs in the ring.'):{t:'a_fire.twigs',v:'take',hint:'Twigs, thin as matches.',hint2:'Take a handful of twigs.'}}
+   if(wd<0){return H('a_wood')?use('a_wood','Bigger wood on top.','Lay the split wood on.'):{t:'a_fire.wood',v:'take',hint:'Split wood, under the plank.',hint2:'Take a piece of split wood.'}}
+   if(H('a_matches'))return use('a_matches','Everything is laid.','Strike a match at the ring.');
+   if(!s.a_matchesTaken)return {t:'a_fire.matches',v:'take',hint:'A small box lies by the ring.',hint2:'Take the matches.'};
+   return {t:'a_fire.board',v:'make',hint:'No matches left. The stalk and the board make fire too, slowly.',hint2:'Spin the stalk on the board.'}}
  }
  return null}
 
@@ -420,6 +441,8 @@ BL.region({
  id:'a',
  start:{place:'a_dark',page:'a_start'},
  guide,
+ /* where lying down works (POLISH C4): the log bench by the ring (by day, or the far one at night), the warm bench indoors */
+ sleepAt:['a_fire.bench','a_fire.logbed','a_bench.sheep'],
  art:ART,
  live:LIVE,
  outdoor:['a_gate','a_ring','a_oven'],
@@ -616,7 +639,7 @@ BL.region({
   'a_gate.leftpost':{at:[317,720,40,70],label:'The near gatepost',look:s=>s.a_loafLeft?"The near gatepost. Rubbed pale at hand height. The cloth with the loaf in it is gone. Somebody took it.":hotT('gate','post'),mat:'wood',snd:['creak_1',{v:.06,rate:.6}],
    draw:s=>s.a_loafLeft&&s.a_loafLeft==s.day?D.loafPost:'',
    use:{a_loaf:[{if:s=>st('a_loaf')=='good',take:'a_loaf',set:'a_loafLeft',fx:s=>{s.a_loafLeft=s.day;if(!s.grip.pts.bread)s.grip.pts.bread=s.ticks+1},say:()=>Q('hearth_bk3')},
-     {say:"Not this one. If I leave a loaf here, it will be a good one."}],'*':{say:"I set it against the post, and take it back."}},accepts:['a_loaf']},
+     {say:"Not this one. If I leave a loaf here, it will be a good one."}],a_bucket:SILT,'*':{say:"I set it against the post, and take it back."}},accepts:['a_loaf']},
   'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:D.bucket,mat:'metal',
    look:"A rusty bucket hangs upside down on a nail on the post. Rust has eaten a ring round the rim. It must have stood the right way up once, catching rain.",
    nudge:["{note:heavy, for an empty bucket}"],
@@ -636,9 +659,9 @@ BL.region({
    verbs:{take:[
      {if:s=>!s.a_lockDown,set:'a_lockDown',say:"I turn the padlock over in my fingers. The keyhole hangs downward now, still packed with dried mud."},
      {if:s=>!s.a_lockClear,set:'a_lockClear',say:"I knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass.",act:'knock'},
-     {say:"It hangs clean and heavy on the chain."}],
+     ...WITHKEY,{say:"It hangs clean and heavy on the chain."}],
     open:OPEN},
-   use:{a_key:KEY,a_bucket:SILT},accepts:['a_key']},
+   use:{a_key:KEY,a_bucket:[{if:s=>!!s.a_silt&&!!s.a_lockDown&&!s.a_lockClear,set:'a_lockClear',act:'knock',hint:true,say:"I knock the padlock with the bucket, once, twice, three times. Dry silt runs out of the keyhole in a thin stream, like an hourglass."},...SILT]},accepts:['a_key']},
   'a_gate.chain':{at:[1266,700,30,40],label:'The loose chain',when:s=>!!s.a_gateOpen,draw:D.chain,look:"The chain hangs loose from the post. I leave the key in the lock."},
   'a_gate.beam':{at:[800,418,260,50],label:'The carved beam',look:hT('gate','beam')},
   'a_gate.house':{at:[660,480,120,70],label:'The far house',look:hT('gate','house')},

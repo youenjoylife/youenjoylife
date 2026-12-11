@@ -21,6 +21,9 @@ const noE=L=>[].concat(L==null?[]:L).filter(x=>!(x&&typeof x=='object'&&x.e));
 const Q=(id,...ix)=>{const all=noE(q(id,null,BL.S));return ix.length?ix.map(i=>q(id,i,BL.S)).filter(x=>x!=null&&!(typeof x=='object'&&x.e)):all};
 const hT=(a,id,two)=>()=>noE(hotT(a,id,two));
 const st=id=>BL.st(id);
+/* a label that changes with state (POLISH C6): a function the engine calls with S; its .say getter keeps an engine that
+   only reads strings (plainOf) showing the right words too */
+const dyn=f=>{Object.defineProperty(f,'say',{get:()=>f(BL.S||{})});return f};
 const lit=s=>!!s.lit;
 const chap2=s=>!!s.chap&&s.chap!='ch1';
 const late=s=>(s.ticks||0)>=6;
@@ -101,19 +104,22 @@ const ART={
     pale wedge on the floorboards, finds the edges of my hands and a window full of stars. Something to touch at once */
  a_black:(s,n)=>darkRoom(s),
  /* the gate: the story's gate while it is shut; open, the five bars swing in against the far post */
- a_gate:(s,n)=>{if(!s.a_gateOpen)return ART0.gate(s,n);const p=A.PAL.dusk;
+ a_gate:(s,n)=>{if(!s.a_gateOpen)return ART0.gate(s,n).replace(/font-size="26" fill="#cfae84" opacity=".85">Let go/,'font-size="32" fill="#e8cc9c" opacity=".95">Let go');const p=A.PAL.dusk;
   return A.defs(p,A.cob)+A.skyL(p,700,560)+A.stars(40,3,300,.7)+A.ridge(21,470,120,p.far)+A.mist(500,.12,5)+A.ridge(22,560,40,p.mid)+A.trees(8,1080,1500,560,5,'#221f2a',.8)+A.house(560,430,.52,false,false)+A.barn(900,402,.48,false)+A.land(p,600)+A.grass(6,590,900,800,p.grass,8,36,1.3)
-   +`<rect x="300" y="420" width="34" height="480" fill="#2a1f18"/><rect x="1266" y="420" width="34" height="480" fill="#2a1f18"/><rect x="270" y="396" width="1060" height="44" rx="6" fill="#3a2b20"/><path d="M280 400h1040" stroke="${p.lite}" stroke-width="2" opacity=".5"/><text x="800" y="427" text-anchor="middle" font-family="Alegreya,serif" font-style="italic" font-size="26" fill="#cfae84" opacity=".85">Let go, and go in.</text>`
+   +`<rect x="300" y="420" width="34" height="480" fill="#2a1f18"/><rect x="1266" y="420" width="34" height="480" fill="#2a1f18"/><rect x="270" y="396" width="1060" height="44" rx="6" fill="#3a2b20"/><path d="M280 400h1040" stroke="${p.lite}" stroke-width="2" opacity=".5"/><text x="800" y="427" text-anchor="middle" font-family="Alegreya,serif" font-style="italic" font-size="32" fill="#e8cc9c" opacity=".95">Let go, and go in.</text>`
    +[0,1,2,3,4].map(i=>`<path d="M1266 ${560+i*64}L1150 ${520+i*54}L1150 ${532+i*54}L1266 ${576+i*64}Z" fill="#3a2c22"/>`).join('')+`<path d="M1262 870L1154 520" stroke="#3a2c22" stroke-width="12"/>`
    +`<path d="M600 900C700 760 760 660 800 600" stroke="#c8b48a" stroke-width="60" opacity=".12" fill="none"/>`+A.grass(7,800,900,260,'#151a14',30,80,2.2)},
  /* the fire circle at full night, or down to its heart: the story's hearth_ring with the pot only while it is there */
  a_ring:(s,n)=>{let o=ART0.hearth_ring(s,ringN(s,n));if(potAway(s))o=o.replace(/<g transform="translate\(520 860\)">[\s\S]*?<\/g>/,'');return o},
+ /* the fire circle: the story's, held unlit for the first beat of the catch (catchMoment) so the flame can stand up */
+ a_fire0:(s,n)=>ART0.fire(catchHold(s)?{...s,lit:0}:s,n),
  /* the kitchen: the story's, with the dough under its cloth when it is shaped */
  a_kitchen:(s,n)=>ART0.hearth_kitchen({...s,hearth_dough:['shaped','risen','over'].includes(s.a_dough)},n),
  /* the oven: lit while it burns */
  a_oven:(s,n)=>ART0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})
 };
-const LIVE={a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
+const catchHold=s=>!!s.a_litAt&&Date.now()-s.a_litAt<1400;
+const LIVE={a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
 
 function darkRoom(s){const op=!!s.a_doorOpen;
  const st=[[1120,180],[1170,232],[1236,198],[1262,268],[1148,300],[1214,330],[1290,214],[1104,250]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" fill="#e8ecff" class="tw" style="animation-delay:${i*.7}s" opacity=".8"/>`).join('');
@@ -229,12 +235,30 @@ function ignite(src){return s=>{
     if(tIdx>=0)L.splice(tIdx,1);after();return out}
   /* it takes */
   strike();
-  if(src=='match'){out.push(q('matches',0),q('matches',1),q('matches',2));after()}
+  if(src=='match'){out.push(q('matches',0),q('matches',1),q('matches',2));
+    if(s.a_matchN<=0){BL.drop('a_matches');out.push("The box is empty. I fold it flat and put it in my pocket.")}else out.push(q('matches',3))}
   else{const t=q('drillslow',null,{rested:1});if(src=='coal')out.push(t[1],t[2]);out.push(t[3],t[4]);BL.act('drillslow')}
   s.lit=1;s.a_how=s.a_how||(src=='match'?'matches':'drill');s.a_stack=[];delete s.a_choked;kindle(s);earn(s,'a_fire','soot');
-  setTimeout(()=>BL.sound(),300);
+  catchMoment(s);
   return out}}
-const LIGHT={hint:true};
+/* the first catch is a moment of about 4 s: a flare at the ring, a small flame standing up from its base, warm light
+   coming up over the ground, the catch, then the fire's own sound swelling in. Painted by the ring's draw, with a
+   negative delay so a repaint mid-moment carries on where it was. */
+function catchMoment(s){s.a_litAt=Date.now();
+  setTimeout(()=>{try{HS.sfx('fire_catch_1',{v:.16})}catch(e){}},BL.instant?0:450);
+  setTimeout(()=>{BL.paint();BL.sound()},BL.instant?0:1500);
+  setTimeout(()=>{if(BL.S&&BL.S.a_litAt&&Date.now()-BL.S.a_litAt>=4000)BL.paint()},BL.instant?0:4300)}
+const CATCH_CSS=`<style>@media (prefers-reduced-motion:no-preference){.alc-f{animation:alcF 1.1s ease-out both}.alc-t{transform-box:fill-box;transform-origin:50% 100%;animation:alcT 4s cubic-bezier(.3,0,.3,1) both}.alc-g{animation:alcG 4s ease-in-out both}}
+@media (prefers-reduced-motion:reduce){.alc-f,.alc-t{opacity:0}.alc-g{animation:alcR 4s linear both}}
+@keyframes alcF{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(.7)}}
+@keyframes alcT{0%,10%{opacity:0;transform:scale(.12)}30%{opacity:1;transform:scale(.45)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.05)}}
+@keyframes alcG{0%,15%{opacity:0}60%{opacity:.5}100%{opacity:0}}@keyframes alcR{0%{opacity:0}50%{opacity:.35}100%{opacity:0}}</style>`;
+const catchArt=s=>{const t=Date.now()-(s.a_litAt||0);if(!s.a_litAt||t>=4000)return '';const d=`style="animation-delay:-${(t/1000).toFixed(2)}s"`;
+  return CATCH_CSS+`<defs><radialGradient id="alcw"><stop offset="0" stop-color="#ffd890" stop-opacity=".7"/><stop offset=".5" stop-color="#e89850" stop-opacity=".22"/><stop offset="1" stop-color="#e89850" stop-opacity="0"/></radialGradient></defs>`
+  +`<ellipse class="alc-g" ${d} cx="800" cy="770" rx="560" ry="170" fill="url(#alcw)"/>`
+  +`<g transform="translate(800 748)"><circle class="alc-f" ${d} r="26" fill="#fff4c8" style="transform-box:fill-box;transform-origin:center;animation-delay:-${(t/1000).toFixed(2)}s"/></g>`
+  +`<g class="alc-t" ${d}><path d="M800 640C826 690 846 716 830 744C820 762 780 762 770 744C754 716 776 690 800 640Z" fill="#ffb040"/><path d="M800 690C812 712 818 726 812 740C806 750 794 750 788 740C782 726 790 712 800 690Z" fill="#fff0b0"/></g>`};
+const LIGHT={hint:true,big:true};
 /* the skill and the soot are earned only when it takes */
 function earn(s,sk,tr){s.skilledPending=sk;s.skills=s.skills||[];if(!s.skills.includes(sk))s.skills.push(sk);if(tr&&!s.traces.includes(tr))s.traces.push(tr)}
 /* the drill: a steady breath under the thumb. It never gives the coal on the first honest try, only after you let go */
@@ -445,7 +469,7 @@ BL.region({
  sleepAt:['a_fire.bench','a_fire.logbed','a_bench.sheep'],
  art:ART,
  live:LIVE,
- outdoor:['a_gate','a_ring','a_oven'],
+ outdoor:['a_gate','a_ring','a_oven','a_fire0'],
  micro:[],
  pages:{
   a_start:{art:'@here',t:[q('start',0)],c:s=>[[HS.muted?'Begin':'Begin (sound on)','@close',()=>{try{HS.gesture()}catch(e){}}]]},
@@ -471,7 +495,8 @@ BL.region({
    enter:(s,first)=>first?[q('road',0),q('road',1)]:null,
    onSit:[{if:s=>!s.a_lookedUp,set:'a_lookedUp',say:["I lie down in the road a moment.",q('look',0),q('look',1)]}],
    away:["The road is the same road. The light is not."]},
-  a_gate:{art:'a_gate',bed:'gate',where:'The gate',view:820,kind:'out',dot:[640,780],
+  /* view 660: on arrival the note on the near post and the words on the beam are both in the picture */
+  a_gate:{art:'a_gate',bed:'gate',where:'The gate',view:s=>s.a_gateOpen?800:660,kind:'out',dot:[640,780],
    enter:(s,first)=>first?["The last cairn stands at a five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket on the other.","Beyond it: a cob house with grass growing on its roof, a dark red barn, a ring of stones."]:null,
    away:["The gate stood open the whole time I was gone. Nothing came through but the wind."]},
   a_yard:{art:'yard',where:'The homestead',view:820,kind:'out',dot:[760,520],
@@ -481,7 +506,7 @@ BL.region({
      :[["The sky has turned a deeper blue.","The first stars are out over the barn.","The ridges have gone dark. Only the far edge of the sky still holds a little light.","Night. The stars are thick, and the cold comes up out of the ground."][Math.min(3,Math.floor(s.ticks/3))]+(s.lit?" My fire is a small gold eye in the dark.":"")+(s.stove?" Smoke goes straight up from the house chimney.":"")],
    life:s=>night(s)?["Over the grass the fireflies stop blinking each on its own time. One, then another, then all of them, slowly, falling into one pulse."]:[],
    away:["The yard went on without me. A light I left is still a light."]},
-  a_fire:{art:s=>ringArt(s)?'a_ring':'fire',where:'The fire circle',view:760,kind:'out',dot:[780,560],
+  a_fire:{art:s=>ringArt(s)?'a_ring':'a_fire0',where:'The fire circle',view:760,kind:'out',dot:[780,560],
    bed:s=>fs(s)=='heart'||fs(s)=='bank'?'hearth_ringcoal':lit(s)?'fire1':'fire0',
    colored:s=>!!s.lit||!!s.a_firstFire,
    stillFirst:s=>s.a_crowTaught?8:18,
@@ -668,10 +693,10 @@ BL.region({
   'a_gate.barn':{at:[985,470,100,80],label:'The far barn',look:hT('gate','barn'),snd:['goat_3',{v:.05,lp:1200,w:.6}]},
   'a_gate.pg':{at:[1305,770,40,50],label:'Something pale in a crack of the far post',when:s=>!!s.a_gateStill&&!s.pages.includes('sec_pg1'),draw:D.page,snd:['paper_1',{v:.1}],
    look:hT('gate','sec_pg'),verbs:{take:{say:"I work it out of the crack with two fingers.",page:'a_pg1',hint:true},open:{say:"I unfold it where it is.",page:'a_pg1',hint:true}}},
-  'a_gate.in':{at:[800,640,200,140],label:'Through the gate',when:s=>!!s.a_gateOpen,look:"The gate stands open. The path climbs to the yard.",go:'a_yard'},
+  'a_gate.in':{at:[800,700,200,110],label:'Through the gate',when:s=>!!s.a_gateOpen,look:"The gate stands open. The path climbs to the yard.",go:'a_yard'},
   'a_gate.road':{at:[110,820,90,60],label:'The road back',look:"The road back, and the cairns going down into the dark.",go:'a_road'},
   /* ---- the yard: a picture, not a list ---- */
-  'a_yard.ring':{at:[860,700,110,60],label:'The fire ring',look:s=>lit(s)?(fs(s)=='bank'?"A grey mound in the ring, warm when I hold out my hand.":"My fire. From across the yard it is the brightest thing for miles, and it is very small."):"A ring of stones. Cold.",go:'a_fire'},
+  'a_yard.ring':{at:[860,700,110,60],label:dyn(s=>lit(s)?'My fire':'The fire ring'),look:s=>lit(s)?(fs(s)=='bank'?"A grey mound in the ring, warm when I hold out my hand.":"My fire. From across the yard it is the brightest thing for miles, and it is very small."):"A ring of stones. Cold.",go:'a_fire'},
   'a_yard.door':{at:[400,505,50,60],label:'The house door',look:s=>s.stove?"The house door. Warm air leans out at me when I touch the latch, and the smell of iron and smoke.":"The house door, low and round-topped. Inside, the kitchen.",go:'a_kitchen',snd:['latch_1',{v:.08}]},
   'a_yard.window':{at:[217,500,90,80],label:'The house window',look:hT('yard','window'),go:'c_house',verbs:{listen:{say:"Nothing inside. A tick, maybe, as the walls give up the day's warmth."}}},
   'a_yard.barn':{at:[1225,470,90,90],label:'The barn',look:hT('yard','lantern'),go:'b_barn',verbs:{listen:{say:"A soft bleat, and the creak of a board taking weight."}},snd:['goat_1',{v:.05,lp:1400,w:.6}]},
@@ -691,7 +716,7 @@ BL.region({
    verbs:{take:{say:"I lift the leaf.",page:'a_pg5',hint:true},open:{say:"I lift the leaf.",page:'a_pg5',hint:true}}},
   'a_yard.gate':{at:[800,836,120,40],label:'The path back to the gate',look:"The path back down to the gate.",go:'a_gate'},
   /* ---- the fire circle ---- */
-  'a_fire.ring':{at:[800,770,130,60],label:'The ring of stones',draw:s=>D.stack(s)+(s.a_cone?D.cone(s):'')+(!lit(s)&&s.a_cold?D.ashheap:''),mat:'ash',world:s=>lit(s)&&fs(s)!='bank'?'a_coal':null,
+  'a_fire.ring':{at:[800,770,130,60],label:dyn(s=>lit(s)?'The fire':'The ring of stones'),draw:s=>D.stack(s)+(s.a_cone?D.cone(s):'')+(!lit(s)&&s.a_cold?D.ashheap:'')+catchArt(s),mat:'ash',world:s=>lit(s)&&fs(s)!='bank'?'a_coal':null,
    look:s=>{const f=fs(s);if(f=='flame')return ["It burns. Small sticks first, then bigger, none so close they choke it."];if(f=='heart')return [Q('hearth_fheart',0)[0]];if(f=='bank')return ["Grey ash in a low mound. Under it, the coals, asleep."];
      return (s.a_stack||[]).length?["What's in the ring, bottom to top: "+s.a_stack.map(k=>({a_fluff:'fluff',a_grass:'grass',a_tinder:'the nest',a_twigs:'twigs',a_wood:'split wood',a_green:'the green branch'}[k])).join(', ')+"."]:[hotT('fire','ash')]},
    nudge:s=>fs(s)=='heart'?["{note:will I keep it till morning?}"]:lit(s)?null:["{note:small things catch first}","{note:fire wants air as much as wood}"],
@@ -995,5 +1020,12 @@ BL.region({
   winter:[{id:'a_winter',label:'The fire banked overnight',done:s=>!!s.a_bankKept}]}
 });
 /* the white crow (story visitors.js) comes to the lit fire as she did in the story; after her first talk she teaches the drill */
-if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after:'vis_crow0'};if(Array.isArray(v.where)&&!v.where.includes('a_fire'))v.where.push('a_fire','a_ring')}
+if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after:'vis_crow0'};if(Array.isArray(v.where)&&!v.where.includes('a_fire'))v.where.push('a_fire','a_ring');
+ /* POLISH C10: in the blend she lands on the near-left stone, big enough to see on a phone, facing the fire, with a cool
+    rim of light so the white of her reads against the dusk; her own call when she lands */
+ const P=[640,700,2.6,0];v.at={...(v.at||{}),fire:P,a_fire0:P,a_ring:P,a_fire:P};
+ const fig0=v.figure;
+ v.figure=(s,o)=>`<defs><radialGradient id="acrw"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".42"/><stop offset=".55" stop-color="#b8c8f0" stop-opacity=".14"/><stop offset="1" stop-color="#b8c8f0" stop-opacity="0"/></radialGradient></defs>`
+  +(o&&o.pose=='fly'?'':`<ellipse cx="2" cy="-30" rx="46" ry="40" fill="url(#acrw)"/>`)+fig0(s,o);
+ const arr0=v.onArrive;v.onArrive=(s,n)=>{try{HS.sfx('arc_crow',{v:.14})}catch(e){}if(arr0)try{arr0(s,n)}catch(e){}}}
 })();

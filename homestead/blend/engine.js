@@ -176,9 +176,9 @@ function foley(r,ctx,kind){if(r&&(('sfx' in r)||r.act))return;try{
   else if(v=='take'||v=='give'||v=='use'||v=='make'||r.give){nm=FOLEY[mat]||'cloth_1'}
   else if(BEING.includes(v)||v=='listen'){HS.sfx('breath');return}
   else if(r.setDown){nm=THUD[mat]||'soft_1';o={v:.08,w:.3}}
-  if(!nm)return;const play=()=>{try{HS.sfx(nm,o)}catch(e){}};if(v=='use'&&!still()&&!BL.instant)setTimeout(play,460);else play()}catch(e){}}
+  else{nm='soft_1';o={v:.06,w:.3}}const play=()=>{try{HS.sfx(nm,o)}catch(e){}};if(v=='use'&&!still()&&!BL.instant)setTimeout(play,460);else play()}catch(e){}}
 function doAct(rule,ctx,kind){
-  S.acts++;closeFan();sitStop();STL.idle=0;
+  S.acts++;closeFan();sitStop();STL.idle=0;CO.flash=null;
   let r=pick(rule,ctx),lines,progress=false;
   if(r&&!roomFor(r)){lines=["My hands are full. I'd have to set something down."];r=null;
     if(!S.fullTold){S.fullTold=1;setTimeout(()=>coachSay('Tap something in your hands, then tap the ground to set it down.',document.querySelector('#dock [data-slot="R"]'),8000),BL.instant?0:900)}}
@@ -229,8 +229,9 @@ function petalsFor(t){
   const score=v=>{const r=pick(t.verbs[v],{thing:t,verb:v});return (r&&!S.vr[t.id+':'+v]?0:1)*100+(BEING.includes(v)&&points()>=3?0:10)+decl.indexOf(v)};
   const u=useFor(t);
   const h=held().concat(carried()).filter(i=>(t.accepts||[]).includes(i)&&i!==u);
-  const tail=u?['use']:h.length?['give']:[];
-  if(S.holdMiss>=3&&!taught('hold')&&(t.world&&PLACES[call(t.world,S)]||call(t.mat,S))&&!tail.length)tail.push('lean');
+  /* the hold lesson, after three plain taps: a word that does the same as holding (it outranks Use for that while) */
+  const leanNow=S.holdMiss>=3&&!taught('hold')&&!!(t.world&&PLACES[call(t.world,S)]||call(t.mat,S));
+  const tail=leanNow?['lean']:u?['use']:h.length?['give']:[];
   const head=goOf(t)||(t.verbs&&t.verbs.go&&pick(t.verbs.go,{thing:t,verb:'go'}))?['go']:[];
   const room=Math.max(0,3-head.length-tail.length);
   const keep=vs.slice().sort((a,b)=>score(a)-score(b)).slice(0,room);vs=vs.filter(v=>keep.includes(v));
@@ -319,6 +320,8 @@ function typeOut(e,done){
   let i=0,budget=0,last=performance.now(),hold=0,lastScr=0;
   const step=nw=>{
     if(TY.job!==job)return;
+    /* a long gap between frames (the page was hidden, the phone slept): the rest of the line is simply there */
+    if(nw-last>1500){typeFinish(true);return}
     if(nw<hold){last=nw;TY.raf=requestAnimationFrame(step);return}
     budget+=Math.min(.1,(nw-last)/1000)*cps;last=nw;
     let lastC=null;
@@ -567,8 +570,8 @@ function openFan(t,sx,sy){
   FAN.timer=setTimeout(closeFan,9000)}
 /* tap on a thing: notice it, and open the fan */
 function notice(t,sx,sy){
-  teach('tap');if(CO.step&&CO.step.t==t.id&&!S.seen[t.id])coachProgress();
-  if(CO.step&&CO.step.hold&&CO.step.t==t.id&&!taught('hold'))S.holdMiss=(S.holdMiss||0)+1;buzz(6);
+  teach('tap');CO.flash=null;if(CO.step&&CO.step.t==t.id&&!S.seen[t.id])coachProgress();
+  if(!taught('hold')){let cs=null;try{cs=stepNow()}catch(e){}if(cs&&cs.hold&&cs.t==t.id)S.holdMiss=(S.holdMiss||0)+1}buzz(6);
   const L=lookOf(t);S.seen[t.id]=(S.seen[t.id]||0)+1;
   if(t.mark!=null&&!S.marks.includes(t.mark))S.marks.push(t.mark);
   if(t.onLook){const r=pick(t.onLook,{thing:t});if(r)apply(r,{thing:t})}
@@ -794,7 +797,7 @@ function stillTick(dt=1){
 function sitUI(){const b=$('sitb');if(!b)return;b.setAttribute('aria-pressed',STL.sitting?'true':'false');b.lastChild.textContent=STL.sitting?'Sitting':'Sit';
   $('scene').classList.toggle('sitting',STL.sitting);let v=$('scene').querySelector('.sitv');if(!v){v=document.createElement('div');v.className='sitv';v.setAttribute('aria-hidden','true');$('scene').appendChild(v)}}
 function sitDown(){if(!S||PM.on)return false;S.nSat=(S.nSat||0)+1;if(P().sit===false&&!S.mwv){write(["Not here."],{kind:'notice'});return false}
-  teach('sit');STL.sitting=true;STL.idle=0;STL.next=ST_SIT_FIRST;const t=stl(),k=stillKey();t.p[k]=(t.p[k]||0)+ST_SIT;t.t+=ST_SIT;t.sits++;
+  teach('sit');STL.sitting=true;STL.sitT=now();STL.idle=0;STL.next=ST_SIT_FIRST;const t=stl(),k=stillKey();t.p[k]=(t.p[k]||0)+ST_SIT;t.t+=ST_SIT;t.sits++;
   S.ways.sit=(S.ways.sit||0)+1;
   const r=pick(P().onSit,{});
   if(r){const o=apply(r,{});write(o.lines.length?o.lines:[SITL[(t.sits-1)%SITL.length]],{kind:'notice'})}
@@ -1052,7 +1055,8 @@ function stepNow(){
   if(!S)return null;
   if(S.mwv)return{mw:1,key:'mw'};
   if(P().world){const r=THINGS[S.place+'.rise'];return r?{t:r.id,v:'go',rise:1,key:'rise'}:null}
-  if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return null}
+  /* a printed page: a region may ring a choice; otherwise, after a quiet spell, the first one glows */
+  if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return PM.c&&PM.c.length?{choice:0,soft:1}:null}
   const vs=visStep();if(vs)return vs;
   if(isNight()){const sl=sleepStep();if(sl)return sl}
   let low=null;
@@ -1083,14 +1087,15 @@ function cue(){
   if(k){k.flow=[st.t,st.v,st.item,st.turn,st.sit,st.mw,st.hold,st.vis].join('|');k.hint2=st.hint2||null;if(st.big)CO.bigT=now()}
   return k}
 function cue0(st){
-  if(PM.on){if(st.choice==null)return null;const b=$('choices').querySelectorAll('button')[st.choice];return b&&!$('choices').classList.contains('wait')?{el:b,text:null,teach:1,key:'pc'+PM.id+st.choice}:null}
+  if(PM.on){if(st.choice==null)return null;const b=$('choices').querySelectorAll('button')[st.choice];return b&&!$('choices').classList.contains('wait')?{el:b,text:null,teach:!st.soft,key:'pc'+PM.id+st.choice}:null}
   if(st.mw)return{scene:1,text:'Hold again to go deeper. Tap anywhere to come back up.',teach:!taught('rise'),key:'mw'};
   if(st.vis){const b=[...document.querySelectorAll('#journal .dgo')].pop();const v=HS.VISM[S.vis.id]||{};
     if(b&&b.isConnected)return{el:b,text:taught('vis')?st.hint||null:'Tap to stay a while.',teach:!taught('vis'),key:'vis'};
     const a=atOf(v,{art:placeArt(),k:S.place}),gl=v.glow||[0,-40,70];
     return{t:{at:[a.x+gl[0]*a.s,a.y+gl[1]*a.s,Math.max(60,gl[2]*a.s),Math.max(60,gl[2]*a.s)]},text:taught('vis')?null:'Something has come close. Tap it to stay a while.',teach:!taught('vis'),key:'visp'}}
   if(st.sit){const r=!!st.rest||!!st.sleep;return{el:$('sitb'),text:st.hint&&r?st.hint:'Tap Sit to stay a while. When you are still, things come close.',teach:st.sleep?!taught('sleep'):!r,key:st.sleep?'sleepsit':r?'rest':'sit',soft:st.soft}}
-  if(STL.sitting)return null;
+  /* sitting is its own quiet; after half a minute with nothing coming, the guide shows the next thing again */
+  if(STL.sitting&&now()-(STL.sitT||0)<30000)return null;
   const t=THINGS[st.t];
   if(st.item&&has(st.item)){const nm=shortName(st.item),sl=at(st.item),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
     if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn',dock:1};
@@ -1107,13 +1112,14 @@ function cue0(st){
     return{el:pb,text:null,teach:!!CO.teach,key:'p'+t.id+st.v}}}
   const nm=coachName(t.label);
   if(!taught('tap'))return{t,text:st.say||`Tap ${nm}.`,teach:1,key:'tap'+t.id};
+  if(st.hold&&FAN.t===t){const pb=$('petals').querySelector('.petal[data-v="lean"]');if(pb)return{el:pb,text:'Or tap Look closer.',teach:1,key:'leanP'+t.id}}
   if(st.hold){const m=S.holdMiss||0;return{t,text:m>=2?'Press and keep your finger down.':`Hold your finger on ${nm} to look closer.`,teach:!taught('hold'),key:'hold'+t.id+(m>=2?'p':''),press:m>=2}}
   if(st.rise)return{t,text:'Tap here to come back up.',teach:!taught('rise'),key:'rise'+t.id};
   if(st.sleep)return{t,text:st.say,teach:!taught('sleep'),key:'sleep'+t.id};
   if(st.v=='go'&&!taught('walk'))return{t,text:st.say||`The way on: tap ${nm}.`,teach:1,key:'walk'+t.id};
   if(st.v=='take'&&!taught('take'))return{t,text:st.say||`Tap ${nm}. You can pick it up.`,teach:1,key:'take'+t.id};
   return{t,text:st.hint||st.say||null,teach:0,key:'h'+t.id+(st.v||''),soft:st.soft}}
-function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach','shim','press');CO.tgt=null;CO.shown='';lowRing(false);chipsSoon()}
+function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach','shim','cpress');CO.tgt=null;CO.shown='';lowRing(false);chipsSoon()}
 function coachTick(){
   const c=$('coach');if(!c)return;
   /* a visitor arriving, the eye's tags, or a big moment (a fire catching): the guide waits */
@@ -1134,11 +1140,12 @@ function coachTick(){
   const key=k.key+'|'+stage+'|'+(text||'');
   CO.teach=!!k.teach;CO.tgt=k;CO.flow=k.flow;if(stage>=2)CO.flowT=now();CO.stage=stage;
   if(CO.shown!==key){CO.shown=key;
-    CO.bub.textContent=text||'';CO.bub.classList.toggle('none',!text);c.classList.toggle('teach',!!k.teach);c.classList.toggle('shim',stage==1);c.classList.toggle('press',!!k.press);
+    CO.bub.textContent=text||'';CO.bub.classList.toggle('none',!text);c.classList.toggle('teach',!!k.teach);c.classList.toggle('shim',stage==1);c.classList.toggle('cpress',!!k.press);
     c.classList.remove('on');void c.offsetWidth;c.classList.add('on');
     }
   /* the picture turns to a ringed thing once per step, but never against a player who is looking around */
-  if(k.t&&k.t.at&&CO.eased!==k.key&&now()-(PAN.userT||0)>4000){CO.eased=k.key;ringInView(k.t)}
+  if(k.t&&k.t.at&&(CO.eased!==k.key||now()-(CO.easedT||0)>6000)&&now()-(PAN.userT||0)>4000){const [x,,rx]=k.t.at,l=artX(x-rx)+PAN.x,r=artX(x+rx)+PAN.x;
+    if(CO.eased!==k.key||l<0||r>PAN.W0){CO.eased=k.key;CO.easedT=now();ringInView(k.t)}}
   coachPos();chipsSoon()}
 /* a ringed thing is kept wholly on screen: ease the picture until the ring is inside a 40 px margin */
 function ringInView(t){const [x,,rx]=t.at;const l=artX(x-rx)+PAN.x,r=artX(x+rx)+PAN.x;if(l<40||r>PAN.W0-40)centerOn(x,true)}
@@ -1147,7 +1154,8 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   if(k.el){if(!k.el.isConnected){CO.shown='';CO.key='';return}const b=k.el.getBoundingClientRect();const pad=k.round?0:16;r={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width+pad,h:b.height+pad}}
   else if(k.t){const [x,y,rx,ry]=k.t.at;const a=toScreen(x-rx,y-ry),b=toScreen(x+rx,y+ry);
     const w=Math.max(54,Math.min(230,b[0]-a[0]+18)),h=Math.max(54,Math.min(180,b[1]-a[1]+18));
-    r={x:sr.left+(a[0]+b[0])/2,y:sr.top+(a[1]+b[1])/2,w,h}}
+    /* a thing at the very edge of the art: ring the part of it that is on screen */
+    r={x:Math.max(sr.left+26,Math.min(sr.right-26,sr.left+(a[0]+b[0])/2)),y:sr.top+(a[1]+b[1])/2,w,h}}
   else if(k.scene){r={x:sr.left+sr.width/2,y:sr.top+sr.height*.5,w:0,h:0}}
   if(!r)return;
   const ring=CO.ring;ring.style.display=r.w?'':'none';ring.style.width=r.w+'px';ring.style.height=r.h+'px';ring.style.transform=`translate3d(${f(r.x-r.w/2)}px,${f(r.y-r.h/2)}px,0)`;
@@ -1176,7 +1184,7 @@ function lowRing(on){const a=$('app');if(a&&a.classList.contains('lowring')!==!!
 const XL={raf:0};
 function chipsSoon(){if(XL.raf)return;XL.raf=requestAnimationFrame(()=>{XL.raf=0;try{chips()}catch(e){console.warn('[blend] chips',e)}})}
 const exitDir=t=>{const [x,y]=t.at;return t.rise?'u':x<300?'l':x>1300?'r':y>800?'d':'u'};
-function exitName(t){const g=goOf(t);if(!g)return '';return g=='@rise'?plainOf(t.label||'Back up'):plainOf((PLACES[g]||{}).where||t.label||'')}
+function exitName(t){const g=goOf(t);if(!g)return '';if(t.rise)return plainOf(t.label||'Back up');return g=='@rise'?plainOf(t.label||'Back up'):plainOf((PLACES[g]||{}).where||t.label||'')}
 function zones(sr){const z=[];const add=el=>{if(!el)return;const b=el.getBoundingClientRect();if(b.width&&b.height)z.push({x:b.left-sr.left-4,y:b.top-sr.top-4,w:b.width+8,h:b.height+8})};
   const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));return z}
 const hitR=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;

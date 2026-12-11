@@ -74,9 +74,9 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .coach:not(.teach) .cbub::before{content:"";display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20l2-6L16 4l4 4L10 18z' fill='none' stroke='%23d8d0ec' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M4 20l2-6l4 4z' fill='%23d8d0ec'/%3E%3C/svg%3E")}
 .coach.shim .cring{border-color:rgba(255,217,140,.55);box-shadow:0 0 14px 1px rgba(255,200,110,.3)}
 .coach.shim .cring::after{animation-duration:2.6s}
-.coach.press .cring::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,150,.55),rgba(255,220,150,0));transform:scale(.2);animation:cpress 1.6s ease-in infinite}
+.coach.cpress .cring::before{content:"";position:absolute;inset:18%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,150,.55),rgba(255,220,150,0));transform:scale(.2);animation:cpress 1.6s ease-in infinite}
 @keyframes cpress{0%{transform:scale(.2);opacity:0}15%{opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
-@media(prefers-reduced-motion:reduce){.cring::after{animation:none;opacity:.5}.coach{transition:none}.coach.press .cring::before{animation:none;transform:none;opacity:.6}}
+@media(prefers-reduced-motion:reduce){.cring::after{animation:none;opacity:.5}.coach{transition:none}.coach.cpress .cring::before{animation:none;transform:none;opacity:.6}}
 /* the tag over a hand or pack slot */
 .stag{position:fixed;z-index:16;max-width:min(300px,calc(100vw - 24px));font:15px/1.3 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(22,16,30,.94);border:1px solid rgba(255,226,170,.35);border-radius:10px;padding:6px 10px;pointer-events:none;opacity:0;transition:opacity .3s}
 .stag.on{opacity:1}
@@ -240,7 +240,7 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 #journal .hx-note{margin-right:6px;max-width:40%;padding-right:2px}
 
 /* light: interiors a little brighter, and a soft warm key light low in the middle of everyday places (not small worlds, not night) */
-.scene[data-kind="room"] .pan,.scene[data-kind="barn"] .pan,.scene[data-kind="cellar"] .pan{filter:saturate(.66) brightness(1.13)}
+.scene[data-kind="room"] .pan,.scene[data-kind="barn"] .pan,.scene[data-kind="cellar"] .pan{filter:saturate(.66) brightness(1.16)}
 .scene[data-kind="room"] .pan.muted,.scene[data-kind="barn"] .pan.muted,.scene[data-kind="cellar"] .pan.muted{filter:saturate(.5) brightness(1.06)}
 .klight{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;background:radial-gradient(60% 45% at 50% 78%,rgba(255,206,150,.9),rgba(255,190,130,0) 70%);mix-blend-mode:soft-light}
 .scene[data-night="0"]:is([data-kind="out"],[data-kind="room"],[data-kind="barn"],[data-kind="cellar"]) .klight{opacity:.12}
@@ -254,3 +254,9 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .app.opening .pm{background:linear-gradient(180deg,rgba(21,18,29,0),var(--bg) 40px)}
 @media (pointer:coarse){.choices button b{display:none}}
 @media(prefers-reduced-motion:reduce){.ttl,.sheet,.xchip{transition:none}}
+/* the first page: the letters run big, as it says, and the card sits in the lower half without a void under it */
+.app.opening .pm{height:50svh}
+.app.opening .pm .text{font-size:30px;line-height:1.32}
+.app.opening .pm .pmpage{padding-top:10px}
+@media (min-aspect-ratio:1/1) and (min-width:1100px){.app.opening .pm{height:100svh}}
+.scene[data-night="0"]:is([data-kind="room"],[data-kind="barn"],[data-kind="cellar"]) .klight{opacity:.16}

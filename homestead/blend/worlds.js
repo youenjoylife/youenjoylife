@@ -81,6 +81,10 @@ const PALM={wood:[['#3e2c1e','#1f160e','#080503'],'#e0b478'],stone:[['#37363c','
  earth:[['#36261a','#1a120b','#060403'],'#d8b884'],metal:[['#40281c','#20140e','#080504'],'#d49a6c'],fibre:[['#3c382f','#1e1c17','#090806'],'#e6d8b8'],
  seed:[['#30331e','#181a0e','#060703'],'#d2d89c'],ash:[['#353437','#1b1a1c','#070708'],'#e0a07e'],alive:[['#22361f','#111b0f','#040804'],'#b2d49a'],glass:[['#22363a','#111b1d','#040809'],'#c2dede']};
 const f=A.f,M=A.mw||{},PH=A.PH||((c,L)=>`<g class="${c}">${L.join('')}</g>`),Dust=A.dust||(()=>''),Ink=M.ink||(()=>''),cap=A.cap||((n)=>n);
+/* matte grains: irregular facets, no gloss (stone crystals, rust scale) */
+function grains(seed,n,b,r0,r1,col,op=.5){const r=A.rng(seed);let o='';for(let i=0;i<n;i++){const x=b[0]+r()*(b[2]-b[0]),y=b[1]+r()*(b[3]-b[1]),R=r0+r()*(r1-r0),k=5+Math.floor(r()*3);let d='';
+  for(let j=0;j<k;j++){const a=j/k*6.283+r()*.5,rr=R*(.7+r()*.4);d+=(j?'L':'M')+f(x+Math.cos(a)*rr)+' '+f(y+Math.sin(a)*rr*.8)}
+  o+=`<path d="${d}Z" fill="${col}" fill-opacity="${f(op*(.25+r()*.35))}" stroke="${col}" stroke-opacity="${f(op*.8)}" stroke-width="1.4" stroke-linejoin="round"/>`}return o}
 function matArt(s,n){const mw=s.mwv||{mat:'stone',depth:1},m=PALM[mw.mat]?mw.mat:'stone',d=mw.depth,[bg,gl]=PALM[m],seed=(BL.MATS.indexOf(m)+1)*97+d*13;
   const r=A.rng(seed);let o=A.mdefs(bg,gl)+A.mbase([[800,470,440,.42],[480,330,240,.2],[1140,640,260,.18]]);
   const k=d>=2?1.6:1,B=[260,170,1340,840];
@@ -89,7 +93,7 @@ function matArt(s,n){const mw=s.mwv||{mat:'stone',depth:1},m=PALM[mw.mat]?mw.mat
     let v='<g fill="none" stroke="#c89a64" stroke-linecap="round" opacity=".22">';for(let i=0;i<6;i++){const x=360+i*176+(r()-.5)*40;v+=`<path d="M${f(x)} 900C${f(x-20)} 640 ${f(x+24)} 420 ${f(x-6)} 170" stroke-width="${f(10+r()*12)}"/>`}o+=v+'</g>';
     for(let i=0;i<6;i++)o+=Dust(360+i*176,250,40,560,f(3*k),{seed:seed+i,col:'#ffd8a0'});
     if(d>=2)o+=A.fractal(seed,800,880,150,-90,6,'#e8c088',2.2,.35);break}
-   case'stone':{o+=A.cells(seed,f(22*k),B,18,46,'#8a8494',{cls:'still',nuc:0});
+   case'stone':{o+=grains(seed,f(26*k),B,16,44,'#a8a2b0',.55);
     const L=[];for(let i=0;i<cap(f(40*k),64,32);i++)L.push(`<circle cx="${f(B[0]+r()*(B[2]-B[0]))}" cy="${f(B[1]+r()*(B[3]-B[1]))}" r="${f(1+r()*2.2)}" fill="${['#f0e4d8','#e8c8c0','#c8d0d8'][i%3]}"/>`);
     o+=PH('tw',L,4,seed,4,4)+A.fractal(seed+1,330,800,110,-60,6,'#a8c090',2,.4,40)+A.fractal(seed+2,1260,250,100,120,5,'#d4a070',2,.3,44);if(d>=2)o+=A.breathe(800,470,170,'#c9c4cc',3,.3);break}
    case'water':{let w='';for(let i=0;i<cap(f(9*k),14,8);i++){const x=B[0]+r()*(B[2]-B[0]),y=B[1]+r()*(B[3]-B[1]),a=f(r()*360),L=18+r()*16;
@@ -97,13 +101,13 @@ function matArt(s,n){const mw=s.mwv||{mat:'stone',depth:1},m=PALM[mw.mat]?mw.mat
     o+=A.rods(seed,f(10*k),B,'#9cc4a0',40,{})+w+A.bubs(seed+3,f(6*k),B,4,12,'#cfe6ec');if(d>=2)o+=A.breathe(800,470,200,'#a8d0dc',3,.3);break}
    case'earth':{for(let i=0;i<f(26*k);i++){const x=B[0]+r()*(B[2]-B[0]),y=B[1]+r()*(B[3]-B[1]),R=10+r()*26;o+=`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(R*1.2)}" ry="${f(R)}" fill="#5a3e28" opacity="${f(.4+r()*.3)}"/>`}
     o+=A.hyph(seed,f(8*k),[200,200,1400,800],'#efe2c4',2,1)+(M.milk?M.milk(seed,{n:f(6*k),box:B,col:'#d8b884',op:.7}):'');if(d>=2)o+=A.fractal(seed,800,160,160,90,6,'#d8b884',2,.35);break}
-   case'metal':{o+=A.cells(seed,f(26*k),B,10,30,'#a85e34',{cls:'still',nuc:0});
-    const L=[];for(let row=0;row<4;row++)for(let i=0;i<7;i++){const x=480+i*96+row*24,y=300+row*90;L.push(`<path d="M${x} ${y-12}l10 12l-10 12l-10 -12z" fill="#e0b090" opacity=".5"/>`)}
+   case'metal':{o+=grains(seed,f(30*k),B,10,30,'#b8683a',.6);
+    const L=[];for(let row=0;row<4;row++)for(let i=0;i<7;i++){const x=f(470+i*96+row*24+(r()-.5)*40),y=f(290+row*96+(r()-.5)*40);L.push(`<path d="M${x} ${y-12}l10 12l-10 12l-10 -12z" fill="#e0b090" opacity=".5"/>`)}
     o+=PH('tw',L,4,seed,5,5)+Ink(seed,{n:f(14*k),box:B,col:'#c07040'});if(d>=2)o+=A.kaleido(`<path d="M800 300l30 60l-30 60l-30 -60z" fill="#d49a6c" opacity=".28"/>`,8);break}
    case'fibre':{const L=[];for(let i=0;i<10;i++){const y=f(200+i*62+r()*30);L.push(`<path d="M-20 ${y}C400 ${f(y-60+r()*120)} 1200 ${f(y-60+r()*120)} 1620 ${y}" stroke="#e6d8b8" stroke-width="${f(3+r()*5)}" opacity="${f(.22+r()*.3)}" fill="none"/>`)}
     o+=PH('sway',L,3,seed,8,8)+A.bubs(seed,f(8*k),B,3,9,'#fff0d4','still');break}
    case'seed':o+=A.phyllo(800,470,d>=2?300:220,d>=2?180:120,['#d2d89c','#d8c088','#a8c090'],.32)+(M.seed?M.seed(seed,{x:760,y:600,s:d>=2?1.5:1.1,col:'#dfe4b0'}):'');break;
-   case'ash':o+=Ink(seed,{n:f(22*k),box:[200,150,1400,760],col:'#c8c4c4'})+`<g class="bkember" style="animation-duration:${d>=2?6:5}s">${A.glowAt(800,600,f(90*k),.75)}<circle cx="800" cy="600" r="${f(7*k)}" fill="#ffc890"/></g>`+A.sparks(seed,800,600,200,f(4*k),'#f0b080');break;
+   case'ash':o+=grains(seed,f(18*k),B,6,18,'#b8b4b8',.45)+Ink(seed,{n:f(26*k),box:[200,150,1400,760],col:'#e0dcd8'})+`<g class="bkember" style="animation-duration:${d>=2?6:5}s">${A.glowAt(800,600,f(150*k),.85)}<circle cx="800" cy="600" r="${f(14*k)}" fill="#ff9a5a" opacity=".55"/><circle cx="800" cy="600" r="${f(6*k)}" fill="#ffd8a8"/></g>`+A.sparks(seed,800,600,200,f(4*k),'#f0b080');break;
    case'alive':o+=(M.apple?M.apple(seed,{box:B,col:'#9cc488',size:d>=2?90:64}):'')+(()=>{let g='';for(let i=0;i<cap(f(6*k),10,6);i++){const x=360+r()*880,y=260+r()*500;g+=`<g transform="translate(${f(x)} ${f(y)})"><g class="bkspin" style="animation-duration:${f(20+r()*20)}s">${[0,1,2,3].map(j=>`<circle cx="${f(Math.cos(j*1.57)*16)}" cy="${f(Math.sin(j*1.57)*16)}" r="4" fill="#8ac070" opacity=".6"/>`).join('')}</g></g>`}return g})();break;
    case'glass':o+=(M.egg?M.egg(seed,{x:800,y:480,r:d>=2?230:170,col:'#c2dede'}):'')+`<g class="bkrow" style="animation-duration:14s"><path d="M380 260L560 220L1240 700L1060 740Z" fill="#e8f4f4" opacity=".05"/></g>`+A.bubs(seed,f(5*k),B,4,10,'#e8f4f4','still');if(d>=2)o+=A.breathe(800,480,260,'#c2dede',3,.3);break;
   }

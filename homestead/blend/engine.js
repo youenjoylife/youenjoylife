@@ -910,7 +910,7 @@ function go(pid,o={}){
   save()}
 BL.go=go;
 function enterWorld(wid,from){const w=PLACES[wid];if(!w){console.warn('no world',wid);return}
-  S.zo=from?[from[0],from[1]]:[800,450];S.lens=S.lens||[];S.lens.push(S.place);go(wid,{from:S.place,zo:S.zo,free:true})}
+  CO.worldT=now();S.zo=from?[from[0],from[1]]:[800,450];S.lens=S.lens||[];S.lens.push(S.place);go(wid,{from:S.place,zo:S.zo,free:true})}
 function rise(){teach('rise');
   if(S.mwv){S.mwv.depth--;if(S.mwv.depth<=0){S.mwv=null;paint();sound(true);write([pick(RISEL,{})||"Back."],{kind:'notice'});return}paint();sound(true);return}
   const back=(S.lens||[]).pop()||(P().rise&&P().rise[1])||S.from;if(back&&PLACES[back]){go(back,{free:true});write([RISEB[(S.mw+S.acts)%RISEB.length]],{kind:'notice'})}}
@@ -1142,12 +1142,14 @@ function cue0(st){
   if(!taught('tap'))return{t,text:st.say||`Tap ${nm}.`,teach:1,key:'tap'+t.id};
   if(st.hold&&FAN.t===t){const pb=$('petals').querySelector('.petal[data-v="lean"]');if(pb)return{el:pb,text:'Or tap Look closer.',teach:1,key:'leanP'+t.id}}
   if(st.hold){const m=S.holdMiss||0;return{t,text:m>=2?'Press and keep your finger down.':`Hold your finger on ${nm} to look closer.`,teach:!taught('hold'),key:'hold'+t.id+(m>=2?'p':''),press:m>=2}}
+  /* a small world is for looking first: the way back up is shown only after a few quiet seconds inside */
+  if(st.rise&&now()-(CO.worldT||0)<7000)return null;
   if(st.rise)return{t,text:'Tap here to come back up.',teach:!taught('rise'),key:'rise'+t.id};
   if(st.sleep)return{t,text:st.say,teach:!taught('sleep'),key:'sleep'+t.id};
   if(st.v=='go'&&!taught('walk'))return{t,text:st.say||`The way on: tap ${nm}.`,teach:1,key:'walk'+t.id};
   if(st.v=='take'&&!taught('take'))return{t,text:st.say||`Tap ${nm}. You can pick it up.`,teach:1,key:'take'+t.id};
   return{t,text:st.hint||st.say||null,teach:0,key:'h'+t.id+(st.v||''),soft:st.soft}}
-function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach','shim','cpress');CO.tgt=null;CO.shown='';lowRing(false);chipsSoon()}
+function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach','shim','cpress');CO.tgt=null;CO.shown='';lowRing(false);document.querySelectorAll('#xl .xchip.under').forEach(x=>x.classList.remove('under'));chipsSoon()}
 function coachTick(){
   const c=$('coach');if(!c)return;
   /* a visitor arriving, the eye's tags, or a big moment (a fire catching): the guide waits */
@@ -1203,7 +1205,11 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   if(by+bh>innerHeight-8)by=innerHeight-8-bh;
   /* the hand's printed tag, when it shows, sits just above the words */
   const g=$('stag');if(g&&g.classList.contains('on')&&k.dock){const gt=by-g.offsetHeight-8;g.style.top=Math.max(8,gt)+'px'}
-  bub.style.transform=`translate3d(${f(bx)}px,${f(by)}px,0)`}
+  bub.style.transform=`translate3d(${f(bx)}px,${f(by)}px,0)`;
+  /* an exit name under the words steps back, so the two never print over each other */
+  document.querySelectorAll('#xl .xchip').forEach(x=>{const q=x.getBoundingClientRect();x.classList.toggle('under',q.right>bx&&q.left<bx+ww&&q.bottom>by&&q.top<by+bh)});
+  /* the words can change height after this frame (new text): place once more when it settles */
+  if(!CO.posAgain){CO.posAgain=1;requestAnimationFrame(()=>{CO.posAgain=0;if(bub.offsetHeight!==bh)coachPos()})}}
 function lowRing(on){const a=$('app');if(a&&a.classList.contains('lowring')!==!!on)a.classList.toggle('lowring',!!on)}
 
 /* ================= exits: names printed on the screen, never cut off =================

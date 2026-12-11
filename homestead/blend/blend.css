@@ -48,6 +48,7 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .xchip{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 600 15px/1.15 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.62);border:1px solid rgba(255,226,170,.32);border-radius:14px;padding:4px 10px 5px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;transition:opacity .4s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
 .xchip.seen{opacity:.82}
 .xchip.hid{opacity:0;pointer-events:none!important}
+.xchip.under{opacity:.16}
 .xchip.edge{pointer-events:auto;cursor:pointer;min-height:44px;border-radius:22px;background:rgba(18,13,26,.8);border-color:rgba(255,226,170,.5);padding:0 12px}
 .xchip.edge:active{background:rgba(60,46,70,.92)}
 .app.paging .xl,.scene.sitting .xl .xchip:not(.edge){opacity:.35}

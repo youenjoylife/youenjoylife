@@ -1207,7 +1207,7 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   const g=$('stag');if(g&&g.classList.contains('on')&&k.dock){const gt=by-g.offsetHeight-8;g.style.top=Math.max(8,gt)+'px'}
   bub.style.transform=`translate3d(${f(bx)}px,${f(by)}px,0)`;
   /* an exit name under the words steps back, so the two never print over each other */
-  document.querySelectorAll('#xl .xchip').forEach(x=>{const q=x.getBoundingClientRect();x.classList.toggle('under',q.right>bx&&q.left<bx+ww&&q.bottom>by&&q.top<by+bh)});
+  document.querySelectorAll('#xl .xchip').forEach(x=>{const q=x.getBoundingClientRect();const rl=r.x-r.w/2,rt=r.y-r.h/2;x.classList.toggle('under',(q.right>bx&&q.left<bx+ww&&q.bottom>by&&q.top<by+bh)||(!!r.w&&!x.classList.contains('edge')&&q.right>rl+8&&q.left<rl+r.w-8&&q.bottom>rt+8&&q.top<rt+r.h-8))});
   /* the words can change height after this frame (new text): place once more when it settles */
   if(!CO.posAgain){CO.posAgain=1;requestAnimationFrame(()=>{CO.posAgain=0;if(bub.offsetHeight!==bh)coachPos()})}}
 function lowRing(on){const a=$('app');if(a&&a.classList.contains('lowring')!==!!on)a.classList.toggle('lowring',!!on)}

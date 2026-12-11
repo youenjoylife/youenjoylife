@@ -414,6 +414,7 @@ BL.region({
 
   /* ================= the ditch and the headgate ================= */
   'c_ditch.wheel':{at:[800,480,70,70],label:'The wheel on the headgate',mat:'metal',glyph:'ring',
+   draw:s=>{const g=gate(s);return `<g opacity=".8"><path d="M772 452a40 40 0 0 1 56 0" stroke="#e8f0f4" stroke-width="3" fill="none" opacity=".45"/>${g>=1?[0,1,2].map(i=>`<ellipse cx="${822+i*6}" cy="${528+i*22}" rx="2.4" ry="4" fill="#cfe6f4" class="pulse" style="animation-delay:-${i*.7}s"/>`).join(''):''}<path d="M760 ${560-g*8}H840" stroke="#cfe6f4" stroke-width="3" opacity="${.25+g*.08}"/></g>`},
    look:s=>gate(s)==1&&!s.c_gateTouched?["The wheel is worn bright where hands turned it. Under it, the board stands a hand's width off the sill.","Someone set it just so."]:["The wheel. The board stands "+["down on the sill","a hand's width up","two hands up","three hands up, high","as high as it goes"][gate(s)]+"."],
    onLook:{if:s=>!s.c_gateTouched,set:'c_gateTouched'},
    nudge:s=>!s.c_ditchSet?["{note:watch where it goes before you change it}","{note:the water knows the way down}"]:null,

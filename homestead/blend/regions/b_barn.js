@@ -272,12 +272,19 @@ function guide(s,o){
  return null}
 
 /* ================= the region ================= */
+/* the milk world (T2-21): butterfat drifting, matte, slow, a few at a time; still under reduced motion */
+const MILK_LIVE0=HS.LIVE.mmilk;
+const MILK_DRIFT=()=>{let o='';const dur=(d,off)=>`--d:${d}s;animation-delay:-${(((Date.now()/1000)+off)%d).toFixed(2)}s`;
+ for(let i=0;i<8;i++){const x=180+rn(i+200)*1240,y=170+rn(i+210)*300,r=5+rn(i+220)*11,d=18+rn(i+230)*12;
+  o+=`<circle class="bmf" style="${dur(d,i*4.1)};--dx:${(rn(i+240)*120-30).toFixed(0)}px" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#f1e7d2" opacity="0"/>`}
+ return `<style>@media (prefers-reduced-motion:no-preference){.bmf{animation:bmF var(--d) ease-in-out infinite}}@media (prefers-reduced-motion:reduce){.bmf{opacity:.35}}
+@keyframes bmF{0%{transform:translate(0,0) scale(.9);opacity:0}20%{opacity:.42}75%{opacity:.36}100%{transform:translate(var(--dx),-90px) scale(1.05);opacity:0}}.bmf{transform-box:fill-box;transform-origin:50% 50%}</style><g aria-hidden="true">${o}</g>`};
 BL.region({
  id:'b',
  guide,
  public:['butch','bow','stag'],
  art:ART,
- live:{b_barn:HS.LIVE.barn,b_range:HS.LIVE.range,b_northA:(s,n)=>HS.LIVE.arc_north?HS.LIVE.arc_north(s,n):'',b_loftA:(s,n)=>HS.LIVE.animals_loft?HS.LIVE.animals_loft(s,n):'',
+ live:{b_barn:HS.LIVE.barn,mmilk:(s,n)=>(MILK_LIVE0?MILK_LIVE0(s,n):'')+MILK_DRIFT(),b_range:HS.LIVE.range,b_northA:(s,n)=>HS.LIVE.arc_north?HS.LIVE.arc_north(s,n):'',b_loftA:(s,n)=>HS.LIVE.animals_loft?HS.LIVE.animals_loft(s,n):'',
   b_trailA:(s,n)=>HS.LIVE.animals_trail?HS.LIVE.animals_trail(s,n):'',b_hideA:(s,n)=>HS.LIVE.animals_hide?HS.LIVE.animals_hide(s,n):'',b_coopA:(s,n)=>HS.LIVE.animals_coop?HS.LIVE.animals_coop(s,n):''},
  outdoor:['b_range','b_northA','b_trailA','b_hideA'],
  places:{

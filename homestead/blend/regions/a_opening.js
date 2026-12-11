@@ -154,8 +154,29 @@ const OVEN_STONES=(()=>{let o='',x=672;let i=0;const F=['#8a8490','#76707e','#9a
   o+=`<ellipse cx="${x+rx}" cy="${y}" rx="${rx}" ry="${ry}" fill="${F[i%5]}"/><path d="M${x+6} ${y-ry+5}Q${x+rx} ${y-ry-3} ${x+2*rx-6} ${y-ry+5}" stroke="#c8c0d0" stroke-width="2" fill="none" opacity=".45"/>`;
   x+=2*rx-6;i++}
  return o})();
+/* small worlds (T2-21): one quiet signature motion each, matte, no gloss. Few shapes, transforms and opacity only,
+   still under reduced motion; the delay is read off the clock so a repaint carries on where it was. */
+const WM_CSS=`<style>@media (prefers-reduced-motion:no-preference){.wm-set{animation:wmSet var(--d) linear infinite}.wm-glo{animation:wmGlo var(--d) ease-in-out infinite}.wm-crp{animation:wmCrp var(--d) cubic-bezier(.45,0,.55,1) infinite}}
+@keyframes wmSet{0%{transform:translate(0,0) rotate(0deg);opacity:0}12%{opacity:.75}80%{opacity:.6}100%{transform:translate(var(--dx),150px) rotate(40deg);opacity:0}}
+@keyframes wmGlo{0%,100%{opacity:.12}50%{opacity:.5}}
+@keyframes wmCrp{0%{transform:translate(0,0);opacity:0}10%{opacity:.85}85%{opacity:.85}100%{transform:translate(520px,6px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wm-set{opacity:.45}.wm-glo{opacity:.3}.wm-crp{opacity:.8}}
+.wm-set,.wm-glo,.wm-crp{transform-box:fill-box;transform-origin:50% 50%}</style>`;
+const wmD=(dur,off)=>`--d:${dur}s;animation-delay:-${(((Date.now()/1000)+off)%dur).toFixed(2)}s`;
+/* the starter: flour settling, a grain at a time, through the honey light */
+const WM_STARTER=()=>{let o='';for(let i=0;i<9;i++){const x=260+rn(i+40)*1080,y=140+rn(i+60)*260,d=16+rn(i+80)*10,w=6+rn(i+90)*8;
+  o+=`<rect class="wm-set" style="${wmD(d,i*3.7)};--dx:${(rn(i+70)*40-20).toFixed(0)}px" x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(1)}" height="3" rx="1.5" fill="#ecd9ae" opacity="0"/>`}
+ return WM_CSS+`<g aria-hidden="true">${o}</g>`};
+/* the coal: the ridges of light breathe, slower than a heartbeat */
+const WM_COAL=()=>WM_CSS+`<defs><radialGradient id="wmcl"><stop offset="0" stop-color="#ffb468" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a40" stop-opacity="0"/></radialGradient></defs>
+ <g aria-hidden="true"><ellipse class="wm-glo" style="${wmD(7,0)}" cx="700" cy="230" rx="240" ry="46" fill="url(#wmcl)" opacity=".12"/><ellipse class="wm-glo" style="${wmD(7,2.4)}" cx="930" cy="205" rx="200" ry="38" fill="url(#wmcl)" opacity=".12"/><ellipse class="wm-glo" style="${wmD(7,4.8)}" cx="800" cy="262" rx="300" ry="34" fill="url(#wmcl)" opacity=".12"/></g>`;
+/* the wood: one bead of water creeping out along the ring line, leaving */
+const WM_GRAIN=()=>WM_CSS+`<g aria-hidden="true"><g class="wm-crp" style="${wmD(20,0)}" opacity="0"><ellipse cx="540" cy="452" rx="11" ry="8" fill="#a9c2cf" opacity=".7"/><ellipse cx="536" cy="449" rx="4" ry="2.5" fill="#e6eef0" opacity=".5"/></g>
+ <g class="wm-crp" style="${wmD(20,10)}" opacity="0"><ellipse cx="560" cy="470" rx="7" ry="5" fill="#a9c2cf" opacity=".55"/></g></g>`;
 const catchHold=s=>!!s.a_litAt&&Date.now()-s.a_litAt<1400;
-const LIVE={a_woodA:(s,n)=>LIVE0.hearth_wood?LIVE0.hearth_wood(s,n):'',a_road:(s,n)=>LIVE0.road?LIVE0.road(s,n):'',a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
+/* the story's own live layers, held before this region's entries land on the same shared table */
+const LV0={st:LIVE0.mstarter,fl:LIVE0.hearth_mflame,gr:LIVE0.deep_mgrain};
+const LIVE={mstarter:(s,n)=>(LV0.st?LV0.st(s,n):'')+WM_STARTER(),hearth_mflame:(s,n)=>(LV0.fl?LV0.fl(s,n):'')+WM_COAL(),deep_mgrain:(s,n)=>(LV0.gr?LV0.gr(s,n):'')+WM_GRAIN(),a_woodA:(s,n)=>LIVE0.hearth_wood?LIVE0.hearth_wood(s,n):'',a_road:(s,n)=>LIVE0.road?LIVE0.road(s,n):'',a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
 
 /* the kitchen is lit from its window: a pale warm wash across the table and floor, a low warm key over the middle of
    the room, and, once the stove is going, an ember glow at the firebox door */

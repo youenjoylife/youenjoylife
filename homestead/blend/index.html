@@ -164,16 +164,15 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 .choices.wait::before,.choices.wait::after{opacity:0;animation:none}
 @media(prefers-reduced-motion:reduce){.choices::before,.choices::after{animation:none}}
 /* light that moves across the whole picture, slow as weather */
-.lsh{position:absolute;inset:-25%;pointer-events:none;z-index:1;background:radial-gradient(32% 40% at 30% 42%,rgba(255,196,130,.11),transparent 70%),radial-gradient(28% 36% at 72% 58%,rgba(160,120,255,.09),transparent 70%),radial-gradient(24% 30% at 52% 20%,rgba(110,240,210,.06),transparent 70%);animation:lsh 74s ease-in-out infinite alternate}
+.lsh{position:absolute;inset:-25%;pointer-events:none;z-index:1;background:radial-gradient(32% 40% at 30% 42%,rgba(255,196,130,.06),transparent 70%),radial-gradient(28% 36% at 72% 58%,rgba(160,120,255,.05),transparent 70%);animation:lsh 74s ease-in-out infinite alternate}
 @keyframes lsh{0%{transform:translate3d(-6%,2%,0) rotate(0)}50%{transform:translate3d(4%,-3%,0) rotate(4deg)}100%{transform:translate3d(7%,3%,0) rotate(-3deg)}}
-/* colour: deeper saturation everywhere; the dream knob (data-dream 0..3) lets hue breathe and glow rise */
-.scene{filter:saturate(1.16) contrast(1.04)}
-.scene[data-dream="1"]{animation:hue1 34s ease-in-out infinite alternate;will-change:filter}
-.scene[data-dream="2"]{animation:hue2 30s ease-in-out infinite alternate;will-change:filter}
-.scene[data-dream="3"]{animation:hue3 26s ease-in-out infinite alternate;will-change:filter}
-@keyframes hue1{from{filter:saturate(1.18) contrast(1.04) hue-rotate(-4deg)}to{filter:saturate(1.3) contrast(1.05) hue-rotate(6deg)}}
-@keyframes hue2{from{filter:saturate(1.25) contrast(1.05) hue-rotate(-12deg) brightness(1.02)}to{filter:saturate(1.45) contrast(1.06) hue-rotate(16deg) brightness(1.05)}}
-@keyframes hue3{0%{filter:saturate(1.35) contrast(1.06) hue-rotate(-24deg) brightness(1.03)}50%{filter:saturate(1.6) contrast(1.07) hue-rotate(10deg) brightness(1.07)}100%{filter:saturate(1.45) contrast(1.06) hue-rotate(32deg) brightness(1.04)}}
+/* colour: the storybook's first palette, dusk violet and quiet sage, muted and soft. Everyday places do not shift hue.
+   Only small worlds (data-dream 2..3, set by the engine) let the hue breathe a little */
+.pan{filter:saturate(.66) brightness(.94)}
+.scene[data-dream="2"] .pan{animation:hue2 30s ease-in-out infinite alternate}
+.scene[data-dream="3"] .pan{animation:hue3 26s ease-in-out infinite alternate}
+@keyframes hue2{from{filter:saturate(.8) brightness(.96) hue-rotate(-6deg)}to{filter:saturate(.9) brightness(.98) hue-rotate(8deg)}}
+@keyframes hue3{0%{filter:saturate(.85) brightness(.97) hue-rotate(-12deg)}50%{filter:saturate(.98) brightness(1) hue-rotate(4deg)}100%{filter:saturate(.9) brightness(.98) hue-rotate(14deg)}}
 .dbl{transform-box:fill-box;transform-origin:50% 50%;animation:dbl 11s ease-in-out infinite alternate}
 @keyframes dbl{from{transform:scale(.9);opacity:.6}to{transform:scale(1.1);opacity:1}}
 .dbio{animation:dbio 12s ease-in-out infinite;opacity:0}
@@ -190,7 +189,7 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
 @keyframes dring{0%{transform:scale(.35);opacity:0}20%{opacity:.8}100%{transform:scale(1.35);opacity:0}}
 .dfr{animation:dfr 8s ease-in-out infinite alternate}
 @keyframes dfr{from{opacity:.45}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.lsh,.scene[data-dream],.dbl,.dbio,.daur,.dflow,.dspin,.dspinr,.dbrm,.dring,.dfr{animation:none}.dbio{opacity:.7}.dring{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.lsh,.scene[data-dream] .pan,.dbl,.dbio,.daur,.dflow,.dspin,.dspinr,.dbrm,.dring,.dfr{animation:none}.dbio{opacity:.7}.dring{opacity:.25}}
 .choices{transition:opacity .2s ease}
 .choices.wait{opacity:0;pointer-events:none}
 .choices.cin button{animation:cin .7s ease both}
@@ -371,6 +370,7 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
     <div class="glints" id="glints" aria-hidden="true"></div>
     <div class="petals" id="petals"></div>
     <div class="where" id="where" role="button" tabindex="0"></div>
+    <div class="tools"><button class="tbtn" id="eyeb" type="button" aria-label="Show what I can touch" title="Show what I can touch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12C5 6.5 8.5 4.5 12 4.5S19 6.5 22 12C19 17.5 15.5 19.5 12 19.5S5 17.5 2 12Z"/><circle cx="12" cy="12" r="3.4"/></svg></button><button class="tbtn" id="helpb" type="button" aria-label="How to play" title="How to play">?</button></div>
   </div>
   <div class="sheet" id="sheet">
     <button class="grab" id="grab" type="button" aria-label="Open the journal"><i></i></button>
@@ -380,11 +380,12 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
     <button class="hand" data-slot="L" type="button" aria-label="Left hand"></button>
     <div class="pack" id="pack"><button class="slot" data-slot="P0" type="button"></button><button class="slot" data-slot="P1" type="button"></button><button class="slot" data-slot="P2" type="button"></button><button class="slot" data-slot="P3" type="button"></button></div>
     <button class="hand" data-slot="R" type="button" aria-label="Right hand"></button>
-    <button class="sit" id="sitb" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>sit</span></button>
+    <button class="sit" id="sitb" type="button" aria-pressed="false" aria-label="Sit a while"><i aria-hidden="true"></i><span>Sit</span></button>
   </div>
   <div class="pm" id="pm" aria-live="polite"><div class="page pmpage"><div id="pmtext" class="text"></div></div><div id="choices" class="choices"></div></div>
   <div class="pd" id="pd" role="button" tabindex="0"></div>
   <div class="book" id="book" aria-label="The journal"></div>
+  <div class="helpc" id="helpc"></div>
 </div>
 <script>
 /* Load order: the kit, the ten story files (harvested read-only for their art, sound and words), the engine, the

@@ -97,8 +97,9 @@ const ART0=HS.ART,LIVE0=HS.LIVE;
 const ringN=(s,n)=>({...n,coal:fs(s)=='heart',bank:fs(s)=='bank'});
 const potAway=s=>!!(s.items.a_ember||s.items.a_pot);
 const ART={
- /* the dark: the story's black, and once you have waited, a ring of light that breathes once where the door is */
- a_black:(s,n)=>ART0.black(s,{k:s.a_doorOpen?'door':s.a_waited?'wait':''})+(s.a_waited&&!s.a_doorOpen?`${A.LDEF}<g opacity=".28">${A.glow(800,500,70,90,.8,'pulse')}</g>`:''),
+ /* the dark: a room with the power gone. Not black: moonlight leaks round the edges of a door and under it, lays a
+    pale wedge on the floorboards, finds the edges of my hands and a window full of stars. Something to touch at once */
+ a_black:(s,n)=>darkRoom(s),
  /* the gate: the story's gate while it is shut; open, the five bars swing in against the far post */
  a_gate:(s,n)=>{if(!s.a_gateOpen)return ART0.gate(s,n);const p=A.PAL.dusk;
   return A.defs(p,A.cob)+A.skyL(p,700,560)+A.stars(40,3,300,.7)+A.ridge(21,470,120,p.far)+A.mist(500,.12,5)+A.ridge(22,560,40,p.mid)+A.trees(8,1080,1500,560,5,'#221f2a',.8)+A.house(560,430,.52,false,false)+A.barn(900,402,.48,false)+A.land(p,600)+A.grass(6,590,900,800,p.grass,8,36,1.3)
@@ -113,6 +114,29 @@ const ART={
  a_oven:(s,n)=>ART0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})
 };
 const LIVE={a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
+
+function darkRoom(s){const op=!!s.a_doorOpen;
+ const st=[[1120,180],[1170,232],[1236,198],[1262,268],[1148,300],[1214,330],[1290,214],[1104,250]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1.6:2.4}" fill="#e8ecff" class="tw" style="animation-delay:${i*.7}s" opacity=".8"/>`).join('');
+ const boards=[0,1,2,3,4,5,6].map(i=>`<path d="M${800-(i-3)*40} 742L${800+(i-3)*260} 900" stroke="#0c0a14" stroke-width="3" opacity=".5"/>`).join('');
+ const edge=(d,w,o)=>`<path d="${d}" fill="none" stroke="#dfe6ff" stroke-width="${w}" opacity="${o}" stroke-linecap="round"/>`;
+ const gapD='M708 742V296H892V742';
+ return `<defs><linearGradient id="adkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16142a"/><stop offset=".8" stop-color="#1e1a30"/><stop offset="1" stop-color="#1a1626"/></linearGradient>
+  <radialGradient id="adkh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#c8d4ff" stop-opacity=".34"/><stop offset=".55" stop-color="#8a96d8" stop-opacity=".12"/><stop offset="1" stop-color="#8a96d8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="adks" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe6ff" stop-opacity=".5"/><stop offset="1" stop-color="#dfe6ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="adkn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2050"/><stop offset=".7" stop-color="#3a4078"/><stop offset="1" stop-color="#6a6890"/></linearGradient></defs>
+ <rect width="1600" height="900" fill="url(#adkw)"/>
+ <path d="M0 742H1600V900H0Z" fill="#14111d"/>${boards}<path d="M0 742H1600" stroke="#2a2540" stroke-width="3"/>
+ <g><rect x="1080" y="150" width="240" height="210" rx="6" fill="#0e1024"/>${st}<path d="M1200 150V360M1080 255H1320" stroke="#1d1a2c" stroke-width="10"/><rect x="1080" y="150" width="240" height="210" rx="6" fill="none" stroke="#2a2540" stroke-width="12"/><path d="M1070 368H1330" stroke="#2e2944" stroke-width="10" stroke-linecap="round"/></g>
+ <path d="M150 520H420V560H150Z" fill="#1c1828"/><path d="M175 560V742M395 560V742" stroke="#1c1828" stroke-width="14"/><path d="M220 520V470H300V520" fill="#1a1626"/>
+ <ellipse cx="800" cy="520" rx="320" ry="330" fill="url(#adkh)" class="pulse"/>
+ <rect x="690" y="282" width="220" height="472" fill="#0c0a14"/>
+ ${op?`<path d="M708 296H892V742H708Z" fill="url(#adkn)"/><circle cx="760" cy="380" r="2" fill="#fff"/><circle cx="836" cy="340" r="1.6" fill="#fff"/><circle cx="852" cy="430" r="2.2" fill="#fff"/><path d="M708 640Q800 610 892 630V742H708Z" fill="#232238"/><path d="M708 296L640 270V770L708 742Z" fill="#17142a"/>`
+  :`<rect x="712" y="300" width="176" height="438" fill="#15131f"/><rect x="734" y="326" width="132" height="170" rx="4" fill="none" stroke="#221e32" stroke-width="6"/><rect x="734" y="530" width="132" height="180" rx="4" fill="none" stroke="#221e32" stroke-width="6"/>
+  ${edge(gapD,26,.07)}${edge(gapD,10,.22)}${edge(gapD,3,.85)}
+  <circle cx="866" cy="524" r="9" fill="#2a2638"/><circle cx="863" cy="521" r="3.2" fill="#c8d0f0" opacity=".8"/>`}
+ <path d="M708 744H892L1060 900H540Z" fill="url(#adks)" opacity="${op?.9:.55}"/>
+ <g transform="translate(470 790)"><path d="M-150 110C-150 40 -120 0 -90 -10C-86 -60 -60 -66 -56 -20C-50 -80 -24 -82 -22 -18C-14 -70 10 -68 12 -14C20 -50 40 -46 40 0C60 -10 80 0 70 30C50 70 20 110 0 110Z" fill="#24202f"/><path d="M-90 -10C-86 -60 -60 -66 -56 -20M-56 -20C-50 -80 -24 -82 -22 -18M-22 -18C-14 -70 10 -68 12 -14M12 -14C20 -50 40 -46 40 0" fill="none" stroke="#8a90b8" stroke-width="2.5" opacity=".45"/></g>
+ <g transform="translate(1130 800) scale(-1 1)"><path d="M-150 110C-150 40 -120 0 -90 -10C-86 -60 -60 -66 -56 -20C-50 -80 -24 -82 -22 -18C-14 -70 10 -68 12 -14C20 -50 40 -46 40 0C60 -10 80 0 70 30C50 70 20 110 0 110Z" fill="#221e2c"/><path d="M-90 -10C-86 -60 -60 -66 -56 -20M-56 -20C-50 -80 -24 -82 -22 -18" fill="none" stroke="#8a90b8" stroke-width="2.5" opacity=".3"/></g>`}
 
 /* ---------------- draws: the state of things, painted over the place ---------------- */
 const D={
@@ -352,10 +376,50 @@ function answers(s){const L=[];
  return L}
 const hillOn=s=>late(s)&&!s.lamp&&!!s.a_lampSeen;
 
+/* ---------------- the guide: the next thing a new player could touch, through the first fire ----------------
+   The engine rings it and prints a few words; first-time lessons at once, the rest only after a quiet spell. */
+const A_OPEN=['a_dark','a_road','a_gate','a_yard','a_fire'];
+function guide(s,o){
+ if(o&&o.page)return o.page=='a_start'||o.page=='a_beam'||o.page=='a_gatewait'?{choice:0}:null;
+ if(s.lit||s.chap!='ch1')return null;
+ const H=BL.has,L=s.a_stack||[];
+ if(!A_OPEN.includes(s.place))return {to:'a_fire',hint:'Back to the fire circle.'};
+ switch(s.place){
+  case 'a_dark':return {t:'a_dark.door',v:'open',say:'Tap the glowing door.',hint:'The door, where the light comes in.'};
+  case 'a_road':
+   if(!s.a_stoneTaken)return {t:'a_road.stone',v:'take',say:'A stone has fallen off the cairn. Tap it.',hint:'A loose stone by the cairn.'};
+   if(!s.a_cairnFixed&&H('a_stone')){if((s.a_rock||0)>=1&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:'It rocks. A stone has two sides.'};
+     return {t:'a_road.cairn',item:'a_stone',hint:'The stone goes back on the cairn.'}}
+   return {t:'a_road.on',v:'go',say:'The cairns lead on. Tap the light at the end of them.',hint:'Follow the cairns to the light.'};
+  case 'a_gate':
+   if(s.a_gateOpen)return {t:'a_gate.in',v:'go',hint:'The gate is open. Go in.'};
+   if(!s.seen['a_gate.note'])return {t:'a_gate.note',say:'A note is nailed to the post. Tap it to read.',hint:'Read the note on the post.'};
+   if(!H('a_key')&&!s.a_silt){if(!H('a_bucket'))return {t:'a_gate.bucket',v:'take',hint:'The bucket once caught the rain.'};
+     return {t:'a_gate.post',item:'a_bucket',hint:'Heavy, for empty. Knock it on the post.'}}
+   if(!s.a_lockDown)return {t:'a_gate.lock',v:'take',hint:'The keyhole faces the sky. Rain went in there too.'};
+   if(!s.a_lockClear)return {t:'a_gate.lock',v:'take',hint:'Mud in the keyhole. Knock it out.'};
+   if(H('a_key'))return {t:'a_gate.lock',item:'a_key',hint:'Now the key.'};
+   return null;
+  case 'a_yard':return {t:'a_yard.ring',v:'go',say:'Tap the ring of stones. A fire would help.',hint:'The ring of stones. A fire would help.'};
+  case 'a_fire':{
+   const ti=L.findIndex(k=>TINDER.includes(k)),tw=L.indexOf('a_twigs'),wd=L.indexOf('a_wood');
+   if(s.a_choked||L.includes('a_green')||(L.length&&!TINDER.includes(L[0]))||(wd>=0&&tw<0))return {t:'a_fire.ring',v:'open',hint:'Too much, or the wrong way up. Pull it apart and start again.'};
+   const hand=list=>list.find(k=>H(k));
+   const use=(k,hint)=>({t:'a_fire.ring',item:k,hint});
+   if(ti<0){const k=hand(['a_tinder','a_fluff','a_grass','a_shav']);return k?use(k,'Soft things go in the ring first.'):{t:'a_fire.basket',v:'take',hint:'Something soft, to catch the first flame.'}}
+   if(tw<0){return H('a_twigs')?use('a_twigs','Then twigs, over the soft things.'):{t:'a_fire.twigs',v:'take',hint:'Twigs next, thin as matches.'}}
+   if(wd<0){return H('a_wood')?use('a_wood','Then the split wood, on top.'):{t:'a_fire.wood',v:'take',hint:'Bigger wood on top. Split wood under the plank.'}}
+   if(H('a_matches'))return use('a_matches','Everything is laid. Now a match.');
+   if(!s.a_matchesTaken)return {t:'a_fire.matches',v:'take',hint:'A box of matches lies by the ring.'};
+   return {t:'a_fire.board',v:'make',hint:'No matches left. The stalk and the board make fire too, slowly.'}}
+ }
+ return null}
+
 /* ---------------- the region ---------------- */
 BL.region({
  id:'a',
  start:{place:'a_dark',page:'a_start'},
+ guide,
  art:ART,
  live:LIVE,
  outdoor:['a_gate','a_ring','a_oven'],
@@ -378,10 +442,10 @@ BL.region({
  },
  places:{
   a_dark:{art:'a_black',where:'',view:800,kind:'out',sit:true,stillFirst:20,bed:s=>s.a_waited?'wait':'dark',
-   enter:(s,first)=>first?[q('start',1),q('start',2),q('start',3)]:null,
+   enter:(s,first)=>first?[q('start',1),"No hum, no screens. Only a thin line of moonlight round the edge of a door."]:null,
    ground:[{if:s=>(s.a_dk||0)%3==0,inc:'a_dk',say:"Nothing. Floor, maybe."},{if:s=>(s.a_dk||0)%3==1,inc:'a_dk',say:"My fingers find the edge of something, and lose it."},{inc:'a_dk',say:"The dark goes on in every direction I reach."}]},
   a_road:{art:'road',where:'The road',view:860,kind:'out',dot:[700,860],
-   enter:(s,first)=>first?[q('road',0),q('road',1),q('road',2),"{note:touch what you see}"]:null,
+   enter:(s,first)=>first?[q('road',0),q('road',1)]:null,
    onSit:[{if:s=>!s.a_lookedUp,set:'a_lookedUp',say:["I lie down in the road a moment.",q('look',0),q('look',1)]}],
    away:["The road is the same road. The light is not."]},
   a_gate:{art:'a_gate',bed:'gate',where:'The gate',view:820,kind:'out',dot:[640,780],
@@ -524,11 +588,11 @@ BL.region({
  ],
  things:{
   /* ---- the dark ---- */
-  'a_dark.door':{at:[800,520,90,140],label:'The door',ringed:s=>!!s.a_waited,
+  'a_dark.door':{at:[800,520,90,140],label:'The door',ringed:s=>!s.a_doorOpen,
    look:"My hand finds a cold handle.",
    verbs:{open:{say:[q('door',0),q('door',1)],set:'a_doorOpen',act:'door',go:'a_road'},listen:{say:"Wind, on the other side. Not a hallway sound."}}},
-  'a_dark.hands':{at:[470,760,150,100],label:'My hands',look:hT('black','hands'),look2:"Still there."},
-  'a_dark.quiet':{at:[1190,300,170,130],label:'The silence',look:hT('black','quiet')},
+  'a_dark.hands':{at:[470,760,150,100],label:'My hands',look:"I hold my hands up. In the light from the door I can just make out their edges. Warm. Mine. That is something to start from.",look2:"Still there."},
+  'a_dark.quiet':{at:[1200,255,120,105],label:'The window',look:["No streetlights. No windows lit across the way. Only stars, more than I knew were there.",...noE(hotT('black','quiet'))]},
   /* ---- the road ---- */
   'a_road.cairn':{at:[880,790,110,120],label:'The nearest cairn',mark:0,mat:'stone',snd:['step_stone_1',{v:.12,rate:.7}],
    look:s=>s.a_cairnFixed?["Five stones and one more, smallest on top.",{l:"There is no me,"}]:hotT('road','cairn'),look2:s=>s.a_cairnFixed?null:hotT('road','cairn',1),
@@ -548,13 +612,13 @@ BL.region({
   /* ---- the gate ---- */
   'a_gate.note':{at:[317,560,40,50],label:'The note on the post',draw:D.note,
    look:["A note nailed to the post, soft from weather:",{l:"If you're reading this, the lights went out for you too. The land will feed you if you feed it first. Start at the end. The beginning never was. The key is where the rain once went."}],
-   look2:[{l:"The key is where the rain once went."}]},
+   look2:[{l:"The key is where the rain once went."},"Where did the rain go, here? Into things that held it."]},
   'a_gate.leftpost':{at:[317,720,40,70],label:'The near gatepost',look:s=>s.a_loafLeft?"The near gatepost. Rubbed pale at hand height. The cloth with the loaf in it is gone. Somebody took it.":hotT('gate','post'),mat:'wood',snd:['creak_1',{v:.06,rate:.6}],
    draw:s=>s.a_loafLeft&&s.a_loafLeft==s.day?D.loafPost:'',
    use:{a_loaf:[{if:s=>st('a_loaf')=='good',take:'a_loaf',set:'a_loafLeft',fx:s=>{s.a_loafLeft=s.day;if(!s.grip.pts.bread)s.grip.pts.bread=s.ticks+1},say:()=>Q('hearth_bk3')},
      {say:"Not this one. If I leave a loaf here, it will be a good one."}],'*':{say:"I set it against the post, and take it back."}},accepts:['a_loaf']},
   'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:D.bucket,mat:'metal',
-   look:"A rusty bucket hangs upside down on a nail on the post. Rust has eaten a ring round the rim.",
+   look:"A rusty bucket hangs upside down on a nail on the post. Rust has eaten a ring round the rim. It must have stood the right way up once, catching rain.",
    nudge:["{note:heavy, for an empty bucket}"],
    verbs:{take:{say:"I lift the bucket off the post. Heavy, for empty.",give:'a_bucket',set:'a_bucketTaken',sfx:['tin_1',{v:.12}]},
      listen:{say:"I knock on it. A dull sound, not a hollow one."}}},
@@ -567,7 +631,8 @@ BL.region({
    verbs:{open:OPEN,listen:{say:"The chain clinks against the post when the wind leans on the gate."}},
    use:{a_bucket:SILT,a_key:KEY},accepts:['a_key']},
   'a_gate.lock':{at:[1238,736,34,34],label:'The padlock',when:s=>!s.a_gateOpen,draw:D.chain,mat:'metal',
-   look:s=>!s.a_lockDown?"The padlock. Its keyhole points straight up at the sky, rimmed with dried mud.":!s.a_lockClear?"The keyhole hangs downward now, still packed with dried mud.":"The keyhole is clear. I can see a little light through it.",
+   vname:{take:s=>!s.a_lockDown?'Turn it over':!s.a_lockClear?'Knock it':'Take'},
+   look:s=>!s.a_lockDown?"The padlock. Its keyhole points straight up at the sky, rimmed with dried mud. Years of rain went in there.":!s.a_lockClear?"The keyhole hangs downward now, still packed with dried mud.":"The keyhole is clear. I can see a little light through it.",
    verbs:{take:[
      {if:s=>!s.a_lockDown,set:'a_lockDown',say:"I turn the padlock over in my fingers. The keyhole hangs downward now, still packed with dried mud."},
      {if:s=>!s.a_lockClear,set:'a_lockClear',say:"I knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass.",act:'knock'},

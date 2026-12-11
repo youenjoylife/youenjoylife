@@ -513,7 +513,9 @@ BL.region({
     b_cloth:{say:"I wet the cloth. Cold, now. She would flinch from it.",state:{item:'b_cloth',to:'dry'}},
     '*':{say:"I hold it under the water a moment. Nothing comes of it but cold hands."}}},
   'b_barn.lantern':{at:[1180,250,70,80],label:'The lantern',look:hT('barn','lantern'),verbs:{listen:{say:"It hums. A small, steady sound, like a held note."}}},
-  'b_barn.beam':{at:[560,50,80,40],label:'The beam',mark:1,look:hT('barn','beam'),look2:hT('barn','beam',true)},
+  'b_barn.beam':{at:[560,50,80,40],label:'The beam',mark:1,look:s=>{const L=[].concat(hotT('barn','beam')||[]);
+    /* the marks thread (C13): the engine keeps mark 1 in S.marks after this look; the first time, the hand notes it */
+    if(!(s.marks||[]).includes(1))L.push((s.marks||[]).includes(0)?'{note:the little cairn again. a piece of something}':'{note:a little cairn. a piece of something}');return L},look2:hT('barn','beam',true)},
   'b_barn.nest':{at:[330,90,70,50],label:'The swallow nest',look:hT('barn','nest'),verbs:{listen:{say:"Something inside it shifts, and settles, and shifts."}}},
   'b_barn.hay':{at:[1450,560,140,80],label:'The hay',mat:'fibre',look:hT('barn','hay'),
    verbs:{take:[{if:s=>has('b_hay'),say:"My arms are full of it already."},{say:"I pull an armful of hay from the pile. It prickles through my sleeves.",give:'b_hay'}]}},
@@ -677,7 +679,7 @@ BL.region({
    onLook:{set:['b_sideFound','b_sideways'],fx:s=>{setTimeout(()=>BL.paint(),30)}}},
   'b_north.post':{at:[420,640,40,170],label:'The old post',look:hT('arc_north','post')},
   'b_north.bales':{at:[1000,580,90,60],label:'The far bales',look:hT('arc_north','bales')},
-  'b_north.tracks':{at:[980,730,180,60],label:'Tracks in the dew',mat:'earth',look:hT('arc_north','tracks'),
+  'b_north.tracks':{at:[980,730,180,60],label:'The tracks',mat:'earth',look:s=>sea(s)=='winter'?hotT('arc_north','tracks'):["Split hooves, walking. Each print dark where the dew was pressed out of the grass. It came this way and didn't hurry."],
    verbs:{listen:{say:"Nothing. Then, far off, a hoof on a stone."}}},
   'b_north.mist':{at:[700,600,240,40],label:'The mist',mat:'water',look:hT('arc_north','mist')},
   'b_north.back':{at:[90,800,70,50],label:'Back to the range',look:"Back across the field to the bales and the post.",go:'b_range'},
@@ -969,6 +971,12 @@ const LISTEN={'b_barn.pail':'pail_1','b_barn.bucket':'waters_drip_2','b_barn.tro
  'b_barn.hay':['cloth_1',{v:.05}],'b_pen.manger':['wood_knock_2',{v:.05}],'b_loft.bales':['cloth_1',{v:.05}],'b_coop.nests':['animals_hen_10',{v:.05}],
  'b_pasture.kids':['goat_1',{v:.05,rate:1.3}],'b_coopyard.hens':['animals_hen_11',{v:.06}]};
 if(BL.listenSfx)BL.listenSfx('b_',LISTEN);
+/* essentials slips (T2-20): a look shows none the first time, and at most one after that. The acts carry their own. */
+{const isE=x=>x&&typeof x=='object'&&x.e!=null;
+ for(const id of Object.keys(T)){if(!id.startsWith('b_'))continue;const th=T[id],d=Object.getOwnPropertyDescriptor(th,'look');
+  if(!d||d.get||!('look' in th))continue;const f=th.look;
+  th.look=function(s,...r){s=s||BL.S||{};let L=typeof f=='function'?f.call(this,s,...r):f;if(L==null)return L;L=[].concat(L);
+   const first=!(s.seen||{})[id];let n=0;return L.filter(x=>!isE(x)||(!first&&!n++))}}}
 const JUN={ask:ASKJ,listen:{say:"Her breath, slow. The grain grinding. The lantern's hum. Under it all, the milk, waiting.",sfx:['animals_goat_6',{v:.05}]},
  stay:[{if:s=>!!s.b_flat&&!s.b_soft,say:["I stay still beside her and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."],set:'b_soft',letgo:'goatcalm'},{say:[q('barnstay',0),q('barnstay',1)],letgo:'barnstay'}],
 };

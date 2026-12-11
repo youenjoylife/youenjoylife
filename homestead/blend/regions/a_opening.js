@@ -28,6 +28,9 @@ const lit=s=>!!s.lit;
 const chap2=s=>!!s.chap&&s.chap!='ch1';
 const late=s=>(s.ticks||0)>=6;
 const night=s=>(s.ticks||0)>=12;
+const sea=s=>(BL.season?BL.season(s):(s.season||'fall'));
+/* another region walked into: the yard's breathing night waits for that */
+const away=s=>(s.been||[]).some(p=>!String(p).startsWith('a_'));
 /* the books, verbatim */
 const E={
  starter:"Starter: 50 g whole-grain flour, 50 g unchlorinated water. Every day keep 50 g and feed it 50 g flour, 50 g water.",
@@ -524,7 +527,8 @@ BL.region({
   a_bwrule:{art:'hearth_burn',fx:s=>{s.a_burned='rule';if(!s.grip.pts.burn)s.grip.pts.burn=s.ticks+1},t:()=>[...Q('hearth_bwrule'),...Q('hearth_bwash')],c:[["Go on","@close"]]},
   a_bwwho:{art:'hearth_burn',fx:s=>{s.a_burned='who';if(!s.grip.pts.burn)s.grip.pts.burn=s.ticks+1},t:()=>[...Q('hearth_bwwho'),...Q('hearth_bwash')],c:[["Go on","@close"]]},
   /* the night everything breathes (secrets.js) */
-  a_nb0:{art:'sec_nbreath',dream:2,t:()=>Q('sec_nb0'),c:[["Breathe with it","a_nb1"],["Let it be, and go on","@close"]]},
+  a_nb0:{art:'sec_nbreath',dream:2,t:()=>{const L=Q('sec_nb0'),s=BL.S||{};if(sea(s)=='summer')return L;
+   return L.map(x=>typeof x=='string'?x.replace('The fireflies over the grass have all fallen into one slow pulse.',sea(s)=='winter'?'The stars over the snow seem to dim and brighten together, one slow pulse.':'The crickets in the grass have all fallen into one slow pulse.'):x)},c:[["Breathe with it","a_nb1"],["Let it be, and go on","@close"]]},
   a_nb1:{art:'sec_nbreath',dream:3,fx:s=>{if(!s.grip.pts.breathe)s.grip.pts.breathe=s.ticks+1},t:()=>Q('sec_nb1'),c:[["Come back, slowly","@close"]]},
   /* the pressed pages in A's places */
   a_pg1:{art:'sec_page',fx:s=>{if(!s.pages.includes('sec_pg1'))s.pages.push('sec_pg1')},t:()=>Q('sec_pg1'),c:[["Fold it away","@close"]]},
@@ -547,7 +551,8 @@ BL.region({
    colored:s=>!!s.lit||!!s.a_firstFire,
    enter:(s,first)=>first?["I stand in the yard. Packed earth, a path worn pale between the buildings, a smell of hay and smoke and cold water.","Nothing moves, but I feel watched, not unkindly. As if the land itself has been expecting me."]
      :[["The sky has turned a deeper blue.","The first stars are out over the barn.","The ridges have gone dark. Only the far edge of the sky still holds a little light.","Night. The stars are thick, and the cold comes up out of the ground."][Math.min(3,Math.floor(s.ticks/3))]+(s.lit?" My fire is a small gold eye in the dark.":"")+(s.stove?" Smoke goes straight up from the house chimney.":"")],
-   life:s=>night(s)?["Over the grass the fireflies stop blinking each on its own time. One, then another, then all of them, slowly, falling into one pulse."]:[],
+   life:s=>!night(s)?[]:sea(s)=='summer'?["Over the grass the fireflies stop blinking each on its own time. One, then another, then all of them, slowly, falling into one pulse."]
+     :sea(s)=='winter'?["The snow in the yard gives back the starlight. Nothing moves on it but my breath."]:["Out in the grass the crickets have slowed with the cold. One, then another, then all of them, falling into one pulse."],
    away:["The yard went on without me. A light I left is still a light."]},
   a_fire:{art:s=>ringArt(s)?'a_ring':'a_fire0',where:'The fire circle',view:s=>lit(s)?780:740,camY:60,kind:'out',dot:[780,560],
    bed:s=>fs(s)=='heart'||fs(s)=='bank'?'hearth_ringcoal':lit(s)?'fire1':'fire0',
@@ -754,7 +759,7 @@ BL.region({
    look:"On the far hill, where there is no house, a light. Small and steady, the colour of a lamp turned low.",
    look2:"Still there. I could not see it from the porch with the lamp lit. Now it is the clearest thing in the dark.",
    verbs:{listen:{say:"Nothing comes across the valley. Only the light, and my own breath going toward it."},stay:{say:"I stand in the dark and look at it until my eyes water. It doesn't flicker once.",letgo:'hill'}}},
-  'a_yard.leaf':{at:[800,640,40,40],label:'A gold leaf in the grass',when:s=>s.season=='fall'&&!s.pages.includes('sec_pg5'),draw:D.leaf,snd:['paper_1',{v:.1}],
+  'a_yard.leaf':{at:[800,640,40,40],label:'A gold leaf in the grass',when:s=>sea(s)=='fall'&&!s.pages.includes('sec_pg5'),draw:D.leaf,snd:['paper_1',{v:.1}],
    look:"In the long grass between the house and the barn, a gold leaf that doesn't move when the wind does. There's paper under it.",
    verbs:{take:{say:"I lift the leaf.",page:'a_pg5',hint:true},open:{say:"I lift the leaf.",page:'a_pg5',hint:true}}},
   'a_yard.gate':{at:[800,836,120,40],label:'The path back to the gate',look:"The path back down to the gate.",go:'a_gate'},
@@ -1011,7 +1016,7 @@ BL.region({
      return ["I put the stalk down. My palms throb. I watch the ridges go from violet to grey. A bat, then another."]}
    if(s.place=='a_fire'&&fs(s)=='flame'&&!s.vis&&(s.ticks-(s.a_fedT||0))>=1&&!s.a_sat2){s.a_sat2=1;s.a_fs='heart';s.a_fireHeart=1;setTimeout(()=>{BL.paint();BL.sound()},60);return Q('hearth_fsit',0,1)}
    if(s.place=='a_gate'&&!s.a_gateStill){s.a_gateStill=1;setTimeout(()=>BL.paint(),60);return noE(hotT('gate','sec_still'))}
-   if(s.place=='a_yard'&&late(s)&&!s.a_nb&&((s.ways||{}).sit||0)>=1){s.a_nb=1;setTimeout(()=>BL.page('a_nb0'),BL.instant?0:2400);return noE(hotT('yard','sec_still'))}
+   if(s.place=='a_yard'&&late(s)&&away(s)&&!s.a_nb&&((s.ways||{}).sit||0)>=1){s.a_nb=1;setTimeout(()=>BL.page('a_nb0'),BL.instant?0:2400);return sea(s)=='summer'?noE(hotT('yard','sec_still')):[sea(s)=='winter'?"The snow over the yard holds the starlight. Nothing moves, and then everything does, very slightly, together.":"Out in the grass the crickets stop singing each on its own time. One, then another, then all of them, slowly, falling into one pulse."]}
    if(s.place=='a_oven'&&s.a_ov=='raked'&&!s.a_ovCool){s.a_ovCool=1;return Q('hearth_ovwait',1)}
    if(s.place=='a_kitchen'&&s.a_dough=='shaggy'){s.a_dough='rested';return Q('hearth_kbrest',0,1,2)}
    return false},

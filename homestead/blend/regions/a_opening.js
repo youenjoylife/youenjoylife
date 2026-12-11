@@ -1100,6 +1100,11 @@ BL.listenSfx=BL.listenSfx||((pre,map)=>{const TH=window.__blend.THINGS;
   const sf=map[id]||MATS[t.mat]||['soft_1',{v:.05}];const S0=Array.isArray(sf)?sf:[sf,{v:.07}];
   for(const r of [].concat(t.verbs.listen))if(r&&typeof r=='object'&&r.sfx===undefined&&!r.act)r.sfx=S0}});
 BL.listenSfx('a_',LISTEN);
+/* a take that only works while my hands are empty of it falls through to the engine's "it isn't the kind of thing
+   that comes away in a hand". Say the true thing instead (T2-22). */
+for(const id of Object.keys(window.__blend.THINGS)){if(!id.startsWith('a_'))continue;const th=window.__blend.THINGS[id],d=Object.getOwnPropertyDescriptor(th,'verbs');
+ if(!d||d.get||!th.verbs||!th.verbs.take||typeof th.verbs.take=='function')continue;const L=[].concat(th.verbs.take);
+ if(L.length&&L.every(r=>r&&r.if))th.verbs.take=[...L,{say:"I already have some with me. I leave the rest where it is."}]}
 /* the white crow (story visitors.js) comes to the lit fire as she did in the story; after her first talk she teaches the drill */
 if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after:'vis_crow0'};if(Array.isArray(v.where)&&!v.where.includes('a_fire'))v.where.push('a_fire','a_ring');
  /* POLISH C10: in the blend she lands on the near-left stone, big enough to see on a phone, facing the fire, with a cool

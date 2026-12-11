@@ -13,7 +13,14 @@
    the letter and its ink, the spring box (lid, seep, the note under the stone), the ford, the jar of earth (shake it,
    let it settle, lean in), the cellar (lantern, salt, lime, bins, the back door that only C's key opens), the hail.
    Public flags owned here: lamp, water. Handoffs: a_bucket st 'full' is water; c_salt, c_lime for A and D;
-   c_cellarkey (given by D's compost) opens the back of the cellar; d_potatoes and d_kraut are taken into the cellar. */
+   c_cellarkey (given by D's compost) opens the back of the cellar; d_potatoes and d_kraut are taken into the cellar.
+
+   POLISH contracts used here (see POLISH.md section 1; all optional, the engine tolerates them missing):
+   C1/C2 guide(s,o): the first loop at the pond and the ditch, second person, hint (observation) then hint2 (the act);
+         returns null off c_ places, and sets s.c_loop1 (through hooks.act) once the side ditch waters the garden.
+   C4 sleepAt:['c_front.bed'].  C5 season read through BL.season when the engine has it.  C7 vname on the wheel and
+   other things whose verbs need a plain name.  C14 camY on c_cellar.  C13 the creek and lintel marks write a margin
+   note the first time a mark is found.  Dark interiors get their own light (lamp, stove, door crack, light shaft). */
 (()=>{
 const {q,qs,hotT}=BL,A=HS.art,f=A.f;
 const hT=(a,id,two)=>()=>hotT(a,id,two);
@@ -21,13 +28,16 @@ const ART0=HS.ART;
 const gate=s=>s.c_gate==null?1:s.c_gate;
 const chapN=s=>{const c=String(s.chap||'ch1');return c=='ch1'?1:(+c.replace(/\D/g,'')||1)};
 const night=s=>(s.ticks||0)>=12, late=s=>(s.ticks||0)>=6;
-const winter=s=>s.season=='winter', summer=s=>s.season=='summer';
+const sea=s=>{try{return BL.season?BL.season(s):(s.season||'fall')}catch(e){return s.season||'fall'}};
+const winter=s=>sea(s)=='winter', summer=s=>sea(s)=='summer';
 const WATERS=['c_pond','c_ditch','c_creek','c_pool','c_bend','c_low','c_spring','c_night','b_woods'];
 const P=k=>window.__blend.PLACES[k];
 const lampOn=s=>!!s.lamp;
 const hillOn=s=>!s.lamp&&!!s.c_lampOut&&late(s);
 const cloth=s=>!!(s.d_cloth||s.d_clothUp||s.d_hailCloth||s.d_hailcloth||s.d_hail);
 const pages=s=>{s.pages=s.pages||[];return s.pages};
+const markNote=(s,i)=>{s.marks=s.marks||[];if(s.marks.includes(i))return;const first=!s.marks.length;s.marks.push(i);
+  setTimeout(()=>{try{BL.note(first?'the little cairn again. a piece of something':'another little cairn. another piece of the line')}catch(e){}},BL.instant?0:900)};
 const addPage=n=>s=>{if(!pages(s).includes(n))s.pages.push(n);s.sec_pg=s.sec_pg||[];if(!s.sec_pg.includes(n))s.sec_pg.push(n)};
 
 /* ---------------- icons ---------------- */
@@ -82,9 +92,14 @@ const D={
  lantern:`<g transform="translate(560 250)"><path d="M0 -60V-30" stroke="#2a2420" stroke-width="3"/><path d="M-12 -32Q0 -42 12 -32" stroke="#3a3030" stroke-width="3" fill="none"/><rect x="-16" y="-30" width="32" height="7" fill="#3a3030"/><rect x="-13" y="-23" width="26" height="34" rx="3" fill="#5a6878" opacity=".6"/><rect x="-16" y="11" width="32" height="8" fill="#3a3030"/></g>`,
  backDoor:s=>`<g transform="translate(1150 668)"><rect x="-62" y="-110" width="124" height="200" rx="10" fill="#120c0a"/><rect x="-54" y="-102" width="108" height="186" rx="8" fill="${s.c_backOpen?'#05040a':'#3a2818'}"/>${s.c_backOpen?'':`<path d="M-54 -50H54M-54 10H54M-18 -102V84M18 -102V84" stroke="#241810" stroke-width="3"/><circle cx="30" cy="18" r="5" fill="#0a0806"/>`}${winter(s)&&s.c_stripped?`<g stroke="#c8b8a0" stroke-width="2.4" opacity=".7"><path d="M-40 -70l16 40M-30 -74l16 40M-20 -72l16 40"/></g>`:''}${s.c_backOpen?A.LDEF+A.glow(0,0,60,90,.25,'pulse'):`<rect x="-14" y="-70" width="28" height="34" fill="#d8ccb0" opacity="${s.c_lanternHere||BL.has('c_lantern')&&BL.st('c_lantern')=='lit'?.85:.25}"/>`}</g>`,
  lanternGlow:s=>(BL.has('c_lantern')&&BL.st('c_lantern')=='lit')?`${A.LDEF}${A.glow(800,700,500,260,.35,'flick')}`:'',
- passage:s=>{const r=A.rng(77);let o=`<rect width="1600" height="900" fill="#0c0806"/><path d="M0 0H1600V900H0Z" fill="url(#cdp)"/><defs><radialGradient id="cdp" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#3a2618"/><stop offset=".6" stop-color="#1a110c"/><stop offset="1" stop-color="#070504"/></radialGradient></defs>`;
+ passage:s=>{const r=A.rng(77);let o=`<rect width="1600" height="900" fill="#1a120c"/><path d="M0 0H1600V900H0Z" fill="url(#cdp)"/><defs><radialGradient id="cdp" cx=".5" cy=".68" r=".62"><stop offset="0" stop-color="#846246"/><stop offset=".55" stop-color="#4e3922"/><stop offset="1" stop-color="#1e150e"/></radialGradient><linearGradient id="cdsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e2c0" stop-opacity=".7"/><stop offset="1" stop-color="#f4e2c0" stop-opacity="0"/></linearGradient></defs>`;
+  /* a faint shaft of daylight down through a crack in the roof of the hill */
+  o+=`<path d="M560 0H620L760 900H420Z" fill="url(#cdsh)" opacity=".42"/>`;
   o+=`<path d="M300 900L640 420H960L1300 900Z" fill="#241810" opacity=".8"/><path d="M640 420H960V180Q800 120 640 180Z" fill="#100a08"/>`;
   for(let i=0;i<26;i++){const x=r()*1600,y=r()*380;o+=`<path d="M${f(x)} ${f(y)}c${f((r()-.5)*80)} ${f(40+r()*60)} ${f((r()-.5)*120)} ${f(90+r()*80)} ${f((r()-.5)*60)} ${f(160+r()*120)}" stroke="#4a3424" stroke-width="${f(1.5+r()*4)}" fill="none" opacity=".75"/>`}
+  /* one big root against the shaft, in silhouette */
+  o+=`<g stroke="#1e130b" fill="none" stroke-linecap="round"><path d="M600 0C590 70 640 130 612 210S540 320 566 400" stroke-width="12"/><path d="M612 130C650 160 690 160 712 204" stroke-width="6"/><path d="M582 280C552 300 530 300 518 336" stroke-width="5"/></g>`;
+  o+=`<defs><linearGradient id="cdfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a868" stop-opacity="0"/><stop offset="1" stop-color="#e0a868" stop-opacity="1"/></linearGradient></defs><rect y="560" width="1600" height="340" fill="url(#cdfl)" opacity=".15"/>`;
   o+=`<g transform="translate(800 640)"><rect x="-40" y="-58" width="80" height="104" rx="6" fill="#2a1c12"/><path d="M-40 -58H40" stroke="#5a4030" stroke-width="3"/>${A.LDEF}<path d="M-40 -56V46M40 -56V46M-38 46H38" stroke="#ffd8a0" stroke-width="2.4" opacity="${s.c_littleOpen?.9:.55}" class="pulse"/><circle cx="24" cy="0" r="3.4" fill="#0a0604"/></g>`;
   return o},
  flood:`<g opacity=".85"><path d="M0 740C300 700 700 720 1000 700S1400 690 1600 712V880H0Z" fill="#6a8aa8" opacity=".38"/>${[0,1,2,3].map(i=>`<path d="M${120+i*360} ${770+i%2*30}q90 -12 180 0" stroke="#e8f4ff" stroke-width="2" fill="none" class="shim" opacity=".5"/>`).join('')}</g>`,
@@ -147,9 +162,56 @@ const DROPL=[null,[q('waters_mdrop1',0),q('waters_mdrop1',1),q('waters_mdrop1',2
 const ADV=k=>({if:s=>(s.c_dropSt||0)==k,say:s=>{s.c_dropSt=k+1;return DROPL[k+1]},dream:k>=1?3:2,hint:true,fx:s=>setTimeout(()=>BL.sound(),50)});
 const dropThing=(k,at,label,look)=>({at,label,when:s=>(s.c_dropSt||0)==k,look,verbs:{ask:ADV(k),stay:ADV(k),release:ADV(k),listen:{say:"No sound. Then a sound so small it is only the shape of one."}}});
 
+/* ---------------- the guide: the first loop (pond, the dry side ditch, the wheel, water, the board in the grooves) ----------------
+   Hints are what the hand would notice; hint2 (a second quiet spell) names the act. */
+const seenT=(s,id)=>!!(s.seen&&s.seen[id]);
+function guide(s,o){
+ if(o&&o.page)return null;
+ if(!/^c_/.test(s.place||'')||(P(s.place)||{}).world)return null;
+ const H=BL.has,g=gate(s);
+ if(s.c_loop1){
+  /* the water is on its way to the garden: follow it, once */
+  if(!s.d_loop1&&(s.place=='c_ditch'||s.place=='c_pond'))return {to:'d_garden',hint:'The side ditch runs off toward the garden.',hint2:'Follow the water to the garden.'};
+  return null}
+ if(s.place=='c_pond'){
+  if(!seenT(s,'c_pond.water'))return {t:'c_pond.water',say:'Tap the still water at your feet.',hint:'Still water. Where does it come from?',hint2:'Tap the water at your feet.'};
+  return {to:'c_ditch',hint:'Uphill, out of sight, water is moving.',hint2:'Follow the sound of water, uphill.'}}
+ if(s.place!='c_ditch')return {to:'c_ditch',hint:'Somewhere uphill, a ditch decides where the water goes.',hint2:'Go back to the ditch.'};
+ if(!seenT(s,'c_ditch.split'))return {t:'c_ditch.split',say:'A little side ditch leaves here. Tap it.',hint:'A side ditch leaves the main one here, dry.',hint2:'Tap where the side ditch leaves.'};
+ if(g>=4)return {t:'c_ditch.wheel',v:'make',hint:'Water is pouring over the low place in the bank.',hint2:'Lower the board a turn.'};
+ if(g<2)return {t:'c_ditch.wheel',v:'open',hint:'The side ditch sits a hand above the water.',hint2:'Raise the board on the wheel, one turn.'};
+ if(H('a_bucket')&&BL.st('a_bucket')!='full'&&s.a_silt&&!s.c_carried)return {t:'c_ditch.water',item:'a_bucket',hint:'Brown water under the board, rich with silt.',hint2:'Fill the bucket below the headgate.'};
+ if(!s.c_check&&!H('c_check')&&!s.c_checkTaken)return {t:'c_ditch.board',v:'take',hint:'Something cut to a width lies in the willows.',hint2:'Take the short board from the willows.'};
+ if(!s.c_check&&H('c_check'))return {t:'c_ditch.split',item:'c_check',hint:'Two grooves in the banks, facing each other, empty.',hint2:'Slide the short board into the grooves.'};
+ return null}
+
+/* ---------------- light for the dark rooms: drawn over the story's own picture, only in C's places ---------------- */
+const WASH=(cx,cy,rx,ry,o,id,c0='#ffd9a0',c1='#e8a868')=>`<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c0}" stop-opacity=".9"/><stop offset=".45" stop-color="${c1}" stop-opacity=".35"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient></defs><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${id})" opacity="${o}"/>`;
+const FLOOR=(o=.15)=>`<defs><linearGradient id="cflr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0a868" stop-opacity="0"/><stop offset="1" stop-color="#e0a868" stop-opacity="1"/></linearGradient></defs><rect y="560" width="1600" height="340" fill="url(#cflr)" opacity="${o}"/>`;
+const LIFT={
+ /* the front room: the stove's mouth glowing low on the left, a lamp pool on the table, warm floor */
+ c_front:s=>{const on=!!s.lamp,low=s.c_lampSt=='low';
+  return `<rect width="1600" height="900" fill="#c89870" opacity=".1"/>`+FLOOR(.16)
+   +WASH(290,600,320,230,s.stove?.7:.42,'cfst','#ffc890','#d8783a')
+   +`<rect x="244" y="598" width="54" height="14" rx="3" fill="#ffb060" opacity="${s.stove?.8:.35}" class="flick"/>`
+   +WASH(860,560,on?520:380,on?330:250,on?(low?.35:.55):.32,'cflp')
+   +WASH(1420,700,300,140,.22,'cfbd','#f4d8b0','#c89870')},
+ /* the house from outside: the window holds lamplight, not a glare */
+ c_house:s=>`<defs><radialGradient id="chwn" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#ffdca0"/><stop offset="1" stop-color="#c98a48"/></radialGradient></defs>`
+   +WASH(560,490,190,150,s.lamp?.5:.3,'chwg')
+   +`<path d="M492 550V466Q492 412 560 412Q628 412 628 466V550Z" fill="#2a1e18" opacity=".92"/><path d="M500 543V468Q500 421 560 421Q620 421 620 468V543Z" fill="url(#chwn)" opacity="${s.lamp?.92:.64}"/><path d="M560 421V543M500 486H620" stroke="#2a1e18" stroke-width="6"/>`,
+ /* the root cellar: warm light through the crack of the door at the top of the steps, and a floor wash */
+ c_cellar:s=>`<rect width="1600" height="900" fill="#b89878" opacity=".1"/>`
+   +WASH(800,130,300,170,.6,'cccr','#ffe0b0','#e8a868')+`<path d="M760 60H840" stroke="#ffe8c0" stroke-width="4" opacity=".75" class="flick"/>`
+   +`<path d="M740 70L560 900H1040L860 70Z" fill="#f0d0a0" opacity=".08"/>`+FLOOR(.16)
+};
+const liftArt=(key,place)=>{const f0=HS.ART[key];if(!f0||f0.c_lift)return;const w=(s,n)=>{const o=f0(s,n);return s&&s.place==place&&!s.mwv?o+LIFT[place](s):o};w.c_lift=1;HS.ART[key]=w};
+
 /* ---------------- the region ---------------- */
 BL.region({
  id:'c',
+ guide,
+ sleepAt:['c_front.bed'],
  art:ART,
  outdoor:['c_ditch','c_creekbody'],soft:['c_ditch'],
  micro:['waters_mdrop','waters_mcloud','waters_msnow','waters_mbody','deep_mjar','sec_mink'],
@@ -157,7 +219,7 @@ BL.region({
   c_creekbody:k=>{k.wind(.06,500);k.loop('loop_creek_1',.05,{lp:1400,lfo:.05});k.hum(55,.006);return 4}},
  sfx:{c_bare:k=>{for(let i=0;i<4;i++)k.play(['step_soft_1','step_soft_2','step_soft_3'],{v:.07,at:.15+i*.5,w:.2})}},
  pages:{
-  c_backpage:{art:'@here',t:["The key goes in low, and turns as easily as if someone turned it yesterday.","Behind the door the hill goes on: cool, dark, a smell of roots, and under it something that isn't earth.",{v:"Let go, and go in."}],
+  c_backpage:{art:'@here',t:["The key goes in low, and turns as easily as if someone turned it yesterday.","Behind the door the hill goes on: cool, dark, a smell of roots, and under it something that isn't earth."],
    c:[["Go in","c_deep"],["Not yet","@close"]]},
   /* the heron: talk, a journey down the creek as one long animal, parting */
   c_heron0:{art:'@here',speaker:'c_heron',t:["It doesn't look at me. It looks at the water, and stands on one leg, and the water goes past it the way it goes past a reed.",
@@ -182,7 +244,7 @@ BL.region({
  },
  visitors:[
   {id:'c_heron',name:'The heron',where:['c_creek','c_low'],when:s=>s.place=='c_creek'||!!s.c_flooded,stillness:60,weight:1,
-   at:{c_creek:[1250,790,1.5,1],c_low:[1180,730,1.4,1]},arrive:'mist',leave:'mist',ink:'#d6e8f4',glow:[0,-120,80],
+   at:{c_creek:[1040,740,1.5,1],c_low:[900,720,1.4,1]},arrive:'mist',leave:'mist',ink:'#d6e8f4',glow:[0,-120,80],
    figure:(s,o)=>A.heron(0,0,1,{}),sound:'chime',
    notice:["Something tall and grey has come down out of the dusk and stands in the shallows, so still I took it for a post.","A heron. It lifts one foot out of the water, slow as a thought, and sets it down a little further on."],
    invite:'Stand still with it',talk:'c_heron0',go:'Go with it',
@@ -244,13 +306,13 @@ BL.region({
      L.push("On the hoop stake, scratched small:",{l:"Watching is not the same as doing nothing. Now the cloth goes up in June."})}return L.length?L:null}},
   c_house:{art:'house',where:'The house',view:820,kind:'out',dot:[676,452],
    enter:(s,first)=>first?[q('house',0),q('house',1)]:null,
-   life:s=>night(s)?["The house gives up the day's warmth in small ticks and settles, the way a person shifts in a chair."]:["Swallows go in and out under the eave, low, quick, not minding me."],
+   life:s=>night(s)?["The house gives up the day's warmth in small ticks and settles, the way a person shifts in a chair."]:sea(s)=='fall'||winter(s)?["Leaves skitter along the foot of the wall and stop against it, as if it were warm. It is."]:["Swallows go in and out under the eave, low, quick, not minding me."],
    away:["The house waited. It's good at that."]},
   c_front:{art:'inside',where:'The front room',view:820,kind:'room',dot:[676,452],
    colored:s=>!!s.c_lampEver,
    enter:(s,first)=>first?[q('housein',0)]:null,
    away:s=>[s.lamp?"The lamp burned on while I was gone. The room arranged itself around it without me.":"The room went on being a room without me in it."]},
-  c_cellar:{art:'cellar',where:'The root cellar',view:800,kind:'cellar',dot:[520,470],
+  c_cellar:{art:'cellar',where:'The root cellar',view:800,camY:60,kind:'cellar',dot:[520,470],
    colored:s=>!!s.c_lanternLit,
    enter:(s,first)=>first?[q('cellar',0),q('cellar',1),q('cellar',2)]:null,
    away:["Down here nothing noticed I was gone. That is what a cellar is for."]},
@@ -328,7 +390,7 @@ BL.region({
    look:s=>winter(s)?"Ice at the edge, a hand thick, with grass frozen into it.":gate(s)===0?"The water has drawn back off the mud, leaving a dark rim and the prints of everything that came to drink.":"Still water at my feet, clear at the edge, the sky laid flat on it.",
    verbs:{take:[{if:s=>!s.c_drank,set:'c_drank',say:[q('drink',0),q('drink',1),q('drinksmell',0)],essentials:"Keep the spring covered and the ground above it clear. Rain barrels are for seedlings. Doubtful water is filtered, then boiled."},
      {say:[q('drinksmell',2),q('drinksmell',3)]}],
-    listen:{say:"Only a lap at the edge, and under it the small clicks of things living in the mud."}},
+    listen:{say:"Only a lap at the edge, and under it the small clicks of things living in the mud.",sfx:['waters_drip_1',{v:.09}]}},
    use:{a_bucket:FILL('pond'),'*':{say:"I hold it over the water and think better of it."}},accepts:['a_bucket'],
    nudge:["{note:still water. where does it come from?}"]},
   'c_pond.sky':{at:[800,640,200,60],label:'The sky in the pond',mat:'water',world:'c_drop',look:hT('water','sky'),
@@ -336,7 +398,7 @@ BL.region({
   'c_pond.cattail':{at:[200,690,170,140],label:'The cattails',mat:'fibre',look:hT('water','cattail'),look2:"Cattails. The fluff comes away at a touch.",
    verbs:{take:[{if:s=>!BL.has('a_fluff')&&!BL.has('a_tinder'),say:"I pull a head apart. A fistful of fluff, pale as smoke.",give:'a_fluff'},{say:"I have some already. The rest can stay and hold the bank."}]}},
   'c_pond.frogs':{at:[620,740,140,70],label:'The frogs',mat:'alive',look:s=>s.c_frogs?"The frogs are back at it, the whole edge of the pond going like a pulse.":"Silence where the frogs were. They stopped when I came.",
-   verbs:{listen:[{if:s=>!s.c_frogs,set:'c_frogsWait',say:"I listen. Nothing. They stopped when I came, and they're waiting to see what I am. {note:sit. be a stone}"},{say:hT('water','frogs')}],
+   verbs:{listen:[{if:s=>!s.c_frogs,set:'c_frogsWait',say:"I listen. Nothing. They stopped when I came, and they're waiting to see what I am. {note:sit. be a stone}",sfx:null},{say:hT('water','frogs'),sfx:'frog'}],
      take:{say:"I reach. The frog nearest me is a ring on the water, and then not even that.",grasp:true}},
    nudge:["{note:things come back when you stop}"]},
   'c_pond.page':{at:[1150,790,60,40],label:'Something in the cattails',when:s=>!!s.c_frogs&&!pages(s).includes(2),
@@ -352,10 +414,12 @@ BL.region({
 
   /* ================= the ditch and the headgate ================= */
   'c_ditch.wheel':{at:[800,480,70,70],label:'The wheel on the headgate',mat:'metal',glyph:'ring',
+   draw:s=>{const g=gate(s);return `<g opacity=".8"><path d="M772 452a40 40 0 0 1 56 0" stroke="#e8f0f4" stroke-width="3" fill="none" opacity=".45"/>${g>=1?[0,1,2].map(i=>`<ellipse cx="${822+i*6}" cy="${528+i*22}" rx="2.4" ry="4" fill="#cfe6f4" class="pulse" style="animation-delay:-${i*.7}s"/>`).join(''):''}<path d="M760 ${560-g*8}H840" stroke="#cfe6f4" stroke-width="3" opacity="${.25+g*.08}"/></g>`},
    look:s=>gate(s)==1&&!s.c_gateTouched?["The wheel is worn bright where hands turned it. Under it, the board stands a hand's width off the sill.","Someone set it just so."]:["The wheel. The board stands "+["down on the sill","a hand's width up","two hands up","three hands up, high","as high as it goes"][gate(s)]+"."],
    onLook:{if:s=>!s.c_gateTouched,set:'c_gateTouched'},
    nudge:s=>!s.c_ditchSet?["{note:watch where it goes before you change it}","{note:the water knows the way down}"]:null,
-   verbs:{open:TURN_UP,make:TURN_UP,take:TURN_DOWN,release:TURN_DOWN,
+   vname:{open:'Raise the board',make:'Lower the board'},
+   verbs:{open:TURN_UP,make:TURN_DOWN,
     listen:{say:s=>[gate(s)==0?"A thin talk of water under the board, almost nothing.":gate(s)>=4?"A roar, and under the roar the board creaking against its frame.":"Water sliding under the board, steady, a sound like breath through teeth."]},
     stay:[{if:s=>!s.c_watched,set:'c_watched',say:[q('gateleave',0),q('gateleave',1)],letgo:'watch'},{say:[q('waters_hgate',0),q('waters_hgate',1)]}],
     ask:[{if:s=>!s.c_watched,set:'c_watched',say:["\"What do you want?\" I ask it, and then I crouch and watch for the answer.",q('gateleave',0),q('gateleave',1)],letgo:'watch'},{say:[q('waters_hgate',0),q('waters_hgate',1)]}],
@@ -395,11 +459,11 @@ BL.region({
   'c_creek.stone':{at:[1020,822,95,45],label:'A flat stone in the shallows',mat:'stone',glyph:'circle',
    look:s=>s.c_bare?hotT('creek','stone'):"Out in the current, a flat stone, dry on top. Something is scratched on it. The rocks between here and there are slick and round.",
    look2:s=>s.c_bare?hotT('creek','stone',true):null,
-   onLook:{if:s=>!!s.c_bare,fx:s=>{if(!s.marks.includes(2))s.marks.push(2)},hint:true},
+   onLook:{if:s=>!!s.c_bare,fx:s=>markNote(s,2),hint:true},
    nudge:["{note:boots slide. feet hold}"],
    verbs:{take:[{if:s=>!s.c_bare,say:"I step out in my boots. The first rock rolls and I'm wet to the shin, and back on the bank.",trace:'water',grasp:true},
      {say:"I wade out to it. My bare feet find the stones the way hands find a rail in the dark."}],
-    listen:{say:"The creek runs past it, saying the same thing over and over."}}},
+    listen:{say:"The creek runs past it, saying the same thing over and over.",sfx:['loop_trickle_1',{v:.12}]}}},
   'c_creek.cold':{at:[760,700,140,80],label:'The cold water',mat:'water',world:'c_drop',look:hT('creek','cold'),
    use:{a_bucket:FILL('creek')},accepts:['a_bucket'],verbs:{listen:{say:"Loud, and under the loud, a thousand small voices taking turns."}}},
   'c_creek.snow':{at:[800,360,260,90],label:'The high country',look:hT('creek','snow'),
@@ -421,10 +485,10 @@ BL.region({
    look:s=>s.c_fouled?"Leaves on the water, and the sand under them moving anyway.":q('waters_slid',1),
    verbs:{take:[{if:s=>!!s.c_fouled,unset:'c_fouled',say:"I lift the leaves out one by one and fling them downhill, and wipe my hand on my knee.",hint:true},{say:"I put my hand in. So cold it's like being bitten, and so clear I can't see where the water starts."}]},
    use:{a_bucket:FILL('spring')},accepts:['a_bucket']},
-  'c_spring.uphill':{at:[1100,500,140,60],label:'The soft ground above',draw:s=>s.c_cleared?'':D.branch,mat:'earth',
+  'c_spring.uphill':{at:[1100,500,140,60],label:'The soft ground above',vname:{take:s=>s.c_cleared?null:'Lift the branch off',make:'Lay a path round'},draw:s=>s.c_cleared?'':D.branch,mat:'earth',
    look:s=>s.c_cleared?"The soft green ground above the box, clear now. My own prints go around it, not across.":[q('waters_sclear',0)],
    verbs:{take:[{if:s=>!s.c_cleared,set:'c_cleared',say:[q('waters_sclear',1),q('waters_sclear',2)],letgo:'spring'},{say:"Nothing more to take off it. I leave it be."}],
-    make:{if:s=>!s.c_cleared,set:'c_cleared',say:[q('waters_sclear',1),q('waters_sclear',2)]},
+    make:[{if:s=>!s.c_path,set:'c_path',say:"I set three flat stones round the edge of the soft ground, a path that goes around it instead of across.",sfx:['arc_stone_1',{v:.08}]},{say:"The three stones lie where I set them. My feet already know to use them."}],
     soften:{say:"I step off the soft ground and go around. Whatever happens up here happens, a few days later, in the house's cup."}}},
   'c_spring.pipe':{at:[1100,760,100,60],label:'The pipe',mat:'metal',look:hT('waters_spring','pipe'),
    verbs:{take:[{if:s=>!s.c_sdrank,set:'c_sdrank',say:[q('waters_sdrink',0),q('waters_sdrink',1),q('waters_sdrink',3)],essentials:"Doubtful water: filter first, then a rolling boil for one minute (three, above 6,500 feet)."},
@@ -576,7 +640,8 @@ BL.region({
   'c_front.door':{at:[60,700,90,140],label:'The door out',look:"The door, and the night on the other side of it.",go:'c_house'},
 
   /* ================= the root cellar ================= */
-  'c_cellar.lintel':{at:[800,137,110,45],label:'The lintel over the steps',mark:3,mat:'stone',glyph:'eye',look:hT('cellar','lintel'),look2:hT('cellar','lintel',true)},
+  'c_cellar.lintel':{at:[800,137,110,45],label:'The lintel over the steps',mat:'stone',glyph:'eye',look:hT('cellar','lintel'),look2:hT('cellar','lintel',true),
+   onLook:{fx:s=>markNote(s,3)}},
   'c_cellar.up':{at:[800,40,120,40],label:'Up the steps',look:"The steps, up into what's left of the light.",go:'c_house'},
   'c_cellar.jars':{at:[240,300,170,120],label:'The jars',mat:'glass',look:hT('cellar','jars')},
   'c_cellar.sand':{at:[270,770,150,80],label:'The bins of sand',mat:'earth',accepts:['d_potatoes'],
@@ -625,7 +690,7 @@ BL.region({
   'c_house.hill':{at:[930,418,50,40],label:'A light on the far hill',draw:D.hill,
    roam:{places:['a_yard'],when:s=>hillOn(s)&&!Object.keys(window.__blend.THINGS).some(k=>k!='c_house.hill'&&/^a_yard\..*hill/.test(k))},
    look:"On the far hill, a small light. It doesn't flicker like fire. It doesn't move.",look2:"Still there. As if it had been there every night, behind my own.",
-   onLook:{fx:s=>{s.c_hillSeen=(s.c_hillSeen||0)+1}},
+   onLook:{fx:s=>{s.c_hillSeen=(s.c_hillSeen||0)+1;if(s.c_letterOpen&&!s.c_hillCairn){s.c_hillCairn=1;setTimeout(()=>{try{BL.note('the same cairn?')}catch(e){}},BL.instant?0:900)}}},
    verbs:{stay:{say:"I stand in the dark yard and look at it until I can't tell if it's far or near.",letgo:'hill'},listen:{say:"Nothing comes from it. Not a sound. Only the light."},ask:{say:"I ask whose it is. It keeps shining, which might be an answer."}}}
  },
  links:[
@@ -633,6 +698,7 @@ BL.region({
   {at:'c_cellar',if:s=>winter(s)&&!!s.c_stripped,line:"Claw marks on the cellar's back door, deep, and the frame torn."}
  ],
  hooks:{
+  act:(s)=>{if(!s.c_loop1&&s.c_ditchSet&&s.water)s.c_loop1=1},
   enter:(s,pid)=>{const L=[];
    /* the low field floods the tick after the headgate goes all the way up */
    if(s.c_floodT!=null&&s.ticks>s.c_floodT&&gate(s)>=4)s.c_flooded=1;
@@ -660,7 +726,7 @@ BL.region({
    if(s.c_lampSt=='lit'||s.c_lampSt=='low'){s.c_lampSt='out';delete s.lamp;s.c_lampOut=1}
    if(summer(s)&&!s.c_stormed)hail(s,'away');
    delete s.c_bootsLeft},
-  nightfall:s=>s.c_slept?"I slept in the bed in the house, under the wool, and the house held still around me."
+  nightfall:s=>s.c_slept?"I lie down in the bed in the house, under the wool, and the house holds still around me."
    :s.c_ditchSet&&s.water?"The side ditch ran all evening. The garden drank, and the low field stayed dry."
    :s.c_stormAway?"Hail in the afternoon, and I was somewhere else when it came."
    :s.c_lampEver?"I lit a lamp in a house that was waiting for me.":null,
@@ -675,6 +741,17 @@ BL.region({
  }
 });
 
+/* light for the dark rooms, painted only while the player is in that place */
+liftArt('inside','c_front');liftArt('cellar','c_cellar');liftArt('house','c_house');
+{const L0=HS.LIVE.house;if(L0&&!L0.c_lift){const w=(s,n)=>{const o=L0(s,n);return s&&s.place=='c_house'?String(o).replace(/<ellipse cx="560" cy="48[02]" rx="1[14]0" ry="1[14]0" fill="url\(#(lc|c1glacier)\)"[^>]*\/>/g,''):o};w.c_lift=1;HS.LIVE.house=w}}
+/* the rain's rainbow stays a quiet one: the bright second copy goes, the first is drawn through half saturation */
+{const quiet=o=>String(o).replace(/<g class="lbr"><g opacity="[\d.]+" fill="none"><path d="M40 600A520[\s\S]*?<\/g><\/g>/,'').replace(/<g opacity="([\d.]+)" fill="none"><path d="M40 600A520/g,(m,op)=>`<g opacity="${(+op*.6).toFixed(3)}" fill="none" style="filter:saturate(.5)"><path d="M40 600A520`);
+ for(const T of [HS.ART,HS.LIVE]){const f0=T.waters_rain;if(f0&&!f0.c_lift){const w=(s,n)=>{const o=f0(s,n);return s&&s.place=='c_rain'?quiet(o):o};w.c_lift=1;T.waters_rain=w}}}
+/* every listen has a real sound: where a listen rule names none, it gets the voice of what it is made of (C8 order: rule sfx first) */
+{const VO={water:['waters_drip_2',{v:.07}],stone:['waters_stone_1',{v:.06}],wood:['creak_2',{v:.05,rate:.8}],metal:['tin_1',{v:.04,rate:.7}],glass:['glass_1',{v:.04}],fibre:['cloth_1',{v:.05}],earth:['crumble_1',{v:.05}],seed:['garden_rattle_1',{v:.05}],alive:['bird_small_2',{v:.04}]};
+ const byPlace=id=>/pond|ditch|creek|pool|low|spring|rain|brine|bays\.barrel/.test(id)?VO.water:/night|storm|end|kite/.test(id)?['loop_wind_1',{v:.05}]:/cellar|crocks|deep|under/.test(id)?['loop_drips_1',{v:.05}]:['soft_1',{v:.04}];
+ for(const t of Object.values(window.__blend.THINGS)){if(!t.id||!t.id.startsWith('c_')||!t.verbs||!t.verbs.listen)continue;
+  const v=VO[t.mat]||byPlace(t.id);for(const r of [].concat(t.verbs.listen))if(r&&typeof r=='object'&&!('sfx' in r)&&!r.act)r.sfx=v}}
 /* the heron teaches the ford: after its talk the stone that holds is ringed at the pool (shown, never told) */
 if(HS.VISM.c_heron)HS.VISM.c_heron.teach={flag:'c_heronTaught',after:'c_heron1'};
 /* the hail: where you were when it came, and whether D's cloth was up */

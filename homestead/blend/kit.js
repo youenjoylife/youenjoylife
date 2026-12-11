@@ -576,7 +576,15 @@ function clouds(p,sx,sy,n=4){const r=rng(Math.round(sx*7+sy*3)),nt=p===PAL.night
   for(let k=0;k<3;k++)o+=`<ellipse cx="${f(x+(k-1)*w*.45+(r()-.5)*60)}" cy="${f(y+(r()-.5)*h)}" rx="${f(w*(.45+r()*.3))}" ry="${f(h*(1+r()))}" fill="url(#cldb)"/>`;
   o+=`<ellipse cx="${f(x)}" cy="${f(y+h*1.3)}" rx="${f(w*.8)}" ry="${f(h*.7)}" fill="url(#cldl)" opacity="${f(.3+.45*(1-Math.min(1,Math.abs(x-sx)/900)))}"/>`}
  return o+'</g>'}
-function stars(n,seed,maxY=520,op=1){const r=rng(seed);let o='<g class="pxs">';for(let i=0;i<n;i++){const x=f(r()*W),y=f(Math.pow(r(),1.5)*maxY),rad=f(.5+r()*r()*1.9),a=f((.25+r()*.75)*op),tw=r()<.22;if(rad>1.8&&a>.55)o+=`<circle cx="${x}" cy="${y}" r="${f(rad*6)}" fill="url(#mhalo)" opacity="${a}"/>`;o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#f4efe6" opacity="${a}"${tw?` class="tw" style="animation-delay:-${f(r()*4)}s"`:''}/>`}return o+'</g>'}
+/* blend: phase groups. Many twinkles share 3 to 5 animations instead of one each. Contiguous runs keep the paint order,
+   so the picture at rest is unchanged; the first class stays tw, shim, sway or tsw so the engine's caps still see them */
+const PH=(cls,parts,k,seed,dur,spread)=>{if(!parts.length)return '';k=Math.max(1,Math.min(k,parts.length));const r=rng(seed*31+7),per=Math.ceil(parts.length/k);let o='';
+  for(let g=0;g<k;g++){const sl=parts.slice(g*per,(g+1)*per);if(!sl.length)break;o+=`<g class="${cls}" style="animation-delay:-${f((g+r())*spread/k)}s;animation-duration:${f(dur*(.85+r()*.3))}s">${sl.join('')}</g>`}return o};
+/* blend: particle caps. A phone (coarse pointer) gets fewer moving specks; a wide screen keeps what the scene asked for, up to a ceiling */
+const COARSE=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+const PCAP=(n,desk,phone)=>Math.max(0,Math.min(n|0,COARSE?phone:desk));
+function stars(n,seed,maxY=520,op=1){const r=rng(seed);let o='<g class="pxs" data-layer="sky">';const T=[[],[],[],[]];for(let i=0;i<n;i++){const x=f(r()*W),y=f(Math.pow(r(),1.5)*maxY),rad=f(.5+r()*r()*1.9),a=f((.25+r()*.75)*op),tw=r()<.22;if(rad>1.8&&a>.55)o+=`<circle cx="${x}" cy="${y}" r="${f(rad*6)}" fill="url(#mhalo)" opacity="${a}"/>`;if(tw)T[Math.floor(r()*4)].push(`<circle cx="${x}" cy="${y}" r="${rad}" fill="#efe6d2" opacity="${f(Math.max(a,.7))}"/>`);else o+=`<circle cx="${x}" cy="${y}" r="${rad}" fill="#efe6d2" opacity="${a}"/>`}
+ o+=T.map((L,b)=>L.length?`<g class="tw" style="animation-delay:-${f(b*.85)}s;animation-duration:${f(3+b*.45)}s">${L.join('')}</g>`:'').join('');return o+'</g>'}
 function milky(seed){const r=rng(seed);let o=`<g class="pxs"><g transform="rotate(-18 800 300)"><ellipse cx="800" cy="260" rx="900" ry="70" fill="#a8a6d8" opacity=".13" filter="url(#blur)"/><ellipse cx="760" cy="270" rx="600" ry="28" fill="#d6d2f0" opacity=".1" filter="url(#blur)"/>`;for(let i=0;i<260;i++){o+=`<circle cx="${f(r()*1800-100)}" cy="${f(260+(r()+r()+r()-1.5)*70)}" r="${f(.3+r()*.8)}" fill="#fff" opacity="${f(.2+r()*.6)}"/>`}return o+'</g></g>'}
 /* a ridge: valley haze pooling at the foot of the far layers, a hairline of light along the crest */
 function ridge(seed,base,amp,col,step=14){const r=rng(seed),p=[r()*6.3,r()*6.3,r()*6.3],q=[.0025+r()*.002,.009+r()*.005,.03+r()*.02];let d=`M0 ${H} L`,c='';for(let x=0;x<=W;x+=step){const y=base-amp*(Math.sin(x*q[0]+p[0])*.6+Math.sin(x*q[1]+p[1])*.3+Math.sin(x*q[2]+p[2])*.1)-r()*amp*.05;d+=`${x} ${f(y)} L`;c+=(c?'L':'M')+`${x} ${f(y)}`}
@@ -585,25 +593,27 @@ function ridge(seed,base,amp,col,step=14){const r=rng(seed),p=[r()*6.3,r()*6.3,r
   (hex?`<path d="${c}" stroke="${CUR.lite}" stroke-opacity="${far?.2:.1}" stroke-width="1.6" fill="none"/>`:'')}
 const mist=(y,op,seed,col='#c9c2d8')=>{const r=rng(seed);let o=`<g class="drift" style="animation-delay:-${f(r()*30)}s">`;for(let i=0;i<4;i++)o+=`<ellipse cx="${f(r()*W)}" cy="${f(y+(r()-.5)*40)}" rx="${f(300+r()*300)}" ry="${f(20+r()*22)}" fill="${col}" opacity="${op}" filter="url(#blur)"/>`;return o+'</g>'};
 function grass(seed,y0,y1,n,col,h0,h1,w=1.3){const r=rng(seed);let d='';for(let i=0;i<n;i++){const x=r()*W,t=r(),y=y0+(y1-y0)*t,h=(h0+(h1-h0)*r())*(.35+t),l=(r()-.5)*h*.7;d+=`M${f(x)} ${f(y)}q${f(l*.2)} ${f(-h*.6)} ${f(l)} ${f(-h)}`}return `<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`}
-function cattails(seed,x0,x1,yb,n,col='#1a1814',head='#3a2a1c',sc=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(110+r()*170)*sc,b=(r()-.5)*40*sc,y=yb+r()*30*sc;o+=`<g class="sway" style="animation-delay:-${f(r()*6)}s;animation-duration:${f(5+r()*4)}s"><path d="M${f(x)} ${f(y)}q${f(b*.3)} ${f(-h*.5)} ${f(b)} ${f(-h)}" stroke="${col}" stroke-width="${f(2.2*sc)}" fill="none"/><path d="M${f(x)} ${f(y)}q${f(-b*.8-10)} ${f(-h*.4)} ${f(-b-26*sc)} ${f(-h*.75)}" stroke="${col}" stroke-width="${f(3*sc)}" fill="none" opacity=".8"/>${r()<.75?`<rect x="${f(x+b-5*sc)}" y="${f(y-h+14*sc)}" width="${f(10*sc)}" height="${f(34*sc)}" rx="${f(5*sc)}" fill="${head}"/>`:''}</g>`}return o}
+function cattails(seed,x0,x1,yb,n,col='#1a1814',head='#3a2a1c',sc=1){const r=rng(seed);const L=[];for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(110+r()*170)*sc,b=(r()-.5)*40*sc,y=yb+r()*30*sc;r();r();L.push(`<path d="M${f(x)} ${f(y)}q${f(b*.3)} ${f(-h*.5)} ${f(b)} ${f(-h)}" stroke="${col}" stroke-width="${f(2.2*sc)}" fill="none"/><path d="M${f(x)} ${f(y)}q${f(-b*.8-10)} ${f(-h*.4)} ${f(-b-26*sc)} ${f(-h*.75)}" stroke="${col}" stroke-width="${f(3*sc)}" fill="none" opacity=".8"/>${r()<.75?`<rect x="${f(x+b-5*sc)}" y="${f(y-h+14*sc)}" width="${f(10*sc)}" height="${f(34*sc)}" rx="${f(5*sc)}" fill="${head}"/>`:''}`)}return PH('sway',L,4,seed,6.5,6)}
 /* broadleaf trees: same placement as ever (first rng), plus limbs, a ragged leafy edge and light caught on top (second rng) */
-function trees(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+7919),hex=/^#[0-9a-f]{6}$/i.test(col),lit=hex?mix(col,CUR.lite,.2):col;let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),s=sz*(.7+r()*.6),h=170*s;o+=`<g class="tsw" style="animation-delay:-${f(x*13%90/10)}s;animation-duration:${f(8+x%5)}s"><path d="M${f(x-5*s)} ${yb} q${f(4*s)} ${f(-h*.4)} ${f(-2*s)} ${f(-h*.6)} h${f(12*s)} q${f(-4*s)} ${f(h*.2)} ${f(2*s)} ${f(h*.6)}Z" fill="${col}"/><path d="M${f(x)} ${f(yb-h*.42)}q${f(-22*s)} ${f(-24*s)} ${f(-50*s)} ${f(-36*s)}M${f(x+3*s)} ${f(yb-h*.5)}q${f(20*s)} ${f(-22*s)} ${f(46*s)} ${f(-34*s)}" stroke="${col}" stroke-width="${f(4.5*s)}" fill="none" stroke-linecap="round"/>`;let hl='';
+function trees(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+7919),hex=/^#[0-9a-f]{6}$/i.test(col),lit=hex?mix(col,CUR.lite,.2):col;let o='';const L=[];for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),s=sz*(.7+r()*.6),h=170*s;o=`<g><path d="M${f(x-5*s)} ${yb} q${f(4*s)} ${f(-h*.4)} ${f(-2*s)} ${f(-h*.6)} h${f(12*s)} q${f(-4*s)} ${f(h*.2)} ${f(2*s)} ${f(h*.6)}Z" fill="${col}"/><path d="M${f(x)} ${f(yb-h*.42)}q${f(-22*s)} ${f(-24*s)} ${f(-50*s)} ${f(-36*s)}M${f(x+3*s)} ${f(yb-h*.5)}q${f(20*s)} ${f(-22*s)} ${f(46*s)} ${f(-34*s)}" stroke="${col}" stroke-width="${f(4.5*s)}" fill="none" stroke-linecap="round"/>`;let hl='';
  for(let k=0;k<9;k++){const cx=x+(r()-.5)*110*s,cy=yb-h*.6-r()*h*.55,rx=(30+r()*34)*s,ry=(24+r()*24)*s;o+=`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(rx)}" ry="${f(ry)}" fill="${col}"/>`;if(hex&&r2()<.45)hl+=`<ellipse cx="${f(cx-rx*.15)}" cy="${f(cy-ry*.55)}" rx="${f(rx*.55)}" ry="${f(ry*.28)}" fill="${lit}"/>`}
  for(let k=0;k<8;k++){const a=r2()*6.28,cx=x+Math.cos(a)*(62+r2()*16)*s,cy=yb-h*.88+Math.sin(a)*(44+r2()*12)*s;o+=`<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f((9+r2()*12)*s)}" ry="${f((7+r2()*8)*s)}" fill="${col}"/>`}
- if(hl)o+=`<g opacity=".55">${hl}</g>`;o+='</g>'}return o}
+ if(hl)o+=`<g opacity=".55">${hl}</g>`;L.push(o+'</g>')}return PH('tsw',L,4,seed,9,8)}
 /* spruces: tiered, drooping boughs instead of plain triangles, same footprint and placement */
-function spruces(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+4241);let o='';for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(60+r()*90)*sz,y=yb+r()*40*sz,w=h*.24,top=y-h,T=5+Math.floor(r2()*3);
+function spruces(seed,x0,x1,yb,n,col,sz=1){const r=rng(seed),r2=rng(seed+4241);let o='';const L=[];for(let i=0;i<n;i++){const x=x0+(x1-x0)*r(),h=(60+r()*90)*sz,y=yb+r()*40*sz,w=h*.24,top=y-h,T=5+Math.floor(r2()*3);
   const side=sg=>{let d='';for(let t=1;t<=T;t++){const ty=top+h*.94*t/T,re=w*(.22+.78*t/T)*(.85+r2()*.3);d+=`L${f(x+sg*re)} ${f(ty+h*.02)}L${f(x+sg*re*.42)} ${f(ty-h*.03)}`}return d};
-  const R=side(1),L=side(-1).split('L').filter(Boolean).reverse().map(q=>'L'+q).join('');
-  o+=`<path class="tsw" style="animation-delay:-${f(x*7%110/10)}s;animation-duration:${f(10+x%4)}s" d="M${f(x)} ${f(top-h*.03)}${R}L${f(x+w*.07)} ${f(y-h*.02)}L${f(x+w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y-h*.02)}${L}Z" fill="${col}"/>`}return o}
+  const R=side(1),Lf=side(-1).split('L').filter(Boolean).reverse().map(q=>'L'+q).join('');
+  L.push(`<path d="M${f(x)} ${f(top-h*.03)}${R}L${f(x+w*.07)} ${f(y-h*.02)}L${f(x+w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y)}L${f(x-w*.07)} ${f(y-h*.02)}${Lf}Z" fill="${col}"/>`)}return o+PH('tsw',L,4,seed,10,9)}
 const cairn=(x,y,s,col,rim)=>`<g transform="translate(${x} ${y}) scale(${s})">${[[0,0,34,13],[-2,-21,27,11],[3,-38,21,9],[-1,-52,15,7],[1,-63,9,6]].map(([a,b,c,d])=>`<ellipse cx="${a}" cy="${b}" rx="${c}" ry="${d}" fill="${col}"/><path d="M${a-c*.8} ${b-d*.4} q${c*.8} ${-d*1.1} ${c*1.6} 0" stroke="${rim}" stroke-width="1.6" fill="none" opacity=".6"/>`).join('')}</g>`;
 const glyph=(x,y,k=1,o=.5,col='#d9c7a4')=>`<g transform="translate(${x} ${y}) scale(${k})" opacity="${o}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linecap="round"><path d="M-9 0q9 -5 18 0q-9 5 -18 0M-6 -7q6 -4 12 0q-6 4 -12 0M-3.5 -13q3.5 -3 7 0q-3.5 3 -7 0"/></g>`;
-function shimmer(seed,x0,x1,y0,y1,n,col){const r=rng(seed);let o='';for(let i=0;i<n;i++){const y=y0+(y1-y0)*r(),w=10+r()*70*(.4+(y-y0)/(y1-y0+1));o+=`<path d="M${f(x0+(x1-x0)*r())} ${f(y)}h${f(w)}" stroke="${col}" stroke-width="${f(1+r()*1.5)}" stroke-linecap="round" class="shim" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(4+r()*4)}s"/>`}return o}
+function shimmer(seed,x0,x1,y0,y1,n,col){const r=rng(seed);const L=[];for(let i=0;i<n;i++){const y=y0+(y1-y0)*r(),w=10+r()*70*(.4+(y-y0)/(y1-y0+1));L.push(`<path d="M${f(x0+(x1-x0)*r())} ${f(y)}h${f(w)}" stroke="${col}" stroke-width="${f(1+r()*1.5)}" stroke-linecap="round"/>`);r();r()}return `<g data-layer="sky">${PH('shim',L,4,seed,6,5)}</g>`}
 const STAG='M60 105C70 88 110 84 150 86C175 87 192 82 205 70C218 56 228 36 240 22L246 14C252 12 258 16 262 20L286 38C290 42 286 48 280 47L262 44C252 50 244 62 236 78C228 96 226 112 222 124L224 170L230 228L222 230L214 176L208 136L202 180L206 228L198 230L190 182L186 140C160 146 130 146 108 140L100 180L96 228L88 230L86 184L80 150L72 186L76 228L68 230L62 186C56 160 54 140 56 128C50 124 46 116 50 108C52 104 56 104 60 105Z';
 const ANTL='M247 16C238 -8 226 -30 214 -60M240 -2L252 -28M231 -22L244 -50M221 -42L226 -72M253 14C252 -12 249 -34 243 -64M252 -8L266 -30M249 -30L260 -56M244 20L226 12L240 30';
 const stag=(x,y,s,o=1,col='#ece6d8',flip=0)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s}) translate(-160 -230)" opacity="${o}"><ellipse cx="170" cy="110" rx="230" ry="170" fill="url(#cool)" opacity=".55"/><g class="brth" style="animation-delay:-${f(x%47/10)}s;animation-duration:5.6s"><path d="${STAG}" fill="${col}"/><path d="${ANTL}" stroke="${col}" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>`;
 const GOAT='M40 92C58 72 140 66 186 72C194 58 200 44 206 32C210 22 220 16 230 18L262 40C266 46 262 52 254 50L236 46C232 60 224 78 214 92C212 110 206 124 200 130L204 190L196 192L190 140L184 192L176 192L176 136C150 140 110 140 84 134L84 192L76 192L72 140L66 192L58 192L58 134C46 128 36 116 36 104C30 100 28 92 32 88C34 86 38 88 40 92Z';
 const goat=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(-150 -192)"><ellipse cx="150" cy="194" rx="120" ry="10" fill="#000" opacity=".35"/><g class="brth" style="animation-delay:-${f(x%43/10)}s"><path d="${GOAT}" fill="url(#goatg)"/><path d="M220 20C214 4 200 -6 188 -4M252 50L248 66" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><path class="etw" style="transform-origin:226px 28px;animation-delay:-${f(x%71/10)}s" d="M226 26L208 38L224 36" stroke="#a88a62" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="146" cy="138" rx="15" ry="10" fill="#7a5a44"/><path d="M186 72C200 60 214 36 226 24" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".7"/><path d="M60 92C100 74 150 70 186 74" stroke="#f0c88a" stroke-width="3" fill="none" opacity=".55"/></g></g>`;
+/* blend: smoke is a soft warm-grey gradient, no blur filter, no lilac cast */
+const SMKD='<defs><radialGradient id="bksmk"><stop offset="0" stop-color="#8a8078"/><stop offset=".5" stop-color="#8a8078" stop-opacity=".55"/><stop offset="1" stop-color="#8a8078" stop-opacity="0"/></radialGradient></defs>';
 function fire(x,y,s,lit,seed=3){const r=rng(seed);let back='',front='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2,sx=Math.cos(a)*120,sy=Math.sin(a)*34,st=`<ellipse cx="${f(sx)}" cy="${f(sy)}" rx="${f(24+r()*8)}" ry="${f(14+r()*5)}" fill="#26232a"/><path d="M${f(sx-18)} ${f(sy-6)} q18 -12 36 0" stroke="${lit?'#f0a35e':'#6c6678'}" stroke-width="2.5" fill="none" opacity="${lit?f(.4+.5*Math.max(0,-Math.sin(a))+.2):.35}"/>`;if(Math.sin(a)<0)back+=st;else front+=st}
  let o=`<g transform="translate(${x} ${y}) scale(${s})">`;
  if(lit)o+=`<ellipse cx="0" cy="-70" rx="520" ry="360" fill="url(#warm)" class="pulse"/><ellipse cx="0" cy="12" rx="300" ry="70" fill="#f0964a" opacity=".22"/>`;
@@ -614,14 +624,14 @@ function fire(x,y,s,lit,seed=3){const r=rng(seed);let back='',front='';for(let i
   o+=`<ellipse cx="0" cy="-6" rx="58" ry="12" fill="#ffd27a" opacity=".55" class="flick"/>`;
   for(let i=0;i<12;i++)o+=`<circle cx="${f((r()-.5)*70)}" cy="${f(-40-r()*30)}" r="${f(1.4+r()*1.8)}" fill="#ffd38a" class="emb" style="animation-delay:-${f(r()*4.5)}s;animation-duration:${f(3+r()*3)}s"/>`}
  else o+=`<ellipse cx="0" cy="-2" rx="60" ry="14" fill="#4a4448"/>`;
- for(let i=0;i<3;i++)o+=`<ellipse cx="${f((r()-.5)*30)}" cy="${lit?-200:-30}" rx="40" ry="30" fill="#a49cb0" opacity=".25" filter="url(#soft)" class="smk" style="animation-delay:-${f(i*3.3)}s"/>`;
+ o+=SMKD;for(let i=0;i<3;i++)o+=`<g opacity=".36"><ellipse cx="${f((r()-.5)*30)}" cy="${lit?-200:-30}" rx="48" ry="36" fill="url(#bksmk)" class="smk" style="animation-delay:-${f(i*3.3)}s"/></g>`;
  return o+front+'</g>'}
 function house(x,y,s,lit,smoke,seed=5){let o=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="200" cy="204" rx="240" ry="16" fill="#000" opacity=".35"/>`;
  if(lit)o+=`<ellipse cx="110" cy="140" rx="260" ry="160" fill="url(#warm)" class="pulse"/>`;
  o+=`<path d="M0 204C-2 140 6 92 30 66L372 66C394 92 402 140 400 204Z" fill="url(#cob)"/><path d="M-26 74C40 -6 360 -6 426 74C380 62 20 62 -26 74Z" fill="#2c3626"/>`+grass(seed,22,70,160,'#4a5a3a',8,26,1.6).replace('<path','<path transform="translate(-26 0) scale(.28 1)"');
  o+=`<path d="M70 162V124Q70 96 104 96Q138 96 138 124V162Z" fill="${lit?'#ffcd7c':'#15141e'}"/><path d="M104 96V162M70 128H138" stroke="#3a2a1c" stroke-width="4"/>`;
  o+=`<path d="M244 204V136Q244 104 276 104Q308 104 308 136V204Z" fill="#2a1a10"/><circle cx="296" cy="160" r="4" fill="#a98a5a"/><rect x="318" y="6" width="26" height="50" fill="#3c2f28"/>`;
- if(smoke)for(let i=0;i<3;i++)o+=`<ellipse cx="331" cy="-6" rx="22" ry="16" fill="#9c96a6" opacity=".3" filter="url(#soft)" class="smk" style="animation-delay:-${i*3.3}s"/>`;
+ if(smoke){o+=SMKD;for(let i=0;i<3;i++)o+=`<g opacity=".36"><ellipse cx="331" cy="-6" rx="27" ry="20" fill="url(#bksmk)" class="smk" style="animation-delay:-${i*3.3}s"/></g>`}
  return o+'</g>'}
 function barn(x,y,s,glow){let o=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="170" cy="262" rx="210" ry="14" fill="#000" opacity=".35"/><path d="M0 260V110L48 42L170 0L292 42L340 110V260Z" fill="#3b2121"/>`;for(let i=1;i<17;i++)o+=`<path d="M${i*20} ${i<3||i>14?100:40} V260" stroke="#2a1616" stroke-width="2"/>`;
  o+=`<path d="M120 260V150H220V260Z" fill="#241212"/><path d="M120 150L220 260M220 150L120 260" stroke="#4e2f28" stroke-width="5"/><path d="M48 42L170 0L292 42" stroke="#5a3a30" stroke-width="4" fill="none"/>`;
@@ -631,16 +641,16 @@ const cob=`<linearGradient id="cob" x1="0" y1="0" x2="1" y2="0"><stop offset="0"
 const land=(p,y,seed)=>`<path d="M0 ${y} Q400 ${y-30} 800 ${y-10} T${W} ${y-20} V${H} H0Z" fill="${p===CUR?'url(#gnd)':p.ground}"/><path d="M0 ${y} Q400 ${y-30} 800 ${y-10} T${W} ${y-20}" stroke="${p.lite}" stroke-opacity=".14" stroke-width="2" fill="none"/>`;
 /* ---- atmosphere kit: light, weather and small living things ---- */
 const halo=(x,y,r,o=.6,g='halo')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" opacity="${o}"/>`;
-const moon=(x,y,R=30,o=.95)=>'<g class="pxs">'+halo(x,y,R*7,.6,'mhalo')+`<circle cx="${x}" cy="${y}" r="${R}" fill="#efe9da" opacity="${o}"/><circle cx="${f(x-R*.3)}" cy="${f(y-R*.12)}" r="${f(R*.28)}" fill="#cfc8ba" opacity=".45"/><circle cx="${f(x+R*.28)}" cy="${f(y+R*.32)}" r="${f(R*.18)}" fill="#cfc8ba" opacity=".4"/><circle cx="${f(x+R*.36)}" cy="${f(y-R*.36)}" r="${f(R*.11)}" fill="#cfc8ba" opacity=".35"/></g>`;
+const moon=(x,y,R=30,o=.95)=>'<g class="pxs">'+halo(x,y,R*7,.6,'mhalo')+`<circle cx="${x}" cy="${y}" r="${R}" fill="#efe6d2" opacity="${o}"/><circle cx="${f(x-R*.3)}" cy="${f(y-R*.12)}" r="${f(R*.28)}" fill="#cfc8ba" opacity=".45"/><circle cx="${f(x+R*.28)}" cy="${f(y+R*.32)}" r="${f(R*.18)}" fill="#cfc8ba" opacity=".4"/><circle cx="${f(x+R*.36)}" cy="${f(y-R*.36)}" r="${f(R*.11)}" fill="#cfc8ba" opacity=".35"/></g>`;
 /* shafts of light from (x,y), fanning around dir degrees (90 is straight down) */
 function rays(x,y,n,len,spread,dir=90,seed=1,op=1){const r=rng(seed);let o=`<g opacity="${op}">`;for(let i=0;i<n;i++){const a=(dir+(n>1?i/(n-1)-.5:0)*spread+(r()-.5)*6)*Math.PI/180,w=.02+r()*.035,L=len*(.7+r()*.4);
   o+=`<path d="M${x} ${y}L${f(x+Math.cos(a-w)*L)} ${f(y+Math.sin(a-w)*L)}L${f(x+Math.cos(a+w)*L)} ${f(y+Math.sin(a+w)*L)}Z" fill="url(#rayg)" class="ray" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(9+r()*8)}s"/>`}return o+'</g>'}
 /* a soft horizontal band of air: mist lying in a valley, haze over a field */
 const haze=(y,h,col,op=.3)=>{const id=`hz${Math.round(y)}_${Math.round(h)}`;return `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".5" stop-color="${col}" stop-opacity="${op}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><rect x="0" y="${f(y-h/2)}" width="${W}" height="${h}" fill="url(#${id})"/>`};
-function snow(seed,n,x0=0,x1=W,col='#f2f0f8',k=1){const r=rng(seed);let o='';for(let i=0;i<n;i++){const z=r();o+=`<g opacity="${f(.35+z*.6)}"><circle cx="${f(x0+r()*(x1-x0))}" cy="${f(r()*100-40)}" r="${f((.9+z*2.6)*k)}" fill="${col}" class="snow" style="animation-delay:-${f(r()*20)}s;animation-duration:${f(11+(1-z)*14)}s"/></g>`}return o}
-function steam(x,y,n=4,w=40,seed=1){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${f(x+(r()-.5)*w*.5)}" cy="${y}" rx="${f(w*(.8+r()*.5))}" ry="${f(w*(.6+r()*.4))}" fill="url(#stm)" class="steam" style="transform-origin:${x}px ${y}px;animation-delay:-${f(i*7/n+r())}s;animation-duration:${f(6+r()*3)}s"/>`;return o}
-function sparks(seed,x,y,w,n,col='#ffd38a'){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x+(r()-.5)*w)}" cy="${f(y-r()*20)}" r="${f(1+r()*1.8)}" fill="${col}" class="spark" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(2.6+r()*2.8)}s"/>`;return o}
-function leaves(seed,n,x0,x1,y0,cols){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*60)}" rx="${f(5+r()*4)}" ry="${f(2.5+r()*2)}" fill="${cols[i%cols.length]}" class="leaf" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(11+r()*9)}s"/>`;return o}
+function snow(seed,n,x0=0,x1=W,col='#f2f0f8',k=1){const r=rng(seed);n=PCAP(n,80,30);let o='';for(let i=0;i<n;i++){const z=r();o+=`<g opacity="${f(.35+z*.6)}"><circle cx="${f(x0+r()*(x1-x0))}" cy="${f(r()*100-40)}" r="${f((.9+z*2.6)*k)}" fill="${col}" class="snow" style="animation-delay:-${f(r()*20)}s;animation-duration:${f(11+(1-z)*14)}s"/></g>`}return o}
+function steam(x,y,n=4,w=40,seed=1){const r=rng(seed);n=PCAP(n,8,4);let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${f(x+(r()-.5)*w*.5)}" cy="${y}" rx="${f(w*(.8+r()*.5))}" ry="${f(w*(.6+r()*.4))}" fill="url(#stm)" class="steam" style="transform-origin:${x}px ${y}px;animation-delay:-${f(i*7/n+r())}s;animation-duration:${f(6+r()*3)}s"/>`;return o}
+function sparks(seed,x,y,w,n,col='#ffd38a'){const r=rng(seed);n=PCAP(n,16,8);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x+(r()-.5)*w)}" cy="${f(y-r()*20)}" r="${f(1+r()*1.8)}" fill="${col}" class="spark" style="animation-delay:-${f(r()*5)}s;animation-duration:${f(2.6+r()*2.8)}s"/>`;return o}
+function leaves(seed,n,x0,x1,y0,cols){const r=rng(seed);n=PCAP(n,14,6);let o='';for(let i=0;i<n;i++)o+=`<ellipse cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*60)}" rx="${f(5+r()*4)}" ry="${f(2.5+r()*2)}" fill="${cols[i%cols.length]}" class="leaf" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(11+r()*9)}s"/>`;return o}
 const pk=s=>s.visits>=4?'night':s.visits>=2?'late':'dusk';
 /* ================= dream layer: nature that turns quietly strange =================
  A library of slow, glowing, living patterns. Each helper returns SVG markup in the 1600 by 900 viewBox and is safe
@@ -659,7 +669,7 @@ const dlv=(L)=>Math.max(0,Math.min(3,+L||0));
 /* soft bloom of light that swells and settles */
 function bloom(x,y,r,col='#ffd27a',o=.5){const[u,d]=dfill(col);return `${d}<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="${u}" class="dbl" style="animation-delay:-${f(((x*7+y)%11))}s"/></g>`}
 /* bioluminescent specks: a bright core in a coloured glow, rising and fading (max 40) */
-function biolum(seed,n,x0=0,x1=W,y0=300,y1=H,cols=DCOL.slice(0,3),size=1){const r=rng(seed);n=Math.min(40,n|0);let o='',d='';cols.forEach(c=>{d+=dfill(c)[1]});
+function biolum(seed,n,x0=0,x1=W,y0=300,y1=H,cols=DCOL.slice(0,3),size=1){const r=rng(seed);n=PCAP(Math.min(40,n|0),40,20);let o='',d='';cols.forEach(c=>{d+=dfill(c)[1]});
  for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0)),R=f((1.1+r()*2.3)*size),c=cols[i%cols.length];
   o+=`<g class="dbio" style="animation-delay:-${f(r()*14)}s;animation-duration:${f(9+r()*9)}s"><circle cx="${x}" cy="${y}" r="${f(R*7)}" fill="${dfill(c)[0]}"/><circle cx="${x}" cy="${y}" r="${R}" fill="#f6fff9"/></g>`}
  return d+o}
@@ -723,7 +733,7 @@ function dream(L,o={}){L=dlv(L);if(!L)return '';
 
 /* ================= scenes ================= */
 const ART={
- black:(s,n)=>`<rect width="${W}" height="${H}" fill="#000"/>`+(n.k=='wait'?`<g opacity=".5"><ellipse cx="800" cy="520" rx="60" ry="40" fill="#5a5560" filter="url(#soft)" class="smk"/><ellipse cx="820" cy="520" rx="50" ry="36" fill="#5a5560" filter="url(#soft)" class="smk" style="animation-delay:-5s"/></g>`:'')+(n.k=='door'?`<rect x="740" y="250" width="120" height="420" fill="#0e1026"/>${stars(30,21,0)}`.replace(/cy="0"/g,'cy="300"'):''),
+ black:(s,n)=>`<rect width="${W}" height="${H}" fill="#000"/>`+(n.k=='wait'?`${SMKD}<g opacity=".3"><ellipse cx="800" cy="520" rx="72" ry="48" fill="url(#bksmk)" class="smk"/><ellipse cx="820" cy="520" rx="60" ry="44" fill="url(#bksmk)" class="smk" style="animation-delay:-5s"/></g>`:'')+(n.k=='door'?`<rect x="740" y="250" width="120" height="420" fill="#0e1026"/>${stars(30,21,0)}`.replace(/cy="0"/g,'cy="300"'):''),
  road:()=>{const p=PAL.night;let o=defs(p)+skyL(p,800,640)+milky(4)+stars(260,7,560)+ridge(11,560,90,p.far)+mist(560,.16,2)+haze(610,110,'#9aa0d0',.16)+ridge(12,640,50,p.mid)+halo(1240,600,26,.8)+`<rect x="1236" y="594" width="7" height="6" fill="#ffd690" opacity=".8"/>`+`<path d="M640 ${H} C700 760 760 660 792 600 L808 600 C842 660 900 760 960 ${H}Z" fill="#1d1c2a"/><path d="M700 ${H} C740 780 780 680 798 600" stroke="#2a2938" stroke-width="3" fill="none"/>`;
   [[880,860,1.4],[840,740,.95],[822,680,.66],[812,640,.46],[806,616,.32]].forEach(([x,y,k])=>o+=cairn(x,y,k*1.6,'#3c3a48','#9aa0c8'));
   o+=glyph(884,742,1.4,.45,'#b8bfe0');
@@ -823,7 +833,7 @@ const IRIS=`<g class="iris"><circle cx="800" cy="450" r="2000" fill="none" strok
 let MG='#ffd88a'; /* the glow colour of the small world being painted */
 const mdefs=(bg,glow,extra='')=>(MG=glow,`<defs><radialGradient id="mbg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="${bg[0]}"/><stop offset=".55" stop-color="${bg[1]}"/><stop offset="1" stop-color="${bg[2]}"/></radialGradient>
 <radialGradient id="mgl"><stop offset="0" stop-color="${glow}" stop-opacity=".9"/><stop offset=".4" stop-color="${glow}" stop-opacity=".22"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
-<radialGradient id="mcell" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset=".6" stop-color="${glow}" stop-opacity=".1"/><stop offset=".9" stop-color="${glow}" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></radialGradient>
+<radialGradient id="mcell" cx="40%" cy="35%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="${glow}" stop-opacity=".1"/><stop offset=".9" stop-color="${glow}" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".42"/></radialGradient>
 <radialGradient id="mlens" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="830"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".64" stop-color="#000" stop-opacity="0"/><stop offset=".86" stop-color="#05040a" stop-opacity=".6"/><stop offset="1" stop-color="#05040a" stop-opacity=".95"/></radialGradient>
 <filter id="mbl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
 <filter id="msf" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>${extra}</defs>`);
@@ -839,8 +849,8 @@ const mlens=`<rect width="${W}" height="${H}" fill="url(#mlens)"/><g class="boke
 const anim=(r,a,b)=>`animation-delay:-${f(r()*a)}s;animation-duration:${f(b+r()*b)}s`;
 function cells(seed,n,a,r0,r1,col,o={}){const r=rng(seed);let s='';for(let i=0;i<n;i++){const x=f(a[0]+r()*(a[2]-a[0])),y=f(a[1]+r()*(a[3]-a[1])),R=r0+r()*(r1-r0),sx=o.ov?1.2+r()*.2:1;let bud='';
   if(o.bud&&r()<.55){const an=r()*6.28;bud=`<circle cx="${f(Math.cos(an)*R*sx*.98)}" cy="${f(Math.sin(an)*R*.9)}" r="${f(R*.42)}" fill="url(#mcell)" stroke="${col}" stroke-opacity=".55" stroke-width="1.5"/>`}
-  s+=`<g transform="translate(${x} ${y})"><g class="${o.cls||'mbob'}" style="${anim(r,12,8)}"><ellipse rx="${f(R*sx)}" ry="${f(R)}" fill="url(#mcell)" stroke="${col}" stroke-opacity=".6" stroke-width="${f(1+R/40)}"/>${o.nuc===0?'':`<ellipse cx="${f(R*.15)}" cy="${f(-R*.1)}" rx="${f(R*.3)}" ry="${f(R*.22)}" fill="${col}" opacity=".26"/>`}${bud}<ellipse cx="${f(-R*.35*sx)}" cy="${f(-R*.45)}" rx="${f(R*.22)}" ry="${f(R*.09)}" fill="#fff" opacity=".35"/></g></g>`}return s}
-function bubs(seed,n,a,r0,r1,col,cls='mrise'){const r=rng(seed);let s='';for(let i=0;i<n;i++){const x=a[0]+r()*(a[2]-a[0]),y=a[1]+r()*(a[3]-a[1]),R=r0+r()*(r1-r0);s+=`<g class="${cls}" style="${anim(r,24,14)}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="url(#mcell)" stroke="${col}" stroke-opacity=".5"/><ellipse cx="${f(x-R*.35)}" cy="${f(y-R*.4)}" rx="${f(R*.26)}" ry="${f(R*.12)}" fill="#fff" opacity=".5"/></g>`}return s}
+  s+=`<g transform="translate(${x} ${y})"><g class="${o.cls||'mbob'}" style="${anim(r,12,8)}"><ellipse rx="${f(R*sx)}" ry="${f(R)}" fill="url(#mcell)" stroke="${col}" stroke-opacity=".6" stroke-width="${f(1+R/40)}"/>${o.nuc===0?'':`<ellipse cx="${f(R*.15)}" cy="${f(-R*.1)}" rx="${f(R*.3)}" ry="${f(R*.22)}" fill="${col}" opacity=".26"/>`}${bud}<ellipse cx="${f(-R*.35*sx)}" cy="${f(-R*.45)}" rx="${f(R*.22)}" ry="${f(R*.09)}" fill="#fff" opacity=".18"/></g></g>`}return s}
+function bubs(seed,n,a,r0,r1,col,cls='mrise'){const r=rng(seed);n=PCAP(n,60,24);let s='';for(let i=0;i<n;i++){const x=a[0]+r()*(a[2]-a[0]),y=a[1]+r()*(a[3]-a[1]),R=r0+r()*(r1-r0);s+=`<g class="${cls}" style="${anim(r,24,14)}"><circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="url(#mcell)" stroke="${col}" stroke-opacity=".5"/><ellipse cx="${f(x-R*.35)}" cy="${f(y-R*.4)}" rx="${f(R*.26)}" ry="${f(R*.12)}" fill="#fff" opacity=".26"/></g>`}return s}
 function rods(seed,n,a,col,len,o={}){const r=rng(seed);let s='';for(let i=0;i<n;i++){const x=a[0]+r()*(a[2]-a[0]),y=a[1]+r()*(a[3]-a[1]),an=r()*6.28,l=len*(.6+r()*.7),dx=Math.cos(an)*l/2,dy=Math.sin(an)*l/2;
   if(o.chain){let c='';const k=4+Math.floor(r()*5),rr=len*.22;for(let j=0;j<k;j++)c+=`<circle cx="${f(x+Math.cos(an)*j*rr*2+Math.sin(j*.9)*rr*.6)}" cy="${f(y+Math.sin(an)*j*rr*2)}" r="${f(rr)}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-opacity=".8" stroke-width="1.5"/>`;s+=`<g class="mdr" style="${anim(r,14,9)}">${c}</g>`}
   else s+=`<path class="mdr" style="${anim(r,14,9)}" d="M${f(x-dx)} ${f(y-dy)}L${f(x+dx)} ${f(y+dy)}" stroke="${col}" stroke-width="${f(len*.28)}" stroke-linecap="round" opacity="${f(.45+r()*.45)}"/>`}return s}
@@ -912,8 +922,8 @@ ART.msoil=(f0=>(s,n)=>f0(s,n).replace('</defs>','<radialGradient id="mred"><stop
 /* a shooting star: crosses in under a second, then the sky is still for a long while */
 const meteor=(x,y,delay=0,dur=17)=>`<g class="shoot" style="animation-delay:-${delay}s;animation-duration:${dur}s"><path d="M${x} ${y}l-150 -94" stroke="url(#metg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fffaf0"/></g><linearGradient id="metg" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffaf0" stop-opacity=".9"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></linearGradient>`;
 const LDEF=`<defs><radialGradient id="lw"><stop offset="0" stop-color="#ffe3b0" stop-opacity=".95"/><stop offset=".25" stop-color="#f6a85a" stop-opacity=".35"/><stop offset="1" stop-color="#f19a4c" stop-opacity="0"/></radialGradient><radialGradient id="lm"><stop offset="0" stop-color="#e4e0ec" stop-opacity=".7"/><stop offset="1" stop-color="#e4e0ec" stop-opacity="0"/></radialGradient><radialGradient id="lc"><stop offset="0" stop-color="#d6e4f4" stop-opacity=".5"/><stop offset="1" stop-color="#9fb6d6" stop-opacity="0"/></radialGradient></defs>`;
-function ffly(seed,x0,x1,y0,y1,n){const r=rng(seed);let o='';for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0));o+=`<g class="ffly" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(7+r()*7)}s"><circle cx="${x}" cy="${y}" r="14" fill="url(#lw)" opacity=".5"/><circle cx="${x}" cy="${y}" r="2.6" fill="#f7eab0"/></g>`}return o}
-function motes(seed,x0,x1,y0,y1,n,col='#ffe6b8'){const r=rng(seed);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*(y1-y0))}" r="${f(1+r()*1.8)}" fill="${col}" class="mote" style="animation-delay:-${f(r()*18)}s;animation-duration:${f(12+r()*10)}s"/>`;return o}
+function ffly(seed,x0,x1,y0,y1,n){const r=rng(seed);n=PCAP(n,16,8);let o='';for(let i=0;i<n;i++){const x=f(x0+r()*(x1-x0)),y=f(y0+r()*(y1-y0));o+=`<g class="ffly" style="animation-delay:-${f(r()*12)}s;animation-duration:${f(7+r()*7)}s"><circle cx="${x}" cy="${y}" r="14" fill="url(#lw)" opacity=".5"/><circle cx="${x}" cy="${y}" r="2.6" fill="#f7eab0"/></g>`}return o}
+function motes(seed,x0,x1,y0,y1,n,col='#ffe6b8'){const r=rng(seed);n=PCAP(n,30,12);let o='';for(let i=0;i<n;i++)o+=`<circle cx="${f(x0+r()*(x1-x0))}" cy="${f(y0+r()*(y1-y0))}" r="${f(1+r()*1.8)}" fill="${col}" class="mote" style="animation-delay:-${f(r()*18)}s;animation-duration:${f(12+r()*10)}s"/>`;return o}
 function rips(seed,pts,col='#e8e2f0'){const r=rng(seed);return pts.map(([x,y,w])=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${f(w*.16)}" fill="none" stroke="${col}" stroke-width="2.5" class="rip" style="transform-origin:${x}px ${y}px;animation-delay:-${f(r()*6)}s;animation-duration:${f(5+r()*3)}s"/>`).join('')}
 const breathAt=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="34" ry="16" fill="url(#lm)" class="breath" style="transform-origin:${x}px ${y}px"/><ellipse cx="${x}" cy="${y}" rx="30" ry="14" fill="url(#lm)" class="breath" style="transform-origin:${x}px ${y}px;animation-delay:-2.35s"/>`;
 const point=(x,y,k)=>`<g class="grow" style="transform-origin:${x}px ${y}px"><circle cx="${x}" cy="${y}" r="${f(220*k)}" fill="url(#lw)" opacity=".55"/><circle cx="${x}" cy="${y}" r="${f(3*k+1)}" fill="#fff1d4"/></g>`;
@@ -1135,3 +1145,148 @@ Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,b
    clouds,halo,moon,rays,haze,snow,steam,sparks,leaves,meteor,get CUR(){return CUR},
    DCOL,DNIGHT,DWARM,DDEFS,dream,bloom,biolum,aurora,lightLines,kaleido,mandala,phyllo,fractal,breathe,get DL(){return DL},
    ...CREATURES}});
+
+/* ===== blend additions ===== */
+/* Everything below is new for homestead/blend (track T4). The art kit above is the storybook's, with only these surgical edits:
+   phase groups for twinkles, shimmer, cattails and tree sway (PH), particle caps (PCAP), smoke as a warm-grey gradient with
+   no filter (SMKD), moon and star whites clamped to #efe6d2, stars and shimmer marked data-layer="sky", softer gloss on small-world
+   cells and bubbles.
+   New here, all optional and safe to call guarded (HS.art.lamp?HS.art.lamp(...):''):
+     HS.steps(kind,n,o)                     footsteps: kind dirt|grass|stone|wood|snow|soft, o {gap,v,pan,at,fade}
+     HS.art.lamp(x,y,r,warmth)              a pool of lamplight (warmth 0 cool to 1 ember)
+     HS.art.windowWash(x,y,w,h,o)           light spilling from a window or door onto the ground, o {warmth,op,dir}
+     HS.art.flame(x,y,s,o)                  layered tongues, flicker by opacity and scale from the bottom, o {seed,op}
+     HS.art.smokeWisp(x,y,s,o)              two or three warm-grey wisps rising, o {n,op,lean}
+     HS.art.mw.{milk,ink,seed,apple,vinegar,egg}(seed,o)   signature motions for small worlds (inside mdefs)
+     HS.art.nightLife(seed,o)               fall night: moths round a light and cricket glints in the grass (instead of fireflies)
+     HS.art.leafFall(seed,n,o) HS.art.breathMist(x,y,s) HS.art.dust(x,y,w,h,n,o)   ambient life, low counts
+   Sound audit (C8): every sound name used by engine.js, worlds.js and the four regions (sfx, snd, sound, play) exists in snd/
+   or is synthesized or registered (c_bare is c_water's own). Close-match aliases are registered below for names an engine
+   default may ask for (by verb: take, open, use, put, pour, cut, knock; by material: wood, stone, water, earth, metal, fibre,
+   seed, ash, alive, glass; and door, page, latch, splash, drip, match). A region's own sfx of the same name wins. */
+(()=>{
+const A=HS.art,f=A.f,rng=A.rng;
+const RM=(()=>{try{return matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}})();
+const CO=(()=>{try{return matchMedia('(pointer:coarse)').matches}catch(e){return false}})();
+const cap=(n,desk,phone)=>Math.max(0,Math.min(n|0,CO?phone:desk));
+/* the motions, injected once: transforms and opacity only; reduced motion shows a still frame; a hidden page pauses */
+try{if(!document.getElementById('bk-css')){const st=document.createElement('style');st.id='bk-css';st.textContent=`
+.bkfl{transform-box:fill-box;transform-origin:50% 100%;animation:bkfl 1.6s ease-in-out infinite alternate}
+@keyframes bkfl{0%{transform:scale(1,1);opacity:.92}45%{transform:scale(.94,1.07);opacity:1}100%{transform:scale(1.04,.93);opacity:.85}}
+.bklamp{animation:bklamp 3.2s ease-in-out infinite alternate}
+@keyframes bklamp{from{opacity:.82}to{opacity:1}}
+.bkwisp{transform-box:fill-box;transform-origin:50% 100%;animation:bkwisp 9s linear infinite;opacity:0}
+@keyframes bkwisp{0%{transform:translate(0,0) scale(.6);opacity:0}18%{opacity:1}100%{transform:translate(var(--lean,40px),-260px) scale(1.9);opacity:0}}
+.bkglob{animation:bkglob 16s ease-in-out infinite alternate}
+@keyframes bkglob{from{transform:translate(-14px,8px)}to{transform:translate(16px,-12px)}}
+.bkset{animation:bkset 13s linear infinite;opacity:0}
+@keyframes bkset{0%{transform:translate(0,-40px);opacity:0}15%{opacity:.9}80%{opacity:.7}100%{transform:translate(8px,150px);opacity:0}}
+.bkunc{transform-box:fill-box;transform-origin:20% 80%;animation:bkunc 18s ease-in-out infinite alternate}
+@keyframes bkunc{from{transform:rotate(-22deg) scale(.9)}to{transform:rotate(6deg) scale(1.04)}}
+.bkwall{animation:bkwall 7s ease-in-out infinite alternate}
+@keyframes bkwall{from{opacity:.35}to{opacity:.85}}
+.bkthr{transform-box:fill-box;transform-origin:50% 0%;animation:bkthr 11s ease-in-out infinite alternate}
+@keyframes bkthr{from{transform:skewX(-6deg) translateY(-4px)}to{transform:skewX(5deg) translateY(6px)}}
+.bkmem{transform-box:fill-box;transform-origin:50% 50%;animation:bkmem 6.5s ease-in-out infinite alternate}
+@keyframes bkmem{from{transform:scale(.985)}to{transform:scale(1.02)}}
+.bkmoth{animation:bkmoth 7s ease-in-out infinite}
+@keyframes bkmoth{0%{transform:translate(0,0)}25%{transform:translate(26px,-18px)}50%{transform:translate(4px,-34px)}75%{transform:translate(-24px,-12px)}100%{transform:translate(0,0)}}
+.bkwing{transform-box:fill-box;transform-origin:50% 50%;animation:bkwing .32s ease-in-out infinite alternate}
+@keyframes bkwing{from{transform:scaleX(1)}to{transform:scaleX(.35)}}
+.bkleaf{animation:bkleaf 18s linear infinite;opacity:0}
+@keyframes bkleaf{0%{transform:translate(0,-30px) rotate(0);opacity:0}10%{opacity:.85}50%{transform:translate(-90px,260px) rotate(160deg)}90%{opacity:.7}100%{transform:translate(-40px,560px) rotate(330deg);opacity:0}}
+.bkmist{transform-box:fill-box;transform-origin:0% 50%;animation:bkmist 4.6s ease-out infinite;opacity:0}
+@keyframes bkmist{0%{transform:translate(0,0) scale(.4);opacity:0}25%{opacity:.5}100%{transform:translate(40px,-14px) scale(1.6);opacity:0}}
+.bkdust{animation:bkdust 20s ease-in-out infinite alternate}
+@keyframes bkdust{0%{transform:translate(0,0);opacity:.15}50%{opacity:.8}100%{transform:translate(18px,-46px);opacity:.25}}
+.bkspin{transform-box:fill-box;transform-origin:50% 50%;animation:bkspin 30s linear infinite}
+@keyframes bkspin{to{transform:rotate(360deg)}}
+.bkrow{animation:bkrow 9s ease-in-out infinite alternate}
+@keyframes bkrow{from{transform:translate(-30px,6px)}to{transform:translate(30px,-6px)}}
+.bkember{transform-box:fill-box;transform-origin:50% 50%;animation:bkember 5s ease-in-out infinite alternate}
+@keyframes bkember{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.08)}}
+html.bk-hidden .scene *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.bkfl,.bklamp,.bkglob,.bkunc,.bkwall,.bkthr,.bkmem,.bkmoth,.bkwing,.bkdust,.bkspin,.bkrow,.bkember{animation:none}
+ .bkwisp,.bkset,.bkleaf,.bkmist{animation:none;opacity:.35}}`;document.head.appendChild(st)}}catch(e){}
+try{document.addEventListener('visibilitychange',()=>{try{document.documentElement.classList.toggle('bk-hidden',!!document.hidden)}catch(e){}})}catch(e){}
+
+/* ---------- sound: footsteps from outside the sound engine, and close-match aliases ---------- */
+let STEP=null;
+const AL={take:['cloth_1','soft_1'],open:['hinge_1','latch_1'],use:['wood_knock_1','soft_1'],put:['soft_1'],pour:['splash_1','plop_1'],cut:['knife_1'],knock:['wood_knock_1','wood_knock_2'],
+ wood:['wood_knock_1','wood_knock_2','wood_light_1'],stone:['arc_stone_1','arc_stone_2','waters_stone_1'],water:['plop_1','plop_2','plop_3'],earth:['mud_1','mud_2','crumble_1'],
+ metal:['tin_1','chain_1','iron_open_1'],fibre:['cloth_1','tear_1'],seed:['garden_rattle_1'],ash:['crumble_1','hearth_sweep'],alive:['soft_1','cloth_1'],glass:['glass_1','jar_1'],
+ door:['door_open_1'],page:['page_1','paper_1','arc_page'],latch:['latch_1'],splash:['splash_1','splash_2'],drip:['waters_drip_1','waters_drip_2'],match:['match_1','match_2']};
+const sfx={__bkSteps:k=>{const a=STEP;if(a)k.steps(a.kind,a.n,a.gap,a.v,a.o)}};
+for(const[nm,L]of Object.entries(AL))sfx[nm]=k=>k.play(L,{v:.14,w:.25});
+try{HS.ext({sfx})}catch(e){}
+HS.steps=(kind='dirt',n=3,o={})=>{STEP={kind,n:Math.max(1,Math.min(8,n|0)),gap:o.gap||.5,v:o.v||.14,o};try{HS.sfx('__bkSteps')}catch(e){}STEP=null};
+HS.soundAliases=Object.keys(AL);
+
+/* ---------- light ---------- */
+const warmC=w=>{w=Math.max(0,Math.min(1,w==null?.7:w));return[A.mix('#d8dcea','#ffe2ae',w),A.mix('#a9b4d0','#f2a65a',w)]};
+const gid=(p,c)=>p+c[0].slice(1)+c[1].slice(1);
+function lamp(x,y,r=120,warmth=.7){const c=warmC(warmth),id=gid('bkl',c);
+  return `<defs><radialGradient id="${id}"><stop offset="0" stop-color="${c[0]}" stop-opacity=".85"/><stop offset=".22" stop-color="${c[1]}" stop-opacity=".32"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient></defs>`+
+   `<g class="bklamp"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="url(#${id})"/></g><circle cx="${f(x)}" cy="${f(y)}" r="${f(Math.max(2,r*.03))}" fill="${c[0]}" opacity=".9"/>`}
+function windowWash(x,y,w=60,h=80,o={}){const c=warmC(o.warmth),id=gid('bkw',c),op=o.op==null?.5:o.op,dir=o.dir||1,L=h*2.2;
+  return `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}" stop-opacity=".55"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></linearGradient></defs>`+
+   `<g opacity="${op}" class="bklamp"><rect x="${f(x-w/2)}" y="${f(y-h/2)}" width="${f(w)}" height="${f(h)}" rx="${f(w*.12)}" fill="${c[0]}" opacity=".75"/>`+
+   `<path d="M${f(x-w/2)} ${f(y+h/2)}L${f(x+w/2)} ${f(y+h/2)}L${f(x+w*.9+dir*w*.6)} ${f(y+h/2+L)}L${f(x-w*.9+dir*w*.6)} ${f(y+h/2+L)}Z" fill="url(#${id})"/></g>`}
+const FLG=`<defs><radialGradient id="bkfo" cx="50%" cy="85%" r="70%"><stop offset="0" stop-color="#ffd27a"/><stop offset=".55" stop-color="#f08a3c" stop-opacity=".85"/><stop offset="1" stop-color="#b8442a" stop-opacity="0"/></radialGradient><radialGradient id="bkfi" cx="50%" cy="85%" r="60%"><stop offset="0" stop-color="#fff4d8"/><stop offset=".6" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb060" stop-opacity="0"/></radialGradient></defs>`;
+function flame(x,y,s=1,o={}){const r=rng(o.seed||7);let g=FLG+`<g transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" opacity="${o.op==null?1:o.op}"><ellipse cx="0" cy="-6" rx="46" ry="16" fill="#ffb060" opacity=".25"/>`;
+  [[0,'bkfo',1,1.7],[-12,'bkfo',.66,1.4],[13,'bkfo',.7,1.9],[0,'bkfi',.6,1.2],[4,'bkfi',.36,1]].forEach(([dx,c,k,du])=>{const lean=(r()-.5)*18;
+   g+=`<path class="bkfl" style="animation-duration:${f(du*(.9+r()*.2))}s;animation-delay:-${f(r()*2)}s" d="M${f(dx-16*k)} 0C${f(dx-30*k)} ${f(-24*k)} ${f(dx-16*k)} ${f(-56*k)} ${f(dx-4*k)} ${f(-82*k)}C${f(dx+lean*k*.2)} ${f(-98*k)} ${f(dx+lean*k*.7)} ${f(-108*k)} ${f(dx+lean*k)} ${f(-120*k)}C${f(dx+6*k)} ${f(-92*k)} ${f(dx+18*k)} ${f(-70*k)} ${f(dx+24*k)} ${f(-36*k)}C${f(dx+28*k)} ${f(-16*k)} ${f(dx+22*k)} ${f(-4*k)} ${f(dx+16*k)} 0Z" fill="url(#${c})"/>`});
+  return g+'</g>'}
+function smokeWisp(x,y,s=1,o={}){const n=cap(o.n||3,3,2),r=rng(o.seed||Math.round(x+y));let g=`<defs><radialGradient id="bkwg"><stop offset="0" stop-color="#8a8078"/><stop offset=".55" stop-color="#8a8078" stop-opacity=".5"/><stop offset="1" stop-color="#8a8078" stop-opacity="0"/></radialGradient></defs><g opacity="${o.op==null?.18:o.op}">`;
+  for(let i=0;i<n;i++)g+=`<ellipse cx="${f(x+(r()-.5)*10*s)}" cy="${f(y)}" rx="${f(22*s)}" ry="${f(18*s)}" fill="url(#bkwg)" class="bkwisp" style="--lean:${f((o.lean==null?40:o.lean)*s)}px;animation-delay:-${f(i*9/n+r())}s;animation-duration:${f(8+r()*3)}s"/>`;
+  return g+'</g>'}
+
+/* ---------- small worlds: signature motions (paint inside A.mdefs, which sets the glow colour) ---------- */
+const box=o=>o.box||[200,180,1400,800];
+const mw={
+ /* fat globules drifting: soft cream discs, matte, a little brighter at the rim */
+ milk(seed,o={}){const r=rng(seed),b=box(o),n=cap(o.n||22,30,16),col=o.col||'#f4ead2';let g=`<g opacity="${o.op||.8}">`;
+  for(let i=0;i<n;i++){const x=b[0]+r()*(b[2]-b[0]),y=b[1]+r()*(b[3]-b[1]),R=6+Math.pow(r(),2)*34;g+=`<g class="bkglob" style="animation-delay:-${f(r()*16)}s;animation-duration:${f(13+r()*9)}s"><circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="${col}" opacity=".16"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="none" stroke="${col}" stroke-opacity=".45" stroke-width="${f(1+R/22)}"/></g>`}
+  return g+'</g>'},
+ /* grains settling: specks that sink slowly through dark water and fade on the way down */
+ ink(seed,o={}){const r=rng(seed),b=box(o),n=cap(o.n||30,36,18),col=o.col||'#c9b48a';let g='<g>';
+  for(let i=0;i<n;i++)g+=`<circle cx="${f(b[0]+r()*(b[2]-b[0]))}" cy="${f(b[1]+r()*(b[3]-b[1])*.7)}" r="${f(1.2+r()*2.6)}" fill="${col}" class="bkset" style="animation-delay:-${f(r()*13)}s;animation-duration:${f(11+r()*8)}s"/>`;
+  return g+'</g>'},
+ /* a slow uncurl: a folded shoot opening a little and closing again, with its two seed leaves */
+ seed(seed,o={}){const x=o.x||800,y=o.y||560,s=o.s||1,col=o.col||'#cfd8a0';
+  return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="40" rx="150" ry="90" fill="${col}" opacity=".07"/><g class="bkunc"><path d="M-60 60C-70 0 -30 -70 30 -80C80 -86 104 -40 80 -10C62 12 30 4 34 -18C37 -34 56 -36 60 -24" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" opacity=".75"/>`+
+   `<path d="M30 -80C10 -120 -40 -126 -60 -104C-30 -96 0 -90 30 -80Z" fill="${col}" opacity=".45"/><path d="M30 -80C60 -122 110 -118 124 -92C94 -88 60 -84 30 -80Z" fill="${col}" opacity=".38"/></g></g>`},
+ /* cell walls: a loose honeycomb whose walls brighten and dim, a few at a time */
+ apple(seed,o={}){const r=rng(seed),b=box(o),col=o.col||'#e8c890',S=o.size||70;let g=`<g fill="none" stroke="${col}" stroke-linejoin="round">`;const groups=['','','',''];let k=0;
+  for(let y=b[1];y<b[3];y+=S*1.5)for(let x=b[0]+((Math.round((y-b[1])/(S*1.5))%2)?S*.87:0);x<b[2];x+=S*1.74){let d='';for(let j=0;j<6;j++){const a=Math.PI/3*j+Math.PI/6,rr=S*(.92+r()*.14);d+=(j?'L':'M')+f(x+Math.cos(a)*rr)+' '+f(y+Math.sin(a)*rr)}
+   groups[(k++)%4]+=`<path d="${d}Z" stroke-width="${f(2+r()*2)}"/>`+(r()<.4?`<circle cx="${f(x+(r()-.5)*S*.6)}" cy="${f(y+(r()-.5)*S*.6)}" r="${f(3+r()*5)}" fill="${col}" fill-opacity=".25" stroke="none"/>`:'')}
+  return g+groups.map((x,i)=>x?`<g class="bkwall" style="animation-delay:-${f(i*1.8)}s">${x}</g>`:'').join('')+'</g>'},
+ /* threads of mother: pale ribbons hanging in the liquid, swaying very slowly */
+ vinegar(seed,o={}){const r=rng(seed),b=box(o),n=cap(o.n||7,9,5),col=o.col||'#e6dcb8';let g='<g fill="none" stroke-linecap="round">';
+  for(let i=0;i<n;i++){const x=b[0]+r()*(b[2]-b[0]),y=b[1]+r()*120,L=220+r()*360;let d=`M${f(x)} ${f(y)}`;for(let j=1;j<=4;j++)d+=`Q${f(x+(r()-.5)*120)} ${f(y+L*(j-.5)/4)} ${f(x+(r()-.5)*50)} ${f(y+L*j/4)}`;
+   g+=`<g class="bkthr" style="animation-delay:-${f(r()*11)}s;animation-duration:${f(9+r()*6)}s"><path d="${d}" stroke="${col}" stroke-width="${f(10+r()*16)}" opacity=".08"/><path d="${d}" stroke="${col}" stroke-width="${f(1.5+r()*1.5)}" opacity=".4"/></g>`}
+  return g+'</g>'},
+ /* a yolk membrane: one great curved skin, breathing, with light running round its rim */
+ egg(seed,o={}){const x=o.x||800,y=o.y||470,R=o.r||300,col=o.col||'#f0c870';
+  return `<g class="bkmem"><circle cx="${x}" cy="${y}" r="${R}" fill="${col}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${R}" fill="none" stroke="${col}" stroke-opacity=".5" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${f(R*.97)}" fill="none" stroke="#fff4d8" stroke-opacity=".14" stroke-width="10"/>`+
+   `<path d="M${f(x-R*.7)} ${f(y-R*.55)}A${R} ${R} 0 0 1 ${f(x+R*.2)} ${f(y-R*.97)}" stroke="#fff4d8" stroke-opacity=".3" stroke-width="4" fill="none" stroke-linecap="round"/></g>`}
+};
+
+/* ---------- ambient life ---------- */
+/* fall night: a few moths circling a light, and crickets: tiny glints low in the grass that come and go */
+function nightLife(seed,o={}){const r=rng(seed),lx=o.x||800,ly=o.y||560,n=cap(o.moths==null?3:o.moths,4,2),c=cap(o.crickets==null?8:o.crickets,10,5),y0=o.y0||760,y1=o.y1||880;let g='<g>';
+  for(let i=0;i<n;i++){const a=r()*6.28,d=30+r()*50,x=lx+Math.cos(a)*d,y=ly+Math.sin(a)*d*.6;g+=`<g class="bkmoth" style="animation-delay:-${f(r()*7)}s;animation-duration:${f(5+r()*4)}s"><g class="bkwing" style="animation-delay:-${f(r())}s"><path d="M${f(x)} ${f(y)}l-7 -4l1 7zM${f(x)} ${f(y)}l7 -4l-1 7z" fill="#e6dccb" opacity=".75"/></g></g>`}
+  const L=[];for(let i=0;i<c;i++)L.push(`<circle cx="${f((o.x0||100)+r()*((o.x1||1500)-(o.x0||100)))}" cy="${f(y0+r()*(y1-y0))}" r="${f(.9+r()*.8)}" fill="#e8f0d8"/>`);
+  for(let b=0;b<4;b++){const sl=L.filter((_,i)=>i%4==b);if(sl.length)g+=`<g class="tw" style="animation-delay:-${f(b*.6)}s;animation-duration:${f(.9+b*.25)}s">${sl.join('')}</g>`}
+  return g+'</g>'}
+function leafFall(seed,n=5,o={}){const r=rng(seed),k=cap(n,8,4),cols=o.cols||['#a8642c','#8a5a2a','#b88a3a','#7a4a26'],x0=o.x0==null?200:o.x0,x1=o.x1==null?1400:o.x1,y0=o.y0==null?120:o.y0;let g='<g>';
+  for(let i=0;i<k;i++)g+=`<g class="bkleaf" style="animation-delay:-${f(r()*18)}s;animation-duration:${f(15+r()*8)}s"><path transform="translate(${f(x0+r()*(x1-x0))} ${f(y0+r()*60)}) rotate(${f(r()*360)})" d="M-7 0Q0 -6 7 0Q0 6 -7 0Z" fill="${cols[i%cols.length]}" opacity=".85"/></g>`;
+  return g+'</g>'}
+function breathMist(x,y,s=1){return `<defs><radialGradient id="bkbm"><stop offset="0" stop-color="#e8e6ee" stop-opacity=".7"/><stop offset="1" stop-color="#e8e6ee" stop-opacity="0"/></radialGradient></defs>`+
+  [0,2.3].map(d=>`<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(26*s)}" ry="${f(12*s)}" fill="url(#bkbm)" class="bkmist" style="animation-delay:-${d}s"/>`).join('')}
+function dust(x,y,w,h,n=10,o={}){const r=rng(o.seed||Math.round(x*3+y)),k=cap(n,16,8),col=o.col||'#ffe6b8';let g='<g>';
+  for(let i=0;i<k;i++){const t=r();g+=`<circle cx="${f(x+(r()-.5)*w*(.4+t*.6))}" cy="${f(y+t*h)}" r="${f(.9+r()*1.4)}" fill="${col}" class="bkdust" style="animation-delay:-${f(r()*20)}s;animation-duration:${f(16+r()*10)}s"/>`}
+  return g+'</g>'}
+
+Object.assign(HS.art,{lamp,windowWash,flame,smokeWisp,mw,nightLife,leafFall,breathMist,dust,cap,PH:(cls,parts,k=4,seed=1,dur=6,spread=5)=>{k=Math.max(1,Math.min(k,parts.length||1));const per=Math.ceil(parts.length/k);let o='';for(let g=0;g<k;g++){const sl=parts.slice(g*per,(g+1)*per);if(sl.length)o+=`<g class="${cls}" style="animation-delay:-${f(g*spread/k)}s;animation-duration:${f(dur*(.9+g*.07))}s">${sl.join('')}</g>`}return o},reducedMotion:RM,coarse:CO});
+})();

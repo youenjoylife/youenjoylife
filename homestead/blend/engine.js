@@ -2,6 +2,22 @@
    stillness and visitors) over the old game's world (things you touch, carry and combine, puzzles across places,
    verbs that loosen). Read PLUGIN.md. Regions call BL.region({...}). The engine owns gestures, petals, hands and pack,
    rules, the journal writer, the lens, stillness and visitors, page mode, time, put-it-down and save. */
+/* Contracts the regions can rely on (POLISH C1 to C13; PLUGIN.md should copy this block):
+   C1  guide(s,o) returns {t, v, item, turn, say, hint, hint2, to, prio, soft, choice} or null. hint shows after a quiet
+       spell (8 s a wordless shimmer, then the hint at 12 s in ch1 and on a first visit, 20 s later), hint2 on a second
+       spell. prio:'low' waits until the engine has nothing more urgent. Return non-null only on your own places.
+   C2  printed guide words are second person and short: "Tap the warm cloth."
+   C4  sleepAt:[thingId|placeId] lists where lying down works; at night (ticks >= 12) the guide walks there and rings it
+       (a place id: sitting there at night is sleep). Any thing with a sleep verb counts too.
+   C5  fresh() season is 'fall'; BL.season(s) is s.season, else the chapter's season.
+   C6  labels may be functions: read them with plainOf/call (exit chips, eye tags, the guide's words).
+   C7  vname:{verb:'Words'} names a petal; at most three petals: go first, then declared verbs, the third kept for Use/Give.
+   C8  every act sounds: rule sfx/act > thing snd (listen) > a default by verb and material. sfx:null is silence on purpose.
+   C9  a world's rise thing defaults to at:[800,170,170,55]; #where is hidden in worlds.
+   C10 a visitor arriving holds the guide 5 s and turns the picture so it is in view; then the invitation is ringed.
+   C12 twinkles, shimmers and sways carry tw|shim|sway|tsw as their first class; about 30 move at once on a phone.
+   Also: a place may set camY (art units, 0 to 120) to lift its picture clear of the journal; a rule with big:true keeps
+   the guide quiet for 6 s; BL.buzz(pattern) is a guarded vibration; BL.pathTo(place) is the first exit toward it. */
 (()=>{
 const BL=window.BL;
 const $=id=>document.getElementById(id);
@@ -1155,7 +1171,7 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   else if(k.t){const [x,y,rx,ry]=k.t.at;const a=toScreen(x-rx,y-ry),b=toScreen(x+rx,y+ry);
     const w=Math.max(54,Math.min(230,b[0]-a[0]+18)),h=Math.max(54,Math.min(180,b[1]-a[1]+18));
     /* a thing at the very edge of the art: ring the part of it that is on screen */
-    r={x:Math.max(sr.left+26,Math.min(sr.right-26,sr.left+(a[0]+b[0])/2)),y:sr.top+(a[1]+b[1])/2,w,h}}
+    r={x:Math.max(sr.left+26,Math.min(sr.right-26,sr.left+(a[0]+b[0])/2)),y:Math.max(sr.top+24,Math.min(sr.bottom-24,sr.top+(a[1]+b[1])/2)),w,h}}
   else if(k.scene){r={x:sr.left+sr.width/2,y:sr.top+sr.height*.5,w:0,h:0}}
   if(!r)return;
   const ring=CO.ring;ring.style.display=r.w?'':'none';ring.style.width=r.w+'px';ring.style.height=r.h+'px';ring.style.transform=`translate3d(${f(r.x-r.w/2)}px,${f(r.y-r.h/2)}px,0)`;

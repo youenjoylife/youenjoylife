@@ -53,12 +53,48 @@ const IC={
 const ic=k=>(_s,st)=>typeof IC[k]=="function"?IC[k](st):IC[k];
 
 /* ================= art: the story's painters, wrapped so B's state shows in them ================= */
+/* hand-made detail over the story's plain shapes: small deterministic noise, a straw bale, a target bale */
+const rn=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function bale(x,y,w,h,k){let o=`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h*.12)}" fill="#b8965c"/><rect x="${x}" y="${y}" width="${w}" height="${(h*.22).toFixed(0)}" rx="${Math.min(10,h*.12)}" fill="#d2b47a" opacity=".55"/>`;
+ const n=Math.round(w*h/700);for(let i=0;i<n;i++){const a=x+4+rn(k*31+i)*(w-8),b=y+4+rn(k*57+i*3)*(h-8),L=10+rn(k+i*7)*22;
+  o+=`<path d="M${a.toFixed(0)} ${b.toFixed(0)}l${L.toFixed(0)} ${((rn(i+k)-.5)*4).toFixed(1)}" stroke="${i%3?'#8a6a3a':'#e6cc94'}" stroke-width="${i%3?1.4:1.1}" opacity=".6" stroke-linecap="round"/>`}
+ for(const f of [.27,.73])o+=`<path d="M${(x+w*f).toFixed(0)} ${y}V${y+h}" stroke="#6a4e2c" stroke-width="${Math.max(2,w/70).toFixed(1)}" opacity=".7"/>`;
+ return o+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h*.12)}" fill="none" stroke="#6a5030" stroke-width="2" opacity=".5"/></g>`}
+function target(x,y,w,h,k){const cx=x+w/2,cy=y+h/2,r=Math.min(w,h)*.38;let o=bale(x,y,w,h,k);
+ o+=`<path d="${[...Array(13)].map((_,i)=>{const a=i/12*6.283,rr=r*(1+(rn(k+i)-.5)*.14);return (i?'L':'M')+(cx+Math.cos(a)*rr).toFixed(1)+' '+(cy+Math.sin(a)*rr*.92).toFixed(1)}).join('')}Z" fill="none" stroke="#8a3a2a" stroke-width="${(r/9).toFixed(1)}" opacity=".6"/>`;
+ o+=`<circle cx="${cx}" cy="${cy}" r="${(r*.26).toFixed(1)}" fill="#8a3a2a" opacity=".55"/>`;
+ for(let i=0;i<7;i++){const a=rn(k*3+i)*6.283,d=rn(k*5+i)*r*1.1;o+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="${(1.6+rn(i)*1.6).toFixed(1)}" fill="#2a1c10" opacity=".7"/>`}
+ return o}
+/* the range at dusk: a lantern hung on the post, its warm pool on the grass, and the sky low over the bales a little lighter */
+const RANGE_LIGHT=`<defs><radialGradient id="brlp"><stop offset="0" stop-color="#ffd8a0" stop-opacity=".42"/><stop offset=".45" stop-color="#e8a868" stop-opacity=".14"/><stop offset="1" stop-color="#e8a868" stop-opacity="0"/></radialGradient>
+ <linearGradient id="brhz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8a8a8" stop-opacity="0"/><stop offset=".6" stop-color="#e0b0a0" stop-opacity=".38"/><stop offset="1" stop-color="#d8a8a8" stop-opacity="0"/></linearGradient>
+ <linearGradient id="brgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8a090" stop-opacity=".26"/><stop offset="1" stop-color="#a8a090" stop-opacity="0"/></linearGradient></defs>
+ <rect x="0" y="380" width="1600" height="260" fill="url(#brhz)"/><rect x="0" y="560" width="1600" height="340" fill="url(#brgr)"/>
+ <ellipse cx="1240" cy="700" rx="520" ry="260" fill="url(#brlp)"/><ellipse cx="40" cy="660" rx="460" ry="240" fill="url(#brlp)"/>
+ <path d="M1328 470H1268V486" stroke="#3a2818" stroke-width="5" fill="none"/><g transform="translate(1268 512)"><rect x="-12" y="-22" width="24" height="38" rx="4" fill="#4a3420"/><rect x="-8" y="-16" width="16" height="26" rx="3" fill="#ffd890" opacity=".9"/><ellipse cx="0" cy="-2" rx="5" ry="8" fill="#fff4d0"/></g>`;
 const ART={
  /* the barn: the pail shows white when it's full */
  b_barn:(s,n)=>ART0.barn({...s,milk:!!s.b_pailFull},n),
- /* the range: the bow leaves its peg while I carry it; drawn in my hands while I draw */
- b_range:(s,n)=>ART0.range({...s,bow:!!s.b_bowOut},{...n,held:s.b_drawing?1:0,k:n.k})
+ /* the range: the bow leaves its peg while I carry it; drawn in my hands while I draw. Straw bales with a rough
+    painted ring and old arrow holes; a lantern on the post */
+ b_range:(s,n)=>ART0.range({...s,bow:!!s.b_bowOut},{...n,held:s.b_drawing?1:0,k:n.k})+target(470,560,180,110,3)+target(945,535,110,65,7)+RANGE_LIGHT,
+ b_northA:(s,n)=>ART0.arc_north(s,n)+target(540,590,160,110,11)+target(950,560,100,60,13),
+ b_loftA:(s,n)=>ART0.animals_loft(s,n)+bale(36,424,288,186,1)+bale(0,656,264,104,2)+bale(160,590,336,170,4)+bale(1248,474,264,172,5)+bale(1332,606,268,154,6),
+ /* the trail: ground fog where the aspens stand, so the trunks rise out of it instead of stopping in the air */
+ b_trailA:(s,n)=>ART0.animals_trail(s,n)+`<defs><linearGradient id="btfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0b4cc" stop-opacity="0"/><stop offset=".45" stop-color="#c8bcd0" stop-opacity=".5"/><stop offset="1" stop-color="#c0b4cc" stop-opacity="0"/></linearGradient></defs><rect x="0" y="500" width="1600" height="170" fill="url(#btfg)"/><rect x="0" y="690" width="1600" height="120" fill="url(#btfg)" opacity=".5"/>`,
+ /* behind the shed: the hide is a hide, irregular, lashed to the frame with cords */
+ b_hideA:(s,n)=>ART0.animals_hide(s,n)+HIDE,
+ /* the hen house: straw in every nest box */
+ b_coopA:(s,n)=>ART0.animals_coop(s,n)+COOP_STRAW
 };
+const HIDE=(()=>{const cx=780,cy=480,P=[];for(let i=0;i<24;i++){const a=i/24*6.283;let r=1+(rn(i+40)-.5)*.12;if([3,9,15,21].includes(i))r+=.16;P.push([cx+Math.cos(a)*175*r,cy+Math.sin(a)*215*r])}
+ const d='M'+P.map(p=>p.map(v=>v.toFixed(0)).join(' ')).join('L')+'Z';
+ let o=`<path d="${d}" fill="#c69a6c" stroke="#8a6440" stroke-width="3"/><path d="${d}" fill="none" stroke="#e8c898" stroke-width="1.5" opacity=".4" transform="translate(${cx} ${cy}) scale(.9) translate(${-cx} ${-cy})"/>`;
+ o+=`<ellipse cx="${cx-30}" cy="${cy-50}" rx="90" ry="120" fill="#dcb484" opacity=".14"/>`;
+ P.forEach((p,i)=>{if(i%2)return;const a=i/24*6.283,fx=Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?(Math.cos(a)>0?1000:560):p[0],fy=Math.abs(Math.cos(a))>Math.abs(Math.sin(a))?p[1]:(Math.sin(a)>0?720:232);
+  o+=`<path d="M${p[0].toFixed(0)} ${p[1].toFixed(0)}L${fx.toFixed(0)} ${fy.toFixed(0)}" stroke="#d8c8a8" stroke-width="1.6" opacity=".7"/>`});
+ return o})();
+const COOP_STRAW=(()=>{let o='';[[80,200],[300,200],[520,200]].forEach(([x,w],b)=>{for(let i=0;i<16;i++){const a=x+12+rn(b*20+i)*(w-24),y=616+rn(b*9+i)*14;o+=`<path d="M${a.toFixed(0)} ${y.toFixed(0)}l${(8+rn(i)*16).toFixed(0)} ${(-4-rn(i+3)*8).toFixed(0)}" stroke="#d8b860" stroke-width="2" opacity=".7" stroke-linecap="round"/>`}});return o})();
 
 /* ================= draws: the state of things, painted over the place ================= */
 const stagAt={b_range:[1130,590,.62],b_north:[1280,600,.42],b_ridge:[1200,700,.45],c_pond:[1120,574,.55]};
@@ -241,8 +277,9 @@ BL.region({
  guide,
  public:['butch','bow','stag'],
  art:ART,
- live:{b_barn:HS.LIVE.barn,b_range:HS.LIVE.range},
- outdoor:['b_range'],
+ live:{b_barn:HS.LIVE.barn,b_range:HS.LIVE.range,b_northA:(s,n)=>HS.LIVE.arc_north?HS.LIVE.arc_north(s,n):'',b_loftA:(s,n)=>HS.LIVE.animals_loft?HS.LIVE.animals_loft(s,n):'',
+  b_trailA:(s,n)=>HS.LIVE.animals_trail?HS.LIVE.animals_trail(s,n):'',b_hideA:(s,n)=>HS.LIVE.animals_hide?HS.LIVE.animals_hide(s,n):'',b_coopA:(s,n)=>HS.LIVE.animals_coop?HS.LIVE.animals_coop(s,n):''},
+ outdoor:['b_range','b_northA','b_trailA','b_hideA'],
  places:{
   b_barn:{art:'b_barn',bed:'barn',where:'The barn',view:820,kind:'barn',dot:[1060,420],
    head:(s,first)=>first?'Lantern light, and the smell of hay.':null,
@@ -252,7 +289,7 @@ BL.region({
    onSit:[{if:s=>!!s.b_flat&&!s.b_soft,set:'b_soft',say:["I sit on the stool and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."]}],
    life:s=>[hotT('barn','sec_still')],
    away:["The barn kept its own time while I was gone. She is chewing at exactly the same pace."]},
-  b_pen:{art:s=>kidArt(s)?'animals_kid':'animals_pen',where:'The pens',view:800,kind:'barn',dot:[1100,420],
+  b_pen:{art:s=>kidArt(s)?'animals_kid':'animals_pen',where:'The pens',view:900,kind:'barn',dot:[1100,420],
    head:(s,first)=>first?'Further in, past the lantern.':null,
    enter:(s,first)=>{if(kidStart(s))return [q('animals_kidding',1)];return first?[q('animals_herd',0),q('animals_herd',1),q('animals_herd',2)]:null},
    onSit:[{if:s=>kidArt(s)&&!s.b_kids,say:[q('animals_kidsit',0),q('animals_kidsit',1),q('animals_kidsit',2),q('animals_kidsit',3)],set:'b_kids',skilled:'b_kids',letgo:'kidsit'},
@@ -260,12 +297,12 @@ BL.region({
    life:s=>[q('animals_one',0)],
    colored:s=>!!s.b_burrOut,
    away:["Bramble has her chin on the rail, watching the door I came back through."]},
-  b_loft:{art:'animals_loft',where:'The hay loft',view:800,kind:'barn',dot:[1080,400],
+  b_loft:{art:'b_loftA',bed:'animals_loft',where:'The hay loft',view:800,kind:'barn',dot:[1080,400],
    enter:(s,first)=>first?[q('animals_loft',0)]:null,
    onSit:[{if:s=>!s.b_haysit,set:'b_haysit',say:[q('animals_haysit',0),q('animals_haysit',1),q('animals_haysit',2)]}],
    life:s=>[hotT('animals_loft','swallow')],
    away:["The hay smells the same. Summer, folded up and dried."]},
-  b_coop:{art:'animals_coop',where:'The hen house',view:700,kind:'barn',dot:[1140,440],
+  b_coop:{art:'b_coopA',bed:'animals_coop',where:'The hen house',view:700,kind:'barn',dot:[1140,440],
    enter:(s,first)=>{const L=[];if(first)L.push(q('animals_coop',0),q('animals_coop',1));
      if(s.b_henLostSeen!==s.b_henLost&&s.b_henLost){s.b_henLostSeen=s.b_henLost;L.push(`${['','','','Three','Four','Five'][s.b_hens]||'Fewer'} on the bar this morning. Red feathers by the door, and a trail of them out into the grass.`)}
      if(s.b_hatched&&!s.b_hatchSeen){s.b_hatchSeen=1;L.push("In the corner box, under Speckle, something peeps. Then two somethings.")}
@@ -285,12 +322,12 @@ BL.region({
    stillFirst:s=>s.b_landed?10:18,
    life:s=>[hotT('range','wind')],
    away:["The arrows I left in the straw have dew on them now."]},
-  b_north:{art:'arc_north',where:'The north field',view:900,kind:'out',dot:[1260,260],
+  b_north:{art:'b_northA',bed:'arc_north',where:'The north field',view:900,kind:'out',dot:[1260,260],
    enter:(s,first)=>first?["Past the range the field goes on, grey with dew, the mist lying low over it like breath on a mirror."]:null,
    leave:s=>{delete s.b_sideFound},
    life:s=>[hotT('arc_north','mist')],
    away:["The mist has moved. The field hasn't."]},
-  b_trail:{art:'animals_trail',where:'The north trail',view:800,kind:'out',dot:[1300,220],
+  b_trail:{art:'b_trailA',bed:'animals_trail',where:'The north trail',view:800,kind:'out',dot:[1300,220],
    enter:(s,first)=>{const L=first?[q('animals_trail0',0),q('animals_trail0',1)]:[];
      if(has('b_bow')&&s.b_trailBow!==s.day){s.b_trailBow=s.day;L.push(q('animals_hunt0',0));if(s.butch)L.push(q('animals_hunt1',0),q('animals_hunt1',1));else L.push(q('animals_hunt2',0),{e:"Only what you'll use, only a clean shot. A deer gives 50-80 lbs of lean meat."})}
      return L.length?L:null},
@@ -306,7 +343,7 @@ BL.region({
    enter:(s,first)=>first?[q('butch',0),q('butch',1),q('butchways',1)]:s.b_stagHung&&!s.b_hungSeen?(s.b_hungSeen=1,["It hangs where the cool air moves. My breath shows. So, very faintly, does the last of its warmth."]):null,
    life:s=>[q('bcircle',0)],
    away:["The cold kept working while I was gone. That is what it's for."]},
-  b_hide:{art:'animals_hide',where:'Behind the shed',view:780,kind:'out',dot:[980,460],
+  b_hide:{art:'b_hideA',bed:'animals_hide',where:'Behind the shed',view:780,kind:'out',dot:[980,460],
    enter:(s,first)=>first?[q('animals_hide0',0),q('animals_hide0',1)]:null,
    colored:s=>!!s.b_hideDone,
    life:s=>[hotT('animals_hide','lantern')],
@@ -649,7 +686,7 @@ BL.region({
   /* ---------------- the stag's own ground ---------------- */
   'b_trail.eyes':{at:[180,520,150,200],label:'The aspens with eyes',look:hT('animals_trail','eyes'),mat:'wood'},
   'b_trail.tracks':{at:[800,760,90,70],label:'Tracks',mat:'earth',look:hT('animals_trail','tracks'),
-   verbs:{stay:{say:[q('animals_track',0),q('animals_track',1)],letgo:'track'}},go:'b_ridge'},
+   verbs:{stay:{say:[q('animals_track',0),q('animals_track',1)],letgo:'track'}}},
   'b_trail.rub':{at:[1380,600,90,160],label:'Shredded bark',mat:'wood',look:hT('animals_trail','rub')},
   'b_trail.bed':{at:[1060,790,150,34],label:'A pressed oval in the grass',world:'b_vstag',look:hT('animals_trail','bed'),
    verbs:{stay:{say:[q('animals_bed',0),q('animals_bed',1)],letgo:'bed',act:'animals_bed'}}},

@@ -17,7 +17,7 @@ const SAVE='homestead_blend_v1';
 const PLACES={},THINGS={},ITEMS={},COMBOS=[],PAGES={},LINKS=[],TIMERS={},MINI={},REGIONS={},SEASON={};
 const HOOKS={still:[],nightfall:[],enter:[],leave:[],away:[],act:[],night:[]};
 const TEXTS=[];
-const GUIDES=[];        /* regions' guide(s): the next thing a new player could touch */           /* static strings the regions registered, for the lint */
+const GUIDES=[],SLEEPAT=[];        /* regions' guide(s): the next thing a new player could touch */           /* static strings the regions registered, for the lint */
 const DOING=['take','open','make'],BEING=['ask','listen','stay','soften','release'];
 const VERBS=[...DOING,...BEING,'go','give'];
 const KIND_TEMP={out:'cold',room:'warm',barn:'dry',cellar:'cold',micro:'dry'};
@@ -36,7 +36,7 @@ BL.region=function(m){
   for(const[k,w]of Object.entries(m.worlds||{})){chk(k,'world');PLACES[k]={kind:'micro',sit:true,dream:2,...w,id:k,region:id,world:true};
     if(w.art&&!MIC.has(w.art)){MIC.add(w.art);try{HS.ext({micro:[w.art]})}catch(e){}}
     for(const[tk,t]of Object.entries(w.things||{}))THINGS[tk]={...t,id:tk,place:tk.split('.')[0]};
-    if(w.rise){const [label,to]=w.rise;THINGS[k+'.rise']={id:k+'.rise',place:k,at:w.riseAt||[800,90,220,70],label,go:to,look:w.riseLook||null,rise:true}}}
+    if(w.rise){const [label,to]=w.rise;THINGS[k+'.rise']={id:k+'.rise',place:k,at:w.riseAt||[800,170,170,55],label,go:to,look:w.riseLook||null,rise:true}}}
   for(const[k,t]of Object.entries(m.things||{})){chk(k,'thing');THINGS[k]={...t,id:k,place:k.split('.')[0]}}
   for(const[k,it]of Object.entries(m.items||{})){chk(k,'item');ITEMS[k]={...it,id:k,region:id}}
   (m.combos||[]).forEach(c=>COMBOS.push({...c,region:id}));
@@ -55,15 +55,19 @@ BL.region=function(m){
   try{HS.ext({beds:m.beds,oneshots:m.oneshots,sfx:m.sfx,micro:m.micro,outdoor:m.outdoor,soft:m.soft})}catch(e){}
   if(m.start)BL.START=m.start;
   if(m.guide)GUIDES.push(m.guide);
+  arr(m.sleepAt).forEach(x=>{if(!SLEEPAT.includes(x))SLEEPAT.push(x)});
   collect({places:m.places,worlds:m.worlds,things:m.things,items:m.items,combos:m.combos,pages:m.pages,links:m.links,timers:m.timers});
   return m;
 };
 
 /* ================= state ================= */
 let S;
-function fresh(){return{place:null,from:null,items:{},seen:{},vr:{},acts:0,pg:0,ticks:0,visits:0,day:1,chap:'ch1',season:'spring',
+function fresh(){return{place:null,from:null,items:{},seen:{},vr:{},acts:0,pg:0,ticks:0,visits:0,day:1,chap:'ch1',season:'fall',
   stl:{},met:{},vseen:{},marks:[],pages:[],been:[],ways:{},found:{},log:[],traces:[],grip:{pts:{},grasp:0,ghostUse:0},mw:0,mw3:0,
   colored:{},pd:{n:0,last:0,at:0},nudged:{},stuck:{},ess:[],seenPlace:[],lastW:{place:null,t:0},ghost:null,lamp:0,lit:0,taught:{}}}
+/* C5: the season. A chapter's own season unless a region set s.season (D sets it on each chapter turn) */
+const SEAS_OF={1:'fall',2:'spring',3:'summer',4:'fall',5:'winter',6:'spring'};
+BL.season=s=>{s=s||S;return (s&&s.season)||SEAS_OF[CHI[s&&s.chap]||1]||'fall'};
 BL.reset=()=>{S=fresh();BL.S=S;try{localStorage.removeItem(SAVE)}catch(e){}};
 Object.defineProperty(BL,'S',{get:()=>S,set:v=>{S=v},configurable:true});
 let saveT=0;
@@ -155,16 +159,39 @@ function apply(r,ctx){
   return{lines,progress};
 }
 /* the one entry point for every act: a petal, a drag, a combine, a rhythm beat that resolves */
+const HABIT=["Old habit. It still works, lightly.","The hand remembers, and does it anyway. Lightly.","An old reach. It still works, though it grips less than it did.","Habit does it for me, lighter than it used to."];
+/* will the hands hold what this rule gives? (what it takes away frees a slot first) */
+function roomFor(r){if(!r||!r.give)return true;const need=arr(r.give).filter(i=>!has(i)).length;if(!need)return true;
+  const free=SLOTS.filter(sl=>!inSlot(sl)).length+arr(r.take).filter(i=>has(i)).length+(r.swap?0:0);return need<=free}
+/* C8: every act has a sound. A rule's sfx or act wins (sfx:null is silence on purpose), then the thing's own, then these */
+const FOLEY={stone:'arc_stone_1',wood:'wood_light_1',metal:'tin_1',fibre:'cloth_1',water:'plop_1',seed:'garden_rattle_1',earth:'mud_1',ash:'crumble_1',glass:'glass_1',alive:'cloth_1'};
+const THUD={stone:'arc_stone_2',wood:'wood_knock_1',metal:'tin_1',water:'plop_2',glass:'glass_1'};
+function foley(r,ctx,kind){if(r&&(('sfx' in r)||r.act))return;try{
+  const v=ctx&&ctx.verb,t=ctx&&ctx.thing,it=r&&r.give?ITEMS[arr(r.give)[0]]:ctx&&ctx.item?ITEMS[ctx.item]:null;
+  const mat=(it&&it.mat)||(t&&call(t.mat,S))||'';let nm=null,o={v:.1,w:.3};
+  if(!r){nm='wood_knock_2';o={v:.04,w:.2}}
+  else if(v=='listen'&&t&&t.snd){const [a,b]=Array.isArray(t.snd)?t.snd:[t.snd];nm=a;o=b||o}
+  else if(v=='open'){nm=(S.acts%2)?'hinge_1':'latch_1';o={v:.08,w:.3}}
+  else if(v=='combine'||kind=='combine'){nm=(S.acts%2)?'cloth_1':'crumble_1';o={v:.08,w:.3}}
+  else if(v=='take'||v=='give'||v=='use'||v=='make'||r.give){nm=FOLEY[mat]||'cloth_1'}
+  else if(BEING.includes(v)||v=='listen'){HS.sfx('breath');return}
+  else if(r.setDown){nm=THUD[mat]||'soft_1';o={v:.08,w:.3}}
+  if(!nm)return;const play=()=>{try{HS.sfx(nm,o)}catch(e){}};if(v=='use'&&!still()&&!BL.instant)setTimeout(play,460);else play()}catch(e){}}
 function doAct(rule,ctx,kind){
   S.acts++;closeFan();sitStop();STL.idle=0;
-  const r=pick(rule,ctx);let lines,progress=false;
-  if(!r){lines=[pool(kind||'use')]}
-  else{const o=apply(r,ctx);lines=o.lines;progress=o.progress;
-    if(ctx&&ctx.verb&&DOING.includes(ctx.verb)&&gripOf(ctx.verb)=='ghost'){S.grip.ghostUse=(S.grip.ghostUse||0)+1;if(S.grip.ghostUse%3==1)lines.push("Old habit. It still works, lightly.")}}
+  let r=pick(rule,ctx),lines,progress=false;
+  if(r&&!roomFor(r)){lines=["My hands are full. I'd have to set something down."];r=null;
+    if(!S.fullTold){S.fullTold=1;setTimeout(()=>coachSay('Tap something in your hands, then tap the ground to set it down.',document.querySelector('#dock [data-slot="R"]'),8000),BL.instant?0:900)}}
+  else if(!r){lines=[pool(kind||'use')]}
+  else{if(ctx&&ctx.verb=='use'&&ctx.item)flyOut(ctx.item,ctx.thing);
+    const o=apply(r,ctx);lines=o.lines;progress=o.progress;if(r.big)CO.bigT=now();
+    if(ctx&&ctx.verb&&DOING.includes(ctx.verb)&&gripOf(ctx.verb)=='ghost'&&S.habitDay!==S.day&&S.place!='d_end'){S.habitDay=S.day;S.grip.ghostUse=(S.grip.ghostUse||0)+1;lines.push(HABIT[(S.grip.ghostUse-1)%HABIT.length])}}
   if(ctx&&ctx.thing&&ctx.verb)S.vr[ctx.thing.id+':'+ctx.verb]=(S.vr[ctx.thing.id+':'+ctx.verb]||0)+1;
   if(progress){S.stuck[S.place]=0}else{S.stuck[S.place]=(S.stuck[S.place]||0)+1;if(S.stuck[S.place]%8==0)S.nudgeDue=1}
+  foley(r,ctx,kind);
   if(lines.length)write(lines,{pen:r&&r.pen});
-  if(ctx&&ctx.thing)pulseThing(ctx.thing,progress);
+  if(ctx&&ctx.thing)pulseThing(ctx.thing,progress,!r);
+  buzz(progress?[8,40,8]:!r?4:0);
   if(progress)coachProgress();
   for(const fn of HOOKS.act)call(fn,S,{...ctx,rule:r,kind});
   checkGhost();
@@ -173,7 +200,7 @@ function doAct(rule,ctx,kind){
   if(r){
     if(r.page)setTimeout(()=>openPage(r.page),still()||BL.instant?0:Math.min(2600,400+lines.length*700));
     else if(r.world)enterWorld(r.world,ctx&&ctx.thing&&ctx.thing.at);
-    else if(r.go)go(r.go);
+    else if(r.go){if(ctx&&ctx.thing&&ctx.thing.at)NAVDIR=ctx.thing.at[0]<650?-1:ctx.thing.at[0]>950?1:0;go(r.go)}
     else paint();
   }else paint();
   return r;
@@ -195,23 +222,25 @@ function lookOf(t){
   const n=S.seen[t.id]||0;let L2=n?textOf(t.look2,t):[];
   let L=L2.length?L2:textOf(t.look,t);
   return L}
+/* at most three words: the way on first, then the thing's verbs in their declared order (the most useful survive when
+   there are more; tried ones are shown dimmer, never re-sorted), and the third place kept for Use or Give */
 function petalsFor(t){
   const decl=Object.keys(t.verbs||{}).filter(v=>v!='go');let vs=decl.filter(v=>{const g=gripOf(v);return g!='hidden'&&g!='gone'});
   const score=v=>{const r=pick(t.verbs[v],{thing:t,verb:v});return (r&&!S.vr[t.id+':'+v]?0:1)*100+(BEING.includes(v)&&points()>=3?0:10)+decl.indexOf(v)};
-  vs.sort((a,b)=>score(a)-score(b));
-  if(goOf(t)||(t.verbs&&t.verbs.go&&pick(t.verbs.go,{thing:t,verb:'go'})))vs.unshift('go');
-  vs=vs.slice(0,3);
   const u=useFor(t);
   const h=held().concat(carried()).filter(i=>(t.accepts||[]).includes(i)&&i!==u);
-  if(h.length&&!vs.includes('give')){if(vs.length>=3)vs[2]='give';else vs.push('give')}
-  if(u)vs.push('use');
-  return vs}
+  const tail=u?['use']:h.length?['give']:[];
+  if(S.holdMiss>=3&&!taught('hold')&&(t.world&&PLACES[call(t.world,S)]||call(t.mat,S))&&!tail.length)tail.push('lean');
+  const head=goOf(t)||(t.verbs&&t.verbs.go&&pick(t.verbs.go,{thing:t,verb:'go'}))?['go']:[];
+  const room=Math.max(0,3-head.length-tail.length);
+  const keep=vs.slice().sort((a,b)=>score(a)-score(b)).slice(0,room);vs=vs.filter(v=>keep.includes(v));
+  return head.concat(vs,tail).slice(0,3)}
 /* the item the Use petal offers: one I carry that this thing has its own answer for (the lifted one first) */
 function useFor(t){const u=t.use||{};const c=[SEL.id].concat(held(),carried()).filter((x,i,A)=>x&&A.indexOf(x)==i);
   return c.find(i=>u[i]!=null&&pick(u[i],{thing:t,item:i,verb:'use'}))||null}
 const shortName=id=>String((ITEMS[id]||{}).name||id).replace(/^(the|a|an|some) /i,'');
 const lcf=x=>String(x||'').replace(/^(The|A|An|My) /,m=>m.toLowerCase());
-const VN={take:'Take',open:'Open',make:'Make',ask:'Ask',listen:'Listen',stay:'Stay',soften:'Soften',release:'Let go',give:'Give',go:'Go',sleep:'Sleep'};
+const VN={lean:'Look closer',take:'Take',open:'Open',make:'Make',ask:'Ask',listen:'Listen',stay:'Stay',soften:'Soften',release:'Let go',give:'Give',go:'Go',sleep:'Sleep'};
 function verbName(t,v){const own=t.vname&&call(t.vname[v],S,t);if(own)return own;
   if(v=='use'){const i=useFor(t);return i?'Use '+shortName(i):'Use'}
   if(v=='give'){const i=held().concat(carried()).find(x=>(t.accepts||[]).includes(x));return i?'Give '+shortName(i):'Give'}
@@ -282,7 +311,7 @@ function typeOut(e,done){
   typeFinish();
   e.classList.remove('writing','inked');
   if(still()||BL.instant){if(done)done(true);return}
-  const U=inkSplit(e),job={el:e,U,done,nib:null};TY.job=job;
+  const U=inkSplit(e),job={el:e,U,done,nib:null,t0:now()};TY.job=job;
   if(!U.some(u=>u.k=='c'||u.k=='blk')){typeFinish();return}
   e.classList.add('writing','inked');e.setAttribute('aria-busy','true');
   const nib=document.createElement('span');nib.className='nib';nib.setAttribute('aria-hidden','true');nib.innerHTML=NIB;e.appendChild(nib);job.nib=nib;
@@ -367,7 +396,7 @@ function traces(){const el=$('traces');if(!el)return;el.innerHTML=(S.traces||[])
   return `<i style="background-image:url(&quot;data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><g fill='${c}'><ellipse cx='20' cy='21' rx='${t=='hoof'?7:12}' ry='${t=='hoof'?9:10}' opacity='.55'/><circle cx='12' cy='12' r='2.5' opacity='.4'/><circle cx='30' cy='28' r='1.8' opacity='.35'/></g>${t=='water'?`<circle cx='20' cy='20' r='13' fill='none' stroke='${c}' stroke-width='2' opacity='.6'/>`:''}</svg>`)}&quot;)" title="${esc(t)}"></i>`}).join('')}
 
 /* ================= the picture ================= */
-const PAN={x:0,w:0,min:0,v:0,raf:0};
+const PAN={x:0,y:0,w:0,min:0,v:0,raf:0};let NAVDIR=0;
 let lastArt='',lastView=null,DLV=0;
 const panEl=()=>$('pan');
 const curSvg=()=>panEl().querySelector('.kb:not(.out) .cam > svg:not(.out)');
@@ -378,7 +407,10 @@ function layoutPan(keep){
   PAN.w=pw;PAN.W0=W0;PAN.H0=H0;PAN.min=Math.min(0,W0-pw);panEl().style.width=pw+'px';
   if(keep&&cx!=null)setPan(W0/2-cx*pw);else setPan(PAN.x)}
 function setPan(x,ease){PAN.x=Math.max(PAN.min,Math.min(0,x));const p=panEl();setTimeout(coachPos,ease?600:0);
-  p.style.transition=ease&&!still()?'transform .55s cubic-bezier(.3,.6,.3,1)':'none';p.style.transform=`translate3d(${f(PAN.x)}px,0,0)`;
+  /* camY: a place may lift its picture a little (art units), so what sits low stays clear of the journal */
+  const cy=S&&!PM.on&&!S.mwv?Math.max(0,Math.min(120,+call(P().camY,S)||0)):0;PAN.y=-cy*PAN.w/1600;
+  p.style.transition=ease&&!still()?'transform .55s cubic-bezier(.3,.6,.3,1)':'none';p.style.transform=`translate3d(${f(PAN.x)}px,${f(PAN.y)}px,0)`;
+  if(G.d&&G.d.pan||ease)chipsSoon();else{cancelAnimationFrame(XL.raf);XL.raf=0;try{chips()}catch(e){}}if(ease&&!still())setTimeout(chipsSoon,580);
   clearTimeout(PAN.gt);PAN.gt=setTimeout(glints,ease?600:60)}
 const artX=x=>x*PAN.w/1600;
 function centerOn(x,ease){setPan(PAN.W0/2-artX(x),ease)}
@@ -403,7 +435,8 @@ function pcap(body){
   /* particles: at most 20 moving specks on a phone, 40 on a wide screen; twinkles and flickers share a larger budget */
   const cap=innerWidth<500?20:40,P=/class="(mote|ffly|spark|emb|snow|leaf|dbio|mrise|steam|bokeh|mdr|abird|smk|breath)"/g;
   const n=(body.match(P)||[]).length;if(n>cap){let i=0,kept=0;body=body.replace(P,m=>{i++;if(kept<cap*i/n){kept++;return m}return'class="still"'})}
-  const T=/class="(tw|shim|mpulse|etw|flick|aflk|pulse)"/g,tc=innerWidth<500?90:160,m=(body.match(T)||[]).length;
+  /* twinkles, shimmers and sways (C12: the first class names it) share one budget, about 30 on a phone */
+  const T=/class="(tw|shim|sway|tsw|mpulse|etw|flick|aflk|pulse)(\s[^"]*)?"/g,tc=innerWidth<500?30:90,m=(body.match(T)||[]).length;
   if(m>tc){let i=0,kept=0;body=body.replace(T,x=>{i++;if(kept<tc*i/m){kept++;return x}return'class="still"'})}
   const FL=/class="dflow"/g,nfl=(body.match(FL)||[]).length,fcap=innerWidth<500?12:24;
   if(nfl>fcap){let i=0,kept=0;body=body.replace(FL,x=>{i++;if(kept<fcap*i/nfl){kept++;return x}return''})}
@@ -416,7 +449,7 @@ function thingsSvg(list,first){
     return `<g class="th setd" tabindex="0" role="button" aria-label="${esc(it.name||id)}" data-i="${esc(id)}"><g transform="translate(${v[1]} ${v[2]}) scale(.85)">${iconOf(id)}</g><ellipse class="hit" cx="${v[1]}" cy="${v[2]}" rx="70" ry="70"/></g>`}).join('');
   return `<defs><radialGradient id="hg"><stop offset="0" stop-color="#ffe7bd" stop-opacity=".55"/><stop offset=".45" stop-color="#f0b458" stop-opacity=".22"/><stop offset="1" stop-color="#f0b458" stop-opacity="0"/></radialGradient></defs><g class="things${first?' first':''}">${hs}${sd}</g>`}
 /* an exit: a soft arrow and the name of where it leads, printed, so the way on is never a guess */
-function exitMark(t){const g=goOf(t);if(!g)return '';const [x,y,rx,ry]=t.at;
+function exitMark(t){return '';const g=goOf(t);if(!g)return '';const [x,y,rx,ry]=t.at;
   const name=g=='@rise'?'Back up':plainOf((PLACES[g]||{}).where||t.label||'');if(!name)return '';
   const dir=t.rise?'u':x<300?'l':x>1300?'r':y>800?'d':'u';
   const ax=dir=='l'?Math.max(40,x-rx*.2):dir=='r'?Math.min(1560,x+rx*.2):x;
@@ -447,27 +480,42 @@ function paint(){
     const sm=art.match(/<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="820" ry="280" fill="url\(#sun\)"/);
     dl=dream(DL,{seed:hash(n.art)%9973+1,space:sp||'out',night,sx:sm?+sm[1]:undefined,sy:sm?+sm[2]:undefined})}catch(e){console.warn('dream',e)}
   const sc=$('scene');sc.dataset.dream=DL;document.documentElement.dataset.dream=DL;
+  /* for the light: what kind of place this is, and whether it is night or a small world (no warm key light there) */
+  sc.dataset.kind=n.place&&!small?(P().kind||'out'):'other';sc.dataset.night=night?'1':'0';
   try{document.documentElement.style.setProperty('--tint',MIC.has(n.art)?okc(MG):CUR.sky[1])}catch(e){}
   let vf='';try{vf=visLayer(n)}catch(e){console.warn('visitor',e)}
   const dr=n.place?drawsOf(list):'';
   let body=pcap(DDEFS+art+dr+dl+live+vf+ai);
   pan.querySelectorAll('.out').forEach(x=>x.remove());
-  const old=pan.querySelector('.kb'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
+  const old=pan.querySelector('.kb:not(.out)'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
   const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';
+  const nav=NAVDIR;NAVDIR=0;
   const svg=`<svg class="${cls}" style="transform-origin:${zin||zout?org:'50% 55%'}" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><g aria-hidden="true">${body}${iris&&!still()?IRIS:''}</g>${thingsSvg(list,first)}${visHit(n)}</svg>`;
   if((jin||jout)&&!still()){const fl=document.createElement('div');fl.className='jfl';fl.setAttribute('aria-hidden','true');fl.style.setProperty('--jx',org.split(' ')[0]);fl.style.setProperty('--jy',org.split(' ')[1]);sc.appendChild(fl);setTimeout(()=>fl.remove(),3000)}
   const lsh=sc.querySelector('.lsh');if(DL>=2&&!lsh)sc.insertAdjacentHTML('beforeend','<div class="lsh" aria-hidden="true"></div>');else if(DL<2&&lsh)lsh.remove();
   colour();
-  if(calm){pan.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div>`;after();return}
+  if(calm){
+    /* reduced motion: a plain cross fade, no slide and no zoom */
+    if(old&&still()&&n.art!==pa){old.classList.add('out');old.setAttribute('aria-hidden','true');const nk=document.createElement('div');nk.className='kb';nk.innerHTML=`<div class="cam">${svg}</div>`;pan.insertBefore(nk,old);
+      try{old.animate([{opacity:1},{opacity:0}],{duration:500,fill:'forwards'}).onfinish=()=>old.remove()}catch(e){old.remove()}setTimeout(()=>old.remove(),800);after();return}
+    pan.innerHTML=`<div class="kb"><div class="cam">${svg}</div></div>`;after();return}
   const cam=old.querySelector('.cam');
   if(same){const os=[...cam.children];cam.insertAdjacentHTML('afterbegin',svg);
     os.forEach(x=>{x.classList.add('out');x.setAttribute('aria-hidden','true');x.style.pointerEvents='none';
       try{x.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>x.remove()}catch(e){x.remove()}
       setTimeout(()=>x.remove(),1100)});after();return}
   const kt=getComputedStyle(old).transform,ct=getComputedStyle(cam).transform;
-  old.style.animation='none';old.style.transform=kt=='none'?'':kt;cam.style.animation='none';cam.style.transform=ct=='none'?'':ct;
+  /* the outgoing picture stops moving inside (its twinkles and flames), so the cross fade does not stutter */
+  try{old.getAnimations({subtree:true}).forEach(a=>{try{a.pause()}catch(_){}})}catch(e){}
+  old.style.animation='none';old.style.transform=kt=='none'?'':kt;cam.style.animation='none';cam.style.transform=ct=='none'?'':ct;old.style.willChange='opacity';
   old.classList.add('out');old.setAttribute('aria-hidden','true');
-  const nk=document.createElement('div');nk.className='kb';nk.innerHTML=`<div class="cam">${svg}</div>`;pan.insertBefore(nk,old);
+  const nk=document.createElement('div');nk.className='kb';nk.innerHTML=`<div class="sl"><div class="cam">${svg}</div></div>`;pan.insertBefore(nk,old);
+  if(!zin&&!zout){
+    /* walking: the new place slides in 24 px from the side of the exit taken, the old one out the other way */
+    const dx=nav*24,sl=nk.firstChild;
+    try{sl.animate([{opacity:0,transform:`translate3d(${dx}px,0,0)`},{opacity:1,transform:'none'}],{duration:900,easing:'cubic-bezier(.3,.6,.3,1)',fill:'backwards'});
+      old.animate([{opacity:1,transform:kt=='none'?'none':kt},{opacity:0,transform:`translate3d(${-dx}px,0,0) `+(kt=='none'?'':kt)}],{duration:900,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>old.remove()}catch(e){old.remove()}
+    setTimeout(()=>old.remove(),1300);after();return}
   const c0=ct=='none'?'':ct+' ';cam.style.transformOrigin=zin||zout?org:'50% 55%';
   const dur=zin||zout?1400:1300;
   try{cam.animate([{transform:c0||'none'},{transform:c0+(zin?'scale(5)':zout?'scale(.25)':'scale(1.06)')}],{duration:dur,easing:zin||zout?'cubic-bezier(.5,0,.75,.4)':'ease-in-out',fill:'forwards'});
@@ -480,7 +528,7 @@ function colour(){const pan=panEl(),p=P();if(PM.on&&PM.n&&PM.n.art&&PM.n.art!='@
   const ok=!!call(p.colored,S);
   if(!ok){pan.classList.add('muted');pan.classList.remove('bloom');return}
   pan.classList.remove('muted');if(!S.colored[S.place]){S.colored[S.place]=1;if(!still()){pan.classList.remove('bloom');void pan.offsetWidth;pan.classList.add('bloom');setTimeout(()=>pan.classList.remove('bloom'),2600)}}}
-function whereUI(){const w=$('where');const t=PM.on||S.mwv?'':(P().where||'');if(w.textContent!==t){w.textContent=t;w.classList.add('on');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('on'),3000)}}
+function whereUI(){const w=$('where');const t=PM.on||S.mwv||P().world?'':(P().where||'');if(w.textContent!==t){w.textContent=t;w.classList.add('on');clearTimeout(w._t);w._t=setTimeout(()=>w.classList.remove('on'),3000)}}
 function ripple(x,y){if(still())return;const sc=$('scene'),r=sc.getBoundingClientRect();
   ['ripl','ripl r2'].forEach(c=>{const d=document.createElement('div');d.className=c;d.style.left=f(x-r.left)+'px';d.style.top=f(y-r.top)+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1700)})}
 
@@ -506,9 +554,9 @@ function openFan(t,sx,sy){
   const p=$('petals'),W0=$('scene').clientWidth,H0=$('scene').clientHeight;
   /* the thing's name, printed, and under it the words you can act with, in rows near the finger */
   const ti=document.createElement('div');ti.className='ptitle';ti.textContent=plainOf(t.label||'');if(t.label)p.appendChild(ti);
-  const bs=vs.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='petal'+(gripOf(v)=='ghost'?' ghost':'')+(v=='give'?' give':'')+(v=='use'?' use':'')+(v=='go'?' go':'');b.textContent=verbName(t,v);b.dataset.v=v;
+  const bs=vs.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='petal'+(gripOf(v)=='ghost'?' ghost':'')+(S.vr[t.id+':'+v]&&!['go','use','give'].includes(v)?' tried':'')+(v=='give'?' give':'')+(v=='use'?' use':'')+(v=='go'?' go':'');b.textContent=verbName(t,v);b.dataset.v=v;
     b.style.animationDelay=(i*40)+'ms';b.style.left='-999px';b.style.top='-999px';
-    b.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}verb(t.id,v)};p.appendChild(b);return b});
+    b.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);verb(t.id,v)};p.appendChild(b);return b});
   const gap=8,maxW=W0-20,rows=[[]];let rw=0;
   bs.forEach(b=>{const w=b.offsetWidth;if(rows[rows.length-1].length&&rw+gap+w>maxW){rows.push([]);rw=0}rows[rows.length-1].push(b);rw+=(rw?gap:0)+w});
   const rh=46,total=rows.length*rh+(t.label?30:0);
@@ -520,10 +568,12 @@ function openFan(t,sx,sy){
 /* tap on a thing: notice it, and open the fan */
 function notice(t,sx,sy){
   teach('tap');if(CO.step&&CO.step.t==t.id&&!S.seen[t.id])coachProgress();
+  if(CO.step&&CO.step.hold&&CO.step.t==t.id&&!taught('hold'))S.holdMiss=(S.holdMiss||0)+1;buzz(6);
   const L=lookOf(t);S.seen[t.id]=(S.seen[t.id]||0)+1;
   if(t.mark!=null&&!S.marks.includes(t.mark))S.marks.push(t.mark);
   if(t.onLook){const r=pick(t.onLook,{thing:t});if(r)apply(r,{thing:t})}
   if(t.snd)try{const [nm,o]=Array.isArray(t.snd)?t.snd:[t.snd];HS.sfx(nm,o)}catch(_){}
+  else try{HS.scratch(2,.6)}catch(_){}
   const key=L.map(plainOf).join('|');
   const extra=[];if(S.nudgeDue&&!STL.sitting){S.nudgeDue=0;const nd=nudge();if(nd)extra.push(nd)}
   if(L.length&&S.lastLook&&S.lastLook[t.id]===key&&!extra.length){pulseLine(L[L.length-1])}
@@ -535,16 +585,17 @@ function nudge(){const list=[];thingsIn(S.place).forEach(t=>{const n=call(t.nudg
   const i=S.nudged[S.place]||0;if(i>=list.length)return null;S.nudged[S.place]=i+1;return list[i]}
 function verb(id,v){const t=THINGS[id];if(!t)return;teach('petal');
   if(v=='use'){const it=useFor(t);if(it){useItem(it,id);return}}
-  if(v=='go'){teach('walk');const g=goOf(t);const r=t.verbs&&t.verbs.go;if(r){doAct(r,{thing:t,verb:'go'},'go');return}
+  if(v=='go'){teach('walk');const g=goOf(t);NAVDIR=t.at[0]<650?-1:t.at[0]>950?1:0;const r=t.verbs&&t.verbs.go;if(r){doAct(r,{thing:t,verb:'go'},'go');return}
     S.acts++;closeFan();save();if(g=='@rise'){rise();return}go(g);return}
   if(v=='give'){const it=held().concat(carried()).find(i=>(t.accepts||[]).includes(i));if(it){useItem(it,id);return}}
+  if(v=='lean'){lean(t);return}
   doAct((t.verbs||{})[v],{thing:t,verb:v},v)}
 function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);S.nUse=(S.nUse||0)+1;teach('use');
   const u=t.use||{};doAct(u[item]!=null?u[item]:u['*'],{thing:t,item,verb:'use'},'use')}
 function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
   const r=c?{...c,take:c.keep?c.take:[].concat(c.take||[],c.a,c.b).filter((x,i,A)=>A.indexOf(x)==i&&x!=c.keepA&&!(arr(c.keepItems).includes(x)))}:null;
   if(r&&c.make){const sl=at(a);const fx=r.fx;r.fx=(s,ctx)=>{give(c.make);if(sl&&(sl=='L'||sl=='R')&&S.items[c.make]){const cur=at(c.make);if(cur!=sl&&!inSlot(sl))S.items[c.make].at=sl}if(fx)fx(s,ctx)};delete r.make}
-  doAct(r,{item:a,with:b,verb:'combine'},'combine')}
+  if(r)flyMeet(a,b);doAct(r,{item:a,with:b,verb:'combine'},'combine')}
 BL.combine=combine;
 function lookItem(id){const it=ITEMS[id]||{};S.acts++;
   const r=pick(it.turn,{item:id});if(r){doAct(r,{item:id,verb:'turn'},'use');return}
@@ -552,9 +603,11 @@ function lookItem(id){const it=ITEMS[id]||{};S.acts++;
 function stow(id,sl){const cur=inSlot(sl);const from=at(id);if(cur)S.items[cur].at=from;S.items[id].at=sl;dockUI();save()}
 function setDownHere(id,x,y){if(S.mwv)return;setDown(id,S.place,x,Math.max(560,y));const it=ITEMS[id]||{};S.acts++;
   write([P().kind=='room'?`I set ${it.name||'it'} down.`:`I set ${it.name||'it'} down on the ground.`],{});
+  try{HS.sfx(THUD[it.mat]||'soft_1',{v:.08,w:.3})}catch(e){}buzz(6);
   for(const fn of HOOKS.act)call(fn,S,{item:id,verb:'setdown',kind:'setdown'});
   paint();save()}
-function pickUp(id){if(!give(id)){write(["My hands are full."]);return}S.acts++;write([`I pick up ${(ITEMS[id]||{}).name||'it'} again.`],{kind:'notice'});paint();save()}
+function pickUp(id){const was=S.items[id]&&Array.isArray(S.items[id].at)?S.items[id].at:null;if(!give(id)){write(["My hands are full. I'd have to set something down."]);return}S.acts++;write([`I pick up ${(ITEMS[id]||{}).name||'it'} again.`],{kind:'notice'});
+  try{HS.sfx(FOLEY[(ITEMS[id]||{}).mat]||'cloth_1',{v:.1,w:.3})}catch(e){}flyIn(id,was?{at:[was[1],was[2]]}:null);paint();save()}
 function thingAt(cx,cy){const el=document.elementFromPoint(cx,cy);if(!el)return null;
   const v=el.closest&&el.closest('.vhs');if(v)return{vis:1};
   const g=el.closest&&el.closest('.th');if(!g)return null;if(g.dataset.i)return{item:g.dataset.i};
@@ -585,26 +638,30 @@ function holdDone(h,cx,cy){
   sitDown();
 }
 const scene=()=>$('scene');
+/* the finger's first touch: a small dim ring at once, that becomes the ripple on release (or goes, if it was a drag) */
+function pressOn(x,y){if(still())return;pressOff();const d=document.createElement('div');d.className='press';d.style.left=f(x)+'px';d.style.top=f(y)+'px';$('scene').appendChild(d)}
+function pressOff(){$('scene').querySelectorAll('.press').forEach(d=>{d.classList.add('off');setTimeout(()=>d.remove(),250)})}
 function ringAt(x,y,ground){let r=$('scene').querySelector('.hring');if(!r){r=document.createElement('div');r.className='hring';r.innerHTML='<svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/></svg>';$('scene').appendChild(r)}
   r.style.left=x+'px';r.style.top=y+'px';r.classList.toggle('ground',!!ground);r.classList.remove('fill');void r.offsetWidth;r.classList.add('on','fill');return r}
 function ringOff(){const r=$('scene').querySelector('.hring');if(r)r.classList.remove('on','fill')}
 function bindScene(){
   const sc=scene();
   sc.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.petal')||e.target.closest('.where'))return;
+    if(e.target.closest('.petal')||e.target.closest('.where')||e.target.closest('.xchip.edge')||e.target.closest('.redge'))return;
     if(PM.on||PD.on)return;
     try{HS.gesture()}catch(_){}
     if(STL.sitting&&!RHY.on)sitStop();
     if(RHY.on){e.preventDefault();rhyBeat(e);return}
     const h=thingAt(e.clientX,e.clientY);const r=sc.getBoundingClientRect();
     G.d={x:e.clientX,y:e.clientY,t:performance.now(),h,moved:false,pan:false,px:PAN.x,held:false,vx:0,lx:e.clientX,lt:performance.now(),pid:e.pointerId};
+    pressOn(e.clientX-r.left,e.clientY-r.top);
     try{sc.setPointerCapture(e.pointerId)}catch(_){}
-    G.d.ht=setTimeout(()=>{if(!G.d||G.d.moved)return;G.d.held=true;closeFan();ringAt(G.d.x-r.left,G.d.y-r.top,!(h&&h.t));
-      G.d.ft=setTimeout(()=>{if(!G.d||!G.d.held)return;const d=G.d;G.d=null;ringOff();holdDone(d.h,d.x,d.y)},800)},500)});
+    G.d.ht=setTimeout(()=>{if(!G.d||G.d.moved)return;G.d.held=true;closeFan();pressOff();ringAt(G.d.x-r.left,G.d.y-r.top,!(h&&h.t));
+      G.d.ft=setTimeout(()=>{if(!G.d||!G.d.held)return;const d=G.d;G.d=null;ringOff();buzz(15);holdDone(d.h,d.x,d.y)},800)},500)});
   sc.addEventListener('pointermove',e=>{const d=G.d;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
-    if(!d.moved&&Math.hypot(dx,dy)>10){d.moved=true;clearTimeout(d.ht);if(d.held){clearTimeout(d.ft);d.held=false;ringOff()}if(Math.abs(dx)>Math.abs(dy))d.pan=true}
-    if(d.pan){const t=performance.now();d.vx=(e.clientX-d.lx)/Math.max(1,t-d.lt);d.lx=e.clientX;d.lt=t;setPan(d.px+dx);closeFan()}});
-  const up=e=>{const d=G.d;if(!d)return;G.d=null;clearTimeout(d.ht);clearTimeout(d.ft);
+    if(!d.moved&&Math.hypot(dx,dy)>10){d.moved=true;clearTimeout(d.ht);pressOff();if(d.held){clearTimeout(d.ft);d.held=false;ringOff()}if(Math.abs(dx)>Math.abs(dy))d.pan=true}
+    if(d.pan){PAN.userT=now();const t=performance.now();d.vx=(e.clientX-d.lx)/Math.max(1,t-d.lt);d.lx=e.clientX;d.lt=t;setPan(d.px+dx);closeFan()}});
+  const up=e=>{const d=G.d;if(!d)return;G.d=null;clearTimeout(d.ht);clearTimeout(d.ft);pressOff();
     if(d.held){ringOff();return}
     if(d.pan){let v=d.vx*16;const stepI=()=>{v*=.9;if(Math.abs(v)<.5)return;setPan(PAN.x+v);PAN.raf=requestAnimationFrame(stepI)};if(!still())stepI();return}
     if(!d.moved&&e.type=='pointerup')tapAt(d.x,d.y)};
@@ -645,7 +702,7 @@ function slotTap(sl){const id=inSlot(sl);slotTag(sl,id,SEL.id);
     if(id&&(sl=='L'||sl=='R'||cmb)){dockUI();if(!['L','R'].includes(at(s)))toHand(s);if(!['L','R'].includes(at(id)))toHand(id);combine(s,id);return}
     if(!id||sl.startsWith('P')){stow(s,sl);return}
     dockUI();return}
-  if(id){SEL.id=id;closeFan();dockUI()}}
+  if(id){SEL.id=id;closeFan();dockUI();buzz(6);try{HS.sfx('cloth_1',{v:.05,w:.2})}catch(e){}}}
 
 /* ================= stillness, sitting and visitors (ported) ================= */
 const ST_FIRST=18,ST_GAP=40,ST_SIT_FIRST=6,ST_SIT_GAP=26,ST_MAX=3,ST_SIT=20;
@@ -680,7 +737,7 @@ function smallLife(){const t=stl(),k=stillKey();
   for(const fn of HOOKS.still){const r=call(fn,S,P());if(r){if(r!==true)write(arr(r),{kind:'notice'});return true}}
   if(t.sm.includes(k))return false;t.sm.push(k);
   const L=lifeLine();if(!L)return false;write([L],{kind:'notice'});
-  const g=curG();if(g&&!still())g.insertAdjacentHTML('beforeend',`<g opacity=".7">${LDEF}${ffly(hash(k)%997,500,1100,700,860,3)}</g>`);
+  const g=curG();if(g&&!still()&&(BL.season(S)=='summer'))g.insertAdjacentHTML('beforeend',`<g opacity=".7">${LDEF}${ffly(hash(k)%997,500,1100,700,860,3)}</g>`);
   return true}
 const vWhere=(v)=>{const w=v.where;const n={art:placeArt(),k:S.place};if(typeof w=='function')return !!call(w,S,n);return arr(w).some(x=>x==n.art||x==S.place)};
 function pickVisitor(){if(S.mwv||P().world)return null;const sc=stillOf(S,S.place)+stillOf(S,placeArt())-Math.round((S.stl.t||0)/4),met=S.met||{},seen=S.vseen||{};
@@ -713,6 +770,7 @@ function visHit(n){const v=S.vis&&HS.VISM[S.vis.id];if(!v||!v.talk||PM.on||S.jr|
   return `<g class="hs vhs" tabindex="0" role="button" aria-label="${esc(v.invite||'Stay with them')}"><ellipse class="hit" cx="${f(a.x+gl[0]*a.s)}" cy="${f(a.y+gl[1]*a.s)}" rx="${f(Math.max(80,gl[2]*a.s))}" ry="${f(Math.max(80,gl[2]*a.s*1.1))}" fill="#000" fill-opacity="0" pointer-events="all"/></g>`}
 function arrive(v){const n={art:placeArt(),k:S.place,place:true};
   S.vis={id:v.id,place:S.place,art:n.art,ph:'arrive'};S.hereArt=n.art;S.vseen[v.id]=(S.vseen[v.id]||0)+1;
+  CO.hold=now()+5000;coachHide();try{const a=atOf(v,n),sx=artX(a.x)+PAN.x;if(sx<PAN.W0*.2||sx>PAN.W0*.8)centerOn(a.x,true)}catch(e){}
   const g=curG();if(g){g.insertAdjacentHTML('beforeend',figMarkup(v,atOf(v,n),'arrive',n));const h=visHit(n);if(h)g.ownerSVGElement.insertAdjacentHTML('beforeend',h)}
   S.vis.ph='here';
   try{if(v.sound)HS.sfx(v.sound);setTimeout(()=>{try{HS.voice(.01)}catch(e){}},1600)}catch(e){}
@@ -721,7 +779,7 @@ function arrive(v){const n={art:placeArt(),k:S.place,place:true};
   if(ch&&v.talk&&(PAGES[v.talk]||HS.N[v.talk])){const b=document.createElement('button');b.type='button';b.className='dgo';b.textContent=v.invite||'Stay with them';b.onclick=()=>openTalk();ch.appendChild(b)}
   try{if(v.onArrive)v.onArrive(S,n)}catch(e){}
   save()}
-function openTalk(){const v=S.vis&&HS.VISM[S.vis.id];if(v&&v.talk)openPage(v.talk)}
+function openTalk(){const v=S.vis&&HS.VISM[S.vis.id];if(v&&v.talk){teach('vis');openPage(v.talk)}}
 function moment(){if(S.vis)return false;if(smallLife())return 'small';const v=pickVisitor();if(v){arrive(v);return v.id}return false}
 function stillTick(dt=1){
   if(!S||!BL.ready||document.hidden)return;
@@ -756,8 +814,9 @@ const journeyFx=j=>s=>{
   try{HS.sfx('whoosh');HS.voice(.012)}catch(e){}};
 function partBegin(){
   if(S.jr){S.vis=S.vis||{id:S.jr.guide,place:S.place,art:S.jr.art};S.vis.ret=1;S.zo=S.jr.zo;S.jr=null;S.dl={l:1,n:1};try{HS.sfx('chime')}catch(e){}}
-  if(S.vis){S.vis.ph='leave';if(!S.met[S.vis.id])S.met[S.vis.id]=1;teach(S.vis.id)}}
-function teach(id){const v=HS.VISM[id];const tc=v&&v.teach;if(tc&&tc.flag&&(!tc.after||S.been.includes(tc.after)))S[tc.flag]=1}
+  if(S.vis){S.vis.ph='leave';if(!S.met[S.vis.id])S.met[S.vis.id]=1;vteach(S.vis.id)}}
+/* a visitor's teach:{flag,after} (named apart from the guide's teach(), which used to shadow it) */
+function vteach(id){const v=HS.VISM[id];const tc=v&&v.teach;if(tc&&tc.flag&&(!tc.after||S.been.includes(tc.after)))S[tc.flag]=1}
 function visitStep(k,n){if(k=='parting'||!S.vis)return;if(S.jr){S.jr.step++;return}
   if(n.speaker&&n.speaker==S.vis.id){if(!S.vis.talked){S.vis.talked=1;S.met[S.vis.id]=(S.met[S.vis.id]||0)+1}}}
 const PARTING={art:'@here',t:s=>{const v=s.vis&&HS.VISM[s.vis.id];let t=v&&v.parting;try{t=typeof t=='function'?t(s):t}catch(e){t=null}
@@ -774,7 +833,7 @@ function openPage(id){
   visitStep(id,n);if(!S.been.includes(id))S.been.push(id);
   if(n.fx)call(n.fx,S);
   SPK=n.speaker||'';
-  $('app').classList.add('paging');
+  $('app').classList.add('paging');$('app').classList.toggle('opening',!!(BL.START&&id==BL.START.page));
   const pm=$('pm');pm.classList.add('on');
   let t=call(n.t,S)||[];t=arr(t);
   const tx=$('pmtext');tx.innerHTML=t.map(x=>fmt(x)).join('');
@@ -795,8 +854,8 @@ function choose(i){const x=PM.c[i];if(!x)return;const [label,target,fx]=x;
   if(PLACES[target]){closePage(true);go(target);return}
   if(pageNode(target)&&pageable(target)){openPage(target);return}
   closePage()}
-function closePage(moving){PM.on=false;PM.id=null;PM.n=null;SPK='';$('pm').classList.remove('on');$('app').classList.remove('paging');
-  if(S.vis&&(S.vis.ph=='leave'||S.vis.talked)){teach(S.vis.id);const keep=S.vis;S.vis.ph='leave';setTimeout(()=>{if(S.vis===keep){S.vis=null;save()}},4200)}
+function closePage(moving){PM.on=false;PM.id=null;PM.n=null;SPK='';$('pm').classList.remove('on');$('app').classList.remove('paging','opening');
+  if(S.vis&&(S.vis.ph=='leave'||S.vis.talked)){vteach(S.vis.id);const keep=S.vis;S.vis.ph='leave';setTimeout(()=>{if(S.vis===keep){S.vis=null;save()}},4200)}
   S.jr=null;
   if(!moving){paint();sound(true)}if(S.pendEnter)setTimeout(firstEnter,500);save()}
 BL.page=openPage;BL.closePage=()=>closePage();BL.doAct=(r,ctx)=>doAct(r,ctx||{},'use');BL.paint=()=>paint();BL.sound=()=>sound(false);BL.__places=PLACES;
@@ -815,8 +874,11 @@ function go(pid,o={}){
   S.place=pid;if(p.world&&o.from)S.from=o.from;
   if(o.zo)S.zo=o.zo;
   /* put it down: after a real skill, the next walk to another place lays the pen across the page */
-  const pdNow=from&&from!==pid&&S.skilledPending&&!p.world&&!(PLACES[from]||{}).world&&S.pd.n<3&&now()-(S.pd.last||0)>600000;
+  /* the pen goes down only once the player knows the ground: after sitting, and once a second region has been walked */
+  const wider=S.been.some(x=>PLACES[x]&&PLACES[x].region&&PLACES[x].region!='a');
+  const pdNow=from&&from!==pid&&S.skilledPending&&taught('sit')&&wider&&!p.world&&!(PLACES[from]||{}).world&&S.pd.n<3&&now()-(S.pd.last||0)>600000;
   const firstTime=!S.been.includes(pid);if(firstTime)S.been.push(pid);
+  if(!p.world)S.fresh1=firstTime?pid:(S.fresh1==pid?pid:null);
   const lines=[];
   for(const l of LINKS){if(l.at==pid&&!S['lk_'+l.id]&&call(l.if,S)){S['lk_'+l.id]=1;if(l.do)call(l.do,S);if(l.line)lines.push(l.line)}}
   for(const fn of HOOKS.enter)arr(call(fn,S,pid)).forEach(x=>lines.push(x));
@@ -854,12 +916,15 @@ const RHY={on:false,o:null,t0:0,last:0,idleT:0};
 function rhythm(o){rhyStop('replace');RHY.on=true;RHY.o=o;RHY.t0=performance.now();RHY.last=0;RHY.n=0;closeFan();sitStop();
   let g=$('pan').querySelector('.rglow');if(!g){g=document.createElement('div');g.className='rglow';$('pan').appendChild(g)}
   g.style.setProperty('--per',(o.per||5.5)+'s');g.classList.remove('beat');void g.offsetWidth;g.classList.add('beat');rhyPos();rhyIdle()}
-function rhyPos(){const g=$('pan').querySelector('.rglow');if(!g||!RHY.o)return;const [x,y]=RHY.o.at||[800,700];g.style.left=(x/1600*PAN.w)+'px';g.style.top=(y/900*$('scene').clientHeight)+'px'}
+function rhyPos(){const g=$('pan').querySelector('.rglow');if(!g||!RHY.o)return;const [x,y]=RHY.o.at||[800,700];const sc=PAN.w/1600;g.style.left=f(x*sc)+'px';g.style.top=f($('scene').clientHeight-(900-y)*sc)+'px';
+  const sx=x*sc+PAN.x;if(sx<70||sx>PAN.W0-70)centerOn(x,true)}
 function rhyIdle(){clearTimeout(RHY.idleT);RHY.idleT=setTimeout(()=>rhyStop('idle'),(RHY.o&&RHY.o.idle||9)*1000)}
 function rhyBeat(e){const t=performance.now(),per=(RHY.o.per||5.5)*1000;const ph=((t-RHY.t0)%per)/per;const dt=RHY.last?(t-RHY.last)/1000:99;RHY.last=t;RHY.n++;
   const info={dt,phase:ph,good:Math.abs(ph-.5)<.2&&dt>1.4,fast:dt<1.1,n:RHY.n};ripple(e.clientX,e.clientY);rhyIdle();
+  if(info.good){RHY.good=(RHY.good||0)+1;buzz(4);if(RHY.good>=3)teach('rhythm')}
   S.acts++;const r=call(RHY.o.beat,S,info);if(r=='end')rhyStop('done');save()}
-function rhyStop(why){if(!RHY.on)return;const o=RHY.o;RHY.on=false;RHY.o=null;clearTimeout(RHY.idleT);const g=$('pan').querySelector('.rglow');if(g)g.remove();if(o&&o.stop&&why!='done')call(o.stop,S,why)}
+function rhyStop(why){if(!RHY.on)return;const o=RHY.o;RHY.on=false;RHY.o=null;RHY.good=0;
+  if(why=='idle'&&!S.rhyIdleTold){S.rhyIdleTold=1;coachSay('The rhythm stopped. Start it again, and tap with the glow.',null,6500)}if(why=='done')teach('rhythm');clearTimeout(RHY.idleT);const g=$('pan').querySelector('.rglow');if(g)g.remove();if(o&&o.stop&&why!='done')call(o.stop,S,why)}
 BL.rhythm=rhythm;BL.rhythmStop=()=>rhyStop('done');Object.defineProperty(BL,'rhythmOn',{get:()=>RHY.on});
 
 /* ================= time, nights, timers ================= */
@@ -881,7 +946,7 @@ BL.away=()=>{const t=S.savedAt||0;return t?(now()-t)/3600000:0};
 const PD={on:false};
 function putDown(){PD.on=true;S.pd.n++;S.pd.last=now();S.pd.at=now();
   write(["I lay the pen across the page."],{kind:'notice'});BL.act('pause');
-  const d=$('pd');d.innerHTML=`<div><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M8 30L104 12" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round"/><path d="M104 12l10 -3l-6 7z" fill="#efe3cb"/></svg>The pen is down. Go and do one real thing. The page will wait.</div>`;
+  const d=$('pd');d.innerHTML=`<div><svg viewBox="0 0 120 40" aria-hidden="true"><path d="M8 30L104 12" stroke="#efe3cb" stroke-width="2.4" stroke-linecap="round"/><path d="M104 12l10 -3l-6 7z" fill="#efe3cb"/></svg>The pen is down. Go and do one real thing. The page will wait.<small>Tap to pick the pen up.</small></div>`;
   d.classList.add('on');let ht=0;
   d.onpointerdown=()=>{ht=setTimeout(()=>putUp(),3000)};
   d.onclick=()=>{clearTimeout(ht);putUp()};save()}
@@ -896,7 +961,7 @@ function openBook(sec){const b=$('book');let h=`<button type="button" class="clo
   else{const days={};S.log.forEach(x=>{(days[x.d]=days[x.d]||[]).push(x)});
     Object.keys(days).forEach(d=>{h+=`<h2>Day ${d}</h2>`+days[d].map(x=>`<p class="bl${x.h?' h':''}${x.k=='n'?' n':''}">${esc(x.h||x.t)}</p>`).join('')});
     if(S.ess.length)h+=`<h2>Slips copied in</h2>`+S.ess.map(e=>`<p class="slip" style="font:15px/1.5 Alegreya,serif;color:var(--dim)">${esc(e)}</p>`).join('');
-    h+=`<h2>The back cover</h2><div class="row"><button type="button" data-k="snd">${HS.muted?'Sound off':'Sound on'}</button><button type="button" data-k="size">Text size</button><button type="button" data-k="rm">${document.documentElement.classList.contains('rm')?'Motion: reduced':'Motion: full'}</button><button type="button" data-k="restart">Start over</button></div>`}
+    h+=`<h2>The back cover</h2><div class="row"><button type="button" data-k="snd">${HS.muted?'Sound off':'Sound on'}</button><button type="button" data-k="size">Text size</button><button type="button" data-k="rm">${document.documentElement.classList.contains('rm')?'Motion: reduced':'Motion: full'}</button>${navigator.vibrate?`<button type="button" data-k="touch">${touchOn()?'Touch: on':'Touch: off'}</button>`:''}<button type="button" data-k="restart">Start over</button></div>`}
   b.innerHTML=h;b.classList.add('on');b.scrollTop=sec=='places'?0:b.scrollHeight;
   b.onclick=e=>{const x=e.target.closest('button');if(!x)return;
     if(x.dataset.x){b.classList.remove('on');return}
@@ -905,8 +970,10 @@ function openBook(sec){const b=$('book');let h=`<button type="button" class="clo
     if(k=='snd'){try{HS.toggle()}catch(e){}x.textContent=HS.muted?'Sound off':'Sound on';if(!HS.muted)sound(true)}
     if(k=='size'){const s=[19,21,24];const cur=+getComputedStyle(document.documentElement).getPropertyValue('--jfs').replace('px','')||21;const nx=s[(s.indexOf(cur)+1)%s.length];document.documentElement.style.setProperty('--jfs',nx+'px');try{localStorage.setItem('homestead_blend_size',nx)}catch(e){}}
     if(k=='rm'){const on=!document.documentElement.classList.contains('rm');document.documentElement.classList.toggle('rm',on);try{localStorage.setItem('homestead_blend_rm',on?'1':'')}catch(e){}x.textContent=on?'Motion: reduced':'Motion: full'}
+    if(k=='touch'){const on=!touchOn();try{localStorage.setItem('homestead_blend_touch',on?'1':'0')}catch(e){}x.textContent=on?'Touch: on':'Touch: off';buzz(10)}
     if(k=='restart'){if(x.dataset.sure){b.classList.remove('on');BL.reset();boot(true)}else{x.dataset.sure=1;x.textContent='Start over: tap again'}}}}
 BL.openBook=openBook;
+const touchOn=()=>{try{return localStorage.getItem('homestead_blend_touch')!=='0'}catch(e){return true}};
 
 /* ================= boot ================= */
 function restoreJournal(){const j=$('journal');j.innerHTML='';const L=S.log.filter(x=>x.d==S.day).slice(-14);
@@ -916,7 +983,8 @@ function boot(forceNew){
     S.place=st.place;S.been.push(st.place);layoutPan();paint();centerOn(call(P().view,S)||800);
     S.pendEnter=st.place;if(st.page)openPage(st.page);else firstEnter()}
   else{layoutPan();paint();centerOn(call(P().view,S)||800);restoreJournal();
-    if(S.pendEnter&&BL.START&&BL.START.page)openPage(BL.START.page)}
+    if(S.pendEnter&&BL.START&&BL.START.page)openPage(BL.START.page);
+    else{const w=plainOf(P().where||'');setTimeout(()=>{if(PM.on)return;if(w)write([`{note:Where I was: ${lcf(w)}.}`],{kind:'notice'});CO.last=0;CO.shown='';coachTick()},BL.instant?0:3000)}}
   dockUI();sitUI();
 }
 /* the first place's own enter lines, written once the opening page is closed */
@@ -941,139 +1009,276 @@ function init(){
 /* ================= the guide: a soft ring on the next thing to touch, and a few printed words beside it =================
    Each gesture is taught once, the first time it is needed, and the words stay only until it is done: tap a glowing
    thing, choose a word from it, take, use from the hand, walk, hold to look closer, sit. After that the guide keeps
-   quiet: if nothing useful happens for 25 s, the next step glows with a pencilled hint. Regions describe their next
-   step with guide(s): {t:thing, v:verb, item, turn, say, hint, choice}. Nothing here writes in the journal. */
-const CO={step:null,key:'',last:now(),shown:'',el:null,ring:null,bub:null,tgt:null,eased:''};
-const IDLE_HINT=25000;
+   quiet: when nothing useful happens, the next thing first shimmers without words (8 s), then its pencilled hint
+   (12 s in the first chapter and on a first visit, 20 s later), then on a second quiet spell the plainer hint2.
+   Regions describe their next step with guide(s,o): {t, v, item, turn, say, hint, hint2, to, prio, soft, choice}.
+   The engine's own order, when nothing else is asked for: a small world's way back up, a visitor's invitation, a place
+   to lie down at night, the regions' steps (prio:'low' ones held back), hold, sit, something here untouched, somewhere
+   not yet been (anywhere on the map), the low steps, and last a rest. Nothing here writes in the journal. */
+const CO={step:null,key:'',last:now(),shown:'',el:null,ring:null,bub:null,tgt:null,eased:'',hold:0,flash:null,stage:0,bigT:0};
+const SHIMMER=8000;
+const idleMs=()=>S&&(S.chap=='ch1'||S.fresh1==S.place)?12000:20000;
 function teach(k){if(!S)return;S.taught=S.taught||{};if(!S.taught[k]){S.taught[k]=1;CO.key='';coachTick()}}
 const taught=k=>!!(S&&S.taught&&S.taught[k]);
 function coachProgress(){CO.last=now();if(CO.shown&&!CO.teach){CO.shown='';coachHide()}}
+/* a short lesson the engine needs once (full hands, a rhythm that stopped): printed words, a ring on el, for a few seconds */
+function coachSay(text,el,ms){CO.flash={text,el:el||null,until:now()+(ms||6000)};CO.shown='';coachTick()}
+const isNight=()=>!!S&&(S.ticks||0)>=12;
 /* the way to a place: the first exit on a shortest walk there */
-function pathTo(pid){if(!S||S.place==pid)return null;const seen=new Set([S.place]),q=[[S.place,null]];
+function walkFrom(pred){if(!S)return null;const seen=new Set([S.place]),q=[[S.place,null]];
   while(q.length){const [p,first]=q.shift();
-    for(const t of thingsIn(p)){const g=goOf(t);if(!g||g=='@rise'||PAGES[g]||seen.has(g)||(PLACES[g]||{}).world)continue;
-      const f0=first||t.id;if(g==pid)return f0;seen.add(g);q.push([g,f0])}}
+    for(const t of thingsIn(p)){const g=goOf(t);if(!g||g=='@rise'||PAGES[g]||seen.has(g)||!PLACES[g]||PLACES[g].world)continue;
+      const f0=first||t.id;if(pred(g))return{place:g,exit:f0};seen.add(g);q.push([g,f0])}}
   return null}
+function pathTo(pid){if(!S||S.place==pid)return null;const w=walkFrom(g=>g==pid);return w?w.exit:null}
 BL.pathTo=pathTo;
+/* the nearest place never been to, remembered until something changes (the walk is not cheap) */
+const NEAR={k:'',v:null};
+function nearUnseen(){const k=[S.place,S.been.length,S.acts,S.ticks,S.day].join('|');if(NEAR.k!==k){NEAR.k=k;NEAR.v=walkFrom(g=>!S.been.includes(g))}return NEAR.v}
+/* where lying down works: a region's sleepAt (things, or places where sitting at night is sleep), and any thing with a sleep verb */
+const sleepThing=t=>SLEEPAT.includes(t.id)||!!(t.verbs&&t.verbs.sleep);
+const sleepVerb=t=>['sleep','stay','listen','take'].find(v=>t.verbs&&t.verbs[v])||null;
+const SLEEPN={k:'',v:null};
+function sleepStep(){
+  const here=thingsIn(S.place).find(sleepThing);
+  if(here)return{t:here.id,v:sleepVerb(here),say:'Night. Lie down here.',hint:'Night. Lie down here.',sleep:1};
+  if(SLEEPAT.includes(S.place)&&P().sit!==false&&!STL.sitting)return{sit:1,sleep:1,hint:'Night. Sit here, and let the night come.'};
+  const k=S.place+'|'+S.ticks+'|'+S.acts;if(SLEEPN.k!==k){SLEEPN.k=k;SLEEPN.v=walkFrom(g=>SLEEPAT.includes(g)||thingsIn(g).some(sleepThing))}
+  const w=SLEEPN.v;return w?{t:w.exit,v:'go',say:'Night. Find somewhere to lie down.',hint:'Night. Find somewhere to lie down.',sleep:1}:null}
+function visStep(){const v=S.vis&&HS.VISM[S.vis.id];
+  if(!v||!v.talk||S.vis.place!==S.place||S.vis.ph!='here'||S.vis.talked||!(PAGES[v.talk]||HS.N[v.talk]))return null;return{vis:1}}
 function stepNow(){
   if(!S)return null;
   if(S.mwv)return{mw:1,key:'mw'};
   if(P().world){const r=THINGS[S.place+'.rise'];return r?{t:r.id,v:'go',rise:1,key:'rise'}:null}
-  for(const g of GUIDES){const st=call(g,S,{page:PM.on?PM.id:null});if(st){if(st.to&&!st.t){const e=pathTo(st.to);if(!e)continue;st.t=e;st.v='go'}return st}}
-  /* the first fire is lit: lean in, then sit */
+  if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return null}
+  const vs=visStep();if(vs)return vs;
+  if(isNight()){const sl=sleepStep();if(sl)return sl}
+  let low=null;
+  for(const g of GUIDES){const st=call(g,S,{page:null});if(!st||st.choice!=null)continue;
+    if(st.to&&!st.t){const e=pathTo(st.to);if(!e)continue;st.t=e;st.v='go'}
+    if(st.prio=='low'){if(!low)low=st;continue}
+    return st}
+  /* after the first fire: lean in, then sit */
   if(!taught('hold')){const t=thingsIn(S.place).find(t=>t.world&&PLACES[call(t.world,S)]);if(t)return{t:t.id,hold:1}}
   if(!taught('sit')&&taught('hold')&&P().sit!==false&&!STL.sitting)return{sit:1};
-  /* later: something here not yet touched, then somewhere not yet been */
-  const un=thingsIn(S.place).find(t=>!S.seen[t.id]&&!goOf(t));if(un)return{t:un.id,hint:'Something here I have not touched yet.',soft:1};
-  const ex=thingsIn(S.place).find(t=>{const g=goOf(t);return g&&PLACES[g]&&!S.been.includes(g)});if(ex)return{t:ex.id,v:'go',hint:'Somewhere I have not been.',soft:1};
+  /* later: something here not yet touched, then somewhere not yet been, anywhere on the map */
+  const un=thingsIn(S.place).find(t=>!S.seen[t.id]&&!goOf(t));if(un)return{t:un.id,hint:"Something here you haven't touched.",soft:1};
+  const w=nearUnseen();if(w){const nm=plainOf((PLACES[w.place]||{}).where||'');return{t:w.exit,v:'go',hint:nm?`Somewhere you haven't been: ${lcf(nm)}.`:"Somewhere you haven't been.",soft:1}}
+  if(low)return low;
+  if(P().sit!==false&&!STL.sitting)return{sit:1,soft:1,rest:1,hint:'Sit a while. When you are still, things come close.'};
   return null}
+/* a label as the guide says it: "Tap her eye.", "Tap your coat.", but "Tap Juniper." */
+const NAMES=['Juniper','Bramble','Speckle','Yoshua','Amiya','Aja'];
+function coachName(x){let s=plainOf(x||'it');const w=s.split(' ')[0];
+  if(!NAMES.includes(w.replace(/[^A-Za-z]/g,'')))s=s.charAt(0).toLowerCase()+s.slice(1);
+  return s.replace(/\bmy\b/g,'your').replace(/\bMy\b/g,'Your').replace(/\bme\b/g,'you').replace(/\bI\b/g,'you')}
 /* what to show for a step: target, words, and whether it is a first-time lesson (shown at once) or a hint (after idle) */
 function cue(){
-  if(!S||!BL.ready||PD.on||RHY.on||DRAG.on||$('book').classList.contains('on')||$('helpc').classList.contains('on'))return null;
-  const st=stepNow();if(!st)return null;const k=cue0(st);if(k)k.flow=[st.t,st.v,st.item,st.turn,st.sit,st.mw,st.hold].join('|');return k}
+  if(!S||!BL.ready||PD.on||DRAG.on||$('book').classList.contains('on')||$('helpc').classList.contains('on'))return null;
+  if(CO.flash&&now()<CO.flash.until)return{el:CO.flash.el,text:CO.flash.text,teach:1,key:'fl'+CO.flash.text,flow:'flash',scene:!CO.flash.el};
+  if(RHY.on){const [x,y]=RHY.o.at||[800,700];return{t:{at:[x,y,95,95]},text:taught('rhythm')?null:'Tap with the glow. Slowly.',teach:1,key:'rhy',flow:'rhy'}}
+  const st=stepNow();if(!st)return null;const k=cue0(st);
+  if(k){k.flow=[st.t,st.v,st.item,st.turn,st.sit,st.mw,st.hold,st.vis].join('|');k.hint2=st.hint2||null;if(st.big)CO.bigT=now()}
+  return k}
 function cue0(st){
   if(PM.on){if(st.choice==null)return null;const b=$('choices').querySelectorAll('button')[st.choice];return b&&!$('choices').classList.contains('wait')?{el:b,text:null,teach:1,key:'pc'+PM.id+st.choice}:null}
   if(st.mw)return{scene:1,text:'Hold again to go deeper. Tap anywhere to come back up.',teach:!taught('rise'),key:'mw'};
-  if(st.sit)return{el:$('sitb'),text:'Tap Sit to stay a while. When you are still, things come close.',teach:1,key:'sit'};
+  if(st.vis){const b=[...document.querySelectorAll('#journal .dgo')].pop();const v=HS.VISM[S.vis.id]||{};
+    if(b&&b.isConnected)return{el:b,text:taught('vis')?st.hint||null:'Tap to stay a while.',teach:!taught('vis'),key:'vis'};
+    const a=atOf(v,{art:placeArt(),k:S.place}),gl=v.glow||[0,-40,70];
+    return{t:{at:[a.x+gl[0]*a.s,a.y+gl[1]*a.s,Math.max(60,gl[2]*a.s),Math.max(60,gl[2]*a.s)]},text:taught('vis')?null:'Something has come close. Tap it to stay a while.',teach:!taught('vis'),key:'visp'}}
+  if(st.sit){const r=!!st.rest||!!st.sleep;return{el:$('sitb'),text:st.hint&&r?st.hint:'Tap Sit to stay a while. When you are still, things come close.',teach:st.sleep?!taught('sleep'):!r,key:st.sleep?'sleepsit':r?'rest':'sit',soft:st.soft}}
   if(STL.sitting)return null;
   const t=THINGS[st.t];
   if(st.item&&has(st.item)){const nm=shortName(st.item),sl=at(st.item),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
-    if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn'};
+    if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn',dock:1};
     if(t&&FAN.t===t){const pb=$('petals').querySelector('.petal[data-v="use"]');if(pb)return{el:pb,text:null,teach:!taught('use'),key:'useP'+t.id}}
-    if(SEL.id!==st.item)return{el:slot,text:taught('use')?st.hint||`Try the ${nm} from your hand.`:`To use the ${nm}: tap it in your hand.`,teach:!taught('use'),key:'sel'+st.item+t.id};
-    if(t)return{t,text:taught('use')?st.hint||null:`Now tap ${lcf(plainOf(t.label))}.`,teach:!taught('use'),key:'use'+st.item+t.id}}
+    if(SEL.id!==st.item)return{el:slot,text:taught('use')?st.hint||`Try the ${nm} from your hand.`:`To use the ${nm}: tap it in your hand.`,teach:!taught('use'),key:'sel'+st.item+t.id,dock:1};
+    if(t)return{t,text:taught('use')?st.hint||null:`Now tap ${coachName(t.label)}.`,teach:!taught('use'),key:'use'+st.item+t.id}}
   if(!t||!thingsIn(S.place).includes(t))return null;
   if(FAN.t===t&&st.v){const pb=$('petals').querySelector(`.petal[data-v="${st.v}"]`);if(pb){
     const vn=pb.textContent;
     if(!taught('petal'))return{el:pb,text:`Words rise from what you touch. Tap ${vn}.`,teach:1,key:'p'+t.id+st.v};
     if(st.v=='take'&&!taught('take'))return{el:pb,text:`Tap ${vn}. It goes into your hands, below.`,teach:1,key:'p'+t.id+st.v};
     if(st.v=='go'&&!taught('walk'))return{el:pb,text:`Tap ${vn} to walk there.`,teach:1,key:'p'+t.id+st.v};
+    if(st.sleep&&!taught('sleep'))return{el:pb,text:`Tap ${vn}.`,teach:1,key:'p'+t.id+st.v};
     return{el:pb,text:null,teach:!!CO.teach,key:'p'+t.id+st.v}}}
-  const nm=lcf(plainOf(t.label||'it'));
+  const nm=coachName(t.label);
   if(!taught('tap'))return{t,text:st.say||`Tap ${nm}.`,teach:1,key:'tap'+t.id};
-  if(st.hold)return{t,text:`Hold your finger on ${nm} to look closer.`,teach:!taught('hold'),key:'hold'+t.id};
+  if(st.hold){const m=S.holdMiss||0;return{t,text:m>=2?'Press and keep your finger down.':`Hold your finger on ${nm} to look closer.`,teach:!taught('hold'),key:'hold'+t.id+(m>=2?'p':''),press:m>=2}}
   if(st.rise)return{t,text:'Tap here to come back up.',teach:!taught('rise'),key:'rise'+t.id};
+  if(st.sleep)return{t,text:st.say,teach:!taught('sleep'),key:'sleep'+t.id};
   if(st.v=='go'&&!taught('walk'))return{t,text:st.say||`The way on: tap ${nm}.`,teach:1,key:'walk'+t.id};
   if(st.v=='take'&&!taught('take'))return{t,text:st.say||`Tap ${nm}. You can pick it up.`,teach:1,key:'take'+t.id};
   return{t,text:st.hint||st.say||null,teach:0,key:'h'+t.id+(st.v||''),soft:st.soft}}
-function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach');CO.tgt=null}
+function coachHide(){const c=$('coach');if(c)c.classList.remove('on','teach','shim','press');CO.tgt=null;CO.shown='';lowRing(false);chipsSoon()}
 function coachTick(){
   const c=$('coach');if(!c)return;
+  /* a visitor arriving, the eye's tags, or a big moment (a fire catching): the guide waits */
+  if(now()<CO.hold||now()<(CO.eye||0)||now()-CO.bigT<6000){coachHide();return}
+  if(TY.job&&!CO.teach&&now()-(TY.job.t0||0)<12000)CO.last=Math.max(CO.last,now()-SHIMMER+1500);   /* the quiet starts when the ink dries */
   let k=null;try{k=cue()}catch(e){console.warn('[blend] guide',e)}
   if(!k){CO.step=null;coachHide();return}
   try{CO.step=stepNow()}catch(e){}
   if(k.key!==CO.key)CO.key=k.key;
   /* a new step starts its own quiet time; a soft one (just something untouched) waits longer */
-  if(k.flow!==CO.stepFlow){CO.stepFlow=k.flow;CO.last=Math.max(CO.last,now()+(k.soft?20000:0))}
-  const show=k.teach||now()-CO.last>=IDLE_HINT||(CO.flow===k.flow&&now()-CO.flowT<15000);
-  if(!show){CO.shown='';coachHide();return}
-  CO.teach=!!k.teach;CO.tgt=k;CO.flow=k.flow;CO.flowT=now();
-  if(CO.shown!==k.key){CO.shown=k.key;
-    CO.bub.textContent=k.text||'';CO.bub.classList.toggle('none',!k.text);c.classList.toggle('teach',!!k.teach);
+  if(k.flow!==CO.stepFlow){CO.stepFlow=k.flow;CO.last=Math.max(CO.last,now()+(k.soft?8000:0))}
+  const quiet=now()-CO.last,idle=idleMs();
+  const kept=CO.flow===k.flow&&now()-CO.flowT<15000&&CO.stage>=2;
+  let stage=k.teach?3:quiet>=idle||kept?2:quiet>=SHIMMER?1:0;
+  if(!stage){CO.shown='';coachHide();return}
+  let text=stage==1?null:k.text;
+  if(stage==2&&!k.teach&&k.hint2&&quiet>=idle*2)text=k.hint2;
+  const key=k.key+'|'+stage+'|'+(text||'');
+  CO.teach=!!k.teach;CO.tgt=k;CO.flow=k.flow;if(stage>=2)CO.flowT=now();CO.stage=stage;
+  if(CO.shown!==key){CO.shown=key;
+    CO.bub.textContent=text||'';CO.bub.classList.toggle('none',!text);c.classList.toggle('teach',!!k.teach);c.classList.toggle('shim',stage==1);c.classList.toggle('press',!!k.press);
     c.classList.remove('on');void c.offsetWidth;c.classList.add('on');
-    if(k.t&&CO.eased!==k.key){CO.eased=k.key;const sx=artX(k.t.at[0])+PAN.x;if(sx<30||sx>PAN.W0-30)centerOn(k.t.at[0],true)}}
-  coachPos()}
+    }
+  /* the picture turns to a ringed thing once per step, but never against a player who is looking around */
+  if(k.t&&k.t.at&&CO.eased!==k.key&&now()-(PAN.userT||0)>4000){CO.eased=k.key;ringInView(k.t)}
+  coachPos();chipsSoon()}
+/* a ringed thing is kept wholly on screen: ease the picture until the ring is inside a 40 px margin */
+function ringInView(t){const [x,,rx]=t.at;const l=artX(x-rx)+PAN.x,r=artX(x+rx)+PAN.x;if(l<40||r>PAN.W0-40)centerOn(x,true)}
 function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains('on'))return;
   let r;const sr=$('scene').getBoundingClientRect();
-  if(k.el){if(!k.el.isConnected){CO.shown='';CO.key='';return}const b=k.el.getBoundingClientRect();r={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width+16,h:b.height+16}}
+  if(k.el){if(!k.el.isConnected){CO.shown='';CO.key='';return}const b=k.el.getBoundingClientRect();const pad=k.round?0:16;r={x:b.left+b.width/2,y:b.top+b.height/2,w:b.width+pad,h:b.height+pad}}
   else if(k.t){const [x,y,rx,ry]=k.t.at;const a=toScreen(x-rx,y-ry),b=toScreen(x+rx,y+ry);
     const w=Math.max(54,Math.min(230,b[0]-a[0]+18)),h=Math.max(54,Math.min(180,b[1]-a[1]+18));
     r={x:sr.left+(a[0]+b[0])/2,y:sr.top+(a[1]+b[1])/2,w,h}}
   else if(k.scene){r={x:sr.left+sr.width/2,y:sr.top+sr.height*.5,w:0,h:0}}
   if(!r)return;
   const ring=CO.ring;ring.style.display=r.w?'':'none';ring.style.width=r.w+'px';ring.style.height=r.h+'px';ring.style.transform=`translate3d(${f(r.x-r.w/2)}px,${f(r.y-r.h/2)}px,0)`;
+  /* a ring low in the picture: the journal sheet stops overlapping it */
+  lowRing(!k.el&&r.y+r.h/2>sr.top+sr.height*.85&&r.y<sr.bottom+10);
   const bub=CO.bub;if(bub.classList.contains('none'))return;
   const bw=Math.min(300,innerWidth-24);bub.style.maxWidth=bw+'px';const bh=bub.offsetHeight||40,ww=bub.offsetWidth||bw;
   let bx=Math.max(12,Math.min(innerWidth-12-ww,r.x-ww/2));
   const dockTop=$('dock').getBoundingClientRect().top;
   const pet=k.el&&k.el.classList&&k.el.classList.contains('petal');
-  let by=r.y-r.h/2-12-bh;if(pet||by<8||(!k.el&&r.y-r.h/2<sr.top+bh+20))by=r.y+r.h/2+12;
+  /* above the ring, but never in the top band (the place name, the eye, ?); else below it */
+  const topMin=sr.top+64;
+  let by=r.y-r.h/2-12-bh;
+  if(pet||by<topMin&&!(k.el&&r.y>dockTop-4))by=r.y+r.h/2+12;
   if(pet){const ps=[...$('petals').querySelectorAll('.petal')].map(x=>x.getBoundingClientRect().bottom);by=Math.max(by,Math.max(...ps)+12)}
   if(k.el&&r.y>dockTop-4)by=r.y-r.h/2-12-bh;
   if(by+bh>innerHeight-8)by=innerHeight-8-bh;
+  /* the hand's printed tag, when it shows, sits just above the words */
+  const g=$('stag');if(g&&g.classList.contains('on')&&k.dock){const gt=by-g.offsetHeight-8;g.style.top=Math.max(8,gt)+'px'}
   bub.style.transform=`translate3d(${f(bx)}px,${f(by)}px,0)`}
-/* the eye: every touchable thing glows for a moment, with its name */
+function lowRing(on){const a=$('app');if(a&&a.classList.contains('lowring')!==!!on)a.classList.toggle('lowring',!!on)}
+
+/* ================= exits: names printed on the screen, never cut off =================
+   Each way on carries a small chip with the name of where it leads, kept inside the screen. An exit out of view is
+   pinned to that edge ("‹ The kitchen"); tapping it turns the picture toward it. */
+const XL={raf:0};
+function chipsSoon(){if(XL.raf)return;XL.raf=requestAnimationFrame(()=>{XL.raf=0;try{chips()}catch(e){console.warn('[blend] chips',e)}})}
+const exitDir=t=>{const [x,y]=t.at;return t.rise?'u':x<300?'l':x>1300?'r':y>800?'d':'u'};
+function exitName(t){const g=goOf(t);if(!g)return '';return g=='@rise'?plainOf(t.label||'Back up'):plainOf((PLACES[g]||{}).where||t.label||'')}
+function zones(sr){const z=[];const add=el=>{if(!el)return;const b=el.getBoundingClientRect();if(b.width&&b.height)z.push({x:b.left-sr.left-4,y:b.top-sr.top-4,w:b.width+8,h:b.height+8})};
+  const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));return z}
+const hitR=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+function chips(){
+  const L=$('xl');if(!L)return;
+  if(!S||PM.on||S.mwv||!BL.ready){if(L.firstChild)L.innerHTML='';return}
+  const sc=$('scene'),sr=sc.getBoundingClientRect(),W0=sr.width,H0=sr.height;
+  const ex=thingsIn(S.place).filter(t=>goOf(t));
+  const keep=new Set();const placed=zones(sr);const edge={l:[],r:[]};
+  const ringT=CO.tgt&&CO.tgt.t&&CO.bub&&!CO.bub.classList.contains('none')&&$('coach').classList.contains('on')?CO.tgt.t:null;
+  for(const t of ex){const name=exitName(t);if(!name)continue;keep.add(t.id);
+    let el=L.querySelector(`[data-x="${CSS.escape(t.id)}"]`);
+    if(!el){el=document.createElement('button');el.type='button';el.className='xchip';el.dataset.x=t.id;el.tabIndex=-1;el.setAttribute('aria-hidden','true');
+      /* an edge chip turns the picture toward the way, and opens its words there */
+      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt)return;try{HS.gesture()}catch(_){}buzz(6);centerOn(tt.at[0],true);
+        setTimeout(()=>{if(!S||PM.on||!thingsIn(S.place).includes(tt))return;const p=toScreen(tt.at[0],tt.at[1]);notice(tt,Math.max(30,Math.min(W0-30,p[0])),p[1])},still()||BL.instant?0:620)};L.appendChild(el)}
+    const dir=exitDir(t),[x,y,rx,ry]=t.at,c=toScreen(x,y),top=toScreen(x,y-ry),hx=Math.max(rx,50),e0=toScreen(x-hx,y)[0],e1=toScreen(x+hx,y)[0];
+    /* pinned to the edge only when none of it can be touched on screen */
+    const out=e1<8?'l':e0>W0-8?'r':'';
+    const txt=out=='l'?'‹ '+name:out=='r'?name+' ›':name;
+    if(el._txt!==txt){el._txt=txt;el.innerHTML=(out?'':`<i class="xa xa-${dir}" aria-hidden="true"></i>`)+esc(txt)}
+    el.classList.toggle('edge',!!out);el.classList.toggle('seen',!!S.seen[t.id]);
+    el.classList.toggle('hid',ringT===t);
+    if(out){edge[out].push({el,y:c[1]});continue}
+    const w=el.offsetWidth,h=el.offsetHeight;
+    let cx=Math.max(12+w/2,Math.min(W0-12-w/2,dir=='l'?Math.max(c[0],top[0]):dir=='r'?Math.min(c[0],top[0]):top[0]));
+    let cy=dir=='d'?Math.min(H0-h/2-26,c[1]):top[1]-h/2-6;cy=Math.max(h/2+4,Math.min(H0-h/2-26,cy));
+    let rc={x:cx-w/2,y:cy-h/2,w,h};
+    for(let i=1;i<9&&placed.some(b=>hitR(b,rc));i++){const dy=(i%2?-1:1)*Math.ceil(i/2)*(h+4);const y2=Math.max(h/2+4,Math.min(H0-h/2-26,cy+dy));rc={x:cx-w/2,y:y2-h/2,w,h}}
+    placed.push(rc);el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}
+  /* edge chips: pinned, stacked with room for a finger */
+  for(const side of ['l','r']){const E=edge[side].sort((a,b)=>a.y-b.y);let lastB=56;
+    for(const o of E){const w=o.el.offsetWidth,h=Math.max(44,o.el.offsetHeight);let y=Math.max(lastB,Math.min(H0-h-30,o.y-h/2));lastB=y+h+4;
+      o.el.style.transform=`translate3d(${f(side=='l'?4:W0-4-w)}px,${f(y)}px,0)`}}
+  L.querySelectorAll('.xchip').forEach(el=>{if(!keep.has(el.dataset.x))el.remove()})}
+
+/* the eye: every touchable thing glows for a moment, with its name, kept on screen and apart from each other */
 function reveal(){if(!S||PM.on)return;const sc=$('scene');sc.classList.remove('reveal');void sc.offsetWidth;sc.classList.add('reveal');
-  sc.querySelectorAll('.rtag').forEach(x=>x.remove());const sr=sc.getBoundingClientRect();const placed=[];
-  for(const t of thingsIn(S.place)){const [x,y,,ry]=t.at;const p=toScreen(x,y-ry);if(p[0]<-10||p[0]>sr.width+10)continue;
-    let ty=Math.max(14,p[1]-14);while(placed.some(q=>Math.abs(q[0]-p[0])<110&&Math.abs(q[1]-ty)<22))ty+=24;placed.push([p[0],ty]);
-    const d=document.createElement('div');d.className='rtag';d.textContent=plainOf(t.label||'');d.style.left=Math.max(60,Math.min(sr.width-60,p[0]))+'px';d.style.top=ty+'px';sc.appendChild(d)}
-  clearTimeout(CO.rt);CO.rt=setTimeout(()=>{sc.classList.remove('reveal');sc.querySelectorAll('.rtag').forEach(x=>x.remove())},3200);
+  CO.eye=now()+3400;coachHide();
+  sc.querySelectorAll('.rtag,.redge').forEach(x=>x.remove());const sr=sc.getBoundingClientRect(),W0=sr.width,H0=sr.height;
+  const placed=zones(sr);document.querySelectorAll('#xl .xchip:not(.edge)').forEach(el=>{const b=el.getBoundingClientRect();placed.push({x:b.left-sr.left-3,y:b.top-sr.top-3,w:b.width+6,h:b.height+6})});
+  let offL=0,offR=0;
+  const list=thingsIn(S.place).filter(t=>!goOf(t)).map(t=>({t,p:toScreen(t.at[0],t.at[1]-t.at[3]),c:toScreen(t.at[0],t.at[1])})).sort((a,b)=>a.p[1]-b.p[1]);
+  for(const {t,p,c} of list){if(c[0]<0){offL++;continue}if(c[0]>W0){offR++;continue}
+    const d=document.createElement('div');d.className='rtag';d.textContent=plainOf(t.label||'Something');sc.appendChild(d);
+    const w=d.offsetWidth,h=d.offsetHeight;const cx=Math.max(w/2+8,Math.min(W0-w/2-8,c[0]));const cl=y=>Math.max(h/2+4,Math.min(H0-h/2-24,y));
+    const cy0=cl(p[1]-h/2-2);let rc={x:cx-w/2,y:cy0-h/2,w,h};
+    for(let i=1;i<13&&placed.some(b=>hitR(b,rc));i++){const dy=(i%2?-1:1)*Math.ceil(i/2)*(h+3);rc={x:cx-w/2,y:cl(cy0+dy)-h/2,w,h}}
+    placed.push(rc);d.style.left=f(rc.x)+'px';d.style.top=f(rc.y)+'px'}
+  const edgeTag=(side,n)=>{const d=document.createElement('button');d.type='button';d.className='redge '+side;d.textContent=side=='l'?`‹ ${n} more`:`${n} more ›`;
+    d.onclick=e=>{e.stopPropagation();setPan(PAN.x+(side=='l'?1:-1)*W0*.8,true);setTimeout(reveal,650)};sc.appendChild(d)};
+  if(offL)edgeTag('l',offL);if(offR)edgeTag('r',offR);
+  clearTimeout(CO.rt);CO.rt=setTimeout(()=>{sc.classList.remove('reveal');sc.querySelectorAll('.rtag,.redge').forEach(x=>x.remove())},3200);
   S.nEye=(S.nEye||0)+1}
 BL.reveal=reveal;
 /* a printed tag over a hand or pack slot: what it holds */
 function slotTag(sl,id,selBefore){const b=document.querySelector(`#dock [data-slot="${sl}"]`);if(!b)return;
   const where=sl=='L'?'Left hand':sl=='R'?'Right hand':'Pack';
   let t=id?`${where}: ${(ITEMS[id]||{}).name||id}`:`${where}: empty`;
-  if(id&&!selBefore)t+='. Now tap a thing to use it on.';
+  const coached=CO.tgt&&CO.tgt.dock&&$('coach').classList.contains('on');
+  if(id&&!selBefore&&!coached)t+='. Tap a thing to use it on, or the ground to set it down.';
   if(id&&selBefore==id)t=`I turn ${(ITEMS[id]||{}).name||'it'} over in my hand.`;
   if(id&&selBefore&&selBefore!=id)t=`Together: ${shortName(selBefore)} and ${shortName(id)}.`;
   let g=$('stag');if(!g){g=document.createElement('div');g.id='stag';g.className='stag';document.body.appendChild(g)}
-  g.textContent=t;const r=b.getBoundingClientRect();g.style.left=Math.max(12,Math.min(innerWidth-12-Math.min(300,innerWidth-24),r.left+r.width/2-140))+'px';g.style.top=(r.top-44)+'px';
-  g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('on'),2600)}
-/* every act answers in the picture too: a soft pulse on the thing; taking flies the thing down into the hand */
-function pulseThing(t,good){if(still()||!t||!t.at)return;const p=toScreen(t.at[0],t.at[1]);const sc=$('scene');
-  const d=document.createElement('div');d.className='tpulse'+(good?' good':'');d.style.left=f(p[0])+'px';d.style.top=f(p[1])+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1300)}
+  g.textContent=t;const r=b.getBoundingClientRect();g.style.left=Math.max(12,Math.min(innerWidth-12-Math.min(300,innerWidth-24),r.left+r.width/2-140))+'px';g.style.top=(r.top-10-(g.offsetHeight||40))+'px';
+  g.classList.remove('on');void g.offsetWidth;g.classList.add('on');clearTimeout(g._t);g._t=setTimeout(()=>g.classList.remove('on'),2600);coachPos()}
+/* every act answers in the picture too: a soft pulse on the thing (a small shake when it did not take); taking flies
+   the thing down into the hand, using flies the held thing out to it, combining brings the two together */
+function pulseThing(t,good,bad){if(still()||!t||!t.at)return;const p=toScreen(t.at[0],t.at[1]);const sc=$('scene');
+  const d=document.createElement('div');d.className='tpulse'+(good?' good':bad?' bad':'');d.style.left=f(p[0])+'px';d.style.top=f(p[1])+'px';sc.appendChild(d);setTimeout(()=>d.remove(),1300)}
 function flyIn(id,t){if(still()||BL.instant)return;setTimeout(()=>{try{const sl=at(id);const b=document.querySelector(`#dock [data-slot="${sl}"]`);if(!b)return;
   const sr=$('scene').getBoundingClientRect();const p=t&&t.at?toScreen(t.at[0],t.at[1]):[sr.width/2,sr.height*.7];
   const x0=sr.left+p[0],y0=sr.top+p[1],r=b.getBoundingClientRect(),x1=r.left+r.width/2,y1=r.top+r.height/2;
   const g=document.createElement('div');g.className='dragghost fly';g.innerHTML=`<svg viewBox="-50 -50 100 100">${iconOf(id)}</svg>`;document.body.appendChild(g);
-  g.animate([{transform:`translate3d(${x0}px,${y0}px,0) scale(1.3)`,opacity:0},{transform:`translate3d(${x0}px,${y0-30}px,0) scale(1.3)`,opacity:1,offset:.25},{transform:`translate3d(${x1}px,${y1}px,0) scale(.8)`,opacity:.9}],{duration:750,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>g.remove();
+  g.animate([{transform:`translate3d(${x0}px,${y0}px,0) scale(1)`,opacity:0},{transform:`translate3d(${x0}px,${y0-20}px,0) scale(1.1)`,opacity:1,offset:.25},{transform:`translate3d(${x1}px,${y1}px,0) scale(.8)`,opacity:.9}],{duration:750,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{g.remove();buzz(10)};
   setTimeout(()=>g.remove(),1000)}catch(e){}},40)}
+function flyOut(id,t){if(still()||BL.instant||!t||!t.at)return;try{const sl=at(id);const b=document.querySelector(`#dock [data-slot="${sl}"]`);if(!b)return;
+  const sr=$('scene').getBoundingClientRect(),p=toScreen(t.at[0],t.at[1]),r=b.getBoundingClientRect();
+  const g=document.createElement('div');g.className='dragghost fly';g.innerHTML=`<svg viewBox="-50 -50 100 100">${iconOf(id)}</svg>`;document.body.appendChild(g);
+  const x0=r.left+r.width/2,y0=r.top+r.height/2,x1=sr.left+p[0],y1=sr.top+p[1];
+  g.animate([{transform:`translate3d(${x0}px,${y0}px,0) scale(.8)`,opacity:.9},{transform:`translate3d(${x1}px,${y1}px,0) scale(1.08,.92)`,opacity:1,offset:.85},{transform:`translate3d(${x1}px,${y1}px,0) scale(1)`,opacity:0}],{duration:560,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>g.remove();
+  setTimeout(()=>g.remove(),900)}catch(e){}}
+function flyMeet(a,b){if(still()||BL.instant)return;try{const A=document.querySelector(`#dock [data-slot="${at(a)}"]`),B=document.querySelector(`#dock [data-slot="${at(b)}"]`);if(!A||!B)return;
+  const ra=A.getBoundingClientRect(),rb=B.getBoundingClientRect(),mx=(ra.left+ra.right+rb.left+rb.right)/4,my=Math.min(ra.top,rb.top)-40;
+  [[a,ra],[b,rb]].forEach(([id,r])=>{const g=document.createElement('div');g.className='dragghost fly';g.innerHTML=`<svg viewBox="-50 -50 100 100">${iconOf(id)}</svg>`;document.body.appendChild(g);
+    g.animate([{transform:`translate3d(${r.left+r.width/2}px,${r.top+r.height/2}px,0) scale(.8)`,opacity:.9},{transform:`translate3d(${mx}px,${my}px,0) scale(1)`,opacity:1,offset:.7},{transform:`translate3d(${mx}px,${my}px,0) scale(1.35)`,opacity:0}],{duration:620,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>g.remove();setTimeout(()=>g.remove(),900)})}catch(e){}}
 /* how to play, on one card */
-const HELP=["Tap things in the picture to look at them.","Words rise from a thing: Take, Open, Use, Go. Tap one to act.","What you take goes into your hands, at the bottom.","To use it, tap it in your hand, then tap a thing.","The arrows at the edges lead to other places.","Hold a thing to look closer. Tap Sit to wait and watch."];
+const HELP=["Tap things in the picture. Words rise from them: Take, Open, Go. Tap one to act.","Drag the picture sideways to look around.","What you take goes into your hands, at the bottom. Tap it there, then tap a thing, to use it.","Tap a held thing twice to turn it. Tap one, then another, to put them together.","Tap a held thing, then the ground, to set it down.","Hold a thing to look closer. Tap Sit to wait and watch."];
 function openHelp(){const h=$('helpc');h.innerHTML=`<div class="hcard" role="dialog" aria-label="How to play"><h2>How to play</h2><ol>${HELP.map(x=>`<li>${esc(x)}</li>`).join('')}</ol><p class="hnote">The eye button shows everything you can touch. The journal writes down what you do.</p><button type="button" class="hok">Back to the picture</button></div>`;
   h.classList.add('on');coachHide();h.onclick=e=>{if(e.target.closest('.hok')||e.target===h){h.classList.remove('on');CO.shown='';coachTick()}}}
 BL.help=openHelp;
+/* touch: a small pulse under the finger, where the phone can (and the player has not turned it off) */
+function buzz(p){try{if(!p||still()||!navigator.vibrate||localStorage.getItem('homestead_blend_touch')==='0')return;navigator.vibrate(p)}catch(e){}}
+BL.buzz=buzz;
 function coachInit(){
   const c=document.createElement('div');c.id='coach';c.className='coach';c.setAttribute('aria-live','polite');
   c.innerHTML='<div class="cring" aria-hidden="true"></div><div class="cbub"></div>';document.body.appendChild(c);
   CO.ring=c.querySelector('.cring');CO.bub=c.querySelector('.cbub');
-  $('eyeb').onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}reveal()};
-  $('helpb').onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}openHelp()};
+  $('eyeb').onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);reveal()};
+  $('helpb').onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);openHelp()};
   ['eyeb','helpb'].forEach(id=>$(id).addEventListener('pointerdown',e=>e.stopPropagation()));
   setInterval(()=>{if(!document.hidden)coachTick()},350);
-  addEventListener('resize',()=>coachPos())}
+  addEventListener('resize',()=>{coachPos();chipsSoon()})}
 BL.cue=()=>{const k=cue();return k?{key:k.key,text:k.text,teach:!!k.teach,t:k.t&&k.t.id}:null};
 /* compatibility for story code that runs inside a page (visitor talk, journeys) */
 Object.assign(HS,{plain,mark:MARK,stillOf,note:l=>BL.note(l),sit:on=>on===false?sitStop():sitDown(),met:(s,id)=>((s||S).met||{})[id]||0,journey:journeyFx,canSit:()=>canSit()});
@@ -1107,7 +1312,7 @@ window.__blend={
   hands:()=>({L:inSlot('L'),R:inSlot('R'),pack:['P0','P1','P2','P3'].map(inSlot)}),
   give:(i,st)=>give(i,st),putUp:()=>putUp(),get putDownOn(){return PD.on},finish:()=>typeFinish(true),
   PLACES,THINGS,ITEMS,PAGES,COMBOS,LINKS,REGIONS,grip:v=>gripOf(v),mini:()=>BL.mini(),
-  moment:()=>moment(),get sitting(){return STL.sitting},get view(){return viewNode()},centerOn:x=>centerOn(x)
+  moment:()=>moment(),get sitting(){return STL.sitting},get view(){return viewNode()},centerOn:x=>{PAN.userT=now();centerOn(x)}
 };
 BL_LOADED.then(()=>{try{init()}catch(e){console.error('[blend] init',e)}});
 })();

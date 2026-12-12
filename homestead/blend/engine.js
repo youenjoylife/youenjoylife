@@ -714,7 +714,7 @@ function ringOff(){const r=$('scene').querySelector('.hring');if(r)r.classList.r
 function bindScene(){
   const sc=scene();
   sc.addEventListener('pointerdown',e=>{
-    if(e.target.closest('.petal')||e.target.closest('.where')||e.target.closest('.xchip.edge')||e.target.closest('.redge'))return;
+    if(e.target.closest('.petal')||e.target.closest('.where')||e.target.closest('.xchip')||e.target.closest('.redge'))return;
     if(PM.on||PD.on)return;
     try{HS.gesture()}catch(_){}
     if(STL.sitting&&!RHY.on)sitStop();
@@ -1299,8 +1299,8 @@ function chips(){
     let el=L.querySelector(`[data-x="${CSS.escape(t.id)}"]`);
     if(!el){el=document.createElement('button');el.type='button';el.className='xchip';el.dataset.x=t.id;el.tabIndex=-1;el.setAttribute('aria-hidden','true');
       /* an edge chip turns the picture toward the way, and opens its words there */
-      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt)return;try{HS.gesture()}catch(_){}buzz(6);PAN.userT=0;centerOn(tt.at[0],true);
-        setTimeout(()=>{if(!S||PM.on||!thingsIn(S.place).includes(tt))return;const p=toScreen(tt.at[0],tt.at[1]);notice(tt,Math.max(30,Math.min(PAN.W0-30,p[0])),p[1])},still()||BL.instant?0:620)};L.appendChild(el)}
+      /* any exit name walks you that way in one tap */
+      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt||!S||PM.on||!thingsIn(S.place).includes(tt))return;try{HS.gesture()}catch(_){}buzz(6);PAN.userT=0;S.seen[tt.id]=1;verb(tt.id,'go')};L.appendChild(el)}
     const dir=exitDir(t),[x,y,rx,ry]=t.at,c=toScreen(x,y),top=toScreen(x,y-ry),hx=Math.max(rx,50),e0=toScreen(x-hx,y)[0],e1=toScreen(x+hx,y)[0];
     /* pinned to the edge only when none of it can be touched on screen */
     const out=e1<8?'l':e0>W0-8?'r':'';

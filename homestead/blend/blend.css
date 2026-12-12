@@ -45,7 +45,7 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .redge:active{background:rgba(60,46,70,.9)}
 /* exits: the names of where the ways lead, printed on the screen and kept inside it */
 .xl{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
-.xchip{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 600 15px/1.15 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.62);border:1px solid rgba(255,226,170,.32);border-radius:14px;padding:4px 10px 5px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;transition:opacity .4s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
+.xchip{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:italic 600 15px/1.15 Alegreya,Georgia,serif;color:#fbefd8;background:rgba(18,13,26,.62);border:1px solid rgba(255,226,170,.32);border-radius:14px;padding:4px 10px 5px;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:auto;cursor:pointer;min-height:34px;transition:opacity .4s ease;will-change:transform;-webkit-tap-highlight-color:transparent}
 .xchip.seen{opacity:.82}
 .xchip.hid{opacity:0;pointer-events:none!important}
 .xchip.under{opacity:.16}
@@ -191,6 +191,8 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .sit[aria-pressed="true"]{opacity:.85}
 .sit[aria-pressed="true"] i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor;animation:sitb 5.5s ease-in-out infinite alternate}
 .dock .sit{margin-left:4px}
+@media(max-width:420px){.dock{gap:5px}.hand{width:50px;height:50px}.slot{width:40px;height:44px}.dock .sit{margin-left:0}}
+@media(max-width:360px){.dock{gap:3px}.hand{width:46px;height:46px}.slot{width:36px}}
 .dragghost{position:fixed;left:0;top:0;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;z-index:50;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.25),rgba(255,226,170,0) 70%);will-change:transform}
 .dragghost svg{width:100%;height:100%}
 /* page mode: the sheet rises to 60%, printed choices in place of the dock */

@@ -25,6 +25,8 @@ const st=id=>BL.st(id);
    only reads strings (plainOf) showing the right words too */
 const dyn=f=>{Object.defineProperty(f,'say',{get:()=>f(BL.S||{})});return f};
 const lit=s=>!!s.lit;
+/* the rest of the homestead opens once a first fire has been lit (the first evening is the gate, the yard, the ring) */
+const opened=s=>!!(s.lit||s.a_firstFire||s.day>1||(s.chap&&s.chap!='ch1'));
 const chap2=s=>!!s.chap&&s.chap!='ch1';
 const late=s=>(s.ticks||0)>=6;
 const night=s=>(s.ticks||0)>=12;
@@ -45,6 +47,17 @@ const E={
  bench:"One 2-3 hour morning fire can warm a well-insulated room all day; the bench radiates for 8-24 hours."
 };
 
+/* the signs read in the opening (reading the land, PLUGIN.md): each glyph and its few words in the margin */
+const RAIN="The keyhole faces the sky, rimmed with dried mud. Years of rain went in there, and the dust came after it, and dried.";
+const SIGNS={
+ a_draft:{glyph:'draft',verb:'Feel the air',note:'a draft under the door: there is an outside'},
+ a_lichen:{glyph:'lichen',verb:'Turn it over',note:'lichen grows on the side that faced the sky'},
+ a_rust:{glyph:'rust',verb:'Read the rust',note:'a rust line: water stood here once'},
+ a_rain:{glyph:'rain',verb:'Look at the keyhole',note:'rain goes in where it can, and leaves its silt'},
+ a_wind:{glyph:'wind',verb:'Feel the wind',note:'wind down off the ridge: strike with your back to it'},
+ a_dusk:{glyph:'dusk',verb:'Watch the sky',note:'dew, and the first star: night is near'},
+ a_tracks:{glyph:'tracks',verb:'Look at the prints',note:'three toes forward, one back: something walks here'}};
+const rd=id=>BL.read(id);
 /* ---------------- icons: small hand-drawn things in a -50..50 box (the dock, and set down in the picture) ---------------- */
 const IC={
  stone:st=>`<ellipse cx="0" cy="8" rx="30" ry="${st=='flat'?12:18}" fill="#6f6c7a"/><ellipse cx="-8" cy="${st=='flat'?4:0}" rx="16" ry="6" fill="#b8b4c8" opacity=".45"/><path d="M-26 ${st=='flat'?14:16}h52" stroke="#3a3844" stroke-width="2" opacity="${st=='flat'?.8:0}"/>`,
@@ -87,7 +100,9 @@ const ic=k=>(_s,st)=>typeof IC[k]=="function"?IC[k](st):IC[k];
 
 /* ---------------- the state of the fire ring: flame, heart (coals), bank (coals under ash) ---------------- */
 const fs=s=>lit(s)?(s.a_fs||'flame'):'out';
-const ringArt=s=>lit(s)&&(fs(s)=='heart'||fs(s)=='bank'||late(s));
+/* the first evening keeps one picture (the ring under the dusk going to night) until the first visitor has been */
+const firstEve=s=>s.day==1&&(!s.chap||s.chap=='ch1');
+const ringArt=s=>lit(s)&&(fs(s)=='heart'||fs(s)=='bank'||late(s)&&!firstEve(s));
 function kindle(s){if(!s.lit)return;s.a_fs='flame';s.a_fedT=s.ticks;s.a_fedD=s.day;s.a_firstFire=1;s.a_cold=0}
 function feed(s){s.a_fs='flame';s.a_fedT=s.ticks;s.a_fedD=s.day}
 /* the fire ages by ticks: unfed it goes down to its heart, then out */
@@ -126,7 +141,7 @@ const ART={
   +`<path d="M632 900L793 594" stroke="#c8c4e0" stroke-width="3" opacity=".4" fill="none"/><path d="M909 900L811 594" stroke="#c8c4e0" stroke-width="2" opacity=".22" fill="none"/>`
   +[[836,820,90,70],[826,700,52,40],[812,640,34,26]].map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#arcn)"/>`).join(''),
  /* the fire circle: the story's, held unlit for the first beat of the catch (catchMoment) so the flame can stand up */
- a_fire0:(s,n)=>ART0.fire(catchHold(s)?{...s,lit:0}:s,n)+FIRE_GROUND+(lit(s)&&!catchHold(s)?SMOKE:''),
+ a_fire0:(s,n)=>ART0.fire({...s,lit:0},n)+FIRE_GROUND+(lit(s)&&!catchHold(s)?LITFIRE(s)+SMOKE:''),
  /* the kitchen: the story's, with the dough under its cloth when it is shaped */
  a_kitchen:(s,n)=>ART0.hearth_kitchen({...s,hearth_dough:['shaped','risen','over'].includes(s.a_dough)},n)+kitchenLight(s),
  /* the oven: lit while it burns */
@@ -173,10 +188,34 @@ const WM_COAL=()=>WM_CSS+`<defs><radialGradient id="wmcl"><stop offset="0" stop-
 /* the wood: one bead of water creeping out along the ring line, leaving */
 const WM_GRAIN=()=>WM_CSS+`<g aria-hidden="true"><g class="wm-crp" style="${wmD(20,0)}" opacity="0"><ellipse cx="540" cy="452" rx="11" ry="8" fill="#a9c2cf" opacity=".7"/><ellipse cx="536" cy="449" rx="4" ry="2.5" fill="#e6eef0" opacity=".5"/></g>
  <g class="wm-crp" style="${wmD(20,10)}" opacity="0"><ellipse cx="560" cy="470" rx="7" ry="5" fill="#a9c2cf" opacity=".55"/></g></g>`;
+/* the fire, hand-tuned for a phone: a small fire that sits in its ring. Five tongues breathing (scale and skew only),
+   a hot white root, the light laid on the ground and on the near stones, six embers. It fades up after the catch. */
+const LF_CSS=`<style>@media (prefers-reduced-motion:no-preference){.afl{transform-box:fill-box;transform-origin:50% 100%;animation:afl var(--d) ease-in-out infinite alternate}.aem{animation:aem var(--d) linear infinite}.agl{animation:agl 3.4s ease-in-out infinite alternate}.alf-in{animation:alfIn 1.6s ease-out both}}
+@keyframes afl{0%{transform:scale(1,.9) skewX(-3deg)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.03,.96) skewX(-1deg)}}
+@keyframes aem{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--x),-170px);opacity:0}}
+@keyframes agl{0%{opacity:.82}100%{opacity:1}}@keyframes alfIn{0%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.aem{opacity:0}}</style>`;
+const LF_DEF=`<defs><radialGradient id="alfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc878" stop-opacity=".5"/><stop offset=".45" stop-color="#e88a48" stop-opacity=".18"/><stop offset="1" stop-color="#e88a48" stop-opacity="0"/></radialGradient>
+ <linearGradient id="alfo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".6" stop-color="#e8642e" stop-opacity=".85"/><stop offset="1" stop-color="#c84a2a" stop-opacity="0"/></linearGradient>
+ <linearGradient id="alfm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".55" stop-color="#ffb050"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient>
+ <linearGradient id="alfi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient></defs>`;
+const tongue=(dx,w,h,lean)=>`M${dx-w} 0C${dx-w*1.1} ${-h*.3} ${dx-w*.45} ${-h*.5} ${dx-w*.1} ${-h*.72}C${dx+lean*.3} ${-h*.84} ${dx+lean*.8} ${-h*.92} ${dx+lean} ${-h}C${dx+w*.4} ${-h*.7} ${dx+w*1.15} ${-h*.4} ${dx+w} 0Z`;
+const LITFIRE=s=>{const t=Date.now()-(s.a_litAt||0),fresh=!!s.a_litAt&&t<6000;const nt=night(s);
+ let o=LF_CSS+LF_DEF+`<g${fresh?` class="alf-in" style="animation-delay:-${Math.max(0,(t-1400)/1000).toFixed(2)}s"`:''}>`;
+ o+=`<ellipse class="agl" cx="800" cy="770" rx="${nt?600:520}" ry="${nt?190:160}" fill="url(#alfg)"/>`;
+ /* light on the tops of the near stones and the logs' edges */
+ o+=[[-1,0],[-.7,.7],[0,1],[.7,.7],[1,0],[-.92,.38],[.92,.38],[-.38,.92],[.38,.92]].map(([cx,sy])=>{const x=800+cx*240,y=770+sy*68;return `<path d="M${x-30} ${y-12}q30 -16 60 0" stroke="#f6b46a" stroke-width="3" fill="none" opacity="${(.35+.3*(1-Math.abs(cx))).toFixed(2)}" stroke-linecap="round"/>`}).join('');
+ o+=`<path d="M690 776L912 740M718 742L944 782" stroke="#ff9a4a" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
+ o+=`<g transform="translate(800 762)">`+[[0,62,210,-8,'alfo',1.5],[-40,40,140,-14,'alfo',1.2],[42,40,150,12,'alfo',1.8],[0,40,150,6,'alfm',1.1],[-12,24,100,-5,'alfm',.95],[6,18,66,3,'alfi',.8]]
+  .map(([dx,w,h,l,g,d],i)=>`<path class="afl" style="--d:${d}s;animation-delay:-${(i*.37).toFixed(2)}s" d="${tongue(dx,w,h,l)}" fill="url(#${g})"/>`).join('')
+  +`<ellipse cx="0" cy="-4" rx="56" ry="11" fill="#ffd890" opacity=".6"/>`
+  +[[-20,-30,3.6],[14,-40,4.4],[-6,-24,5.2],[26,-34,3.9],[-30,-44,4.8],[4,-50,5.6]].map(([x,y,d],i)=>`<circle class="aem" style="--d:${d}s;--x:${(i%2?1:-1)*(10+i*4)+18}px;animation-delay:-${(i*.9).toFixed(1)}s" cx="${x}" cy="${y}" r="${(1.6+i%3*.5).toFixed(1)}" fill="#ffd38a" opacity="0"/>`).join('')
+  +`</g></g>`;
+ return o};
 const catchHold=s=>!!s.a_litAt&&Date.now()-s.a_litAt<1400;
 /* the story's own live layers, held before this region's entries land on the same shared table */
 const LV0={st:LIVE0.mstarter,fl:LIVE0.hearth_mflame,gr:LIVE0.deep_mgrain};
-const LIVE={mstarter:(s,n)=>(LV0.st?LV0.st(s,n):'')+WM_STARTER(),hearth_mflame:(s,n)=>(LV0.fl?LV0.fl(s,n):'')+WM_COAL(),deep_mgrain:(s,n)=>(LV0.gr?LV0.gr(s,n):'')+WM_GRAIN(),a_woodA:(s,n)=>LIVE0.hearth_wood?LIVE0.hearth_wood(s,n):'',a_road:(s,n)=>LIVE0.road?LIVE0.road(s,n):'',a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire(catchHold(s)?{...s,lit:0}:s,n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
+const LIVE={mstarter:(s,n)=>(LV0.st?LV0.st(s,n):'')+WM_STARTER(),hearth_mflame:(s,n)=>(LV0.fl?LV0.fl(s,n):'')+WM_COAL(),deep_mgrain:(s,n)=>(LV0.gr?LV0.gr(s,n):'')+WM_GRAIN(),a_woodA:(s,n)=>LIVE0.hearth_wood?LIVE0.hearth_wood(s,n):'',a_road:(s,n)=>LIVE0.road?LIVE0.road(s,n):'',a_fire0:(s,n)=>LIVE0.fire?LIVE0.fire({...s,lit:0},n):'',a_gate:LIVE0.gate,a_ring:(s,n)=>LIVE0.hearth_ring(s,ringN(s,n)),a_kitchen:(s,n)=>LIVE0.hearth_kitchen(s,n),a_oven:(s,n)=>LIVE0.hearth_oven(s,{...n,lit:['burning','white'].includes(s.a_ov)})};
 
 /* the kitchen is lit from its window: a pale warm wash across the table and floor, a low warm key over the middle of
    the room, and, once the stove is going, an ember glow at the firebox door */
@@ -217,6 +256,7 @@ const D={
  fixedStone:`<g transform="translate(866 826)"><ellipse cx="0" cy="0" rx="26" ry="9" fill="#5a5868"/><ellipse cx="-6" cy="-3" rx="12" ry="3" fill="#b8bfe0" opacity=".4"/></g>`,
  note:`<g transform="translate(317 560) rotate(-4)"><rect x="-24" y="-30" width="48" height="60" fill="#d8ccb0" opacity=".92"/><path d="M-16 -16h32M-16 -6h28M-16 4h30M-16 14h20" stroke="#6a5a48" stroke-width="2" opacity=".55"/><circle cx="0" cy="-24" r="3" fill="#3a2a20"/></g>`,
  bucket:`<g transform="translate(1283 646) rotate(180)"><path d="M-26 -22L-20 26H20L26 -22Z" fill="#6a3a1e"/><path d="M-26 -22H26" stroke="#a86a3a" stroke-width="5"/><path d="M-22 0H22" stroke="#4a2410" stroke-width="2.4" opacity=".7"/><circle cx="8" cy="8" r="6" fill="#a85a2a" opacity=".5"/></g><circle cx="1283" cy="610" r="3" fill="#1a120c"/>`,
+ bucketUp:`<g transform="translate(1283 650)"><path d="M-26 -22L-20 26H20L26 -22Z" fill="#6a3a1e"/><path d="M-26 -22H26" stroke="#a86a3a" stroke-width="5"/><path d="M-23 -6H23" stroke="#4a2410" stroke-width="2.4" opacity=".7"/><ellipse cy="-22" rx="24" ry="5" fill="#2a1a12"/><path d="M-24 -22C-24 -48 24 -48 24 -22" fill="none" stroke="#3a2a20" stroke-width="3"/></g><circle cx="1283" cy="606" r="3" fill="#1a120c"/>`,
  chain:s=>s.a_gateOpen?`<path d="M1266 690c-10 20 -14 40 -10 70" stroke="#5a5048" stroke-width="5" fill="none" stroke-dasharray="7 4"/>`
    :`<path d="M1300 680c10 14 10 34 -2 46M1266 680c-26 6 -36 22 -30 40" stroke="#6a6058" stroke-width="5" fill="none" stroke-dasharray="7 4"/><g transform="translate(1238 736) rotate(${s.a_lockDown?180:0})"><path d="M-9 -12C-9 -26 9 -26 9 -12" stroke="#7a7068" stroke-width="5" fill="none"/><rect x="-14" y="-12" width="28" height="26" rx="5" fill="#5a5048"/><circle cx="0" cy="${s.a_lockDown?4:-2}" r="3.6" fill="${s.a_lockClear?'#1a1410':'#8a6a40'}"/></g>`,
  silt:`<g transform="translate(1290 846)"><ellipse cx="0" cy="0" rx="34" ry="10" fill="#6a5a40" opacity=".8"/><ellipse cx="-12" cy="-4" rx="10" ry="5" fill="#8a7a58" opacity=".7"/></g>`,
@@ -236,6 +276,8 @@ const D={
    return o+'</g>'},
  /* the cone in the coals: shut, then open with its scales spread */
  cone:s=>{const op=s.a_cone=='open';return `<g transform="translate(870 790) rotate(-20)">${op?[...Array(9)].map((_,i)=>`<path d="M0 0L${Math.round(Math.cos(i*.7)*26)} ${Math.round(Math.sin(i*.7)*18)}" stroke="#6a4a2a" stroke-width="9" stroke-linecap="round"/>`).join(''):`<ellipse rx="26" ry="15" fill="#5a3a20"/>${[-14,-4,6,16].map(x=>`<path d="M${x} -12q6 12 0 24" stroke="#3a2414" stroke-width="2" fill="none"/>`).join('')}`}</g>`},
+ tall:`<g transform="translate(1072 712)" stroke="#a8925a" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9">${[-22,-14,-6,2,10,18,26].map((x,i)=>`<path d="M${x} 0C${x+4} -30 ${x+14} -52 ${x+30+i%3*4} ${-70-i%2*12}"/>`).join('')}<path d="M-30 0H34" stroke="#3a3020" stroke-width="5" opacity=".6"/></g>`,
+ tracks:`<ellipse cx="958" cy="814" rx="70" ry="16" fill="#b89a78" opacity=".16"/><g transform="translate(958 812)" fill="none" stroke="#e2cba6" stroke-width="2.8" stroke-linecap="round" opacity=".62">${[[-34,10,-20],[-8,-2,-10],[18,8,-24],[42,-4,-8]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 6V-4M0 -4L-6 -10M0 -4V-12M0 -4L6 -10"/></g>`).join('')}</g>`,
  ashheap:`<g transform="translate(800 790)"><ellipse rx="90" ry="20" fill="#9a9698" opacity=".7"/><ellipse cx="-20" cy="-4" rx="40" ry="8" fill="#c8c4c8" opacity=".6"/></g>`,
  scrap:`<g transform="translate(330 770) rotate(-6)"><rect x="-16" y="-10" width="32" height="20" fill="#e8dcc4"/><path d="M-10 -3h20M-10 3h14" stroke="#6a5a48" stroke-width="1.5" opacity=".6"/></g>`,
  bed:`<g transform="translate(1270 790)" opacity=".85"><ellipse rx="110" ry="14" fill="#1a1410" opacity=".5"/></g>`,
@@ -302,8 +344,8 @@ function ignite(src){return s=>{
     if(tIdx>=0)L.splice(tIdx,1);after();return out}
   /* it takes */
   strike();
-  if(src=='match'){out.push(q('matches',0),q('matches',1),q('matches',2));
-    if(s.a_matchN<=0){BL.drop('a_matches');out.push("The box is empty. I fold it flat and put it in my pocket.")}else out.push(q('matches',3))}
+  if(src=='match'){out.push(q('matches',0),q('matches',1));
+    if(s.a_matchN<=0){BL.drop('a_matches');out.push("The box is empty. I fold it flat and put it in my pocket.")}else out.push("{note:only a few left}")}
   else{const t=q('drillslow',null,{rested:1});if(src=='coal')out.push(t[1],t[2]);out.push(t[3],t[4]);BL.act('drillslow')}
   s.lit=1;s.a_how=s.a_how||(src=='match'?'matches':'drill');s.a_stack=[];delete s.a_choked;kindle(s);earn(s,'a_fire','soot');
   catchMoment(s);
@@ -326,6 +368,9 @@ const catchArt=s=>{const t=Date.now()-(s.a_litAt||0);if(!s.a_litAt||t>=4000)retu
   +`<g transform="translate(800 748)"><circle class="alc-f" ${d} r="26" fill="#fff4c8" style="transform-box:fill-box;transform-origin:center;animation-delay:-${(t/1000).toFixed(2)}s"/></g>`
   +`<g class="alc-t" ${d}><path d="M800 640C826 690 846 716 830 744C820 762 780 762 770 744C754 716 776 690 800 640Z" fill="#ffb040"/><path d="M800 690C812 712 818 726 812 740C806 750 794 750 788 740C782 726 790 712 800 690Z" fill="#fff0b0"/></g>`};
 const LIGHT={hint:true,big:true};
+/* the ring laid well enough to strike at: tinder first, twigs over it, nothing choking it */
+const laid=s=>{const L=s.a_stack||[];return L.some(k=>TINDER.includes(k))&&L.includes('a_twigs')&&TINDER.includes(L[0])&&!s.a_choked&&!L.includes('a_green')};
+const WIND=["I wet a finger and hold it up. It goes cold on one side, the ridge side.","The long grass by the ring leans away from the ridge, every blade the same way."];
 /* the skill and the soot are earned only when it takes */
 function earn(s,sk,tr){s.skilledPending=sk;s.skills=s.skills||[];if(!s.skills.includes(sk))s.skills.push(sk);if(tr&&!s.traces.includes(tr))s.traces.push(tr)}
 /* the drill: a steady breath under the thumb. It never gives the coal on the first honest try, only after you let go */
@@ -447,20 +492,19 @@ function bake(s){const d=st('a_dough'),q0=(s.a_bowlStarter||'live');let res;
 /* ---------------- shared rules ---------------- */
 const SILT=[{if:s=>!s.a_silt,set:'a_silt',give:'a_key',say:["I knock the bucket upside down against the post.","A cake of old silt drops out of the bottom and breaks on the ground. In it, something hard: a key."],sfx:['tin_1',{v:.14}]},
   {say:"Empty now. Light as it should have been."}];
-const OPEN=[{if:s=>BL.has('a_bucket')&&!s.a_knocked&&!s.a_silt,set:'a_knocked',say:"The padlock holds. The bucket in my hand knocks the post, and something packed in its bottom thuds."},
-  {if:s=>!s.a_gateTried,set:'a_gateTried',say:"The padlock holds."},
-  {say:"Chained shut with a heavy padlock. Old. Still works."}];
-const KEY=[{if:s=>!!s.a_lockClear,take:'a_key',set:'a_gateOpen',hint:true,act:'gatewait',
-   say:["The key slides all the way in, turns stiffly, then all at once, and the shackle springs.","I unwind the chain from the yard side, three turns, the way it was wound. Whoever locked this gate locked it from inside.","The gate swings wide with a long, dry creak."],page:'a_beam'},
-  /* the hand keeps trying, and learns: a grate, a look, then it does the obvious thing (no player stalls here) */
-  {if:s=>!!s.a_lockDown&&(s.a_downTries||0)>=1,set:'a_lockClear',act:'knock',hint:true,say:["It grates again. I knock the padlock on the post instead, once, twice, three times.","Dry silt runs out of the keyhole in a thin stream, like an hourglass."]},
-  {if:s=>!!s.a_lockDown,inc:['a_keyTries','a_downTries'],say:"It grates to a stop a finger's width in. The keyhole hangs downward now, still packed with dried mud. {note:knock it clear}"},
-  {if:s=>!s.a_keyTries,inc:'a_keyTries',say:"I fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. I stop before anything snaps."},
-  {if:s=>s.a_keyTries==1,inc:'a_keyTries',say:"A finger's width, and the same grating stop. Whatever is in that keyhole is packed hard, and it has been there a long time. {note:the keyhole points up}"},
-  {set:'a_lockDown',hint:true,say:["I lift the padlock to look. The keyhole faces the sky, rimmed with dried mud. Years of rain went in there.","I turn it over in my fingers, keyhole down."]}];
+/* the gate, read: the rust says the bucket stood full of rain; the keyhole says the rain went in there too. The hand
+   keeps trying and learns (a third try reads it for you), so nobody stalls here */
+const KEY=[{if:s=>!!s.a_lockClear,take:'a_key',set:'a_gateOpen',hint:true,act:'gatewait',big:true,
+   say:["The key slides all the way in, turns stiffly, then all at once, and the shackle springs.","I unwind the chain from the yard side, three turns. Whoever locked this gate locked it from inside.","The gate swings wide with a long, dry creak."],page:'a_beam'},
+  {if:s=>rd('a_rain')&&!s.a_lockClear&&(s.a_keyTries||0)>=1,set:['a_lockDown','a_lockClear'],act:'knock',hint:true,say:["It grates. I take it out, turn the keyhole to the ground and knock the padlock on the post, once, twice, three times.","Dry silt runs out in a thin stream, like an hourglass."]},
+  {if:s=>(s.a_keyTries||0)>=2,set:'a_lockDown',sign:'a_rain',inc:'a_keyTries',say:["It grates again. I lift the padlock to see what stops it.",RAIN]},
+  {if:s=>!s.a_keyTries,inc:'a_keyTries',say:"I fit the key to the padlock. It goes in a finger's width and grates to a stop. Grit. I stop before anything snaps. {note:where did the rain go?}",sfx:['tin_1',{v:.08,rate:1.4}]},
+  {inc:'a_keyTries',say:"A finger's width, and the same grating stop. {note:where did the rain go?}",sfx:['tin_1',{v:.08,rate:1.4}]}];
+const KNOCK={if:s=>BL.read('a_rain')&&!s.a_lockClear,set:['a_lockDown','a_lockClear'],act:'knock',hint:true,
+  say:"I turn the keyhole to the ground and knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass."};
 /* with the key in hand, Open (on the gate or the lock) tries the key: what a hand would do */
 const WITHKEY=KEY.map(r=>({...r,if:s=>BL.has('a_key')&&(!r.if||r.if(s))}));
-OPEN.unshift(...WITHKEY);
+const OPEN=[...WITHKEY,{if:s=>!s.a_gateTried,set:'a_gateTried',say:"The padlock holds."},{say:"Chained shut with a heavy padlock. Old. Still works."}];
 const SLEEP=[{if:s=>!night(s),say:"Not yet. The sky over the ridge is still pale."},{say:s=>[s.place=='a_bench'?"I lie down along the bench. The warmth comes up into my back from below, steady as a held note.":"I lie down on the log bench by the ring with my coat over me. The stars turn.","My eyes close before I decide they should."],fx:s=>setTimeout(()=>BL.night(),BL.instant?0:1800)}];
 
 /* the homestead answers how it was treated (secrets.js, in the hand) */
@@ -489,27 +533,39 @@ function hubStep(s){
  for(const [p,,h,h2] of HUBS)if(!been.includes(p)&&ok(p))return {to:p,hint:h,hint2:h2};
  for(const [p,f,,h2] of HUBS)if(!s[f]&&ok(p))return {to:p,hint:h2.replace(/^Go( down)? to /,'Back to ').replace(/\.$/,'. Something there is not finished.'),prio:'low'};
  return null}
+/* the first evening after the catch: the sky, the prints, then sit, and she comes (lead: ahead of the night and the
+   engine's own lessons). By now the guide points at a sign to read, not at the answer. */
+function evening(s){
+ if(!lit(s)||s.day>1||(s.chap&&s.chap!='ch1')||(s.met||{}).vis_crow||s.vis)return null;
+ if(s.place!='a_fire')return String(s.place||'').startsWith('a_')?{lead:1,to:'a_fire',hint:'The fire is waiting.',hint2:'Go back to the fire.'}:null;
+ if(!rd('a_dusk'))return {lead:1,t:'a_fire.sky',v:'read',hint:'The light is going.',hint2:'Watch the sky over the ridge.'};
+ if(!night(s))return null;
+ if(!rd('a_tracks'))return {lead:1,t:'a_fire.tracks',v:'read',hint:'Something walked here before you.',hint2:'Look at the prints by the ring.'};
+ return {lead:1,sit:1,hint:'Sit by the fire. Be still.'}}
 function guide(s,o){
- if(o&&o.page)return o.page=='a_start'||o.page=='a_beam'||o.page=='a_gatewait'?{choice:0}:null;
+ if(o&&o.page)return o.page=='a_start'||o.page=='a_beam'||o.page=='a_gatewait'||(/^a_crow[0-3]$/.test(o.page)&&s.day==1)?{choice:0}:null;
  if(!String(s.place||'').startsWith('a_'))return null;
+ {const ev=evening(s);if(ev)return ev}
  if(s.lit||s.a_firstFire)return s.place=='a_dark'?null:hubStep(s);
  if(s.chap&&s.chap!='ch1')return null;
  const H=BL.has,L=s.a_stack||[];
  if(!A_OPEN.includes(s.place))return {to:'a_fire',hint:'The fire circle is still cold.',hint2:'Go back to the fire circle.'};
  switch(s.place){
-  case 'a_dark':return {t:'a_dark.door',v:'open',say:'Tap the glowing door.',hint:'Light comes in round the door.',hint2:'Open the door.'};
+  case 'a_dark':return rd('a_draft')?{t:'a_dark.door',v:'open',hint:'The door. Air is coming under it.',hint2:'Open the door.'}
+   :{t:'a_dark.door',v:'read',say:'Tap the glowing door.',hint:'Light comes in round the door.',hint2:'Feel the air at the door.'};
   case 'a_road':
    if(!s.a_stoneTaken)return {t:'a_road.stone',v:'take',say:'A stone has fallen off the cairn. Tap it.',hint:'A loose stone lies by the cairn.',hint2:'Pick up the stone.'};
-   if(!s.a_cairnFixed&&H('a_stone')){if((s.a_rock||0)>=1&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:'It rocks. A stone has two sides.',hint2:'Turn the stone over in your hand.'};
+   if(!s.a_cairnFixed&&H('a_stone')){if(!rd('a_lichen')&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:(s.a_rock||0)?'It rocks. Which face saw the weather?':'A stone has two faces.',hint2:'Turn the stone over in your hand.'};
      return {t:'a_road.cairn',item:'a_stone',hint:'There is a gap low in the cairn.',hint2:'Set the stone back on the cairn.'}}
    return {t:'a_road.on',v:'go',say:'The cairns lead on. Tap the light at the end of them.',hint:'A light, where the cairns lead.',hint2:'Follow the cairns to the light.'};
   case 'a_gate':
    if(s.a_gateOpen)return {t:'a_gate.in',v:'go',hint:'The gate stands open.',hint2:'Go in.'};
    if(!s.seen['a_gate.note'])return {t:'a_gate.note',say:'A note is nailed to the post. Tap it to read.',hint:'A note on the near post.',hint2:'Read the note.'};
-   if(!H('a_key')&&!s.a_silt){if(!H('a_bucket'))return {t:'a_gate.bucket',v:'take',hint:'A rusty bucket hangs upside down on the far post.',hint2:'Take the bucket.'};
-     return {t:'a_gate.post',item:'a_bucket',hint:'Heavy, for an empty bucket.',hint2:'Knock it on the post.'}}
-   if(!s.a_lockDown)return {t:'a_gate.lock',v:'take',hint:'The keyhole faces the sky.',hint2:'Turn the lock down. Knock it clear.'};
-   if(!s.a_lockClear)return {t:'a_gate.lock',v:'take',hint:'Mud in the keyhole, facing down now.',hint2:'Knock the lock clear.'};
+   if(!H('a_key')&&!s.a_silt)return rd('a_rust')?{t:'a_gate.bucket',v:'take',hint:'It stood full of rain once. What did the rain leave?',hint2:'Knock the bucket out.'}
+     :{t:'a_gate.bucket',v:'read',hint:'Rust keeps a record. Read it.',hint2:'Read the rust on the bucket.'};
+   if(!s.a_lockClear&&!rd('a_rain')&&!(s.a_keyTries||0)&&H('a_key'))return {t:'a_gate.lock',item:'a_key',hint:'The key, and the padlock.',hint2:'Try the key in the padlock.'};
+   if(!s.a_lockClear&&!rd('a_rain'))return {t:'a_gate.lock',v:'read',hint:'Grit in the lock. Where did the rain go?',hint2:'Look at the keyhole.'};
+   if(!s.a_lockClear)return {t:'a_gate.lock',v:'take',hint:'The keyhole faces the sky, full of silt.',hint2:'Knock the lock clear.'};
    if(H('a_key'))return {t:'a_gate.lock',item:'a_key',hint:'The keyhole is clear.',hint2:'Now the key.'};
    return null;
   case 'a_yard':return {t:'a_yard.ring',v:'go',say:'Tap the ring of stones. A fire would help.',hint:'A ring of stones, swept clean.',hint2:'Go to the fire circle.'};
@@ -521,7 +577,8 @@ function guide(s,o){
    if(ti<0){const k=hand(['a_tinder','a_fluff','a_grass','a_shav']);return k?use(k,'Soft things catch first.','Put it in the ring.'):{t:'a_fire.basket',v:'take',hint:'A basket of something soft.',hint2:'Take some tinder from the basket.'}}
    if(tw<0){return H('a_twigs')?use('a_twigs','Twigs next, over the soft things.','Lay the twigs in the ring.'):{t:'a_fire.twigs',v:'take',hint:'Twigs, thin as matches.',hint2:'Take a handful of twigs.'}}
    if(wd<0){return H('a_wood')?use('a_wood','Bigger wood on top.','Lay the split wood on.'):{t:'a_fire.wood',v:'take',hint:'Split wood, under the plank.',hint2:'Take a piece of split wood.'}}
-   if(H('a_matches'))return use('a_matches','Everything is laid.','Strike a match at the ring.');
+   if(H('a_matches')){if(s.a_windStop&&!rd('a_wind'))return {t:'a_fire.grass',v:'read',hint:'The grass by the ring is leaning.',hint2:'Feel which way the wind comes.'};
+     return use('a_matches','Everything is laid.','Strike a match at the ring.')}
    if(!s.a_matchesTaken)return {t:'a_fire.matches',v:'take',hint:'A small box lies by the ring.',hint2:'Take the matches.'};
    return {t:'a_fire.board',v:'make',hint:'No matches left. The stalk and the board make fire too, slowly.',hint2:'Spin the stalk on the board.'}}
  }
@@ -532,6 +589,7 @@ BL.region({
  id:'a',
  start:{place:'a_dark',page:'a_start'},
  guide,
+ signs:SIGNS,
  /* where lying down works (POLISH C4): the log bench by the ring (by day, or the far one at night), the warm bench indoors */
  sleepAt:['a_fire.bench','a_fire.logbed','a_bench.sheep'],
  art:ART,
@@ -565,12 +623,12 @@ BL.region({
    away:["The road is the same road. The light is not."]},
   /* view 660: on arrival the note on the near post and the words on the beam are both in the picture */
   a_gate:{art:'a_gate',bed:'gate',where:'The gate',view:s=>s.a_gateOpen?800:660,kind:'out',dot:[640,780],
-   enter:(s,first)=>first?["The last cairn stands at a five-bar gate, chained and padlocked. A note nailed to one post. A rusty bucket on the other.","Beyond it: a cob house with grass growing on its roof, a dark red barn, a ring of stones."]:null,
+   enter:(s,first)=>first?["The last cairn stands at a five-bar gate, chained and padlocked. A note is nailed to one post. A rusty bucket hangs on the other."]:null,
    away:["The gate stood open the whole time I was gone. Nothing came through but the wind."]},
   a_yard:{art:'yard',where:'The homestead',view:820,camY:40,kind:'out',dot:[760,520],
    head:(s,first)=>first?'Dusk, the first day.':null,
    colored:s=>!!s.lit||!!s.a_firstFire,
-   enter:(s,first)=>first?["I stand in the yard. Packed earth, a path worn pale between the buildings, a smell of hay and smoke and cold water.","Nothing moves, but I feel watched, not unkindly. As if the land itself has been expecting me."]
+   enter:(s,first)=>first?["Packed earth, and a path worn pale between the buildings. A smell of hay, and cold water, and somewhere a fire long out.","Nothing moves, but I feel watched, not unkindly."]
      :[["The sky has turned a deeper blue.","The first stars are out over the barn.","The ridges have gone dark. Only the far edge of the sky still holds a little light.","Night. The stars are thick, and the cold comes up out of the ground."][Math.min(3,Math.floor(s.ticks/3))]+(s.lit?" My fire is a small gold eye in the dark.":"")+(s.stove?" Smoke goes straight up from the house chimney.":"")],
    life:s=>!night(s)?[]:sea(s)=='summer'?["Over the grass the fireflies stop blinking each on its own time. One, then another, then all of them, slowly, falling into one pulse."]
      :sea(s)=='winter'?["The snow in the yard gives back the starlight. Nothing moves on it but my breath."]:["Out in the grass the crickets have slowed with the cold. One, then another, then all of them, falling into one pulse."],
@@ -652,8 +710,10 @@ BL.region({
  },
  items:{
   a_stone:{name:'the loose stone',mat:'stone',states:['round','flat'],icon:ic('stone'),
-   look:(_s,st)=>st=='flat'?"Flat side down now. It sits in my palm like it belongs there.":"Round on one side, flat on the other.",
-   turn:{if:s=>st('a_stone')=='round',state:{item:'a_stone',to:'flat'},say:"I turn the stone over in my palm. One face is flat, as if it had sat a hundred years in the same place."}},
+   look:(_s,st)=>st=='flat'?"Lichen on one face, pale and smooth on the other.":"Cold, and heavier than it looks.",
+   turn:[{if:s=>st('a_stone')=='round',state:{item:'a_stone',to:'flat'},sign:'a_lichen',sfx:['arc_stone_1',{v:.08,rate:1.3}],
+     say:"I turn it over in my palm. One face is crusted grey-green with lichen. The other is pale and smooth and cold, like the underside of a plate. It lay a long time with that side down."},
+     {say:"Lichen on one face, pale on the other. I know which way it goes."}]},
   a_bucket:{name:'the rusty bucket',mat:'metal',icon:ic('bucket'),look:s=>BL.S.a_silt?"Empty now, and light, the way it should have been.":"Heavy, for empty. Something packed in the bottom."},
   a_key:{name:'the old key',mat:'metal',icon:ic('key'),look:"An old iron key, still gritty with silt."},
   a_fluff:{name:'the cattail fluff',mat:'fibre',icon:ic('fluff'),look:"Cattail fluff, pale as smoke. It catches on my fingers."},
@@ -705,18 +765,19 @@ BL.region({
  ],
  things:{
   /* ---- the dark ---- */
-  'a_dark.door':{at:[800,520,90,140],label:'The door',ringed:s=>!s.a_doorOpen,
+  'a_dark.door':{at:[800,520,90,140],label:'The door',ringed:s=>!s.a_doorOpen,sign:'a_draft',
    look:"My hand finds a cold handle.",
+   read:{say:"I kneel and hold my palm to the crack under the door. Cold air, moving. It smells of grass, and far off, woodsmoke.",sfx:['blow_1',{v:.06,rate:.8}]},
    verbs:{open:{say:[q('door',0),q('door',1)],set:'a_doorOpen',act:'door',go:'a_road'},listen:{say:"Wind, on the other side. Not a hallway sound."}}},
   'a_dark.hands':{at:[470,760,150,100],label:'My hands',look:"I hold my hands up. In the light from the door I can just make out their edges. Warm. Mine. That is something to start from.",look2:"Still there."},
   'a_dark.quiet':{at:[1070,255,120,105],label:'The window',look:["No streetlights. No windows lit across the way. Only stars, more than I knew were there.",...noE(hotT('black','quiet'))]},
   /* ---- the road ---- */
   'a_road.cairn':{at:[880,790,110,120],label:'The nearest cairn',mark:0,mat:'stone',snd:['step_stone_1',{v:.12,rate:.7}],
    look:s=>s.a_cairnFixed?["Five stones and one more, smallest on top.",{l:"There is no me,"}]:hotT('road','cairn'),look2:s=>s.a_cairnFixed?null:hotT('road','cairn',1),
-   nudge:s=>s.a_stoneTaken&&!s.a_cairnFixed?["{note:a stone has two sides}"]:null,
+   nudge:s=>s.a_stoneTaken&&!s.a_cairnFixed?["{note:which face saw the weather?}"]:null,
    use:{a_stone:[
-     {if:s=>st('a_stone')!='flat'&&(s.a_rock||0)<2,inc:'a_rock',say:s=>s.a_rock?"It rocks again.":["I set the stone back on the cairn, low, where there's a gap.","It rocks."]},
-     {say:s=>[st('a_stone')=='flat'?"Flat side down, on the second course.":"I turn it over, flat side down, and set it on the second course.","It's cool, and it doesn't rock."],take:'a_stone',set:'a_cairnFixed',fx:s=>{if(!s.marks.includes(0))s.marks.push(0)}}],
+     {if:s=>!rd('a_lichen')&&st('a_stone')!='flat'&&(s.a_rock||0)<2,inc:'a_rock',sfx:['arc_stone_2',{v:.1}],say:s=>s.a_rock?"It rocks again. {note:which way did it lie?}":["I set it in the gap low in the cairn.","It rocks. {note:which way did it lie?}"]},
+     {say:s=>[rd('a_lichen')||st('a_stone')=='flat'?"Lichen to the sky, the pale face down, in the gap on the second course.":"I turn it over, lichen up, and set it in the gap on the second course.","It settles with a small grinding sound, and doesn't rock."],sign:'a_lichen',sfx:['arc_stone_1',{v:.14,rate:.8}],take:'a_stone',set:'a_cairnFixed',fx:s=>{if(!s.marks.includes(0))s.marks.push(0)}}],
     a_loaf:{say:"Not here. The gatepost is where bread is left."},
     '*':{say:"It doesn't belong on a cairn."}}},
   'a_road.stone':{at:[1010,834,50,40],label:'A loose stone',when:s=>!s.a_stoneTaken,draw:D.looseStone,mat:'stone',
@@ -734,28 +795,30 @@ BL.region({
    draw:s=>s.a_loafLeft&&s.a_loafLeft==s.day?D.loafPost:'',
    use:{a_loaf:[{if:s=>st('a_loaf')=='good',take:'a_loaf',set:'a_loafLeft',fx:s=>{s.a_loafLeft=s.day;if(!s.grip.pts.bread)s.grip.pts.bread=s.ticks+1},say:()=>Q('hearth_bk3')},
      {say:"Not this one. If I leave a loaf here, it will be a good one."}],a_bucket:SILT,'*':{say:"I set it against the post, and take it back."}},accepts:['a_loaf']},
-  'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:D.bucket,mat:'metal',
-   look:"A rusty bucket hangs upside down on a nail on the post. Rust has eaten a ring round the rim. It must have stood the right way up once, catching rain.",
-   nudge:["{note:heavy, for an empty bucket}"],
-   verbs:{take:{say:"I lift the bucket off the post. Heavy, for empty.",give:'a_bucket',set:'a_bucketTaken',sfx:['tin_1',{v:.12}]},
-     listen:{say:"I knock on it. A dull sound, not a hollow one."}}},
+  'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:s=>s.a_silt?D.bucketUp:D.bucket,mat:'metal',sign:s=>s.a_silt?null:'a_rust',
+   look:s=>s.a_silt?"The bucket hangs the right way up now, empty, waiting for rain.":"A rusty bucket hangs upside down on a nail on the post.",
+   read:{say:["Rust has eaten a line round it a hand below the rim, the same line inside and out. It stood the right way up for years, full of rain, and the water sat at that line.","Then somebody hung it upside down, with whatever the rain had left in it."],sfx:['tin_1',{v:.05,rate:.7}]},
+   vname:{take:s=>s.a_silt?'Take it':rd('a_rust')?'Knock it out':'Lift it'},
+   verbs:{take:[{if:s=>!!s.a_silt,set:'a_bucketTaken',give:'a_bucket',say:"I take the bucket down. A bucket is always worth carrying.",sfx:['tin_1',{v:.1}]},
+     {if:s=>rd('a_rust')||(s.a_lifted||0)>=2,set:'a_silt',give:'a_key',sign:'a_rust',sfx:['tin_1',{v:.16}],big:true,
+      say:["I lift it off the nail and knock it hard on the post.","A cake of old silt drops out and breaks on the ground. In it, something hard: a key.","I hang the bucket back on its nail, the right way up, to catch the rain."]},
+     {inc:'a_lifted',sfx:['tin_1',{v:.1}],say:s=>s.a_lifted>1?"Heavy again. Something is packed in the bottom. {note:what did it hold, standing up?}":"I lift it off the nail. Heavy, for an empty bucket. I hang it back. {note:what did it hold?}"}],
+     listen:{say:"I knock on it with a knuckle. A dull sound, not a hollow one."}}},
   'a_gate.post':{at:[1283,800,40,60],label:'The far gatepost',draw:s=>s.a_silt?D.silt:'',mat:'wood',
    look:s=>s.a_silt?"Old silt on the ground at the foot of the post, broken like a cake.":"The far gatepost. Solid, grey, split along its grain.",
    use:{a_bucket:SILT,'*':{say:"I knock it on the post. The post doesn't care."}}},
   'a_gate.gate':{at:[800,690,420,140],label:'The gate',when:s=>!s.a_gateOpen,mat:'wood',
    look:"Weathered pine, five bars, an old sag. The chain is wound round the latch post and padlocked on the yard side.",
-   nudge:s=>!s.a_silt?["{note:the rain once went somewhere}"]:!s.a_lockClear?["{note:rain goes down. keyholes too}"]:null,
+   nudge:s=>!s.a_silt?["{note:the rain once went somewhere}"]:!s.a_lockClear?["{note:where did the rain go?}"]:null,
    verbs:{open:OPEN,listen:{say:"The chain clinks against the post when the wind leans on the gate."}},
    use:{a_bucket:SILT,a_key:KEY},accepts:['a_key']},
-  'a_gate.lock':{at:[1238,736,34,34],label:'The padlock',when:s=>!s.a_gateOpen,draw:D.chain,mat:'metal',
-   vname:{take:s=>!s.a_lockDown?'Turn it over':!s.a_lockClear?'Knock it':'Take'},
-   look:s=>!s.a_lockDown?"The padlock. Its keyhole points straight up at the sky, rimmed with dried mud. Years of rain went in there.":!s.a_lockClear?"The keyhole hangs downward now, still packed with dried mud.":"The keyhole is clear. I can see a little light through it.",
-   verbs:{take:[
-     {if:s=>!s.a_lockDown,set:'a_lockDown',say:"I turn the padlock over in my fingers. The keyhole hangs downward now, still packed with dried mud."},
-     {if:s=>!s.a_lockClear,set:'a_lockClear',say:"I knock the padlock on the post, once, twice, three times. Dry silt runs out in a thin stream, like an hourglass.",act:'knock'},
-     ...WITHKEY,{say:"It hangs clean and heavy on the chain."}],
+  'a_gate.lock':{at:[1238,736,34,34],label:'The padlock',when:s=>!s.a_gateOpen,draw:D.chain,mat:'metal',sign:'a_rain',
+   vname:{take:s=>s.a_lockClear?'Take':rd('a_rain')?'Knock it clear':'Tug it'},
+   look:s=>s.a_lockClear?"The keyhole is clear. I can see a little light through it.":"A heavy padlock on the chain. Old, and shut.",
+   read:{set:'a_lockDown',say:["I lift the padlock and look at it properly.",RAIN],sfx:['chain_1',{v:.06}]},
+   verbs:{take:[KNOCK,...WITHKEY,{if:s=>!s.a_lockClear,say:"I tug the padlock. It holds. {note:look at it first}",sfx:['chain_1',{v:.08}]},{say:"It hangs clean and heavy on the chain."}],
     open:OPEN},
-   use:{a_key:KEY,a_bucket:[{if:s=>!!s.a_silt&&!!s.a_lockDown&&!s.a_lockClear,set:'a_lockClear',act:'knock',hint:true,say:"I knock the padlock with the bucket, once, twice, three times. Dry silt runs out of the keyhole in a thin stream, like an hourglass."},...SILT]},accepts:['a_key']},
+   use:{a_key:KEY,a_bucket:[{if:s=>rd('a_rain')&&!s.a_lockClear,...KNOCK},...SILT]},accepts:['a_key']},
   'a_gate.chain':{at:[1266,700,30,40],label:'The loose chain',when:s=>!!s.a_gateOpen,draw:D.chain,look:"The chain hangs loose from the post. I leave the key in the lock."},
   'a_gate.beam':{at:[800,418,260,50],label:'The carved beam',look:hT('gate','beam')},
   'a_gate.house':{at:[660,480,120,70],label:'The far house',look:hT('gate','house')},
@@ -766,13 +829,13 @@ BL.region({
   'a_gate.road':{at:[110,820,90,60],label:'The road back',look:"The road back, and the cairns going down into the dark.",go:'a_road'},
   /* ---- the yard: a picture, not a list ---- */
   'a_yard.ring':{at:[860,700,110,60],label:dyn(s=>lit(s)?'My fire':'The fire ring'),look:s=>lit(s)?(fs(s)=='bank'?"A grey mound in the ring, warm when I hold out my hand.":"My fire. From across the yard it is the brightest thing for miles, and it is very small."):"A ring of stones. Cold.",go:'a_fire'},
-  'a_yard.door':{at:[400,505,50,60],label:'The house door',look:s=>s.stove?"The house door. Warm air leans out at me when I touch the latch, and the smell of iron and smoke.":"The house door, low and round-topped. Inside, the kitchen.",go:'a_kitchen',snd:['latch_1',{v:.08}]},
-  'a_yard.window':{at:[217,500,90,80],label:'The house window',look:hT('yard','window'),go:'c_house',verbs:{listen:{say:"Nothing inside. A tick, maybe, as the walls give up the day's warmth."}}},
-  'a_yard.barn':{at:[1225,470,90,90],label:'The barn',look:hT('yard','lantern'),go:'b_barn',verbs:{listen:{say:"A soft bleat, and the creak of a board taking weight."}},snd:['goat_1',{v:.05,lp:1400,w:.6}]},
-  'a_yard.pond':{at:[430,790,250,60],label:'The pond',look:hT('yard','pond'),go:'c_pond',mat:'water',snd:['plop_2',{v:.07,w:.5}]},
-  'a_yard.garden':{at:[1500,760,90,90],label:'The garden gate',look:"A low gate in a fence of woven sticks, and beyond it, beds.",go:'d_garden'},
-  'a_yard.wood':{at:[50,600,60,80],label:'The woodpile, round the side',look:"Round the side of the house, a lean-to roof over a wall of cut ends: the woodpile.",go:'a_wood'},
-  'a_yard.back':{at:[570,560,50,60],label:'The path behind the house',look:"A path goes round behind the house. A smell of old bread and older ash: the oven.",go:'a_oven'},
+  'a_yard.door':{at:[400,505,50,60],when:opened,label:'The house door',look:s=>s.stove?"The house door. Warm air leans out at me when I touch the latch, and the smell of iron and smoke.":"The house door, low and round-topped. Inside, the kitchen.",go:'a_kitchen',snd:['latch_1',{v:.08}]},
+  'a_yard.window':{at:[217,500,90,80],when:opened,label:'The house window',look:hT('yard','window'),go:'c_house',verbs:{listen:{say:"Nothing inside. A tick, maybe, as the walls give up the day's warmth."}}},
+  'a_yard.barn':{at:[1225,470,90,90],when:opened,label:'The barn',look:hT('yard','lantern'),go:'b_barn',verbs:{listen:{say:"A soft bleat, and the creak of a board taking weight."}},snd:['goat_1',{v:.05,lp:1400,w:.6}]},
+  'a_yard.pond':{at:[430,790,250,60],when:opened,label:'The pond',look:hT('yard','pond'),go:'c_pond',mat:'water',snd:['plop_2',{v:.07,w:.5}]},
+  'a_yard.garden':{at:[1500,760,90,90],when:opened,label:'The garden gate',look:"A low gate in a fence of woven sticks, and beyond it, beds.",go:'d_garden'},
+  'a_yard.wood':{at:[50,600,60,80],when:opened,label:'The woodpile, round the side',look:"Round the side of the house, a lean-to roof over a wall of cut ends: the woodpile.",go:'a_wood'},
+  'a_yard.back':{at:[570,560,50,60],when:opened,label:'The path behind the house',look:"A path goes round behind the house. A smell of old bread and older ash: the oven.",go:'a_oven'},
   'a_yard.sky':{at:[700,200,260,110],label:'The sky over the ridge',look:hT('yard','sky')},
   'a_yard.pale':{at:[1480,520,80,80],label:'Something pale at the field edge',look:hT('yard','pale'),when:s=>s.stag!='taken'},
   'a_yard.hill':{at:[950,506,40,40],label:'A light on the far hill',when:hillOn,draw:D.hill,
@@ -780,7 +843,7 @@ BL.region({
    look:"On the far hill, where there is no house, a light. Small and steady, the colour of a lamp turned low.",
    look2:"Still there. I could not see it from the porch with the lamp lit. Now it is the clearest thing in the dark.",
    verbs:{listen:{say:"Nothing comes across the valley. Only the light, and my own breath going toward it."},stay:{say:"I stand in the dark and look at it until my eyes water. It doesn't flicker once.",letgo:'hill'}}},
-  'a_yard.leaf':{at:[800,640,40,40],label:'A gold leaf in the grass',when:s=>sea(s)=='fall'&&!s.pages.includes('sec_pg5'),draw:D.leaf,snd:['paper_1',{v:.1}],
+  'a_yard.leaf':{at:[800,640,40,40],label:'A gold leaf in the grass',when:s=>opened(s)&&sea(s)=='fall'&&!s.pages.includes('sec_pg5'),draw:D.leaf,snd:['paper_1',{v:.1}],
    look:"In the long grass between the house and the barn, a gold leaf that doesn't move when the wind does. There's paper under it.",
    verbs:{take:{say:"I lift the leaf.",page:'a_pg5',hint:true},open:{say:"I lift the leaf.",page:'a_pg5',hint:true}}},
   'a_yard.gate':{at:[800,836,120,40],label:'The path back to the gate',look:"The path back down to the gate.",go:'a_gate'},
@@ -813,7 +876,12 @@ BL.region({
     a_wood:feedRule('a_wood'),a_apple:feedRule('a_apple'),a_pinew:feedRule('a_pinew'),a_juniper:feedRule('a_juniper'),
     a_greenr:[{if:lit,say:()=>Q('hearth_fgreen',0,1,2,3),take:'a_greenr',fx:s=>{if(fs(s)=='flame')s.a_fedT=(s.a_fedT||0)-2}},{say:"A green round in a cold ring. It would only sit there and sweat."}],
     a_green:[{if:lit,say:"The green branch hisses and spits. Steam comes off it with the smoke. I pull it back out.",grasp:false},{say:lay('a_green')}],
-    a_matches:[{if:lit,say:"It's lit already. I keep the matches."},{say:ignite('match'),...LIGHT}],
+    a_matches:[{if:lit,say:"It's lit already. I keep the matches."},
+     /* reading the wind: a match struck into the wind is a match lost. The hand stops itself once, then (a second
+        try) stops and reads it; a laid ring only, so the fuel ladder still teaches first */
+     {if:s=>!rd('a_wind')&&laid(s)&&!s.a_windStop,set:'a_windStop',sfx:['blow_1',{v:.08}],say:"I cup a match to strike it, and a breath of wind gets in under my hand and across the nest. I stop before I waste it. {note:which way is the wind?}"},
+     {if:s=>!rd('a_wind')&&laid(s),sign:'a_wind',...LIGHT,say:s=>["I stop, and wet a finger, and hold it up.",WIND[0].replace('I wet a finger and hold it up. ',''),WIND[1],{sign:'a_wind'},"I kneel with my back to the ridge, so the wind comes over my shoulder and into the nest.",...ignite('match')(s)]},
+     {say:s=>{const L=ignite('match')(s);return s.lit&&rd('a_wind')?["I kneel with my back to the ridge, so the wind comes over my shoulder and into the nest.",...L]:L},...LIGHT}],
     a_coal:[{if:lit,say:"I drop it in with the others.",take:'a_coal'},{say:ignite('coal'),take:'a_coal',...LIGHT}],
     a_flame:[{if:lit,say:"I give it to the fire.",take:'a_flame'},{say:ignite('flame'),take:'a_flame',...LIGHT}],
     a_flare:[{if:lit,say:"I give it to the fire.",take:'a_flare'},{say:ignite('flame'),take:'a_flare',...LIGHT}],
@@ -826,12 +894,12 @@ BL.region({
    accepts:['a_twigs','a_tinder','b_cone','a_pot','a_scrap']},
   'a_fire.basket':{at:[440,745,90,30],label:'The tinder basket',when:s=>!lit(s),
    look:s=>[...noE(hotT('fire','tinder'))],
-   verbs:{take:[{if:s=>!BL.has('a_fluff')&&!BL.has('a_tinder'),say:"A fistful of cattail fluff, pale as smoke.",give:'a_fluff'},{if:s=>!BL.has('a_grass'),say:"A twist of dry grass.",give:'a_grass'},{say:"I have some of it already."}]},
+   verbs:{take:[{if:s=>!BL.has('a_tinder')&&!BL.has('a_fluff')&&!(s.a_stack||[]).some(k=>TINDER.includes(k)),say:"A twist of dry grass, and a fistful of cattail fluff folded into its heart. A nest.",give:'a_tinder'},{if:s=>!BL.has('a_grass'),say:"A twist of dry grass.",give:'a_grass'},{say:"I have some of it already."}]},
    snd:['cloth_1',{v:.1}]},
   'a_fire.twigs':{at:[560,818,70,40],label:'The twigs',when:s=>!lit(s),draw:D.twigs,mat:'wood',
    look:"A heap of twigs, the smallest no thicker than a match.",verbs:{take:{if:s=>!BL.has('a_twigs'),say:"A handful of twigs. They snap clean.",give:'a_twigs'}}},
   'a_fire.wood':{at:[440,680,110,35],label:'The split wood',mat:'wood',when:s=>!ringArt(s),
-   look:s=>lit(s)?"Split wood, stacked under the plank. Dry, never green.":noE(hotT('fire','plank')),
+   look:s=>lit(s)?"Split wood, stacked under the plank. Dry, never green.":"Split wood under a plank, grey on the outside. Dry.",
    verbs:{take:{if:s=>!BL.has('a_wood'),say:"I take a piece of split wood. It's lighter than I expect, dry all the way through.",give:'a_wood'}}},
   'a_fire.lean':{at:[1400,600,120,80],label:'The woodpile',mat:'wood',when:ringArt,look:hT('hearth_ring','woodpile'),
    verbs:{take:{if:s=>!BL.has('a_wood'),say:"I take a piece of split wood from under the lean-to. Bark up, the way it was stacked.",give:'a_wood'}},go:'a_wood'},
@@ -870,8 +938,20 @@ BL.region({
    verbs:{take:[{if:s=>!s.a_scrapTaken&&!!s.a_fireHeart,set:'a_scrapTaken',give:'a_scrap',say:"I take the scrap and the pencil. I understand without being told."},{say:"It's a log. It stays."}],sleep:SLEEP,stay:{say:"I sit on the log bench. On the firelit side the wood is warm. On the other side the dew is already coming."}}},
   'a_fire.rock':{at:[1006,860,60,30],label:'Under the flat rock',when:s=>!!s.a_fs&&fs(s)!='flame'||!!s.a_letOut,look:()=>Q('hearth_fafter',1,2,3)},
   'a_fire.logbed':{at:[1270,790,140,40],label:'The far log bench',when:s=>night(s)&&!ringArt(s),draw:D.bed,look:"The far log bench, dark with dew. A body could lie along it under a coat.",verbs:{sleep:SLEEP}},
+  /* reading the land at the fire: the wind in the long grass (before), the sky going (after), the prints in the ash */
+  'a_fire.grass':{at:[1072,668,52,64],label:'The long grass',when:s=>!lit(s)&&!ringArt(s),draw:D.tall,mat:'alive',sign:'a_wind',
+   look:"Long grass at the edge of the ring, gone gold and dry.",
+   read:{say:WIND,sfx:['blow_1',{v:.09}]},
+   verbs:{listen:{say:"A dry hiss, very soft, all of it at once.",sfx:['blow_1',{v:.05}]}}},
+  'a_fire.sky':{at:[800,250,260,120],label:'The sky over the ridge',when:s=>lit(s)&&!night(s),sign:'a_dusk',
+   look:"The sky over the ridge, going.",
+   read:{say:["I sit back on my heels and watch it. The ridge goes from violet to grey. One star, then three.","On the far side of the log bench, away from the fire, the dew is already coming."],
+     fx:s=>{if((s.ticks||0)<12){s.ticks=12;s.visits=4}setTimeout(()=>{BL.write(["Night comes up out of the ground, the way it always has."],{kind:'notice',pen:'slow'});BL.paint({slow:1});BL.sound();try{HS.sfx('owl',{v:.06})}catch(e){}},BL.instant?0:3600)}}},
+  'a_fire.tracks':{at:[958,812,46,30],label:'Prints by the ring',when:s=>lit(s)&&night(s)&&(!(s.met||{}).vis_crow||s.day<2),draw:D.tracks,mat:'earth',sign:'a_tracks',
+   look:"Marks in the dust by the stones.",look2:"Her prints, and mine, in the dust by the ring.",
+   read:{say:["In the dust at the edge of the ring, lit sideways by the fire, prints I didn't see in the dusk.","Three toes forward, one back. A line of them, walking, not hopping, right up to the warm stones and away."],sfx:['step_soft_1',{v:.05,rate:1.4}]}},
   'a_fire.trees':{at:[250,480,200,140],label:'The dark trees',look:hT('fire','trees'),snd:'owl'},
-  'a_fire.towood':{at:[90,640,60,80],label:'The path to the lean-to',look:"Beyond the ring, the lean-to where the wood is kept.",go:'a_wood'},
+  'a_fire.towood':{at:[90,640,60,80],when:s=>opened(s)&&!ringArt(s),label:'The path to the lean-to',look:"Beyond the ring, the lean-to where the wood is kept.",go:'a_wood'},
   'a_fire.yard':{at:[90,830,80,50],label:'The path back to the yard',look:"The path back across the yard.",go:'a_yard'},
   /* ---- the woodpile ---- */
   'a_wood.apple':{at:[400,600,130,170],label:'The pale wood',mat:'wood',look:hT('hearth_wood','apple'),verbs:{take:{if:s=>!BL.has('a_apple'),say:"A split of apple. Light in my hand for its size, and grey on the ends: dry.",give:'a_apple'},listen:{say:"I knock two pieces together. They ring."}}},
@@ -1035,7 +1115,7 @@ BL.region({
    if(s.place=='a_dark'&&!s.a_waited){s.a_waited=1;setTimeout(()=>{BL.paint();BL.sound()},50);return [q('wait',0),q('wait',1)]}
    if(s.place=='a_fire'&&s.a_tried&&!s.a_rested&&!s.lit&&!BL.rhythmOn){s.a_rested=1;if(!s.grip.pts.drill)s.grip.pts.drill=s.ticks+1;
      return ["I put the stalk down. My palms throb. I watch the ridges go from violet to grey. A bat, then another."]}
-   if(s.place=='a_fire'&&fs(s)=='flame'&&!s.vis&&(s.ticks-(s.a_fedT||0))>=1&&!s.a_sat2){s.a_sat2=1;s.a_fs='heart';s.a_fireHeart=1;setTimeout(()=>{BL.paint();BL.sound()},60);return Q('hearth_fsit',0,1)}
+   if(s.place=='a_fire'&&fs(s)=='flame'&&!s.vis&&(s.met||{}).vis_crow&&(s.ticks-(s.a_fedT||0))>=1&&!s.a_sat2){s.a_sat2=1;s.a_fs='heart';s.a_fireHeart=1;setTimeout(()=>{BL.paint();BL.sound()},60);return Q('hearth_fsit',0,1)}
    if(s.place=='a_gate'&&!s.a_gateStill){s.a_gateStill=1;setTimeout(()=>BL.paint(),60);return noE(hotT('gate','sec_still'))}
    if(s.place=='a_yard'&&late(s)&&away(s)&&!s.a_nb&&((s.ways||{}).sit||0)>=1){s.a_nb=1;setTimeout(()=>BL.page('a_nb0'),BL.instant?0:2400);return sea(s)=='summer'?noE(hotT('yard','sec_still')):[sea(s)=='winter'?"The snow over the yard holds the starlight. Nothing moves, and then everything does, very slightly, together.":"Out in the grass the crickets stop singing each on its own time. One, then another, then all of them, slowly, falling into one pulse."]}
    if(s.place=='a_oven'&&s.a_ov=='raked'&&!s.a_ovCool){s.a_ovCool=1;return Q('hearth_ovwait',1)}
@@ -1109,9 +1189,24 @@ for(const id of Object.keys(window.__blend.THINGS)){if(!id.startsWith('a_'))cont
 if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after:'vis_crow0'};if(Array.isArray(v.where)&&!v.where.includes('a_fire'))v.where.push('a_fire','a_ring');
  /* POLISH C10: in the blend she lands on the near-left stone, big enough to see on a phone, facing the fire, with a cool
     rim of light so the white of her reads against the dusk; her own call when she lands */
+ /* her talk on the first evening: the story's own pages (verbatim), without the copied slip, and one line in my hand */
+ const N=HS.N;if(N.vis_crow0&&N.vis_crow1&&N.vis_crow2&&N.vis_crow3){
+  const noSlip=L=>L.filter(x=>!(x&&typeof x=='object'&&x.e)&&!(typeof x=='string'&&/^Later I find the page/.test(x)));
+  BL.region({id:'a_crow',public:['a_crow0','a_crow1','a_crow2','a_crow3'],pages:{
+   a_crow0:{art:'@here',speaker:'vis_crow',t:N.vis_crow0.t,c:[["Stay still","a_crow1"],["Ask what she wants","a_crow2"]]},
+   a_crow2:{art:'@here',speaker:'vis_crow',t:N.vis_crow2.t,c:[["Hold still and let her look","a_crow1"]]},
+   a_crow1:{art:'@here',speaker:'vis_crow',t:()=>[...noSlip(N.vis_crow1.t),"She reads me the way I read the rust, and the grass, and the prints in the dust. Slowly. Both sides."],c:[["Ask what she will do with it","a_crow3"],["Let her be","@part"]]},
+   a_crow3:{art:'@here',speaker:'vis_crow',t:N.vis_crow3.t,c:N.vis_crow3.c,journey:N.vis_crow3.journey}}});
+  v.talk='a_crow0';v.teach={flag:'a_crowTaught',after:'a_crow0'}}
  const P=[640,700,2.6,0];v.at={...(v.at||{}),fire:P,a_fire0:P,a_ring:P,a_fire:P};
  const fig0=v.figure;
  v.figure=(s,o)=>`<defs><radialGradient id="acrw"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".42"/><stop offset=".55" stop-color="#b8c8f0" stop-opacity=".14"/><stop offset="1" stop-color="#b8c8f0" stop-opacity="0"/></radialGradient></defs>`
   +(o&&o.pose=='fly'?'':`<ellipse cx="2" cy="-30" rx="46" ry="40" fill="url(#acrw)"/>`)+fig0(s,o);
- const arr0=v.onArrive;v.onArrive=(s,n)=>{try{HS.sfx('arc_crow',{v:.14})}catch(e){}if(arr0)try{arr0(s,n)}catch(e){}}}
+ const arr0=v.onArrive;v.onArrive=(s,n)=>{try{HS.sfx('arc_crow',{v:.14})}catch(e){}if(arr0)try{arr0(s,n)}catch(e){}};
+ /* the first evening (reading the land): she comes once the night has been read, at the first quiet moment of sitting */
+ const when0=v.when;v.when=(s,n)=>(when0?when0(s,n):!!s.lit)&&(s.day>1||BL.read('a_dusk')||!!(s.chap&&s.chap!='ch1'));
+ v.eager=s=>!(s.met||{})[v.id]&&STL_SIT();
+ const part0=v.parting;v.parting=s=>{const L=[].concat(typeof part0=='function'?part0(s):part0||[]);
+  if(BL.read('a_tracks')&&!s.a_crowPrints){s.a_crowPrints=1;L.push("In the dust by the stone where she stood, her prints: three toes forward, one back. The ones I read at dusk.")}return L}}
+const STL_SIT=()=>!!HS.sitting;
 })();

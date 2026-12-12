@@ -30,12 +30,12 @@ const call=(f,...a)=>{try{return typeof f=='function'?f(...a):f}catch(e){console
 const SAVE='homestead_blend_v1';
 
 /* ================= the registry ================= */
-const PLACES={},THINGS={},ITEMS={},COMBOS=[],PAGES={},LINKS=[],TIMERS={},MINI={},REGIONS={},SEASON={};
-const HOOKS={still:[],nightfall:[],enter:[],leave:[],away:[],act:[],night:[]};
+const PLACES={},THINGS={},ITEMS={},COMBOS=[],PAGES={},LINKS=[],TIMERS={},MINI={},REGIONS={},SEASON={},SIGNS={};
+const HOOKS={still:[],nightfall:[],enter:[],leave:[],away:[],act:[],night:[],read:[]};
 const TEXTS=[];
 const GUIDES=[],SLEEPAT=[];        /* regions' guide(s): the next thing a new player could touch */           /* static strings the regions registered, for the lint */
 const DOING=['take','open','make'],BEING=['ask','listen','stay','soften','release'];
-const VERBS=[...DOING,...BEING,'go','give'];
+const VERBS=[...DOING,...BEING,'go','give','read'];
 const KIND_TEMP={out:'cold',room:'warm',barn:'dry',cellar:'cold',micro:'dry'};
 function collect(o,depth=0){if(depth>7||o==null)return;
   if(typeof o=='string'){TEXTS.push(o);return}
@@ -62,6 +62,8 @@ BL.region=function(m){
   Object.assign(TIMERS,m.timers||{});
   for(const[k,f]of Object.entries(m.mini||{}))MINI[k]=f;
   if(m.season)SEASON[id]=m.season;
+  for(const[k,g]of Object.entries(m.signs||{})){chk(k,'sign');SIGNS[k]={...g,id:k,region:id}}
+  Object.assign(GLYPHS,m.glyphs||{});
   const h=m.hooks||{};for(const k of Object.keys(HOOKS))if(h[k])HOOKS[k].push(h[k]);
   (m.visitors||[]).forEach(v=>HS.visitor(v));
   if(m.art)Object.assign(ART,m.art);
@@ -72,7 +74,7 @@ BL.region=function(m){
   if(m.start)BL.START=m.start;
   if(m.guide)GUIDES.push(m.guide);
   arr(m.sleepAt).forEach(x=>{if(!SLEEPAT.includes(x))SLEEPAT.push(x)});
-  collect({places:m.places,worlds:m.worlds,things:m.things,items:m.items,combos:m.combos,pages:m.pages,links:m.links,timers:m.timers});
+  collect({signs:m.signs,places:m.places,worlds:m.worlds,things:m.things,items:m.items,combos:m.combos,pages:m.pages,links:m.links,timers:m.timers});
   return m;
 };
 
@@ -80,7 +82,7 @@ BL.region=function(m){
 let S;
 function fresh(){return{place:null,from:null,items:{},seen:{},vr:{},acts:0,pg:0,ticks:0,visits:0,day:1,chap:'ch1',season:'fall',
   stl:{},met:{},vseen:{},marks:[],pages:[],been:[],ways:{},found:{},log:[],traces:[],grip:{pts:{},grasp:0,ghostUse:0},mw:0,mw3:0,
-  colored:{},pd:{n:0,last:0,at:0},nudged:{},stuck:{},ess:[],seenPlace:[],lastW:{place:null,t:0},ghost:null,lamp:0,lit:0,taught:{}}}
+  colored:{},pd:{n:0,last:0,at:0},nudged:{},stuck:{},ess:[],seenPlace:[],lastW:{place:null,t:0},ghost:null,lamp:0,lit:0,taught:{},signs:[]}}
 /* C5: the season. A chapter's own season unless a region set s.season (D sets it on each chapter turn) */
 const SEAS_OF={1:'fall',2:'spring',3:'summer',4:'fall',5:'winter',6:'spring'};
 BL.season=s=>{s=s||S;return (s&&s.season)||SEAS_OF[CHI[s&&s.chap]||1]||'fall'};
@@ -137,7 +139,7 @@ const passes=(r,ctx)=>!r||!r.if||!!call(r.if,S,ctx);
 function pick(rule,ctx){if(rule==null)return null;if(Array.isArray(rule)){for(const r of rule)if(r&&passes(r,ctx))return r;return null}return passes(rule,ctx)?rule:null}
 const rules=(...a)=>a;
 BL.R={rules,once:(flag,r)=>({...r,if:s=>!s[flag]&&(!r.if||r.if(s)),set:[].concat(r.set||[],flag)}),
-  has:id=>s=>has(id),not:f=>s=>!s[f],flag:f=>s=>!!s[f],all:(...fs)=>s=>fs.every(f=>f(s)),any:(...fs)=>s=>fs.some(f=>f(s))};
+  has:id=>s=>has(id),read:id=>s=>!!(s||S)&&(s||S).signs.includes(id),unread:id=>s=>!(s||S).signs.includes(id),not:f=>s=>!s[f],flag:f=>s=>!!s[f],all:(...fs)=>s=>fs.every(f=>f(s)),any:(...fs)=>s=>fs.some(f=>f(s))};
 const POOL={take:["I try to take it. It isn't the kind of thing that comes away in a hand.","My hand closes on it and opens again. It stays."],
   open:["I try to open it. It isn't that kind of thing.","There's nothing here to open. I try anyway."],
   make:["My hands look for something to make of it, and don't find it.","Not now. Nothing in it wants making."],
@@ -172,6 +174,7 @@ function apply(r,ctx){
   if(r.act)BL.act(r.act);
   if(r.ghost)ghostLine(r.ghost);
   if(r.fx)call(r.fx,S,ctx);
+  for(const g of arr(r.sign))if(SIGNS[g]&&!S.signs.includes(g)){if(!lines.some(x=>x&&x.sign==g))lines.push({sign:g});progress=true;signGot(g)}
   return{lines,progress};
 }
 /* the one entry point for every act: a petal, a drag, a combine, a rhythm beat that resolves */
@@ -190,7 +193,7 @@ function foley(r,ctx,kind){if(r&&(('sfx' in r)||r.act))return;try{
   else if(v=='open'){nm=(S.acts%2)?'hinge_1':'latch_1';o={v:.08,w:.3}}
   else if(v=='combine'||kind=='combine'){nm=(S.acts%2)?'cloth_1':'crumble_1';o={v:.08,w:.3}}
   else if(v=='take'||v=='give'||v=='use'||v=='make'||r.give){nm=FOLEY[mat]||'cloth_1'}
-  else if(BEING.includes(v)||v=='listen'){HS.sfx('breath');return}
+  else if(BEING.includes(v)||v=='listen'||v=='read'){HS.sfx('breath');return}
   else if(r.setDown){nm=THUD[mat]||'soft_1';o={v:.08,w:.3}}
   else{nm='soft_1';o={v:.06,w:.3}}const play=()=>{try{HS.sfx(nm,o)}catch(e){}};if(v=='use'&&!still()&&!BL.instant)setTimeout(play,460);else play()}catch(e){}}
 function doAct(rule,ctx,kind){
@@ -249,9 +252,11 @@ function petalsFor(t){
   const leanNow=S.holdMiss>=3&&!taught('hold')&&!!(t.world&&PLACES[call(t.world,S)]||call(t.mat,S));
   const tail=leanNow?['lean']:u?['use']:h.length?['give']:[];
   const head=goOf(t)||(t.verbs&&t.verbs.go&&pick(t.verbs.go,{thing:t,verb:'go'}))?['go']:[];
-  const room=Math.max(0,3-head.length-tail.length);
+  /* an unread sign comes first after the way on: noticing is the heart of the place */
+  const rd=signOf(t)&&!vs.includes('read')?['read']:[];vs=vs.filter(v=>v!='read'||rd.length==0);
+  const room=Math.max(0,3-head.length-rd.length-tail.length);
   const keep=vs.slice().sort((a,b)=>score(a)-score(b)).slice(0,room);vs=vs.filter(v=>keep.includes(v));
-  return head.concat(vs,tail).slice(0,3)}
+  return head.concat(rd,vs,tail).slice(0,3)}
 /* the item the Use petal offers: one I carry that this thing has its own answer for (the lifted one first) */
 function useFor(t){const u=t.use||{};const c=[SEL.id].concat(held(),carried()).filter((x,i,A)=>x&&A.indexOf(x)==i);
   return c.find(i=>u[i]!=null&&pick(u[i],{thing:t,item:i,verb:'use'}))||null}
@@ -262,10 +267,43 @@ function verbName(t,v){const own=t.vname&&call(t.vname[v],S,t);if(own)return own
   if(v=='use'){const i=useFor(t);return i?'Use '+shortName(i):'Use'}
   if(v=='give'){const i=held().concat(carried()).find(x=>(t.accepts||[]).includes(x));return i?'Give '+shortName(i):'Give'}
   if(v=='go'){const g=goOf(t);const w=g&&PLACES[g]&&plainOf(PLACES[g].where||'');return g=='@rise'?'Go back up':w?'Go to '+lcf(w):'Go'}
+  if(v=='read'){const g=call(t.sign,S,t),d=SIGNS[g]||{};return plainOf(call(d.verb,S)||'')||'Look closer'}
   return VN[v]||(v.charAt(0).toUpperCase()+v.slice(1))}
 BL.verbName=(id,v)=>THINGS[id]?verbName(THINGS[id],v):v;
 BL.petals=id=>{const t=THINGS[id];return t?petalsFor(t):[]};
 
+/* ================= reading the land: signs =================
+   A thing may carry a sign (sign:'a_wind'); the region describes it once in signs:{a_wind:{glyph,note,verb}}. While it
+   is unread the thing offers a Read word (named by the sign's verb, "Feel the wind"), and holding the thing reads it
+   too. Reading runs the thing's read rule (its words), then the journal sketches the sign's glyph in the margin with
+   its note, and the sign is kept (S.signs, the ribbon on the journal, the book). Any rule can also collect one with
+   sign:'id'. Rules ask with if:BL.R.read('a_wind'). Glyphs are pencil marks in a 40 x 40 box. */
+const GLYPHS={
+  draft:'<path d="M5 12c5-4 9 4 14 0s9-4 14 0M5 21c5-4 9 4 14 0s9-4 14 0M5 30c5-4 9 4 14 0"/><path d="M33 27l3 3-3 3"/>',
+  wind:'<path d="M4 15h20c5 0 5-7 0-7s-4 5-2 5"/><path d="M4 22h28c6 0 6 8 0 8s-5-5-2-5"/><path d="M4 29h12"/>',
+  lichen:'<path d="M5 31c0-9 7-15 15-15s15 6 15 15z"/><path d="M11 20c2-2 4-1 5 0M19 17c2-1 4 0 5 1M27 20c1-1 3 0 3 2"/><path d="M5 31h30" stroke-dasharray="2 3"/>',
+  rust:'<path d="M9 9L13 33H27L31 9"/><path d="M8 9h24"/><path d="M11 18c4 2 14 2 18 0" stroke-dasharray="3 2"/><path d="M15 24l1 2M22 26l1 1M25 22l1 2"/>',
+  rain:'<path d="M20 6c4 7 8 11 8 16a8 8 0 0 1-16 0c0-5 4-9 8-16z"/><path d="M17 23v4M20 20v9M23 23v4"/>',
+  tracks:'<path d="M13 32v-7M13 25l-5-6M13 25V16M13 25l5-6M13 25l0 4"/><path d="M27 22v-7M27 15l-5-6M27 15V6M27 15l5-6"/>',
+  dusk:'<path d="M4 28h32"/><path d="M11 28a9 9 0 0 1 18 0"/><path d="M30 9l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M8 34c2 1 4 1 6 0M22 34c2 1 4 1 6 0"/>',
+  smoke:'<path d="M20 34c-5-4 5-7 0-11s5-7 0-11"/><path d="M14 36h12"/>',
+  dew:'<path d="M8 34C14 26 20 18 30 8"/><path d="M24 20c2 3 3 4 3 6a3 3 0 0 1-6 0c0-2 1-3 3-6z"/>',
+  warmth:'<path d="M12 32c-4-5 4-7 0-12s4-7 0-12M20 32c-4-5 4-7 0-12s4-7 0-12M28 32c-4-5 4-7 0-12s4-7 0-12"/>',
+  birds:'<path d="M5 18c3-3 6-3 8 0 2-3 5-3 8 0M19 28c2-2 4-2 6 0 2-2 4-2 6 0"/>',
+  moon:'<path d="M24 6a14 14 0 1 0 10 22A11 11 0 0 1 24 6z"/>',
+  eye:'<path d="M4 20c5-7 10-10 16-10s11 3 16 10c-5 7-10 10-16 10S9 27 4 20z"/><circle cx="20" cy="20" r="4"/>'};
+BL.GLYPHS=GLYPHS;BL.SIGNS=SIGNS;
+const glyphSvg=(g,cls)=>`<svg class="${cls||'gly'}" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${GLYPHS[g]||GLYPHS.eye}</g></svg>`;
+/* the sign a thing carries now, if it is still unread (and its own when allows) */
+function signOf(t){const g=call(t.sign,S,t);if(!g||!SIGNS[g]||S.signs.includes(g))return null;return g}
+BL.read=id=>!!S&&S.signs.includes(id);BL.signs=()=>S?S.signs.slice():[];
+function signGot(g){if(S.signs.includes(g))return;S.signs.push(g);
+  try{HS.scratch(6,1.3)}catch(e){}
+  setTimeout(()=>{signsUI(true);if(!S.taught.sign){teach('sign');coachSay('A sign. The journal keeps it in the margin.',$('signsb'),6500)}},BL.instant?0:1600);
+  for(const fn of HOOKS.read)call(fn,S,g)}
+function signsUI(fresh){const b=$('signsb');if(!b)return;const L=S.signs.filter(g=>SIGNS[g]);b.classList.toggle('on',L.length>0);
+  b.innerHTML=L.map((g,i)=>glyphSvg(SIGNS[g].glyph,'gly'+(fresh&&i==L.length-1&&!still()?' new':''))).join('');
+  b.setAttribute('aria-label',L.length?`Signs I have read: ${L.map(g=>plainOf(SIGNS[g].note||'')).join('; ')}. Open the journal at the signs.`:'Signs')}
 /* ================= the journal hand (ported from story/index.html) ================= */
 const TY={job:null,raf:0,skipAt:0};
 const MARK=x=>{let h=String(x)
@@ -294,7 +332,7 @@ function inkSplit(e){
   const U=[],rnd=Math.random;
   e.querySelectorAll(':scope > p').forEach((p,pi)=>{
     if(pi)U.push({k:'para'});
-    if(p.classList.contains('ess')||p.classList.contains('slip')){U.push({k:'blk',el:p});return}
+    if(p.classList.contains('ess')||p.classList.contains('slip')||p.classList.contains('sign')){U.push({k:'blk',el:p});return}
     const ph=rnd()*6.3,say=p.classList.contains('say'),shake=p.classList.contains('shake');let idx=0,first=say;
     const split=t=>{
       const par=t.parentNode,pace=say?'say':par.closest('.hx-fast')?'fast':par.closest('.hx-slow')?'slow':'',drift=!!par.closest('.hx-drift'),fr=document.createDocumentFragment();
@@ -361,7 +399,7 @@ function typeOut(e,done){
     }
     if(lastC){const sp=lastC.parentNode.closest('.say');if(sp){if(job.nib)job.nib.classList.remove('on')}else moveNib(job,lastC);
       if(!!sp!==!!job.spk){job.spk=!!sp;$('scene').classList.toggle('spk',job.spk)}
-      scrollJ()}
+      if(job.el.id=='pmtext'){const pm=$('pm'),b=lastC.getBoundingClientRect(),lim=innerHeight-70;if(b.bottom>lim)pm.scrollTop+=Math.ceil(b.bottom-lim)}else scrollJ()}
     if(i<U.length)TY.raf=requestAnimationFrame(step);else typeFinish();
   };
   TY.raf=requestAnimationFrame(step);
@@ -370,12 +408,14 @@ const hwp=(x,cls)=>`<p${cls?` class="${cls}"`:''}><span class="sr">${esc(plain(x
 let SPK='';
 const sayp=(x,who)=>{const v=HS.VISM[who]||{},ink=okc(v.ink||'#dcecff');return `<p class="say" style="--say:${ink}"><span class="sr">${esc(v.name?v.name+': ':'A voice: ')}${esc(plain(x))}</span><span class="hw" aria-hidden="true">${MARK(esc(x))}</span></p>`};
 /* a line: string (the hand), {v} margin voice, {l} a found page or carving, {e} essentials slip, {say} a visitor, {slip} a print slip, {h} an entry head */
-const fmt=(x,cls='')=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x,cls):x.say!=null?sayp(x.say,x.who||SPK):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:x.slip?`<p class="slip">${esc(plain(x.slip))}</p>`:x.h?hwp(x.h,'head'):x.v?hwp(x.v,'voice'):'';
-const plainOf=x=>typeof x=='string'?plain(x):x&&(x.say||x.l||x.e||x.slip||x.h||x.v)?plain(x.say||x.l||x.e||x.slip||x.h||x.v):'';
+const fmt=(x,cls='')=>x==null||x===false||x===''?'':typeof x=='string'?hwp(x,cls):x.say!=null?sayp(x.say,x.who||SPK):x.l?hwp(x.l,'letter'):x.e?`<p class="ess"><b>The essentials.</b> ${esc(plain(x.e))}</p>`:x.slip?`<p class="slip">${esc(plain(x.slip))}</p>`:x.h?hwp(x.h,'head'):x.v?hwp(x.v,'voice'):x.sign?signp(x.sign):'';
+const plainOf=x=>typeof x=='string'?plain(x):x&&(x.say||x.l||x.e||x.slip||x.h||x.v)?plain(x.say||x.l||x.e||x.slip||x.h||x.v):x&&x.sign&&SIGNS[x.sign]?'Sign: '+plain(SIGNS[x.sign].note||''):'';
+/* a sign in the margin: the glyph sketched in pencil, and its few words */
+const signp=g=>{const d=SIGNS[g]||{};return `<p class="sign"><span class="sr">${esc('Sign: '+plain(d.note||''))}</span>${glyphSvg(d.glyph)}<span class="sn" aria-hidden="true">${esc(plain(d.note||''))}</span></p>`};
 const WRITTEN=[];
 function scrollJ(){const j=$('journal');if(j)j.scrollTop=j.scrollHeight}
 function dotOff(){document.querySelectorAll('#journal .pdot').forEach(d=>d.remove())}
-function dotOn(){dotOff();const j=$('journal');const ps=j.querySelectorAll('p:not(.ess):not(.slip):not(.ghostp)');const p=ps[ps.length-1];if(p){const d=document.createElement('span');d.className='pdot';d.setAttribute('aria-hidden','true');(p.querySelector('.hw')||p).appendChild(d)}}
+function dotOn(){dotOff();const j=$('journal');const ps=j.querySelectorAll('p:not(.ess):not(.slip):not(.ghostp):not(.sign)');const p=ps[ps.length-1];if(p){const d=document.createElement('span');d.className='pdot';d.setAttribute('aria-hidden','true');(p.querySelector('.hw')||p).appendChild(d)}}
 /* write lines into the journal. o.kind: 'act' (ink) | 'notice' (pencil) | 'head'; o.join forces a new paragraph off */
 function write(lines,o={}){
   lines=arr(lines).filter(x=>x!=null&&x!==''&&x!==false);if(!lines.length&&!o.head)return null;
@@ -391,7 +431,7 @@ function write(lines,o={}){
   while(j.children.length>40)j.firstChild.remove();
   const day=S.day;
   if(o.head)S.log.push({d:day,h:o.head});
-  lines.forEach(x=>{const p=plainOf(x);if(p){S.log.push({d:day,t:p,k:o.kind=='notice'?'n':''});WRITTEN.push(typeof x=='string'?x:(x.say||x.l||x.e||x.slip||x.h||x.v))}});
+  lines.forEach(x=>{const p=plainOf(x);if(p){S.log.push(x&&x.sign?{d:day,t:p,k:'s',sg:x.sign}:{d:day,t:p,k:o.kind=='notice'?'n':''});WRITTEN.push(typeof x=='string'?x:(x.say||x.l||x.e||x.slip||x.h||x.v))}});
   if(S.log.length>500)S.log.splice(0,S.log.length-500);
   S.lastW={place:S.place,t};
   scrollJ();
@@ -477,8 +517,8 @@ function exitMark(t){return '';const g=goOf(t);if(!g)return '';const [x,y,rx,ry]
   const ty=dir=='d'?ay-22:ay-18,anc=dir=='l'?'start':dir=='r'?'end':'middle',tx=dir=='l'?ax-6:dir=='r'?ax+6:ax;
   return `<g class="exm" aria-hidden="true"><path d="${ar}" transform="translate(${f(ax)} ${f(ay)})"/><text x="${f(Math.max(24,Math.min(1576,tx)))}" y="${f(ty)}" text-anchor="${anc}">${esc(name)}</text></g>`}
 function drawsOf(list){return list.map(t=>t.draw?(call(t.draw,S,t)||''):'').join('')}
-function paint(){
-  if(!S)return;const n=viewNode();const pan=panEl();
+function paint(o){
+  if(!S)return;const slow=!!(o&&o.slow);const n=viewNode();const pan=panEl();
   const pa=lastArt;lastArt=n.art;
   const list=S.mwv||PM.on?[]:thingsIn(S.place);
   const first=!S.mwv&&!PM.on&&list.length&&!S.seenPlace.includes(S.place);if(first)S.seenPlace.push(S.place);
@@ -521,8 +561,8 @@ function paint(){
   const cam=old.querySelector('.cam');
   if(same){const os=[...cam.children];cam.insertAdjacentHTML('afterbegin',svg);
     os.forEach(x=>{x.classList.add('out');x.setAttribute('aria-hidden','true');x.style.pointerEvents='none';
-      try{x.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>x.remove()}catch(e){x.remove()}
-      setTimeout(()=>x.remove(),1100)});after();return}
+      try{x.animate([{opacity:1},{opacity:0}],{duration:slow?3200:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>x.remove()}catch(e){x.remove()}
+      setTimeout(()=>x.remove(),slow?3700:1100)});after();return}
   const kt=getComputedStyle(old).transform,ct=getComputedStyle(cam).transform;
   /* the outgoing picture stops moving inside (its twinkles and flames), so the cross fade does not stutter */
   try{old.getAnimations({subtree:true}).forEach(a=>{try{a.pause()}catch(_){}})}catch(e){}
@@ -573,7 +613,8 @@ function openFan(t,sx,sy){
   const p=$('petals'),W0=$('scene').clientWidth,H0=$('scene').clientHeight;
   /* the thing's name, printed, and under it the words you can act with, in rows near the finger */
   const ti=document.createElement('div');ti.className='ptitle';ti.textContent=plainOf(t.label||'');if(t.label)p.appendChild(ti);
-  const bs=vs.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='petal'+(gripOf(v)=='ghost'?' ghost':'')+(S.vr[t.id+':'+v]&&!['go','use','give'].includes(v)?' tried':'')+(v=='give'?' give':'')+(v=='use'?' use':'')+(v=='go'?' go':'');b.textContent=verbName(t,v);b.dataset.v=v;
+  const bs=vs.map((v,i)=>{const b=document.createElement('button');b.type='button';b.className='petal'+(gripOf(v)=='ghost'?' ghost':'')+(S.vr[t.id+':'+v]&&!['go','use','give'].includes(v)?' tried':'')+(v=='give'?' give':'')+(v=='use'?' use':'')+(v=='go'?' go':'')+(v=='read'?' read':'');b.textContent=verbName(t,v);b.dataset.v=v;
+    if(v=='read'){const d=SIGNS[call(t.sign,S,t)]||{};b.insertAdjacentHTML('afterbegin',glyphSvg(d.glyph,'pg'))}
     b.style.animationDelay=(i*40)+'ms';b.style.left='-999px';b.style.top='-999px';
     b.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);verb(t.id,v)};p.appendChild(b);return b});
   const gap=8,maxW=W0-20,rows=[[]];let rw=0;
@@ -608,7 +649,14 @@ function verb(id,v){const t=THINGS[id];if(!t)return;teach('petal');
     S.acts++;closeFan();save();if(g=='@rise'){rise();return}go(g);return}
   if(v=='give'){const it=held().concat(carried()).find(i=>(t.accepts||[]).includes(i));if(it){useItem(it,id);return}}
   if(v=='lean'){lean(t);return}
+  if(v=='read'){readThing(t);return}
   doAct((t.verbs||{})[v],{thing:t,verb:v},v)}
+/* reading a sign: the thing's read rule (or the sign's own words), then the glyph in the margin */
+function readThing(t){const g=signOf(t);teach('read');
+  if(!g){doAct((t.verbs||{}).read||{say:lookOf(t)},{thing:t,verb:'read'},'read');return}
+  const d=SIGNS[g]||{};const own=pick(t.read!=null?t.read:d.read,{thing:t,verb:'read'});
+  const r={hint:true,...(own||{say:d.say||lookOf(t)}),sign:[g].concat(arr(own&&own.sign)),if:null};S.ways.watch=(S.ways.watch||0)+1;
+  doAct(r,{thing:t,verb:'read'},'read')}
 function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);S.nUse=(S.nUse||0)+1;teach('use');
   const u=t.use||{};doAct(u[item]!=null?u[item]:u['*'],{thing:t,item,verb:'use'},'use')}
 function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
@@ -652,7 +700,7 @@ function tapAt(cx,cy){
 }
 function holdDone(h,cx,cy){
   if(S.mwv){if(S.mwv.depth<3)deeper();else rise();return}
-  if(h&&h.t){lean(h.t);return}
+  if(h&&h.t){if(signOf(h.t)){readThing(h.t);return}lean(h.t);return}
   if(P().world&&!h){rise();return}
   sitDown();
 }
@@ -799,7 +847,7 @@ function arrive(v){const n={art:placeArt(),k:S.place,place:true};
   try{if(v.onArrive)v.onArrive(S,n)}catch(e){}
   save()}
 function openTalk(){const v=S.vis&&HS.VISM[S.vis.id];if(v&&v.talk){teach('vis');openPage(v.talk)}}
-function moment(){if(S.vis)return false;if(smallLife())return 'small';const v=pickVisitor();if(v){arrive(v);return v.id}return false}
+function moment(){if(S.vis)return false;const v0=pickVisitor();if(v0&&call(v0.eager,S)){arrive(v0);return v0.id}if(smallLife())return 'small';const v=pickVisitor();if(v){arrive(v);return v.id}return false}
 function stillTick(dt=1){
   if(!S||!BL.ready||document.hidden)return;
   if(TY.job){STL.idle=0;return}
@@ -863,7 +911,8 @@ function openPage(id){
   ch.className='choices wait';
   ch.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(TY.job){typeFinish(true);TY.skipAt=performance.now();return}if(performance.now()-TY.skipAt<300)return;try{HS.gesture()}catch(_){}choose(+b.dataset.i)};
   paint();sound(true);
-  typeOut(tx,sk=>{ch.classList.remove('wait');if(!sk)ch.classList.add('cin')});
+  $('pm').scrollTop=0;
+  typeOut(tx,sk=>{ch.classList.remove('wait');if(!sk)ch.classList.add('cin');const pm=$('pm');pm.scrollTo({top:pm.scrollHeight,behavior:still()||sk?'auto':'smooth'})});
   if(BL.instant||still())ch.classList.remove('wait');
   save()}
 function choose(i){const x=PM.c[i];if(!x)return;const [label,target,fx]=x;
@@ -877,7 +926,7 @@ function closePage(moving){PM.on=false;PM.id=null;PM.n=null;SPK='';$('pm').class
   if(S.vis&&(S.vis.ph=='leave'||S.vis.talked)){vteach(S.vis.id);const keep=S.vis;S.vis.ph='leave';setTimeout(()=>{if(S.vis===keep){S.vis=null;save()}},4200)}
   S.jr=null;
   if(!moving){paint();sound(true)}if(S.pendEnter)setTimeout(firstEnter,500);save()}
-BL.page=openPage;BL.closePage=()=>closePage();BL.doAct=(r,ctx)=>doAct(r,ctx||{},'use');BL.paint=()=>paint();BL.sound=()=>sound(false);BL.__places=PLACES;
+BL.page=openPage;BL.closePage=()=>closePage();BL.doAct=(r,ctx)=>doAct(r,ctx||{},'use');BL.paint=o=>paint(o);BL.sound=()=>sound(false);BL.__places=PLACES;
 
 /* ================= moving between places ================= */
 function tick(n=1){S.ticks+=n;S.visits=S.ticks<6?0:S.ticks<12?2:4;
@@ -977,12 +1026,15 @@ BL.putDown=putDown;BL.putUp=putUp;
 
 /* ================= the book: earlier pages, found pages, slips, and the back cover ================= */
 function openBook(sec){const b=$('book');let h=`<button type="button" class="close" data-x="1">Close</button>`;
-  if(sec=='places'){h+=`<h2>Places I know</h2><div class="places">`+S.seenPlace.filter(p=>PLACES[p]&&!PLACES[p].world&&p!=S.place).map(p=>`<button type="button" data-go="${esc(p)}">${esc(plainOf(PLACES[p].where||p))}</button>`).join('')+'</div>'}
+  const signsH=()=>{const L=S.signs.filter(g=>SIGNS[g]);return L.length?`<h2 id="bsigns">Signs I can read</h2><div class="bsigns">`+L.map(g=>`<p>${glyphSvg(SIGNS[g].glyph)}<span>${esc(plain(SIGNS[g].note||''))}</span></p>`).join('')+'</div>':''};
+  if(sec=='signs'){h+=signsH()}
+  else if(sec=='places'){h+=`<h2>Places I know</h2><div class="places">`+S.seenPlace.filter(p=>PLACES[p]&&!PLACES[p].world&&p!=S.place).map(p=>`<button type="button" data-go="${esc(p)}">${esc(plainOf(PLACES[p].where||p))}</button>`).join('')+'</div>'}
   else{const days={};S.log.forEach(x=>{(days[x.d]=days[x.d]||[]).push(x)});
     Object.keys(days).forEach(d=>{h+=`<h2>Day ${d}</h2>`+days[d].map(x=>`<p class="bl${x.h?' h':''}${x.k=='n'?' n':''}">${esc(x.h||x.t)}</p>`).join('')});
+    h+=signsH();
     if(S.ess.length)h+=`<h2>Slips copied in</h2>`+S.ess.map(e=>`<p class="slip" style="font:15px/1.5 Alegreya,serif;color:var(--dim)">${esc(e)}</p>`).join('');
     h+=`<h2>The back cover</h2><div class="row"><button type="button" data-k="snd">${HS.muted?'Sound off':'Sound on'}</button><button type="button" data-k="size">Text size</button><button type="button" data-k="rm">${document.documentElement.classList.contains('rm')?'Motion: reduced':'Motion: full'}</button>${navigator.vibrate?`<button type="button" data-k="touch">${touchOn()?'Touch: on':'Touch: off'}</button>`:''}<button type="button" data-k="restart">Start over</button></div>`}
-  b.innerHTML=h;b.classList.add('on');b.scrollTop=sec=='places'?0:b.scrollHeight;
+  b.innerHTML=h;b.classList.add('on');b.scrollTop=sec=='places'||sec=='signs'?0:b.scrollHeight;
   b.onclick=e=>{const x=e.target.closest('button');if(!x)return;
     if(x.dataset.x){b.classList.remove('on');return}
     if(x.dataset.go){b.classList.remove('on');go(x.dataset.go);return}
@@ -997,7 +1049,7 @@ const touchOn=()=>{try{return localStorage.getItem('homestead_blend_touch')!=='0
 
 /* ================= boot ================= */
 function restoreJournal(){const j=$('journal');j.innerHTML='';const L=S.log.filter(x=>x.d==S.day).slice(-14);
-  const ch=document.createElement('div');ch.className='chunk';ch.innerHTML=L.map(x=>x.h?hwp(x.h,'head'):hwp(x.t,x.k=='n'?'pencil':'')).join('');j.appendChild(ch);dotOn();scrollJ();traces()}
+  const ch=document.createElement('div');ch.className='chunk';ch.innerHTML=L.map(x=>x.h?hwp(x.h,'head'):x.k=='s'&&x.sg?signp(x.sg):hwp(x.t,x.k=='n'?'pencil':'')).join('');ch.querySelectorAll('.sign').forEach(p=>p.classList.add('on'));j.appendChild(ch);dotOn();scrollJ();traces();signsUI()}
 function boot(forceNew){
   if(forceNew||!load()){S=fresh();BL.S=S;const st=BL.START||{place:Object.keys(PLACES)[0]};$('journal').innerHTML='';
     S.place=st.place;S.been.push(st.place);layoutPan();paint();centerOn(call(P().view,S)||800);
@@ -1005,7 +1057,7 @@ function boot(forceNew){
   else{layoutPan();paint();centerOn(call(P().view,S)||800);restoreJournal();
     if(S.pendEnter&&BL.START&&BL.START.page)openPage(BL.START.page);
     else{const w=plainOf(P().where||'');setTimeout(()=>{if(PM.on)return;if(w)write([`{note:Where I was: ${lcf(w)}.}`],{kind:'notice'});CO.last=0;CO.shown='';coachTick()},BL.instant?0:3000)}}
-  dockUI();sitUI();
+  dockUI();sitUI();signsUI();
 }
 /* the first place's own enter lines, written once the opening page is closed */
 function firstEnter(){if(!S.pendEnter||S.pendEnter!=S.place){delete S.pendEnter;return}delete S.pendEnter;
@@ -1014,6 +1066,7 @@ function init(){
   try{const sz=localStorage.getItem('homestead_blend_size');if(sz)document.documentElement.style.setProperty('--jfs',sz+'px');if(localStorage.getItem('homestead_blend_rm'))document.documentElement.classList.add('rm')}catch(e){}
   bindScene();bindDock();
   $('grab').onclick=()=>openBook();
+  {const sb=$('signsb');if(sb)sb.onclick=e=>{e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);CO.flash=null;openBook('signs')}}
   let gy=null;$('sheet').addEventListener('pointerdown',e=>{if(e.target.closest('.grab'))gy=e.clientY});$('sheet').addEventListener('pointerup',e=>{if(gy!=null&&gy-e.clientY>40)openBook();gy=null});
   $('journal').addEventListener('pointerdown',()=>{if(TY.job){typeFinish(true);TY.skipAt=performance.now()}});
   $('pmtext').addEventListener('pointerdown',()=>{if(TY.job){typeFinish(true);TY.skipAt=performance.now()}});
@@ -1080,6 +1133,8 @@ function stepNow0(){
   /* a printed page: a region may ring a choice; otherwise, after a quiet spell, the first one glows */
   if(PM.on){for(const g of GUIDES){const st=call(g,S,{page:PM.id});if(st&&st.choice!=null)return st}return PM.c&&PM.c.length?{choice:0,soft:1}:null}
   const vs=visStep();if(vs)return vs;
+  /* a region step marked lead:1 comes before the night and the engine's lessons (A's first evening) */
+  for(const g of GUIDES){const st=call(g,S,{page:null});if(!st||!st.lead||st.choice!=null)continue;if(st.sit&&(STL.sitting||P().sit===false))return null;if(st.to&&!st.t){const e=pathTo(st.to);if(!e)continue;st.t=e;st.v='go'}return st}
   if(isNight()){const sl=sleepStep();if(sl)return sl}
   /* after the first fire, the two lessons that open the storybook's depth come before any region's tour: lean in, then sit */
   if(S.lit&&!taught('hold')){const t=thingsIn(S.place).find(t=>t.world&&PLACES[call(t.world,S)]);if(t)return{t:t.id,hold:1}}
@@ -1136,6 +1191,7 @@ function cue0(st){
     if(!taught('petal'))return{el:pb,text:`Words rise from what you touch. Tap ${vn}.`,teach:1,key:'p'+t.id+st.v};
     if(st.v=='take'&&!taught('take'))return{el:pb,text:`Tap ${vn}. It goes into your hands, below.`,teach:1,key:'p'+t.id+st.v};
     if(st.v=='go'&&!taught('walk'))return{el:pb,text:`Tap ${vn} to walk there.`,teach:1,key:'p'+t.id+st.v};
+    if(st.v=='read'&&!taught('read'))return{el:pb,text:`Tap ${vn}.`,teach:1,key:'p'+t.id+st.v};
     if(st.sleep&&!taught('sleep'))return{el:pb,text:`Tap ${vn}.`,teach:1,key:'p'+t.id+st.v};
     return{el:pb,text:null,teach:!!CO.teach,key:'p'+t.id+st.v}}}
   const nm=coachName(t.label);
@@ -1220,7 +1276,7 @@ function chipsSoon(){if(XL.raf)return;XL.raf=requestAnimationFrame(()=>{XL.raf=0
 const exitDir=t=>{const [x,y]=t.at;return t.rise?'u':x<300?'l':x>1300?'r':y>800?'d':'u'};
 function exitName(t){const g=goOf(t);if(!g)return '';if(t.rise)return plainOf(t.label||'Back up');return g=='@rise'?plainOf(t.label||'Back up'):plainOf((PLACES[g]||{}).where||t.label||'')}
 function zones(sr){const z=[];const add=el=>{if(!el)return;const b=el.getBoundingClientRect();if(b.width&&b.height)z.push({x:b.left-sr.left-4,y:b.top-sr.top-4,w:b.width+8,h:b.height+8})};
-  const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));return z}
+  const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));{const sb=$('signsb');if(sb&&sb.classList.contains('on'))add(sb)}return z}
 const hitR=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 /* find a free spot for a w x h box near (x,y): the nearest free height in its column, then the columns beside it;
    null when there is none */
@@ -1346,7 +1402,8 @@ window.__blend={
   verb(id,v){verb(id,v)},
   drag(item,id){if(item=='L'||item=='R')item=inSlot(item);useItem(item,id)},
   combine(a,b){toHand(a);toHand(b);combine(a,b)},setDown:(i,x,y)=>setDownHere(i,x,y),
-  hold(id){const t=THINGS[id];if(t)lean(t);else if(S.mwv)deeper()},deeper,rise,sitDown,sitStop,
+  hold(id){const t=THINGS[id];if(t){if(signOf(t))readThing(t);else lean(t)}else if(S.mwv)deeper()},deeper,rise,sitDown,sitStop,
+  read(id){const t=THINGS[id];if(!t)throw new Error('no thing '+id);readThing(t)},get signs(){return S.signs.slice()},SIGNS,
   wait(sec=1){for(let i=0;i<sec;i++){STL.idle=Math.max(STL.idle,4);stillTick(1)}},
   night:()=>BL.night(),ticks:n=>tick(n),beat:(info)=>{if(!RHY.on)return null;S.acts++;const r=call(RHY.o.beat,S,{dt:3,phase:.5,good:true,fast:false,n:++RHY.n,...info});if(r=='end')rhyStop('done');return r},
   rhythmStop:why=>rhyStop(why||'idle'),get rhythm(){return RHY.on},

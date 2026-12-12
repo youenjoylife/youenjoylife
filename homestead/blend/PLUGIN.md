@@ -62,7 +62,9 @@ guide:(s,o)=>o.page?{choice:0}:            // on a printed page: ring a choice
    say:'First-time words', hint:'Pencil hint after a quiet spell'}
 ```
 
-Also `hold:1` (with t: ring it and teach holding) and `prio:'low'` (only when the engine has nothing better). Inside a
+Also `hold:1` (with t: ring it and teach holding), `prio:'low'` (only when the engine has nothing better), `v:'read'`
+(ring a sign to read) and `lead:1` (this step comes before the night and the engine's own lessons; A uses it for the
+first evening: the sky, the prints, then sit). Inside a
 small world the engine asks the guides with `o.world` true and takes a step whose thing is in that world; otherwise it
 rings the way back up. When the step is a take and every hand and pack slot is full, the engine first rings the oldest
 carried thing and then the ground, to set it down (never `item`, nor anything in the step's `keep` list). D's guide
@@ -197,6 +199,49 @@ BL.R.has('a_key'), BL.R.flag('a_x'), BL.R.not('a_x'), BL.R.all(f,g), BL.R.any(f,
 
 Shared rules can be written once and placed in several things (A does this for the gate: `SILT`, `OPEN`, `KEY`).
 
+## Reading the land (signs)
+
+The core act. The land leaves signs (wind, smoke, tracks, moisture, rust and rain, warmth, birds, the colour of the
+sky); the player notices one, the journal sketches its glyph in the margin with a short pencil note, and the sign
+is kept. Signs are the clues to puzzles: an act that needs a sign does not punish a wrong read, it stops gently, says
+where to look in a margin note, and after a second try reads the sign for the player.
+
+```js
+BL.region({ id:'b',
+  signs:{                                   // described once per region (key carries the prefix)
+    b_smoke:{glyph:'smoke',                 // a glyph from BL.GLYPHS (or one of your own, below)
+      verb:'Watch the smoke',               // the Read word on the thing (at most 3 words, a verb first)
+      note:'smoke lies low: rain by night', // the pencil note beside the glyph (lower case, short, no dashes)
+      read:{say:["..."]}}},                 // optional default read rule for every thing carrying it
+  glyphs:{hoof:'<path d="..."/>'},          // optional new glyphs: pencil paths in a 40 x 40 box, stroke only
+  things:{'b_yard.chimney':{at:[...], sign:'b_smoke',         // or sign:s=>s.b_lit?'b_smoke':null
+    read:{say:["The smoke comes down off the roof and lies along the grass."]},  // the words before the glyph
+    verbs:{...}}},
+  hooks:{read:(s,id)=>{}}                   // runs when any sign is kept
+});
+```
+
+- While a thing's sign is unread it offers a `read` petal first (after the way on), named by the sign's `verb`;
+  holding the thing reads it too. The thing still has at most three petals: the read petal takes a slot.
+- Reading runs the thing's `read` rule (or the sign's, or its look), then writes `{sign:id}` (the glyph and note in
+  the margin). Once read, the petal goes and the thing is back to its usual words.
+- Any rule can hand over a sign with `sign:'b_smoke'` (A's second wrong strike reads the wind for the player).
+  A sign line can also be written by hand with `{sign:'b_smoke'}` in a `say` array.
+- Ask in rules with `if:BL.R.read('b_smoke')` / `BL.R.unread('b_smoke')`; in code `BL.read(id)`, `BL.signs()`.
+- Glyphs available: `draft wind lichen rust rain tracks dusk smoke dew warmth birds moon eye`.
+- The ribbon on the journal shows the glyphs kept; tapping it opens the book at "Signs I can read".
+- The guide rings a sign like any step: `{t:'b_yard.chimney',v:'read',say:'Where is the smoke going?'}`. By the end
+  of A it prefers to ring the sign over the answer. Do the same: ring the thing to read, let the read reveal the act.
+
+Pattern for a puzzle (A's match in the wind):
+
+```js
+use:{a_matches:[
+  {if:s=>!BL.read('a_wind')&&!s.a_windStop, set:'a_windStop', say:["...the flame dies...", "{note:which way is the wind?}"]},
+  {if:s=>!BL.read('a_wind'), sign:'a_wind', say:["...", ...], act:'matches'},   // second try: read for them, then succeed
+  {act:'matches', say:[...]}]}
+```
+
 ## Items and combos
 
 ```js
@@ -275,8 +320,11 @@ mini:{fire:s=>!!s.lit, smoke:s=>!!s.lit}
 ## Visitors
 
 The story's `HS.visitor({...})` shape (story PLUGIN.md, "Visitors"), with `where` as blend place ids or arts. The white
-crow from `story/visitors.js` comes to `a_fire` once it is lit, unchanged. Add `teach:{flag,after}` to set a flag when
-a talk node is finished (A: `a_crowTaught` shortens the drill rest from 18 s to 8 s).
+crow from `story/visitors.js` comes to `a_fire` once it is lit and, on the first evening, once the sky has been read. Add `teach:{flag,after}` to set a flag when
+a talk node is finished (A: `a_crowTaught` shortens the drill rest from 18 s to 8 s). `eager:s=>bool` lets a visitor
+come at the first still moment instead of after small life (A: the crow, the first time the player sits by the lit
+fire after reading the sky). `talk` may name a region page instead of a story node (A's `a_crow0`, verbatim story text).
+`BL.paint({slow:1})` crossfades a place's picture slowly (A's nightfall after reading the sky).
 
 ## Test API
 
@@ -284,6 +332,7 @@ a talk node is finished (A: `a_crowTaught` shortens the drill rest from 18 s to 
 await __blend.ready
 __blend.reset(); __blend.go('a_fire'); __blend.tap('a_fire.basket'); __blend.verb('a_fire.basket','take');
 __blend.combine('a_fluff','a_grass'); __blend.drag('a_tinder','a_fire.ring'); __blend.hold('a_fire.flame');
+__blend.read('a_fire.grass'); __blend.signs;   // read a thing's sign; the signs kept
 __blend.wait(20); __blend.sitDown(); __blend.night(); __blend.ticks(3); __blend.beat({good:true});
 __blend.petals(id); __blend.things(); __blend.hands(); __blend.lines(); __blend.lastLine();
 __blend.page; __blend.choose(0); __blend.pageText(); __blend.acts; __blend.pages; __blend.allText();

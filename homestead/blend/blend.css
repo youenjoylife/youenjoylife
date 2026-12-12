@@ -278,3 +278,4 @@ body{touch-action:manipulation;-webkit-user-select:none;user-select:none;backgro
 .petal.read .pg{width:22px;height:22px;flex:none;opacity:.85}
 .book .bsigns p{display:flex;align-items:center;gap:12px;margin:0 0 10px;color:var(--pencil);font:italic 17px/1.35 Alegreya,Georgia,serif}
 .book .bsigns .gly{width:40px;height:40px;flex:none;color:#d8cfe6}
+body:has(.book.on) .coach{z-index:31}

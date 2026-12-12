@@ -31,9 +31,9 @@ const SEED=+(process.argv[2]||1),N=+(process.argv[3]||1500);
   window.PG=()=>{let n=0;while(B.page&&n<12){B.choose(0);B.finish();n++}return n};});
  let r=await E(()=>{const B=__blend;B.wait(25);V('a_dark.door','open');return B.S.place});ok('dark to road by waiting',r=='a_road',r);
  r=await E(()=>{const B=__blend;V('a_road.stone','take');D('a_stone','a_road.cairn');D('a_stone','a_road.cairn');D('a_stone','a_road.cairn');return {f:B.S.a_cairnFixed,m:B.S.marks}});ok('cairn',r.f&&r.m.includes(0),r);
- r=await E(()=>{const B=__blend;G('a_gate');const a0=B.acts;V('a_gate.bucket','take');D('a_bucket','a_gate.post');V('a_gate.lock','take');V('a_gate.lock','take');D('a_key','a_gate.lock');const o={acts:B.acts-a0,open:B.S.a_gateOpen};PG();return o});ok('gate',r.open,r);
+ r=await E(()=>{const B=__blend;G('a_gate');const a0=B.acts;V('a_gate.bucket','read');V('a_gate.bucket','take');D('a_key','a_gate.lock');V('a_gate.lock','read');V('a_gate.lock','take');D('a_key','a_gate.lock');const o={acts:B.acts-a0,open:B.S.a_gateOpen};PG();return o});ok('gate',r.open,r);
  await pg.waitForTimeout(3200);
- r=await E(async()=>{const B=__blend;G('a_fire');V('a_fire.basket','take');V('a_fire.basket','take');B.combine('a_fluff','a_grass');D('a_tinder','a_fire.ring');await new Promise(r=>setTimeout(r,3200));V('a_fire.twigs','take');D('a_twigs','a_fire.ring');await new Promise(r=>setTimeout(r,3200));V('a_fire.wood','take');D('a_wood','a_fire.ring');V('a_fire.matches','take');D('a_matches','a_fire.ring');return {lit:B.S.lit,last:B.lines().slice(-2)}});
+ r=await E(async()=>{const B=__blend;G('a_fire');V('a_fire.basket','take');D('a_tinder','a_fire.ring');await new Promise(r=>setTimeout(r,3200));V('a_fire.twigs','take');D('a_twigs','a_fire.ring');await new Promise(r=>setTimeout(r,3200));V('a_fire.wood','take');D('a_wood','a_fire.ring');V('a_fire.matches','take');D('a_matches','a_fire.ring');const wind=B.lines().slice(-1)[0];D('a_matches','a_fire.ring');return {lit:B.S.lit,wind,signs:B.signs,last:B.lines().slice(-2)}});
  ok('fire lit by ladder',r.lit,r);
  r=await E(()=>{const B=__blend;B.wait(40);const v=B.S.vis&&B.S.vis.id;PG();return {v}});console.log('fire stillness visitor',JSON.stringify(r));
  /* marks */
@@ -68,7 +68,7 @@ const SEED=+(process.argv[2]||1),N=+(process.argv[3]||1500);
 
  /* random exploration with soft-lock checks */
  r=await E(({SEED,N})=>{const B=__blend;let x=SEED*9301+49297;const rnd=n=>{x=(x*9301+49297)%233280;return Math.floor(x/233280*n)};
-  B.reset();if(B.page)B.choose(0);B.finish();B.wait(25);V('a_dark.door','open');if(SEED%2){V('a_road.stone','take');G('a_gate');V('a_gate.bucket','take');D('a_bucket','a_gate.post');V('a_gate.lock','take');V('a_gate.lock','take');D('a_key','a_gate.lock');PG();}
+  B.reset();if(B.page)B.choose(0);B.finish();B.wait(25);V('a_dark.door','open');if(SEED%2){V('a_road.stone','take');G('a_gate');V('a_gate.bucket','read');V('a_gate.bucket','take');D('a_key','a_gate.lock');V('a_gate.lock','read');V('a_gate.lock','take');D('a_key','a_gate.lock');PG();}
   const locks=[],hist=[];let stuck=0;const places=new Set();
   for(let i=0;i<N;i++){
    if(B.putDownOn)B.putUp();

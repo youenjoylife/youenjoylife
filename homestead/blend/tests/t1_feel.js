@@ -36,7 +36,7 @@ const OUT=process.env.OUT||'/tmp/claude-0/-home-user-youenjoylife/4b8a503a-89c3-
  await E(()=>{const B=__blend;for(const k of Object.keys(B.S.items))if(!Array.isArray(B.S.items[k].at))delete B.S.items[k];BL.paint()});
 
  /* 3. hold lesson escalates */
- const hold=await E(()=>{const B=__blend;B.instant=true;delete B.S.taught.hold;B.S.holdMiss=0;B.go('a_yard');B.go('a_fire');B.finish();
+ const hold=await E(()=>{const B=__blend;B.instant=true;delete B.S.taught.hold;B.S.holdMiss=0;/* the first evening already read (A leads it before the engine's lessons) */for(const g of ['a_dusk','a_tracks'])if(!B.S.signs.includes(g))B.S.signs.push(g);B.S.met=Object.assign(B.S.met||{},{vis_crow:1});B.go('a_yard');B.go('a_fire');B.finish();
   const t=Object.values(B.THINGS).find(t=>t.place=='a_fire'&&t.world&&B.PLACES[typeof t.world=='function'?t.world(B.S):t.world]);if(!t)return{none:1};
   const cue0=BL.cue();B.tap(t.id);B.tap(t.id);B.finish();return{id:t.id,cue0,cue2:BL.cue()}});
  ok('hold: two plain taps turn the words into a press',hold.cue2&&/keep your finger down/.test(hold.cue2.text),hold);

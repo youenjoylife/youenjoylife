@@ -871,7 +871,8 @@ function sitDown(){if(!S||PM.on)return false;S.nSat=(S.nSat||0)+1;if(P().sit===f
   sitUI();save();return true}
 function sitStop(){if(!STL.sitting)return;STL.sitting=false;STL.next=Math.max(STL.next,ST_FIRST);sitUI()}
 ['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{STL.idle=0},{passive:true,capture:true}));
-setInterval(()=>{try{stillTick(1)}catch(e){console.warn('stillness',e)}},1000);
+/* stillness follows the time that passed (a throttled or skipped timer still counts the seconds), at most 30 s a tick */
+let stlLast=Date.now();setInterval(()=>{const t=Date.now(),dt=Math.max(1,Math.min(30,Math.round((t-stlLast)/1000)));stlLast=t;try{stillTick(dt)}catch(e){console.warn('stillness',e)}},1000);
 /* ---------- journeys and parting (ported) ---------- */
 const journeyFx=j=>s=>{
   const base=s.vis&&s.vis.id==j.guide?s.vis:{id:j.guide,place:S.place,art:placeArt()};
@@ -1036,7 +1037,7 @@ function openBook(sec){const b=$('book');let h=`<button type="button" class="clo
     h+=`<h2>The back cover</h2><div class="row"><button type="button" data-k="snd">${HS.muted?'Sound off':'Sound on'}</button><button type="button" data-k="size">Text size</button><button type="button" data-k="rm">${document.documentElement.classList.contains('rm')?'Motion: reduced':'Motion: full'}</button>${navigator.vibrate?`<button type="button" data-k="touch">${touchOn()?'Touch: on':'Touch: off'}</button>`:''}<button type="button" data-k="restart">Start over</button></div>`}
   b.innerHTML=h;b.classList.add('on');b.scrollTop=sec=='places'||sec=='signs'?0:b.scrollHeight;
   b.onclick=e=>{const x=e.target.closest('button');if(!x)return;
-    if(x.dataset.x){b.classList.remove('on');return}
+    if(x.dataset.x){b.classList.remove('on');teach('book');CO.shown='';coachTick();return}
     if(x.dataset.go){b.classList.remove('on');go(x.dataset.go);return}
     const k=x.dataset.k;
     if(k=='snd'){try{HS.toggle()}catch(e){}x.textContent=HS.muted?'Sound off':'Sound on';if(!HS.muted)sound(true)}
@@ -1160,7 +1161,9 @@ function coachName(x){let s=plainOf(x||'it');const w=s.split(' ')[0];
   return s.replace(/\bmy\b/g,'your').replace(/\bMy\b/g,'Your').replace(/\bme\b/g,'you').replace(/\bI\b/g,'you')}
 /* what to show for a step: target, words, and whether it is a first-time lesson (shown at once) or a hint (after idle) */
 function cue(){
-  if(!S||!BL.ready||PD.on||DRAG.on||$('book').classList.contains('on')||$('helpc').classList.contains('on'))return null;
+  if(!S||!BL.ready||PD.on||DRAG.on||$('helpc').classList.contains('on'))return null;
+  /* the book open: after a look, the way back is Close */
+  if($('book').classList.contains('on')){const c=$('book').querySelector('.close');return c?{el:c,text:taught('book')?null:'Close the book to go on.',teach:!taught('book'),key:'bk',flow:'book'}:null}
   if(CO.flash&&now()<CO.flash.until)return{el:CO.flash.el,text:CO.flash.text,teach:1,key:'fl'+CO.flash.text,flow:'flash',scene:!CO.flash.el};
   if(RHY.on){const [x,y]=RHY.o.at||[800,700];return{t:{at:[x,y,95,95]},text:taught('rhythm')?null:'Tap with the glow. Slowly.',teach:1,key:'rhy',flow:'rhy'}}
   const st=stepNow();if(!st)return null;const k=cue0(st);
@@ -1401,7 +1404,7 @@ window.__blend={
   tap(id){const t=THINGS[id];if(!t)throw new Error('no thing '+id);notice(t,PAN.W0/2,200)},
   verb(id,v){verb(id,v)},
   drag(item,id){if(item=='L'||item=='R')item=inSlot(item);useItem(item,id)},
-  combine(a,b){toHand(a);toHand(b);combine(a,b)},setDown:(i,x,y)=>setDownHere(i,x,y),
+  combine(a,b){if(!has(a)||!has(b))return false;toHand(a);toHand(b);combine(a,b)},setDown:(i,x,y)=>setDownHere(i,x,y),
   hold(id){const t=THINGS[id];if(t){if(signOf(t))readThing(t);else lean(t)}else if(S.mwv)deeper()},deeper,rise,sitDown,sitStop,
   read(id){const t=THINGS[id];if(!t)throw new Error('no thing '+id);readThing(t)},get signs(){return S.signs.slice()},SIGNS,
   wait(sec=1){for(let i=0;i<sec;i++){STL.idle=Math.max(STL.idle,4);stillTick(1)}},

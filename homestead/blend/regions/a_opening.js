@@ -800,10 +800,12 @@ BL.region({
    read:{say:["Rust has eaten a line round it a hand below the rim, the same line inside and out. It stood the right way up for years, full of rain, and the water sat at that line.","Then somebody hung it upside down, with whatever the rain had left in it."],sfx:['tin_1',{v:.05,rate:.7}]},
    vname:{take:s=>s.a_silt?'Take it':rd('a_rust')?'Knock it out':'Lift it'},
    verbs:{take:[{if:s=>!!s.a_silt,set:'a_bucketTaken',give:'a_bucket',say:"I take the bucket down. A bucket is always worth carrying.",sfx:['tin_1',{v:.1}]},
-     {if:s=>rd('a_rust')||(s.a_lifted||0)>=2,set:'a_silt',give:'a_key',sign:'a_rust',sfx:['tin_1',{v:.16}],big:true,
+     {if:s=>rd('a_rust')||rd('a_rain')||(s.a_lifted||0)>=2,set:'a_silt',give:'a_key',sign:'a_rust',sfx:['tin_1',{v:.16}],big:true,
       say:["I lift it off the nail and knock it hard on the post.","A cake of old silt drops out and breaks on the ground. In it, something hard: a key.","I hang the bucket back on its nail, the right way up, to catch the rain."]},
      {inc:'a_lifted',sfx:['tin_1',{v:.1}],say:s=>s.a_lifted>1?"Heavy again. Something is packed in the bottom. {note:what did it hold, standing up?}":"I lift it off the nail. Heavy, for an empty bucket. I hang it back. {note:what did it hold?}"}],
-     listen:{say:"I knock on it with a knuckle. A dull sound, not a hollow one."}}},
+     listen:[{if:s=>!s.a_silt&&(rd('a_rust')||rd('a_rain')||(s.a_lifted||0)>=1),set:'a_silt',give:'a_key',sign:'a_rust',sfx:['tin_1',{v:.16}],big:true,
+       say:["A dull sound again: something is packed in there. I lift it off the nail and knock it hard on the post.","A cake of old silt drops out and breaks on the ground. In it, something hard: a key.","I hang the bucket back on its nail, the right way up, to catch the rain."]},
+      {inc:'a_lifted',say:s=>s.a_silt?"A clean ring now. Empty, waiting for rain.":"I knock on it with a knuckle. A dull sound, not a hollow one.",sfx:['tin_1',{v:.06,rate:.6}]}]}},
   'a_gate.post':{at:[1283,800,40,60],label:'The far gatepost',draw:s=>s.a_silt?D.silt:'',mat:'wood',
    look:s=>s.a_silt?"Old silt on the ground at the foot of the post, broken like a cake.":"The far gatepost. Solid, grey, split along its grain.",
    use:{a_bucket:SILT,'*':{say:"I knock it on the post. The post doesn't care."}}},
@@ -816,7 +818,9 @@ BL.region({
    vname:{take:s=>s.a_lockClear?'Take':rd('a_rain')?'Knock it clear':'Tug it'},
    look:s=>s.a_lockClear?"The keyhole is clear. I can see a little light through it.":"A heavy padlock on the chain. Old, and shut.",
    read:{set:'a_lockDown',say:["I lift the padlock and look at it properly.",RAIN],sfx:['chain_1',{v:.06}]},
-   verbs:{take:[KNOCK,...WITHKEY,{if:s=>!s.a_lockClear,say:"I tug the padlock. It holds. {note:look at it first}",sfx:['chain_1',{v:.08}]},{say:"It hangs clean and heavy on the chain."}],
+   verbs:{take:[KNOCK,...WITHKEY,{if:s=>!s.a_lockClear&&!rd('a_rain')&&!s.a_tugged,set:'a_tugged',say:"I tug the padlock. It holds. {note:look at it first}",sfx:['chain_1',{v:.08}]},
+     {if:s=>!s.a_lockClear&&!rd('a_rain'),set:'a_lockDown',sign:'a_rain',say:["It holds again. I lift it to see why.",RAIN],sfx:['chain_1',{v:.06}]},
+     {if:s=>!s.a_lockClear,say:"I tug the padlock. It holds.",sfx:['chain_1',{v:.08}]},{say:"It hangs clean and heavy on the chain."}],
     open:OPEN},
    use:{a_key:KEY,a_bucket:[{if:s=>rd('a_rain')&&!s.a_lockClear,...KNOCK},...SILT]},accepts:['a_key']},
   'a_gate.chain':{at:[1266,700,30,40],label:'The loose chain',when:s=>!!s.a_gateOpen,draw:D.chain,look:"The chain hangs loose from the post. I leave the key in the lock."},
@@ -1208,5 +1212,5 @@ if(HS.VISM.vis_crow){const v=HS.VISM.vis_crow;v.teach={flag:'a_crowTaught',after
  v.eager=s=>!(s.met||{})[v.id]&&STL_SIT();
  const part0=v.parting;v.parting=s=>{const L=[].concat(typeof part0=='function'?part0(s):part0||[]);
   if(BL.read('a_tracks')&&!s.a_crowPrints){s.a_crowPrints=1;L.push("In the dust by the stone where she stood, her prints: three toes forward, one back. The ones I read at dusk.")}return L}}
-const STL_SIT=()=>!!HS.sitting;
+const STL_SIT=()=>!!(window.__blend&&window.__blend.sitting);
 })();

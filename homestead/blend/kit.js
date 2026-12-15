@@ -1317,7 +1317,7 @@ const glyphAt=(g,x,y,s=1,col=INK.grey)=>`<g transform="translate(${f(x-20*s)} ${
 function whiteBird(x,y,s=1,o={}){const c=o.col||INK.white,rim=o.rim||'#8e8a96',r=rng(7);
   const body='M20 2Q12 -9 -2 -8Q-6 -16 -14 -14Q-20 -13 -22 -9L-31 -7L-22 -4Q-20 2 -10 5Q4 9 20 2ZM18 1L34 3L30 -3Z';
   let h='';for(let i=0;i<7;i++){const yy=-10+i*2.4;h+=`<path d="M${f(-16+r()*4)} ${f(yy)}L${f(14-r()*6)} ${f(yy+1+r()*2)}" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`}
-  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"><path d="${body}" fill="${c}" opacity=".92"/>${h}`
+  return `<g class="mwbird" transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"><path d="${body}" fill="${c}" opacity=".92"/>${h}`
    +`<path d="${body}" fill="none" stroke="${rim}" stroke-width="1.4" stroke-opacity=".5" stroke-linejoin="round"/><path d="M-2 -4Q8 -7 16 -1" stroke="${rim}" stroke-width="1.1" fill="none" opacity=".4"/>`
    +`<circle cx="-15" cy="-10" r="1.4" fill="#3a3640"/><path d="M-4 5l-2 7M3 5l1 7" stroke="${rim}" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></g>`}
 /* stick people the way a small child draws them: a round head, a body, arms where they are needed */

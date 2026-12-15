@@ -26,6 +26,7 @@ const ask=id=>{try{if(BL.ask&&!(BL.asked&&BL.asked(id)))BL.ask(id)}catch(e){}};
 const answer=id=>{try{if(BL.answer&&!(BL.answered&&BL.answered(id)))BL.answer(id)}catch(e){}};
 const asked=id=>{try{return !!(BL.asked&&BL.asked(id))}catch(e){return false}};
 const chapDays=s=>s.day-(s.d_chapDay||s.day)+1;
+const featherV=()=>(BL.grip?BL.grip('take'):'held')=='gone'?'stay':'take';
 
 /* ================= glyphs (only the ones the engine does not have yet) ================= */
 const MG=A.mGlyphs||{};
@@ -81,7 +82,7 @@ const QS={
  m_q_fire:{q:'Who laid this fire out for me?',at:'a_fire',glyph:'hand',order:2,
   step:s=>ringIfHere(s,'a_fire.ring',{hint:'Who laid this fire out for me?'})},
  m_q_crow:{q:'What does the white crow know?',at:crowAt,glyph:'eye',order:3,
-  step:s=>ringIfHere(s,'c_house.m_door',{v:'take',hint:'What does the white crow know?'})||ringIfHere(s,'a_gate.m_feather',{v:'take',hint:'What does the white crow know?'})
+  step:s=>ringIfHere(s,'c_house.m_door',{v:'open',hint:'What does the white crow know?'})||ringIfHere(s,'a_gate.m_feather',{v:featherV(),hint:'What does the white crow know?'})
    ||ringIfHere(s,'a_gate.m_crow',{v:'stay',hint:'What does the white crow know?'})||(s.place=='a_fire'&&s.lit?{sit:1,soft:1,hint:'What does the white crow know?'}:null)},
  m_q_light:{q:'What is the light on the hill?',at:'c_house',glyph:'moon',order:4,
   step:s=>ringIfHere(s,'c_house.window',{hint:'What is the light on the hill?'})},
@@ -99,9 +100,11 @@ function cardArt(s,n){const k=drN(s.m_view)||1,cx=viewX(s);
   /* the boards of the step under it, a little lamp light from one side */
   for(let i=0;i<7;i++)o+=`<path d="M0 ${80+i*124}H1600" stroke="#1a141c" stroke-width="3" opacity=".55"/><path d="M0 ${84+i*124}H1600" stroke="#7a6658" stroke-width="1" opacity=".18"/>`;
   o+=`<ellipse cx="${cx-260}" cy="200" rx="520" ry="300" fill="#e8b878" opacity=".07"/>`;
+  /* a short phone (an iPhone with its browser bars) shows less of the picture above the page: a smaller card, higher up */
+  const short=typeof innerHeight=='number'&&innerHeight<760;
   if(s.m_zoom){const sc=2.6,bx=546,by=46;/* the corner, close: the bird near the middle of what a phone shows */
-    o+=A.drawing(k,cx-(bx-300)*sc,300-(by-210)*sc,600*sc,{rot:0})}
-  else o+=A.drawing(k,cx,326,660);
+    o+=A.drawing(k,cx-(bx-300)*sc,(short?210:300)-(by-210)*sc,600*sc,{rot:0})}
+  else o+=short?A.drawing(k,cx-10,278,480):A.drawing(k,cx,326,660);
   return o}
 
 /* ================= the region ================= */
@@ -125,22 +128,25 @@ BL.region({id:'m',
 
  things:{
   /* the paper under the house door: one a season, the night after the thing it shows */
-  'c_house.m_door':{at:[1010,700,70,40],label:'Paper under the door',when:drWaiting,ringed:s=>true,mat:'fibre',snd:['paper_1',{v:.1}],
+  'c_house.m_door':{at:[1010,700,84,60],label:'Paper under the door',when:drWaiting,ringed:s=>true,mat:'fibre',snd:['paper_1',{v:.1}],
    draw:s=>`<g transform="translate(1010 702) rotate(-7)"><path d="M-40 -14L36 -18L42 12L-36 16Z" fill="#e6dcc4"/><path d="M2 -16L4 14" stroke="#b8ab92" stroke-width="2"/><path d="M-40 -14L36 -18" stroke="#fff8e8" stroke-width="1.5" opacity=".5"/>${A.whiteBird(26,-6,.32)}</g>`,
    look:s=>{const k=drN(s.m_drWait);return k<=1?["Something pale at the foot of the door: paper, folded small, pushed half under it.","It wasn't here at dusk."]
      :["Paper again, at the foot of the door, folded small."]},
-   vname:{take:()=>'Unfold it'},
-   verbs:{take:{say:"I pick it up and unfold it on my knee.",page:'m_drpage',hint:true}}},
+   vname:{open:()=>'Unfold it'},
+   /* open, not take: take fades from the fan by chapter four, and the drawings keep coming after that */
+   verbs:{open:{say:"I pick it up and unfold it on my knee.",page:'m_drpage',hint:true}}},
 
   /* the dawn after a loaf is left on the post: the loaf gone, a white feather set where it was */
-  'a_gate.m_feather':{at:[326,690,44,44],label:'A white feather on the post',mat:'feather',
+  'a_gate.m_feather':{at:[326,690,60,60],label:'A white feather on the post',mat:'feather',
    when:s=>!!s.m_featherDay&&s.day>=s.m_featherDay&&!s.m_featherTaken,ringed:s=>true,
    draw:s=>A.feather(326,716,.62,-12)+`<g fill="#3a3430" opacity=".55">${[[300,812],[336,826],[372,816]].map(([x,y])=>`<path d="M${x} ${y}l-9 -10M${x} ${y}l0 -13M${x} ${y}l9 -10M${x} ${y}l0 7" stroke="#2a2420" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>`,
    look:["The loaf is gone from the post. Where it was, one white feather, set into the crack of the wood the way you'd set a note.",
     "In the dust under it, prints: three toes forward, one back."],
    verbs:{take:{say:["I take the feather. It's warm from the post, or from her.","{note:bread, and a feather back}"],give:'m_feather',set:'m_featherTaken',hint:true,
      fx:s=>ask('m_q_crow')},
-    stay:{say:"I stand by the post a while. Nothing comes. The feather stirs a little when the wind does.",letgo:'feather'}}},
+    /* once take has faded from the hands, the feather can be left where she set it: the clue is still seen */
+    stay:[{if:s=>(BL.grip?BL.grip('take'):'held')=='gone',say:["I leave it where she set it. It stirs a little when the wind does.","{note:bread, and a feather back}"],set:'m_featherTaken',hint:true,letgo:'feather',fx:s=>ask('m_q_crow')},
+     {say:"I stand by the post a while. Nothing comes. The feather stirs a little when the wind does.",letgo:'feather'}]}},
 
   /* her last visit: chapter six, once the gate is locked from inside (or the letter written) */
   'a_gate.m_crow':{at:[900,520,70,64],label:'The white crow, on the gate',
@@ -192,19 +198,20 @@ BL.region({id:'m',
  goals:[
   {id:'m_g_drawing',kind:'clue',if:drWaiting,done:s=>!s.m_drWait,need:'see what is under the house door',
    why:s=>drN(s.m_drWait)<=1?'paper, folded small. nobody came up the road':'paper again. who brings them?',at:'c_house',w:2,
-   step:s=>s.place=='c_house'?{t:'c_house.m_door',v:'take'}:null,dawn:'Something pale at the house door.'},
+   step:s=>s.place=='c_house'?{t:'c_house.m_door',v:'open'}:null,dawn:'Something pale at the house door.'},
   {id:'m_g_feather',kind:'clue',if:s=>!!s.m_featherDay&&s.day>=s.m_featherDay&&!s.m_featherTaken,done:s=>!!s.m_featherTaken,
    need:'see who took the bread',why:'the loaf on the post is gone. something came at first light',at:'a_gate',w:2,
-   step:s=>s.place=='a_gate'?{t:'a_gate.m_feather',v:'take'}:null,dawn:'The bread on the post is gone.'},
+   step:s=>s.place=='a_gate'?{t:'a_gate.m_feather',v:featherV()}:null,dawn:'The bread on the post is gone.'},
   {id:'m_g_crow',kind:'question',if:s=>ch(s)>=6&&!s.m_crowLast&&(!!s.m_locked||!!s.arc_wrote),done:s=>!!s.m_crowLast,
    need:'stay by the gate a while',why:'she came the first night. she comes when something ends',at:'a_gate',w:5,
    step:s=>s.place=='a_gate'?{t:'a_gate.m_crow',v:'stay'}:null}],
 
- /* without the goals engine, the same clues are offered as ordinary guide steps, only where they are */
+ /* without the goals engine, the same clues are offered as guide steps, only where they are: a clue in front of you leads
+    (they never exist during the first evening, so A's lead steps are never pre-empted) */
  guide:(s,o)=>{if(o&&(o.page||o.world))return null;
-  if(here(s,'c_house.m_door'))return {t:'c_house.m_door',v:'take',say:'Something pale under the door. Tap it.',hint:'Paper, under the door.',hint2:'Unfold the paper.'};
-  if(here(s,'a_gate.m_feather'))return {t:'a_gate.m_feather',v:'take',say:'A white feather where the loaf was. Tap it.',hint:'Where the loaf was, a feather.',hint2:'Take the feather.'};
-  if(here(s,'a_gate.m_crow'))return {t:'a_gate.m_crow',v:'stay',say:'The white crow is on the gate. Tap her.',hint:'She is waiting on the gate.',hint2:'Stay with her.'};
+  if(here(s,'c_house.m_door'))return {t:'c_house.m_door',v:'open',lead:1,say:'Something pale under the door. Tap it.',hint:'Paper, under the door.',hint2:'Unfold the paper.'};
+  if(here(s,'a_gate.m_feather'))return {t:'a_gate.m_feather',v:featherV(),lead:1,say:'A white feather where the loaf was. Tap it.',hint:'Where the loaf was, a feather.',hint2:featherV()=='take'?'Take the feather.':'Stay by the post.'};
+  if(here(s,'a_gate.m_crow'))return {t:'a_gate.m_crow',v:'stay',lead:1,say:'The white crow is on the gate. Tap her.',hint:'She is waiting on the gate.',hint2:'Stay with her.'};
   if(drWaiting(s)&&s.place=='a_yard')return {to:'c_house',prio:'low',hint:'Something pale at the house door.',hint2:'Go to the house.'};
   return null},
 

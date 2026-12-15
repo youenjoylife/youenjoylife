@@ -1464,6 +1464,9 @@ function coachTick(){
   /* the words wait for the hand to finish its line (a ring alone meanwhile), at most a few seconds */
   if(text&&TY.job&&!k.el&&now()-(TY.job.t0||0)<2500)text=null;
   if(stage==2&&!k.teach&&k.hint2&&quiet>=idle*2)text=k.hint2;
+  /* 4.1: once the first fire is behind me and the intention line is up, it says the why: a hint is a ring alone, words
+     only on the second quiet spell (or when the line is tapped) */
+  else if(stage==2&&!k.teach&&text&&S.lit&&now()>=(CO.force||0)&&$('need')&&$('need').classList.contains('on')&&quiet<idle*2)text=null;
   const key=k.key+'|'+stage+'|'+(text||'');
   CO.teach=!!k.teach;CO.tgt=k;CO.flow=k.flow;if(stage>=2)CO.flowT=now();CO.stage=stage;
   if(CO.shown!==key){CO.shown=key;
@@ -1476,7 +1479,7 @@ function coachTick(){
       /* 3.14: the first time the next thing is off the picture's edge, the picture is not turned for you at once: an
          arrow at that edge, and the words, then (if the finger did not) the picture turns by itself */
       if((l<0||r>PAN.W0)&&k.t.id&&!taught('pan')&&!k.teach){teach('pan');const side=l<0?'l':'r';panHint(side);coachSay('Drag the picture sideways to look that way.',null,3400);
-        const kt=k.t;setTimeout(()=>{if(now()-(PAN.userT||0)>3000)ringInView(kt)},3500);return}
+        const kt=k.t,pl=S.place,kk=k.key;setTimeout(()=>{if(S.place==pl&&CO.tgt&&CO.tgt.key==kk&&!PM.on&&now()-(PAN.userT||0)>3000)ringInView(kt)},3500);return}
       ringInView(k.t)}}
   coachPos();chipsSoon()}
 /* a ringed thing is kept wholly on screen: ease the picture until the ring is inside a 40 px margin */
@@ -1705,7 +1708,8 @@ window.__blend={
   goals:()=>GOALS.map(g=>g.id),qs:()=>JSON.parse(JSON.stringify(S.qs||{})),qOpen:()=>qOpen(),found:()=>foundNow(),
   ask:id=>ask(id),answer:id=>answer(id),wx:()=>BL.wx(),did:(id,v)=>BL.did(id,v),busy:()=>busyNow(),
   needText:()=>{const n=$('need');return n&&n.classList.contains('on')?n.textContent:''},
-  ringAt(){return CO.rc&&$('coach').classList.contains('on')?{...CO.rc,key:CO.tgt&&CO.tgt.key,text:CO.bub.textContent}:null},get view(){return viewNode()},centerOn:x=>{PAN.userT=now();centerOn(x)}
+  ringAt(){if(!(CO.rc&&$('coach').classList.contains('on')))return null;const e=document.elementFromPoint(CO.rc.x,CO.rc.y);const h=e&&e.closest&&e.closest('[data-t],[id],[class]');
+    return{...CO.rc,key:CO.tgt&&CO.tgt.key,text:CO.bub.textContent,who:h?(h.dataset&&h.dataset.t)||h.id||String(h.className&&h.className.baseVal!=null?h.className.baseVal:h.className):''}},get view(){return viewNode()},centerOn:x=>{PAN.userT=now();centerOn(x)}
 };
 BL_LOADED.then(()=>{try{init()}catch(e){console.error('[blend] init',e)}});
 })();

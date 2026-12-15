@@ -35,7 +35,7 @@ async function run(name,ctxOpt,touch,rm){
   if(st.met&&talked&&!st.page&&!st.vis)break;
   (await pg.evaluate(AUDIT)).forEach(x=>bad.add(st.place+' '+x));
   const ring=await pg.evaluate(()=>{const r=__blend.ringAt();if(!r)return null;return {...r,hit:__blend.ringHit()}});
-  if(ring&&ring.w){if(!ring.hit)miss.push(`${st.place} ${ring.key} "${ring.text}"`);
+  if(ring&&ring.w){if(!ring.hit)miss.push(`${st.place} ${ring.key} "${ring.text}" over ${ring.who}`);
    log.push(`${st.place} ${ring.key} "${ring.text}" hit=${ring.hit}`);
    if(OUT&&shots<40&&(ring.text||i%5==0)){shots++;await pg.screenshot({path:`${OUT}reach_${name}_${String(shots).padStart(2,'0')}.png`})}
    await tap(ring.x,ring.y);taps++;waits=0;await pg.waitForTimeout(1300);continue}

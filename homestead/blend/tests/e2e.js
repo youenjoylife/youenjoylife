@@ -39,7 +39,7 @@ const SEED=+(process.argv[2]||1),N=+(process.argv[3]||1500);
  /* marks */
  r=await E(()=>{const B=__blend;const o={};
   for(const k of ['L','R']){}G('a_yard');o.yardThings=B.things();
-  G('b_barn');T('b_barn.beam');
+  G('b_barn');B.S.b_kids=1;T('b_barn.beam');/* mark 1 shows after the kidding night (plan clue 10) */
   G('c_creek');V('c_creek.bank','take');o.bare=B.S.c_bare;o.cr=B.things('c_creek');for(const t of B.things('c_creek'))if(/stone/.test(t))T(t);
   G('c_cellar');T('c_cellar.lintel');o.marks=[...B.S.marks].sort();return o});
  ok('four marks reachable',r.marks.length==4,r);

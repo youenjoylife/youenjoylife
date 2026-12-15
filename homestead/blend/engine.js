@@ -959,7 +959,7 @@ function choose(i){const x=PM.c[i];if(!x)return;const [label,target,fx]=x;
   if(pageNode(target)&&pageable(target)){openPage(target);return}
   closePage()}
 function closePage(moving){const was=PM.id;
-  if(was=='bl_nightfall'&&S.dawnDue){S.dawnDue=0;if(GOALS.length){pickToday();setTimeout(()=>{if(!PM.on)dawnWrite();else S.dawnLate=1},BL.instant?0:400)}else if((S.wxAfter||[]).length)setTimeout(()=>write(S.wxAfter.splice(0),{kind:'notice'}),BL.instant?0:400)}
+  if(S.dawnDue&&was!=null){S.dawnDue=0;if(GOALS.length){pickToday();setTimeout(()=>{if(!PM.on)dawnWrite();else S.dawnLate=1},BL.instant?0:400)}else if((S.wxAfter||[]).length)setTimeout(()=>write(S.wxAfter.splice(0),{kind:'notice'}),BL.instant?0:400)}
   PM.on=false;PM.id=null;PM.n=null;SPK='';$('pm').classList.remove('on');$('app').classList.remove('paging','opening');
   if(S.vis&&(S.vis.ph=='leave'||S.vis.talked)){vteach(S.vis.id);const keep=S.vis;S.vis.ph='leave';setTimeout(()=>{if(S.vis===keep){S.vis=null;save()}},4200)}
   S.jr=null;

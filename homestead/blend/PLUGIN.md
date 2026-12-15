@@ -26,6 +26,8 @@ registered: fill them in place.
 | `regions/d_garden.js` | Region D, prefix `d_` (empty) |
 
 To add a second file for a region, put it in `regions/` and add it to `BL_FILES` in `index.html` after the engine.
+`regions/m_mystery.js` (the mystery thread, region `m`) loads last. Things another region's place holds for it are named
+`<place>.m_<name>` and listed in its `public`; only region m may define `.m_` names (the engine warns).
 Everything a region registers starts with its prefix (places, things, items, pages, flags). The engine warns in the
 console when it doesn't. Public flags with no prefix: `lit`, `stove`, `butch`, `bow`, `stag`, `lamp`, `water`, `chap`,
 `season`, `marks`, `pages` (one owner each, see BLEND.md 2.11).
@@ -71,16 +73,135 @@ carried thing and then the ground, to set it down (never `item`, nor anything in
 also leads the end of the year in chapter six (the low door, the hollows, the centre, any missing mark, the doorframe,
 the nail, the north field). `tests/int_play.js` follows only the guide from the first page to Begin again.
 
-Return `null` when the region has nothing to suggest. After the first fire the engine teaches hold and sit itself,
-then rings something untouched, then somewhere not yet been. `tests/cues.js` plays from the first page to the lit
-fire by tapping only what is ringed.
+Return `null` when the region has nothing to suggest. `tests/cues.js` plays from the first page to the lit fire by
+tapping only what is ringed; `tests/t1_reach.js` does the same through the crow with touch taps and checks that the
+middle of every ring lands on what it rings.
+
+The order the engine asks in (`stepNow0`): a small world's way back up, a printed page's choice, a visitor's
+invitation, `lead:1` steps, the night (somewhere to lie down), the hold and sit lessons after the first fire, **the
+current goal's step** (below), the other regions' steps, **the oldest open question** (its place, with the question as
+the hint), then the last resorts, all `prio:'low'`: the regions' low steps, something here untouched, somewhere not yet
+been, and a rest. While a goal or a question is open the last resorts carry its words, never "Something here you
+haven't touched."
+
+What the guide rings is always reachable by a finger: a way on whose name is printed on the screen rings the name (the
+name is the button); a ring over a printed name makes the name step back and let the finger through, and its middle
+moves to a clear spot on the thing; a ringed verb that is not on the fan rings the first petal and warns
+`[guide] verb` in the console (tests fail on it); the visitor's invitation in the journal is scrolled into view, else the
+visitor is ringed in the picture. Steps may carry `need` and `why` (they override the goal's words on the intention line
+for that step only).
 
 Also on screen: the petals are printed verbs (`Take`, `Open`, `Use the key`, `Go to the gate`; a thing can rename a
 verb with `vname:{take:s=>'Turn it over'}`); a `Use` petal appears when a carried item has its own rule on the thing;
-exits carry an arrow and the destination's `where`; touchable things shimmer until first touched; the eye button rings
-every touchable thing with its name; `?` opens a six line card. Colour: everyday places use the storybook's first
+exits carry an arrow and the destination's `where`, printed as a button that walks you there (two ways on that would
+print the same name show their own `label`); touchable things shimmer until first touched; the eye button rings every
+touchable thing with its name, each name a button that opens that thing's words, staying until the next tap; the name
+above the petals opens them again; `?` opens a six line card. Everything printed that looks tappable is tappable and
+has a 44 px reach. Colour: everyday places use the storybook's first
 palette (`.pan` at `saturate(.66)`); the dream layer and hue breathing only show in small worlds, the material lens,
 pages with `dream`, and briefly after a rule with `dream`.
+
+## Goals (the reason for every task)
+
+Every step the player takes should have a felt reason: what is at stake, what it will reveal. A goal is that reason,
+written in the player's own few words. One pool of goals from every region; the current one is the **intention line**
+at the top of the journal (`#need`): "I need to" (printed by the engine) and the region's `need`, the `why` small under
+it. Tapping the line rings the next step at once. When the goal is done the line is struck through, the hand writes the
+`answer`, the `then` rule runs (a clue pays here), and the next goal writes itself.
+
+```js
+BL.region({ id:'b',
+  goals:[{
+    id:'b_g_milk',                 // prefix rule as usual
+    kind:'need',                   // 'need' | 'question' | 'clue'
+    if:s=>bool,                    // available now (season, chapter, flags). default: always
+    done:s=>bool,                  // required (the lint warns without it)
+    need:'milk her',               // lower case start, no full stop, no dashes
+    why:'she is calling. her udder is tight and hot',   // or s=>string; optional
+    at:'b_barn',                   // where to walk when step returns null and the player is elsewhere
+    step:(s,o)=>guideStep|null,    // optional; the same shape as guide steps
+    sign:'b_ear',                  // optional: rung first while unread (a thing here carrying it)
+    w:3,                           // weight (default 1); 9 = a must (storm, night)
+    dawn:'The goats want slow hands.',   // optional line for the head of the day
+    glyph:'hoof',                  // optional glyph beside it in the head of the day
+    answer:["She lets the last of it go."],  // written when done (rule say markup)
+    then:{set:'b_x'},              // optional rule run once on done (give, sign, ask, answer, page...)
+    byDark:1,                      // the dusk glyph beside the line from tick 4
+    busy:1                         // put-it-down waits while it is the current goal
+  }],
+  season:{spring:[{id:'b_spring',label:'...',done:s=>..., need:'...', why:'...', at:'...', w:2}]},  // a season item
+                                   // carrying need is a goal too (available in that season only)
+  busy:s=>bool                     // optional: true holds put-it-down (a first milking, a storm coming)
+});
+BL.goal()  BL.goalSet(id)  BL.goalsToday()  BL.R.goal(id)  BL.goalCheck()
+// state: S.goal (id), S.goalT (day), S.goalsDone {id:day}, S.today [ids]
+```
+
+- The engine checks after every act, walk and closed page. The current goal stays until done, unless an available
+  goal with a higher `w` appears (a sub task: "clear the lock" inside "get through the gate"; a storm). Write weights
+  that way. With no goal at all, the line is hidden and everything behaves as before.
+- At wake (the first page closed after the night) the engine picks today's goals: up to three, the strongest and
+  nearest first, listed at the head of the day as buttons (glyph and `dawn` line; tapping one makes it current and
+  walks toward its place). They are ticked as they are done.
+- Need kinds (cold, hunger, night, an animal, a storm) are felt in words and pictures. There are no meters.
+- Writing rule for each goal: Sign (the land shows it), Question (pencil margin), Act (at most 3 petals), Answer (the
+  world changes and the hand writes one line), Remembered (an echo later).
+- Put it down never comes while the current goal is a need or `busy`, or while any region's `busy(s)` is true.
+
+## Questions and Found
+
+What the player does not know yet. Raised by something tapped, struck by something done; never answered by the guide,
+which only rings where to look. At most four are open on the page; a fifth waits, in order, for a place.
+
+```js
+questions:{ m_q_gate:{q:'Who locked this gate from inside?', at:'a_gate',   // or s=>place
+  step:(s,o)=>guideStep|null, glyph:'hand', order:1 } },
+found:[{id:'pages',label:'Pressed pages',of:6,n:s=>(s.sec_pg||[]).length}],
+// rule keys: ask:'m_q_gate' (raise), answer:'m_q_gate' (strike, with its glyph)
+BL.ask(id)  BL.answer(id)  BL.asked(id)  BL.answered(id)  BL.R.asked(id)  BL.R.answered(id)
+// state: S.qs={id:{t:day, a:day|0, wait?:1}}
+```
+
+Raising writes one margin line with a pencilled `?`; striking writes the question struck through with its glyph,
+nothing else. The book has "Things I don't know yet" (open first, struck ones under them) and "Found" (each row
+`n of of` over torn outlines; `BL.m.outline(kind,on)` may draw its own). The ribbon opens the book at the signs, the
+questions and the found.
+
+## Echoes (the land remembers)
+
+A past act shows up later, elsewhere, once. At most one echo per arrival.
+
+```js
+echoes:[{id:'b_e_eggs', if:s=>!!s.b_latchFixed, wait:{nights:1}|{season:'winter'}|{chap:'arc_ch5'},
+  at:'b_coop', line:"Three eggs in the straw, still warm. Nobody spent the night afraid.", then:rule}]
+BL.did(thingId,verb)   // the day of the first such act, or 0 (S.did['b_barn.juniper|ask']=day)
+s.warmToday            // a lit fire or stove touched, worked or sat by today; reset at wake. A thing may say warm:s=>bool
+```
+
+## Weather (the weather turns)
+
+```js
+weather:{hail:{                          // merged by kind across regions
+  signs:['c_halo','c_swallows'],         // this region's warning signs: readable only the day before and the day
+  ready:{ditch:s=>gate(s)<=1},           // this region's parts: true = safe
+  exposed:{ditch:'the board is up a full turn'},   // pencil phrase when not ready
+  after:{ditch:["(safe line)","(lost line)"]}}}    // the morning after, one per part
+hooks:{storm:(s,wx,ready)=>"line"|null}  // runs on the storm night, before nightfall
+// C sets s.wx={kind:'hail', day:N}
+BL.wx() -> {kind, day, in, ready:{part:bool}, exposed:[phrases]} | null   // null once s.wxDone>=day
+```
+
+The engine darkens the everyday palette from tick 4 on the storm day, writes the after lines at the next dawn, and
+sets `s.wxDone`. A goal's `why` can be built from `BL.wx().exposed`.
+
+## Held things
+
+Tapping a thing in a hand lifts it: its name is under the hand, and its words rise above it: Turn it over (only when
+the item has `turn`), Look, Set it down. Things in the picture that would take it glow softly (`.th.can`: `accepts`, or
+a `use` rule for it that passes). Tapping a second carried thing that has a combo with it does not combine at once:
+one word asks first, in the combo's own words (`ask:'Fold the fluff into the grass'`, else "Put the a with the b"); a
+wrong pair writes one line and uses nothing. A thing just made shows a ghost "Pull them apart" while it is lifted,
+until the next act (`noUndo:true` on a combo turns that off). Dragging still combines at once.
 
 ## Registering a region
 
@@ -228,8 +349,10 @@ BL.region({ id:'b',
 - Any rule can hand over a sign with `sign:'b_smoke'` (A's second wrong strike reads the wind for the player).
   A sign line can also be written by hand with `{sign:'b_smoke'}` in a `say` array.
 - Ask in rules with `if:BL.R.read('b_smoke')` / `BL.R.unread('b_smoke')`; in code `BL.read(id)`, `BL.signs()`.
-- Glyphs available: `draft wind lichen rust rain tracks dusk smoke dew warmth birds moon eye`.
-- The ribbon on the journal shows the glyphs kept; tapping it opens the book at "Signs I can read".
+- Glyphs available: `draft wind lichen rust rain tracks dusk smoke dew warmth birds moon eye ear flow squeeze halo
+  ripe hand hoof feather crayon circle`.
+- The ribbon on the journal shows the glyphs kept; the glyph flies there from the margin. Tapping the ribbon opens the
+  book at "Signs I can read" (the book is never forced open).
 - The guide rings a sign like any step: `{t:'b_yard.chimney',v:'read',say:'Where is the smoke going?'}`. By the end
   of A it prefers to ring the sign over the answer. Do the same: ring the thing to read, let the read reveal the act.
 
@@ -336,6 +459,8 @@ __blend.read('a_fire.grass'); __blend.signs;   // read a thing's sign; the signs
 __blend.wait(20); __blend.sitDown(); __blend.night(); __blend.ticks(3); __blend.beat({good:true});
 __blend.petals(id); __blend.things(); __blend.hands(); __blend.lines(); __blend.lastLine();
 __blend.page; __blend.choose(0); __blend.pageText(); __blend.acts; __blend.pages; __blend.allText();
+__blend.goal(); __blend.goals(); __blend.qs(); __blend.qOpen(); __blend.found(); __blend.wx(); __blend.busy();
+__blend.needText(); __blend.ringAt(); __blend.ringHit()   // ringHit: the finger at the ring's middle lands on it
 __blend.instant=true   // skip the handwriting
 ```
 

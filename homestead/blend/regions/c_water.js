@@ -38,9 +38,12 @@ const cloth=s=>!!(s.d_cloth||s.d_clothUp||s.d_hailCloth||s.d_hailcloth||s.d_hail
 const pages=s=>{s.pages=s.pages||[];return s.pages};
 const markNote=(s,i)=>{s.marks=s.marks||[];if(s.marks.includes(i))return;const first=!s.marks.length;s.marks.push(i);
   setTimeout(()=>{try{BL.note(first?'the little cairn again. a piece of something':'another little cairn. another piece of the line')}catch(e){}},BL.instant?0:900)};
-const addPage=n=>s=>{if(!pages(s).includes(n))s.pages.push(n);s.sec_pg=s.sec_pg||[];if(!s.sec_pg.includes(n))s.sec_pg.push(n)};
+/* a pressed page found: kept as a number in sec_pg (the Found count) and by its story node in pages, as A and D keep it */
+const addPage=n=>s=>{if(!pages(s).includes('sec_pg'+n))s.pages.push('sec_pg'+n);s.sec_pg=s.sec_pg||[];if(!s.sec_pg.includes(n))s.sec_pg.push(n)};
 const spring=s=>sea(s)=='spring',fall=s=>sea(s)=='fall';
-const pg=(s,n)=>(s.sec_pg||[]).includes(n)||pages(s).includes(n);
+const pg=(s,n)=>(s.sec_pg||[]).includes(n)||pages(s).includes(n)||pages(s).includes('sec_pg'+n);
+/* A keeps its pages by node name only: copy them into the Found count once (harmless when A does it too) */
+const syncPages=s=>{for(const x of pages(s)){const m=/^sec_pg(\d)$/.exec(String(x));if(m){s.sec_pg=s.sec_pg||[];if(!s.sec_pg.includes(+m[1]))s.sec_pg.push(+m[1])}}};
 /* MYSTERY contracts (MYSTERY.md section 5), every one optional: the questions, the goals engine, the weather */
 const ask=id=>{try{if(BL.ask&&!(BL.asked&&BL.asked(id)))BL.ask(id)}catch(e){}};
 const answer=id=>{try{if(BL.answer&&!(BL.answered&&BL.answered(id)))BL.answer(id)}catch(e){}};
@@ -313,14 +316,20 @@ const C_GOALS=[
  {id:'c_g_cellar6',kind:'need',if:s=>chapN(s)>=6&&!s.c_cellarFull,done:s=>!!s.c_cellarFull,need:'leave the cellar full',
   why:'whoever comes next will be hungry. I was',at:'c_cellar',w:3,
   step:s=>s.place!='c_cellar'?null:!s.c_yDoor?{t:'c_cellar.jars',v:'open',hint:'Something pale behind the last jar.',hint2:'Reach behind the jars.'}:{t:'c_cellar.sand',v:'open',hint:'What kept, and what went soft.',hint2:'Sort what kept.'},
-  answer:["What kept is at the front, where it will be found first."]}
+  answer:["What kept is at the front, where it will be found first."]},
+ /* the pressed pages (clues): the page from the gatepost says where the next one is, and that is the reason to go */
+ {id:'c_g_page2',kind:'clue',if:s=>pg(s,1)&&!pg(s,2)&&!winter(s),done:s=>pg(s,2),need:'find where the frogs start again',
+  why:'the page in the gatepost said the next one is there',at:'c_pond',w:1,
+  step:s=>s.place!='c_pond'?null:!s.c_frogsWait&&!s.c_frogs?{t:'c_pond.frogs',v:'listen',hint:'Silence along the edge, where the frogs were.',hint2:'Listen for the frogs.'}
+   :!s.c_frogs?{sit:1,rest:1,hint:'They are waiting to see what I am. Sit, and be a stone.',hint2:'Sit, and be a stone.'}
+   :{t:'c_pond.page',v:tv(s),hint:'Low in the cattails, something pale that is not a cattail.',hint2:'Reach into the cattails.'},
+  answer:["Two pages, one hand. I look back at the cattails, as if someone might still be standing in them."]}
 ];
 const atOf=(g,s)=>typeof g.at=='function'?g.at(s):g.at;
 const dress=(g,st,s)=>st?Object.assign({need:g.need,why:typeof g.why=='function'?g.why(s):g.why,goal:g.id},st):null;
 /* the pressed pages: each one says where the next is. When nothing else is asked, that is the hint (low) */
 function pageStep(s){
- if(pg(s,1)&&!pg(s,2)&&!s.c_frogs)return s.place=='c_pond'?{t:'c_pond.frogs',v:'listen',prio:'low',hint:'The page said: where the frogs start again.',hint2:'Listen for the frogs.'}:null;
- if(pg(s,1)&&!pg(s,2)&&s.c_frogs&&s.place=='c_pond')return {t:'c_pond.page',v:tv(s),prio:'low',hint:'Something pale in the cattails.',hint2:'Reach into the cattails.'};
+ if(s.c_frogs&&!pg(s,2)&&s.place=='c_pond')return {t:'c_pond.page',v:tv(s),prio:'low',hint:'Something pale in the cattails.',hint2:'Reach into the cattails.'};
  return null}
 /* hands full and the step asks for something that will be given: set one thing down first (the engine does this for
    Take; from chapter four the hand asks instead). The oldest thing no goal is waiting on goes down first. */
@@ -334,6 +343,10 @@ const guide=(s,o)=>roomStep(s,guide0(s,o));
 function guide0(s,o){
  if(o&&o.page)return null;
  if((P(s.place)||{}).world)return null;
+ /* the hail itself: get under something, then go out into what is left of it, then down to the beds */
+ if(s.place=='c_storm'&&!s.c_stormed)return {t:'c_storm.eave',v:'open',need:'get under something',why:'the first ice is coming across the field',hint:'The grey curtain is halfway across the field. The barn eave is close.',hint2:'Run for the eave.'};
+ if(s.place=='c_rain'&&!s.c_walkedOut)return {t:'c_rain.open',v:'open',need:'see what the storm left',why:'it is going over. it is only rain now',hint:'The ice has turned to rain. Warm rain.',hint2:'Walk out into it.'};
+ if(s.place=='c_rain')return {t:'c_rain.after',v:'go',need:'see what the storm left',why:'the beds were under the sky',hint:'Down the slope, the beds.',hint2:'Go down to the beds.'};
  const early=!(chapN(s)>=2||(!!s.lit&&!!s.b_loop1));
  for(const g of C_GOALS){let ok=false;try{ok=(!g.if||g.if(s))&&!g.done(s)}catch(e){}if(!ok)continue;
   const st=g.step&&g.step(s);
@@ -587,7 +600,7 @@ BL.region({
    verbs:{listen:[{if:s=>!s.c_frogs,set:'c_frogsWait',say:"I listen. Nothing. They stopped when I came, and they're waiting to see what I am. {note:sit. be a stone}",sfx:null},{say:hT('water','frogs'),sfx:'frog'}],
      take:{say:"I reach. The frog nearest me is a ring on the water, and then not even that.",grasp:true}},
    nudge:["{note:things come back when you stop}"]},
-  'c_pond.page':{at:[1150,790,60,40],label:'Something in the cattails',when:s=>!!s.c_frogs&&!pages(s).includes(2),
+  'c_pond.page':{at:[1150,790,60,40],label:'Something in the cattails',when:s=>!!s.c_frogs&&!pg(s,2),
    look:"Low in the cattails, something pale that isn't a cattail.",
    verbs:{take:{say:[q('sec_pg2',0),q('sec_pg2',1),q('sec_pg2',2),q('sec_pg2',3)],fx:addPage(2),sfx:['paper_1',{v:.12}],hint:true}}},
   'c_pond.mud':{at:[430,830,120,40],label:'Mud at the edge',mat:'earth',look:q('water',1),look2:"My own prints among the others now, filling slowly."},
@@ -763,28 +776,29 @@ BL.region({
   'c_night.owl':{at:[1430,604,40,40],label:'Two small lamps in a tree',mat:'alive',look:hT('waters_night','owl'),verbs:{listen:{say:"It answers something far off. Something far off answers it."}}},
   'c_night.grass':{at:[300,840,160,50],label:'The grass by my head',mat:'alive',look:hT('waters_night','grass')},
   'c_night.ridge':{at:[300,790,200,30],label:'The ridge',look:hT('waters_night','ridge'),verbs:{listen:{say:[q('waters_nmeteor',2),q('waters_nmeteor',3)]}}},
-  'c_night.yard':{at:[800,870,130,30],label:'Back to the house',look:"The pale path back to the house, through the dark.",go:'a_yard'},
+  'c_night.yard':{at:[800,870,130,30],label:'Back to the house',look:"The pale path back to the house, through the dark.",go:'c_house'},
 
   /* ================= the storm and the rain ================= */
   'c_storm.tower':{at:[1100,260,300,180],label:'The thunderhead',look:hT('waters_storm','tower'),verbs:{listen:{say:"A grumble, far off and enormous, that I feel in my chest before my ears."}}},
   'c_storm.curtain':{at:[1160,640,260,140],label:'The grey curtain',look:hT('waters_storm','curtain')},
   'c_storm.hoops':{at:[420,730,300,70],label:'The hoops over the beds',look:s=>cloth(s)?"The hoops wear their white cloth already, weighed at the edges with stones.":hotT('waters_storm','hoops')},
   'c_storm.roll':{at:[860,770,80,30],label:'A roll of white cloth',when:s=>!cloth(s),look:[hotT('waters_storm','roll'),"It's down there by the beds, and the curtain is already halfway across the field."]},
-  'c_storm.eave':{at:[200,540,140,90],label:'The barn eave',look:"The eave of the barn, deep and dry, close enough to run to.",go:'c_rain',
-   verbs:{go:{say:s=>{hail(s,'eave');return ["{fast}I run for the barn and get under the eave as the first ice hits, white, small, then bigger.{/fast}","I crouch there with my back to the boards and watch the world turn to noise."]},go:'c_rain'}}},
-  'c_storm.spruce':{at:[1480,520,120,140],label:'A spruce at the edge of the trees',look:"A spruce at the edge of the trees, its lowest branches sweeping the ground.",go:'c_rain',
-   verbs:{go:{say:s=>{hail(s,'spruce');return [q('waters_sfear',0),q('waters_sfear',1)]},go:'c_rain'}}},
+  /* three ways to meet the hail, each its own act (not exits: they all end in the rain, and would share one name) */
+  'c_storm.eave':{at:[200,540,140,90],label:'The barn eave',look:"The eave of the barn, deep and dry, close enough to run to.",vname:{open:'Run for the eave'},
+   verbs:{open:{say:s=>{hail(s,'eave');return ["{fast}I run for the barn and get under the eave as the first ice hits, white, small, then bigger.{/fast}","I crouch there with my back to the boards and watch the world turn to noise."]},go:'c_rain'}}},
+  'c_storm.spruce':{at:[1480,520,120,140],label:'A spruce at the edge of the trees',look:"A spruce at the edge of the trees, its lowest branches sweeping the ground.",vname:{open:'Get under it'},
+   verbs:{open:{say:s=>{hail(s,'spruce');return [q('waters_sfear',0),q('waters_sfear',1)]},go:'c_rain'}}},
   'c_storm.rise':{at:[800,820,200,60],label:'Here, on the rise',look:hT('waters_storm','light'),
    verbs:{stay:{say:s=>{hail(s,'rise');return [q('waters_swatch',0),q('waters_swatch',1)]},go:'c_rain',pen:'slow'},
     listen:{say:s=>{hail(s,'rise');return [q('waters_swatch',0),q('waters_swatch',1)]},go:'c_rain'}}},
-  'c_rain.open':{at:[800,560,240,140],label:'Out in the open rain',look:hT('waters_rain','threads'),
-   verbs:{go:[{if:s=>!s.c_walkedOut,set:'c_walkedOut',say:[q('waters_sfear',2),q('waters_rain0',0),q('waters_rain0',1),{l:"Afraid no more, walk into the stormy night."}],letgo:'rain',trace:'water'},{say:[q('waters_rain0',2)]}]},go:'c_rain'},
+  'c_rain.open':{at:[800,560,240,140],label:'Out in the open rain',look:hT('waters_rain','threads'),vname:{open:'Walk out into it'},
+   verbs:{open:[{if:s=>!s.c_walkedOut,set:'c_walkedOut',say:[q('waters_sfear',2),q('waters_rain0',0),q('waters_rain0',1),{l:"Afraid no more, walk into the stormy night."}],letgo:'rain',trace:'water'},{say:[q('waters_rain0',2)]}]}},
   'c_rain.puddle':{at:[820,850,150,30],label:'A puddle',mat:'water',look:hT('waters_rain','puddle'),world:'c_drop'},
   'c_rain.willow':{at:[1400,660,120,120],label:'The willow in its own small lake',mat:'alive',look:hT('waters_rain','willow')},
   'c_rain.leaf':{at:[480,690,70,40],label:'A drop on a leaf',mat:'water',world:'c_drop',look:hT('waters_rain','leaf')},
   'c_rain.worm':{at:[640,830,50,24],label:'A worm on the wet ground',when:s=>!s.c_worm,mat:'alive',look:()=>hotT('waters_rain','worm')[0],
    verbs:{take:{say:()=>[hotT('waters_rain','worm')[1]],set:'c_worm',letgo:'worm'}}},
-  'c_rain.after':{at:[180,820,120,50],label:'Down to the beds, after',look:[q('waters_safter',2)],go:'a_yard',
+  'c_rain.after':{at:[180,820,120,50],label:'Down to the beds, after',look:[q('waters_safter',2)],go:'d_beds',
    verbs:{listen:{say:"The storm walks off east, grumbling."}}},
 
   /* ================= the house, outside ================= */
@@ -919,7 +933,7 @@ BL.region({
  ],
  hooks:{
   act:(s)=>{if(!s.c_loop1&&s.c_ditchSet&&s.water)s.c_loop1=1},
-  enter:(s,pid)=>{const L=[];seasonTurn(s);
+  enter:(s,pid)=>{const L=[];seasonTurn(s);syncPages(s);
    /* the morning after the hail: one line for the ditch, wherever I first walk */
    if(s.c_wxLine&&s.c_wxLine[0]<s.day&&!s.c_wxSaid){s.c_wxSaid=1;if(s.c_wxLine[1])L.push(s.c_wxLine[1])}
    /* the low field floods the tick after the headgate goes all the way up */

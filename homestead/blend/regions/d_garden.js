@@ -197,6 +197,8 @@ const addLayer=(k,item,line)=>s=>{s.d_mix=s.d_mix||[];const lines=[];
   delete s.d_cold;return lines};
 const GREENS={d_scraps:"The scrap pail, tipped in. Peelings, cores, eggshells. A thin wet layer.",d_windfalls:"Windfalls, bruised and sweet, on the heap.",a_peel:"The kitchen peelings go on the heap.",b_manure:"Goat bedding, a forkful, steaming a little in the cold."};
 const BROWNS={d_leaves:"An armful of leaves, thick. They crackle as they settle.",d_straw:"Straw, shaken out loose, so the air can stay in it.",d_card:"A sheet of cardboard, torn up small. The heap takes it like bread."};
+/* a pressed page found: by number in sec_pg (the Found count), by node in pages (as A keeps them) */
+const pgn=(s,n)=>(s.sec_pg||[]).includes(n)||(s.pages||[]).includes('sec_pg'+n)||(s.pages||[]).includes(n);
 const pressedPage=(i,node,lines)=>s=>{s.sec_pg=s.sec_pg||[];if(!s.sec_pg.includes(i))s.sec_pg.push(i);if(!(s.pages||[]).includes(node))(s.pages=s.pages||[]).push(node);return lines.map(n=>q(node,n))};
 
 /* rhythm: turning the hot heap, pressing the kraut, flying the kite (a breath under the thumb, as A's drill) */
@@ -389,7 +391,16 @@ const D_GOALS=[
   step:s=>has('d_compost')?atP(s,'d_beds',{t:'d_beds.bare',item:'d_compost',hint:'The bare bed, frozen at the edges.',hint2:'Spread the compost over the bare bed.'})
    :has('d_straw')?atP(s,'d_beds',{t:'d_beds.bare',item:'d_straw',hint:'The bare bed, frozen at the edges.',hint2:'Shake the straw over the bed.'})
    :atP(s,'d_bays',{t:'d_bays.aged',v:tv(s),hint:'The last bay, low and dark. Finished.',hint2:'Fill a basket with the dark crumbs.',walk:'In the last bay, compost, finished and dark.'}),
-  answer:["The beds asleep under their dark blanket. The snow can come."]}
+  answer:["The beds asleep under their dark blanket. The snow can come."]},
+ /* the pressed pages (clues): each page says where the next one is, and that is the reason to go */
+ {id:'d_g_page3',kind:'clue',if:s=>spring(s)&&pgn(s,2)&&!pgn(s,3),done:s=>pgn(s,3),need:'find the middle tree in blossom',
+  why:'the page in the cattails said: the next one is in blossom, in the middle tree',at:'d_orchard',w:1,
+  step:s=>s.place=='d_orchard'?{t:'d_orchard.crack',v:tv(s),hint:'In the middle tree, about the height of my heart, a crack in the bark.',hint2:'Ease out what is in the crack.'}:null,
+  answer:["I fold it in with the other two. The blossom still smells of the tree."]},
+ {id:'d_g_page6',kind:'clue',if:s=>winter(s)&&ch(s)>=5&&pgn(s,5)&&!pgn(s,6),done:s=>pgn(s,6),need:'look under the cushion in the window seat',
+  why:'the gold leaf page said: the last one, when the snow comes',at:'d_window',w:1,
+  step:s=>s.place=='d_window'?{t:'d_window.cushion',v:tv(s),hint:'The window seat, deep as a bed. A corner of the cushion lifts a little.',hint2:'Lift the cushion.'}:null,
+  answer:["I sit on the cushion a while, over the place where it waited, warm from the stove."]}
 ];
 /* the end of the year (chapter six): the low door, the hollows, the centre, the four marks, the doorframe, the nail,
    the north field. Each step says why: the question it answers is who scratches the little cairns (m_q_marks) */
@@ -411,10 +422,10 @@ function endStep(s){
  return W6('make my own mark','there is room on the frame for one more',pl=='d_end'?{t:'d_end.nail',v:tv(s),hint:'A bent nail in the doorframe.',hint2:'Take the nail.'}:{to:'d_end',hint:'Back at the doorframe, something is loose.',hint2:'Go to the doorframe.'})}
 /* the pressed pages: each says where the next one is; when nothing else is asked, that is the hint (low) */
 function pageStep(s){
- const P=s.sec_pg||[];
- if(spring(s)&&P.includes(2)&&!P.includes(3))return s.place=='d_orchard'?{t:'d_orchard.crack',v:tv(s),prio:'low',hint:'The page said: in blossom, in the middle tree.',hint2:'Ease out what is in the crack.'}:isD(s.place)?{to:'d_orchard',prio:'low',hint:'The page said: in blossom, in the middle tree.',hint2:'Go down to the old trees.'}:null;
- if(winter(s)&&P.includes(5)&&!P.includes(6))return s.place=='d_window'?{t:'d_window.cushion',v:tv(s),prio:'low',hint:'The page said: under the cushion in the window seat.',hint2:'Lift the cushion.'}:null;
+ if(spring(s)&&!pgn(s,3)&&s.place=='d_orchard')return {t:'d_orchard.crack',v:tv(s),prio:'low',hint:'Something rolled thin in a crack of the middle tree.',hint2:'Ease out what is in the crack.'};
  return null}
+/* is anything open in the water region (C leads on its own ground while it is) */
+const cOpen=s=>{try{return ((window.__blend.REGIONS.c||{}).goals||[]).some(g=>(!g.if||g.if(s))&&!g.done(s)&&(!g.step||!!g.step(s)||(typeof g.at=='function'?g.at(s):g.at)!=s.place))}catch(e){return false}};
 const dress=(g,st,s)=>st?Object.assign({need:g.need,why:typeof g.why=='function'?g.why(s):g.why,goal:g.id},st):null;
 /* hands full and the step asks for something that will be given: set one thing down first (the engine does this for
    Take; from chapter four the hand asks instead). The oldest thing no goal is waiting on goes down first. */
@@ -434,7 +445,7 @@ function guide0(s,o){
   if(st&&!st.to)return dress(g,st,s);
   /* the way there: from D's own ground always; from elsewhere only without the engine's goals, after the first loops */
   const walk=st||(s.place!=g.at?{to:g.at,hint:cap(typeof g.why=='function'?g.why(s):g.why)+'.',hint2:'Go to '+lcw(PL(g.at).where)+'.'}:null);
-  if(walk&&(isD(s.place)||(!API()&&(ch(s)>=2||!!s.c_loop1)&&!/^c_/.test(s.place||''))))return dress(g,walk,s);
+  if(walk&&(isD(s.place)||(!API()&&(ch(s)>=2||!!s.c_loop1)&&(!/^c_/.test(s.place||'')||!cOpen(s)))))return dress(g,walk,s);
   if(isD(s.place)||API())continue;break}
  if(isD(s.place))return pageStep(s);
  return null}
@@ -989,7 +1000,7 @@ BL.region({
      {say:s=>[q('arc_plant2',1),q('arc_plant2',2),q('arc_plant2',4)],take:'d_sapling',set:'d_treePlanted',skilled:'d_tree',hint:true}],'*':{say:"It doesn't go in the hole."}}},
   'd_orchard.spade':{at:[1080,660,40,80],label:'The spade',when:spring,look:hT('arc_orchard','spade')},
   'd_orchard.jar':{at:[193,745,40,40],label:'A jar of plum stones',when:spring,world:s=>'d_stone',look:s=>[q('arc_seed',2)]},
-  'd_orchard.crack':{at:[644,600,40,50],label:'A crack in the middle tree',when:s=>spring(s)&&!(s.sec_pg||[]).includes(3),look:hT('arc_orchard','sec_pg'),
+  'd_orchard.crack':{at:[644,600,40,50],label:'A crack in the middle tree',when:s=>spring(s)&&!pgn(s,3),look:hT('arc_orchard','sec_pg'),
    verbs:{take:{say:pressedPage(3,'sec_pg3',[0,1,2]),hint:true}}},
   'd_orchard.up':{at:[60,780,60,50],label:'Back up to the garden',look:"The path back up the slope to the garden.",go:'d_garden'},
   'd_orchard.hill':{at:[1540,300,50,60],label:'The hill above the orchard',when:s=>ch(s)>=4&&ch(s)<6,look:"Above the orchard a hill goes up into the wind.",go:'d_kite'},
@@ -1071,7 +1082,7 @@ BL.region({
   'd_window.stove':{at:[250,520,110,140],label:'The stove',look:hT('arc_window','stove'),verbs:{make:{say:s=>[q('arc_stove5',0),q('arc_stove5',1),q('arc_stove5',2)]}}},
   'd_window.cat':{at:[790,610,70,40],label:'The grey cat',look:s=>["The grey cat, asleep in the warm place, purring, utterly certain that this is the most important thing anyone could be doing."],verbs:{stay:{say:s=>[hotT('arc_window','sec_still')],letgo:'cat'}}},
   'd_window.frost':{at:[1100,200,60,60],label:'Frost on the glass',look:hT('arc_window','frost')},
-  'd_window.cushion':{at:[1180,640,60,30],label:'A corner of the cushion',when:s=>winter(s)&&!(s.sec_pg||[]).includes(6),look:hT('arc_window','sec_pg'),
+  'd_window.cushion':{at:[1180,640,60,30],label:'A corner of the cushion',when:s=>winter(s)&&!pgn(s,6),look:hT('arc_window','sec_pg'),
    verbs:{take:{say:pressedPage(6,'sec_pg6',[0,1,2]),hint:true}}},
   'd_window.out':{at:[80,720,60,60],label:'Back to the little room',look:"Back through to the little room.",go:'d_wall'},
   'd_table.drawing':{at:[1000,574,60,36],label:'A drawing of the table',look:s=>[q('arc_four',0),q('arc_four',1)],verbs:{stay:{say:s=>[q('arc_four',2),q('arc_four',3)]}}},

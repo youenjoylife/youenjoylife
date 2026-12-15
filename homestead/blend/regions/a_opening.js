@@ -585,6 +585,8 @@ function stepRoad(s){const H=BL.has;
   if(!rd('a_lichen')&&st('a_stone')!='flat'&&!(s.a_rock||0))return {t:'a_road.cairn',item:'a_stone',hint:'There is a gap low in the cairn.',hint2:'Set the stone back in the cairn.'};
   if(!rd('a_lichen')&&st('a_stone')!='flat')return {item:'a_stone',turn:1,hint:'It rocks. Which face saw the weather?',hint2:'Turn the stone over in your hand.'};
   return {t:'a_road.cairn',item:'a_stone',hint:'Lichen up, the way it lay.',hint2:'Set the stone back on the cairn.'}}
+ /* a second light, once, where no road goes: the question rides along to the gate (MYSTERY.md 1.3 #3) */
+ if(day1(s)&&!(s.seen||{})['a_road.hill']&&!beenAt(s,'a_gate'))return {t:'a_road.hill',hint:'Another light, far off on the hill. The cairns don\'t go that way.',hint2:'Look at the far light.'};
  return {t:'a_road.on',v:'go',say:'The cairns lead on. Tap the light at the end of them.',hint:'Somebody keeps these cairns. They lead to a light.',hint2:'Follow the cairns to the light.'}}
 function stepGate(s){const H=BL.has;
  if(s.a_gateOpen&&!s.a_shut)return {t:'a_gate.in',v:'go',hint:'The gate stands open. A smell of woodsmoke, up the path.',hint2:'Go in.'};

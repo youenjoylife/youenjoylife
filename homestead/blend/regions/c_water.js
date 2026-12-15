@@ -852,7 +852,9 @@ BL.region({
     take:{say:"I fold it and put it in the journal, between the pages, and then take it out again and set it back on the table where it waited."},
     listen:{say:"Paper, soft from waiting. Nothing else."}}},
   'c_front.table':{at:[790,680,180,40],label:'The long table',mat:'wood',look:s=>s.lamp?[q('hearth_lashow',0),q('hearth_lashow',1)]:hotT('inside','table')},
+  /* with my own lamp out, in the dark: the small light on the far hill sits low in the glass (shown, never explained) */
   'c_front.window':{at:[1100,365,140,150],label:'The window',mat:'glass',
+   draw:s=>!s.lamp&&late(s)&&s.c_lampEver?`<g><path d="M978 506Q1044 472 1110 474T1228 500V510H978Z" fill="#120e1a" opacity=".9"/>${A.LDEF}${A.glow(1122,474,22,14,.7,'pulse')}<circle cx="1122" cy="474" r="2.4" fill="#ffe4a8"/></g>`:'',
    look:s=>s.c_lampSt=='lit'?[q('hearth_ladark',0),q('hearth_ladark',1)]:!s.lamp&&late(s)&&s.c_lampEver?["The glass is all night now. And there, on the far hill, a small light that doesn't flicker."]:s.c_lampSt=='low'||s.c_lampSt=='out'?[q('hearth_lalow',1)]:hotT('inside','window'),
    verbs:{ask:[{if:s=>s.c_lampSt=='lit'&&!s.c_hillRead,set:'c_hillRead',say:[q('hearth_ladark',2),q('hearth_ladark',3)]},{say:"I ask what's out there. The glass gives me the room back."}],
     stay:[...DUSK,{if:s=>s.c_lampSt=='lit'&&!s.c_hillRead,set:'c_hillRead',say:[q('hearth_ladark',2),q('hearth_ladark',3)]},{say:"I stay at the glass until my eyes give up looking for the room."}]}},

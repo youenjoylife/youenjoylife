@@ -69,6 +69,10 @@ const LOOKS={b_barn:{t:'b_barn.pail',name:'the pail',at:[1010,776,1.4,1]},
   c_ditch:{t:'c_ditch.wheel',name:'the wheel on the headgate',at:[640,640,1.4,0]},
   c_house:{t:'c_house.cellar',name:'the low door in the bank',at:[470,790,1.4,1]}};
 const crowMet=s=>!!((s.met||{}).vis_crow);
+/* her last visit waits for the gate locked from inside (Region A's keeper's round); while A has no such step, the letter
+   written in chapter six (D) is enough */
+const aLocks=()=>{try{const A0=(W().REGIONS||{}).a||{};return (A0.goals||[]).some(g=>g&&g.id=='a_g_lockin')}catch(e){return false}};
+const lastReady=s=>!!s.m_locked||(!aLocks()&&!!s.arc_wrote);
 function calm(s){if(crowMet(s)&&!s.m_crowsCalm){s.m_crowsCalm=1}if(crowMet(s))ask('m_q_crow')}
 
 /* ================= the guide's words for the questions (the question itself is the hint) ================= */
@@ -150,7 +154,7 @@ BL.region({id:'m',
 
   /* her last visit: chapter six, once the gate is locked from inside (or the letter written) */
   'a_gate.m_crow':{at:[900,520,70,64],label:'The white crow, on the gate',
-   when:s=>ch(s)>=6&&!s.m_crowLast&&(!!s.m_locked||!!s.arc_wrote),ringed:s=>true,
+   when:s=>ch(s)>=6&&!s.m_crowLast&&lastReady(s),ringed:s=>true,
    draw:s=>`<g><ellipse cx="900" cy="520" rx="70" ry="60" fill="#d8e6ff" opacity=".08"/>${A.crow(900,566,1.5,{flip:true,rim:'#ffffff'})}</g>`,
    look:["The white crow, on the top bar of the gate. She doesn't take her eyes off me."],
    verbs:{stay:{say:"I stay where I am.",page:'m_crowlast',hint:true},
@@ -202,7 +206,7 @@ BL.region({id:'m',
   {id:'m_g_feather',kind:'clue',if:s=>!!s.m_featherDay&&s.day>=s.m_featherDay&&!s.m_featherTaken,done:s=>!!s.m_featherTaken,
    need:'see who took the bread',why:'the loaf on the post is gone. something came at first light',at:'a_gate',w:2,
    step:s=>s.place=='a_gate'?{t:'a_gate.m_feather',v:featherV()}:null,dawn:'The bread on the post is gone.'},
-  {id:'m_g_crow',kind:'question',if:s=>ch(s)>=6&&!s.m_crowLast&&(!!s.m_locked||!!s.arc_wrote),done:s=>!!s.m_crowLast,
+  {id:'m_g_crow',kind:'question',if:s=>ch(s)>=6&&!s.m_crowLast&&lastReady(s),done:s=>!!s.m_crowLast,
    need:'stay by the gate a while',why:'she came the first night. she comes when something ends',at:'a_gate',w:5,
    step:s=>s.place=='a_gate'?{t:'a_gate.m_crow',v:'stay'}:null}],
 

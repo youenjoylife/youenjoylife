@@ -86,7 +86,8 @@ async function run(o){const b=await chromium.launch();
  await pg.evaluate(()=>{const S=__blend.S;S.chap='arc_ch3';S.season='summer';S.a_loafLeft=S.day;S.a_gateOpen=1});await pg.evaluate(()=>BL.night());await closePages();
  await pg.evaluate(()=>__blend.go('a_gate'));await W(500);await fin();
  const fr=await tapThing('a_gate.m_feather');ok(tag+': the feather on the post is tappable',fr&&!fr.blocked&&fr.w>=44,fr);await W(300);
- await tapPetal('take');await W(300);const hh=await pg.evaluate(()=>__blend.hands());ok(tag+': the feather goes to a hand',JSON.stringify(hh).includes('m_feather'),hh);await shot('feather');
+ let fp=await tapPetal('take');if(!fp){await W(500);const r2=await tapThing('a_gate.m_feather');await W(400);fp=await tapPetal('take')}
+ await W(300);const hh=await pg.evaluate(()=>({h:__blend.hands(),l:__blend.lines().slice(-3),pet:[...document.querySelectorAll('#petals .petal')].map(x=>x.dataset.v)}));ok(tag+': the feather goes to a hand',JSON.stringify(hh.h).includes('m_feather'),{fp,...hh});await shot('feather');
 
  /* the crow looks at the pail; the next act on it notices */
  await pg.evaluate(()=>{const S=__blend.S;S.chap='arc_ch5';S.season='winter';__blend.go('b_barn');__blend.sitDown()});

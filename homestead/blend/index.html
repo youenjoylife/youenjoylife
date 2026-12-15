@@ -377,7 +377,7 @@ html.hid *,html.hid *::before,html.hid *::after{animation-play-state:paused!impo
   </div>
   <div class="sheet" id="sheet">
     <button class="grab" id="grab" type="button" aria-label="Open the journal"><i></i></button><button class="signsb" id="signsb" type="button" aria-label="Signs"></button>
-    <div class="page jpage"><div class="traces" id="traces" aria-hidden="true"></div><div id="journal" class="text journal" aria-live="polite"></div></div>
+    <div class="page jpage"><div class="need" id="need" role="button" tabindex="0" aria-live="polite"></div><div class="traces" id="traces" aria-hidden="true"></div><div id="journal" class="text journal" aria-live="polite"></div></div>
   </div>
   <div class="dock" id="dock" aria-label="Your hands and pack">
     <button class="hand" data-slot="L" type="button" aria-label="Left hand"></button>
@@ -402,6 +402,7 @@ window.BL_FILES=[
  'regions/b_barn.js',
  'regions/c_water.js',
  'regions/d_garden.js',
+ 'regions/m_mystery.js',
 ];
 window.BL_LOADED=new Promise(res=>{const L=window.BL_FILES;let left=L.length;const done=()=>{if(--left<=0)res()};
   L.forEach(src=>{const e=document.createElement('script');e.src=src;e.async=false;e.onload=done;e.onerror=()=>{console.warn('file failed to load:',src);done()};document.body.appendChild(e)})});

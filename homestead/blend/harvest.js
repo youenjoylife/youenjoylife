@@ -25,4 +25,9 @@ BL.hotIn=(art,id,view)=>{const h=BL.hot(art,id),a=(h.at||[800,600,60,60]).slice(
   let x0,x1,y0=150,y1=860;if(Array.isArray(view)){if(view.length>=4)[x0,y0,x1,y1]=view;else[x0,x1]=view}else{const c=+view||800;x0=c-380;x1=c+380}
   const cl=(v,lo,hi)=>lo>hi?(lo+hi)/2:Math.max(lo,Math.min(hi,v));
   a[0]=Math.round(cl(a[0],x0+a[2],x1-a[2]));a[1]=Math.round(cl(a[1],y0+a[3],y1-a[3]));return {...h,at:a}};
+/* blend (T4): quiet checks, for a region that wants to test a verbatim source before using it. Never warns.
+   BL.hasNode(id): is there a story node by that id. BL.qv(id,i): line i of that node as written there, or null. */
+BL.hasNode=id=>!!(HS.N&&HS.N[id]);
+BL.qv=(id,i,s)=>{try{const n=HS.N&&HS.N[id];if(!n)return null;let t=n.t;
+  t=typeof t=='function'?t(s||BL.S||{been:[],ways:{},marks:[],found:{}}):t;if(!Array.isArray(t))return null;const x=t[i==null?0:i];return x==null?null:x}catch(e){return null}};
 })();

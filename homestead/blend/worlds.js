@@ -1,5 +1,5 @@
 /* worlds.js: the engine's material worlds and the tiny homestead.
-   Holding on any thing with mat:'wood' (stone, water, earth, metal, fibre, seed, ash, alive, glass) leans into a short
+   Holding on any thing with mat:'wood' (stone, water, earth, metal, fibre, seed, ash, alive, glass, feather, wax) leans into a short
    generated world painted from the small-world kit. Depth 1 and 2 each write one line from the pool below, in the journal
    voice (the "I" thins at depth 2). Depth 3 is always the same picture, whatever you entered: the homestead from far
    above, tiny, exactly as it is now. The hand writes only "It's here too." the first time, and nothing after that. */
@@ -60,6 +60,18 @@ const POOL={
   ["Light goes in. Sugar comes out. Nobody is doing it.",
    "Every cell busy, and the whole thing quiet.",
    "Breathing in what is breathed out. A circle with no edge to stand on."]],
+ feather:[["A white shaft, and off it barbs like the teeth of a comb, and every barb combed again, finer.",
+   "Tiny hooks, zipped, holding the barbs flat into one vane. One place is unzipped. Wind did that, or a beak.",
+   "White up close is not one colour. Grey at the tips, like the edge of a coal."],
+  ["Every barb hooked to the next. A wing is an agreement, held.",
+   "Air going over, and the feather leaning on the air, and neither one carrying the other.",
+   "It has crossed the ridge and come back more times than anyone counted."]],
+ wax:[["White, packed so tight it shines where a thumb has rubbed it.",
+   "Pressed into the side, a whorl, small and grey: a thumbprint, kept the way wax keeps things.",
+   "Flakes at the worn end, from going back and forth on paper, many times."],
+  ["Wax remembers every hand that warmed it, and doesn't say whose.",
+   "Colour held still in fat, waiting for paper.",
+   "Worn down to a thumb by all the faces it has made."]],
  glass:[["Clear, with a seed of air caught in it, round as a held breath.",
    "Light comes through and comes out a little changed.",
    "A ripple in the glass, from when it was still soft."],
@@ -79,7 +91,7 @@ BL.MATS=Object.keys(POOL);
    (the eye button lives there). No custom rise position: the engine's default band is kept (C9). */
 const PALM={wood:[['#3e2c1e','#1f160e','#080503'],'#e0b478'],stone:[['#37363c','#1b1a1f','#070609'],'#c9c4cc'],water:[['#1c3442','#0e1b24','#04080c'],'#a8d0dc'],
  earth:[['#36261a','#1a120b','#060403'],'#d8b884'],metal:[['#40281c','#20140e','#080504'],'#d49a6c'],fibre:[['#3c382f','#1e1c17','#090806'],'#e6d8b8'],
- seed:[['#30331e','#181a0e','#060703'],'#d2d89c'],ash:[['#353437','#1b1a1c','#070708'],'#e0a07e'],alive:[['#22361f','#111b0f','#040804'],'#b2d49a'],glass:[['#22363a','#111b1d','#040809'],'#c2dede']};
+ seed:[['#30331e','#181a0e','#060703'],'#d2d89c'],feather:[['#34333c','#1a1920','#07070a'],'#e8e6f2'],wax:[['#3a3630','#1d1b18','#080706'],'#f0ead8'],ash:[['#353437','#1b1a1c','#070708'],'#e0a07e'],alive:[['#22361f','#111b0f','#040804'],'#b2d49a'],glass:[['#22363a','#111b1d','#040809'],'#c2dede']};
 const f=A.f,M=A.mw||{},PH=A.PH||((c,L)=>`<g class="${c}">${L.join('')}</g>`),Dust=A.dust||(()=>''),Ink=M.ink||(()=>''),cap=A.cap||((n)=>n);
 /* matte grains: irregular facets, no gloss (stone crystals, rust scale) */
 function grains(seed,n,b,r0,r1,col,op=.5){const r=A.rng(seed);let o='';for(let i=0;i<n;i++){const x=b[0]+r()*(b[2]-b[0]),y=b[1]+r()*(b[3]-b[1]),R=r0+r()*(r1-r0),k=5+Math.floor(r()*3);let d='';
@@ -109,6 +121,16 @@ function matArt(s,n){const mw=s.mwv||{mat:'stone',depth:1},m=PALM[mw.mat]?mw.mat
    case'seed':o+=A.phyllo(800,470,d>=2?300:220,d>=2?180:120,['#d2d89c','#d8c088','#a8c090'],.32)+(M.seed?M.seed(seed,{x:760,y:600,s:d>=2?1.5:1.1,col:'#dfe4b0'}):'');break;
    case'ash':o+=grains(seed,f(18*k),B,6,18,'#b8b4b8',.45)+Ink(seed,{n:f(26*k),box:[200,150,1400,760],col:'#e0dcd8'})+`<g class="bkember" style="animation-duration:${d>=2?6:5}s">${A.glowAt(800,600,f(150*k),.85)}<circle cx="800" cy="600" r="${f(14*k)}" fill="#ff9a5a" opacity=".55"/><circle cx="800" cy="600" r="${f(6*k)}" fill="#ffd8a8"/></g>`+A.sparks(seed,800,600,200,f(4*k),'#f0b080');break;
    case'alive':o+=(M.apple?M.apple(seed,{box:B,col:'#9cc488',size:d>=2?90:64}):'')+(()=>{let g='';for(let i=0;i<cap(f(6*k),10,6);i++){const x=360+r()*880,y=260+r()*500;g+=`<g transform="translate(${f(x)} ${f(y)})"><g class="bkspin" style="animation-duration:${f(20+r()*20)}s">${[0,1,2,3].map(j=>`<circle cx="${f(Math.cos(j*1.57)*16)}" cy="${f(Math.sin(j*1.57)*16)}" r="4" fill="#8ac070" opacity=".6"/>`).join('')}</g></g>`}return g})();break;
+   case'feather':{/* the rachis on a long diagonal, barbs off both sides, the far ones swaying; at depth 2 the hooklets show */
+    const L=[];for(let i=0;i<cap(f(26*k),40,22);i++){const t=i/(f(26*k)-1),x=300+t*1000,y=780-t*560,Lb=120+Math.sin(t*3.1)*90;
+      L.push(`<path d="M${f(x)} ${f(y)}Q${f(x-Lb*.5)} ${f(y-Lb*.2)} ${f(x-Lb*.9)} ${f(y-Lb*.75)}M${f(x)} ${f(y)}Q${f(x+Lb*.25)} ${f(y-Lb*.45)} ${f(x+Lb*.55)} ${f(y-Lb*1)}" stroke="#d8d6e6" stroke-width="${f(2+r()*2.5)}" opacity="${f(.25+r()*.3)}" fill="none" stroke-linecap="round"/>`)}
+    o+=`<path d="M260 820Q800 520 1360 180" stroke="#e8e6f2" stroke-width="10" stroke-linecap="round" opacity=".5" fill="none"/>`+PH('sway',L,4,seed,9,8);
+    if(d>=2){let h='<g stroke="#e8e6f2" stroke-width="1.6" fill="none" opacity=".45">';for(let i=0;i<40;i++){const x=320+r()*960,y=200+r()*560;h+=`<path d="M${f(x)} ${f(y)}l8 -6q4 -3 2 2"/>`}o+=h+'</g>'}
+    o+=A.bubs(seed,f(5*k),B,3,8,'#f4f2fa','still');break}
+   case'wax':{/* smooth pale layers, and a thumbprint whorl pressed in; the worn end flaking at depth 2 */
+    for(let i=0;i<8;i++)o+=`<path d="M200 ${f(260+i*70)}Q800 ${f(230+i*70+(r()-.5)*40)} 1400 ${f(270+i*70)}" stroke="${i%2?'#e8e0cc':'#cfc6b2'}" stroke-width="${f(30+r()*20)}" opacity="${f(.06+r()*.08)}" fill="none"/>`;
+    let w='<g fill="none" stroke="#f0ead8" stroke-linecap="round" class="mdr">';for(let i=1;i<14;i++)w+=`<path d="M${f(800-i*16)} ${f(480+i*3)}A${f(i*17)} ${f(i*13)} 0 1 1 ${f(800+i*16)} ${f(476)}" stroke-width="${f(2.4-i*.08)}" opacity="${f(.5-i*.025)}"/>`;o+=w+'</g>';
+    if(d>=2)o+=grains(seed,f(14*k),[240,160,700,520],6,16,'#f4eee0',.5)+A.breathe(800,470,230,'#f0ead8',3,.25);break}
    case'glass':o+=(M.egg?M.egg(seed,{x:800,y:480,r:d>=2?230:170,col:'#c2dede'}):'')+`<g class="bkrow" style="animation-duration:14s"><path d="M380 260L560 220L1240 700L1060 740Z" fill="#e8f4f4" opacity=".05"/></g>`+A.bubs(seed,f(5*k),B,4,10,'#e8f4f4','still');if(d>=2)o+=A.breathe(800,480,260,'#c2dede',3,.3);break;
   }
   return o+A.mlens}

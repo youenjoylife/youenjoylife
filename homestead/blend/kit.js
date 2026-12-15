@@ -1290,3 +1290,95 @@ function dust(x,y,w,h,n=10,o={}){const r=rng(o.seed||Math.round(x*3+y)),k=cap(n,
 
 Object.assign(HS.art,{lamp,windowWash,flame,smokeWisp,mw,nightLife,leafFall,breathMist,dust,cap,PH:(cls,parts,k=4,seed=1,dur=6,spread=5)=>{k=Math.max(1,Math.min(k,parts.length||1));const per=Math.ceil(parts.length/k);let o='';for(let g=0;g<k;g++){const sl=parts.slice(g*per,(g+1)*per);if(sl.length)o+=`<g class="${cls}" style="animation-delay:-${f(g*spread/k)}s;animation-duration:${f(dur*(.9+g*.07))}s">${sl.join('')}</g>`}return o},reducedMotion:RM,coarse:CO});
 })();
+/* ================= blend (T4): the mystery's small art =================
+   Crayon on paper (muted, waxy, never glossy): the four drawings slid under the door, each with a small bird in white
+   crayon hidden in its corner; a white feather; a white crayon stub worn to a thumb; lines scratched in ash; a struck
+   question glyph; and a torn outline for what is not found yet. Scene pieces are in art units (1600 x 900), icons in a
+   -50..50 box, glyphs are stroke paths in a 40 x 40 box. No filters, nothing animated: these are still things. */
+(()=>{const A=HS.art,f=A.f||(n=>Math.round(n*10)/10),rng=A.rng;
+const INK={pink:'#d29aa6',green:'#7d9c6c',yellow:'#d6b45a',blue:'#7f98c4',brown:'#86684c',red:'#b45c4c',orange:'#d48848',grey:'#5e5866',sky:'#9fb4cc',white:'#fbf8ef'};
+/* a crayon line: the same path laid three times, a little off, waxy and uneven */
+const cray=(d,col,w=7,seed=1,op=.9)=>{const r=rng(seed);let o='';for(let i=0;i<3;i++)o+=`<path d="${d}" transform="translate(${f((r()-.5)*w*.5)} ${f((r()-.5)*w*.5)})" fill="none" stroke="${col}" stroke-width="${f(w*(.5+r()*.4))}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(op*(.45+r()*.3))}"/>`;return o};
+/* a crayon fill: a zigzag back and forth across an ellipse, the way a child colours in */
+const scrib=(cx,cy,rx,ry,col,seed=3,w=6,n)=>{const r=rng(seed);n=n||Math.max(4,Math.round(ry/4));let d='';
+  for(let i=0;i<=n;i++){const y=cy-ry+i/n*2*ry,k=Math.sqrt(Math.max(0,1-Math.pow((y-cy)/ry,2))),x0=cx-rx*k+(r()-.5)*5,x1=cx+rx*k+(r()-.5)*5;d+=(i?'L':'M')+f(i%2?x1:x0)+' '+f(y)}
+  return cray(d,col,w,seed,.72)};
+/* the four margin glyphs of the drawings (the story's grammar: an open hand, a dot in a ring, a circle, an eye), and three
+   of the mystery's own: a feather, a crayon, a question struck through */
+const MG={hand:'<path d="M12 30C9 24 8 19 9 15M9 15C9 12 13 12 13 15L14 22M14 22L14 9C14 6 18 6 18 9L18 21M18 21L18 7C18 4 22 4 22 7L22 21M22 21L22 9C22 6 26 6 26 9L26 24M26 24L28 18C29 15 33 16 32 19L28 31C26 35 22 36 18 36C15 36 13 34 12 30"/>',
+ ring:'<circle cx="20" cy="20" r="12"/><circle cx="20" cy="20" r="2.2" fill="currentColor"/>',circle:'<circle cx="20" cy="20" r="13"/>',
+ eye:'<path d="M5 20Q20 7 35 20Q20 33 5 20Z"/><circle cx="20" cy="20" r="4"/>',
+ feather:'<path d="M10 34Q20 22 31 6"/><path d="M14 29Q8 22 13 14Q20 6 31 6Q30 17 24 24Q19 29 14 29Z"/><path d="M17 25l-5 -3M21 20l-6 -4M25 15l-6 -4"/>',
+ crayon:'<path d="M9 29L25 13L31 19L15 35Z"/><path d="M25 13L29 7L33 11L31 19"/><path d="M13 31L19 25"/>',
+ q:'<path d="M14 14Q14 7 20 7Q27 7 27 14Q27 19 21 22L20 27"/><path d="M20 32.5v.5"/>',
+ qstruck:'<path d="M14 14Q14 7 20 7Q27 7 27 14Q27 19 21 22L20 27"/><path d="M20 32.5v.5"/><path d="M6 23L34 16"/>'};
+const glyphAt=(g,x,y,s=1,col=INK.grey)=>`<g transform="translate(${f(x-20*s)} ${f(y-20*s)}) scale(${f(s)})" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75">${MG[g]||MG.circle}</g>`;
+/* a small bird in white crayon, sitting, facing left. White on cream paper: easy to miss, there once you look */
+function whiteBird(x,y,s=1,o={}){const c=o.col||INK.white,rim=o.rim||'#8e8a96',r=rng(7);
+  const body='M20 2Q12 -9 -2 -8Q-6 -16 -14 -14Q-20 -13 -22 -9L-31 -7L-22 -4Q-20 2 -10 5Q4 9 20 2ZM18 1L34 3L30 -3Z';
+  let h='';for(let i=0;i<7;i++){const yy=-10+i*2.4;h+=`<path d="M${f(-16+r()*4)} ${f(yy)}L${f(14-r()*6)} ${f(yy+1+r()*2)}" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`}
+  return `<g class="mwbird" transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"><path d="${body}" fill="${c}" opacity=".92"/>${h}`
+   +`<path d="${body}" fill="none" stroke="${rim}" stroke-width="1.4" stroke-opacity=".5" stroke-linejoin="round"/><path d="M-2 -4Q8 -7 16 -1" stroke="${rim}" stroke-width="1.1" fill="none" opacity=".4"/>`
+   +`<circle cx="-15" cy="-10" r="1.4" fill="#3a3640"/><path d="M-4 5l-2 7M3 5l1 7" stroke="${rim}" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></g>`}
+/* stick people the way a small child draws them: a round head, a body, arms where they are needed */
+const head=(x,y,r,seed,hair)=>cray(`M${x+r} ${y}A${r} ${r} 0 1 0 ${x-r} ${y}A${r} ${r} 0 1 0 ${x+r} ${y}`,INK.grey,4,seed,.85)+(hair?scrib(x,y-r*.55,r*.9,r*.45,hair,seed+1,4,3):'');
+const CARD={
+ /* spring: a girl holding her hand out flat to a goat, nothing in it; blossoms on the tree behind; an open hand in the corner */
+ 1:()=>cray('M16 344Q160 330 300 342T586 336','#7d9c6c',8,11)+[60,120,190,260,350,430,500,560].map((x,i)=>cray(`M${x} 343l-4 -14M${x+8} 342l3 -12`,INK.green,4,20+i,.6)).join('')
+  +cray('M92 342L98 210M97 252L70 226M98 228L126 204',INK.brown,9,12)+[[92,186],[64,206],[126,190],[108,160],[76,170],[136,214]].map(([x,y],i)=>scrib(x,y,17,13,INK.pink,30+i,5)).join('')
+  +head(248,214,17,40,INK.yellow)+scrib(248,268,22,34,INK.blue,41,6)+cray('M248 232L248 300M236 300L232 334M260 300L264 334M250 250L246 288M252 250L318 252M318 252L340 250',INK.grey,4,42)
+  +cray('M332 244L350 238',INK.grey,3,43)+scrib(432,276,56,28,'#efe9dc',50,6)+cray('M376 276Q380 246 430 248Q488 248 490 278Q486 304 432 304Q380 304 376 276Z',INK.grey,4,51)
+  +cray('M378 262Q360 252 352 258Q346 266 358 272Q370 276 380 270M364 256L340 236M372 254L362 228M398 304L396 340M414 304L416 340M456 304L454 340M474 302L478 338M490 270L504 258',INK.grey,4,52)
+  +`<circle cx="360" cy="260" r="2.4" fill="#3a3640"/>`,
+ /* summer: a girl lying in tall grass with her ear on the ground, a small deer far off; a dot in a ring in the corner */
+ 2:()=>{let g=scrib(300,300,290,58,INK.yellow,60,8,18);for(let i=0;i<26;i++){const x=24+i*21;g+=cray(`M${x} 350Q${x+4} 300 ${x-6} ${246+(i*37)%40}`,i%3?INK.yellow:'#c8a040',5,70+i,.75)}
+  g+=head(176,318,16,80,INK.yellow)+cray('M192 322L300 330M232 326L238 312M240 328L282 344M300 330L344 326M300 332L340 342',INK.grey,4,81)+scrib(250,326,40,9,INK.blue,82,5,4);
+  g+=cray('M466 212Q480 204 496 210M466 212L462 232M472 214L470 234M490 212L490 232M496 210L500 230M496 210L504 198L510 200',INK.brown,4,83)+scrib(480,210,16,6,INK.brown,84,4,3)+cray('M20 120Q300 96 580 124',INK.sky,5,85,.35);return g},
+ /* fall: a girl on a hill letting go of a kite string, the string going up in a loop; apples red on the tree; a circle */
+ 3:()=>scrib(300,360,300,52,'#a08a52',90,7,12)+cray('M0 338Q300 214 600 338',INK.green,8,91)+head(276,212,15,92,INK.yellow)+scrib(276,258,18,28,INK.red,93,5)
+  +cray('M276 228L276 288M266 288L260 320M286 288L292 320M276 240L300 208M276 244L254 262',INK.grey,4,94)
+  +cray('M300 206Q340 150 320 110Q300 80 340 76Q380 74 372 108Q366 132 408 110Q440 92 446 70',INK.grey,2.6,95,.7)
+  +scrib(462,56,22,30,INK.red,96,5)+cray('M462 26L484 56L462 86L440 56Z',INK.red,4,97)+cray('M462 86Q452 110 470 126Q486 140 474 160',INK.orange,3,98)
+  +cray('M500 344L506 230',INK.brown,9,99)+scrib(506,196,58,46,INK.green,100,6)+[[484,182],[520,174],[530,210],[494,214],[510,198]].map(([x,y],i)=>scrib(x,y,8,8,INK.red,110+i,4,3)).join(''),
+ /* winter: a girl in the window seat, knees up, very still; big blue dots of snow outside; the stove in orange; an eye */
+ 4:()=>{let g=cray('M70 52H340V300H70Z',INK.brown,7,120)+cray('M205 52V300M70 176H340',INK.brown,5,121);const r=rng(122);
+  for(let i=0;i<22;i++)g+=`<circle cx="${f(84+r()*244)}" cy="${f(64+r()*222)}" r="${f(5+r()*4)}" fill="${INK.blue}" opacity="${f(.5+r()*.3)}"/>`;
+  g+=cray('M56 304H354',INK.brown,10,123)+head(150,232,15,124,INK.yellow)+cray('M150 248L176 292M176 292L214 290M176 292L196 262L214 290M160 262L196 262',INK.grey,4,125)+scrib(170,276,22,16,INK.pink,126,5,4);
+  g+=cray('M420 340V214H520V340M432 214V182H508V214M452 182V120',INK.grey,6,127)+scrib(470,286,40,34,INK.orange,128,6)+cray('M448 300Q458 266 470 290Q480 254 494 296',INK.red,4,129);return g}};
+const CAP={1:'JUNIPER SAYS YES IF YOU ASK.',2:'I CAN HEAR THEM COMING.',3:'LET IT GO ALL THE WAY ROUND.',4:'STAYING IN. WATCHING THE SNOW.'};
+const GLY={1:'hand',2:'ring',3:'circle',4:'eye'};
+/* one drawing on its paper, centred at x,y, w wide (the paper is 600 x 420 inside). o.caption:false leaves the words off;
+   o.bird:false leaves the white bird out (never, in the game: she is in every one) */
+function drawing(k,x=800,y=330,w=640,o={}){const s=w/600,rot=o.rot!=null?o.rot:[0,-2.2,1.6,-1.2,2][k]||0,inner=(CARD[k]||CARD[1])();
+  const paper=o.paper||'#e6dcc4';
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)}) translate(-300 -210)">`
+   +`<rect x="6" y="10" width="600" height="420" rx="6" fill="#000" opacity=".28"/><rect width="600" height="420" rx="5" fill="${paper}"/>`
+   +`<path d="M0 210H600M300 0V420" stroke="#b8ab92" stroke-width="2" opacity=".5"/><path d="M0 212H600" stroke="#fff8e8" stroke-width="1.5" opacity=".35"/>`
+   +inner+glyphAt(GLY[k]||'circle',548,366,1.3)
+   +(o.caption===false?'':`<text x="300" y="404" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="27" letter-spacing="1" fill="#5a4c6a" opacity=".82">${CAP[k]||''}</text>`)
+   +(o.bird===false?'':whiteBird(546,46,1.15))
+   +`<rect width="600" height="420" rx="5" fill="#3a2a40" opacity="${o.dim!=null?o.dim:.06}"/></g>`}
+/* a white feather, quill down at x,y, leaning by rot degrees */
+function feather(x,y,s=1,rot=-30,o={}){const c=o.col||'#efedf2',sh=o.shade||'#a8a6b8';let b='';
+  for(let i=0;i<14;i++){const t=i/13,yy=-10-t*92,L=(1-Math.pow(t-.45,2)*2.6)*22;b+=`<path d="M0 ${f(yy)}Q${f(-L*.6)} ${f(yy-4)} ${f(-L)} ${f(yy-12)}M0 ${f(yy)}Q${f(L*.5)} ${f(yy-4)} ${f(L*.85)} ${f(yy-12)}" stroke="${sh}" stroke-width=".9" fill="none" opacity=".55"/>`}
+  return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><path d="M0 -10C-22 -26 -24 -70 -4 -108Q2 -112 6 -106C24 -70 20 -28 0 -10Z" fill="${c}" opacity=".92"/>${b}`
+   +`<path d="M-6 -60l-10 -4M8 -44l9 -2" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M0 14L0 -106" stroke="${sh}" stroke-width="2" stroke-linecap="round"/></g>`}
+/* a stub of white crayon, worn to the length of a thumb, the paper torn back */
+function crayonStub(x,y,s=1,rot=-18){return `<g transform="translate(${f(x)} ${f(y)}) rotate(${rot}) scale(${f(s)})"><ellipse cx="2" cy="16" rx="30" ry="5" fill="#000" opacity=".22"/>`
+  +`<path d="M-26 -9H14L26 -3Q30 0 26 3L14 9H-26Q-30 0 -26 -9Z" fill="#f4f1ea"/><path d="M14 -9L26 -3Q30 0 26 3L14 9" fill="#e4e0d6"/><path d="M-26 5H14" stroke="#c8c4bc" stroke-width="2"/>`
+  +`<path d="M-26 -9H0L3 -5L-1 -1L4 3L0 9H-26Z" fill="#b9b4c4" opacity=".8"/><path d="M-20 -3h12M-20 2h9" stroke="#8a8496" stroke-width="1.3" opacity=".6"/><ellipse cx="-26" cy="0" rx="3" ry="9" fill="#dedad0"/></g>`}
+/* lines scratched in banked ash with a stick: a gate, a house with smoke, and a figure at the gate drawn from behind */
+function ashLines(x,y,s=1){const L='#3a3632',H='#b8b2aa',d=['M-90 10H-30M-90 -6H-30M-90 -22H-30M-90 26V-30M-30 26V-30','M10 26V-6L40 -26L70 -6V26ZM30 26V8H44V26','M60 -16Q66 -32 58 -44Q52 -56 62 -66','M-60 30Q-60 18 -58 6M-58 6Q-66 -2 -58 -8Q-50 -2 -58 6M-64 30L-60 18L-54 30'];
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(s)})" fill="none" stroke-linecap="round">${d.map(p=>`<path d="${p}" stroke="${H}" stroke-width="5" opacity=".35"/><path d="${p}" stroke="${L}" stroke-width="2.2" opacity=".8"/>`).join('')}</g>`}
+/* icons for the dock (-50..50) */
+const icon={feather:()=>feather(4,40,.72,-28),crayon:()=>crayonStub(0,0,1.25,-28),
+ drawing:()=>`<g transform="rotate(-6)"><rect x="-38" y="-28" width="76" height="56" rx="3" fill="#e6dcc4"/><path d="M-38 0H38M0 -28V28" stroke="#b8ab92" stroke-width="1.2"/>`
+  +`<circle cx="-14" cy="-6" r="6" fill="none" stroke="${INK.grey}" stroke-width="2"/><path d="M-14 0V14M-22 6H-6" stroke="${INK.grey}" stroke-width="2" stroke-linecap="round"/><path d="M-34 22Q0 16 34 22" stroke="${INK.green}" stroke-width="3" opacity=".7" fill="none"/>`
+  +whiteBird(26,-18,.42)+'</g>'};
+/* what is not found yet: a torn, dashed outline, page (tall), drawing (wide) or mark (a little stone) */
+function tornOutline(kind,o={}){const col=o.col||'currentColor',op=o.op||.55,dash='4 4';
+  const P={page:'M8 10L18 6L24 10L34 5L44 9L52 6V74H8Z',drawing:'M4 12L16 8L24 13L40 7L52 12L66 8L76 12V60H4Z',mark:'M12 62Q8 44 20 36Q30 30 42 34Q54 40 50 56Q46 66 30 66Q16 66 12 62Z'};
+  const vb=kind=='drawing'?'0 0 80 70':'0 0 60 80';
+  return {vb,svg:`<path d="${P[kind]||P.page}" fill="none" stroke="${col}" stroke-width="1.6" stroke-dasharray="${dash}" stroke-linejoin="round" opacity="${op}"/>`}}
+Object.assign(A,{crayon:{cray,scrib,INK},drawing,whiteBird,feather,crayonStub,ashLines,mGlyphs:MG,mIcon:icon,tornOutline,glyphAt});
+})();

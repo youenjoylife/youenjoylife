@@ -307,7 +307,7 @@ const C_GOALS=[
  {id:'c_g_lamp',kind:'question',if:s=>fall(s)&&chapN(s)>=4&&!s.c_hillAns,done:s=>!!s.c_hillAns,need:'sit in the dark at the house',
   why:'the lamp oil is low, and the dark is easier to see in',sign:'c_wick',at:'c_front',w:2,step:lampStep,dawn:'The lamp oil is low.',
   answer:["Out there, on the far hill, the small light. It was there all along, behind my own."]},
- {id:'c_g_cellar',kind:'need',if:s=>fall(s)&&chapN(s)>=4&&!s.c_cellarFull,done:s=>!!s.c_cellarFull,need:'fill the cellar',
+ {id:'c_g_cellar',kind:'need',if:s=>fall(s)&&chapN(s)>=4&&!s.c_cellarFull&&!!cellarStep(s),done:s=>!!s.c_cellarFull,need:'fill the cellar',
   why:s=>s.c_yDoor?'somebody always comes. the bins are empty':'the bins are empty. winter is long',at:'c_cellar',w:3,step:cellarStep,dawn:'The cellar bins are empty.',
   answer:["Bins, trays, the cold shelf. Full enough. I stand on the steps and look at it a while."]},
  {id:'c_g_cellar6',kind:'need',if:s=>chapN(s)>=6&&!s.c_cellarFull,done:s=>!!s.c_cellarFull,need:'leave the cellar full',
@@ -315,8 +315,6 @@ const C_GOALS=[
   step:s=>s.place!='c_cellar'?null:!s.c_yDoor?{t:'c_cellar.jars',v:'open',hint:'Something pale behind the last jar.',hint2:'Reach behind the jars.'}:{t:'c_cellar.sand',v:'open',hint:'What kept, and what went soft.',hint2:'Sort what kept.'},
   answer:["What kept is at the front, where it will be found first."]}
 ];
-/* the first available goal of a list that is not done (the engine's own pick replaces this when it exists) */
-function goalNow(L,s){for(const g of L){try{if(g.if&&!g.if(s))continue;if(g.done(s))continue;return g}catch(e){}}return null}
 const atOf=(g,s)=>typeof g.at=='function'?g.at(s):g.at;
 const dress=(g,st,s)=>st?Object.assign({need:g.need,why:typeof g.why=='function'?g.why(s):g.why,goal:g.id},st):null;
 /* the pressed pages: each one says where the next is. When nothing else is asked, that is the hint (low) */
@@ -324,17 +322,27 @@ function pageStep(s){
  if(pg(s,1)&&!pg(s,2)&&!s.c_frogs)return s.place=='c_pond'?{t:'c_pond.frogs',v:'listen',prio:'low',hint:'The page said: where the frogs start again.',hint2:'Listen for the frogs.'}:null;
  if(pg(s,1)&&!pg(s,2)&&s.c_frogs&&s.place=='c_pond')return {t:'c_pond.page',v:tv(s),prio:'low',hint:'Something pale in the cattails.',hint2:'Reach into the cattails.'};
  return null}
-function guide(s,o){
+/* hands full and the step asks for something that will be given: set one thing down first (the engine does this for
+   Take; from chapter four the hand asks instead). The oldest thing no goal is waiting on goes down first. */
+const KEEP=/^(d_potatoes2?|d_squash|d_keepers|d_apples|d_wetkraut|d_shreds|d_salted|d_compost|d_straw|d_garlic|d_cabbage|d_salt|c_salt|d_fork|d_collars|d_card|d_tin|d_starts|d_cloth|c_bucket|c_check|c_lamp)$/;
+function roomStep(s,st){try{if(!st||!st.t||st.v!='ask'||st.down)return st;const B=window.__blend;if(!B.hands)return st;
+ const h=B.hands(),all=[h.L,h.R].concat(h.pack||[]);if(all.some(x=>!x))return st;
+ const keep=[st.item].concat(st.keep||[]);const age=i=>((s.items||{})[i]||{}).t||0;
+ const c=all.filter(i=>i&&!keep.includes(i)).sort((a,b)=>(KEEP.test(a)-KEEP.test(b))||(age(a)-age(b)));
+ return c.length?Object.assign({},st,{down:c[0],hint:'My hands are full. Set something down first.',hint2:'Set something down.'}):st}catch(e){return st}}
+const guide=(s,o)=>roomStep(s,guide0(s,o));
+function guide0(s,o){
  if(o&&o.page)return null;
  if((P(s.place)||{}).world)return null;
- const g=goalNow(C_GOALS,s);
- if(g){const st=g.step&&g.step(s);
-  if(st&&(!st.to||isC(s.place)||!API()))return dress(g,st,s);
-  /* off C's own ground: walk there only when no other region has asked for this place, and never in the first hour */
+ const early=!(chapN(s)>=2||(!!s.lit&&!!s.b_loop1));
+ for(const g of C_GOALS){let ok=false;try{ok=(!g.if||g.if(s))&&!g.done(s)}catch(e){}if(!ok)continue;
+  const st=g.step&&g.step(s);
+  if(st&&(!st.to||isC(s.place)))return dress(g,st,s);
+  /* off C's own ground: walk there only without the engine's goals, never in the first hour, never over D's ground */
   const at=atOf(g,s);
-  if(!st&&at&&s.place!=at&&!API()&&(isC(s.place)||(chapN(s)>=2||(!!s.lit&&!!s.b_loop1))&&!/^d_/.test(s.place||'')))
-   return dress(g,{to:at,hint:cap(typeof g.why=='function'?g.why(s):g.why)+'.',hint2:'Go to '+lcw((P(at)||{}).where||'it')+'.'},s);
-  if(st&&st.to&&!API()&&(chapN(s)>=2||(!!s.lit&&!!s.b_loop1))&&!/^d_/.test(s.place||''))return dress(g,st,s)}
+  const walk=st||(at&&s.place!=at?{to:at,hint:cap(typeof g.why=='function'?g.why(s):g.why)+'.',hint2:'Go to '+lcw((P(at)||{}).where||'it')+'.'}:null);
+  if(walk&&(isC(s.place)||(!API()&&!early&&!/^d_/.test(s.place||''))))return dress(g,walk,s);
+  if(isC(s.place)||API())continue;break}
  if(s.c_loop1&&chapN(s)==1&&!s.d_loop1&&(s.place=='c_ditch'||s.place=='c_pond'))return {to:'d_garden',need:'follow the water to the garden',why:'the side ditch runs off toward the beds',hint:'The side ditch runs off toward the garden.',hint2:'Follow the water to the garden.'};
  if(isC(s.place))return pageStep(s);
  return null}

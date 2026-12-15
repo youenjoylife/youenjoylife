@@ -25,6 +25,28 @@ const winter=s=>s.season=='winter'||chap(s)==5;
 const sea=s=>(BL.season?BL.season(s):(s.season||'fall'));
 /* the first sentence or two of a story line (trim, never rewrite) */
 const s1=(id,i,n)=>qs(id,i,n);
+const rd=id=>BL.read(id);
+/* the wind on the north field: some days the mist drifts toward me, some days away (the stag knows which) */
+const windRight=s=>((s.day||1)%3)!=0;
+const northOk=s=>rd('b_drift')&&windRight(s);
+/* the hail's warning day (C plans s.wx; the day before it, and the day itself until dark) */
+const warnDay=s=>!!(s.wx&&s.wx.kind=='hail'&&(s.wx.day==(s.day||1)+1||(s.wx.day==(s.day||1)&&!late(s))));
+/* B's signs (MYSTERY.md 2): read in the animals, the ground, the hay */
+const SIGNS={
+ b_ear:{glyph:'ear',verb:'Watch her ear',note:'her ear goes to the empty tray: she is waiting for grain'},
+ b_cud:{glyph:'ear',verb:'Watch her chew',note:'chewing her cud, eyes half shut: she is easy'},
+ b_packed:{glyph:'tracks',verb:'Look at the ground',note:'earth packed smooth under the wire: something comes every night'},
+ b_hawk:{glyph:'birds',verb:'Watch the hens',note:'hens frozen, one eye on the sky: a hawk'},
+ b_rub:{glyph:'tracks',verb:'Look at the bark',note:'bark rubbed raw, knee high: he passes here'},
+ b_drift:{glyph:'wind',verb:'Watch the mist',note:'mist drifting toward me: whatever is out there cannot smell me'},
+ b_hay:{glyph:'bale',verb:'Count the bales',note:'hay for four through the winter, and five in the pens'},
+ b_paw:{glyph:'hoof',verb:'Watch her',note:'pawing the straw, down and up again: her time is near'},
+ b_bunch:{glyph:'tracks',verb:'Watch the goats',note:'bunched at the gate, tails down: weather coming'}};
+/* glyphs T1 will add; drawn here only if the engine has none yet */
+const GLY0={ear:'<path d="M14 32C8 24 8 11 18 7C28 4 33 14 27 21C23 25 23 29 19 33"/><path d="M18 15c4 0 5 5 1 7"/>',
+ hoof:'<path d="M10 31C8 19 12 9 18 9V31M22 31V9C28 9 32 19 30 31"/>',
+ bale:'<rect x="6" y="12" width="28" height="18" rx="3"/><path d="M14 12V30M26 12V30"/>'};
+const GLYPHS=Object.fromEntries(Object.entries(GLY0).filter(([k])=>!(BL.GLYPHS&&BL.GLYPHS[k])));
 
 /* ================= icons: small hand-drawn things in a -50..50 box ================= */
 const IC={
@@ -126,6 +148,7 @@ const MILKHAND=[
  {if:s=>!!s.b_pailFull,say:"The udder is soft and slack. She has given what she had."},
  {if:s=>!s.b_grainOn,say:s=>[q('milktry',0),q('milktry',1)],set:['b_spilt','b_hoofToday'],trace:'hoof',grasp:true,act:'animals_bramtry'},
  {if:s=>!!s.b_spilt,say:"The pail lies on its side in the straw. {note:set it right first}"},
+ {if:s=>!s.b_clean&&(s.b_milkDays||0)>=1,say:s=>["I wash her first with the warm cloth from the nail, slowly, without thinking about it.","Then my hands, closing from the top down.","{note:squeeze, don't pull. with the glow}"],set:'b_clean',fx:s=>{delete s.b_milkAgain;milkOn(s)},inc:'b_milkTries'},
  {if:s=>!s.b_clean,say:"I reach under her. The udder is hot and gritty with straw, and she shifts her weight away from my hand. {note:clean, and warm}"},
  {if:s=>!!s.b_flat&&!s.b_soft&&!!s.b_bump,say:["I bump her udder with the back of my hand, twice, short and firm, the way the buckling did.","She shifts her weight and sighs. Under my palm it goes from hard to heavy and warm."],set:'b_soft',fx:s=>{delete s.b_flat}},
  {if:s=>!!s.b_flat&&!s.b_soft,say:"Her ear is still flat. My hands are still loud."},
@@ -138,6 +161,7 @@ function milkStop(s,why){if(why!='idle'||s.b_pailFull)return;
  if(!s.b_milkAgain){s.b_milkAgain=1;BL.write(["She shifts. I start again, slower.","{note:squeeze, don't pull. with the glow}"],{kind:'notice'});setTimeout(()=>{if(!BL.rhythmOn&&!BL.S.b_pailFull&&BL.S.place=='b_barn')milkOn(BL.S)},BL.instant?0:900);return}
  BL.write(["My hands go still on her. She goes back to her grain."],{kind:'notice'})}
 function milkBeat(s,b){
+ if(b.fast&&s.warmToday&&!s.b_warmForgive){s.b_warmForgive=1;BL.write(["{fast}I pull.{/fast} The stream stops. Her ear twitches, and stays up. My hands are still warm from the fire."]);return}
  if(b.fast){s.b_flat=1;delete s.b_soft;s.b_flatAt=Date.now();s.grip.grasp=Math.min(3,(s.grip.grasp||0)+1);
   BL.write(["{fast}I pull.{/fast} The stream stops. Her ear goes flat."]);BL.paint();return 'end'}
  if(!b.good){if(b.n%2)BL.write(["I lose the rhythm of it, and find it again."],{kind:'notice'});return}
@@ -145,7 +169,7 @@ function milkBeat(s,b){
  if(s.b_good==1){BL.write([s1('milkgood',0,1)]);return}
  if(s.b_good==2){BL.write(["The second rings against the pail. Then a rhythm, and the sound changes as it fills, from ringing to a soft hiss in foam."]);return}
  BL.doAct({...FILLED,say:[q('milkgood',1)]});return 'end'}
-const FILLED={set:['b_pailFull','b_milked'],skilled:'b_milk',trace:'milk',hint:true,act:'animals_bump',
+const FILLED={set:['b_pailFull','b_milked','b_milkedToday'],skilled:'b_milk',trace:'milk',hint:true,act:'animals_bump',
  essentials:"Squeeze, don't pull, until the udder is soft. Strain into clean glass and chill it right away: fresh 7-10 days.",
  fx:s=>{if(!s.b_hoofToday&&sea(s)=='summer')s.b_cleanMilks=(s.b_cleanMilks||0)+1;s.b_milkDays=(s.b_milkDays||0)+1}};
 const ASKJ=[
@@ -154,6 +178,17 @@ const ASKJ=[
   set:['b_askPage'],letgo:'goat',...FILLED,fx:s=>{FILLED.fx(s);delete s.b_flat}},
  {if:s=>!s.b_askPage,say:s=>[q('milkask',0),q('milkask',1),q('milkask',2),q('milkask',3)],set:'b_askPage',letgo:'goat'},
  {say:"I ask her, out loud, quietly. Her ear turns toward me. She goes on chewing."}];
+
+/* the jar: strained straight from the pail (a jar off the shelf on the way) */
+const POUR={if:s=>!!s.b_pailFull,unset:'b_pailFull',set:'b_jarred',hint:true,
+ say:s=>has('b_milk')?"I strain it into the jar with the rest. The jar is full to the neck now.":["I take a clean jar off the shelf and strain the milk into it through the cheesecloth.",q('milkcool',0)],
+ fx:s=>{if(has('b_milk'))return;if(has('b_jar')){BL.drop('b_jar')}if(BL.give('b_milk')){const m=s.items.b_milk;if(m){m.st='fresh';delete m.chilled}}}};
+/* grain straight into her tray */
+const TIP={if:s=>!s.b_grainOn&&!s.b_pailFull&&!has('b_grain'),set:'b_grainOn',hint:true,sfx:['soft_1',{v:.1}],
+ say:"I lift the lid, fill the scoop and tip it into her tray. She steps up to it at once, and her whole body changes: still, busy, content."};
+/* mark 1 on the barn beam shows from the kidding night (or chapter three) */
+const markOn=s=>!!s.b_kids||chap(s)>=3;
+function kidMark(s){if(s.b_kidMark)return;s.b_kidMark=1;setTimeout(()=>{try{BL.write(["Going back out past the lantern I look up. On the beam over the door, scratched small, a little cairn. It was there all along."],{kind:'notice'})}catch(e){}},BL.instant?0:2600)}
 
 /* ================= the range: a draw, a release, and the arrow that waits for you to quit ================= */
 const SHOOT=[
@@ -249,10 +284,74 @@ const AIR={
 const B_LOOP=s=>!!s.b_jarred&&!!s.b_eggsDay;
 const AWAY={b_barn:["The lantern in the barn. She is waiting.","Go back to the barn."],b_coop:["Hens mutter past the pens.","Go to the hen house."]};
 const AT=(t,step)=>{const p=t.split('.')[0];if(BL.S&&BL.S.place==p)return {t,...step};const w=AWAY[p]||[step.hint,step.hint2];return {to:p,hint:w[0],hint2:w[1]}};
+/* the milking (MYSTERY.md 3.18): the first time six steps (grain, the cloth, stay, ask, milk, the jar); after that
+   three (grain, milk, the jar), the washing done by hands that know it. From chapter four the taking verbs have gone
+   quiet, so the same work answers open, stay and release. */
+const late4=s=>chap(s)>=4;
+function milkStep(s){
+ if(s.b_milkedToday&&!s.b_pailFull)return null;
+ const first=!(s.b_milkDays||0);
+ if(s.b_spilt)return AT('b_barn.pail',{v:'take',hint:'The pail is on its side in the straw.',hint2:'Set the pail upright.'});
+ if(!s.b_grainOn&&!s.b_pailFull){
+  if(has('b_grain'))return AT('b_barn.tray',{item:'b_grain',hint:'She watches the empty tray more than you.',hint2:'Tip the grain into her tray.'});
+  return AT('b_barn.bin',{v:late4(s)?'open':'take',hint:'Her ear keeps going to the empty tray. She wants grain first.',hint2:'Scoop grain into her tray.'})}
+ if(first&&!s.b_clean&&!s.b_pailFull){
+  if(has('b_cloth'))return st('b_cloth')!='warm'?AT('b_barn.bucket',{item:'b_cloth',hint:'A bucket of warm water, steaming.',hint2:'Dip the cloth in the warm water.'})
+   :AT('b_barn.udder',{item:'b_cloth',hint:'Her udder is full, and gritty with straw.',hint2:'Wash her with the warm cloth.'});
+  return AT('b_barn.cloth',{v:'take',hint:'Her udder is gritty with straw. A cloth hangs by the door, by the warm bucket.',hint2:'Take the cloth and wash her.'})}
+ if(!s.b_pailFull){
+  if(s.b_flat&&!s.b_soft)return AT('b_barn.juniper',{v:'stay',hint:'Her ear is flat to her head. My hands were loud.',hint2:'Stay still beside her.'});
+  if(first&&!s.b_settled&&!s.b_askPage&&(!BL.grip||BL.grip('stay')!='hidden'))return AT('b_barn.juniper',{v:'stay',hint:'She keeps one ear on my hands. She doesn\'t know me yet.',hint2:'Stay beside her a moment.'});
+  if(first&&!s.b_askPage)return AT('b_barn.juniper',{v:'ask',hint:'She stands for me now, head in the grain.',hint2:'Ask her.'});
+  return AT('b_barn.udder',{v:late4(s)?'stay':'make',hint:'Her udder is full and warm.',hint2:'Milk her. Squeeze slowly, with the glow.'})}
+ return AT('b_barn.pail',{v:late4(s)?'release':'take',hint:'The pail is full and warm. Milk wants clean glass.',hint2:'Strain it into a jar.'})}
+const eggStep=s=>s.b_eggsDay===s.day?null:AT('b_coop.nests',{v:late4(s)?'open':'take',hint:'Warm straw in the nest boxes. The hens hide them.',hint2:'Look in the nest boxes.'});
+function coopStep(s){if(s.b_coopShut)return null;
+ if(s.place!='b_coopyard')return {to:'b_coopyard',hint:'Dusk. The coop door stands open.',hint2:'Go out to the coop door.'};
+ if(!rd('b_packed'))return {t:'b_coopyard.gap',v:'read',hint:'The ground under the wire is worn smooth.',hint2:'Look at the gap under the wire.'};
+ if(!s.b_latchFixed){if(has('b_wire'))return {t:'b_coopyard.door',item:'b_wire',hint:'A bent latch holds nothing.',hint2:'Bind the latch with the wire.'};
+  if(!s.b_wireTaken)return {to:'b_coop',hint:'A coil of wire hangs in the hen house.',hint2:'Go in for the wire.'}}
+ return {t:'b_coopyard.door',v:late4(s)?'release':'make',hint:'Something comes through the gap every night.',hint2:'Shut the coop door.'}}
+function hawkStep(s){if(s.b_hensIn)return null;
+ if(!rd('b_hawk'))return {t:'b_coopyard.shape',v:'read',hint:'The hens have all gone still at once.',hint2:'Watch the hens.'};
+ return {t:'b_coopyard.hens',v:late4(s)?'stay':'make',hint:'A shape turning over the field.',hint2:'Get the hens in.'}}
+function kidStep(s){if(s.b_kids)return null;
+ if(s.place!='b_pen')return {to:'b_pen',hint:'From the pens, a low sound I haven\'t heard her make.',hint2:'Go to the pens.'};
+ if(!kidArt(s))return null;
+ if(!rd('b_paw'))return {t:'b_pen.kj',v:'read',hint:'She paws the straw, and lies down, and gets up.',hint2:'Watch her.'};
+ return {t:'b_pen.kj',v:'stay',hint:'She doesn\'t need my hands. She needs me still.',hint2:'Stay with her.'}}
+function hardStep(s){if(s.b_buck)return null;
+ if(!rd('b_hay'))return s.place=='b_loft'?{t:'b_loft.bales',v:'read',hint:'The bales, and the winter.',hint2:'Count the bales.'}:{to:'b_loft',hint:'The loft. The hay has to last the winter.',hint2:'Climb to the hay loft.'};
+ return s.place=='b_pasture'?{t:'b_pasture.buck',v:'stay',hint:'Hay for four. Five in the pens.',hint2:'Go to the buckling.'}:{to:'b_pasture',hint:'Hay for four. Five in the pens.',hint2:'Go out to the pasture.'}}
+const iceStep=s=>s.b_iceBroken?null:AT('b_barn.trough',{v:'open',hint:'The trough is a stone of ice. They stand and look at it.',hint2:'Break the ice.'});
+function stagStep(s){if(s.place!='b_north'&&s.place!='b_trail')return {to:'b_north',hint:'At dusk, the north field.',hint2:'Go up to the north field.'};
+ if(s.place=='b_trail')return rd('b_rub')?{to:'b_north',hint:'He passes this way.',hint2:'Back down to the field.'}:{t:'b_trail.rub',v:'read',hint:'Shredded bark at knee height.',hint2:'Look at the bark.'};
+ if(!rd('b_drift'))return {t:'b_north.mist',v:'read',hint:'The mist lies low over the field, moving.',hint2:'Watch which way the mist goes.'};
+ if(!windRight(s))return null;
+ if(!s.b_sideFound)return {t:'b_north.beside',hint:'Something pale, when I am not looking at it.',hint2:'Look beside it, not at it.'};
+ return null}
+/* goals (MYSTERY.md 2, 5.1): read by T1's engine; also used here for steps and reasons */
+const BGOALS=[
+ {id:'b_g_milk',kind:'need',w:3,busy:1,at:'b_barn',sign:'b_ear',if:s=>((s.been||[]).includes('b_barn')||!!s.a_firstFire)&&(!s.b_milkedToday||!!s.b_pailFull),done:s=>!!s.b_milkedToday&&!s.b_pailFull,
+  need:'milk her',why:s=>s.b_pailFull?'the milk is warm. it will not stay sweet like this':'she is calling. her udder is tight and hot',dawn:'The goats want slow hands.',step:milkStep,
+  answer:["She lets the last of it go and lifts her head out of the grain, lighter."]},
+ {id:'b_g_eggs',kind:'need',w:2,at:'b_coop',if:s=>(s.been||[]).includes('b_coop')||!!s.b_jarred,done:s=>s.b_eggsDay===s.day,need:'find the eggs',why:'supper. the hens hide them',step:eggStep},
+ {id:'b_g_hawk',kind:'need',w:9,at:'b_coopyard',sign:'b_hawk',if:s=>s.place=='b_coopyard'&&!s.b_hensIn&&(s.been||[]).includes('b_coopyard'),done:s=>!!s.b_hensIn,need:'get the hens in',why:'the hens freeze and look up',step:hawkStep},
+ {id:'b_g_coop',kind:'need',w:4,at:'b_coopyard',sign:'b_packed',byDark:1,if:s=>late(s)&&(s.been||[]).includes('b_coop'),done:s=>!!s.b_coopShut,need:'shut the coop',why:'the gap under the wire is worn smooth',step:coopStep},
+ {id:'b_g_kids',kind:'need',w:4,at:'b_pen',sign:'b_paw',if:s=>chap(s)>=2&&sea(s)=='spring'&&!s.b_kids,done:s=>!!s.b_kids,need:'sit with Juniper',why:'she paws the straw and lies down, and gets up',step:kidStep},
+ {id:'b_g_clean',kind:'need',w:2,at:'b_barn',if:s=>sea(s)=='summer'&&chap(s)>=2&&(s.b_cleanMilks||0)<2&&(!s.b_milkedToday||!!s.b_pailFull),done:s=>(s.b_cleanMilks||0)>=2,need:'milk clean',why:'the milk sours by noon. something is in it',step:milkStep},
+ {id:'b_g_hard',kind:'need',w:2,at:'b_loft',sign:'b_hay',if:s=>sea(s)=='fall'&&chap(s)>=4&&!s.b_buck,done:s=>!!s.b_buck,need:"do the barn's hard work",why:'hay for four, not five',step:hardStep},
+ {id:'b_g_ice',kind:'need',w:3,at:'b_barn',if:s=>winter(s)&&!s.b_iceBroken,done:s=>!!s.b_iceBroken,need:'open the water for them',why:'the trough is a stone of ice',step:iceStep},
+ {id:'b_g_stag',kind:'clue',w:1,at:'b_north',sign:'b_rub',if:s=>!!s.butch&&s.stag!='taken'&&!s.b_released&&late(s),done:s=>s.stag=='taken'||!!s.b_released||s.b_stagGone===s.day,need:'go up to the north field at dusk',why:'his path is rubbed raw, knee high',step:stagStep}];
+const BGMAP=Object.fromEntries(BGOALS.map(g=>[g.id,g]));
+const bnw=(id,st)=>{const g=BGMAP[id],s=BL.S||{};if(!st||!g)return st;if(st.need==null)st.need=g.need;if(st.why==null)st.why=typeof g.why=='function'?g.why(s):g.why;st.goal=id;return st};
 function guide(s,o){
  if(o&&o.page)return null;
  if(!String(s.place||'').startsWith('b_'))return null;
- if(s.b_loop1||B_LOOP(s)){s.b_loop1=1;return null}
+ if(s.b_loop1||B_LOOP(s)){s.b_loop1=1;
+  const g=BGOALS.filter(g=>(!g.if||g.if(s))&&!g.done(s)).sort((a,b)=>(b.w||1)-(a.w||1))[0];
+  if(!g)return null;const st=g.step(s);return st?bnw(g.id,{...st,prio:'low'}):null}
+ if(!s.b_jarred){const st=milkStep(s);if(st)return bnw('b_g_milk',st)}
  if(!s.b_jarred){
   if(s.b_spilt)return AT('b_barn.pail',{v:'take',hint:'The pail is on its side in the straw.',hint2:'Set the pail upright.'});
   if(!s.b_grainOn&&!s.b_pailFull){
@@ -268,7 +367,7 @@ function guide(s,o){
    return AT('b_barn.udder',{v:'make',hint:'Her udder is full and warm.',hint2:'Milk her. Squeeze slowly, with the glow.'})}
   if(!has('b_jar')&&!has('b_milk'))return AT('b_barn.shelf',{v:'take',hint:'The pail is full and warm. Clean jars on the shelf.',hint2:'Take a clean jar.'});
   return AT('b_barn.pail',{item:has('b_jar')?'b_jar':'b_milk',hint:'Milk wants clean glass.',hint2:'Pour the milk into the jar.'})}
- if(!s.b_eggsDay)return AT('b_coop.nests',{v:'take',hint:'Warm straw in the nest boxes.',hint2:'Look in the nest boxes.'});
+ if(!s.b_eggsDay)return bnw('b_g_eggs',AT('b_coop.nests',{v:'take',hint:'Warm straw in the nest boxes. The hens hide them.',hint2:'Look in the nest boxes.'}));
  return null}
 
 /* ================= the region ================= */
@@ -282,6 +381,15 @@ const MILK_DRIFT=()=>{let o='';const dur=(d,off)=>`--d:${d}s;animation-delay:-${
 BL.region({
  id:'b',
  guide,
+ goals:BGOALS,
+ signs:SIGNS,
+ glyphs:GLYPHS,
+ echoes:[{id:'b_e_eggs',if:s=>!!s.b_latchFixed,wait:{nights:1},at:'b_coop',line:"Three eggs in the straw, still warm. Nobody spent the night afraid."}],
+ weather:{hail:{signs:['b_bunch'],
+  ready:{hens:s=>!!s.b_hensIn&&!!s.b_coopShut,hay:s=>!!s.b_loftShut},
+  exposed:{hens:'the hens are out',hay:'the loft door is open'},
+  after:{hens:["Hail in the night, loud on the coop roof. In the morning every hen is on the bar, ruffled and indignant, and dry.","Hail in the night. In the morning one hen is missing from the bar, and there are feathers under the hedge where she ran."],
+   hay:["The loft door held. The hay still smells of summer.","The hail came in at the loft door. The near bales are wet through and steaming, and I fork the tops out to dry."]}}},
  public:['butch','bow','stag'],
  art:ART,
  live:{b_barn:HS.LIVE.barn,mmilk:(s,n)=>(MILK_LIVE0?MILK_LIVE0(s,n):'')+MILK_DRIFT(),b_range:HS.LIVE.range,b_northA:(s,n)=>HS.LIVE.arc_north?HS.LIVE.arc_north(s,n):'',b_loftA:(s,n)=>HS.LIVE.animals_loft?HS.LIVE.animals_loft(s,n):'',
@@ -299,7 +407,7 @@ BL.region({
   b_pen:{art:s=>kidArt(s)?'animals_kid':'animals_pen',where:'The pens',view:900,kind:'barn',dot:[1100,420],
    head:(s,first)=>first?'Further in, past the lantern.':null,
    enter:(s,first)=>{if(kidStart(s))return [q('animals_kidding',1)];return first?[q('animals_herd',0),q('animals_herd',1),q('animals_herd',2)]:null},
-   onSit:[{if:s=>kidArt(s)&&!s.b_kids,say:[q('animals_kidsit',0),q('animals_kidsit',1),q('animals_kidsit',2),q('animals_kidsit',3)],set:'b_kids',skilled:'b_kids',letgo:'kidsit'},
+   onSit:[{if:s=>kidArt(s)&&!s.b_kids,say:[q('animals_kidsit',0),q('animals_kidsit',1),q('animals_kidsit',2),q('animals_kidsit',3)],set:'b_kids',skilled:'b_kids',letgo:'kidsit',fx:kidMark},
      {if:s=>!s.b_herdwatch&&!kidArt(s),set:'b_herdwatch',say:[q('animals_herdwatch',0),q('animals_herdwatch',1),q('animals_herdwatch',2),q('animals_herdwatch',3)]}],
    life:s=>[q('animals_one',0)],
    colored:s=>!!s.b_burrOut,
@@ -469,13 +577,16 @@ BL.region({
  things:{
   /* ---------------- the barn: Juniper and the pail ---------------- */
   'b_barn.juniper':{at:[600,600,150,90],label:'The white goat',mat:'alive',snd:['animals_goat_4',{v:.06}],
+   sign:s=>!s.b_grainOn&&!s.b_pailFull?'b_ear':(s.b_pailFull||s.b_milkedToday)?'b_cud':null,
+   read:[{if:s=>!s.b_grainOn&&!s.b_pailFull,sign:'b_ear',say:"Every time I move, her ear goes to the empty tray, and back to me. She is listening for grain."},
+    {sign:'b_cud',say:"She chews her cud, slow, her eyes half shut. Nothing in her is waiting for anything."}],
    look:s=>s.b_flat&&!s.b_soft?"Her ear is flat to her head. She stands stiff, chewing nothing.":s.b_grainOn&&!s.b_pailFull?"Her head is down in the grain. She has decided to let me stay.":hotT('barn','eye'),
    look2:s=>s.b_flat&&!s.b_soft?"Still flat. The whole of her listening to my hands.":hotT('barn','eye',true),
    nudge:s=>!s.b_grainOn?["{note:she watches the tray more than me}"]:!s.b_clean?["{note:a warm cloth first}"]:null},
   'b_barn.udder':{at:[693,688,45,35],label:'Her udder',mat:'alive',
    look:s=>s.b_pailFull?"Soft now, and slack. She is lighter for it.":s.b_clean?"Clean, warm, full and tight.":"Full and tight. Straw stuck to it, and a little dust.",
-   vname:{make:'Milk her'},
-   verbs:{make:MILKHAND},
+   vname:{make:'Milk her',stay:s=>late4(s)?'Milk her':null},
+   verbs:{make:MILKHAND,stay:[...MILKHAND.map(r=>({...r,if:s=>late4(s)&&(!r.if||r.if(s))})),{say:"I rest my hand on her flank and leave it there."}]},
    use:{b_cloth:[{if:s=>st('b_cloth')!='warm',say:"The dry cloth only moves the straw around. She shivers her skin at it. {note:warm, and wet}"},
      {if:s=>!s.b_grainOn,say:"I reach under with the cloth. She steps away from it, toward the empty tray."},
      {say:"I wash her with the warm cloth, slowly, the way I'd wash a face. She leans her weight into it.",set:'b_clean',hint:true}],
@@ -485,7 +596,9 @@ BL.region({
    verbs:{stay:{say:[q('goateye',0),q('goateye',1),q('goateye',2)],letgo:'goateye'}}},
   'b_barn.pail':{at:[895,745,60,60],label:'The pail',mat:'metal',world:s=>s.b_pailFull?'b_milkw':null,
    look:s=>s.b_spilt?"The pail lies on its side in the straw, a hoof print in the bottom.":s.b_pailFull?hotT('barn','milk'):hotT('barn','pail'),
-   verbs:{take:[{if:s=>!!s.b_spilt,say:"I set the pail upright and wipe the rim with my sleeve.",unset:'b_spilt'},{if:s=>!!s.b_pailFull,say:"Heavy, and warm against my leg. I set it down again, carefully. {note:something to strain it into}"},{say:"I slide the pail under her, where it was. It gives back the lantern."}],
+   vname:{take:s=>s.b_pailFull?'Strain it into a jar':null,release:'Strain it into a jar'},
+   verbs:{take:[{if:s=>!!s.b_spilt,say:"I set the pail upright and wipe the rim with my sleeve.",unset:'b_spilt'},POUR,{if:s=>!!s.b_pailFull,say:"Heavy, and warm against my leg. I set it down again, carefully. {note:something to strain it into}"},{say:"I slide the pail under her, where it was. It gives back the lantern."}],
+    release:[POUR,{say:"Nothing in it yet."}],
     listen:[{if:s=>!!s.b_pailFull,say:"I lean over it. A faint hiss as the foam settles."},{say:"I flick it with a finger. A clean ring."}]},
    use:{b_jar:[{if:s=>!s.b_pailFull,say:"There's nothing in the pail to pour."},
      {if:s=>has('b_milk'),say:"I strain it into the jar with the rest. The jar is full to the neck now.",unset:'b_pailFull',set:'b_jarred',hint:true},
@@ -497,11 +610,14 @@ BL.region({
    accepts:['b_grain']},
   'b_barn.bin':{at:[1180,750,60,50],label:'The grain bin',draw:D.bin,mat:'wood',
    look:"A grain bin with a heavy lid, a tin scoop hung on its side. Oats and barley.",
-   verbs:{take:[{if:s=>has('b_grain'),say:"I have a scoop already."},{say:"I lift the lid and fill the scoop. She turns her head at the sound, both ears forward.",give:'b_grain',sfx:['soft_1',{v:.1}]}],
-    open:{say:"I lift the lid. Grain, and the smell of a dry summer."}}},
+   vname:{take:s=>!s.b_grainOn&&!s.b_pailFull?'Scoop grain for her':null,open:s=>!s.b_grainOn&&!s.b_pailFull?'Scoop grain for her':null},
+   verbs:{take:[TIP,{if:s=>has('b_grain'),say:"I have a scoop already."},{say:"I lift the lid and fill the scoop. She turns her head at the sound, both ears forward.",give:'b_grain',sfx:['soft_1',{v:.1}]}],
+    open:[TIP,{say:"I lift the lid. Grain, and the smell of a dry summer."}]}},
   'b_barn.cloth':{at:[300,430,40,50],label:'A cloth on a nail',when:s=>!s.b_clothTaken,draw:D.cloth,mat:'fibre',
    look:"A clean cloth hangs on a nail by the door.",
-   verbs:{take:{say:"I take the cloth off its nail.",give:'b_cloth',set:'b_clothTaken'}}},
+   vname:{take:s=>s.b_grainOn&&!s.b_clean?'Wash her':null},
+   verbs:{take:[{if:s=>!!s.b_grainOn&&!s.b_clean&&!s.b_pailFull,set:'b_clean',hint:true,say:"I take the cloth off its nail, dip it in the warm bucket and wring it out, and wash her udder slowly, the way I'd wash a face. She leans her weight into it. I hang the cloth back on its nail."},
+     {say:"I take the cloth off its nail and dip it in the warm bucket on the way past. It steams in my hands.",give:'b_cloth',set:'b_clothTaken',fx:s=>{const c=s.items.b_cloth;if(c)c.st='warm'}}]}},
   'b_barn.bucket':{at:[170,780,50,50],label:'The bucket of warm water',draw:D.bucket,mat:'water',
    look:"A bucket of water, still warm. Somebody carried it out here not long ago. Or it is the kind of bucket that stays warm.",
    verbs:{listen:{say:"Water, settling. A thread of steam goes up and leans toward the lantern."}},
@@ -512,7 +628,8 @@ BL.region({
   'b_barn.trough':{at:[1440,780,100,40],label:'The cold trough',draw:D.trough,mat:'water',
    look:s=>winter(s)&&!s.b_iceBroken?"The trough wears a lid of ice.":"A trough of cold water from the spring, under the eaves. Cold enough to ache.",
    verbs:{make:[{if:s=>winter(s)&&!s.b_iceBroken,say:q('animals_winter',0).split('. ').slice(1).join('. ')||"I break the ice with my fist.",set:'b_iceBroken',hint:true},{say:"I trail my hand in it until my fingers ache."}],
-    open:[{if:s=>winter(s)&&!s.b_iceBroken,say:"I break the ice with my fist. It comes up in plates, ringing, and the water under it is black and alive.",set:'b_iceBroken',hint:true},{say:"Nothing to open. Only cold water."}],
+    open:[{if:s=>winter(s)&&!s.b_iceBroken&&!!s.m_crowsCalm,say:["I break the ice with my fist. It comes up in plates, ringing, and the water under it is black and alive.","A black crow walks the ice at the far end of the trough beside me, and does not lift off.","{note:she told them about me}"],set:'b_iceBroken',hint:true},
+     {if:s=>winter(s)&&!s.b_iceBroken,say:["I break the ice with my fist. It comes up in plates, ringing, and the water under it is black and alive.","A black crow on the eave lifts off at the sound, and goes."],set:'b_iceBroken',hint:true},{say:"Nothing to open. Only cold water."}],
     listen:{say:"A slow drip from the pipe. Each one a small bell."}},
    use:{b_milk:[{if:s=>st('b_milk')=='clabber',say:"Too late for cold. It has set already, and it's good."},
      {say:[q('milkcool',1),q('milkcool',2)],hint:true,fx:s=>{const m=s.items.b_milk;if(m)m.chilled=1;if(chap(s)>=2&&!s.b_gh0){s.b_gh0=1;BL.ghost("where the toad sits is the coldest",s=>{const v=s.items.b_milk;return !!(v&&Array.isArray(v.at)&&v.at[0]=='c_spring')})}}}],
@@ -520,19 +637,21 @@ BL.region({
     b_cloth:{say:"I wet the cloth. Cold, now. She would flinch from it.",state:{item:'b_cloth',to:'dry'}},
     '*':{say:"I hold it under the water a moment. Nothing comes of it but cold hands."}}},
   'b_barn.lantern':{at:[1180,250,70,80],label:'The lantern',look:hT('barn','lantern'),verbs:{listen:{say:"It hums. A small, steady sound, like a held note."}}},
-  'b_barn.beam':{at:[560,50,80,40],label:'The beam',mark:1,look:s=>{const L=[].concat(hotT('barn','beam')||[]);
+  'b_barn.beam':{at:[560,50,80,40],label:'The beam',look:s=>{const L=[].concat(hotT('barn','beam')||[]);if(!markOn(s))return L;
     /* the marks thread (C13): the engine keeps mark 1 in S.marks after this look; the first time, the hand notes it */
     if(!(s.marks||[]).includes(1))L.push((s.marks||[]).includes(0)?'{note:the little cairn again. a piece of something}':'{note:a little cairn. a piece of something}');return L},look2:hT('barn','beam',true)},
   'b_barn.nest':{at:[330,90,70,50],label:'The swallow nest',look:hT('barn','nest'),verbs:{listen:{say:"Something inside it shifts, and settles, and shifts."}}},
   'b_barn.hay':{at:[1450,560,140,80],label:'The hay',mat:'fibre',look:hT('barn','hay'),
-   verbs:{take:[{if:s=>has('b_hay'),say:"My arms are full of it already."},{say:"I pull an armful of hay from the pile. It prickles through my sleeves.",give:'b_hay'}]}},
+   verbs:{take:[{if:s=>has('b_hay'),say:"My arms are full of it already."},{say:"I pull an armful of hay from the pile. It prickles through my sleeves.",give:'b_hay'}],
+    open:[{if:s=>has('b_hay'),say:"My arms are full of it already."},{say:"I pull an armful loose from the pile. It prickles through my sleeves.",give:'b_hay'}]}},
   'b_barn.yard':{at:[60,620,50,140],label:'The barn door',look:"The barn door, and the yard going blue beyond it.",go:'a_yard'},
   'b_barn.on':{at:[1540,360,60,140],label:'Further in',look:"Past the lantern the barn goes on further than it looked from the door.",go:'b_pen'},
   'b_barn.shed':{at:[120,300,60,110],label:'The side door',look:"A side door, and a breath of colder air from the shed beyond it.",go:'b_butch'},
   'b_barn.back':{at:[1540,660,60,90],label:'The back door',look:"The back door stands open on the north field. Straw bales out there, and a post.",go:'b_range'},
 
   /* ---------------- the pens: Bramble, the burr; in spring, the kidding ---------------- */
-  'b_pen.juniper':{at:[620,520,150,110],label:'Juniper',when:s=>!kidArt(s),world:'b_vgoat',mat:'alive',look:hT('animals_pen','juniper'),look2:hT('animals_pen','juniper',true),
+  'b_pen.juniper':{at:[620,520,150,110],label:'Juniper',when:s=>!kidArt(s),world:'b_vgoat',mat:'alive',sign:s=>warnDay(s)?'b_bunch':null,
+   read:{sign:'b_bunch',say:"They stand bunched at the gate end of the pen, tails down, all facing away from the west. Even Bramble."},look:hT('animals_pen','juniper'),look2:hT('animals_pen','juniper',true),
    verbs:{stay:{say:[q('animals_one',0),q('animals_one',1),q('animals_one',2)],letgo:'herd'},listen:{say:"Her breath, slow and even. Bramble's, a little quicker. Then not."}}},
   'b_pen.stand':{at:[630,630,220,50],label:'The milking stand',when:s=>!kidArt(s),glyph:'hand',mat:'wood',look:hT('animals_pen','stand')},
   'b_pen.bramble':{at:[1180,600,140,110],label:'Bramble',when:s=>!kidArt(s),mat:'alive',snd:['animals_goat_7',{v:.06}],
@@ -554,6 +673,8 @@ BL.region({
    verbs:{take:{say:["I lift the latch and drop it again. She watches how I do it, with great interest.",{e:"Close every gate behind you."}]}}},
   'b_pen.manger':{at:[1000,700,80,30],label:'The manger',when:s=>!kidArt(s),draw:D.manger,mat:'wood',
    look:s=>s.b_mangerFull?"Hay in the manger. They pull at it, and waste half of it on the floor.":"The manger, nearly empty. A few stems in the corners.",
+   vname:{release:'Fork hay in'},
+   verbs:{release:[{if:s=>!s.b_mangerFull,say:"I fork hay from the pile into the manger. Both heads go down into it at once.",set:'b_mangerFull',hint:true,fx:s=>{if(winter(s))s.b_hayDown=1}},{say:"The manger is full. They pull at it, and waste half of it on the floor."}]},
    use:{b_hay:{say:"I fork the hay into the manger. Both heads go down into it at once.",take:'b_hay',set:['b_mangerFull',...[]],hint:true,fx:s=>{if(winter(s))s.b_hayDown=1}},'*':{say:"They sniff it and go back to waiting for hay."}},accepts:['b_hay']},
   'b_pen.beam':{at:[985,100,80,40],label:'The beam over the pens',glyph:'eye',look:hT('animals_pen','beam')},
   'b_pen.ladder':{at:[195,330,70,250],label:'The ladder',look:hT('animals_pen','ladder'),go:'b_loft'},
@@ -561,10 +682,11 @@ BL.region({
   'b_pen.back':{at:[60,760,60,60],label:'Back toward the door',look:"Back past the lantern, toward the barn door.",go:'b_barn'},
   'b_pen.out':{at:[1540,760,60,60],label:'The pasture gate',when:s=>chap(s)>=2,look:"The pasture gate, and grass beyond it.",go:'b_pasture'},
   /* the kidding (spring, chapter two and on) */
-  'b_pen.kj':{at:[700,520,170,110],label:'Juniper, in the straw',when:kidArt,mat:'alive',
+  'b_pen.kj':{at:[700,520,170,110],label:'Juniper, in the straw',when:kidArt,mat:'alive',sign:s=>s.b_kids?null:'b_paw',
+   read:{sign:'b_paw',say:"She paws the straw into a hollow, and lies down, and gets up, and turns, and paws again."},
    look:s=>s.b_kids?"She licks them, chuckling low, and doesn't look at me at all.":q('animals_kidding',1),
    verbs:{take:[{if:s=>!s.b_kids,say:[q('animals_kidhelp',0),q('animals_kidhelp',1),q('animals_kidhelp',2)],grasp:true},{say:"She lets me touch her neck. Only her neck."}],
-    stay:[{if:s=>!s.b_kids,say:[q('animals_kidwatch',0),q('animals_kidwatch',1),q('animals_kidwatch',2)],set:'b_kids',skilled:'b_kids',letgo:'kidwatch',act:'animals_kidwatch'},{say:"I stay. She doesn't need me to. I stay anyway."}],
+    stay:[{if:s=>!s.b_kids,say:[q('animals_kidwatch',0),q('animals_kidwatch',1),q('animals_kidwatch',2)],set:'b_kids',skilled:'b_kids',letgo:'kidwatch',act:'animals_kidwatch',fx:kidMark},{say:"I stay. She doesn't need me to. I stay anyway."}],
     ask:{say:"I ask her if she's all right. She answers someone else, low, in the straw."}}},
   'b_pen.kids':{at:[850,770,150,60],label:'The kids',when:s=>kidArt(s)&&!!s.b_kids,mat:'alive',look:hT('animals_kid','kids'),
    verbs:{stay:[{if:s=>!s.b_kidsSeen,say:[q('animals_kids',0),q('animals_kids',1)],set:'b_kidsSeen',act:'animals_kids'},
@@ -574,7 +696,8 @@ BL.region({
   'b_pen.kback':{at:[60,760,60,60],label:'Back toward the door',when:kidArt,look:"Back past the lantern, toward the barn door.",go:'b_barn'},
 
   /* ---------------- the loft ---------------- */
-  'b_loft.bales':{at:[300,660,180,110],label:'The bales',mat:'fibre',
+  'b_loft.bales':{at:[300,660,180,110],label:'The bales',mat:'fibre',sign:s=>sea(s)=='fall'&&chap(s)>=4?'b_hay':null,
+   read:{sign:'b_hay',say:["I count them twice, the way the hand on the rafter did. Hay for four goats through the winter.","There are five in the pens."]},
    look:s=>s.b_counted?hotT('animals_loft','bales'):[q('animals_loft',1)],
    onLook:{if:s=>!s.b_counted,set:'b_counted'},
    verbs:{take:[{if:s=>has('b_hay'),say:"My arms are full already."},{say:"I pull an armful loose from the end bale. The loft is one armful emptier.",give:'b_hay'}],
@@ -582,7 +705,10 @@ BL.region({
     ask:{say:[q('animals_hayask',0),q('animals_hayask',1),{v:"What would you let go of?"}],set:'b_hayAsked'},
     release:{say:[q('animals_haylet',0),q('animals_haylet',1),q('animals_haylet',2)],letgo:'hay'}}},
   'b_loft.door':{at:[830,340,250,190],label:'The loft door',look:hT('animals_loft','door'),
-   verbs:{stay:{say:[q('animals_year0',0)],letgo:'loftdoor'}}},
+   vname:{take:s=>s.b_loftShut?'Open it':'Pull it shut',make:s=>s.b_loftShut?null:'Pull it shut'},
+   verbs:{take:[{if:s=>!s.b_loftShut,set:'b_loftShut',say:"I pull the loft door shut and drop the bar across it. The hay goes dark and smells stronger.",sfx:['creak_3',{v:.08}]},{unset:'b_loftShut',say:"I lift the bar and swing the loft door open on the field."}],
+    make:[{if:s=>!s.b_loftShut,set:'b_loftShut',say:"I pull the loft door shut and drop the bar across it. The hay goes dark and smells stronger."},{say:"It's barred."}],
+    stay:{say:[q('animals_year0',0)],letgo:'loftdoor'}}},
   'b_loft.drawing':{at:[1000,110,70,50],label:'A drawing on the rafter',
    look:s=>[q('animals_hayback',0),q('animals_hayback',2),q('animals_hayback',3)]},
   'b_loft.mark':{at:[1210,390,60,50],label:'A scratched mark',glyph:'circle',look:hT('animals_loft','mark')},
@@ -596,7 +722,9 @@ BL.region({
   'b_coop.nests':{at:[190,590,110,50],label:'The nest boxes',mat:'fibre',
    look:hT('animals_coop','nests'),
    verbs:{take:[{if:s=>!s.b_eggsDay||s.b_eggsDay!==s.day,say:[q('animals_eggs',0),q('animals_eggs',1)],essentials:"Clean, unwashed eggs: leave the bloom on.",give:'b_egg',fx:s=>{s.b_eggsDay=s.day},act:'animals_eggs'},
-     {say:"I leave the last one, the way somebody always did."}]}},
+     {say:"I leave the last one, the way somebody always did."}],
+    open:[{if:s=>s.b_eggsDay!==s.day,say:[q('animals_eggs',0),q('animals_eggs',1)],give:'b_egg',fx:s=>{s.b_eggsDay=s.day},act:'animals_eggs'},{say:"I leave the last one, the way somebody always did."}]},
+   vname:{open:'Look under the straw'}},
   'b_coop.speckle':{at:[380,590,90,70],label:'The barred hen',mat:'alive',
    look:s=>s.b_speckleAsk?"She sits flat and calm now, her eyes open, the dish at her elbow.":s.b_dishFull?"She drinks without getting up, a long time, her eyes closing between swallows.":q('animals_brood',0),
    look2:s=>s.b_speckleAsk||s.b_dishFull?null:q('animals_brood',1),
@@ -631,17 +759,24 @@ BL.region({
    verbs:{take:{say:[q('animals_hawkrun',0),q('animals_hawkrun',1),q('animals_hawkrun',2)],set:'b_hensIn',hint:true,act:'animals_hawkrun'},
     make:{say:[q('animals_hawkrun',0),q('animals_hawkrun',1),q('animals_hawkrun',2)],set:'b_hensIn',hint:true,act:'animals_hawkrun'},
     ask:{say:[q('animals_hawkask',0),q('animals_hawkask',1),{v:"Then ask with your whole body."}]},
-    stay:{say:[q('animals_hawkwatch',0),q('animals_hawkwatch',1)]}}},
-  'b_coopyard.shape':{at:[860,200,140,60],label:'A shape, turning',when:s=>!s.b_hensIn,look:hT('animals_coopyard','shape'),verbs:{stay:{say:q('animals_hawkwatch',0)}}},
+    stay:[{if:s=>late4(s),say:[q('animals_hawkrun',0),q('animals_hawkrun',1),q('animals_hawkrun',2)],set:'b_hensIn',hint:true,act:'animals_hawkrun'},{say:[q('animals_hawkwatch',0),q('animals_hawkwatch',1)]}]},
+   vname:{stay:s=>late4(s)?'Bring them in':null}},
+  'b_coopyard.shape':{at:[860,200,140,60],label:'A shape, turning',when:s=>!s.b_hensIn,sign:'b_hawk',
+   read:{sign:'b_hawk',say:"Every hen has gone still at once, heads cocked, one eye on the sky. Over the field, something turns, and turns."},look:hT('animals_coopyard','shape'),verbs:{stay:{say:q('animals_hawkwatch',0)}}},
   'b_coopyard.door':{at:[330,580,50,80],label:'The coop door',draw:D.coopDoor,mat:'wood',go:'b_coop',
    look:s=>s.b_coopShut?(s.b_latchFixed?"Shut, and the wired latch holding it.":"Shut. The bent latch barely catches."):s.b_latchFixed?"The door stands open, warm light spilling out. The latch is wired straight now.":"The coop door stands open. The latch is bent; in the wind the door swings on it.",
    nudge:s=>s.b_latchFixed?null:["{note:a bent latch holds nothing}"],
    verbs:{make:[{if:s=>!!s.b_coopShut,say:"It's shut. I lift the latch and drop it again. Check it twice."},
      {if:s=>!s.b_latchFixed,say:"I swing the door shut. The bent latch catches, and the wind leans on the door, and it swings open again."},
      {say:[q('animals_latch',0),q('animals_latch',1)],set:'b_coopShut',hint:true,act:'animals_latch'}],
+    release:[{if:s=>!!s.b_coopShut,say:"It's shut, and the latch holds. I leave it."},
+     {if:s=>!s.b_latchFixed,say:"I swing the door shut. The bent latch catches, and the wind leans on the door, and it swings open again."},
+     {say:[q('animals_latch',0),q('animals_latch',1)],set:'b_coopShut',hint:true,act:'animals_latch'}],
     open:[{if:s=>!!s.b_coopShut,say:"I open the coop door again. Warm light spills out on the dirt.",unset:'b_coopShut'},{say:"It stands open already."}]},
+   vname:{release:'Shut it for the night'},
    use:{b_wire:[{if:s=>st('b_wire')=='loop',say:"A loop is no good on a latch. {note:straighten it}"},{say:"I bend the latch straight with my thumbs and bind it to the post with the wire, three turns. It holds now.",take:'b_wire',set:'b_latchFixed',hint:true}],'*':{say:"It doesn't belong on a door."}}},
-  'b_coopyard.gap':{at:[1180,730,80,40],label:'The gap under the wire',draw:D.snare,mat:'earth',
+  'b_coopyard.gap':{at:[1180,730,80,40],label:'The gap under the wire',draw:D.snare,mat:'earth',sign:'b_packed',
+   read:{sign:'b_packed',say:"Bare earth under the wire, packed smooth as a step, and a few red hairs caught on the bottom strand. Something comes through here every night."},
    look:s=>s.b_snare?"The snare, set in the gap. A loop of wire, waiting for whoever comes through.":[hotT('animals_coopyard','gap'),q('animals_coyote',1)],
    verbs:{take:[{if:s=>!!s.b_snare&&!s.b_foxDead,say:"I lift the snare out of the gap and coil the wire in my hand. The gap is only a gap again.",unset:'b_snare',give:'b_wire',fx:s=>{s.items.b_wire&&(s.items.b_wire.st='loop')}},{say:"Bare earth, packed smooth by feet that come this way every night."}],
     stay:{say:[q('animals_coysit',0),q('animals_coysit',1),q('animals_coysit',2)],letgo:'fox'}},
@@ -678,17 +813,19 @@ BL.region({
   'b_range.woods':{at:[200,520,90,70],label:'The trees at the field edge',look:"A path goes in under the trees, the way a deer would go.",go:'b_woods'},
 
   /* ---------------- the north field: the stag, seen sideways ---------------- */
-  'b_north.pale':{at:[1280,540,95,85],label:'Something pale at the far edge',when:s=>!s.b_sideFound&&s.stag!='taken'&&!s.b_released&&s.b_stagGone!==s.day,
+  'b_north.pale':{at:[1280,540,95,85],label:'Something pale at the far edge',when:s=>northOk(s)&&!s.b_sideFound&&s.stag!='taken'&&!s.b_released&&s.b_stagGone!==s.day,
    draw:s=>A.stag(1280,600,.42,.16),
    look:["Nothing. Mist, and the grass bent where something stood.","{note:it was there when I wasn't looking at it}"]},
-  'b_north.beside':{at:[1110,600,55,50],label:'The mist beside it',when:s=>!s.b_sideFound&&s.stag!='taken'&&!s.b_released&&s.b_stagGone!==s.day,
+  'b_north.beside':{at:[1110,600,55,50],label:'The mist beside it',when:s=>northOk(s)&&!s.b_sideFound&&s.stag!='taken'&&!s.b_released&&s.b_stagGone!==s.day,
    look:["I look at the mist beside the place, not at it.","And there it is, at the edge of my eye: the pale stag, standing, breathing."],
    onLook:{set:['b_sideFound','b_sideways'],fx:s=>{setTimeout(()=>BL.paint(),30)}}},
   'b_north.post':{at:[420,640,40,170],label:'The old post',look:hT('arc_north','post')},
   'b_north.bales':{at:[1000,580,90,60],label:'The far bales',look:hT('arc_north','bales')},
   'b_north.tracks':{at:[980,730,180,60],label:'The tracks',mat:'earth',look:s=>sea(s)=='winter'?hotT('arc_north','tracks'):["Split hooves, walking. Each print dark where the dew was pressed out of the grass. It came this way and didn't hurry."],
    verbs:{listen:{say:"Nothing. Then, far off, a hoof on a stone."}}},
-  'b_north.mist':{at:[700,600,240,40],label:'The mist',mat:'water',look:hT('arc_north','mist')},
+  'b_north.mist':{at:[700,600,240,40],label:'The mist',mat:'water',sign:'b_drift',
+   look:s=>rd('b_drift')&&!windRight(s)?"Today the mist drifts away from me, out over the far edge. Whatever is out there knows I am here.":hotT('arc_north','mist'),
+   read:{sign:'b_drift',say:s=>windRight(s)?"The mist comes toward me off the field, slow as breath. Whatever is out there cannot smell me from here.":"The mist drifts away from me, out over the far edge. Whatever is out there will smell me long before I see it. {note:another evening}"}},
   'b_north.back':{at:[90,800,70,50],label:'Back to the range',look:"Back across the field to the bales and the post.",go:'b_range'},
   'b_north.trail':{at:[1520,470,60,90],label:'A trail into the aspens',look:"A trail runs north out of the field, between aspens.",go:'b_trail'},
 
@@ -696,7 +833,8 @@ BL.region({
   'b_trail.eyes':{at:[180,520,150,200],label:'The aspens with eyes',look:hT('animals_trail','eyes'),mat:'wood'},
   'b_trail.tracks':{at:[800,760,90,70],label:'Tracks',mat:'earth',look:hT('animals_trail','tracks'),
    verbs:{stay:{say:[q('animals_track',0),q('animals_track',1)],letgo:'track'}}},
-  'b_trail.rub':{at:[1380,600,90,160],label:'Shredded bark',mat:'wood',look:hT('animals_trail','rub')},
+  'b_trail.rub':{at:[1380,600,90,160],label:'Shredded bark',mat:'wood',look:hT('animals_trail','rub'),sign:'b_rub',
+   read:{sign:'b_rub',say:"Bark shredded off at knee height, the wood under it raw and wet. Fresh. He passes here, and he isn't hiding it."}},
   'b_trail.bed':{at:[1060,790,150,34],label:'A pressed oval in the grass',world:'b_vstag',look:hT('animals_trail','bed'),
    verbs:{stay:{say:[q('animals_bed',0),q('animals_bed',1)],letgo:'bed',act:'animals_bed'}}},
   'b_trail.mist':{at:[800,520,300,50],label:'The mist between the trunks',look:hT('animals_trail','mist')},
@@ -710,11 +848,11 @@ BL.region({
   /* ---------------- the cool shed: the work, walked through in the empty air ---------------- */
   'b_butch.frame':{at:[65,420,50,260],label:'Words burned in the door frame',look:hT('butch','frame'),onLook:{set:'b_bxRead'}},
   'b_butch.curved':{at:[176,300,30,60],label:'The small curved knife',when:s=>!s.out_b_curved,draw:D.masks,
-   look:"A small curved knife, first on the rail. For opening.",verbs:{take:{say:"I take the small curved knife off the rail.",give:'b_curved',set:'out_b_curved'}}},
+   look:"A small curved knife, first on the rail. For opening.",verbs:{take:{say:"I take the small curved knife off the rail.",give:'b_curved',set:'out_b_curved'},open:{say:"I lift the small curved knife down off the rail.",give:'b_curved',set:'out_b_curved'}},vname:{open:'Lift it down'}},
   'b_butch.skinner':{at:[248,300,30,60],label:'The skinning knife',when:s=>!s.out_b_skinner,look:hT('butch','knives'),
-   verbs:{take:{say:"I take the skinning knife off the rail. Worn thin.",give:'b_skinner',set:'out_b_skinner'}}},
+   verbs:{take:{say:"I take the skinning knife off the rail. Worn thin.",give:'b_skinner',set:'out_b_skinner'},open:{say:"I lift the skinning knife down. Worn thin.",give:'b_skinner',set:'out_b_skinner'}},vname:{open:'Lift it down'}},
   'b_butch.cleaver':{at:[424,300,40,60],label:'The cleaver',when:s=>!s.out_b_cleaver,
-   look:"A cleaver, last on the rail. A saw hangs beside it.",verbs:{take:{say:"I take the cleaver down. Heavy at the front.",give:'b_cleaver',set:'out_b_cleaver'}}},
+   look:"A cleaver, last on the rail. A saw hangs beside it.",verbs:{take:{say:"I take the cleaver down. Heavy at the front.",give:'b_cleaver',set:'out_b_cleaver'},open:{say:"I lift the cleaver down. Heavy at the front.",give:'b_cleaver',set:'out_b_cleaver'}},vname:{open:'Lift it down'}},
   'b_butch.rail':{at:[300,250,200,30],label:'The knife rail',
    look:s=>["The knives hang in the order they'll be needed.",...(['b_curved','b_skinner','b_cleaver'].some(k=>s['out_'+k])?["Some of the hooks are empty."]:[])],
    use:{b_curved:{say:"I hang it back in its place.",take:'b_curved',unset:'out_b_curved'},b_skinner:{say:"I hang it back in its place.",take:'b_skinner',unset:'out_b_skinner'},b_cleaver:{say:"I hang it back in its place.",take:'b_cleaver',unset:'out_b_cleaver'},'*':{say:"Only knives on the rail."}},
@@ -827,7 +965,7 @@ BL.region({
   b_staglower:{art:'@here',fx:s=>{if(!s.grip.pts.lower)s.grip.pts.lower=s.ticks+1;s.b_stagGone=s.day},
    t:["I lower the bow. My arms go on shaking a while after.",q('stagstay',1)],c:[["Go on","@close"]]},
   /* the buckling, in the fall */
-  b_buck:{art:'@here',t:[q('animals_autumn',1),{v:"What do you do with him?"}],
+  b_buck:{art:'@here',t:()=>[q('animals_autumn',1),...(rd('b_hay')?["Hay for four. Five in the pens."]:[]),{v:"What do you do with him?"}],
    c:s=>s.butch?[["Walk him down the road","b_buckroad"],["Keep him another year","b_buckstay"],["Do what the shed taught me","b_buckshed"]]
      :[["I wouldn't know how","b_buckknow"],["Walk him down the road","b_buckroad"],["Keep him another year","b_buckstay"]]},
   b_buckknow:{art:'@here',t:[q('animals_buckknow',0),q('animals_buckknow',1)],c:[["Walk him down the road","b_buckroad"],["Keep him another year","b_buckstay"]]},
@@ -922,21 +1060,29 @@ BL.region({
   still:(s,p)=>{
    if(s.place=='b_barn'&&s.b_flat&&!s.b_soft){s.b_soft=1;return ["I keep still, and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."]}
    if(s.place=='b_range'&&!s.b_stagR&&s.stag!='taken'&&!s.b_released&&!BL.rhythmOn){s.b_stagR=1;setTimeout(()=>BL.paint(),40);return [q('rangestag',0)]}
-   if(s.place=='b_pen'&&kidArt(s)&&!s.b_kids){s.b_kids=1;s.skilledPending='b_kids';setTimeout(()=>BL.paint(),40);return [q('animals_kidwatch',1),q('animals_kidwatch',2)]}
+   if(s.place=='b_pen'&&kidArt(s)&&!s.b_kids){s.b_kids=1;s.skilledPending='b_kids';kidMark(s);setTimeout(()=>BL.paint(),40);return [q('animals_kidwatch',1),q('animals_kidwatch',2)]}
    return false},
   act:(s,c)=>{if(has('b_bow'))s.bow=1;else delete s.bow;if(!s.b_loop1&&B_LOOP(s))s.b_loop1=1},
   night:s=>{
    /* the coop: a door left open at night, a hen gone in the morning; the snare does what it does */
    if(s.b_snare&&!s.b_foxDead){s.b_foxDead=1}
    else if((s.been||[]).includes('b_coop')&&!s.b_coopShut&&!s.b_foxDead){s.b_hens=(s.b_hens==null?6:s.b_hens);if(s.b_hens>3){s.b_hens--;s.b_henLost=s.day}}
-   delete s.b_coopShut;
+   if(!(s.wx&&s.wx.kind=='hail'&&s.wx.day==s.day))delete s.b_coopShut;
    if(s.b_speckleAsk&&!s.b_hatched)s.b_hatched=1;
    /* the milking is a routine: morning and evening, same time */
-   ['b_grainOn','b_clean','b_flat','b_soft','b_spilt','b_hoofToday','b_pailFull','b_hensIn'].forEach(k=>delete s[k]);
+   s.b_hensSafe=!!s.b_hensIn&&!!s.b_coopShut;s.b_hensSafeD=s.day;
+   ['b_grainOn','b_clean','b_flat','b_soft','b_spilt','b_hoofToday','b_pailFull','b_hensIn','b_milkedToday','b_settled','b_warmForgive'].forEach(k=>delete s[k]);
    delete s.b_mangerFull;if(winter(s))delete s.b_iceBroken;
    /* milk that set is clabber now: the start of cultured butter in the kitchen */
    const m=s.items.b_milk;if(m&&m.st=='clabber'){s.items.b_clabber={st:null,at:m.at,temp:m.temp};delete s.items.b_milk}
    s.b_quiver=6;s.b_inBale=0;s.b_inGrass=0;delete s.b_drawing},
+  /* the hail night (MYSTERY.md 5.4): one morning-after line; a hen lost is the only loss, and a wet bale */
+  storm:(s,wx,ready)=>{if(!wx||wx.kind!='hail')return null;
+   const hens=ready&&ready.hens!=null?!!ready.hens:(s.b_hensSafeD==s.day?!!s.b_hensSafe:!!s.b_hensIn&&!!s.b_coopShut),hay=ready&&ready.hay!=null?!!ready.hay:!!s.b_loftShut;
+   delete s.b_coopShut;
+   if(!hens){s.b_hens=(s.b_hens==null?6:s.b_hens);if(s.b_hens>3)s.b_hens--;return "Hail in the night. In the morning one hen is missing from the bar, and there are feathers under the hedge where she ran."}
+   if(!hay){s.b_hayWet=s.day;return "The hail came in at the loft door. The near bales are wet through and steaming, and I fork the tops out to dry."}
+   return "Hail in the night, loud on the coop roof. In the morning every hen is on the bar, ruffled and indignant, and dry."},
   nightfall:s=>s.b_milkDays&&s.b_milkedDay!==s.day&&s.b_milked?(s.b_milkedDay=s.day,"Her milk is in a jar somewhere. My hands still smell of her."):s.stag=='taken'&&!s.b_nfStag?(s.b_nfStag=1,"It hangs in the shed where the cold moves. I can't find the place where the circle starts."):null
  },
  mini:{goats:s=>'in',stag:s=>s.stag!='taken'&&!s.b_released},
@@ -986,9 +1132,10 @@ if(BL.listenSfx)BL.listenSfx('b_',LISTEN);
   th.look=function(s,...r){s=s||BL.S||{};let L=typeof f=='function'?f.call(this,s,...r):f;if(L==null)return L;L=[].concat(L);
    const first=!(s.seen||{})[id];let n=0;return L.filter(x=>!isE(x)||(!first&&!n++))}}}
 const JUN={ask:ASKJ,listen:{say:"Her breath, slow. The grain grinding. The lantern's hum. Under it all, the milk, waiting.",sfx:['animals_goat_6',{v:.05}]},
- stay:[{if:s=>!!s.b_flat&&!s.b_soft,say:["I stay still beside her and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."],set:'b_soft',letgo:'goatcalm'},{say:[q('barnstay',0),q('barnstay',1)],letgo:'barnstay'}],
+ stay:[{if:s=>!!s.b_flat&&!s.b_soft,say:["I stay still beside her and let my breath go out, and out.","Her ear comes up, slowly, and turns toward me."],set:'b_soft',letgo:'goatcalm'},{say:[q('barnstay',0),q('barnstay',1)],letgo:'barnstay',set:'b_settled'}],
 };
 Object.defineProperty(T['b_barn.juniper'],'verbs',{get(){const s=BL.S||{};const o={...JUN};if(s.b_flat&&!s.b_soft)delete o.ask;return o},configurable:true});
+Object.defineProperty(T['b_barn.beam'],'mark',{get(){return markOn(BL.S||{})?1:undefined},configurable:true,enumerable:true});
 Object.defineProperty(T['b_north.stag'],'verbs',{get(){return stagVerbs(BL.S||{})},configurable:true});
 Object.defineProperty(T['b_north.stag'],'at',{get(){const s=BL.S||{};return STAGAT[s.place]||STAGAT.b_north},configurable:true});
 })();

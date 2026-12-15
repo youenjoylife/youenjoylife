@@ -556,14 +556,14 @@ const CHI={ch1:1,arc_ch2:2,arc_ch3:3,arc_ch4:4,arc_ch5:5,arc_ch6:6};
 const chapN=s=>CHI[s.chap]||(+String(s.chap||'').replace(/\D/g,'')||1);
 const beenAt=(s,p)=>(s.been||[]).includes(p);
 const day1=s=>(s.day||1)==1&&chapN(s)==1;
-const HUBS=[['b_barn','b_loop1',"The barn, across the yard. Something in there is calling.","Go to the barn."],
- ['c_pond','c_loop1',"The pond below the house. The ditch beside it has gone dry.","Go down to the pond."],
- ['d_garden','d_loop1',"The garden gate, past the yard. The beds are waiting.","Go to the garden."]];
+const HUBS=[['b_barn','b_loop1',"The barn, across the yard. Something in there is calling.","Go to the barn.",'see what is calling in the barn','a lantern is lit in there. who lit it?'],
+ ['c_pond','c_loop1',"The pond below the house. The ditch beside it has gone dry.","Go down to the pond.",'find where the water went','the ditch beside the pond has gone dry'],
+ ['d_garden','d_loop1',"The garden gate, past the yard. The beds are waiting.","Go to the garden.",'look at the garden','the beds are turned, and nothing planted']];
 function hubStep(s){
  if(!(s.taught||{}).sit)return null;
  const been=s.been||[],ok=p=>!!BL.pathTo&&!!BL.pathTo(p);
- for(const [p,,h,h2] of HUBS)if(!been.includes(p)&&ok(p))return {to:p,hint:h,hint2:h2};
- for(const [p,f,,h2] of HUBS)if(!s[f]&&ok(p))return {to:p,hint:h2.replace(/^Go( down)? to /,'Back to ').replace(/\.$/,'. Something there is not finished.'),prio:'low'};
+ for(const [p,,h,h2,need,why] of HUBS)if(!been.includes(p)&&ok(p))return {to:p,hint:h,hint2:h2,need,why};
+ for(const [p,f,,h2,need,why] of HUBS)if(!s[f]&&ok(p))return {to:p,hint:h2.replace(/^Go( down)? to /,'Back to ').replace(/\.$/,'. Something there is not finished.'),prio:'low',need,why};
  return null}
 /* the first evening after the catch: the sky, the prints, then sit, and she comes (lead: ahead of the night and the
    engine's own lessons). By now the guide points at a sign to read, not at the answer. */
@@ -1029,7 +1029,7 @@ BL.region({
    nudge:s=>s.a_stoneTaken&&!s.a_cairnFixed?["{note:which face saw the weather?}"]:null,
    use:{a_stone:[
      {if:s=>!rd('a_lichen')&&st('a_stone')!='flat'&&(s.a_rock||0)<2,inc:'a_rock',sfx:['arc_stone_2',{v:.1}],say:s=>s.a_rock?"It rocks again. {note:which way did it lie?}":["I set it in the gap low in the cairn.","It rocks. {note:which way did it lie?}"]},
-     {say:s=>[rd('a_lichen')||st('a_stone')=='flat'?"Lichen to the sky, the pale face down, in the gap on the second course.":"I turn it over, lichen up, and set it in the gap on the second course.","It settles with a small grinding sound, and doesn't rock.","On the pale face of the top stone, scratched small, a tiny cairn. The next cairn up the road shows a little higher against the sky."],sign:'a_lichen',sfx:['arc_stone_1',{v:.14,rate:.8}],take:'a_stone',set:'a_cairnFixed',fx:s=>{if(!s.marks.includes(0))s.marks.push(0)}}],
+     {say:s=>[rd('a_lichen')||st('a_stone')=='flat'?"Lichen to the sky, the pale face down, in the gap on the second course.":"I turn it over, lichen up, and set it in the gap on the second course.","It settles with a small grinding sound, and doesn't rock.","On the pale face of the top stone, scratched small, a tiny cairn. The next cairn up the road shows a little higher against the sky."],sign:'a_lichen',sfx:['arc_stone_1',{v:.14,rate:.8}],take:'a_stone',set:'a_cairnFixed',fx:s=>{if(!s.marks.includes(0))s.marks.push(0);askQ('m_q_marks')}}],
     a_loaf:{say:"Not here. The gatepost is where bread is left."},
     '*':{say:"It doesn't belong on a cairn."}}},
   'a_road.stone':{at:[1010,834,50,40],label:'A loose stone',when:s=>!s.a_stoneTaken,draw:D.looseStone,mat:'stone',
@@ -1228,7 +1228,8 @@ BL.region({
    read:{say:["In the dust at the edge of the ring, lit sideways by the fire, prints I didn't see in the dusk.","Three toes forward, one back. A line of them, walking, not hopping, right up to the warm stones and away."],sfx:['step_soft_1',{v:.05,rate:1.4}]}},
   'a_fire.trees':{at:[250,480,200,140],label:'The dark trees',look:hT('fire','trees'),snd:'owl'},
   'a_fire.towood':{at:[90,640,60,80],when:s=>opened(s)&&!ringArt(s),label:'The path to the lean-to',look:"Beyond the ring, the lean-to where the wood is kept.",go:'a_wood'},
-  'a_fire.yard':{at:[90,830,80,50],label:'The path back to the yard',look:"The path back across the yard.",go:'a_yard'},
+  /* the way back sits high on the left edge, so its chip on a phone never lies over the tinder basket */
+  'a_fire.yard':{at:[90,600,80,50],label:'The path back to the yard',look:"The path back across the yard.",go:'a_yard'},
   /* ---- the woodpile ---- */
   'a_wood.apple':{at:[400,600,130,170],label:'The pale wood',mat:'wood',look:hT('hearth_wood','apple'),verbs:{take:{if:s=>!BL.has('a_apple'),say:"A split of apple. Light in my hand for its size, and grey on the ends: dry.",give:'a_apple'},listen:{say:"I knock two pieces together. They ring."}}},
   'a_wood.pine':{at:[690,600,130,170],label:'The yellow wood',mat:'wood',look:hT('hearth_wood','pine'),verbs:{take:{if:s=>!BL.has('a_pinew'),say:"A split of pine. Sticky. It smells like a forest after rain.",give:'a_pinew'},listen:{say:"A bright knock. Dry."}}},

@@ -329,7 +329,7 @@ const D={
   <path d="M-80 8V-10M-80 -6H-40M-80 2H-40M-40 8V-10"/><path d="M-14 8V-8L0 -18L14 -8V8Z"/><path d="M8 -16c4 -6 -2 -10 2 -16"/>
   <circle cx="-60" cy="-12" r="2.6"/><path d="M-60 -9V2M-64 -4H-56M-60 2l-3 6M-60 2l3 6"/><path d="M40 4q8 -10 16 0q8 -10 16 0" opacity=".5"/></g>`,
  /* the grey cat asleep on the warm end of the bench, by the pipe */
- benchCat:`<g transform="translate(400 576)"><ellipse rx="46" ry="18" fill="#5a5a60"/><circle cx="-36" cy="-6" r="15" fill="#5a5a60"/><path d="M-46 -16l5 -12l7 10M-32 -18l5 -11l5 11" fill="#5a5a60"/><path d="M40 4q26 10 10 -16" stroke="#5a5a60" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-42 -6q4 3 8 0" stroke="#2a2a30" stroke-width="1.6" fill="none"/></g>`,
+ benchCat:`<g transform="translate(540 572)"><ellipse rx="46" ry="18" fill="#5a5a60"/><circle cx="-36" cy="-6" r="15" fill="#5a5a60"/><path d="M-46 -16l5 -12l7 10M-32 -18l5 -11l5 11" fill="#5a5a60"/><path d="M40 4q26 10 10 -16" stroke="#5a5a60" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M-42 -6q4 3 8 0" stroke="#2a2a30" stroke-width="1.6" fill="none"/></g>`,
  leaf:`<g transform="translate(800 640) rotate(-12)"><path d="M0 -16C14 -10 16 8 0 16C-16 8 -14 -10 0 -16Z" fill="#e8b030"/><path d="M0 -16V16" stroke="#a87010" stroke-width="1.5"/><rect x="-10" y="6" width="22" height="12" fill="#efe6d0" opacity=".8" transform="rotate(14)"/></g>`
 };
 
@@ -1050,8 +1050,8 @@ BL.region({
    draw:s=>s.a_loafLeft&&s.a_loafLeft==s.day?D.loafPost:'',
    use:{a_loaf:[{if:s=>st('a_loaf')=='good',take:'a_loaf',set:'a_loafLeft',fx:s=>{s.a_loafLeft=s.day;s.a_loafPost=s.day;s.a_loafPostSea=sea(s);if(!s.grip.pts.bread)s.grip.pts.bread=s.ticks+1},say:()=>Q('hearth_bk3')},
      {say:"Not this one. If I leave a loaf here, it will be a good one."}],a_bucket:SILT,'*':{say:"I set it against the post, and take it back."}},accepts:['a_loaf']},
-  'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:s=>s.a_silt?D.bucketUp:D.bucket,mat:'metal',sign:s=>s.a_silt?null:'a_rust',
-   look:s=>s.a_silt?"The bucket hangs the right way up now, empty, waiting for rain.":"A rusty bucket hangs upside down on a nail on the post.",
+  'a_gate.bucket':{at:[1283,646,46,50],label:'The rusty bucket',when:s=>!s.a_bucketTaken,draw:s=>s.a_silt&&!s.a_shut?D.bucketUp:D.bucket,mat:'metal',sign:s=>s.a_silt?null:'a_rust',
+   look:s=>s.a_shut?"The rusty bucket hangs upside down on its nail again, with the key in it. The rain will find it.":s.a_silt?"The bucket hangs the right way up now, empty, waiting for rain.":"A rusty bucket hangs upside down on a nail on the post.",
    read:{say:["Rust has eaten a line round it a hand below the rim, the same line inside and out. It stood the right way up for years, full of rain, and the water sat at that line.","Then somebody hung it upside down, with whatever the rain had left in it."],sfx:['tin_1',{v:.05,rate:.7}]},
    vname:{take:s=>s.a_silt?'Take it':rd('a_rust')?'Knock it out':'Lift it'},
    verbs:{take:[{if:s=>!!s.a_silt,set:'a_bucketTaken',give:'a_bucket',say:"I take the bucket down. A bucket is always worth carrying.",sfx:['tin_1',{v:.1}]},
@@ -1392,7 +1392,7 @@ BL.region({
   'a_bench.niche':{at:[760,345,60,80],label:'The niche',look:hT('hearth_bench','niche')},
   'a_bench.sheep':{at:[705,580,170,30],label:'The sheepskin',mat:'fibre',look:hT('hearth_bench','sheep'),
    verbs:{sleep:SLEEP,stay:[{if:s=>!!s.stove,say:()=>Q('hearth_kbench2',0,1,2),letgo:'bench',essentials:E.bench},{say:()=>[q('hearth_kbench',1)]}]}},
-  'a_bench.cat':{at:[400,576,110,50],label:'The grey cat on the bench',when:s=>sea(s)=='winter'&&!!s.a_bankKept,draw:D.benchCat,mat:'alive',
+  'a_bench.cat':{at:[540,572,110,50],label:'The grey cat on the bench',when:s=>sea(s)=='winter'&&!!s.a_bankKept,draw:D.benchCat,mat:'alive',
    look:["The grey cat, asleep on the warm end of the bench, by the pipe.","She stayed. Whatever happened here, she saw it."],
    verbs:{stay:{say:"I sit by her and don't reach. After a while her purr comes up through the bench, the same as the heat.",letgo:'cat'},listen:{say:"A purr, low and steady, like the pipe.",sfx:['arc_purr',{v:.1}]}}},
   'a_bench.back':{at:[60,600,70,120],label:'The doorway back to the kitchen',look:"Back through the doorway, the kitchen.",go:'a_kitchen'}

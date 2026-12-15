@@ -39,6 +39,8 @@ async function boot(pg){await pg.goto(URL);await pg.evaluate(()=>localStorage.cl
   await pg.clock.install();await boot(pg);
   await pg.evaluate(SC=>{const B=__blend;B.instant=true;B.reset();if(B.page)B.choose(0);B.finish();const S=B.S;
    Object.assign(S,JSON.parse(JSON.stringify(SC.base)),{chap:SC.chap,season:SC.season,d_chapDay:S.day},eval('('+SC.set+')'));
+   /* a scene set mid-year: A and B's own goals would be long done by now, so they are set aside (the water and garden lead) */
+   S.goalsDone=S.goalsDone||{};B.goals().filter(i=>/^[ab]_/.test(i)).forEach(i=>S.goalsDone[i]=1);S.goal=null;
    if(SC.ticks)B.ticks(SC.ticks);B.go(SC.at);B.finish();B.instant=false},{...SC,base:BASE});
   await pg.waitForTimeout(1200);
   const name=R.name+'_'+SC.id;let taps=0,shots=0,waits=0;const said=[],noWhy=new Set(),bad=new Set(),offFan=new Set();

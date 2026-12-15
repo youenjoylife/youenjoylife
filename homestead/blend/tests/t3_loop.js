@@ -25,6 +25,9 @@ const OUT=process.env.OUT||'/tmp/claude-0/-home-user-youenjoylife/4b8a503a-89c3-
    log.push(`tap ${Math.round(x)},${Math.round(y)} ${st.place} "${ring.t}"`);await pg.mouse.click(x,y);taps++;waits=0;await pg.waitForTimeout(1500);continue}
   if(st.page){const n=await pg.evaluate(()=>document.querySelectorAll('#choices button').length);
    if(n>=1){log.push('page '+st.page+': first button');await pg.click('#choices button');await pg.waitForTimeout(1200);continue}}
+  /* a teaching bubble with no ring (drag the picture sideways) is a cue, not silence: a player would drag; the picture turns itself soon after */
+  const teach=await pg.evaluate(()=>{const c=document.getElementById('coach');return !!c&&c.classList.contains('on')&&c.classList.contains('teach')&&!!c.querySelector('.cbub').textContent});
+  if(teach){log.push('teach bubble: '+(await pg.evaluate(()=>document.querySelector('#coach .cbub').textContent)));waits=0;await pg.clock.fastForward(26000);await pg.waitForTimeout(600);continue}
   waits++;maxWaits=Math.max(maxWaits,waits);
   if(waits>4){log.push('STUCK '+JSON.stringify(st)+' cue '+JSON.stringify(await pg.evaluate(()=>{try{return BL.cue&&BL.cue()}catch(e){return String(e)}})));break}
   await pg.clock.fastForward(26000);await pg.waitForTimeout(600);

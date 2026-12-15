@@ -1552,7 +1552,7 @@ function chipsSoon(){if(XL.raf)return;XL.raf=requestAnimationFrame(()=>{XL.raf=0
 const exitDir=t=>{const [x,y]=t.at;return t.rise?'u':x<300?'l':x>1300?'r':y>800?'d':'u'};
 function exitName(t){const g=goOf(t);if(!g)return '';if(t.rise)return plainOf(t.label||'Back up');return g=='@rise'?plainOf(t.label||'Back up'):plainOf((PLACES[g]||{}).where||t.label||'')}
 function zones(sr){const z=[];const add=el=>{if(!el)return;const b=el.getBoundingClientRect();if(b.width&&b.height)z.push({x:b.left-sr.left-4,y:b.top-sr.top-4,w:b.width+8,h:b.height+8})};
-  const w=$('where');if(w&&w.textContent&&w.classList.contains('on'))add(w);add(document.querySelector('#scene .tools'));{const sb=$('signsb');if(sb&&sb.classList.contains('on'))add(sb)}return z}
+  const w=$('where');if(w&&w.textContent)add(w);/* kept clear even while it fades in, so it never lands on a name */add(document.querySelector('#scene .tools'));{const sb=$('signsb');if(sb&&sb.classList.contains('on'))add(sb)}return z}
 const hitR=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
 /* find a free spot for a w x h box near (x,y): the nearest free height in its column, then the columns beside it;
    null when there is none */

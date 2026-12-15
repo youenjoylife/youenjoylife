@@ -316,7 +316,7 @@ const C_GOALS=[
   why:'it rocked when the lid went down. something under it',at:'c_spring',w:2,
   step:s=>s.place=='c_spring'?{t:'c_spring.stone',v:'ask',hint:'A loose stone at the corner of the box, rocking.',hint2:'Lift the loose stone.'}:null},
  {id:'c_g_lamp',kind:'question',if:s=>fall(s)&&chapN(s)>=4&&!s.c_hillAns,done:s=>!!s.c_hillAns,need:'sit in the dark at the house',
-  why:'the lamp oil is low, and the dark is easier to see in',sign:'c_wick',at:'c_front',w:2,step:lampStep,dawn:'The lamp oil is low.',
+  why:'the lamp oil is low, and the dark is easier to see in',sign:'c_wick',at:'c_front',w:5,/* above the coop (4): both want the dusk, and the coop can wait till the light is seen */step:lampStep,dawn:'The lamp oil is low.',
   answer:["Out there, on the far hill, the small light. It was there all along, behind my own."]},
  {id:'c_g_cellar',kind:'need',if:s=>fall(s)&&chapN(s)>=4&&!s.c_cellarFull&&!!cellarStep(s),done:s=>!!s.c_cellarFull,need:'fill the cellar',
   why:s=>s.c_yDoor?'somebody always comes. the bins are empty':'the bins are empty. winter is long',at:'c_cellar',w:3,step:cellarStep,dawn:'The cellar bins are empty.',

@@ -634,8 +634,37 @@ function dockUI(){
   document.querySelectorAll('#dock [data-slot]').forEach(b=>{const sl=b.dataset.slot,id=inSlot(sl);
     const key=(id||'')+':'+(id&&S.items[id].st||'')+(SEL.id&&SEL.id==id?':s':'');if(b._k===key)return;b._k=key;
     b.classList.toggle('empty',!id);b.classList.toggle('sel',!!id&&SEL.id==id);
-    b.innerHTML=id?`<svg viewBox="-50 -50 100 100" aria-hidden="true">${iconOf(id)}</svg>`:'';
-    b.setAttribute('aria-label',(sl=='L'?'Left hand':sl=='R'?'Right hand':'Pack')+(id?': '+((ITEMS[id]||{}).name||id):', empty'))})}
+    b.innerHTML=(id?`<svg viewBox="-50 -50 100 100" aria-hidden="true">${iconOf(id)}</svg>`:'')+(id&&(sl=='L'||sl=='R')?`<span class="hcap" aria-hidden="true">${esc(shortName(id))}</span>`:'');
+    b.setAttribute('aria-label',(sl=='L'?'Left hand':sl=='R'?'Right hand':'Pack')+(id?': '+((ITEMS[id]||{}).name||id):', empty'))});
+  canGlow();hpUI()}
+/* 3.11: what a lifted thing could go to glows in the picture */
+const canUse=(t,id)=>!!t&&(((t.accepts||[]).includes(id))||(t.use&&t.use[id]!=null&&!!pick(t.use[id],{thing:t,item:id,verb:'use'})));
+function canGlow(){const id=SEL.id;document.querySelectorAll('#pan .th[data-t]').forEach(g=>g.classList.toggle('can',!!id&&canUse(THINGS[g.dataset.t],id)))}
+/* 3.11 to 3.13: a lifted thing shows its few words above the hands: Turn it over (when it turns), Look, Set down; a
+   second lifted thing that goes with it asks first, in the combo's own words; a thing just made can be pulled apart once */
+const HP={combo:null};
+function hpUI(){let el=$('hpetals');if(!el){el=document.createElement('div');el.id='hpetals';el.className='hpetals';$('app').appendChild(el)}
+  const id=SEL.id;if(!id||!has(id)||PM.on){if(el.firstChild)el.innerHTML='';el.classList.remove('on');HP.combo=null;return}
+  const it=ITEMS[id]||{};const L=[];
+  if(HP.combo&&HP.combo.a==id&&has(HP.combo.b)){const c=HP.combo;L.push(['combo',call(c.c.ask,S)||`Put the ${shortName(c.a)} with the ${shortName(c.b)}`])}
+  else{if(S.undo&&S.undo.make==id&&S.undo.acts==S.acts)L.push(['undo','Pull them apart']);
+    if(it.turn)L.push(['turn','Turn it over']);L.push(['look','Look']);if(!S.mwv&&!P().world)L.push(['down','Set it down'])}
+  const key=id+'|'+L.map(x=>x[0]+x[1]).join('|');if(el._k===key&&el.classList.contains('on'))return;el._k=key;
+  el.innerHTML=L.slice(0,3).map(([v,w])=>`<button type="button" class="petal hp${v=='undo'?' ghost':''}" data-v="${v}">${esc(w)}</button>`).join('');
+  const sl=at(id),b=document.querySelector(`#dock [data-slot="${sl}"]`),r=b?b.getBoundingClientRect():{left:innerWidth/2,width:0,top:innerHeight-80};
+  el.classList.add('on');const w=el.offsetWidth;el.style.left=Math.max(8,Math.min(innerWidth-8-w,r.left+r.width/2-w/2))+'px';const et=r.top-el.offsetHeight-14;el.style.top=et+'px';
+  const g=$('stag');if(g&&g.classList.contains('on'))g.style.top=Math.max(8,et-g.offsetHeight-8)+'px';
+  el.onclick=e=>{const x=e.target.closest('button');if(!x)return;e.stopPropagation();try{HS.gesture()}catch(_){}buzz(6);hpDo(x.dataset.v)}}
+function hpDo(v){const id=SEL.id;if(!id)return;const c=HP.combo;SEL.id=null;HP.combo=null;$('stag')&&$('stag').classList.remove('on');
+  if(v=='combo'&&c){dockUI();if(!['L','R'].includes(at(c.a)))toHand(c.a);if(!['L','R'].includes(at(c.b)))toHand(c.b);combine(c.a,c.b);return}
+  if(v=='undo'){dockUI();undoCombine();return}
+  if(v=='turn'){dockUI();lookItem(id);return}
+  if(v=='look'){dockUI();const it=ITEMS[id]||{};const L=textOf(it.look,S.items[id]&&S.items[id].st);S.acts++;write(L.length?L:["I look at "+(it.name||'it')+" in my hand."],{kind:'notice'});save();return}
+  if(v=='down'){dockUI();const sr=$('scene').getBoundingClientRect();const [x,y]=toArt(sr.left+sr.width*(at(id)=='L'?.38:.62),sr.bottom-90);setDownHere(id,x,y);return}}
+/* the one undo: the thing just made comes apart into what made it, until the next act */
+function undoCombine(){const u=S.undo;if(!u||u.acts!==S.acts||!has(u.make))return false;const sl=at(u.make);drop(u.make);
+  u.parts.forEach(([pid,st])=>{give(pid,st)});S.undo=null;S.acts++;write(["I pull them apart again. Nothing lost."],{kind:'notice'});dockUI();paint();save();return true}
+BL.undo=undoCombine;
 
 /* ================= gestures ================= */
 const SEL={id:null};
@@ -697,10 +726,12 @@ function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;t
 function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
   const r=c?{...c,take:c.keep?c.take:[].concat(c.take||[],c.a,c.b).filter((x,i,A)=>A.indexOf(x)==i&&x!=c.keepA&&!(arr(c.keepItems).includes(x)))}:null;
   if(r&&c.make){const sl=at(a);const fx=r.fx;r.fx=(s,ctx)=>{give(c.make);if(sl&&(sl=='L'||sl=='R')&&S.items[c.make]){const cur=at(c.make);if(cur!=sl&&!inSlot(sl))S.items[c.make].at=sl}if(fx)fx(s,ctx)};delete r.make}
-  if(r)flyMeet(a,b);doAct(r,{item:a,with:b,verb:'combine'},'combine')}
+  if(r)flyMeet(a,b);const parts=[[a,BL.st(a)],[b,BL.st(b)]];const made=c&&c.make;
+  const done=doAct(r,{item:a,with:b,verb:'combine'},'combine');
+  if(done&&made&&has(made)&&!has(a)&&!has(b)&&!c.noUndo)S.undo={make:made,parts,acts:S.acts};else S.undo=null;dockUI()}
 BL.combine=combine;
 function lookItem(id){const it=ITEMS[id]||{};S.acts++;
-  const r=pick(it.turn,{item:id});if(r){doAct(r,{item:id,verb:'turn'},'use');return}
+  const r=pick(it.turn,{item:id});if(r){teach('turn');doAct(r,{item:id,verb:'turn'},'use');return}
   const L=textOf(it.look,S.items[id]&&S.items[id].st);write(L.length?L:["I turn "+(it.name||'it')+" over in my hand."],{kind:'notice'});save()}
 function stow(id,sl){const cur=inSlot(sl);const from=at(id);if(cur)S.items[cur].at=from;S.items[id].at=sl;dockUI();save()}
 function setDownHere(id,x,y){if(S.mwv)return;setDown(id,S.place,x,Math.max(560,y));const it=ITEMS[id]||{};S.acts++;
@@ -762,7 +793,7 @@ function bindScene(){
       G.d.ft=setTimeout(()=>{if(!G.d||!G.d.held)return;const d=G.d;G.d=null;ringOff();buzz(15);holdDone(d.h,d.x,d.y)},800)},500)});
   sc.addEventListener('pointermove',e=>{const d=G.d;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;
     if(!d.moved&&Math.hypot(dx,dy)>10){d.moved=true;clearTimeout(d.ht);pressOff();if(d.held){clearTimeout(d.ft);d.held=false;ringOff()}if(Math.abs(dx)>Math.abs(dy))d.pan=true}
-    if(d.pan){PAN.userT=now();const t=performance.now();d.vx=(e.clientX-d.lx)/Math.max(1,t-d.lt);d.lx=e.clientX;d.lt=t;setPan(d.px+dx);closeFan()}});
+    if(d.pan){PAN.userT=now();if(!taught('pan'))teach('pan');const t=performance.now();d.vx=(e.clientX-d.lx)/Math.max(1,t-d.lt);d.lx=e.clientX;d.lt=t;setPan(d.px+dx);closeFan()}});
   const up=e=>{const d=G.d;if(!d)return;G.d=null;clearTimeout(d.ht);clearTimeout(d.ft);pressOff();
     if(d.held){ringOff();return}
     if(d.pan){let v=d.vx*16;const stepI=()=>{v*=.9;if(Math.abs(v)<.5)return;setPan(PAN.x+v);PAN.raf=requestAnimationFrame(stepI)};if(!still())stepI();return}
@@ -800,11 +831,12 @@ const DRAG={on:false};
 function slotTap(sl){const id=inSlot(sl);slotTag(sl,id,SEL.id);
   if(SEL.id){const s=SEL.id;SEL.id=null;
     if(s==id){dockUI();lookItem(id);return}
-    const cmb=id&&COMBOS.some(x=>(x.a==s&&x.b==id)||(x.a==id&&x.b==s));
+    const cmbo=id&&COMBOS.find(x=>(x.a==s&&x.b==id)||(x.a==id&&x.b==s)),cmb=!!cmbo;
+    if(cmbo&&!BL.instant){SEL.id=s;HP.combo={a:s,b:id,c:cmbo};dockUI();return}
     if(id&&(sl=='L'||sl=='R'||cmb)){dockUI();if(!['L','R'].includes(at(s)))toHand(s);if(!['L','R'].includes(at(id)))toHand(id);combine(s,id);return}
     if(!id||sl.startsWith('P')){stow(s,sl);return}
     dockUI();return}
-  if(id){SEL.id=id;closeFan();dockUI();buzz(6);try{HS.sfx('cloth_1',{v:.05,w:.2})}catch(e){}}}
+  if(id){SEL.id=id;HP.combo=null;closeFan();dockUI();buzz(6);try{HS.sfx('cloth_1',{v:.05,w:.2})}catch(e){}}}
 
 /* ================= stillness, sitting and visitors (ported) ================= */
 const ST_FIRST=18,ST_GAP=40,ST_SIT_FIRST=6,ST_SIT_GAP=26,ST_MAX=3,ST_SIT=20;
@@ -931,7 +963,7 @@ const pageNode=id=>id=='parting'?PARTING:PAGES[id]||HS.N[id]||null;
 const pageable=id=>id=='parting'||!!PAGES[id]||!!(HS.N[id]&&(HS.N[id].speaker||S.jr||HS.N[id].page));
 function openPage(id){
   const n=pageNode(id);if(!n){console.warn('no page',id);return}
-  closeFan();sitStop();PM.on=true;PM.id=id;PM.n=n;S.pg++;
+  closeFan();sitStop();PM.on=true;PM.id=id;PM.n=n;S.pg++;SEL.id=null;try{hpUI()}catch(e){}
   if(S.dl&&PM.id!==id){S.dl.n--;if(!(S.dl.n>0))delete S.dl}
   visitStep(id,n);if(!S.been.includes(id))S.been.push(id);
   if(n.fx)call(n.fx,S);
@@ -1378,6 +1410,7 @@ function cue0(st){
     const dt=$('dock').getBoundingClientRect().top;const [x,y]=toArt(innerWidth/2,dt-70);return{t:{at:[x,y,120,70]},text:'Now tap the ground here.',teach:1,key:'downg'+st.down}}
   const t=THINGS[st.t];
   if(st.item&&has(st.item)){const nm=shortName(st.item),sl=at(st.item),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
+    if(st.turn&&SEL.id==st.item){const hp=document.querySelector('#hpetals .petal[data-v="turn"]');if(hp)return{el:hp,text:taught('turn')?null:'Tap Turn it over.',teach:!taught('turn'),key:'turnP'+st.item,tk:'turn',dock:1}}
     if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn',dock:1};
     if(t&&FAN.t===t){const pb=$('petals').querySelector('.petal[data-v="use"]');if(pb)return{el:pb,text:null,teach:!taught('use'),key:'useP'+t.id}}
     if(SEL.id!==st.item)return{el:slot,text:taught('use')?st.hint||`Try the ${nm} from your hand.`:`To use the ${nm}: tap it in your hand.`,teach:!taught('use'),key:'sel'+st.item+t.id,dock:1};
@@ -1439,9 +1472,15 @@ function coachTick(){
     }
   /* the picture turns to a ringed thing once per step, but never against a player who is looking around */
   if(k.t&&k.t.at&&(CO.eased!==k.key||now()-(CO.easedT||0)>6000)&&now()-(PAN.userT||0)>4000){const [x,,rx]=k.t.at,l=artX(x-rx)+PAN.x,r=artX(x+rx)+PAN.x;
-    if(CO.eased!==k.key||l<0||r>PAN.W0){CO.eased=k.key;CO.easedT=now();ringInView(k.t)}}
+    if(CO.eased!==k.key||l<0||r>PAN.W0){CO.eased=k.key;CO.easedT=now();
+      /* 3.14: the first time the next thing is off the picture's edge, the picture is not turned for you at once: an
+         arrow at that edge, and the words, then (if the finger did not) the picture turns by itself */
+      if((l<0||r>PAN.W0)&&k.t.id&&!taught('pan')&&!k.teach){teach('pan');const side=l<0?'l':'r';panHint(side);coachSay('Drag the picture sideways to look that way.',null,3400);
+        const kt=k.t;setTimeout(()=>{if(now()-(PAN.userT||0)>3000)ringInView(kt)},3500);return}
+      ringInView(k.t)}}
   coachPos();chipsSoon()}
 /* a ringed thing is kept wholly on screen: ease the picture until the ring is inside a 40 px margin */
+function panHint(side){if(still())return;const sc=$('scene');const d=document.createElement('div');d.className='panhint '+side;d.setAttribute('aria-hidden','true');sc.appendChild(d);setTimeout(()=>d.remove(),3600)}
 function ringInView(t){const [x,,rx]=t.at;const l=artX(x-rx)+PAN.x,r=artX(x+rx)+PAN.x;if(l<40||r>PAN.W0-40)centerOn(x,true)}
 function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains('on'))return;
   let r;const sr=$('scene').getBoundingClientRect();
@@ -1462,17 +1501,18 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   const bw=Math.min(300,innerWidth-24);bub.style.maxWidth=bw+'px';const bh=bub.offsetHeight||40,ww=bub.offsetWidth||bw;
   let bx=Math.max(12,Math.min(innerWidth-12-ww,r.x-ww/2));
   const dockTop=$('dock').getBoundingClientRect().top;
-  const pet=k.el&&k.el.classList&&k.el.classList.contains('petal');
+  const pet=k.el&&k.el.classList&&k.el.classList.contains('petal')&&!k.el.closest('#hpetals');
+  const hpet=k.el&&k.el.closest&&!!k.el.closest('#hpetals');
   /* above the ring, but never in the top band (the place name, the eye, ?); else below it */
   const topMin=sr.top+64;
   let by=r.y-r.h/2-12-bh;
   if(pet||by<topMin&&!(k.el&&r.y>dockTop-4))by=r.y+r.h/2+12;
   if(pet){const ps=[...$('petals').querySelectorAll('.petal')].map(x=>x.getBoundingClientRect().bottom);by=Math.max(by,Math.max(...ps)+12)}
-  if(k.el&&r.y>dockTop-4)by=r.y-r.h/2-12-bh;
+  if(k.el&&r.y>dockTop-4||hpet)by=r.y-r.h/2-12-bh;
   if(by+bh>innerHeight-8)by=innerHeight-8-bh;
   /* 3.9: the words never sit over what they point at, a printed name, or the line the hand just wrote: try the other
      side, then beside, and keep the place that covers least */
-  if(!pet&&!(k.el&&r.y>dockTop-4)){
+  if(!pet&&!hpet&&!(k.el&&r.y>dockTop-4)){
     const avoid=[...document.querySelectorAll('#xl .xchip:not(.hid)')].filter(x=>x!==k.el).map(x=>x.getBoundingClientRect());
     const lp=[...document.querySelectorAll('#journal p')].pop();if(lp){const q=lp.getBoundingClientRect(),j=$('journal').getBoundingClientRect();if(q.bottom>j.top&&q.top<j.bottom)avoid.push({left:q.left,right:q.right,top:Math.max(q.top,j.top),bottom:Math.min(q.bottom,j.bottom)})}
     const tgt={left:r.x-r.w/2,right:r.x+r.w/2,top:r.y-r.h/2,bottom:r.y+r.h/2};
@@ -1575,7 +1615,8 @@ function slotTag(sl,id,selBefore){const b=document.querySelector(`#dock [data-sl
   const where=sl=='L'?'Left hand':sl=='R'?'Right hand':'Pack';
   let t=id?`${where}: ${(ITEMS[id]||{}).name||id}`:`${where}: empty`;
   const coached=CO.tgt&&CO.tgt.dock&&$('coach').classList.contains('on');
-  if(id&&!selBefore&&!coached)t+='. Tap a thing to use it on, or the ground to set it down.';
+  /* lifting a thing: its words rise above the hand instead (3.11), and its name is under the hand */
+  if(id&&!selBefore)return;
   if(id&&selBefore==id)t=`I turn ${(ITEMS[id]||{}).name||'it'} over in my hand.`;
   if(id&&selBefore&&selBefore!=id)t=`Together: ${shortName(selBefore)} and ${shortName(id)}.`;
   let g=$('stag');if(!g){g=document.createElement('div');g.id='stag';g.className='stag';document.body.appendChild(g)}

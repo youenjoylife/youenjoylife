@@ -1298,7 +1298,7 @@ Object.assign(HS.art,{lamp,windowWash,flame,smokeWisp,mw,nightLife,leafFall,brea
 (()=>{const A=HS.art,f=A.f||(n=>Math.round(n*10)/10),rng=A.rng;
 const INK={pink:'#d29aa6',green:'#7d9c6c',yellow:'#d6b45a',blue:'#7f98c4',brown:'#86684c',red:'#b45c4c',orange:'#d48848',grey:'#5e5866',sky:'#9fb4cc',white:'#fbf8ef'};
 /* a crayon line: the same path laid three times, a little off, waxy and uneven */
-const cray=(d,col,w=7,seed=1,op=.8)=>{const r=rng(seed);let o='';for(let i=0;i<3;i++)o+=`<path d="${d}" transform="translate(${f((r()-.5)*w*.5)} ${f((r()-.5)*w*.5)})" fill="none" stroke="${col}" stroke-width="${f(w*(.5+r()*.4))}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(op*(.45+r()*.3))}"/>`;return o};
+const cray=(d,col,w=7,seed=1,op=.9)=>{const r=rng(seed);let o='';for(let i=0;i<3;i++)o+=`<path d="${d}" transform="translate(${f((r()-.5)*w*.5)} ${f((r()-.5)*w*.5)})" fill="none" stroke="${col}" stroke-width="${f(w*(.5+r()*.4))}" stroke-linecap="round" stroke-linejoin="round" opacity="${f(op*(.45+r()*.3))}"/>`;return o};
 /* a crayon fill: a zigzag back and forth across an ellipse, the way a child colours in */
 const scrib=(cx,cy,rx,ry,col,seed=3,w=6,n)=>{const r=rng(seed);n=n||Math.max(4,Math.round(ry/4));let d='';
   for(let i=0;i<=n;i++){const y=cy-ry+i/n*2*ry,k=Math.sqrt(Math.max(0,1-Math.pow((y-cy)/ry,2))),x0=cx-rx*k+(r()-.5)*5,x1=cx+rx*k+(r()-.5)*5;d+=(i?'L':'M')+f(i%2?x1:x0)+' '+f(y)}
@@ -1314,9 +1314,12 @@ const MG={hand:'<path d="M12 30C9 24 8 19 9 15M9 15C9 12 13 12 13 15L14 22M14 22
  qstruck:'<path d="M14 14Q14 7 20 7Q27 7 27 14Q27 19 21 22L20 27"/><path d="M20 32.5v.5"/><path d="M6 23L34 16"/>'};
 const glyphAt=(g,x,y,s=1,col=INK.grey)=>`<g transform="translate(${f(x-20*s)} ${f(y-20*s)}) scale(${f(s)})" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".75">${MG[g]||MG.circle}</g>`;
 /* a small bird in white crayon, sitting, facing left. White on cream paper: easy to miss, there once you look */
-function whiteBird(x,y,s=1,o={}){const c=o.col||INK.white,rim=o.rim||'#8e8a96';
-  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"><path d="M18 4Q10 -8 -4 -6Q-10 -15 -17 -10L-24 -9L-17 -5Q-15 2 -4 6Q8 9 18 4ZM18 4L28 9L26 2Z" fill="${c}" stroke="${rim}" stroke-width="1.3" stroke-opacity=".6" stroke-linejoin="round"/>`
-   +`<path d="M-2 -3Q6 -6 13 0" stroke="${rim}" stroke-width="1" fill="none" opacity=".45"/><circle cx="-13" cy="-10" r="1.3" fill="#3a3640"/><path d="M-3 6l-2 6M3 6l1 6" stroke="${rim}" stroke-width="1.3" stroke-linecap="round" opacity=".6"/></g>`}
+function whiteBird(x,y,s=1,o={}){const c=o.col||INK.white,rim=o.rim||'#8e8a96',r=rng(7);
+  const body='M20 2Q12 -9 -2 -8Q-6 -16 -14 -14Q-20 -13 -22 -9L-31 -7L-22 -4Q-20 2 -10 5Q4 9 20 2ZM18 1L34 3L30 -3Z';
+  let h='';for(let i=0;i<7;i++){const yy=-10+i*2.4;h+=`<path d="M${f(-16+r()*4)} ${f(yy)}L${f(14-r()*6)} ${f(yy+1+r()*2)}" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>`}
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(o.flip?-s:s)} ${f(s)})"><path d="${body}" fill="${c}" opacity=".92"/>${h}`
+   +`<path d="${body}" fill="none" stroke="${rim}" stroke-width="1.4" stroke-opacity=".5" stroke-linejoin="round"/><path d="M-2 -4Q8 -7 16 -1" stroke="${rim}" stroke-width="1.1" fill="none" opacity=".4"/>`
+   +`<circle cx="-15" cy="-10" r="1.4" fill="#3a3640"/><path d="M-4 5l-2 7M3 5l1 7" stroke="${rim}" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></g>`}
 /* stick people the way a small child draws them: a round head, a body, arms where they are needed */
 const head=(x,y,r,seed,hair)=>cray(`M${x+r} ${y}A${r} ${r} 0 1 0 ${x-r} ${y}A${r} ${r} 0 1 0 ${x+r} ${y}`,INK.grey,4,seed,.85)+(hair?scrib(x,y-r*.55,r*.9,r*.45,hair,seed+1,4,3):'');
 const CARD={

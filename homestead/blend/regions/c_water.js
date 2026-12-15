@@ -51,6 +51,10 @@ const API=()=>typeof BL.goal=='function';
 const read=id=>{try{return BL.read(id)}catch(e){return false}};
 /* in chapter four on, Take has faded from the fan: what the year asks for is asked for, not taken */
 const tv=s=>chapN(s)>=4?'ask':'take';
+/* the word that lowers the headgate board: make, until making fades from the hands */
+const lowerV=s=>chapN(s)>=4?'release':'make';
+function wheelVerbs(s){const t=(window.__blend.THINGS||{})['c_ditch.wheel'];if(!t)return;const v=lowerV(s),o=v=='make'?'release':'make';
+  if(!t.verbs[v]){t.verbs[v]=t.verbs[o];delete t.verbs[o]}}
 /* the weather: C plans the hail (s.wx) early in chapter three; the day before, the sky warns */
 const wxToday=s=>!!s.wx&&s.wx.day==s.day&&s.wxDone!=s.wx.day;
 const wxEve=s=>!!s.wx&&s.wx.day==s.day+1&&late(s);
@@ -238,7 +242,7 @@ function ditchStep(s){
  if(s.place=='c_pond')return {to:'c_ditch',hint:'Uphill, out of sight, water is moving.',hint2:'Follow the sound of water, uphill.'};
  if(s.place!='c_ditch')return {to:'c_ditch',hint:'Somewhere uphill, a ditch decides where the water goes.',hint2:'Go to the ditch.'};
  if(!read('c_flow')&&!seenT(s,'c_ditch.split'))return {t:'c_ditch.split',v:'read',say:'A little side ditch leaves here. Tap it.',hint:'A side ditch leaves the main one here, dry.',hint2:'Watch the water where the side ditch leaves.'};
- if(g>=4)return {t:'c_ditch.wheel',v:'make',hint:'Water is pouring over the low place in the bank.',hint2:'Lower the board a turn.'};
+ if(g>=4)return {t:'c_ditch.wheel',v:lowerV(s),hint:'Water is pouring over the low place in the bank.',hint2:'Lower the board a turn.'};
  if(g<2)return {t:'c_ditch.wheel',v:'open',hint:'The side ditch sits a hand above the water.',hint2:'Raise the board on the wheel, one turn.'};
  if(chapN(s)==1&&H('a_bucket')&&BL.st('a_bucket')!='full'&&s.a_silt&&!s.c_carried)return {t:'c_ditch.water',item:'a_bucket',hint:'Brown water under the board, rich with silt.',hint2:'Fill the bucket below the headgate.'};
  if(!s.c_check&&!H('c_check')&&!s.c_checkTaken)return {t:'c_ditch.board',v:tv(s),hint:'Something cut to a width lies in the willows.',hint2:'Take the short board from the willows.'};
@@ -249,7 +253,7 @@ function wxStep(s){
  if(!read('c_swallows')&&wxToday(s)&&(s.place=='c_house'||s.place=='c_pond'))return {t:s.place=='c_house'?'c_house.swallows':'c_pond.swallows',v:'read',hint:'The swallows are flying low over the grass.',hint2:'Watch the swallows.'};
  for(const p of wxExposed(s)){
   if(p.k=='ditch'){if(s.place!='c_ditch')return {to:'c_ditch',hint:'The headgate is up. Hail swells a creek in an hour.',hint2:'Go to the ditch and lower the board.'};
-   return {t:'c_ditch.wheel',v:'make',hint:'The board is up. The low meadow will take whatever comes over.',hint2:'Lower the board a turn.'}}
+   return {t:'c_ditch.wheel',v:lowerV(s),hint:'The board is up. The low meadow will take whatever comes over.',hint2:'Lower the board a turn.'}}
   if(p.k=='garden'){if(BL.has('d_cloth'))return atP(s,'d_beds',{t:'d_beds.hoops',item:'d_cloth',hint:'The hoops are bare.',hint2:'Put the cloth over the hoops.',walk:'The hoops over the beds are bare.'});
    return atP(s,'d_shed',{t:'d_shed.cloth',v:tv(s),hint:'A roll of pale cloth under the bench. The label says hoops.',hint2:'Take the roll of cloth.',walk:'There was a roll of pale cloth in the seed shed.'})}}
  return null}
@@ -277,6 +281,10 @@ const C_GOALS=[
   why:s=>wxExposed(s).map(p=>p.ph).filter(Boolean).join('. ')||'the sky is wrong',at:s=>{const p=wxExposed(s)[0];return p&&p.k=='garden'?'d_beds':'c_ditch'},
   sign:'c_swallows',w:9,byDark:1,busy:1,dawn:'Swallows low over the grass, and the air too still.',step:wxStep,
   answer:["Everything that can be covered is covered. The rest is the sky's."]},
+ {id:'c_g_storm',kind:'need',if:s=>wxToday(s)&&late(s)&&!s.c_stormed,done:s=>!!s.c_stormed,need:'watch the weather come',
+  why:'everything I could cover is covered. the west has gone the colour of a bruise',at:'c_pond',w:9,
+  step:s=>s.place=='c_pond'||s.place=='c_ditch'?{t:s.place+'.weather',v:'go',hint:'Over the west the sky is the colour of a bruise, and the air has stopped.',hint2:'Go up on the rise and watch it come.'}:null,
+  answer:["It came, and it went over, and I was out in it."]},
  {id:'c_g_drink',kind:'need',if:s=>chapN(s)==1&&!s.c_loop1,done:s=>!!(s.c_drank||s.c_sdrank),need:'drink',why:'my mouth is dust',at:'c_pond',w:3,
   step:s=>s.place=='c_pond'?{t:'c_pond.water',v:'take',say:'Tap the still water at your feet.',hint:'Still water at my feet, clear at the edge.',hint2:'Drink from the pond.'}:null,
   answer:["Cold, and green-smelling. I drink until my teeth ache."]},
@@ -354,7 +362,8 @@ function guide0(s,o){
   /* off C's own ground: walk there only without the engine's goals, never in the first hour, never over D's ground */
   const at=atOf(g,s);
   const walk=st||(at&&s.place!=at?{to:at,hint:cap(typeof g.why=='function'?g.why(s):g.why)+'.',hint2:'Go to '+lcw((P(at)||{}).where||'it')+'.'}:null);
-  if(walk&&(isC(s.place)||(!API()&&!early&&!/^d_/.test(s.place||''))))return dress(g,walk,s);
+  /* a must (the weather) leads from anywhere, D's ground too: the garden's part of it is mine to point at */
+  if(walk&&(isC(s.place)||(!API()&&(g.w>=9||(!early&&!/^d_/.test(s.place||''))))))return dress(g,walk,s);
   if(isC(s.place)||API())continue;break}
  if(s.c_loop1&&chapN(s)==1&&!s.d_loop1&&(s.place=='c_ditch'||s.place=='c_pond'))return {to:'d_garden',need:'follow the water to the garden',why:'the side ditch runs off toward the beds',hint:'The side ditch runs off toward the garden.',hint2:'Follow the water to the garden.'};
  if(isC(s.place))return pageStep(s);
@@ -463,7 +472,7 @@ BL.region({
   c_pond:{art:'water',where:'The pond',view:800,kind:'out',temp:'wet',dot:[520,650],bed:s=>gate(s)===0?'c_pondquiet':'water',
    colored:s=>!!s.c_frogs,
    enter:(s,first)=>first?[q('water',0),q('water',1),q('water',2)]:gate(s)===0?["The pond has dropped a hand's width off its mud. The inflow is a trickle, and the frogs are quiet."]:null,
-   onSit:[{if:s=>!s.c_frogs&&!!s.c_frogsWait,say:[q('listen',0)],fx:s=>{s.c_frogs=1;s.found=s.found||{};s.found['water.frogs']=1}}],
+   onSit:[{if:s=>!s.c_frogs&&!!s.c_frogsWait,say:[q('listen',0)],fx:s=>{s.c_frogs=1;s.found=s.found||{};s.found['water.frogs']=1;setTimeout(()=>BL.paint(),30)}}],
    life:s=>[hotT('water','sec_still')[0],"Out on the water a ring opens, and another, where something came up to look and went down again."],
    away:["The frogs had the pond to themselves while I was gone. They don't seem to have missed me."]},
   c_ditch:{art:'c_ditch',where:'The ditch',view:800,kind:'out',temp:'wet',dot:[600,540],bed:s=>gate(s)>=2?'ditch1':'ditch0',
@@ -600,9 +609,11 @@ BL.region({
    verbs:{listen:[{if:s=>!s.c_frogs,set:'c_frogsWait',say:"I listen. Nothing. They stopped when I came, and they're waiting to see what I am. {note:sit. be a stone}",sfx:null},{say:hT('water','frogs'),sfx:'frog'}],
      take:{say:"I reach. The frog nearest me is a ring on the water, and then not even that.",grasp:true}},
    nudge:["{note:things come back when you stop}"]},
-  'c_pond.page':{at:[1150,790,60,40],label:'Something in the cattails',when:s=>!!s.c_frogs&&!pg(s,2),
+  'c_pond.page':{at:[1150,740,60,40],label:'Something in the cattails',when:s=>!!s.c_frogs&&!pg(s,2),
+   draw:s=>`<g transform="translate(1150 742) rotate(-14)" opacity=".9"><rect x="-16" y="-10" width="32" height="20" rx="2" fill="#e8dcc4"/><path d="M-10 -3h20M-10 3h14" stroke="#8a7a60" stroke-width="1.4" opacity=".6"/></g><path d="M1132 760q6 -40 2 -80M1170 762q-4 -44 4 -86" stroke="#3a4a2a" stroke-width="5" fill="none"/>`,
    look:"Low in the cattails, something pale that isn't a cattail.",
-   verbs:{take:{say:[q('sec_pg2',0),q('sec_pg2',1),q('sec_pg2',2),q('sec_pg2',3)],fx:addPage(2),sfx:['paper_1',{v:.12}],hint:true}}},
+   /* the page's last line says the leaves are falling: only in the fall; in any other season the hand just folds it in */
+   verbs:{take:{say:s=>[q('sec_pg2',0),q('sec_pg2',1),q('sec_pg2',2),fall(s)?q('sec_pg2',3):"I fold it in with the first one."],fx:addPage(2),sfx:['paper_1',{v:.12}],hint:true}}},
   'c_pond.mud':{at:[430,830,120,40],label:'Mud at the edge',mat:'earth',look:q('water',1),look2:"My own prints among the others now, filling slowly."},
   'c_pond.reeds':{at:[1420,700,160,120],label:'The far reeds',look:hT('water','reeds'),verbs:{listen:{say:"A slow beat of wings, going away down the valley."}}},
   'c_pond.uphill':{at:[1540,600,60,90],label:'The sound of moving water',look:"Uphill, out of sight, water is moving.",go:'c_ditch'},
@@ -620,12 +631,11 @@ BL.region({
    look:s=>gate(s)==1&&!s.c_gateTouched?["The wheel is worn bright where hands turned it. Under it, the board stands a hand's width off the sill.","Someone set it just so."]:["The wheel. The board stands "+["down on the sill","a hand's width up","two hands up","three hands up, high","as high as it goes"][gate(s)]+"."],
    onLook:{if:s=>!s.c_gateTouched,set:'c_gateTouched'},
    nudge:s=>!s.c_ditchSet?["{note:watch where it goes before you change it}","{note:the water knows the way down}"]:null,
-   vname:{open:'Raise the board',make:'Lower the board'},
+   /* three words only, so raising and lowering are always both on the fan. Lowering is Make until the hands let go of
+      making (chapter four); from then on it is a letting go (lowerV, swapped in on arrival) */
+   vname:{open:'Raise the board',make:'Lower the board',release:'Lower the board'},
    verbs:{open:TURN_UP,make:TURN_DOWN,
-    listen:{say:s=>[gate(s)==0?"A thin talk of water under the board, almost nothing.":gate(s)>=4?"A roar, and under the roar the board creaking against its frame.":"Water sliding under the board, steady, a sound like breath through teeth."]},
-    stay:[{if:s=>!s.c_watched,set:'c_watched',say:[q('gateleave',0),q('gateleave',1)],letgo:'watch'},{say:[q('waters_hgate',0),q('waters_hgate',1)]}],
-    ask:[{if:s=>!s.c_watched,set:'c_watched',say:["\"What do you want?\" I ask it, and then I crouch and watch for the answer.",q('gateleave',0),q('gateleave',1)],letgo:'watch'},{say:[q('waters_hgate',0),q('waters_hgate',1)]}],
-    soften:{say:[q('waters_hgfeel',0),q('waters_hgfeel',1)],letgo:'hgfeel'}}},
+    stay:[{if:s=>!s.c_watched,set:'c_watched',say:[q('gateleave',0),q('gateleave',1)],letgo:'watch'},{say:[q('waters_hgate',0),q('waters_hgate',1)]}]}},
   'c_ditch.frame':{at:[690,610,36,90],label:'The frame of the headgate',mat:'wood',glyph:'eye',
    look:s=>s.c_watched?[q('ditchread',0),q('ditchread',2),{l:"Observation is the highest skill on a homestead."},q('ditchread',4)]:"The frame of the headgate, grey and split along the grain. Something is carved on it, very small, and the light is going.",
    verbs:{listen:{say:"I put my ear to the post. The whole creek, coming through the wood as a hum."},ask:{say:"I ask what it's for. The water answers by going where it's let."}}},
@@ -933,7 +943,7 @@ BL.region({
  ],
  hooks:{
   act:(s)=>{if(!s.c_loop1&&s.c_ditchSet&&s.water)s.c_loop1=1},
-  enter:(s,pid)=>{const L=[];seasonTurn(s);syncPages(s);
+  enter:(s,pid)=>{const L=[];seasonTurn(s);syncPages(s);wheelVerbs(s);
    /* the morning after the hail: one line for the ditch, wherever I first walk */
    if(s.c_wxLine&&s.c_wxLine[0]<s.day&&!s.c_wxSaid){s.c_wxSaid=1;if(s.c_wxLine[1])L.push(s.c_wxLine[1])}
    /* the low field floods the tick after the headgate goes all the way up */

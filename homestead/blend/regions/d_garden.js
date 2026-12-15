@@ -445,6 +445,8 @@ function guide0(s,o){
   if(st&&!st.to)return dress(g,st,s);
   /* the way there: from D's own ground always; from elsewhere only without the engine's goals, after the first loops */
   const walk=st||(s.place!=g.at?{to:g.at,hint:cap(typeof g.why=='function'?g.why(s):g.why)+'.',hint2:'Go to '+lcw(PL(g.at).where)+'.'}:null);
+  /* from the ditch, the reason is the water: it is going there already */
+  if(walk&&!st&&/^c_(ditch|pond)$/.test(s.place||'')&&s.water)Object.assign(walk,{hint:'The side ditch runs off toward the garden, wet now.',hint2:'Follow the water down to the garden.'});
   if(walk&&(isD(s.place)||(!API()&&(ch(s)>=2||!!s.c_loop1)&&(!/^c_/.test(s.place||'')||!cOpen(s)))))return dress(g,walk,s);
   if(isD(s.place)||API())continue;break}
  if(isD(s.place))return pageStep(s);
@@ -569,6 +571,8 @@ BL.region({
    enter:(s,first)=>{init(s);const L=[];if(first){L.push(q('garden_bed0',0));if(s.d_starts&&!s.d_collared&&ch(s)==1)L.push("Along the bottom bed, under the hoops, a row of young starts. Some of them are lying down.")}
      if(s.d_tornPending){delete s.d_tornPending}
      if(ch(s)>=2&&s.d_ghostBeds!==ch(s)){s.d_ghostBeds=ch(s);ghostOr(s,"it is only seen sideways",x=>x.place=='b_north')}
+     /* straight down from the storm: what the ice did, seen now (the morning keeps its own line) */
+     if(s.c_stormed&&wxToday(s)&&s.d_iceSeen!==s.day){s.d_iceSeen=s.day;L.push(s.d_clothUp?"Hailstones in the paths between the beds, going to water. The cloth sags with them, and holds.":"Ice lies in the rows like spilled salt. Under it the leaves are torn to ribbons.")}
      return L.length?L:null},
    life:s=>night(s)?["Close by, a small sound of digging. Then a pause, as if whatever it is heard me think."]:["A crow drops off the fence, walks the bare bed in a straight line, turns something over, and eats it."],
    away:["The beds did their own slow work while I was away. Nothing in them was waiting for me."]},
@@ -870,7 +874,7 @@ BL.region({
   'd_beds.shed':{at:[1290,560,40,40],label:'The shed door',look:"The little shed's door, ajar. Light inside, from the window.",go:'d_shed'},
   'd_beds.up':{at:[80,620,60,60],label:'Back up to the garden',look:"The steps back up to the garden.",go:'d_garden'},
   'd_beds.bays':{at:[110,770,60,50],label:'Along to the bays',look:"Along the bottom of the beds, three wooden bays, and steam.",go:'d_bays'},
-  'd_beds.orchard':{at:[1530,700,60,60],label:'Down to the old trees',look:"Down the slope, the old trees.",go:'d_orchard'},
+  'd_beds.orchard':{at:[1530,780,60,40],label:'Down to the old trees',look:"Down the slope, the old trees.",go:'d_orchard'},
   /* ---------------- the shed ---------------- */
   'd_shed.oldjar':{at:[910,145,50,60],label:'The oldest jar',draw:DR.jarFull,world:s=>'d_seed',mat:'glass',
    look:s=>s.d_jarFull?[q('garden_pods',4),{v:qs('garden_pods',5)&&q('garden_pods',5).v}]:[q('garden_jar0',0),q('garden_jar0',1),q('garden_jar0',2)],

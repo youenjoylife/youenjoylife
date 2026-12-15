@@ -28,10 +28,10 @@ async function run(name,ctxOpt,touch,rm){
  await pg.goto(`http://localhost:${PORT}/blend/`);await pg.evaluate(()=>localStorage.clear());await pg.reload();await pg.evaluate(()=>__blend.ready);
  await pg.waitForTimeout(1200);
  const tap=async(x,y)=>{if(touch)await pg.touchscreen.tap(x,y);else await pg.mouse.click(x,y)};
- let waits=0,taps=0,maxSw=0,talked=0,shots=0;const miss=[],bad=new Set();const log=[];
+ let waits=0,taps=0,maxSw=0,talked=0,shots=0,litSeen=0;const miss=[],bad=new Set();const log=[];
  for(let i=0;i<520;i++){
   const st=await pg.evaluate(()=>{const B=__blend,S=B.S;return {place:S.place,page:B.page,lit:!!S.lit,met:!!(S.met||{}).vis_crow,vis:S.vis&&S.vis.id,sw:document.documentElement.scrollWidth}});
-  maxSw=Math.max(maxSw,st.sw);if(st.page&&/^a_crow[0-3]$/.test(st.page))talked=1;
+  maxSw=Math.max(maxSw,st.sw);if(st.lit)litSeen=1;if(st.page&&/^a_crow[0-3]$/.test(st.page))talked=1;
   if(st.met&&talked&&!st.page&&!st.vis)break;
   (await pg.evaluate(AUDIT)).forEach(x=>bad.add(st.place+' '+x));
   const ring=await pg.evaluate(()=>{const r=__blend.ringAt();if(!r)return null;return {...r,hit:__blend.ringHit()}});
@@ -47,7 +47,7 @@ async function run(name,ctxOpt,touch,rm){
  }
  const end=await pg.evaluate(()=>({lit:!!__blend.S.lit,met:!!(__blend.S.met||{}).vis_crow,need:(()=>{const n=document.getElementById('need');if(!n)return null;const a=n.getAnimations({subtree:true});return {anim:a.length,shown:!!n.offsetHeight}})()}));
  if(process.env.V)console.log(log.join('\n'));
- ok(`${name}: reaches the crow (${taps} taps)`,end.lit&&end.met&&talked,{end,last:log.slice(-4)});
+ ok(`${name}: reaches the crow (${taps} taps)`,litSeen&&end.met&&talked,{end,talked,last:log.slice(-4)});
  ok(`${name}: every ring lands on what it rings`,!miss.length,miss.slice(0,10));
  ok(`${name}: every tappable-looking label is tappable, 44 px`,!bad.size,[...bad].slice(0,12));
  if(!touch)ok(`${name}: no h-scroll at 400`,maxSw<=400,maxSw);

@@ -57,10 +57,11 @@ async function boot(pg){await pg.goto(URL);await pg.evaluate(()=>localStorage.cl
   ok('spring: the beds and the garden do not look like fall',!sp.looks.filter(x=>/^d_(garden\.(poles|squash)|beds\.(cabbages|starts))/.test(x)).some(x=>wrong.test(x)),sp.looks.filter(x=>wrong.test(x)));
 
   /* 3. the hail: one morning line per part */
-  const hl=await pg.evaluate(CH2=>{eval('('+CH2+')')();const B=__blend;Object.assign(B.S,{chap:'arc_ch3',season:'summer',d_chapDay:B.S.day});
+  const hl=await pg.evaluate(async CH2=>{eval('('+CH2+')')();const B=__blend;Object.assign(B.S,{chap:'arc_ch3',season:'summer',d_chapDay:B.S.day});
    B.go('c_pond');B.finish();const wx=JSON.stringify(B.S.wx||null);
    const H=k=>((B.REGIONS[k].weather||{}).hail||{}).after||{};const A=[].concat(H('c').ditch||[],H('d').garden||[]);
-   const L0=B.lines().length;let nights=0;while(!(B.S.wx&&B.S.wx.day<B.S.day)&&nights<4){B.night();B.finish();if(B.page){B.choose(0);B.finish()}nights++}
+   const L0=B.lines().length;let nights=0;const tick=()=>new Promise(r=>setTimeout(r,60));/* the engine writes the weather's after lines at dawn, a beat after the page */
+   while(!(B.S.wx&&B.S.wx.day<B.S.day)&&nights<4){B.night();B.finish();await tick();if(B.page){B.choose(0);B.finish()}await tick();nights++}
    B.go('c_ditch');B.finish();B.go('d_garden');B.finish();B.go('d_beds');B.finish();B.go('c_pond');B.finish();
    const after=B.lines().slice(L0);const hits=A.map(a=>after.filter(x=>x==a).length);
    return{wx,nights,hits,ditch:hits.slice(0,(H('c').ditch||[]).length).reduce((a,b)=>a+b,0),garden:hits.slice((H('c').ditch||[]).length).reduce((a,b)=>a+b,0),

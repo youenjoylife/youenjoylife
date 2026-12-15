@@ -18,7 +18,7 @@ const watch=(pg,errs)=>{pg.on('pageerror',e=>errs.push('PE '+e.message));pg.on('
     const cs=getComputedStyle(el);if(cs.visibility=='hidden'||+cs.opacity<.2)return;
     const x=r.left+r.width/2,y=r.top+r.height/2;const e=document.elementFromPoint(x,y);
     out.push({x:el.dataset.x,t:el.textContent,hit:!!e&&(e===el||el.contains(e)),by:e?(e.id||e.className&&String(e.className.baseVal!=null?e.className.baseVal:e.className)):'none',
-     w:Math.round(r.width),h:Math.round(r.height),pe:cs.pointerEvents,cut:r.left<-1||r.right>W+1})});
+     w:Math.round(r.width),h:(()=>{/* the hit area, not the drawn chip: T1 gives chips an invisible 44 px finger zone */let up=0,dn=0;for(let d=1;d<30;d++){const q=document.elementFromPoint(x,y-d);if(q&&(q===el||el.contains(q)))up=d;else break}for(let d=1;d<30;d++){const q=document.elementFromPoint(x,y+d);if(q&&(q===el||el.contains(q)))dn=d;else break}return Math.max(Math.round(r.height),up+dn+1)})(),pe:cs.pointerEvents,cut:r.left<-1||r.right>W+1})});
    return {place,sw:document.documentElement.scrollWidth>W,chips:out}},place);
  /* 1. 400 x 860, reduced motion */
  {const ctx=await b.newContext({viewport:{width:400,height:860},deviceScaleFactor:1,reducedMotion:'reduce'});const pg=await ctx.newPage();const errs=[];watch(pg,errs);

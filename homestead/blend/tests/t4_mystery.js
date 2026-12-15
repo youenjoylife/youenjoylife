@@ -118,7 +118,7 @@ async function guard(){const b=await chromium.launch();const pg=await b.newPage(
   r.fulfill({response:res,body:t})});
  await pg.goto(`http://localhost:${PORT}/blend/`);await pg.evaluate(()=>localStorage.clear());await pg.reload();await pg.evaluate(()=>__blend.ready);
  const E=f=>pg.evaluate(f),P=()=>pg.waitForTimeout(120),close=async()=>{for(let i=0;i<6;i++){await P();if(!(await E(()=>__blend.page)))return;await E(()=>__blend.choose(0))}};
- await E(()=>{['ask','answer','asked','answered','goal','goalSet'].forEach(k=>{try{delete BL[k]}catch(e){}});const B=__blend;B.instant=true;if(B.page)B.choose(0);
+ await E(()=>{/* the questions API only: goals are the engine's own now and it calls BL.goal itself */['ask','answer','asked','answered'].forEach(k=>{try{delete BL[k]}catch(e){}});const B=__blend;B.instant=true;if(B.page)B.choose(0);
   Object.assign(B.S,{lit:1,day:3,chap:'arc_ch2',season:'spring',d_chapDay:3,b_milked:1,met:{vis_crow:1},a_loafLeft:3});BL.night()});await close();
  await E(()=>{__blend.go('c_house');__blend.verb('c_house.m_door','open')});await close();
  await E(()=>{__blend.go('a_gate');__blend.verb('a_gate.m_feather','take')});await P();

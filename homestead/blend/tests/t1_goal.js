@@ -25,6 +25,9 @@ const res=[];const ok=(n,c,i)=>{res.push(c);console.log((c?'PASS ':'FAIL ')+n+(c
     after:{roof:["The roof held.","The roof let it in."],beds:["The beds slept under cloth.","The beds are shredded."]}}}})});
  const st=await pg.evaluate(async()=>{const B=__blend;B.instant=true;B.reset();if(B.page)B.choose(0);B.finish();
   const o={};Object.assign(B.S,{lit:1,a_gateOpen:1,a_firstFire:1,met:{vis_crow:1},taught:{tap:1,petal:1,take:1,walk:1,hold:1,sit:1,use:1,read:1,rise:1,vis:1,sleep:1,turn:1,book:1}});
+  /* the real regions now carry goals and questions: set theirs aside so the stub is tested alone */
+  B.S.goalsDone=B.S.goalsDone||{};B.goals().filter(i=>!/^z_/.test(i)).forEach(i=>B.S.goalsDone[i]=1);B.S.goal=null;
+  const ask0=BL.ask;BL.ask=id=>/^z_/.test(id)?ask0(id):null;Object.keys(B.S.qs||{}).filter(i=>!/^z_/.test(i)).forEach(i=>delete B.S.qs[i]);
   B.go('a_fire');B.finish();BL.goalCheck();await new Promise(r=>setTimeout(r,500));
   o.goal=B.goal();o.need=B.needText();o.step=BL.step();
   /* a question raised by a rule, the margin line */

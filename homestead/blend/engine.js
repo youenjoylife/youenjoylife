@@ -1207,6 +1207,8 @@ function goalStep(){const g=BL.goal();if(!g)return null;
   if(!st&&g.sign&&!S.signs.includes(g.sign)){const t=thingsIn(S.place).find(t=>signOf(t)==g.sign);if(t)st={t:t.id,v:'read'}}
   const at=call(g.at,S);if(!st&&at&&at!=S.place&&PLACES[at])st={to:at};
   if(!st)return null;st={...st,goal:g.id};
+  /* every goal step carries its need and its why, so whoever shows the step can say what it is for */
+  if(!st.need)st.need=plainOf(call(g.need,S)||'');if(!st.why&&g.why)st.why=plainOf(call(g.why,S)||'');
   if(st.to&&!st.t){const e=pathTo(st.to);if(!e)return null;st.t=e;st.v='go'}
   if(!st.hint&&g.why)st.hint=plainOf(cap(call(g.why,S)||''));
   return st}
@@ -1585,10 +1587,11 @@ function chips(){
   /* edge chips first: pinned, stacked with room for a finger, clear of the top band */
   for(const side of ['l','r']){for(const o of edge[side].sort((a,b)=>a.y-b.y)){const w=o.el.offsetWidth,h=Math.max(44,o.el.offsetHeight),x=side=='l'?4:W0-4-w;
     const rc=freeSpot(placed,x,o.y-h/2,w,h,56,H0-26)||freeSpot(placed,x,o.y-h/2,w,h,4,H0-4,null,1)||{x,y:Math.max(56,Math.min(H0-h-26,o.y-h/2)),w,h};placed.push(rc);o.el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}}
-  for(const o of mid){const {el,dir,c,top}=o;const w=el.offsetWidth,h=el.offsetHeight;
+  /* mid chips keep a whole finger's height (44 px) clear around them, so a neighbour's hit zone never eats theirs */
+  for(const o of mid){const {el,dir,c,top}=o;const w=el.offsetWidth,h0=el.offsetHeight,h=Math.max(44,h0),pd=(h-h0)/2;
     const cx=Math.max(12+w/2,Math.min(W0-12-w/2,dir=='l'?Math.max(c[0],top[0]):dir=='r'?Math.min(c[0],top[0]):top[0]));
-    const cy=dir=='d'?c[1]:top[1]-h/2-6;
-    const rc=freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6])||freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6,-w-8,w+8],1)||{x:cx-w/2,y:Math.max(4,Math.min(H0-h-26,cy-h/2)),w,h};placed.push(rc);el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y)}px,0)`}
+    const cy=dir=='d'?c[1]:top[1]-h0/2-6;
+    const rc=freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6])||freeSpot(placed,cx-w/2,cy-h/2,w,h,4,H0-26,[0,-w/2-6,w/2+6,-w-8,w+8],1)||{x:cx-w/2,y:Math.max(4,Math.min(H0-h-26,cy-h/2)),w,h};placed.push(rc);el.style.transform=`translate3d(${f(rc.x)}px,${f(rc.y+pd)}px,0)`}
   L.querySelectorAll('.xchip').forEach(el=>{if(!keep.has(el.dataset.x))el.remove()})}
 
 /* the eye: every touchable thing glows for a moment, with its name, kept on screen and apart from each other */

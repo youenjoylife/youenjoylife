@@ -1161,7 +1161,7 @@ BL.region({
    if(s.d_hailed&&s.d_hailed<s.day&&!s.d_hailSaid){s.d_hailSaid=1;const H=((window.__blend.REGIONS.d||{}).weather||{}).hail||{};
     const ln=((H.after||{}).garden||[])[s.d_hailSaved?0:1];if(ln)return [ln]}
    return null},
-  storm:(s,wx,ready)=>{hailNight(s);return null},
+  storm:(s,wx,ready)=>{hailNight(s);s.d_hailSaid=1;/* the engine writes weather.hail.after.garden at dawn */return null},
   night:s=>{
    init(s);
    /* cutworms in the dark, the digger after them */

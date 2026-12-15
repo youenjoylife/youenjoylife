@@ -1080,9 +1080,9 @@ BL.region({
   storm:(s,wx,ready)=>{if(!wx||wx.kind!='hail')return null;
    const hens=ready&&ready.hens!=null?!!ready.hens:(s.b_hensSafeD==s.day?!!s.b_hensSafe:!!s.b_hensIn&&!!s.b_coopShut),hay=ready&&ready.hay!=null?!!ready.hay:!!s.b_loftShut;
    delete s.b_coopShut;
-   if(!hens){s.b_hens=(s.b_hens==null?6:s.b_hens);if(s.b_hens>3)s.b_hens--;return "Hail in the night. In the morning one hen is missing from the bar, and there are feathers under the hedge where she ran."}
-   if(!hay){s.b_hayWet=s.day;return "The hail came in at the loft door. The near bales are wet through and steaming, and I fork the tops out to dry."}
-   return "Hail in the night, loud on the coop roof. In the morning every hen is on the bar, ruffled and indignant, and dry."},
+   if(!hens){s.b_hens=(s.b_hens==null?6:s.b_hens);if(s.b_hens>3)s.b_hens--}
+   if(!hay)s.b_hayWet=s.day;
+   /* the words are weather.hail.after (hens, hay), written by the engine at dawn; here only what the night did */return null},
   nightfall:s=>s.b_milkDays&&s.b_milkedDay!==s.day&&s.b_milked?(s.b_milkedDay=s.day,"Her milk is in a jar somewhere. My hands still smell of her."):s.stag=='taken'&&!s.b_nfStag?(s.b_nfStag=1,"It hangs in the shed where the cold moves. I can't find the place where the circle starts."):null
  },
  mini:{goats:s=>'in',stag:s=>s.stag!='taken'&&!s.b_released},

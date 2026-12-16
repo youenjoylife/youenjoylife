@@ -619,13 +619,28 @@ function fire(x,y,s,lit,seed=3){const r=rng(seed);let back='',front='';for(let i
  if(lit)o+=`<ellipse cx="0" cy="-70" rx="520" ry="360" fill="url(#warm)" class="pulse"/><ellipse cx="0" cy="12" rx="300" ry="70" fill="#f0964a" opacity=".22"/>`;
  o+=back+`<path d="M-70 6L60 -14M-50 -16L74 8" stroke="#1b1513" stroke-width="16" stroke-linecap="round"/>`;
  if(lit){o+=`<path d="M-60 -2L50 -18M-44 -14L62 4" stroke="#ff9a4a" stroke-width="3" opacity=".7" stroke-linecap="round"/><ellipse cx="0" cy="-70" rx="110" ry="150" fill="url(#warm)" opacity=".5" class="flick"/>`;
-  /* flames: tongues that thin to nothing at the tip, hot white at the root */
-  [[0,'flo',1.05,1.5,-8],[-30,'flo',.62,1.3,-14],[32,'flo',.66,1.7,10],[0,'flm',.78,1.15,6],[-14,'flm',.5,1.05,-6],[0,'fli',.5,.95,-3],[8,'fli',.3,.8,4]].forEach(([dx,c,k,du,lean])=>{o+=`<path class="flk" style="animation-duration:${du}s" d="M${dx-56*k} 0C${dx-66*k} ${-56*k} ${dx-24*k} ${-96*k} ${dx-4*k} ${-150*k}C${dx+4*k} ${-172*k} ${dx+lean*k-6*k} ${-196*k} ${dx+lean*k} ${-226*k}C${dx+22*k} ${-170*k} ${dx+66*k} ${-100*k} ${dx+56*k} 0Z" fill="url(#${c})"/>`});
-  o+=`<ellipse cx="0" cy="-6" rx="58" ry="12" fill="#ffd27a" opacity=".55" class="flick"/>`;
+  /* flames: the flat honey and clay tongues of the round-door scene, each with its own flicker and wiggle */
+  o+=flatFlame(0,0,210,200,{seed:seed*13+1});
   for(let i=0;i<12;i++)o+=`<circle cx="${f((r()-.5)*70)}" cy="${f(-40-r()*30)}" r="${f(1.4+r()*1.8)}" fill="#ffd38a" class="emb" style="animation-delay:-${f(r()*4.5)}s;animation-duration:${f(3+r()*3)}s"/>`}
  else o+=`<ellipse cx="0" cy="-2" rx="60" ry="14" fill="#4a4448"/>`;
  o+=SMKD;for(let i=0;i<3;i++)o+=`<g opacity=".36"><ellipse cx="${f((r()-.5)*30)}" cy="${lit?-200:-30}" rx="48" ry="36" fill="url(#bksmk)" class="smk" style="animation-delay:-${f(i*3.3)}s"/></g>`;
  return o+front+'</g>'}
+/* a flat flame, as the round-door scene paints its hearth: seven tongues side by side (honey and clay, no gradients),
+   the middle ones tallest, each breathing in height (flicker) and leaning at the tip (wiggle) on its own clock, a soft
+   light behind that swells and settles (glimmer), a hot honey root. Transforms and opacity only; still under reduced
+   motion (blend.css). x,y: the middle of the base; w,h: the whole flame. o {n,seed,glow,op,core} */
+const HFLG=`<defs><radialGradient id="hflg"><stop offset="0" stop-color="#FFD58A" stop-opacity=".5"/><stop offset=".45" stop-color="#E9A24E" stop-opacity=".2"/><stop offset="1" stop-color="#E9A24E" stop-opacity="0"/></radialGradient></defs>`;
+function flatFlame(x,y,w,h,o={}){const n=o.n||7,u=w/(n+1),r=rng(o.seed||Math.round(x*7+y*3)),gl=o.glow==null?1:o.glow,mid=(n-1)/2;
+ let g=HFLG+`<g transform="translate(${f(x)} ${f(y)})"${o.op!=null?` opacity="${o.op}"`:''}>`;
+ if(gl)g+=`<ellipse class="hfg" cx="0" cy="${f(-h*.4)}" rx="${f(w*1.15*gl)}" ry="${f(h*.95*gl)}" fill="url(#hflg)" style="animation-delay:-${f(r()*2.6)}s"/>`;
+ const tg=(i,col,k,op)=>{const c=i-mid,fx=c*u,hh=h*k*(1-Math.abs(c)/Math.max(1,mid)*.38),lean=(r()-.5)*u*1.1,fw=u*(k<1?1.1:1.55);
+  return `<g class="hfw" style="--w:${f(2.2+r()*1.6)}s;animation-delay:-${f(r()*3)}s"><path class="hft" style="--d:${f(.46+r()*.5)}s;animation-delay:-${f(r()*1.2)}s" d="M${f(fx-fw)} 0C${f(fx-fw*1.1)} ${f(-hh*.34)} ${f(fx-fw*.4)} ${f(-hh*.6)} ${f(fx+lean)} ${f(-hh)}C${f(fx+fw*.4)} ${f(-hh*.6)} ${f(fx+fw*1.1)} ${f(-hh*.34)} ${f(fx+fw)} 0Z" fill="${col}" opacity="${op}"/></g>`};
+ for(let i=0;i<n;i+=2)g+=tg(i,'#F06E28',1,.88);
+ for(let i=1;i<n;i+=2)g+=tg(i,'#FFC450',1,.92);
+ if(o.core!==false&&n>=5)for(let i=Math.floor(mid)-1;i<=Math.ceil(mid)+1;i++)g+=tg(i,i==Math.round(mid)?'#FBF4E2':'#FFD58A',.48,.9);
+ return g+`<ellipse class="hfc" cx="0" cy="${f(-h*.02)}" rx="${f(w*.4)}" ry="${f(Math.max(3,h*.06))}" fill="#FFD58A" opacity=".75"/></g>`}
+/* a candle's flame, the same way: one honey drop that flickers, a small light round it */
+function candleFlame(x,y,s=1){return HFLG+`<g transform="translate(${f(x)} ${f(y)}) scale(${f(s)})"><circle class="hfg" cx="0" cy="-10" r="34" fill="url(#hflg)"/><g class="hfw" style="--w:2.4s"><path class="hft" style="--d:.42s" d="M-6 0Q-6 -10 0 -24Q6 -10 6 0Q6 4 0 4Q-6 4 -6 0Z" fill="#FFC450"/><path d="M-2.6 0Q-2.6 -5 0 -11Q2.6 -5 2.6 0Z" fill="#FBF4E2" opacity=".9"/></g></g>`}
 function house(x,y,s,lit,smoke,seed=5){let o=`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="200" cy="204" rx="240" ry="16" fill="#000" opacity=".35"/>`;
  if(lit)o+=`<ellipse cx="110" cy="140" rx="260" ry="160" fill="url(#warm)" class="pulse"/>`;
  o+=`<path d="M0 204C-2 140 6 92 30 66L372 66C394 92 402 140 400 204Z" fill="url(#cob)"/><path d="M-26 74C40 -6 360 -6 426 74C380 62 20 62 -26 74Z" fill="#2c3626"/>`+grass(seed,22,70,160,'#4a5a3a',8,26,1.6).replace('<path','<path transform="translate(-26 0) scale(.28 1)"');
@@ -1140,7 +1155,7 @@ const WAYS={watch:"You keep looking before you touch. The land seems to like bei
 const topWay=s=>{let b='',m=0;for(const k in s.ways)if(s.ways[k]>m){m=s.ways[k];b=k}return b};
 Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,both,back,topWay,WAYS,visitor,VIS,VISM,
   chapterOf,nextChapter,enterChapter,nightLines,yardExtra,hookLines,DREAM,dreamOf,lift,
-  art:{W,H,PAL,pk,rng,mix,f,defs,skyL,land,cob,stars,milky,ridge,mist,grass,trees,spruces,cattails,shimmer,cairn,glyph,stag,goat,fire,house,barn,
+  art:{W,H,PAL,pk,rng,mix,f,defs,skyL,land,cob,stars,milky,ridge,mist,grass,trees,spruces,cattails,shimmer,cairn,glyph,stag,goat,fire,house,barn,flatFlame,candleFlame,
    LDEF,glow,ffly,motes,rips,breathAt,point,IRIS,mdefs,mbase,mlens,anim,cells,bubs,rods,hyph,ring,glowAt,
    clouds,halo,moon,rays,haze,snow,steam,sparks,leaves,meteor,get CUR(){return CUR},
    DCOL,DNIGHT,DWARM,DDEFS,dream,bloom,biolum,aurora,lightLines,kaleido,mandala,phyllo,fractal,breathe,get DL(){return DL},
@@ -1156,6 +1171,8 @@ Object.assign(window.HS,{register,N,HOT,ART,LIVE,QUIET,PLACES,CHAPTERS,REG,way,b
      HS.art.lamp(x,y,r,warmth)              a pool of lamplight (warmth 0 cool to 1 ember)
      HS.art.windowWash(x,y,w,h,o)           light spilling from a window or door onto the ground, o {warmth,op,dir}
      HS.art.flame(x,y,s,o)                  layered tongues, flicker by opacity and scale from the bottom, o {seed,op}
+     HS.art.flatFlame(x,y,w,h,o)            the round-door scene's flat honey and clay tongues (flicker, wiggle, glimmer), o {n,seed,glow,op}
+     HS.art.candleFlame(x,y,s)              one flat honey drop; HS.art.roundWindow, jarShelf, fireMouth: the honey rooms (HS.honey)
      HS.art.smokeWisp(x,y,s,o)              two or three warm-grey wisps rising, o {n,op,lean}
      HS.art.mw.{milk,ink,seed,apple,vinegar,egg}(seed,o)   signature motions for small worlds (inside mdefs)
      HS.art.nightLife(seed,o)               fall night: moths round a light and cricket glints in the grass (instead of fireflies)
@@ -1381,4 +1398,66 @@ function tornOutline(kind,o={}){const col=o.col||'currentColor',op=o.op||.55,das
   const vb=kind=='drawing'?'0 0 80 70':'0 0 60 80';
   return {vb,svg:`<path d="${P[kind]||P.page}" fill="none" stroke="${col}" stroke-width="1.6" stroke-dasharray="${dash}" stroke-linejoin="round" opacity="${op}"/>`}}
 Object.assign(A,{crayon:{cray,scrib,INK},drawing,whiteBird,feather,crayonStub,ashLines,mGlyphs:MG,mIcon:icon,tornOutline,glyphAt});
+})();
+/* ================= blend: the honey rooms =================
+   The round-door scene's warm flat look, blended into the storybook's rooms (the engine adds HS.honey(...) over the
+   picture of every place, blend.css gives rooms their honey light and paper grain). Flat shapes in honey and clay, no
+   gloss: a round window, a shelf of ferments, a flat flame wherever something burns. Art units (1600 x 900); placed per
+   picture where the wall is clear, never over a thing's ring. Nothing here catches a tap (the layer is aria-hidden). */
+(()=>{const A=HS.art,f=A.f,rng=A.rng;
+const C={paper:'#F3E7CC',edge:'#C9AE80',ink:'#3A2817',soft:'#6E5638',grass:'#6F8A4E',moss:'#4C6A33',honey:'#C98A2B',rust:'#9A4B2A',field:'#FBF4E2',glow:'#FFD58A',amber:'#E9A24E',clay:'#8A4E1E',brass:'#E3B44A',sun:'#F4D35E',wood:'#5E4128',shelf:'#5E3E24'};
+const JARS=['#E2A93B','#C9503A','#B9C46A','#D99A3E','#EFE8D8','#6E8A3A','#C98A2B','#7E4A6E'];
+/* a round window: a thick wooden ring, the evening in it (or the night), a far ridge, a cross of mullions */
+function roundWindow(x,y,r,o={}){const id='hrw'+Math.round(x)+'_'+Math.round(y),nt=!!o.night;
+ const top=nt?'#141a38':'#4E5E86',bot=nt?'#3a3458':'#E7A07C',ridge=nt?'#1c2a22':'#3D5A35',far=nt?'#2a3040':'#6E8A4E';
+ let g=`<defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient><clipPath id="${id}c"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}"/></clipPath></defs>`;
+ g+=`<circle cx="${f(x)}" cy="${f(y+r*.06)}" r="${f(r*1.24)}" fill="${C.ink}" opacity=".22"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r*1.2)}" fill="${C.wood}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r*1.2)}" fill="none" stroke="${C.honey}" stroke-width="${f(r*.04)}" opacity=".55"/>`;
+ g+=`<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="url(#${id}g)"/><g clip-path="url(#${id}c)">`
+  +`<path d="M${f(x-r)} ${f(y+r*.32)}Q${f(x-r*.5)} ${f(y+r*.05)} ${f(x-r*.05)} ${f(y+r*.26)}T${f(x+r)} ${f(y+r*.18)}V${f(y+r)}H${f(x-r)}Z" fill="${far}"/>`
+  +`<path d="M${f(x-r)} ${f(y+r*.55)}Q${f(x-r*.3)} ${f(y+r*.36)} ${f(x+r*.25)} ${f(y+r*.52)}T${f(x+r)} ${f(y+r*.48)}V${f(y+r)}H${f(x-r)}Z" fill="${ridge}"/>`
+  +(nt?[[-.45,-.4],[.3,-.55],[.5,-.1],[-.15,-.62]].map(([a,b])=>`<circle cx="${f(x+a*r)}" cy="${f(y+b*r)}" r="${f(Math.max(1.4,r*.025))}" fill="#FFE2A0" opacity=".85"/>`).join('')
+     :`<circle cx="${f(x-r*.38)}" cy="${f(y-r*.22)}" r="${f(r*.13)}" fill="${C.sun}" opacity=".9"/>`)+`</g>`;
+ g+=`<path d="M${f(x-r)} ${f(y)}H${f(x+r)}M${f(x)} ${f(y-r)}V${f(y+r)}" stroke="${C.wood}" stroke-width="${f(r*.08)}"/>`;
+ g+=`<path d="M${f(x-r*.7)} ${f(y-r*.62)}A${f(r*.92)} ${f(r*.92)} 0 0 1 ${f(x+r*.2)} ${f(y-r*.9)}" stroke="#FFF1C2" stroke-width="${f(r*.035)}" fill="none" opacity=".35" stroke-linecap="round"/>`;
+ return g+`<rect x="${f(x-r*1.3)}" y="${f(y+r*1.16)}" width="${f(r*2.6)}" height="${f(r*.14)}" rx="${f(r*.05)}" fill="${C.shelf}"/>`}
+/* a shelf of ferments: a dark plank, jars of glass with their colours inside, cream lids tied on */
+function jarShelf(x,y,w,o={}){const n=o.n||5,r=rng(o.seed||Math.round(x+y)),jw=w/(n*1.3),gap=(w-n*jw)/(n+1),hh=o.h||[1.15,1.7];
+ let g=o.plank===false?'':`<rect x="${f(x-6)}" y="${f(y)}" width="${f(w+12)}" height="9" rx="2" fill="${C.shelf}"/><rect x="${f(x-6)}" y="${f(y+9)}" width="${f(w+12)}" height="6" fill="#000" opacity=".18"/>`
+  +(o.plank===false?'':`<path d="M${f(x+w*.1)} ${f(y+9)}l14 22M${f(x+w*.9)} ${f(y+9)}l-14 22" stroke="${C.shelf}" stroke-width="6" stroke-linecap="round"/>`);
+ for(let i=0;i<n;i++){const jx=x+gap+i*(jw+gap),h=jw*(hh[0]+r()*(hh[1]-hh[0])),col=JARS[Math.floor(r()*JARS.length)],fill=.55+r()*.3;
+  g+=`<rect x="${f(jx)}" y="${f(y-h)}" width="${f(jw)}" height="${f(h)}" rx="${f(jw*.16)}" fill="#EBF5F0" opacity=".3"/>`
+   +`<rect x="${f(jx+2)}" y="${f(y-h*fill)}" width="${f(jw-4)}" height="${f(h*fill-1.5)}" rx="${f(jw*.12)}" fill="${col}" opacity=".88"/>`
+   +`<rect x="${f(jx-2)}" y="${f(y-h-5)}" width="${f(jw+4)}" height="7" rx="2" fill="#E8DCC0"/><path d="M${f(jx-2)} ${f(y-h+1)}H${f(jx+jw+2)}" stroke="#8A6A3A" stroke-width="1.4"/>`
+   +`<rect x="${f(jx+jw*.18)}" y="${f(y-h+5)}" width="${f(Math.max(2,jw*.09))}" height="${f(h-12)}" rx="1" fill="#fff" opacity=".35"/>`}
+ return g}
+/* a firebox door open on a flat fire: a dark mouth, the tongues kept inside it, iron bars across */
+function fireMouth(x0,y0,x1,y1,o={}){const id='hfm'+Math.round(x0)+'_'+Math.round(y0),w=x1-x0,h=y1-y0;
+ return `<defs><clipPath id="${id}"><rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(w,h)*.14)}"/></clipPath></defs>`
+  +`<rect x="${f(x0-6)}" y="${f(y0-6)}" width="${f(w+12)}" height="${f(h+12)}" rx="${f(Math.min(w,h)*.18)}" fill="#3B342E"/><rect x="${f(x0)}" y="${f(y0)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(w,h)*.14)}" fill="#2A1A10"/>`
+  +`<g clip-path="url(#${id})">${A.flatFlame((x0+x1)/2,y1-h*.08,w*.86,h*(o.k||1.05),{seed:Math.round(x0),glow:.7})}<rect x="${f(x0)}" y="${f(y1-h*.12)}" width="${f(w)}" height="${f(h*.12)}" fill="${C.clay}"/></g>`
+  +(o.bars||[]).map(b=>`<rect x="${f(x0-2)}" y="${f(b-3.5)}" width="${f(w+4)}" height="7" rx="2" fill="#3B342E"/><path d="M${f(x0)} ${f(b-3)}H${f(x1)}" stroke="${C.honey}" stroke-width="1.5" opacity=".55"/>`).join('')}
+/* an arched oven mouth on a flat fire */
+function archFire(cx,base,w,h){const id='hoa'+Math.round(cx),x0=cx-w/2;
+ return `<defs><clipPath id="${id}"><path d="M${f(x0)} ${f(base)}V${f(base-h+w/2)}A${f(w/2)} ${f(w/2)} 0 0 1 ${f(x0+w)} ${f(base-h+w/2)}V${f(base)}Z"/></clipPath></defs>`
+  +`<g clip-path="url(#${id})"><rect x="${f(x0)}" y="${f(base-h)}" width="${f(w)}" height="${f(h)}" fill="#2A1A10" opacity=".55"/>${A.flatFlame(cx,base-4,w*.92,h*.82,{seed:Math.round(cx),glow:.8})}</g>`}
+const night=()=>{try{return A.CUR&&lum(A.CUR.sky[2])<.2}catch(e){return false}};
+const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return (.2126*v[0]+.7152*v[1]+.0722*v[2])/255};
+/* per picture: what the room wears. s is the state, o {night} */
+const DECOR={
+ a_kitchen:(s,o)=>roundWindow(690,192,66,o)+jarShelf(1436,318,150,{n:3,seed:11})+(s.stove?fireMouth(278,462,432,540,{bars:[480,502,524]}):''),
+ hearth_bench:(s,o)=>roundWindow(420,250,72,o)+jarShelf(990,330,300,{n:6,seed:5})+A.candleFlame(760,389,1.05),
+ inside:(s,o)=>jarShelf(450,318,300,{n:6,seed:7})+(s.stove?fireMouth(224,548,316,604,{}):''),
+ b_barn:(s,o)=>roundWindow(560,232,64,o)+A.candleFlame(1183,262,1.2),
+ cellar:(s,o)=>jarShelf(1004,318,170,{n:3,seed:25})+(window.BL&&BL.has&&BL.has('c_lantern')&&BL.st('c_lantern')=='lit'?A.candleFlame(800,690,1.1):'')+jarShelf(62,320,356,{n:6,seed:21,plank:false,h:[1.7,2.05]})+jarShelf(62,542,356,{n:6,seed:22,plank:false,h:[1.6,2.05]})
+  +jarShelf(1182,320,356,{n:6,seed:23,plank:false,h:[1.6,2.05]})+jarShelf(1182,542,356,{n:6,seed:24,plank:false,h:[1.5,2.05]}),
+ d_crk:(s,o)=>A.candleFlame(479,474,1.1),
+ arc_table:(s,o)=>roundWindow(1130,222,70,o)+jarShelf(420,330,240,{n:5,seed:9}),
+ a_oven:s=>['burning','white'].includes(s.a_ov)?archFire(920,712,118,116):''
+};
+/* the layer: decor for the picture; o {kind,night} */
+HS.honey=(art,s,o={})=>{const d=DECOR[art];if(!d)return '';try{return `<g class="honey">${d(s||{},{night:o.night!=null?o.night:night()})}</g>`}catch(e){console.warn('honey',art,e);return ''}};
+/* how alive the homestead is, 0 to 1: the fires lit and the chapters walked. The outdoors warms toward honey with it */
+HS.warmth=s=>{if(!s)return 0;const ch=+String(s.chap||'').replace(/\D/g,'')||1;
+ const w=(s.lit||s.a_firstFire?.22:0)+(s.stove?.2:0)+(s.a_baked||s.a_ov=='burning'||s.a_ov=='white'?.1:0)+Math.min(.48,(ch-1)*.12+Math.min(4,(s.day||1)-1)*.02);return Math.max(0,Math.min(1,w))};
+Object.assign(A,{roundWindow,jarShelf,fireMouth,honeyC:C});
 })();

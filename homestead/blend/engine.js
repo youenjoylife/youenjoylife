@@ -569,16 +569,20 @@ function paint(o){
   let live='';try{live=LIVE[n.art]?LIVE[n.art](S,n):''}catch(e){console.warn('live',e)}
   let ai='';try{ai=air(n.art,art+live,S,n)}catch(e){}
   let dl='';const night=lum(CUR.sky[2])<.2;
+  /* the honey rooms (kit): a round window, a shelf of ferments, a flat flame where something burns */
+  let hl='';if(n.place&&!small)try{hl=HS.honey(n.art,S,{night})}catch(e){}
   if(DL&&n.dreamLayer!==false)try{let sp='';try{sp=HS.spaceOf(n.art)}catch(e){}if(MIC.has(n.art))sp='micro';
     const sm=art.match(/<ellipse cx="(-?[\d.]+)" cy="(-?[\d.]+)" rx="820" ry="280" fill="url\(#sun\)"/);
     dl=dream(DL,{seed:hash(n.art)%9973+1,space:sp||'out',night,sx:sm?+sm[1]:undefined,sy:sm?+sm[2]:undefined})}catch(e){console.warn('dream',e)}
   const sc=$('scene');sc.dataset.dream=DL;document.documentElement.dataset.dream=DL;
   /* for the light: what kind of place this is, and whether it is night or a small world (no warm key light there) */
   sc.dataset.kind=n.place&&!small?(P().kind||'out'):'other';sc.dataset.night=night?'1':'0';
+  /* the homestead coming alive warms the outdoors toward honey, a little (blend.css reads --hw) */
+  try{sc.style.setProperty('--hw',f(HS.warmth(S)))}catch(e){}
   try{document.documentElement.style.setProperty('--tint',MIC.has(n.art)?okc(MG):CUR.sky[1])}catch(e){}
   let vf='';try{vf=visLayer(n)}catch(e){console.warn('visitor',e)}
   const dr=n.place?drawsOf(list):'';
-  let body=pcap(DDEFS+art+dr+dl+live+vf+ai);
+  let body=pcap(DDEFS+art+dr+hl+dl+live+vf+ai);
   pan.querySelectorAll('.out').forEach(x=>x.remove());
   const old=pan.querySelector('.kb:not(.out)'),calm=still()||!old,same=!calm&&n.art==pa&&!zin&&!zout;
   const cls=calm?(old||still()?'':'sfade'):zin?'zin':zout?'zout':same?'':'xin';

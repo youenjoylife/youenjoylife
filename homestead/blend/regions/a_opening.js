@@ -204,27 +204,20 @@ const WM_COAL=()=>WM_CSS+`<defs><radialGradient id="wmcl"><stop offset="0" stop-
 /* the wood: one bead of water creeping out along the ring line, leaving */
 const WM_GRAIN=()=>WM_CSS+`<g aria-hidden="true"><g class="wm-crp" style="${wmD(20,0)}" opacity="0"><ellipse cx="540" cy="452" rx="11" ry="8" fill="#a9c2cf" opacity=".7"/><ellipse cx="536" cy="449" rx="4" ry="2.5" fill="#e6eef0" opacity=".5"/></g>
  <g class="wm-crp" style="${wmD(20,10)}" opacity="0"><ellipse cx="560" cy="470" rx="7" ry="5" fill="#a9c2cf" opacity=".55"/></g></g>`;
-/* the fire, hand-tuned for a phone: a small fire that sits in its ring. Five tongues breathing (scale and skew only),
-   a hot white root, the light laid on the ground and on the near stones, six embers. It fades up after the catch. */
-const LF_CSS=`<style>@media (prefers-reduced-motion:no-preference){.afl{transform-box:fill-box;transform-origin:50% 100%;animation:afl var(--d) ease-in-out infinite alternate}.aem{animation:aem var(--d) linear infinite}.agl{animation:agl 3.4s ease-in-out infinite alternate}.alf-in{animation:alfIn 1.6s ease-out both}}
-@keyframes afl{0%{transform:scale(1,.9) skewX(-3deg)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.03,.96) skewX(-1deg)}}
+/* the fire, hand-tuned for a phone: a small fire that sits in its ring. The flat honey and clay tongues (A.flatFlame),
+   a hot root, the light laid on the ground and on the near stones, six embers. It fades up after the catch. */
+const LF_CSS=`<style>@media (prefers-reduced-motion:no-preference){.aem{animation:aem var(--d) linear infinite}.agl{animation:agl 3.4s ease-in-out infinite alternate}.alf-in{animation:alfIn 1.6s ease-out both}}
 @keyframes aem{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(var(--x),-170px);opacity:0}}
 @keyframes agl{0%{opacity:.82}100%{opacity:1}}@keyframes alfIn{0%{opacity:0}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.aem{opacity:0}}</style>`;
-const LF_DEF=`<defs><radialGradient id="alfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc878" stop-opacity=".5"/><stop offset=".45" stop-color="#e88a48" stop-opacity=".18"/><stop offset="1" stop-color="#e88a48" stop-opacity="0"/></radialGradient>
- <linearGradient id="alfo" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a3c"/><stop offset=".6" stop-color="#e8642e" stop-opacity=".85"/><stop offset="1" stop-color="#c84a2a" stop-opacity="0"/></linearGradient>
- <linearGradient id="alfm" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe0a0"/><stop offset=".55" stop-color="#ffb050"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></linearGradient>
- <linearGradient id="alfi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient></defs>`;
-const tongue=(dx,w,h,lean)=>`M${dx-w} 0C${dx-w*1.1} ${-h*.3} ${dx-w*.45} ${-h*.5} ${dx-w*.1} ${-h*.72}C${dx+lean*.3} ${-h*.84} ${dx+lean*.8} ${-h*.92} ${dx+lean} ${-h}C${dx+w*.4} ${-h*.7} ${dx+w*1.15} ${-h*.4} ${dx+w} 0Z`;
+const LF_DEF=`<defs><radialGradient id="alfg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffc878" stop-opacity=".5"/><stop offset=".45" stop-color="#e88a48" stop-opacity=".18"/><stop offset="1" stop-color="#e88a48" stop-opacity="0"/></radialGradient></defs>`;
 const LITFIRE=s=>{const t=Date.now()-(s.a_litAt||0),fresh=!!s.a_litAt&&t<6000;const nt=night(s);
  let o=LF_CSS+LF_DEF+`<g${fresh?` class="alf-in" style="animation-delay:-${Math.max(0,(t-1400)/1000).toFixed(2)}s"`:''}>`;
  o+=`<ellipse class="agl" cx="800" cy="770" rx="${nt?600:520}" ry="${nt?190:160}" fill="url(#alfg)"/>`;
  /* light on the tops of the near stones and the logs' edges */
  o+=[[-1,0],[-.7,.7],[0,1],[.7,.7],[1,0],[-.92,.38],[.92,.38],[-.38,.92],[.38,.92]].map(([cx,sy])=>{const x=800+cx*240,y=770+sy*68;return `<path d="M${x-30} ${y-12}q30 -16 60 0" stroke="#f6b46a" stroke-width="3" fill="none" opacity="${(.35+.3*(1-Math.abs(cx))).toFixed(2)}" stroke-linecap="round"/>`}).join('');
  o+=`<path d="M690 776L912 740M718 742L944 782" stroke="#ff9a4a" stroke-width="4" opacity=".55" stroke-linecap="round"/>`;
- o+=`<g transform="translate(800 762)">`+[[0,62,210,-8,'alfo',1.5],[-40,40,140,-14,'alfo',1.2],[42,40,150,12,'alfo',1.8],[0,40,150,6,'alfm',1.1],[-12,24,100,-5,'alfm',.95],[6,18,66,3,'alfi',.8]]
-  .map(([dx,w,h,l,g,d],i)=>`<path class="afl" style="--d:${d}s;animation-delay:-${(i*.37).toFixed(2)}s" d="${tongue(dx,w,h,l)}" fill="url(#${g})"/>`).join('')
-  +`<ellipse cx="0" cy="-4" rx="56" ry="11" fill="#ffd890" opacity=".6"/>`
+ o+=`<g transform="translate(800 762)">`+A.flatFlame(0,0,210,195,{seed:41,glow:.8})
   +[[-20,-30,3.6],[14,-40,4.4],[-6,-24,5.2],[26,-34,3.9],[-30,-44,4.8],[4,-50,5.6]].map(([x,y,d],i)=>`<circle class="aem" style="--d:${d}s;--x:${(i%2?1:-1)*(10+i*4)+18}px;animation-delay:-${(i*.9).toFixed(1)}s" cx="${x}" cy="${y}" r="${(1.6+i%3*.5).toFixed(1)}" fill="#ffd38a" opacity="0"/>`).join('')
   +`</g></g>`;
  return o};

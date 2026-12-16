@@ -23,7 +23,7 @@ async function boot(pg){await pg.goto(URL);await pg.evaluate(()=>localStorage.cl
  {const pg=await b.newPage({viewport:{width:400,height:860},deviceScaleFactor:1});const errs=[];
   pg.on('pageerror',e=>errs.push('PE '+e.message));pg.on('console',m=>{if(m.type()=='error')errs.push(m.text())});
   await boot(pg);
-  const r=await pg.evaluate(CH2=>{eval('('+CH2+')')();const B=__blend;B.go('c_pond');B.finish();
+  const r=await pg.evaluate(async CH2=>{eval('('+CH2+')')();const B=__blend;B.go('c_pond');B.finish();
    const open=()=>['c','d'].some(id=>(B.REGIONS[id].goals||[]).some(g=>{try{return (!g.if||g.if(B.S))&&!g.done(B.S)&&g.id!='c_g_crayon'&&g.id!='c_g_page4'}catch(e){return false}}));
    const ACT=st=>{if(st.down){B.setDown(st.down,800,700);return 'down'}if(st.vis){const x=[...document.querySelectorAll('#journal .dgo')].pop();if(x){x.click();return 'vis'}return null}
     if(st.sit){if(st.sleep){B.night();return 'night'}B.sitDown();B.wait(40);B.sitStop&&B.sitStop();return 'sit'}
@@ -38,7 +38,9 @@ async function boot(pg){await pg.goto(URL);await pg.evaluate(()=>localStorage.cl
     if(st&&mine&&/haven't (touched|been)/.test(st.hint||''))bad.push(pl+' '+st.hint);
     if(st&&mine&&st.goal&&!(st.need&&st.why))noWhy.push(st.goal);
     const k=JSON.stringify(st);rep=k==last?rep+1:0;last=k;
-    const a=st&&rep<4?ACT(st):null;B.finish();log.push(pl+' '+(a||'wait')+(st&&st.goal?' ['+st.goal+']':''));
+    const a=st&&rep<4?ACT(st):null;B.finish();
+    /* a rule that opens a page (the drawing under the door) opens it on the next tick */
+    if(a&&!B.page)await new Promise(r=>setTimeout(r,0));log.push(pl+' '+(a||'wait')+(st&&st.goal?' ['+st.goal+']':''));
     if(!a){B.wait(30);if(rep>8){B.night();B.finish()}}}
    return{n,bad:[...new Set(bad)],noWhy:[...new Set(noWhy)],open:open(),chap:B.S.chap,set:!!B.S.c_ditchSet,planted:!!B.S.d_springPlanted,collared:!!B.S.d_collared,tail:log.slice(-8)}},CH2.toString());
   console.log('ch2 run',JSON.stringify(r));

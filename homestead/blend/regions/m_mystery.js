@@ -201,10 +201,10 @@ BL.region({id:'m',
  /* the reason system (T1's goals): the clues pull, each with a felt why */
  goals:[
   {id:'m_g_drawing',kind:'clue',if:drWaiting,done:s=>!s.m_drWait,need:'see what is under the house door',
-   why:s=>drN(s.m_drWait)<=1?'paper, folded small. nobody came up the road':'paper again. who brings them?',at:'c_house',w:2,
+   why:s=>drN(s.m_drWait)<=1?'paper, folded small. nobody came up the road':'paper again. who brings them?',at:'c_house',w:5,
    step:s=>s.place=='c_house'?{t:'c_house.m_door',v:'open'}:null,dawn:'Something pale at the house door.'},
   {id:'m_g_feather',kind:'clue',if:s=>!!s.m_featherDay&&s.day>=s.m_featherDay&&!s.m_featherTaken,done:s=>!!s.m_featherTaken,
-   need:'see who took the bread',why:'the loaf on the post is gone. something came at first light',at:'a_gate',w:2,
+   need:'see who took the bread',why:'the loaf on the post is gone. something came at first light',at:'a_gate',w:5,
    step:s=>s.place=='a_gate'?{t:'a_gate.m_feather',v:featherV()}:null,dawn:'The bread on the post is gone.'},
   {id:'m_g_crow',kind:'question',if:s=>ch(s)>=6&&!s.m_crowLast&&lastReady(s),done:s=>!!s.m_crowLast,
    need:'stay by the gate a while',why:'she came the first night. she comes when something ends',at:'a_gate',w:5,

@@ -688,7 +688,8 @@ function openFan(t,sx,sy){
   let y=top;if(t.label){const tw=ti.offsetWidth||120;ti.style.left=Math.max(tw/2+6,Math.min(W0-tw/2-6,sx))+'px';ti.style.top=(y+12)+'px';y+=30}
   rows.forEach(r=>{const w=r.reduce((a,b)=>a+b.offsetWidth,0)+gap*(r.length-1);let x=Math.max(10,Math.min(W0-10-w,sx-w/2));
     r.forEach(b=>{const bw=b.offsetWidth;b.style.left=(x+bw/2)+'px';b.style.top=(y+rh/2)+'px';x+=bw+gap});y+=rh});
-  FAN.timer=setTimeout(closeFan,9000)}
+  /* the words stay up while the guide is ringing one of them: the finger may be on its way */
+  FAN.timer=setTimeout(function fanEnd(){const e=CO.tgt&&CO.tgt.el;if(e&&e.isConnected&&e.closest&&e.closest('#petals')&&$('coach').classList.contains('on')){FAN.timer=setTimeout(fanEnd,4000);return}closeFan()},9000)}
 /* tap on a thing: notice it, and open the fan */
 function notice(t,sx,sy){
   teach('tap');CO.flash=null;if(CO.step&&CO.step.t==t.id&&!S.seen[t.id])coachProgress();
@@ -723,7 +724,7 @@ function readThing(t){const g=signOf(t);teach('read');
   doAct(r,{thing:t,verb:'read'},'read')}
 function useItem(item,id){const t=THINGS[id];if(!t)return;if(!has(item))return;toHand(item);S.nUse=(S.nUse||0)+1;teach('use');
   const u=t.use||{};doAct(u[item]!=null?u[item]:u['*'],{thing:t,item,verb:'use'},'use')}
-function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
+function combine(a,b){if(a==b)return;S.nUse=(S.nUse||0)+1;teach('combo');const c=COMBOS.find(x=>(x.a==a&&x.b==b)||(x.a==b&&x.b==a));
   const r=c?{...c,take:c.keep?c.take:[].concat(c.take||[],c.a,c.b).filter((x,i,A)=>A.indexOf(x)==i&&x!=c.keepA&&!(arr(c.keepItems).includes(x)))}:null;
   if(r&&c.make){const sl=at(a);const fx=r.fx;r.fx=(s,ctx)=>{give(c.make);if(sl&&(sl=='L'||sl=='R')&&S.items[c.make]){const cur=at(c.make);if(cur!=sl&&!inSlot(sl))S.items[c.make].at=sl}if(fx)fx(s,ctx)};delete r.make}
   if(r)flyMeet(a,b);const parts=[[a,BL.st(a)],[b,BL.st(b)]];const made=c&&c.make;
@@ -750,8 +751,15 @@ function thingAt(cx,cy){const el=document.elementFromPoint(cx,cy);if(!el)return 
     for(const e of document.elementsFromPoint(cx,cy)){const h=e.closest&&e.closest('.th');if(!h||seen.has(h)||!h.dataset.t||h.closest('.out'))continue;seen.add(h);
       const t=THINGS[h.dataset.t];if(!t)continue;const [x,y,rx,ry]=t.at;const d=((ax-x)/Math.max(rx,20))**2+((ay-y)/Math.max(ry,20))**2;if(d<bd){bd=d;best=t}}}catch(e){}
   return{t:best}}
+/* the ring is a promise: a tap inside it (or where it stood a moment ago, while the picture turned) is a tap on what it rings */
+function ringedAt(cx,cy){const c=$('coach');if(!c||!c.classList.contains('on')||!CO.tgt||!CO.tgt.t||!CO.tgt.t.id)return null;const t=THINGS[CO.tgt.t.id];
+  if(!t||!thingsIn(S.place).includes(t))return null;const t0=now();
+  const hit=q=>q&&q.w&&((cx-q.x)/(q.w/2))**2+((cy-q.y)/((q.h||q.w)/2))**2<=1;
+  return hit(CO.rc)||(CO.rch||[]).some(q=>q.id===t.id&&t0-q.t<900&&hit(q))?t:null}
 function tapAt(cx,cy){
-  const h=thingAt(cx,cy);const r=$('scene').getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top;
+  let h=thingAt(cx,cy);if(!h||(!h.t&&!h.vis&&!h.item)){const rt=ringedAt(cx,cy);if(rt)h={t:rt}}
+  /* told to drag the picture, a finger that only taps the ground turns it for you (and never drops what it holds) */
+  if(!h&&CO.panWait&&now()<CO.panWait.until&&!S.mwv){const t=CO.panWait.t;CO.panWait=null;PAN.userT=0;ringInView(t);ripple(cx,cy);return}const r=$('scene').getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top;
   ripple(cx,cy);
   if(S.mwv){rise();return}
   if(FAN.t&&(!h||!h.t||h.t!==FAN.t)){closeFan();if(!h)return}
@@ -937,7 +945,8 @@ function sitDown(){if(!S||PM.on)return false;S.nSat=(S.nSat||0)+1;if(P().sit===f
   try{HS.sfx('breath')}catch(e){}
   sitUI();save();return true}
 function sitStop(){if(!STL.sitting)return;STL.sitting=false;STL.next=Math.max(STL.next,ST_FIRST);sitUI()}
-['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,()=>{STL.idle=0},{passive:true,capture:true}));
+/* a finger on the "I need to" line while sitting is not a fidget: the stillness keeps counting */
+['pointerdown','keydown','wheel','touchstart'].forEach(e=>addEventListener(e,ev=>{if(STL.sitting&&ev.target&&ev.target.closest&&ev.target.closest('#need'))return;STL.idle=0},{passive:true,capture:true}));
 /* stillness follows the time that passed (a throttled or skipped timer still counts the seconds), at most 30 s a tick */
 let stlLast=Date.now();setInterval(()=>{const t=Date.now(),dt=Math.max(1,Math.min(30,Math.round((t-stlLast)/1000)));stlLast=t;try{stillTick(dt)}catch(e){console.warn('stillness',e)}},1000);
 /* ---------- journeys and parting (ported) ---------- */
@@ -1229,7 +1238,9 @@ function needUI(force){const el=$('need');if(!el||!S)return;const n=needNow();
   if(was&&!still()&&!BL.instant){clearTimeout(NEED.t);el.classList.add('strike');NEED.t=setTimeout(put,900)}else put()}
 function needStrike(){const el=$('need');if(el&&el.classList.contains('on')){el.classList.add('strike');NEED.need='~'}}
 /* tapping the line rings the next step at once */
-function needTap(){try{HS.gesture()}catch(_){}buzz(6);CO.force=now()+9000;CO.last=0;CO.shown='';CO.key='';CO.eased='';PAN.userT=0;
+function needTap(){try{HS.gesture()}catch(_){}buzz(6);
+  /* sitting is the step: say so, and let the quiet go on */
+  if(STL.sitting&&!PM.on){coachSay(S.vis?'Something has come close. Tap it.':'Stay still. Let it come to you.',$('sitb'),4500);return}CO.force=now()+9000;CO.last=0;CO.shown='';CO.key='';CO.eased='';PAN.userT=0;
   if($('book').classList.contains('on'))$('book').classList.remove('on');coachTick()}
 /* ---------- the head of the day: up to three goals, ticked when done, each a way there ---------- */
 function dawnWrite(){const L=(S.today||[]).map(goalOf).filter(Boolean);
@@ -1331,10 +1342,12 @@ const sleepVerb=t=>['sleep','stay','listen','take'].find(v=>t.verbs&&t.verbs[v])
 const SLEEPN={k:'',v:null};
 function sleepStep(){
   const here=thingsIn(S.place).find(sleepThing);
-  if(here)return{t:here.id,v:sleepVerb(here),say:'Night. Lie down here.',hint:'Night. Lie down here.',sleep:1};
-  if(SLEEPAT.includes(S.place)&&P().sit!==false&&!STL.sitting)return{sit:1,sleep:1,hint:'Night. Sit here, and let the night come.'};
+  /* the night is the need: the day's goal waits for the morning */
+  const nd={need:'lie down for the night',why:S.day<=1?'my eyes are closing. whatever comes, comes tomorrow':'the dark is all the way down. the rest keeps till morning'};
+  if(here)return{t:here.id,v:sleepVerb(here),say:'Night. Lie down here.',hint:'Night. Lie down here.',sleep:1,...nd};
+  if(SLEEPAT.includes(S.place)&&P().sit!==false&&!STL.sitting)return{sit:1,sleep:1,hint:'Night. Sit here, and let the night come.',...nd};
   const k=S.place+'|'+S.ticks+'|'+S.acts;if(SLEEPN.k!==k){SLEEPN.k=k;SLEEPN.v=walkFrom(g=>SLEEPAT.includes(g)||thingsIn(g).some(sleepThing))}
-  const w=SLEEPN.v;return w?{t:w.exit,v:'go',say:'Night. Find somewhere to lie down.',hint:'Night. Find somewhere to lie down.',sleep:1}:null}
+  const w=SLEEPN.v;return w?{t:w.exit,v:'go',say:'Night. Find somewhere to lie down.',hint:'Night. Find somewhere to lie down.',sleep:1,...nd}:null}
 function visStep(){const v=S.vis&&HS.VISM[S.vis.id];
   if(!v||!v.talk||S.vis.place!==S.place||S.vis.ph!='here'||S.vis.talked||!(PAGES[v.talk]||HS.N[v.talk]))return null;return{vis:1}}
 /* hands full and the next step is to take something: first, set one thing down (the oldest carried, never the one the step needs) */
@@ -1413,6 +1426,12 @@ function cue0(st){
   const t=THINGS[st.t];
   if(st.item&&has(st.item)){const nm=shortName(st.item),sl=at(st.item),slot=document.querySelector(`#dock [data-slot="${sl}"]`);
     if(st.turn&&SEL.id==st.item){const hp=document.querySelector('#hpetals .petal[data-v="turn"]');if(hp)return{el:hp,text:taught('turn')?null:'Tap Turn it over.',teach:!taught('turn'),key:'turnP'+st.item,tk:'turn',dock:1}}
+    /* two held things to put together: the first, then the second, then the combo's own word */
+    if(st.with&&has(st.with)&&!t){const nm2=shortName(st.with),s2=document.querySelector(`#dock [data-slot="${at(st.with)}"]`);
+      if(SEL.id==st.item){const cp=document.querySelector('#hpetals .petal[data-v="combo"]');
+        if(cp&&HP.combo&&HP.combo.b==st.with)return{el:cp,text:taught('combo')?null:`Tap ${cp.textContent}.`,teach:!taught('combo'),key:'cmbP'+st.item+st.with,dock:1};
+        return{el:s2,text:taught('combo')?st.hint||null:`Now tap the ${nm2}, to put them together.`,teach:!taught('combo'),key:'cmb2'+st.item+st.with,dock:1}}
+      return{el:slot,text:taught('combo')?st.hint||null:`To put the ${nm} with the ${nm2}: tap the ${nm} first.`,teach:!taught('combo'),key:'cmb1'+st.item+st.with,dock:1}}
     if(st.turn)return{el:slot,text:SEL.id==st.item?`Tap the ${nm} again to turn it over.`:`Tap the ${nm} in your hand, then tap it again to turn it over.`,teach:!taught('turn'),key:'turn'+st.item+(SEL.id?1:0),tk:'turn',dock:1};
     if(t&&FAN.t===t){const pb=$('petals').querySelector('.petal[data-v="use"]');if(pb)return{el:pb,text:null,teach:!taught('use'),key:'useP'+t.id}}
     if(SEL.id!==st.item)return{el:slot,text:taught('use')?st.hint||`Try the ${nm} from your hand.`:`To use the ${nm}: tap it in your hand.`,teach:!taught('use'),key:'sel'+st.item+t.id,dock:1};
@@ -1480,7 +1499,7 @@ function coachTick(){
     if(CO.eased!==k.key||l<0||r>PAN.W0){CO.eased=k.key;CO.easedT=now();
       /* 3.14: the first time the next thing is off the picture's edge, the picture is not turned for you at once: an
          arrow at that edge, and the words, then (if the finger did not) the picture turns by itself */
-      if((l<0||r>PAN.W0)&&k.t.id&&!taught('pan')&&!k.teach){teach('pan');const side=l<0?'l':'r';panHint(side);coachSay('Drag the picture sideways to look that way.',null,3400);
+      if((l<0||r>PAN.W0)&&k.t.id&&!taught('pan')&&!k.teach){teach('pan');const side=l<0?'l':'r';panHint(side);coachSay('Drag the picture sideways to look that way.',null,3400);CO.panWait={t:k.t,until:now()+3600};
         const kt=k.t,pl=S.place,kk=k.key;setTimeout(()=>{if(S.place==pl&&CO.tgt&&CO.tgt.key==kk&&!PM.on&&now()-(PAN.userT||0)>3000)ringInView(kt)},3500);return}
       ringInView(k.t)}}
   coachPos();chipsSoon()}
@@ -1499,10 +1518,15 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   else if(k.scene){r={x:sr.left+sr.width/2,y:sr.top+sr.height*.5,w:0,h:0}}
   if(!r)return;
   CO.rc={x:r.x,y:r.y,w:r.w};
+  /* where the ring has been in the last moment: a finger that comes down while the picture turns still means the ringed thing */
+  if(k.t&&k.t.id&&r.w){const t0=now();CO.rch=(CO.rch||[]).filter(q=>t0-q.t<900&&q.id===k.t.id);CO.rch.push({x:r.x,y:r.y,w:r.w,h:r.h||r.w,t:t0,id:k.t.id})}
   const ring=CO.ring;ring.style.display=r.w?'':'none';ring.style.width=r.w+'px';ring.style.height=r.h+'px';ring.style.transform=`translate3d(${f(r.x-r.w/2)}px,${f(r.y-r.h/2)}px,0)`;
   /* a ring low in the picture: the journal sheet stops overlapping it */
   lowRing(!k.el&&r.y+r.h/2>sr.top+sr.height*.85&&r.y<sr.bottom+10);
-  const bub=CO.bub;if(bub.classList.contains('none'))return;
+  const bub=CO.bub;
+  /* a name under the ring steps back and lets the finger through to the thing, words or no words */
+  const underRing=x=>{const q=x.getBoundingClientRect(),rl=r.x-r.w/2,rt=r.y-r.h/2;return !!r.w&&!k.el&&q.right>rl+8&&q.left<rl+r.w-8&&q.bottom>rt+8&&q.top<rt+r.h-8};
+  if(bub.classList.contains('none')){document.querySelectorAll('#xl .xchip').forEach(x=>x.classList.toggle('under',x!==k.el&&underRing(x)));return}
   const bw=Math.min(300,innerWidth-24);bub.style.maxWidth=bw+'px';const bh=bub.offsetHeight||40,ww=bub.offsetWidth||bw;
   let bx=Math.max(12,Math.min(innerWidth-12-ww,r.x-ww/2));
   const dockTop=$('dock').getBoundingClientRect().top;
@@ -1531,7 +1555,7 @@ function coachPos(){const k=CO.tgt,c=$('coach');if(!k||!c||!c.classList.contains
   bub.style.transform=`translate3d(${f(bx)}px,${f(by)}px,0)`;
   /* an exit name under the words steps back, so the two never print over each other */
   /* (a name under the ring steps back too, and lets the finger through to the thing) */
-  document.querySelectorAll('#xl .xchip').forEach(x=>{if(x===k.el){x.classList.remove('under');return}const q=x.getBoundingClientRect();const rl=r.x-r.w/2,rt=r.y-r.h/2;x.classList.toggle('under',(q.right>bx&&q.left<bx+ww&&q.bottom>by&&q.top<by+bh)||(!!r.w&&!k.el&&q.right>rl+8&&q.left<rl+r.w-8&&q.bottom>rt+8&&q.top<rt+r.h-8))});
+  document.querySelectorAll('#xl .xchip').forEach(x=>{if(x===k.el){x.classList.remove('under');return}const q=x.getBoundingClientRect();x.classList.toggle('under',(q.right>bx&&q.left<bx+ww&&q.bottom>by&&q.top<by+bh)||underRing(x))});
   /* the words can change height after this frame (new text): place once more when it settles */
   if(!CO.posAgain){CO.posAgain=1;requestAnimationFrame(()=>{CO.posAgain=0;if(bub.offsetHeight!==bh)coachPos()})}}
 /* a spot inside the thing's shape where a finger lands on the thing (nearest the middle first) */
@@ -1576,7 +1600,9 @@ function chips(){
     if(!el){el=document.createElement('button');el.type='button';el.className='xchip';el.dataset.x=t.id;el.tabIndex=-1;el.setAttribute('aria-hidden','true');
       /* an edge chip turns the picture toward the way, and opens its words there */
       /* any exit name walks you that way in one tap */
-      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt||!S||PM.on||!thingsIn(S.place).includes(tt))return;try{HS.gesture()}catch(_){}buzz(6);PAN.userT=0;S.seen[tt.id]=1;verb(tt.id,'go')};L.appendChild(el)}
+      el.onclick=e=>{e.stopPropagation();const tt=THINGS[el.dataset.x];if(!tt||!S||PM.on||!thingsIn(S.place).includes(tt))return;try{HS.gesture()}catch(_){}buzz(6);
+        /* a name that had not stepped back yet from a ring that just moved onto it: the finger meant the ringed thing */
+        {const rt=e.clientX||e.clientY?ringedAt(e.clientX,e.clientY):null;if(rt&&rt!==tt&&!goOf(rt)){PAN.userT=0;tapAt(e.clientX,e.clientY);return}}PAN.userT=0;S.seen[tt.id]=1;verb(tt.id,'go')};L.appendChild(el)}
     const dir=exitDir(t),[x,y,rx,ry]=t.at,c=toScreen(x,y),top=toScreen(x,y-ry),hx=Math.max(rx,50),e0=toScreen(x-hx,y)[0],e1=toScreen(x+hx,y)[0];
     /* pinned to the edge only when none of it can be touched on screen */
     const out=e1<8?'l':e0>W0-8?'r':'';

@@ -60,6 +60,8 @@ guide:(s,o)=>o.page?{choice:0}:            // on a printed page: ring a choice
   {t:'a_gate.bucket', v:'take',            // a thing, and the word to ring once its words are up
    item:'a_bucket',                        // or: use this held item on t (rings the hand, then the thing)
    turn:1,                                 // with item and no t: turn it over in the hand (tap it twice)
+   with:'a_matches',                       // with item and no t: put the two held things together (rings the first, the
+                                           // second, then the combo's own word)
    to:'a_fire',                            // or: walk toward a place (the engine finds the exit)
    say:'First-time words', hint:'Pencil hint after a quiet spell'}
 ```
@@ -88,7 +90,11 @@ What the guide rings is always reachable by a finger: a way on whose name is pri
 name is the button); a ring over a printed name makes the name step back and let the finger through, and its middle
 moves to a clear spot on the thing; a ringed verb that is not on the fan rings the first petal and warns
 `[guide] verb` in the console (tests fail on it); the visitor's invitation in the journal is scrolled into view, else the
-visitor is ringed in the picture. Steps may carry `need` and `why` (they override the goal's words on the intention line
+visitor is ringed in the picture. The ring is a promise: a tap inside it, or where it stood a moment ago while the
+picture turned, is a tap on the ringed thing (never a held thing dropped on the ground by mistake), and while the words
+say to drag the picture a plain tap turns it for you. A ring with no words lets printed names under it step back just
+as a ring with words does. At night the intention line says the night's need ("lie down for the night"), and a finger
+on the line while sitting says to stay still without breaking the stillness. Steps may carry `need` and `why` (they override the goal's words on the intention line
 for that step only).
 
 Also on screen: the petals are printed verbs (`Take`, `Open`, `Use the key`, `Go to the gate`; a thing can rename a

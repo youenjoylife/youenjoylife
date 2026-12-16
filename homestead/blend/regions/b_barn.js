@@ -188,7 +188,10 @@ const TIP={if:s=>!s.b_grainOn&&!s.b_pailFull&&!has('b_grain'),set:'b_grainOn',hi
  say:"I lift the lid, fill the scoop and tip it into her tray. She steps up to it at once, and her whole body changes: still, busy, content."};
 /* mark 1 on the barn beam shows from the kidding night (or chapter three) */
 const markOn=s=>!!s.b_kids||chap(s)>=3;
-function kidMark(s){if(s.b_kidMark)return;s.b_kidMark=1;setTimeout(()=>{try{BL.write(["Going back out past the lantern I look up. On the beam over the door, scratched small, a little cairn. It was there all along."],{kind:'notice'})}catch(e){}},BL.instant?0:2600)}
+function kidMark(s){if(s.b_kidMark)return;s.b_kidMark=1;
+ /* seen is found: the mark counts in the book now, and the hand notes it is one piece of something */
+ s.marks=s.marks||[];const fresh=!s.marks.includes(1);if(fresh)s.marks.push(1);
+ setTimeout(()=>{try{BL.write(["Going back out past the lantern I look up. On the beam over the door, scratched small, a little cairn. It was there all along."].concat(fresh?[s.marks.includes(0)?'{note:the little cairn again. a piece of something}':'{note:a little cairn. a piece of something}']:[]),{kind:'notice'})}catch(e){}},BL.instant?0:2600)}
 
 /* ================= the range: a draw, a release, and the arrow that waits for you to quit ================= */
 const SHOOT=[
@@ -307,14 +310,18 @@ function milkStep(s){
  return AT('b_barn.pail',{v:late4(s)?'release':'take',hint:'The pail is full and warm. Milk wants clean glass.',hint2:'Strain it into a jar.'})}
 const eggStep=s=>s.b_eggsDay===s.day?null:AT('b_coop.nests',{v:late4(s)?'open':'take',hint:'Warm straw in the nest boxes. The hens hide them.',hint2:'Look in the nest boxes.'});
 function coopStep(s){if(s.b_coopShut)return null;
+ /* in the hen house for the wire: take it here, not back out to the door first */
+ if(s.place=='b_coop'&&rd('b_packed')&&!s.b_latchFixed&&!has('b_wire')&&!s.b_wireTaken)return {t:'b_coop.wire',v:'take',hint:'A coil of wire on the wall. Enough for one thing.',hint2:'Take the wire.'};
  if(s.place!='b_coopyard')return {to:'b_coopyard',hint:'Dusk. The coop door stands open.',hint2:'Go out to the coop door.'};
  if(!rd('b_packed'))return {t:'b_coopyard.gap',v:'read',hint:'The ground under the wire is worn smooth.',hint2:'Look at the gap under the wire.'};
  if(!s.b_latchFixed){if(has('b_wire'))return {t:'b_coopyard.door',item:'b_wire',hint:'A bent latch holds nothing.',hint2:'Bind the latch with the wire.'};
   if(!s.b_wireTaken)return {to:'b_coop',hint:'A coil of wire hangs in the hen house.',hint2:'Go in for the wire.'}}
- return {t:'b_coopyard.door',v:late4(s)?'release':'make',hint:'Something comes through the gap every night.',hint2:'Shut the coop door.'}}
+ return {t:'b_coopyard.door',v:onFan('b_coopyard.door',late4(s)?['release','make']:['make','release'],late4(s)?'release':'make'),hint:'Something comes through the gap every night.',hint2:'Shut the coop door.'}}
+/* the word to ring is one the fan shows now (the hands learn and forget words over the year) */
+const onFan=(id,L,d)=>{try{const P=BL.petals(id);return L.find(v=>P.includes(v))||d}catch(e){return d}};
 function hawkStep(s){if(s.b_hensIn)return null;
  if(!rd('b_hawk'))return {t:'b_coopyard.shape',v:'read',hint:'The hens have all gone still at once.',hint2:'Watch the hens.'};
- return {t:'b_coopyard.hens',v:late4(s)?'stay':'make',hint:'A shape turning over the field.',hint2:'Get the hens in.'}}
+ return {t:'b_coopyard.hens',v:late4(s)?'stay':onFan('b_coopyard.hens',['make','take'],'make'),hint:'A shape turning over the field.',hint2:'Get the hens in.'}}
 function kidStep(s){if(s.b_kids)return null;
  if(s.place!='b_pen')return {to:'b_pen',hint:'From the pens, a low sound I haven\'t heard her make.',hint2:'Go to the pens.'};
  if(!kidArt(s))return null;
@@ -333,18 +340,18 @@ function stagStep(s){if(s.place!='b_north'&&s.place!='b_trail')return {to:'b_nor
 /* goals (MYSTERY.md 2, 5.1): read by T1's engine; also used here for steps and reasons */
 const BGOALS=[
  {id:'b_g_milk',kind:'need',w:3,busy:1,at:'b_barn',sign:'b_ear',if:s=>((s.been||[]).includes('b_barn')||!!s.a_firstFire)&&(!s.b_milkedToday||!!s.b_pailFull),done:s=>!!s.b_milkedToday&&!s.b_pailFull,
-  need:'milk her',why:s=>s.b_pailFull?'the milk is warm. it will not stay sweet like this':'she is calling. her udder is tight and hot',dawn:'The goats want slow hands.',step:milkStep,
+  need:s=>(s.been||[]).includes('b_barn')?'milk her':'find who is calling in the barn',why:s=>!(s.been||[]).includes('b_barn')?'a goat, by the sound. someone left her, and she is full':s.b_pailFull?'the milk is warm. it will not stay sweet like this':'she is calling. her udder is tight and hot',dawn:'The goats want slow hands.',step:milkStep,
   answer:["She lets the last of it go and lifts her head out of the grain, lighter."]},
  {id:'b_g_eggs',kind:'need',w:2,at:'b_coop',if:s=>(s.been||[]).includes('b_coop')||!!s.b_jarred,done:s=>s.b_eggsDay===s.day,need:'find the eggs',why:'supper. the hens hide them',step:eggStep},
  {id:'b_g_hawk',kind:'need',w:9,at:'b_coopyard',sign:'b_hawk',if:s=>s.place=='b_coopyard'&&!s.b_hensIn&&(s.been||[]).includes('b_coopyard'),done:s=>!!s.b_hensIn,need:'get the hens in',why:'the hens freeze and look up',step:hawkStep},
  {id:'b_g_coop',kind:'need',w:4,at:'b_coopyard',sign:'b_packed',byDark:1,if:s=>late(s)&&(s.been||[]).includes('b_coop'),done:s=>!!s.b_coopShut,need:'shut the coop',why:'the gap under the wire is worn smooth',step:coopStep},
- {id:'b_g_kids',kind:'need',w:4,at:'b_pen',sign:'b_paw',if:s=>chap(s)>=2&&sea(s)=='spring'&&!s.b_kids,done:s=>!!s.b_kids,need:'sit with Juniper',why:'she paws the straw and lies down, and gets up',step:kidStep},
+ {id:'b_g_kids',kind:'need',w:4,at:'b_pen',sign:'b_paw',if:s=>chap(s)>=2&&sea(s)=='spring'&&!s.b_kids,done:s=>!!s.b_kids,need:s=>(s.been||[]).includes('b_pen')?'sit with Juniper':'find who is calling in the barn',why:s=>(s.been||[]).includes('b_pen')?'she paws the straw and lies down, and gets up':'a low sound from the barn, over and over. not hunger',step:kidStep},
  {id:'b_g_clean',kind:'need',w:2,at:'b_barn',if:s=>sea(s)=='summer'&&chap(s)>=2&&(s.b_cleanMilks||0)<2&&(!s.b_milkedToday||!!s.b_pailFull),done:s=>(s.b_cleanMilks||0)>=2,need:'milk clean',why:'the milk sours by noon. something is in it',step:milkStep},
  {id:'b_g_hard',kind:'need',w:2,at:'b_loft',sign:'b_hay',if:s=>sea(s)=='fall'&&chap(s)>=4&&!s.b_buck,done:s=>!!s.b_buck,need:"do the barn's hard work",why:'hay for four, not five',step:hardStep},
  {id:'b_g_ice',kind:'need',w:3,at:'b_barn',if:s=>winter(s)&&!s.b_iceBroken,done:s=>!!s.b_iceBroken,need:'open the water for them',why:'the trough is a stone of ice',step:iceStep},
  {id:'b_g_stag',kind:'clue',w:1,at:'b_north',sign:'b_rub',if:s=>!!s.butch&&s.stag!='taken'&&!s.b_released&&late(s),done:s=>s.stag=='taken'||!!s.b_released||s.b_stagGone===s.day,need:'go up to the north field at dusk',why:'his path is rubbed raw, knee high',step:stagStep}];
 const BGMAP=Object.fromEntries(BGOALS.map(g=>[g.id,g]));
-const bnw=(id,st)=>{const g=BGMAP[id],s=BL.S||{};if(!st||!g)return st;if(st.need==null)st.need=g.need;if(st.why==null)st.why=typeof g.why=='function'?g.why(s):g.why;st.goal=id;return st};
+const bnw=(id,st)=>{const g=BGMAP[id],s=BL.S||{};if(!st||!g)return st;if(st.need==null)st.need=typeof g.need=='function'?g.need(s):g.need;if(st.why==null)st.why=typeof g.why=='function'?g.why(s):g.why;st.goal=id;return st};
 function guide(s,o){
  if(o&&o.page)return null;
  if(!String(s.place||'').startsWith('b_'))return null;

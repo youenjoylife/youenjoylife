@@ -289,7 +289,9 @@ const COST={ch1:null,arc_ch2:"Spring went by me. Some of what wanted doing will 
 (function hookNightfall(){const P=window.__blend.PAGES;let v=P.bl_nightfall||{art:'@here',t:["The day comes to its end on the page."],c:[["Sleep","@close"]]};
   try{Object.defineProperty(P,'bl_nightfall',{configurable:true,enumerable:true,get:()=>v,set:nv=>{
     const s=BL.S;if(!nv||!s||!s.d_turnTo){v=nv;return}
-    const from=s.d_turnFrom,t=nv.t.slice();const eve=EVE[from]?EVE[from](s):[];t.splice(t.length-1,0,...eve);
+    const from=s.d_turnFrom,t=nv.t.slice();
+    /* the drawings are found at the house door now (m_mystery), not told on the chapter's last page */
+    const eve=EVE[from]&&!(from!='ch1'&&BL.m&&BL.m.eveSkip)?EVE[from](s):[];t.splice(t.length-1,0,...eve);
     v={...nv,t,c:[["Sleep","d_card"]]}}})}catch(e){console.warn('[d] nightfall hook',e)}})();
 
 /* ---------------- things that need the season: what the garden is doing now ---------------- */

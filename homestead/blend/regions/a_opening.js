@@ -679,7 +679,7 @@ function stoveStep(s){if(s.stove)return null;const H=BL.has,B=s.a_box||[];
  const f=fireFrom(s);if(f)return f;
  if(s.place!='a_kitchen')return {to:'a_kitchen',hint:'Fire in the pot. The stove is cold as a stone in a creek.',hint2:'Go to the kitchen.'};
  if(s.a_damper!='open')return {t:'a_kitchen.damper',v:'open',hint:'Cold air slides down the pipe. The iron key on it lies across.',hint2:'Open the damper.'};
- if(B.length&&!TINDER.includes(B[0])&&!B.includes('coals'))return {t:'a_kitchen.firebox',v:'open',hint:'Whatever catches first goes down first.',hint2:'Rake it out and start again.'};
+ if(B.length&&!TINDER.includes(B[0])&&!B.includes('coals'))return {t:'a_kitchen.firebox',v:'open',hint:s.a_corked?'The pipe is a little warm from that try. It will draw now.':'Whatever catches first goes down first.',hint2:s.a_corked?'Rake it out and lay it again, shavings first.':'Rake it out and start again.'};
  const box=(k,h,h2)=>({t:'a_kitchen.firebox',item:k,hint:h,hint2:h2});
  if(!B.some(k=>TINDER.includes(k))&&!B.includes('coals'))return H('a_shav')?box('a_shav','Whatever catches first goes down first.','Put the shavings in the firebox.'):{t:'a_kitchen.tin',v:'take',hint:'A tin of curled shavings by the woodbox.',hint2:'Take a handful of shavings.'};
  if(!B.some(k=>KINDLE.includes(k)))return H('a_kindle')?box('a_kindle','Kindling over the shavings.','Put the kindling in.'):{t:'a_kitchen.woodbox',v:'take',hint:'The woodbox. Kindling, split thin as fingers.',hint2:'Take kindling from the woodbox.'};

@@ -18,6 +18,7 @@ const {chromium}=require('playwright');const PORT=process.env.PORT||8800;
    if(st.sit){if(st.sleep){B.night();return 'night'}B.sitDown();B.wait(40);B.sitStop&&B.sitStop();return 'sit'}
    if(st.item&&st.turn&&BL.has(st.item)){const h=B.hands();const sl=['L','R'].find(k=>h[k]==st.item)||('P'+h.pack.indexOf(st.item));const el=document.querySelector(`#dock [data-slot="${sl}"]`);if(el){const pt=t=>el.dispatchEvent(new PointerEvent(t,{bubbles:true,clientX:1,clientY:1,pointerId:1}));for(let k=0;k<2;k++){pt('pointerdown');pt('pointerup')}return 'turn '+st.item}return null}
    if(st.item&&BL.has(st.item)&&st.t){B.drag(st.item,st.t);return 'use '+st.item+'>'+st.t}
+   if(st.item&&st.with&&BL.has(st.item)&&BL.has(st.with)){B.combine(st.item,st.with);return 'combine '+st.item+'+'+st.with}
    if(st.hold&&st.t){B.hold(st.t);return 'hold '+st.t}
    if(st.t&&st.v){B.tap(st.t);B.verb(st.t,st.v);return st.t+':'+st.v}
    if(st.t){B.tap(st.t);const P=B.petals(st.t);if(P.length){B.verb(st.t,P[0]);return st.t+':'+P[0]}return 'tap '+st.t}

@@ -1,0 +1,68 @@
+/* input: a finger (tap to walk or use, drag to look), a mouse (it is the eye; click to use), and the keys. */
+import { COARSE, $, clamp } from './base.js';
+import { canvas } from './gfx.js';
+import { G } from './state.js';
+import { keys } from './player.js';
+import { cam, V, firstPerson, lookBy, setView } from './camera.js';
+import { bloom } from './feedback.js';
+import { tap, useCurrent } from './game.js';
+
+export const ptr = { id: null, x: 0, y: 0, sx: 0, sy: 0, t: 0, drag: false };
+/* desktop: moving the mouse turns the view, with no button held. A click locks the pointer where the browser allows it,
+   and then a click uses whatever sits under the small dot in the middle. Without a lock the view still follows the mouse
+   and keeps turning while the cursor rests near a side edge. */
+const MOUSELOOK = !COARSE;
+const dot = document.createElement('div');
+dot.style.cssText = 'position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#FBF4E2;box-shadow:0 0 0 1.5px rgba(58,40,23,.55),0 0 8px rgba(255,213,138,.7);pointer-events:none;z-index:5;opacity:0;transition:opacity .3s';
+document.body.appendChild(dot);
+const locked = () => document.pointerLockElement === canvas;
+const free = () => { if (locked() && document.exitPointerLock) document.exitPointerLock(); };
+document.addEventListener('pointerlockchange', () => { dot.style.opacity = locked() ? '1' : '0'; canvas.style.cursor = locked() ? 'none' : ''; });
+const edge = { x: -1, y: -1, fresh: false };
+if (MOUSELOOK) {
+  addEventListener('mousemove', e => {                      /* on the window, so the ring's words under the cursor do not stop the eye */
+    edge.x = e.clientX; edge.y = e.clientY; if (ptr.drag || G.page || G.book || !G.started || G.ended) return;
+    const mx = e.movementX || 0, my = e.movementY || 0;
+    if (Math.abs(mx) > 90 || Math.abs(my) > 90 || edge.fresh) { edge.fresh = false; return; }      /* a jump as the cursor enters, not a look */
+    if (locked()) lookBy(mx, my, 1); else if (e.buttons === 0) { lookBy(mx, 0, 0.8); lookBy(0, my, 0.35); }
+  });
+  document.documentElement.addEventListener('mouseleave', () => { edge.x = -1; edge.fresh = true; });
+  document.documentElement.addEventListener('mouseenter', () => { edge.fresh = true; });
+  (function edgeTurn() {
+    requestAnimationFrame(edgeTurn);
+    if (locked() || edge.x < 0 || ptr.id != null || G.page || G.book) return;
+    const m = innerWidth * 0.08; let s = 0;
+    if (edge.x < m) s = -(1 - edge.x / m); else if (edge.x > innerWidth - m) s = 1 - (innerWidth - edge.x) / m;
+    if (s) lookBy(s * 9, 0, 1);
+  })();
+}
+canvas.addEventListener('pointerdown', e => {
+  if (MOUSELOOK && e.pointerType == 'mouse' && G.started && !G.ended && !G.page && !G.book) {
+    if (locked()) { e.preventDefault(); tap(innerWidth / 2, innerHeight / 2); return; }
+    try { const r = canvas.requestPointerLock && canvas.requestPointerLock(); if (r && r.catch) r.catch(() => {}); } catch (_) {}
+  }
+  if (ptr.id != null) return; ptr.id = e.pointerId; ptr.x = ptr.sx = e.clientX; ptr.y = ptr.sy = e.clientY; ptr.t = performance.now(); ptr.drag = false; try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+});
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerId != ptr.id) return;
+  if (!ptr.drag && Math.hypot(e.clientX - ptr.sx, e.clientY - ptr.sy) > 12) ptr.drag = true;
+  if (ptr.drag) lookBy(e.clientX - ptr.x, e.clientY - ptr.y, 2);
+  ptr.x = e.clientX; ptr.y = e.clientY;
+});
+const pup = e => { if (e.pointerId != ptr.id) return; ptr.id = null; if (!ptr.drag && e.type == 'pointerup' && performance.now() - ptr.t < 600) tap(e.clientX, e.clientY); ptr.drag = false; };
+canvas.addEventListener('pointerup', pup); canvas.addEventListener('pointercancel', pup);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+$('label').addEventListener('click', e => { e.stopPropagation(); bloom(e.clientX, e.clientY, true); useCurrent(); });
+$('view').onclick = e => { e.stopPropagation(); setView(V.view == 'fp' ? 'tp' : 'fp'); };
+export const onKey = { begin: null };
+addEventListener('keydown', e => {
+  if (e.code == 'KeyV' && G.started && !e.repeat) setView(V.view == 'fp' ? 'tp' : 'fp');
+  if (e.code == 'Enter' || e.code == 'Space') { if (!G.started) { if (onKey.begin) onKey.begin(); return; } if (!e.repeat) { if (G.page) { const b = $('choices').querySelector('button'); if (b) b.click(); } else useCurrent(); } e.preventDefault(); }
+  if (/^Digit[123]$/.test(e.code) && G.page) { const b = $('choices').querySelectorAll('button')[+e.code.slice(5) - 1]; if (b) b.click(); }
+  if (e.code == 'Escape' || e.code == 'KeyB') { if (e.code == 'KeyB' && G.started) { free(); $('bookb').click(); } }
+  keys[e.code] = true; if (/^(Key[WASD]|Arrow)/.test(e.code)) G.still = 0;
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+/* a page of choices or the open book needs the cursor back */
+export function stepInput() { if ((G.page || G.book || G.ended) && locked()) free(); }

@@ -1,0 +1,94 @@
+/* grass: blades and wildflowers, instanced, wrapped round the walker so a small patch covers the whole land. They lean with
+   the wind (always from the ridge), ripple toward whoever walks, part round the feet, and thin out on dirt. */
+import { THREE, rnd, rr } from '../core/base.js';
+import { U, COMMON, MAXN, onQuality } from '../core/gfx.js';
+import { LAND } from './land.js';
+import { outdoors } from './sky.js';
+
+const GRASS_V = `
+attribute vec3 aOff;attribute vec4 aData;
+uniform float uTile,uWide;uniform vec2 uCenter;
+varying vec3 vC;
+${COMMON}${LAND}
+void main(){
+  vec2 c=uCenter;
+  vec2 p=mod(aOff.xz-c+uTile*.5,uTile)-uTile*.5+c;
+  float y=position.y;
+  float edge=1.-smoothstep(uTile*.4,uTile*.5,length(p-c));
+  float hs=aData.y*edge*(1.-smoothstep(.15,.6,pathMask(p)))*smoothstep(.15,.5,abs(p.y)+step(1.3,abs(p.x))*9.);
+  hs*=mix(1.,mix(.28,.92,smoothstep(.5,4.5,length(p-cameraPosition.xz))),uFP);
+  float ca=cos(aData.x),sa=sin(aData.x);
+  float lx=position.x*aData.z*uWide*(1.-y*.8);
+  vec3 wp=vec3(p.x+lx*ca,hgt(p),p.y+lx*sa);
+  vec2 wd=vec2(.8,.6);
+  float gust=smoothstep(.2,1.,sin(dot(p,wd)*.11-uTime*.9+sin(p.x*.045+p.y*.03)*2.5));
+  float fl=sin(uTime*2.6+p.x*.9+aData.w*6.28)*.1+sin(uTime*1.3+p.y*.4)*.08;
+  vec2 bend=wd*(.1+gust*.6+fl)*uWind+vec2(sa,-ca)*(aData.w-.5)*.45;
+  /* the grass ripples in toward whoever walks it, and parts round their feet */
+  vec2 dp=p-uPlayer.xz;float dl=length(dp)+.001;
+  float rip=sin(dl*1.4+uTime*2.1)*.5+.5;float ra=smoothstep(12.,4.,dl)*smoothstep(.8,2.4,dl);
+  bend-=dp/dl*rip*ra*.42*max(uWind,.4)*(1.+uQuiet*.9);
+  vec2 dq=p-(uPlayer.xz+uHead*1.5);float ql=length(dq)+.001;bend+=dq/ql*(1.-smoothstep(.2,1.5,ql))*.6*uFP;
+  bend+=vec2(.15,-1.)*uBow*(1.-smoothstep(2.5,12.,length(p)))*1.2;
+  bend+=dp/dl*(1.-smoothstep(.2,1.2,dl))*.8;
+  float k=y*y;
+  wp.xz+=bend*k*hs;wp.y+=y*hs*(1.-.22*min(dot(bend,bend),1.5)*k);
+  float hue=sin(p.x*.21+sin(p.y*.17)*1.7)*.5+.5;
+  vec3 tip=mix(vec3(.44,.56,.3),vec3(.62,.62,.28),hue*.7+(aData.w-.5)*.3);
+  tip=mix(tip,vec3(.8,.66,.32),step(.9,aData.w)*.7);
+  tip=mix(tip,vec3(.33,.5,.34),step(aData.w,.12)*.6);
+  vec3 root=vec3(.17,.28,.19);
+  #ifdef FLOWER
+  float head=step(.99,y);
+  vec3 fc=aData.w<.3?vec3(.957,.827,.369):aData.w<.52?vec3(.984,.957,.886):aData.w<.72?vec3(.914,.635,.306):aData.w<.86?vec3(.89,.706,.29):vec3(.76,.4,.26);
+  tip=mix(tip,fc,head);
+  if(head>.5){wp.x+=position.x*aData.z*ca-position.z*aData.z*sa-lx*ca;wp.z+=position.x*aData.z*sa+position.z*aData.z*ca-lx*sa;wp.y+=position.z*aData.z*.5;}
+  #endif
+  vec3 col=mix(root,tip,y)*mix(uShadow,uLight,.22+.6*y+gust*.2*y*uWind);
+  col+=tip*uLight*rip*ra*.16*y;
+  float rim=pow(max(dot(normalize(p-cameraPosition.xz),normalize(uSunDir.xz)),0.),2.);
+  col+=uGlowCol*rim*.3*y*y;
+  float f=fireAt(wp);col+=tip*uFireCol*f*(.5+1.2*y);
+  #ifdef FLOWER
+  col=mix(col,fc*mix(uShadow,uLight,.8)+fc*uFireCol*f,head);
+  #endif
+  vC=applyFog(col,wp);
+  gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);
+}`;
+function grassLayer(count, tile, wide, hMin, hMax, flower) {
+  const g = new THREE.InstancedBufferGeometry();
+  if (flower) {
+    /* a stem and a six-petal disc tilted to the sky */
+    const p = [-0.22, 0, 0, 0.22, 0, 0, 0, 0.98, 0], n = 7;
+    for (let i = 0; i < n; i++) { const a0 = i / n * 6.283, a1 = (i + 1) / n * 6.283; p.push(0, 1, 0, Math.cos(a0), 1, Math.sin(a0), Math.cos(a1), 1, Math.sin(a1)); }
+    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  } else {
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-0.5, 0, 0, 0.5, 0, 0, -0.5, 0.5, 0, 0.5, 0.5, 0, 0, 1, 0], 3));
+    g.setIndex([0, 1, 2, 2, 1, 3, 2, 3, 4]);
+  }
+  const off = new Float32Array(count * 3), dat = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) {
+    off[i * 3] = rnd() * tile; off[i * 3 + 2] = rnd() * tile;
+    dat[i * 4] = rnd() * 6.283; dat[i * 4 + 1] = rr(hMin, hMax) * (flower ? 1 : (0.7 + 0.6 * rnd() * rnd())); dat[i * 4 + 2] = flower ? rr(0.05, 0.085) : rr(0.07, 0.13); dat[i * 4 + 3] = rnd();
+  }
+  g.setAttribute('aOff', new THREE.InstancedBufferAttribute(off, 3)); g.setAttribute('aData', new THREE.InstancedBufferAttribute(dat, 4));
+  g.instanceCount = count;
+  const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+    uniforms: { ...U, uTile: { value: tile }, uWide: { value: wide }, uCenter: { value: new THREE.Vector2() } }, side: THREE.DoubleSide,
+    defines: flower ? { FLOWER: 1 } : {}, vertexShader: GRASS_V, fragmentShader: `varying vec3 vC;void main(){gl_FragColor=vec4(vC,1.);}`
+  }));
+  m.frustumCulled = false; outdoors.add(m); return m;
+}
+export const WIND_DIR = [0.8, 0.6];                 /* the way the grass leans: away from the ridge */
+let near, far, flowers;
+export function buildGrass() {
+  near = grassLayer(MAXN.near, 30, 1, 0.42, 0.78);
+  far = grassLayer(MAXN.far, 84, 3.4, 0.5, 0.95);
+  flowers = grassLayer(MAXN.flow, 44, 1, 0.5, 0.95, true);
+  onQuality(q => { near.geometry.instanceCount = q.near; far.geometry.instanceCount = q.far; flowers.geometry.instanceCount = q.flow; });
+}
+export function updateGrass(px, pz, fx, fz) {
+  near.material.uniforms.uCenter.value.set(px + fx * 3.5, pz + fz * 3.5);
+  far.material.uniforms.uCenter.value.set(px + fx * 26, pz + fz * 26);
+  flowers.material.uniforms.uCenter.value.set(px + fx * 13, pz + fz * 13);
+}
